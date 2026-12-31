@@ -1,0 +1,2351 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-365-office-cleaning-contract-changeovers",
+        "name": "Office Cleaning Contract Changeovers (SoftN + Forms)",
+        "description": "Manage commercial office cleaning contract changeovers between outgoing and incoming service providers. Lock immutable baseline condition reports with photographic references, count customer-owned supplies and key custody items, track outstanding tasks and go-live blockers, and freeze versioned acknowledgements for each party.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-365",
+            "cleaning-changeover",
+            "contract-handover",
+            "facility-management",
+            "baseline-condition",
+            "custody-handoff"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "sites",
+            "title": "Sites",
+            "icon": "ClipboardCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"sites\" in Office Cleaning Contract Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sites",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-365-office-cleaning-contract-changeovers-app",
+                    "table": "sites",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "site_code": "site_code",
+                        "site_name": "site_name",
+                        "building_address": "building_address",
+                        "site_type": "site_type",
+                        "facility_manager_name": "facility_manager_name",
+                        "facility_manager_ref": "facility_manager_ref",
+                        "transition_date": "transition_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "runbook_url": "runbook_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0d4a5a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sites",
+                    "description": "Synced live to SQLite table \"sites\" in Office Cleaning Contract Changeovers. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_code",
+                    "type": "short_text",
+                    "label": "Site Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "building_address",
+                    "type": "long_text",
+                    "label": "Building Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_type",
+                    "type": "short_text",
+                    "label": "Site Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_manager_name",
+                    "type": "short_text",
+                    "label": "Facility Manager Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_manager_ref",
+                    "type": "short_text",
+                    "label": "Facility Manager Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transition_date",
+                    "type": "date",
+                    "label": "Transition Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "runbook_url",
+                    "type": "url",
+                    "label": "Runbook URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sites",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "parties",
+            "title": "Parties",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"parties\" in Office Cleaning Contract Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Parties",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-365-office-cleaning-contract-changeovers-app",
+                    "table": "parties",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "party_code": "party_code",
+                        "site_id": "site_id",
+                        "party_role": "party_role",
+                        "company_name": "company_name",
+                        "representative_name": "representative_name",
+                        "representative_title": "representative_title",
+                        "contact_ref": "contact_ref",
+                        "abn_or_licence_ref": "abn_or_licence_ref",
+                        "status": "status",
+                        "notes": "notes",
+                        "contract_ref": "contract_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Office Cleaning Contract Changeovers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0d4a5a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Parties",
+                    "description": "Read-only reporting view bound to SQLite table \"parties\" in Office Cleaning Contract Changeovers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "party_code",
+                    "type": "short_text",
+                    "label": "Party Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "party_role",
+                    "type": "short_text",
+                    "label": "Party Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "representative_name",
+                    "type": "short_text",
+                    "label": "Representative Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "representative_title",
+                    "type": "short_text",
+                    "label": "Representative Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_ref",
+                    "type": "short_text",
+                    "label": "Contact Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn_or_licence_ref",
+                    "type": "short_text",
+                    "label": "ABN Or Licence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_ref",
+                    "type": "short_text",
+                    "label": "Contract Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Parties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Parties by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parties",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Parties",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:parties",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "zones",
+            "title": "Zones",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"zones\" in Office Cleaning Contract Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Zones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-365-office-cleaning-contract-changeovers-app",
+                    "table": "zones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "zone_code": "zone_code",
+                        "external_ref": "external_ref",
+                        "site_id": "site_id",
+                        "floor_level": "floor_level",
+                        "zone_name": "zone_name",
+                        "zone_category": "zone_category",
+                        "area_sqm": "area_sqm",
+                        "baseline_locked": "baseline_locked",
+                        "original_condition_rating": "original_condition_rating",
+                        "original_condition_summary": "original_condition_summary",
+                        "original_photo_refs_json": "original_photo_refs_json",
+                        "original_captured_by": "original_captured_by",
+                        "original_captured_at": "original_captured_at",
+                        "original_report_sha256": "original_report_sha256",
+                        "offer_status": "offer_status",
+                        "accepted_by": "accepted_by",
+                        "accepted_at": "accepted_at",
+                        "dispute_raised_by": "dispute_raised_by",
+                        "dispute_raised_at": "dispute_raised_at",
+                        "dispute_reason": "dispute_reason",
+                        "dispute_evidence_refs_json": "dispute_evidence_refs_json",
+                        "dispute_resolution_rating": "dispute_resolution_rating",
+                        "dispute_resolution_summary": "dispute_resolution_summary",
+                        "dispute_resolution_photo_refs_json": "dispute_resolution_photo_refs_json",
+                        "dispute_resolved_by": "dispute_resolved_by",
+                        "dispute_resolved_at": "dispute_resolved_at",
+                        "notes": "notes",
+                        "baseline_ref_code": "baseline_ref_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Office Cleaning Contract Changeovers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0d4a5a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Zones",
+                    "description": "Read-only reporting view bound to SQLite table \"zones\" in Office Cleaning Contract Changeovers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_code",
+                    "type": "short_text",
+                    "label": "Zone Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "floor_level",
+                    "type": "short_text",
+                    "label": "Floor Level",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_category",
+                    "type": "short_text",
+                    "label": "Zone Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_sqm",
+                    "type": "number",
+                    "label": "Area Sqm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_locked",
+                    "type": "number",
+                    "label": "Baseline Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_condition_rating",
+                    "type": "short_text",
+                    "label": "Original Condition Rating",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_condition_summary",
+                    "type": "long_text",
+                    "label": "Original Condition Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_photo_refs_json",
+                    "type": "long_text",
+                    "label": "Original Photo Refs Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_captured_by",
+                    "type": "short_text",
+                    "label": "Original Captured By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_captured_at",
+                    "type": "short_text",
+                    "label": "Original Captured At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_report_sha256",
+                    "type": "short_text",
+                    "label": "Original Report Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_status",
+                    "type": "short_text",
+                    "label": "Offer Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_by",
+                    "type": "short_text",
+                    "label": "Accepted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_at",
+                    "type": "short_text",
+                    "label": "Accepted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_raised_by",
+                    "type": "short_text",
+                    "label": "Dispute Raised By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_raised_at",
+                    "type": "short_text",
+                    "label": "Dispute Raised At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_reason",
+                    "type": "long_text",
+                    "label": "Dispute Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_evidence_refs_json",
+                    "type": "long_text",
+                    "label": "Dispute Evidence Refs Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_resolution_rating",
+                    "type": "short_text",
+                    "label": "Dispute Resolution Rating",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_resolution_summary",
+                    "type": "long_text",
+                    "label": "Dispute Resolution Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_resolution_photo_refs_json",
+                    "type": "long_text",
+                    "label": "Dispute Resolution Photo Refs Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_resolved_by",
+                    "type": "short_text",
+                    "label": "Dispute Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_resolved_at",
+                    "type": "short_text",
+                    "label": "Dispute Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_ref_code",
+                    "type": "short_text",
+                    "label": "Baseline Ref Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:zones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:zones",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "zone_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inventory-items",
+            "title": "Inventory Items",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inventory_items\" in Office Cleaning Contract Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inventory Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-365-office-cleaning-contract-changeovers-app",
+                    "table": "inventory_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "item_code": "item_code",
+                        "site_id": "site_id",
+                        "zone_id": "zone_id",
+                        "item_category": "item_category",
+                        "item_name": "item_name",
+                        "unit_label": "unit_label",
+                        "expected_qty": "expected_qty",
+                        "counted_qty": "counted_qty",
+                        "variance_qty": "variance_qty",
+                        "unit_value_cents": "unit_value_cents",
+                        "total_value_cents": "total_value_cents",
+                        "custody_status": "custody_status",
+                        "counted_by": "counted_by",
+                        "counted_at": "counted_at",
+                        "verified_by": "verified_by",
+                        "verified_at": "verified_at",
+                        "notes": "notes",
+                        "custody_seal_ref": "custody_seal_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Office Cleaning Contract Changeovers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0d4a5a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inventory Items",
+                    "description": "Read-only reporting view bound to SQLite table \"inventory_items\" in Office Cleaning Contract Changeovers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_code",
+                    "type": "short_text",
+                    "label": "Item Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "zone_id",
+                    "type": "linked_record",
+                    "label": "Zone",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:zones",
+                        "displayFieldIds": [
+                            "business_code",
+                            "zone_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_category",
+                    "type": "short_text",
+                    "label": "Item Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_qty",
+                    "type": "number",
+                    "label": "Expected Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_qty",
+                    "type": "number",
+                    "label": "Counted Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_qty",
+                    "type": "number",
+                    "label": "Variance Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_value_cents",
+                    "type": "number",
+                    "label": "Unit Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_value_cents",
+                    "type": "number",
+                    "label": "Total Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "custody_status",
+                    "type": "short_text",
+                    "label": "Custody Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_by",
+                    "type": "short_text",
+                    "label": "Counted By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_at",
+                    "type": "short_text",
+                    "label": "Counted At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_at",
+                    "type": "short_text",
+                    "label": "Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "custody_seal_ref",
+                    "type": "short_text",
+                    "label": "Custody Seal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inventory Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inventory-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inventory Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inventory-items",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "item_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "changeover-exceptions",
+            "title": "Changeover Exceptions",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"changeover_exceptions\" in Office Cleaning Contract Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Changeover Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-365-office-cleaning-contract-changeovers-app",
+                    "table": "changeover_exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exception_code": "exception_code",
+                        "site_id": "site_id",
+                        "zone_id": "zone_id",
+                        "inventory_item_id": "inventory_item_id",
+                        "exception_type": "exception_type",
+                        "responsible_party": "responsible_party",
+                        "severity": "severity",
+                        "title": "title",
+                        "description": "description",
+                        "photo_refs_json": "photo_refs_json",
+                        "estimated_remediation_cents": "estimated_remediation_cents",
+                        "due_date": "due_date",
+                        "reported_at": "reported_at",
+                        "status": "status",
+                        "blocks_go_live": "blocks_go_live",
+                        "resolution_notes": "resolution_notes",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "notes": "notes",
+                        "resolution_evidence_ref": "resolution_evidence_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Office Cleaning Contract Changeovers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0d4a5a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Changeover Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"changeover_exceptions\" in Office Cleaning Contract Changeovers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "zone_id",
+                    "type": "linked_record",
+                    "label": "Zone",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:zones",
+                        "displayFieldIds": [
+                            "business_code",
+                            "zone_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "inventory_item_id",
+                    "type": "linked_record",
+                    "label": "Inventory Item",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:inventory-items",
+                        "displayFieldIds": [
+                            "business_code",
+                            "item_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responsible_party",
+                    "type": "short_text",
+                    "label": "Responsible Party",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_refs_json",
+                    "type": "long_text",
+                    "label": "Photo Refs Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_remediation_cents",
+                    "type": "number",
+                    "label": "Estimated Remediation (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_at",
+                    "type": "short_text",
+                    "label": "Reported At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocks_go_live",
+                    "type": "number",
+                    "label": "Blocks Go Live",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_evidence_ref",
+                    "type": "long_text",
+                    "label": "Resolution Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Changeover Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:changeover-exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Changeover Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:changeover-exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Changeover Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:changeover-exceptions",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handover-packs",
+            "title": "Handover Packs",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handover_packs\" in Office Cleaning Contract Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handover Packs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-365-office-cleaning-contract-changeovers-app",
+                    "table": "handover_packs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "handover_code": "handover_code",
+                        "site_id": "site_id",
+                        "outgoing_party_id": "outgoing_party_id",
+                        "incoming_party_id": "incoming_party_id",
+                        "handover_date": "handover_date",
+                        "as_of_date": "as_of_date",
+                        "status": "status",
+                        "zones_offered_count": "zones_offered_count",
+                        "zones_accepted_count": "zones_accepted_count",
+                        "zones_disputed_count": "zones_disputed_count",
+                        "zones_untouched_count": "zones_untouched_count",
+                        "zones_open_count": "zones_open_count",
+                        "open_exceptions_count": "open_exceptions_count",
+                        "critical_blockers_count": "critical_blockers_count",
+                        "unreturned_custody_count": "unreturned_custody_count",
+                        "inventory_value_cents": "inventory_value_cents",
+                        "outgoing_ack_version": "outgoing_ack_version",
+                        "incoming_ack_version": "incoming_ack_version",
+                        "fm_ack_version": "fm_ack_version",
+                        "currency_code": "currency_code",
+                        "signed_off_by": "signed_off_by",
+                        "signed_off_at": "signed_off_at",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "summary_notes": "summary_notes",
+                        "pack_digest_note": "pack_digest_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Office Cleaning Contract Changeovers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0d4a5a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handover Packs",
+                    "description": "Read-only reporting view bound to SQLite table \"handover_packs\" in Office Cleaning Contract Changeovers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_code",
+                    "type": "short_text",
+                    "label": "Handover Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outgoing_party_id",
+                    "type": "number",
+                    "label": "Outgoing Party",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_party_id",
+                    "type": "number",
+                    "label": "Incoming Party",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_date",
+                    "type": "date",
+                    "label": "Handover Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "as_of_date",
+                    "type": "date",
+                    "label": "As Of Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_offered_count",
+                    "type": "number",
+                    "label": "Zones Offered Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_accepted_count",
+                    "type": "number",
+                    "label": "Zones Accepted Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_disputed_count",
+                    "type": "number",
+                    "label": "Zones Disputed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_untouched_count",
+                    "type": "number",
+                    "label": "Zones Untouched Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_open_count",
+                    "type": "number",
+                    "label": "Zones Open Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exceptions_count",
+                    "type": "number",
+                    "label": "Open Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "critical_blockers_count",
+                    "type": "number",
+                    "label": "Critical Blockers Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unreturned_custody_count",
+                    "type": "number",
+                    "label": "Unreturned Custody Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inventory_value_cents",
+                    "type": "number",
+                    "label": "Inventory Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_ack_version",
+                    "type": "number",
+                    "label": "Outgoing Ack Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_ack_version",
+                    "type": "number",
+                    "label": "Incoming Ack Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fm_ack_version",
+                    "type": "number",
+                    "label": "Fm Ack Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_by",
+                    "type": "short_text",
+                    "label": "Signed Off By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_at",
+                    "type": "short_text",
+                    "label": "Signed Off At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_notes",
+                    "type": "long_text",
+                    "label": "Summary Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_digest_note",
+                    "type": "short_text",
+                    "label": "Pack Digest Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handover Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handover-packs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Handover Packs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handover-packs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handover Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handover-packs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "party-acknowledgements",
+            "title": "Party Acknowledgements",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"party_acknowledgements\" in Office Cleaning Contract Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Party Acknowledgements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-365-office-cleaning-contract-changeovers-app",
+                    "table": "party_acknowledgements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "ack_code": "ack_code",
+                        "handover_pack_id": "handover_pack_id",
+                        "site_id": "site_id",
+                        "party_id": "party_id",
+                        "party_role": "party_role",
+                        "ack_version": "ack_version",
+                        "acknowledgement_type": "acknowledgement_type",
+                        "signed_by_name": "signed_by_name",
+                        "signed_by_user_id": "signed_by_user_id",
+                        "signed_at": "signed_at",
+                        "zones_offered_at_ack": "zones_offered_at_ack",
+                        "zones_accepted_at_ack": "zones_accepted_at_ack",
+                        "zones_disputed_at_ack": "zones_disputed_at_ack",
+                        "zones_untouched_at_ack": "zones_untouched_at_ack",
+                        "zones_open_at_ack": "zones_open_at_ack",
+                        "statement": "statement",
+                        "frozen_payload_json": "frozen_payload_json",
+                        "frozen_sha256": "frozen_sha256"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Office Cleaning Contract Changeovers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0d4a5a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Party Acknowledgements",
+                    "description": "Read-only reporting view bound to SQLite table \"party_acknowledgements\" in Office Cleaning Contract Changeovers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_code",
+                    "type": "short_text",
+                    "label": "Ack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_pack_id",
+                    "type": "linked_record",
+                    "label": "Handover Pack",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:handover-packs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "party_id",
+                    "type": "linked_record",
+                    "label": "Party",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:parties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "party_role",
+                    "type": "short_text",
+                    "label": "Party Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_version",
+                    "type": "number",
+                    "label": "Ack Version",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledgement_type",
+                    "type": "short_text",
+                    "label": "Acknowledgement Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_name",
+                    "type": "short_text",
+                    "label": "Signed By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_user_id",
+                    "type": "short_text",
+                    "label": "Signed By User",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_at",
+                    "type": "short_text",
+                    "label": "Signed At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_offered_at_ack",
+                    "type": "number",
+                    "label": "Zones Offered At Ack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_accepted_at_ack",
+                    "type": "number",
+                    "label": "Zones Accepted At Ack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_disputed_at_ack",
+                    "type": "number",
+                    "label": "Zones Disputed At Ack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_untouched_at_ack",
+                    "type": "number",
+                    "label": "Zones Untouched At Ack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_open_at_ack",
+                    "type": "number",
+                    "label": "Zones Open At Ack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement",
+                    "type": "short_text",
+                    "label": "Statement",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_payload_json",
+                    "type": "long_text",
+                    "label": "Frozen Payload Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_sha256",
+                    "type": "short_text",
+                    "label": "Frozen Sha256",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Party Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:party-acknowledgements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Party Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:party-acknowledgements",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "ack_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-365-office-cleaning-contract-changeovers-app",
+            "name": "Office Cleaning Contract Changeovers",
+            "description": "Manage commercial office cleaning contract changeovers between outgoing and incoming service providers. Lock immutable baseline condition reports with photographic references, count customer-owned supplies and key custody items, track outstanding tasks and go-live blockers, and freeze versioned acknowledgements for each party.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0d4a5a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-365-office-cleaning-contract-changeovers-forms",
+            "name": "Office Cleaning Contract Changeovers Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Office Cleaning Contract Changeovers's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-365-office-cleaning-contract-changeovers-app",
+                "linkedSoftnAppId": "@packApp:fl-365-office-cleaning-contract-changeovers-app"
+            },
+            "theme": {
+                "primaryColor": "#0d4a5a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "sites",
+                    "displayName": "Sites",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "parties",
+                    "displayName": "Parties",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "zones",
+                    "displayName": "Zones",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inventory-items",
+                    "displayName": "Inventory Items",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "changeover-exceptions",
+                    "displayName": "Changeover Exceptions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handover-packs",
+                    "displayName": "Handover Packs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "party-acknowledgements",
+                    "displayName": "Party Acknowledgements",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_sites",
+                    "kind": "chart",
+                    "name": "Total Sites",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_sites",
+                    "kind": "chart",
+                    "name": "Sites by Status",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_parties",
+                    "kind": "chart",
+                    "name": "Total Parties",
+                    "spec": {
+                        "formId": "@pack:parties",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_parties",
+                    "kind": "chart",
+                    "name": "Parties by Status",
+                    "spec": {
+                        "formId": "@pack:parties",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_zones",
+                    "kind": "chart",
+                    "name": "Total Zones",
+                    "spec": {
+                        "formId": "@pack:zones",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_inventory_items",
+                    "kind": "chart",
+                    "name": "Total Inventory Items",
+                    "spec": {
+                        "formId": "@pack:inventory-items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Parties",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:parties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Parties by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:parties",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Zones",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:zones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Inventory Items",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:inventory-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "parties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "zones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "zones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inventory-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inventory-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "changeover-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "changeover-exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handover-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handover-packs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "party-acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "party-acknowledgements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "zones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "zones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inventory-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inventory-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "changeover-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "changeover-exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handover-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handover-packs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "party-acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "party-acknowledgements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

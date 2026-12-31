@@ -1,0 +1,2549 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-228-interior-furniture-procurement",
+    "name": "FL-228 · Interior Design Furniture & Finish Procurement (SoftN + Reports)",
+    "description": "Interior design FF&E specification, room budget control, finish swatch option proposals, client budget approvals, supplier purchase orders, partial delivery receipt tracking with an automatic supplier follow-up list for remaining undelivered units, manual client FF&E invoicing, and formula-safe pure-PHP CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-228",
+      "FL-228",
+      "interior designer",
+      "FF&E",
+      "furniture procurement",
+      "room schedule",
+      "partial delivery",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "suppliers",
+      "title": "Suppliers",
+      "icon": "Sofa",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"suppliers\" in FL-228 · Interior Design Furniture & Finish Procurement.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Suppliers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-228-interior-furniture-procurement-app",
+          "table": "suppliers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "supplier_code": "supplier_code",
+            "name": "name",
+            "category": "category",
+            "account_contact": "account_contact",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "trade_account_no": "trade_account_no",
+            "trade_discount_bps": "trade_discount_bps",
+            "default_lead_time_weeks": "default_lead_time_weeks",
+            "website_url": "website_url",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "previous_status": "previous_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-228 · Interior Design Furniture & Finish Procurement application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Suppliers",
+          "description": "Read-only reporting view bound to SQLite table \"suppliers\" in FL-228 · Interior Design Furniture & Finish Procurement. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_code",
+          "type": "short_text",
+          "label": "Supplier Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "account_contact",
+          "type": "short_text",
+          "label": "Account Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trade_account_no",
+          "type": "short_text",
+          "label": "Trade Account No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trade_discount_bps",
+          "type": "number",
+          "label": "Trade Discount Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_lead_time_weeks",
+          "type": "number",
+          "label": "Default Lead Time Weeks",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "website_url",
+          "type": "url",
+          "label": "Website URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_status",
+          "type": "short_text",
+          "label": "Previous Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Suppliers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:suppliers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Suppliers by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:suppliers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Suppliers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:suppliers",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rooms",
+      "title": "Rooms",
+      "icon": "Sofa",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-228 · Interior Design Furniture & Finish Procurement.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rooms",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-228-interior-furniture-procurement-app",
+          "table": "rooms",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "room_code": "room_code",
+            "project_name": "project_name",
+            "room_name": "room_name",
+            "level_zone": "level_zone",
+            "client_name": "client_name",
+            "client_email": "client_email",
+            "owner_user_id": "owner_user_id",
+            "budget_cents": "budget_cents",
+            "target_install_date": "target_install_date",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "previous_status": "previous_status",
+            "cancel_reason": "cancel_reason",
+            "site_access_notes": "site_access_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-228 · Interior Design Furniture & Finish Procurement application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rooms",
+          "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-228 · Interior Design Furniture & Finish Procurement. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_code",
+          "type": "short_text",
+          "label": "Room Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "project_name",
+          "type": "short_text",
+          "label": "Project Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_name",
+          "type": "short_text",
+          "label": "Room Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "level_zone",
+          "type": "short_text",
+          "label": "Level Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_name",
+          "type": "short_text",
+          "label": "Client Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_email",
+          "type": "email",
+          "label": "Client Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "budget_cents",
+          "type": "number",
+          "label": "Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_install_date",
+          "type": "date",
+          "label": "Target Install Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_status",
+          "type": "short_text",
+          "label": "Previous Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_access_notes",
+          "type": "long_text",
+          "label": "Site Access Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rooms",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rooms",
+                "titleField": "room_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "products",
+      "title": "Products",
+      "icon": "Sofa",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in FL-228 · Interior Design Furniture & Finish Procurement.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Products",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-228-interior-furniture-procurement-app",
+          "table": "products",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "product_code": "product_code",
+            "room_id": "room_id",
+            "owner_user_id": "owner_user_id",
+            "item_name": "item_name",
+            "category": "category",
+            "required_qty": "required_qty",
+            "unit_label": "unit_label",
+            "dimensions_mm": "dimensions_mm",
+            "location_note": "location_note",
+            "target_budget_cents": "target_budget_cents",
+            "accepted_option_id": "accepted_option_id",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "previous_status": "previous_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-228 · Interior Design Furniture & Finish Procurement application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Products",
+          "description": "Read-only reporting view bound to SQLite table \"products\" in FL-228 · Interior Design Furniture & Finish Procurement. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "product_code",
+          "type": "short_text",
+          "label": "Product Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_name",
+          "type": "short_text",
+          "label": "Item Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "required_qty",
+          "type": "number",
+          "label": "Required Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dimensions_mm",
+          "type": "short_text",
+          "label": "Dimensions Mm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_note",
+          "type": "short_text",
+          "label": "Location Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_budget_cents",
+          "type": "number",
+          "label": "Target Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_option_id",
+          "type": "short_text",
+          "label": "Accepted Option",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_status",
+          "type": "short_text",
+          "label": "Previous Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Products",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Products by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Products",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:products",
+                "titleField": "product_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "options",
+      "title": "Options",
+      "icon": "Sofa",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"options\" in FL-228 · Interior Design Furniture & Finish Procurement.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Options",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-228-interior-furniture-procurement-app",
+          "table": "options",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "option_code": "option_code",
+            "product_id": "product_id",
+            "room_id": "room_id",
+            "supplier_id": "supplier_id",
+            "owner_user_id": "owner_user_id",
+            "option_label": "option_label",
+            "sku_model": "sku_model",
+            "finish_swatch": "finish_swatch",
+            "swatch_hex": "swatch_hex",
+            "swatch_url": "swatch_url",
+            "lead_time_weeks": "lead_time_weeks",
+            "trade_unit_cost_cents": "trade_unit_cost_cents",
+            "client_unit_price_cents": "client_unit_price_cents",
+            "trade_line_total_cents": "trade_line_total_cents",
+            "client_line_total_cents": "client_line_total_cents",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-228 · Interior Design Furniture & Finish Procurement application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Options",
+          "description": "Read-only reporting view bound to SQLite table \"options\" in FL-228 · Interior Design Furniture & Finish Procurement. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "option_code",
+          "type": "short_text",
+          "label": "Option Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "product_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "supplier_id",
+          "type": "linked_record",
+          "label": "Supplier",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:suppliers",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "option_label",
+          "type": "short_text",
+          "label": "Option Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sku_model",
+          "type": "short_text",
+          "label": "SKU Model",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finish_swatch",
+          "type": "short_text",
+          "label": "Finish Swatch",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swatch_hex",
+          "type": "short_text",
+          "label": "Swatch Hex",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swatch_url",
+          "type": "url",
+          "label": "Swatch URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lead_time_weeks",
+          "type": "number",
+          "label": "Lead Time Weeks",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trade_unit_cost_cents",
+          "type": "number",
+          "label": "Trade Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_unit_price_cents",
+          "type": "number",
+          "label": "Client Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trade_line_total_cents",
+          "type": "number",
+          "label": "Trade Line Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_line_total_cents",
+          "type": "number",
+          "label": "Client Line Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Options",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Options by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Options",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:options",
+                "titleField": "option_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "approvals",
+      "title": "Approvals",
+      "icon": "Sofa",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-228 · Interior Design Furniture & Finish Procurement.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Approvals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-228-interior-furniture-procurement-app",
+          "table": "approvals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "approval_code": "approval_code",
+            "option_id": "option_id",
+            "product_id": "product_id",
+            "room_id": "room_id",
+            "owner_user_id": "owner_user_id",
+            "decision": "decision",
+            "approved_by": "approved_by",
+            "actor_role": "actor_role",
+            "client_notes": "client_notes",
+            "approved_client_total_cents": "approved_client_total_cents",
+            "room_budget_snapshot_cents": "room_budget_snapshot_cents",
+            "room_committed_after_cents": "room_committed_after_cents",
+            "is_internal": "is_internal",
+            "decided_at": "decided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-228 · Interior Design Furniture & Finish Procurement application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Approvals",
+          "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-228 · Interior Design Furniture & Finish Procurement. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approval_code",
+          "type": "short_text",
+          "label": "Approval Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "option_id",
+          "type": "linked_record",
+          "label": "Option",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:options",
+            "displayFieldIds": [
+              "option_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "product_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision",
+          "type": "short_text",
+          "label": "Decision",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actor_role",
+          "type": "short_text",
+          "label": "Actor Role",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_notes",
+          "type": "long_text",
+          "label": "Client Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_client_total_cents",
+          "type": "number",
+          "label": "Approved Client Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_budget_snapshot_cents",
+          "type": "number",
+          "label": "Room Budget Snapshot (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_committed_after_cents",
+          "type": "number",
+          "label": "Room Committed After (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Approvals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:approvals",
+                "titleField": "approval_code",
+                "limit": 10,
+                "subtitleField": "decision"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "orders",
+      "title": "Orders",
+      "icon": "Sofa",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-228 · Interior Design Furniture & Finish Procurement.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Orders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-228-interior-furniture-procurement-app",
+          "table": "orders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_code": "order_code",
+            "product_id": "product_id",
+            "room_id": "room_id",
+            "option_id": "option_id",
+            "approval_id": "approval_id",
+            "supplier_id": "supplier_id",
+            "owner_user_id": "owner_user_id",
+            "ordered_qty": "ordered_qty",
+            "received_qty": "received_qty",
+            "remaining_qty": "remaining_qty",
+            "follow_up_required": "follow_up_required",
+            "trade_total_cents": "trade_total_cents",
+            "client_total_cents": "client_total_cents",
+            "order_date": "order_date",
+            "expected_delivery_date": "expected_delivery_date",
+            "follow_up_eta": "follow_up_eta",
+            "install_date": "install_date",
+            "installed_at": "installed_at",
+            "supplier_ref": "supplier_ref",
+            "follow_up_notes": "follow_up_notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "previous_status": "previous_status",
+            "cancel_reason": "cancel_reason",
+            "warehouse_bay": "warehouse_bay"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-228 · Interior Design Furniture & Finish Procurement application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Orders",
+          "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-228 · Interior Design Furniture & Finish Procurement. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_code",
+          "type": "short_text",
+          "label": "Order Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "product_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "option_id",
+          "type": "linked_record",
+          "label": "Option",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:options",
+            "displayFieldIds": [
+              "option_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "approval_id",
+          "type": "linked_record",
+          "label": "Approval",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:approvals",
+            "displayFieldIds": [
+              "approval_code",
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "supplier_id",
+          "type": "linked_record",
+          "label": "Supplier",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:suppliers",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ordered_qty",
+          "type": "number",
+          "label": "Ordered Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "received_qty",
+          "type": "number",
+          "label": "Received Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "remaining_qty",
+          "type": "number",
+          "label": "Remaining Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_required",
+          "type": "number",
+          "label": "Follow Up Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trade_total_cents",
+          "type": "number",
+          "label": "Trade Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_total_cents",
+          "type": "number",
+          "label": "Client Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_date",
+          "type": "date",
+          "label": "Order Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expected_delivery_date",
+          "type": "date",
+          "label": "Expected Delivery Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_eta",
+          "type": "short_text",
+          "label": "Follow Up Eta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "install_date",
+          "type": "date",
+          "label": "Install Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "installed_at",
+          "type": "short_text",
+          "label": "Installed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_ref",
+          "type": "short_text",
+          "label": "Supplier Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_notes",
+          "type": "long_text",
+          "label": "Follow Up Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_status",
+          "type": "short_text",
+          "label": "Previous Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "warehouse_bay",
+          "type": "short_text",
+          "label": "Warehouse Bay",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Orders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Orders by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Orders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:orders",
+                "titleField": "order_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "receipts",
+      "title": "Receipts",
+      "icon": "Sofa",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-228 · Interior Design Furniture & Finish Procurement.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Receipts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-228-interior-furniture-procurement-app",
+          "table": "receipts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "receipt_code": "receipt_code",
+            "order_id": "order_id",
+            "product_id": "product_id",
+            "room_id": "room_id",
+            "supplier_id": "supplier_id",
+            "owner_user_id": "owner_user_id",
+            "received_qty": "received_qty",
+            "remaining_after_qty": "remaining_after_qty",
+            "delivery_date": "delivery_date",
+            "docket_ref": "docket_ref",
+            "carrier_name": "carrier_name",
+            "received_by": "received_by",
+            "condition_status": "condition_status",
+            "follow_up_eta": "follow_up_eta",
+            "proof_url": "proof_url",
+            "notes": "notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-228 · Interior Design Furniture & Finish Procurement application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Receipts",
+          "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-228 · Interior Design Furniture & Finish Procurement. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_code",
+          "type": "short_text",
+          "label": "Receipt Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "product_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "supplier_id",
+          "type": "linked_record",
+          "label": "Supplier",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:suppliers",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_qty",
+          "type": "number",
+          "label": "Received Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "remaining_after_qty",
+          "type": "number",
+          "label": "Remaining After Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "delivery_date",
+          "type": "date",
+          "label": "Delivery Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "docket_ref",
+          "type": "short_text",
+          "label": "Docket Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "carrier_name",
+          "type": "short_text",
+          "label": "Carrier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_by",
+          "type": "short_text",
+          "label": "Received By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_status",
+          "type": "short_text",
+          "label": "Condition Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_eta",
+          "type": "short_text",
+          "label": "Follow Up Eta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proof_url",
+          "type": "url",
+          "label": "Proof URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Receipts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Receipts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Receipts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:receipts",
+                "titleField": "receipt_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "client-invoices",
+      "title": "Client Invoices",
+      "icon": "Sofa",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"client_invoices\" in FL-228 · Interior Design Furniture & Finish Procurement.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Client Invoices",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-228-interior-furniture-procurement-app",
+          "table": "client_invoices",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "invoice_code": "invoice_code",
+            "room_id": "room_id",
+            "owner_user_id": "owner_user_id",
+            "invoice_type": "invoice_type",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "paid_cents": "paid_cents",
+            "status": "status",
+            "due_date": "due_date",
+            "payment_method": "payment_method",
+            "paid_date": "paid_date",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-228 · Interior Design Furniture & Finish Procurement application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Client Invoices",
+          "description": "Read-only reporting view bound to SQLite table \"client_invoices\" in FL-228 · Interior Design Furniture & Finish Procurement. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_code",
+          "type": "short_text",
+          "label": "Invoice Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_type",
+          "type": "short_text",
+          "label": "Invoice Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Client Invoices",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:client-invoices",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Client Invoices by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:client-invoices",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Client Invoices",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:client-invoices",
+                "titleField": "invoice_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-228-interior-furniture-procurement-app",
+      "name": "FL-228 · Interior Design Furniture & Finish Procurement",
+      "description": "Interior design FF&E specification, room budget control, finish swatch option proposals, client budget approvals, supplier purchase orders, partial delivery receipt tracking with an automatic supplier follow-up list for remaining undelivered units, manual client FF&E invoicing, and formula-safe pure-PHP CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-228-interior-furniture-procurement-forms",
+      "name": "FL-228 · Interior Design Furniture & Finish Procurement Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-228 · Interior Design Furniture & Finish Procurement's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-228-interior-furniture-procurement-app",
+        "linkedSoftnAppId": "@packApp:fl-228-interior-furniture-procurement-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "suppliers",
+          "displayName": "Suppliers",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rooms",
+          "displayName": "Rooms",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "products",
+          "displayName": "Products",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "options",
+          "displayName": "Options",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "approvals",
+          "displayName": "Approvals",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "orders",
+          "displayName": "Orders",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "receipts",
+          "displayName": "Receipts",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "client-invoices",
+          "displayName": "Client Invoices",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_suppliers",
+          "kind": "chart",
+          "name": "Total Suppliers",
+          "spec": {
+            "formId": "@pack:suppliers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_suppliers",
+          "kind": "chart",
+          "name": "Suppliers by Category",
+          "spec": {
+            "formId": "@pack:suppliers",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_rooms",
+          "kind": "chart",
+          "name": "Total Rooms",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_rooms",
+          "kind": "chart",
+          "name": "Rooms by Status",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_products",
+          "kind": "chart",
+          "name": "Total Products",
+          "spec": {
+            "formId": "@pack:products",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_options",
+          "kind": "chart",
+          "name": "Total Options",
+          "spec": {
+            "formId": "@pack:options",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Suppliers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:suppliers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Suppliers by Category",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:suppliers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Products",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Options",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "suppliers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "suppliers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "client-invoices",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "client-invoices",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "suppliers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "suppliers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "client-invoices",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "client-invoices",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

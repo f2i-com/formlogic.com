@@ -1,0 +1,66 @@
+{
+    "id": "fl-397-marine-canvas-measurement-refit-jobs",
+    "slug": "fl-397-marine-canvas-measurement-refit-jobs",
+    "catalogueId": "FL-397",
+    "name": "Marine Canvas Measurement & Refit Jobs",
+    "shortName": "Marine Canvas Measurement & Refit Jobs",
+    "description": "Record boat canopy sections, inter-panel joins, fastener locations, and template versions against one vessel; flag affected panels and adjoining joins on revision while retaining untouched outer panels, bundle materials by panel, and seal dockside refit checklists.",
+    "icon": "Anchor",
+    "category": "Marine operations",
+    "tags": [
+        "fl-397",
+        "marine-canvas",
+        "boat-canopy",
+        "upholstery",
+        "template-versions",
+        "panel-joins",
+        "dockside-refit"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-397-marine-canvas-measurement-refit-jobs.softn",
+    "softnArchiveSha256": "b7901e9d5377cc32c81faa0569344a7297dcf01f8b4ae57541ab820a9b6ae6aa",
+    "softnPackAppId": "fl-397-marine-canvas-measurement-refit-jobs-app",
+    "formsPackAppId": "fl-397-marine-canvas-measurement-refit-jobs-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "vessels": 2,
+            "panels": 7,
+            "templates": 6,
+            "fitting_points": 8,
+            "revisions": 1,
+            "refits": 2
+        }
+    },
+    "tables": [
+        "vessels",
+        "panels",
+        "templates",
+        "fitting_points",
+        "revisions",
+        "refits"
+    ],
+    "writableTables": [
+        "vessels"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

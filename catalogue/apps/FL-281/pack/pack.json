@@ -1,0 +1,61 @@
+{
+    "id": "fl-281-vending-machine-refill-cash-reconciliation",
+    "slug": "fl-281-vending-machine-refill-cash-reconciliation",
+    "catalogueId": "FL-281",
+    "name": "Vending Machine Refill & Cash Reconciliation",
+    "shortName": "Vending Machine Refill & Cash Reconciliation",
+    "description": "Manage vending machine slot maps, route refill totes by product code, counter history, spoilage counts, and sealed cash bag reconciliation.",
+    "icon": "Layers",
+    "category": "Independent businesses",
+    "tags": [
+        "fl-281",
+        "vending",
+        "route-ops",
+        "cash-reconciliation",
+        "inventory",
+        "spoilage",
+        "refill-totes"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-281-vending-machine-refill-cash-reconciliation.softn",
+    "softnArchiveSha256": "27017c8c216e5f6823125b32a400de27b4708cefa4671cecc5c31594af6a8c57",
+    "softnPackAppId": "fl-281-vending-machine-refill-cash-reconciliation-app",
+    "formsPackAppId": "fl-281-vending-machine-refill-cash-reconciliation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "expectedRows": {
+            "machines": 3,
+            "slots": 8,
+            "visits": 3,
+            "fills": 6,
+            "meters": 3,
+            "cash_bags": 3
+        }
+    },
+    "tables": [
+        "machines",
+        "slots",
+        "visits",
+        "fills",
+        "meters",
+        "cash_bags"
+    ],
+    "writableTables": [
+        "machines"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

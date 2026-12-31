@@ -1,0 +1,43 @@
+{
+  "id": "fl-087-bookshop-special-orders",
+  "slug": "fl-087-bookshop-special-orders",
+  "catalogueId": "FL-087",
+  "name": "Independent Bookshop Special Orders",
+  "shortName": "Independent Bookshop Special Orders",
+  "description": "Booksellers take title requests by ISBN, combine demand into supplier orders, allocate partial deliveries strictly by request date, print counter hold slips, track uncollected copies, and move expired holds to the next reader in line.",
+  "icon": "BookOpen",
+  "category": "Retail & specialist shops",
+  "tags": [
+    "bookstore",
+    "customer holds",
+    "bookshop",
+    "special orders",
+    "isbn"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-087-bookshop-special-orders.softn",
+  "softnArchiveSha256": "7886a7f8f6a41bbb557ce54689a9710b0f110cf727ad2aadba883b97a8275692",
+  "softnPackAppId": "fl-087-bookshop-special-orders-app",
+  "formsPackAppId": "fl-087-bookshop-special-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "suppliers",
+    "readers",
+    "titles",
+    "purchase_lines",
+    "requests",
+    "arrivals",
+    "holds",
+    "collections",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

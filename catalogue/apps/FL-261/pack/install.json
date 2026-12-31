@@ -1,0 +1,2218 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-261-mine-fuel-tank-bowser-reconciliation",
+        "name": "Mine Fuel Tank & Bowser Reconciliation (SoftN + Forms)",
+        "description": "Balance opening dip, tanker deliveries, pump meters, equipment issues, and closing dip per shift. Trace shortfalls and meter-vs-ticket gaps to the exact shift and dispenser without altering original readings.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-261",
+            "fuel-reconciliation",
+            "mining",
+            "bulk-storage",
+            "bowser-meters"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "tanks",
+            "title": "Tanks",
+            "icon": "Fuel",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"tanks\" in Mine Fuel Tank & Bowser Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tanks",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-261-mine-fuel-tank-bowser-reconciliation-app",
+                    "table": "tanks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tank_code": "tank_code",
+                        "name": "name",
+                        "site_name": "site_name",
+                        "fuel_grade": "fuel_grade",
+                        "capacity_ml": "capacity_ml",
+                        "tolerance_ml": "tolerance_ml",
+                        "unit_cost_cents_per_l": "unit_cost_cents_per_l",
+                        "dispenser_count": "dispenser_count",
+                        "status": "status",
+                        "dip_chart_ref": "dip_chart_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tanks",
+                    "description": "Synced live to SQLite table \"tanks\" in Mine Fuel Tank & Bowser Reconciliation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_code",
+                    "type": "short_text",
+                    "label": "Tank Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fuel_grade",
+                    "type": "short_text",
+                    "label": "Fuel Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_ml",
+                    "type": "number",
+                    "label": "Capacity Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tolerance_ml",
+                    "type": "number",
+                    "label": "Tolerance Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents_per_l",
+                    "type": "number",
+                    "label": "Unit Cost (Cents) Per L",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispenser_count",
+                    "type": "number",
+                    "label": "Dispenser Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dip_chart_ref",
+                    "type": "short_text",
+                    "label": "Dip Chart Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tanks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tanks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Tanks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tanks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tanks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tanks",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shifts",
+            "title": "Shifts",
+            "icon": "Fuel",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shifts\" in Mine Fuel Tank & Bowser Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shifts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-261-mine-fuel-tank-bowser-reconciliation-app",
+                    "table": "shifts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tank_id": "tank_id",
+                        "shift_code": "shift_code",
+                        "shift_date": "shift_date",
+                        "shift_type": "shift_type",
+                        "external_shift_ref": "external_shift_ref",
+                        "operator_name": "operator_name",
+                        "opening_dip_ml": "opening_dip_ml",
+                        "deliveries_in_ml": "deliveries_in_ml",
+                        "meter_dispensed_ml": "meter_dispensed_ml",
+                        "issues_total_ml": "issues_total_ml",
+                        "expected_closing_ml": "expected_closing_ml",
+                        "closing_dip_ml": "closing_dip_ml",
+                        "dip_variance_ml": "dip_variance_ml",
+                        "meter_issue_gap_ml": "meter_issue_gap_ml",
+                        "variance_status": "variance_status",
+                        "status": "status",
+                        "signoff_decision": "signoff_decision",
+                        "signoff_reason": "signoff_reason",
+                        "signed_off_by": "signed_off_by",
+                        "signed_off_at": "signed_off_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Fuel Tank & Bowser Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shifts",
+                    "description": "Read-only reporting view bound to SQLite table \"shifts\" in Mine Fuel Tank & Bowser Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_code",
+                    "type": "short_text",
+                    "label": "Shift Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_type",
+                    "type": "short_text",
+                    "label": "Shift Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_shift_ref",
+                    "type": "short_text",
+                    "label": "External Shift Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_dip_ml",
+                    "type": "number",
+                    "label": "Opening Dip Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deliveries_in_ml",
+                    "type": "number",
+                    "label": "Deliveries In Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_dispensed_ml",
+                    "type": "number",
+                    "label": "Meter Dispensed Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issues_total_ml",
+                    "type": "number",
+                    "label": "Issues Total Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_closing_ml",
+                    "type": "number",
+                    "label": "Expected Closing Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_dip_ml",
+                    "type": "number",
+                    "label": "Closing Dip Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dip_variance_ml",
+                    "type": "number",
+                    "label": "Dip Variance Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_issue_gap_ml",
+                    "type": "number",
+                    "label": "Meter Issue Gap Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_status",
+                    "type": "short_text",
+                    "label": "Variance Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_decision",
+                    "type": "short_text",
+                    "label": "Signoff Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_reason",
+                    "type": "long_text",
+                    "label": "Signoff Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_by",
+                    "type": "short_text",
+                    "label": "Signed Off By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_at",
+                    "type": "short_text",
+                    "label": "Signed Off At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shifts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shifts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shifts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shifts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shifts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shifts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dips",
+            "title": "Dips",
+            "icon": "Fuel",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dips\" in Mine Fuel Tank & Bowser Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dips",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-261-mine-fuel-tank-bowser-reconciliation-app",
+                    "table": "dips",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tank_id": "tank_id",
+                        "shift_id": "shift_id",
+                        "dip_ref": "dip_ref",
+                        "dip_type": "dip_type",
+                        "reading_ml": "reading_ml",
+                        "dip_mm": "dip_mm",
+                        "temperature_c_tenths": "temperature_c_tenths",
+                        "recorded_at": "recorded_at",
+                        "recorded_by": "recorded_by",
+                        "evidence_ref": "evidence_ref",
+                        "notes": "notes",
+                        "is_current": "is_current",
+                        "superseded_by_dip_id": "superseded_by_dip_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Mine Fuel Tank & Bowser Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dips",
+                    "description": "Read-only reporting view bound to SQLite table \"dips\" in Mine Fuel Tank & Bowser Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dip_ref",
+                    "type": "short_text",
+                    "label": "Dip Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dip_type",
+                    "type": "short_text",
+                    "label": "Dip Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_ml",
+                    "type": "number",
+                    "label": "Reading Ml",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dip_mm",
+                    "type": "number",
+                    "label": "Dip Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temperature_c_tenths",
+                    "type": "number",
+                    "label": "Temperature C Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current",
+                    "type": "number",
+                    "label": "Is Current",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_dip_id",
+                    "type": "number",
+                    "label": "Superseded By Dip",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dips",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dips",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dips",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dips",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "dip_ref"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "deliveries",
+            "title": "Deliveries",
+            "icon": "Fuel",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"deliveries\" in Mine Fuel Tank & Bowser Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Deliveries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-261-mine-fuel-tank-bowser-reconciliation-app",
+                    "table": "deliveries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tank_id": "tank_id",
+                        "shift_id": "shift_id",
+                        "docket_number": "docket_number",
+                        "supplier_name": "supplier_name",
+                        "tanker_rego": "tanker_rego",
+                        "delivered_ml": "delivered_ml",
+                        "unit_cost_cents_per_l": "unit_cost_cents_per_l",
+                        "pre_dip_ml": "pre_dip_ml",
+                        "post_dip_ml": "post_dip_ml",
+                        "delivered_at": "delivered_at",
+                        "received_by": "received_by",
+                        "status": "status",
+                        "reversal_reason": "reversal_reason",
+                        "reversed_by": "reversed_by",
+                        "reversed_at": "reversed_at",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Fuel Tank & Bowser Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Deliveries",
+                    "description": "Read-only reporting view bound to SQLite table \"deliveries\" in Mine Fuel Tank & Bowser Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "docket_number",
+                    "type": "short_text",
+                    "label": "Docket Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tanker_rego",
+                    "type": "short_text",
+                    "label": "Tanker Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_ml",
+                    "type": "number",
+                    "label": "Delivered Ml",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents_per_l",
+                    "type": "number",
+                    "label": "Unit Cost (Cents) Per L",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_dip_ml",
+                    "type": "number",
+                    "label": "Pre Dip Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "post_dip_ml",
+                    "type": "number",
+                    "label": "Post Dip Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_at",
+                    "type": "short_text",
+                    "label": "Delivered At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_by",
+                    "type": "short_text",
+                    "label": "Received By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_by",
+                    "type": "short_text",
+                    "label": "Reversed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_at",
+                    "type": "short_text",
+                    "label": "Reversed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Deliveries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Deliveries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Deliveries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:deliveries",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "docket_number"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "meters",
+            "title": "Meters",
+            "icon": "Fuel",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"meters\" in Mine Fuel Tank & Bowser Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Meters",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-261-mine-fuel-tank-bowser-reconciliation-app",
+                    "table": "meters",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tank_id": "tank_id",
+                        "shift_id": "shift_id",
+                        "dispenser_code": "dispenser_code",
+                        "reading_ref": "reading_ref",
+                        "reading_type": "reading_type",
+                        "totaliser_ml": "totaliser_ml",
+                        "previous_totaliser_ml": "previous_totaliser_ml",
+                        "dispensed_delta_ml": "dispensed_delta_ml",
+                        "reset_from_final_ml": "reset_from_final_ml",
+                        "reset_baseline_ml": "reset_baseline_ml",
+                        "baseline_reason": "baseline_reason",
+                        "approved_by": "approved_by",
+                        "recorded_at": "recorded_at",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "calibration_cert_ref": "calibration_cert_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Mine Fuel Tank & Bowser Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Meters",
+                    "description": "Read-only reporting view bound to SQLite table \"meters\" in Mine Fuel Tank & Bowser Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispenser_code",
+                    "type": "short_text",
+                    "label": "Dispenser Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_ref",
+                    "type": "short_text",
+                    "label": "Reading Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_type",
+                    "type": "short_text",
+                    "label": "Reading Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "totaliser_ml",
+                    "type": "number",
+                    "label": "Totaliser Ml",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_totaliser_ml",
+                    "type": "number",
+                    "label": "Previous Totaliser Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispensed_delta_ml",
+                    "type": "number",
+                    "label": "Dispensed Delta Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reset_from_final_ml",
+                    "type": "number",
+                    "label": "Reset From Final Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reset_baseline_ml",
+                    "type": "number",
+                    "label": "Reset Baseline Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_reason",
+                    "type": "long_text",
+                    "label": "Baseline Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calibration_cert_ref",
+                    "type": "short_text",
+                    "label": "Calibration Cert Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Meters",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:meters",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Meters",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:meters",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "dispenser_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "issues",
+            "title": "Issues",
+            "icon": "Fuel",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in Mine Fuel Tank & Bowser Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Issues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-261-mine-fuel-tank-bowser-reconciliation-app",
+                    "table": "issues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tank_id": "tank_id",
+                        "shift_id": "shift_id",
+                        "dispenser_code": "dispenser_code",
+                        "issue_ref": "issue_ref",
+                        "equipment_code": "equipment_code",
+                        "external_fleet_ref": "external_fleet_ref",
+                        "operator_name": "operator_name",
+                        "issued_ml": "issued_ml",
+                        "machine_hours_tenths": "machine_hours_tenths",
+                        "issued_at": "issued_at",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Fuel Tank & Bowser Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Issues",
+                    "description": "Read-only reporting view bound to SQLite table \"issues\" in Mine Fuel Tank & Bowser Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispenser_code",
+                    "type": "short_text",
+                    "label": "Dispenser Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_ref",
+                    "type": "short_text",
+                    "label": "Issue Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_code",
+                    "type": "short_text",
+                    "label": "Equipment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_fleet_ref",
+                    "type": "short_text",
+                    "label": "External Fleet Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_ml",
+                    "type": "number",
+                    "label": "Issued Ml",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_hours_tenths",
+                    "type": "number",
+                    "label": "Machine Hours Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:issues",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "variances",
+            "title": "Variances",
+            "icon": "Fuel",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"variances\" in Mine Fuel Tank & Bowser Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Variances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-261-mine-fuel-tank-bowser-reconciliation-app",
+                    "table": "variances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tank_id": "tank_id",
+                        "shift_id": "shift_id",
+                        "variance_ref": "variance_ref",
+                        "dispenser_code": "dispenser_code",
+                        "variance_type": "variance_type",
+                        "expected_ml": "expected_ml",
+                        "actual_dip_ml": "actual_dip_ml",
+                        "variance_ml": "variance_ml",
+                        "meter_dispensed_ml": "meter_dispensed_ml",
+                        "issues_logged_ml": "issues_logged_ml",
+                        "meter_issue_gap_ml": "meter_issue_gap_ml",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "root_cause_code": "root_cause_code",
+                        "investigation_note": "investigation_note",
+                        "owner_name": "owner_name",
+                        "status": "status",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "escalated_at": "escalated_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Fuel Tank & Bowser Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Variances",
+                    "description": "Read-only reporting view bound to SQLite table \"variances\" in Mine Fuel Tank & Bowser Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "variance_ref",
+                    "type": "short_text",
+                    "label": "Variance Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispenser_code",
+                    "type": "short_text",
+                    "label": "Dispenser Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_type",
+                    "type": "short_text",
+                    "label": "Variance Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_ml",
+                    "type": "number",
+                    "label": "Expected Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_dip_ml",
+                    "type": "number",
+                    "label": "Actual Dip Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_ml",
+                    "type": "number",
+                    "label": "Variance Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_dispensed_ml",
+                    "type": "number",
+                    "label": "Meter Dispensed Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issues_logged_ml",
+                    "type": "number",
+                    "label": "Issues Logged Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_issue_gap_ml",
+                    "type": "number",
+                    "label": "Meter Issue Gap Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "root_cause_code",
+                    "type": "short_text",
+                    "label": "Root Cause Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "investigation_note",
+                    "type": "short_text",
+                    "label": "Investigation Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalated_at",
+                    "type": "short_text",
+                    "label": "Escalated At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Variances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Variances by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Variances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:variances",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-261-mine-fuel-tank-bowser-reconciliation-app",
+            "name": "Mine Fuel Tank & Bowser Reconciliation",
+            "description": "Balance opening dip, tanker deliveries, pump meters, equipment issues, and closing dip per shift. Trace shortfalls and meter-vs-ticket gaps to the exact shift and dispenser without altering original readings.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-261-mine-fuel-tank-bowser-reconciliation-forms",
+            "name": "Mine Fuel Tank & Bowser Reconciliation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Mine Fuel Tank & Bowser Reconciliation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-261-mine-fuel-tank-bowser-reconciliation-app",
+                "linkedSoftnAppId": "@packApp:fl-261-mine-fuel-tank-bowser-reconciliation-app"
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "tanks",
+                    "displayName": "Tanks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shifts",
+                    "displayName": "Shifts",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dips",
+                    "displayName": "Dips",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "deliveries",
+                    "displayName": "Deliveries",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "meters",
+                    "displayName": "Meters",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "issues",
+                    "displayName": "Issues",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "variances",
+                    "displayName": "Variances",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_tanks",
+                    "kind": "chart",
+                    "name": "Total Tanks",
+                    "spec": {
+                        "formId": "@pack:tanks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_tanks",
+                    "kind": "chart",
+                    "name": "Tanks by Status",
+                    "spec": {
+                        "formId": "@pack:tanks",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_shifts",
+                    "kind": "chart",
+                    "name": "Total Shifts",
+                    "spec": {
+                        "formId": "@pack:shifts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_shifts",
+                    "kind": "chart",
+                    "name": "Shifts by Status",
+                    "spec": {
+                        "formId": "@pack:shifts",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_dips",
+                    "kind": "chart",
+                    "name": "Total Dips",
+                    "spec": {
+                        "formId": "@pack:dips",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_deliveries",
+                    "kind": "chart",
+                    "name": "Total Deliveries",
+                    "spec": {
+                        "formId": "@pack:deliveries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Tanks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tanks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Tanks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:tanks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Shifts",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shifts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Shifts by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:shifts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Dips",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:dips",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Deliveries",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "shifts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shifts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dips",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dips",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "meters",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "meters",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shifts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shifts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dips",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dips",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "meters",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "meters",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

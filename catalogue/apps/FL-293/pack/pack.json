@@ -1,0 +1,65 @@
+{
+    "id": "fl-293-cloud-cost-allocation-by-client",
+    "slug": "fl-293-cloud-cost-allocation-by-client",
+    "catalogueId": "FL-293",
+    "name": "Cloud Cost Allocation",
+    "shortName": "Cloud Cost Allocation",
+    "description": "Import monthly cloud and hosting usage, assign direct client resources, split shared hosting by dated weights with exact penny-conserving stable tie-breaks, surface unmapped usage exceptions, and explain every client subtotal.",
+    "icon": "Cloud",
+    "category": "Technology and agencies",
+    "tags": [
+        "fl-293",
+        "cloud-costs",
+        "cost-allocation",
+        "hosting",
+        "shared-infrastructure",
+        "finops"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-293-cloud-cost-allocation-by-client.softn",
+    "softnArchiveSha256": "d2d68132331beaa465fadf75471295eb1d4cd37e907fbca6a4134a8472e3068c",
+    "softnPackAppId": "fl-293-cloud-cost-allocation-by-client-app",
+    "formsPackAppId": "fl-293-cloud-cost-allocation-by-client-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "periods": 2,
+            "services": 4,
+            "weights": 6,
+            "usage_lines": 6,
+            "allocations": 11,
+            "exceptions": 1
+        }
+    },
+    "tables": [
+        "services",
+        "periods",
+        "weights",
+        "usage_lines",
+        "allocations",
+        "exceptions"
+    ],
+    "writableTables": [
+        "services"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

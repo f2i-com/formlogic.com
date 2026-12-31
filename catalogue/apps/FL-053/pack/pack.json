@@ -1,0 +1,39 @@
+{
+  "id": "fl-053-rental-property-inspections",
+  "slug": "fl-053-rental-property-inspections",
+  "catalogueId": "FL-053",
+  "name": "Rental Property Condition Inspections",
+  "shortName": "Rental Property Condition Inspections",
+  "description": "Australian rental property Entry, Routine & Exit Condition Reports with side-by-side Entry vs Exit comparison, immutable original inspection text enforced by PHP and SQLite triggers, append-only dated tenant comments & supporting photos, dispute resolution, and exit bond claim settlement.",
+  "icon": "Home",
+  "category": "Property, strata & storage",
+  "tags": [
+    "entry report",
+    "move-out inspection"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-053-rental-property-inspections.softn",
+  "softnArchiveSha256": "5fefa8b3fc50f4bceec6ec80a38d6198b11455c3c2535ee620894c9e6c8f1e14",
+  "softnPackAppId": "fl-053-rental-property-inspections-app",
+  "formsPackAppId": "fl-053-rental-property-inspections-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "properties",
+    "rooms",
+    "fixtures",
+    "inspections",
+    "inspection_items",
+    "photos",
+    "comments",
+    "bond_claims"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

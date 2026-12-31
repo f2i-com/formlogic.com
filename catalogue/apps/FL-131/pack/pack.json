@@ -1,0 +1,38 @@
+{
+  "id": "fl-131-pet-boarding-kennel",
+  "slug": "fl-131-pet-boarding-kennel",
+  "catalogueId": "FL-131",
+  "name": "Pet Boarding Kennel & Cattery Reservations",
+  "shortName": "Pet Boarding Kennel & Cattery Reservations",
+  "description": "Pet boarding kennel and cattery reservation manager featuring a visual kennel plan and printable boarding cards, strict same-household enclosure sharing rules blocking unrelated pet overlaps, arrival belongings checklists, append-only feeding and medication care logs, mandatory empty-enclosure turnover tracking before returning enclosures to the available pool, manual payment recording, and formula-safe CSV exports.",
+  "icon": "PawPrint",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "dog hotel",
+    "cat boarding"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-131-pet-boarding-kennel.softn",
+  "softnArchiveSha256": "2d0223b5bb24134df00ab428ca3f6382155da7f07905b86efab2d65bff88bb19",
+  "softnPackAppId": "fl-131-pet-boarding-kennel-app",
+  "formsPackAppId": "fl-131-pet-boarding-kennel-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "owners",
+    "pets",
+    "enclosures",
+    "stays",
+    "belongings",
+    "turnovers",
+    "care_logs"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

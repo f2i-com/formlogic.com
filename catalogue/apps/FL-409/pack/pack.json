@@ -1,0 +1,66 @@
+{
+    "id": "fl-409-fleet-depot-charging-reservations",
+    "slug": "fl-409-fleet-depot-charging-reservations",
+    "catalogueId": "FL-409",
+    "name": "Fleet Depot Charging",
+    "shortName": "Fleet Depot Charging",
+    "description": "Allocate parking time at shared EV fleet charging bays using staff-supplied return and departure windows, highlight unserved conflicts, move bookings to compatible spare bays, and log actual occupancy.",
+    "icon": "Zap",
+    "category": "Passenger transport and depots",
+    "tags": [
+        "fl-409",
+        "fleet",
+        "ev-charging",
+        "depot",
+        "bay-reservations",
+        "occupancy",
+        "turnaround"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-409-fleet-depot-charging-reservations.softn",
+    "softnArchiveSha256": "c1108bc63a27368ad591a29180a3a0d988c223cdd64a7918c327ad7a120b039c",
+    "softnPackAppId": "fl-409-fleet-depot-charging-reservations-app",
+    "formsPackAppId": "fl-409-fleet-depot-charging-reservations-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "connector_labels": 2,
+            "charging_bays": 4,
+            "vehicles": 3,
+            "departures": 3,
+            "reservations": 3,
+            "charging_sessions": 1
+        }
+    },
+    "tables": [
+        "connector_labels",
+        "charging_bays",
+        "vehicles",
+        "departures",
+        "reservations",
+        "charging_sessions"
+    ],
+    "writableTables": [
+        "connector_labels"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

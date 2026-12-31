@@ -1,0 +1,40 @@
+{
+  "id": "fl-193-live-music-bookings",
+  "slug": "fl-193-live-music-bookings",
+  "catalogueId": "FL-193",
+  "name": "Live Music Booking & Artist Settlements",
+  "shortName": "Live Music Booking & Artist Settlements",
+  "description": "Live music venue promoter desk featuring an interactive Hold Calendar with ranked date holds, atomic hold-to-confirmed-show conversion that automatically identifies competing holds for release, integrated Show Sheet schedules (load-in, soundcheck, doors, set times, curfew), itemised Artist Settlement Worksheets with exact integer-cent guarantee vs door-split calculations, manual payout tracking, isolated Artist Portal, and formula-safe CSV exports.",
+  "icon": "Music",
+  "category": "Events & entertainment",
+  "tags": [
+    "gig booking",
+    "band management",
+    "live music",
+    "artist settlements"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-193-live-music-bookings.softn",
+  "softnArchiveSha256": "91c068b09df2b152141d69ed2cd0252dce14befe43f31cf5941e62c16c32857b",
+  "softnPackAppId": "fl-193-live-music-bookings-app",
+  "formsPackAppId": "fl-193-live-music-bookings-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "venues",
+    "artists",
+    "holds",
+    "offers",
+    "shows",
+    "receipts",
+    "deductions"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,2901 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-376-pet-daycare-playgroup-attendance",
+        "name": "Pet Daycare Playgroup Attendance (SoftN + Forms)",
+        "description": "Manage dog daycare day passes, playgroup room capacities, dog-to-handler supervision ratios, incompatibility safeguards, recorded group movements, care notes, staggered pickups, and immutable daily summary sheets.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-376"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "pets",
+            "title": "Pets",
+            "icon": "PawPrint",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"pets\" in Pet Daycare Playgroup Attendance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pets",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                    "table": "pets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pet_code": "pet_code",
+                        "pet_name": "pet_name",
+                        "breed": "breed",
+                        "size_class": "size_class",
+                        "temperament": "temperament",
+                        "weight_kg": "weight_kg",
+                        "owner_name": "owner_name",
+                        "owner_phone": "owner_phone",
+                        "owner_email": "owner_email",
+                        "vet_clinic_url": "vet_clinic_url",
+                        "vaccination_expiry_date": "vaccination_expiry_date",
+                        "feeding_instructions": "feeding_instructions",
+                        "microchip_ref": "microchip_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pets",
+                    "description": "Synced live to SQLite table \"pets\" in Pet Daycare Playgroup Attendance. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_code",
+                    "type": "short_text",
+                    "label": "Pet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_name",
+                    "type": "short_text",
+                    "label": "Pet Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "breed",
+                    "type": "short_text",
+                    "label": "Breed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_class",
+                    "type": "short_text",
+                    "label": "Size Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temperament",
+                    "type": "short_text",
+                    "label": "Temperament",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_kg",
+                    "type": "number",
+                    "label": "Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_phone",
+                    "type": "phone",
+                    "label": "Owner Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_email",
+                    "type": "email",
+                    "label": "Owner Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vet_clinic_url",
+                    "type": "url",
+                    "label": "Vet Clinic URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vaccination_expiry_date",
+                    "type": "date",
+                    "label": "Vaccination Expiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "feeding_instructions",
+                    "type": "short_text",
+                    "label": "Feeding Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "microchip_ref",
+                    "type": "short_text",
+                    "label": "Microchip Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pets",
+                                "titleField": "pet_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pet-incompatibilities",
+            "title": "Pet Incompatibilities",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pet_incompatibilities\" in Pet Daycare Playgroup Attendance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pet Incompatibilities",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                    "table": "pet_incompatibilities",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pair_code": "pair_code",
+                        "pet_a_id": "pet_a_id",
+                        "pet_b_id": "pet_b_id",
+                        "severity": "severity",
+                        "reason": "reason",
+                        "status": "status",
+                        "assessment_ref": "assessment_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Daycare Playgroup Attendance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pet Incompatibilities",
+                    "description": "Read-only reporting view bound to SQLite table \"pet_incompatibilities\" in Pet Daycare Playgroup Attendance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pair_code",
+                    "type": "short_text",
+                    "label": "Pair Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_a_id",
+                    "type": "number",
+                    "label": "Pet A",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_b_id",
+                    "type": "number",
+                    "label": "Pet B",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessment_ref",
+                    "type": "short_text",
+                    "label": "Assessment Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pet Incompatibilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pet-incompatibilities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pet Incompatibilities by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pet-incompatibilities",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pet Incompatibilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pet-incompatibilities",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "daycare-rooms",
+            "title": "Daycare Rooms",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"daycare_rooms\" in Pet Daycare Playgroup Attendance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Daycare Rooms",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                    "table": "daycare_rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "room_code": "room_code",
+                        "room_name": "room_name",
+                        "room_type": "room_type",
+                        "allowed_sizes": "allowed_sizes",
+                        "max_capacity": "max_capacity",
+                        "dogs_per_handler_cap": "dogs_per_handler_cap",
+                        "assigned_handlers_count": "assigned_handlers_count",
+                        "responsible_staff_name": "responsible_staff_name",
+                        "responsible_staff_user_id": "responsible_staff_user_id",
+                        "current_headcount": "current_headcount",
+                        "status": "status",
+                        "notes": "notes",
+                        "yard_zone_ref": "yard_zone_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Daycare Playgroup Attendance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Daycare Rooms",
+                    "description": "Read-only reporting view bound to SQLite table \"daycare_rooms\" in Pet Daycare Playgroup Attendance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_code",
+                    "type": "short_text",
+                    "label": "Room Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_type",
+                    "type": "short_text",
+                    "label": "Room Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allowed_sizes",
+                    "type": "short_text",
+                    "label": "Allowed Sizes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_capacity",
+                    "type": "number",
+                    "label": "Max Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dogs_per_handler_cap",
+                    "type": "number",
+                    "label": "Dogs Per Handler Cap",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_handlers_count",
+                    "type": "number",
+                    "label": "Assigned Handlers Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responsible_staff_name",
+                    "type": "short_text",
+                    "label": "Responsible Staff Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responsible_staff_user_id",
+                    "type": "short_text",
+                    "label": "Responsible Staff User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_headcount",
+                    "type": "number",
+                    "label": "Current Headcount",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "yard_zone_ref",
+                    "type": "short_text",
+                    "label": "Yard Zone Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Daycare Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:daycare-rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Daycare Rooms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:daycare-rooms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Daycare Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:daycare-rooms",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "playgroups",
+            "title": "Playgroups",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"playgroups\" in Pet Daycare Playgroup Attendance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Playgroups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                    "table": "playgroups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "group_code": "group_code",
+                        "group_name": "group_name",
+                        "room_id": "room_id",
+                        "session_date": "session_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "allowed_sizes": "allowed_sizes",
+                        "max_dogs": "max_dogs",
+                        "handlers_on_duty": "handlers_on_duty",
+                        "lead_handler_name": "lead_handler_name",
+                        "lead_handler_user_id": "lead_handler_user_id",
+                        "current_headcount": "current_headcount",
+                        "status": "status",
+                        "notes": "notes",
+                        "session_ref": "session_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Daycare Playgroup Attendance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Playgroups",
+                    "description": "Read-only reporting view bound to SQLite table \"playgroups\" in Pet Daycare Playgroup Attendance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "group_code",
+                    "type": "short_text",
+                    "label": "Group Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "group_name",
+                    "type": "short_text",
+                    "label": "Group Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:daycare-rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "session_date",
+                    "type": "date",
+                    "label": "Session Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allowed_sizes",
+                    "type": "short_text",
+                    "label": "Allowed Sizes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_dogs",
+                    "type": "number",
+                    "label": "Max Dogs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handlers_on_duty",
+                    "type": "number",
+                    "label": "Handlers On Duty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_handler_name",
+                    "type": "short_text",
+                    "label": "Lead Handler Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_handler_user_id",
+                    "type": "short_text",
+                    "label": "Lead Handler User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_headcount",
+                    "type": "number",
+                    "label": "Current Headcount",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "session_ref",
+                    "type": "short_text",
+                    "label": "Session Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Playgroups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:playgroups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Playgroups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:playgroups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Playgroups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:playgroups",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "day-passes",
+            "title": "Day Passes",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"day_passes\" in Pet Daycare Playgroup Attendance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Day Passes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                    "table": "day_passes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pass_code": "pass_code",
+                        "pet_id": "pet_id",
+                        "pass_type": "pass_type",
+                        "total_days": "total_days",
+                        "used_days": "used_days",
+                        "remaining_days": "remaining_days",
+                        "price_cents": "price_cents",
+                        "currency": "currency",
+                        "purchase_date": "purchase_date",
+                        "expiry_date": "expiry_date",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "receipt_ref": "receipt_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Daycare Playgroup Attendance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Day Passes",
+                    "description": "Read-only reporting view bound to SQLite table \"day_passes\" in Pet Daycare Playgroup Attendance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pass_code",
+                    "type": "short_text",
+                    "label": "Pass Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pass_type",
+                    "type": "short_text",
+                    "label": "Pass Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_days",
+                    "type": "number",
+                    "label": "Total Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "used_days",
+                    "type": "number",
+                    "label": "Used Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_days",
+                    "type": "number",
+                    "label": "Remaining Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "price_cents",
+                    "type": "number",
+                    "label": "Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_date",
+                    "type": "date",
+                    "label": "Purchase Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_ref",
+                    "type": "short_text",
+                    "label": "Receipt Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Day Passes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:day-passes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Day Passes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:day-passes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Day Passes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:day-passes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "attendance-checkins",
+            "title": "Attendance Checkins",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"attendance_checkins\" in Pet Daycare Playgroup Attendance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Attendance Checkins",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                    "table": "attendance_checkins",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "checkin_code": "checkin_code",
+                        "pet_id": "pet_id",
+                        "day_pass_id": "day_pass_id",
+                        "attendance_date": "attendance_date",
+                        "check_in_time": "check_in_time",
+                        "check_out_time": "check_out_time",
+                        "current_room_id": "current_room_id",
+                        "current_group_id": "current_group_id",
+                        "responsible_staff_name": "responsible_staff_name",
+                        "responsible_staff_user_id": "responsible_staff_user_id",
+                        "day_fee_cents": "day_fee_cents",
+                        "late_fee_cents": "late_fee_cents",
+                        "currency": "currency",
+                        "collected_by_name": "collected_by_name",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "checkin_tag_ref": "checkin_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Daycare Playgroup Attendance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Attendance Checkins",
+                    "description": "Read-only reporting view bound to SQLite table \"attendance_checkins\" in Pet Daycare Playgroup Attendance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checkin_code",
+                    "type": "short_text",
+                    "label": "Checkin Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "day_pass_id",
+                    "type": "linked_record",
+                    "label": "Day Pass",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:day-passes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "attendance_date",
+                    "type": "date",
+                    "label": "Attendance Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "check_in_time",
+                    "type": "time",
+                    "label": "Check In Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "check_out_time",
+                    "type": "time",
+                    "label": "Check Out Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_room_id",
+                    "type": "number",
+                    "label": "Current Room",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_group_id",
+                    "type": "number",
+                    "label": "Current Group",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responsible_staff_name",
+                    "type": "short_text",
+                    "label": "Responsible Staff Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responsible_staff_user_id",
+                    "type": "short_text",
+                    "label": "Responsible Staff User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "day_fee_cents",
+                    "type": "number",
+                    "label": "Day Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_fee_cents",
+                    "type": "number",
+                    "label": "Late Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checkin_tag_ref",
+                    "type": "short_text",
+                    "label": "Checkin Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Attendance Checkins",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:attendance-checkins",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Attendance Checkins by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:attendance-checkins",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Attendance Checkins",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:attendance-checkins",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "group-movements",
+            "title": "Group Movements",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"group_movements\" in Pet Daycare Playgroup Attendance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Group Movements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                    "table": "group_movements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "movement_code": "movement_code",
+                        "checkin_id": "checkin_id",
+                        "pet_id": "pet_id",
+                        "from_room_id": "from_room_id",
+                        "from_group_id": "from_group_id",
+                        "to_room_id": "to_room_id",
+                        "to_group_id": "to_group_id",
+                        "requested_at": "requested_at",
+                        "completed_at": "completed_at",
+                        "moved_by_name": "moved_by_name",
+                        "moved_by_user_id": "moved_by_user_id",
+                        "status": "status",
+                        "reason": "reason",
+                        "resolution_note": "resolution_note",
+                        "transfer_ref": "transfer_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Daycare Playgroup Attendance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Group Movements",
+                    "description": "Read-only reporting view bound to SQLite table \"group_movements\" in Pet Daycare Playgroup Attendance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "movement_code",
+                    "type": "short_text",
+                    "label": "Movement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checkin_id",
+                    "type": "linked_record",
+                    "label": "Checkin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:attendance-checkins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_room_id",
+                    "type": "number",
+                    "label": "From Room",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_group_id",
+                    "type": "number",
+                    "label": "From Group",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_room_id",
+                    "type": "number",
+                    "label": "To Room",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_group_id",
+                    "type": "number",
+                    "label": "To Group",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_at",
+                    "type": "short_text",
+                    "label": "Requested At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "moved_by_name",
+                    "type": "short_text",
+                    "label": "Moved By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "moved_by_user_id",
+                    "type": "short_text",
+                    "label": "Moved By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_ref",
+                    "type": "short_text",
+                    "label": "Transfer Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Group Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:group-movements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Group Movements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:group-movements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Group Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:group-movements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "care-notes",
+            "title": "Care Notes",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"care_notes\" in Pet Daycare Playgroup Attendance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Care Notes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                    "table": "care_notes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "note_code": "note_code",
+                        "checkin_id": "checkin_id",
+                        "pet_id": "pet_id",
+                        "room_id": "room_id",
+                        "group_id": "group_id",
+                        "note_type": "note_type",
+                        "severity": "severity",
+                        "logged_time": "logged_time",
+                        "duration_minutes": "duration_minutes",
+                        "summary": "summary",
+                        "staff_name": "staff_name",
+                        "staff_user_id": "staff_user_id",
+                        "share_with_owner": "share_with_owner",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "incident_ref": "incident_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Daycare Playgroup Attendance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Care Notes",
+                    "description": "Read-only reporting view bound to SQLite table \"care_notes\" in Pet Daycare Playgroup Attendance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "note_code",
+                    "type": "short_text",
+                    "label": "Note Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checkin_id",
+                    "type": "linked_record",
+                    "label": "Checkin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:attendance-checkins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:daycare-rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "group_id",
+                    "type": "number",
+                    "label": "Group",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "note_type",
+                    "type": "short_text",
+                    "label": "Note Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "logged_time",
+                    "type": "time",
+                    "label": "Logged Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_name",
+                    "type": "short_text",
+                    "label": "Staff Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_user_id",
+                    "type": "short_text",
+                    "label": "Staff User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "share_with_owner",
+                    "type": "number",
+                    "label": "Share With Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incident_ref",
+                    "type": "short_text",
+                    "label": "Incident Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Care Notes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:care-notes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Care Notes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:care-notes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Care Notes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:care-notes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "staggered-pickups",
+            "title": "Staggered Pickups",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"staggered_pickups\" in Pet Daycare Playgroup Attendance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Staggered Pickups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                    "table": "staggered_pickups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pickup_code": "pickup_code",
+                        "checkin_id": "checkin_id",
+                        "pet_id": "pet_id",
+                        "pickup_date": "pickup_date",
+                        "window_start_time": "window_start_time",
+                        "window_end_time": "window_end_time",
+                        "authorised_collector_name": "authorised_collector_name",
+                        "collector_relationship": "collector_relationship",
+                        "status": "status",
+                        "collected_at": "collected_at",
+                        "late_minutes": "late_minutes",
+                        "late_fee_cents": "late_fee_cents",
+                        "currency": "currency",
+                        "handover_by_name": "handover_by_name",
+                        "handover_by_user_id": "handover_by_user_id",
+                        "notes": "notes",
+                        "gate_pass_ref": "gate_pass_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Daycare Playgroup Attendance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Staggered Pickups",
+                    "description": "Read-only reporting view bound to SQLite table \"staggered_pickups\" in Pet Daycare Playgroup Attendance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_code",
+                    "type": "short_text",
+                    "label": "Pickup Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checkin_id",
+                    "type": "linked_record",
+                    "label": "Checkin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:attendance-checkins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pickup_date",
+                    "type": "date",
+                    "label": "Pickup Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_start_time",
+                    "type": "time",
+                    "label": "Window Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_end_time",
+                    "type": "time",
+                    "label": "Window End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_collector_name",
+                    "type": "short_text",
+                    "label": "Authorised Collector Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collector_relationship",
+                    "type": "short_text",
+                    "label": "Collector Relationship",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_at",
+                    "type": "short_text",
+                    "label": "Collected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_minutes",
+                    "type": "number",
+                    "label": "Late Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_fee_cents",
+                    "type": "number",
+                    "label": "Late Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_by_name",
+                    "type": "short_text",
+                    "label": "Handover By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_by_user_id",
+                    "type": "short_text",
+                    "label": "Handover By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_pass_ref",
+                    "type": "short_text",
+                    "label": "Gate Pass Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Staggered Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:staggered-pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Staggered Pickups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:staggered-pickups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Staggered Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:staggered-pickups",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "daily-sheets",
+            "title": "Daily Sheets",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"daily_sheets\" in Pet Daycare Playgroup Attendance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Daily Sheets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                    "table": "daily_sheets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sheet_code": "sheet_code",
+                        "sheet_type": "sheet_type",
+                        "sheet_date": "sheet_date",
+                        "pet_id": "pet_id",
+                        "status": "status",
+                        "prepared_by_name": "prepared_by_name",
+                        "prepared_by_user_id": "prepared_by_user_id",
+                        "sealed_at": "sealed_at",
+                        "dogs_attended_count": "dogs_attended_count",
+                        "movements_count": "movements_count",
+                        "care_notes_count": "care_notes_count",
+                        "incidents_count": "incidents_count",
+                        "total_fees_cents": "total_fees_cents",
+                        "currency": "currency",
+                        "snapshot_json": "snapshot_json",
+                        "checksum_sha256": "checksum_sha256",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "sheet_ref": "sheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Daycare Playgroup Attendance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Daily Sheets",
+                    "description": "Read-only reporting view bound to SQLite table \"daily_sheets\" in Pet Daycare Playgroup Attendance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_code",
+                    "type": "short_text",
+                    "label": "Sheet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_type",
+                    "type": "short_text",
+                    "label": "Sheet Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_date",
+                    "type": "date",
+                    "label": "Sheet Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_by_name",
+                    "type": "short_text",
+                    "label": "Prepared By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_by_user_id",
+                    "type": "short_text",
+                    "label": "Prepared By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dogs_attended_count",
+                    "type": "number",
+                    "label": "Dogs Attended Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "movements_count",
+                    "type": "number",
+                    "label": "Movements Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "care_notes_count",
+                    "type": "number",
+                    "label": "Care Notes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incidents_count",
+                    "type": "number",
+                    "label": "Incidents Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_fees_cents",
+                    "type": "number",
+                    "label": "Total Fees (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_ref",
+                    "type": "short_text",
+                    "label": "Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Daily Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:daily-sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Daily Sheets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:daily-sheets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Daily Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:daily-sheets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-376-pet-daycare-playgroup-attendance-app",
+            "name": "Pet Daycare Playgroup Attendance",
+            "description": "Manage dog daycare day passes, playgroup room capacities, dog-to-handler supervision ratios, incompatibility safeguards, recorded group movements, care notes, staggered pickups, and immutable daily summary sheets.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-376-pet-daycare-playgroup-attendance-forms",
+            "name": "Pet Daycare Playgroup Attendance Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Pet Daycare Playgroup Attendance's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app",
+                "linkedSoftnAppId": "@packApp:fl-376-pet-daycare-playgroup-attendance-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "pets",
+                    "displayName": "Pets",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pet-incompatibilities",
+                    "displayName": "Pet Incompatibilities",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "daycare-rooms",
+                    "displayName": "Daycare Rooms",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "playgroups",
+                    "displayName": "Playgroups",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "day-passes",
+                    "displayName": "Day Passes",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "attendance-checkins",
+                    "displayName": "Attendance Checkins",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "group-movements",
+                    "displayName": "Group Movements",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "care-notes",
+                    "displayName": "Care Notes",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "staggered-pickups",
+                    "displayName": "Staggered Pickups",
+                    "sortOrder": 8,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "daily-sheets",
+                    "displayName": "Daily Sheets",
+                    "sortOrder": 9,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_pets",
+                    "kind": "chart",
+                    "name": "Total Pets",
+                    "spec": {
+                        "formId": "@pack:pets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_pet_incompatibilities",
+                    "kind": "chart",
+                    "name": "Total Pet Incompatibilities",
+                    "spec": {
+                        "formId": "@pack:pet-incompatibilities",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_pet_incompatibilities",
+                    "kind": "chart",
+                    "name": "Pet Incompatibilities by Status",
+                    "spec": {
+                        "formId": "@pack:pet-incompatibilities",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_daycare_rooms",
+                    "kind": "chart",
+                    "name": "Total Daycare Rooms",
+                    "spec": {
+                        "formId": "@pack:daycare-rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_playgroups",
+                    "kind": "chart",
+                    "name": "Total Playgroups",
+                    "spec": {
+                        "formId": "@pack:playgroups",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Pets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Pet Incompatibilities",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pet-incompatibilities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Pet Incompatibilities by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:pet-incompatibilities",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Daycare Rooms",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:daycare-rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Playgroups",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:playgroups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "pet-incompatibilities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pet-incompatibilities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "daycare-rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "daycare-rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "playgroups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "playgroups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "day-passes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "day-passes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "attendance-checkins",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "attendance-checkins",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "group-movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "group-movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "care-notes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "care-notes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "staggered-pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "staggered-pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "daily-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "daily-sheets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pet-incompatibilities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pet-incompatibilities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "daycare-rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "daycare-rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "playgroups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "playgroups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "day-passes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "day-passes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "attendance-checkins",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "attendance-checkins",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "group-movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "group-movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "care-notes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "care-notes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "staggered-pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "staggered-pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "daily-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "daily-sheets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

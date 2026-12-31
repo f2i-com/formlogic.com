@@ -1,0 +1,2485 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-147-optical-frame-orders",
+        "name": "FL-147 · Optical Frame Orders & Collection Tracking (SoftN + Reports)",
+        "description": "Optical dispensary order timeline, frame stock, coded lab tracking, QC checks, remakes, and per-pair collection queue allowing independent collection of each pair in a multi-pair order. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-147",
+            "FL-147",
+            "optician",
+            "spectacle orders",
+            "optical frames",
+            "collection tracking",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "customers",
+            "title": "Customers",
+            "icon": "Glasses",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"customers\" in FL-147 · Optical Frame Orders & Collection Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Customers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-147-optical-frame-orders-app",
+                    "table": "customers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "customer_code": "customer_code",
+                        "full_name": "full_name",
+                        "phone": "phone",
+                        "health_fund": "health_fund",
+                        "owner_user_id": "owner_user_id",
+                        "portal_note": "portal_note",
+                        "portal_note_by": "portal_note_by",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-147 · Optical Frame Orders & Collection Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Customers",
+                    "description": "Read-only reporting view bound to SQLite table \"customers\" in FL-147 · Optical Frame Orders & Collection Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_code",
+                    "type": "short_text",
+                    "label": "Customer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "health_fund",
+                    "type": "short_text",
+                    "label": "Health Fund",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_note",
+                    "type": "short_text",
+                    "label": "Portal Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_note_by",
+                    "type": "short_text",
+                    "label": "Portal Note By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Customers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:customers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "labs",
+            "title": "Labs",
+            "icon": "Glasses",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"labs\" in FL-147 · Optical Frame Orders & Collection Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Labs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-147-optical-frame-orders-app",
+                    "table": "labs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lab_code": "lab_code",
+                        "name": "name",
+                        "contact_name": "contact_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "turnaround_days": "turnaround_days",
+                        "portal_url": "portal_url",
+                        "account_code": "account_code",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-147 · Optical Frame Orders & Collection Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Labs",
+                    "description": "Read-only reporting view bound to SQLite table \"labs\" in FL-147 · Optical Frame Orders & Collection Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lab_code",
+                    "type": "short_text",
+                    "label": "Lab Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "turnaround_days",
+                    "type": "number",
+                    "label": "Turnaround Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_code",
+                    "type": "short_text",
+                    "label": "Account Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Labs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:labs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Labs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:labs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Labs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:labs",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "frames",
+            "title": "Frames",
+            "icon": "Glasses",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"frames\" in FL-147 · Optical Frame Orders & Collection Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Frames",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-147-optical-frame-orders-app",
+                    "table": "frames",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "frame_sku": "frame_sku",
+                        "brand": "brand",
+                        "model": "model",
+                        "colour": "colour",
+                        "eye_size_mm": "eye_size_mm",
+                        "bridge_mm": "bridge_mm",
+                        "temple_mm": "temple_mm",
+                        "stock_qty": "stock_qty",
+                        "reorder_level": "reorder_level",
+                        "wholesale_cost_cents": "wholesale_cost_cents",
+                        "retail_price_cents": "retail_price_cents",
+                        "supplier_url": "supplier_url",
+                        "notes": "notes",
+                        "status": "status",
+                        "material": "material"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-147 · Optical Frame Orders & Collection Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Frames",
+                    "description": "Read-only reporting view bound to SQLite table \"frames\" in FL-147 · Optical Frame Orders & Collection Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frame_sku",
+                    "type": "short_text",
+                    "label": "Frame SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand",
+                    "type": "short_text",
+                    "label": "Brand",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model",
+                    "type": "short_text",
+                    "label": "Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour",
+                    "type": "short_text",
+                    "label": "Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eye_size_mm",
+                    "type": "number",
+                    "label": "Eye Size Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bridge_mm",
+                    "type": "number",
+                    "label": "Bridge Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temple_mm",
+                    "type": "number",
+                    "label": "Temple Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stock_qty",
+                    "type": "number",
+                    "label": "Stock Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reorder_level",
+                    "type": "number",
+                    "label": "Reorder Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_cost_cents",
+                    "type": "number",
+                    "label": "Wholesale Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retail_price_cents",
+                    "type": "number",
+                    "label": "Retail Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_url",
+                    "type": "url",
+                    "label": "Supplier URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material",
+                    "type": "short_text",
+                    "label": "Material",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Frames",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:frames",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Frames by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:frames",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Frames",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:frames",
+                                "titleField": "frame_sku",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Glasses",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-147 · Optical Frame Orders & Collection Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-147-optical-frame-orders-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_number": "order_number",
+                        "customer_id": "customer_id",
+                        "owner_user_id": "owner_user_id",
+                        "order_date": "order_date",
+                        "prescriber_ref": "prescriber_ref",
+                        "dispensed_by": "dispensed_by",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "total_price_cents": "total_price_cents",
+                        "total_cost_cents": "total_cost_cents",
+                        "total_rebate_cents": "total_rebate_cents",
+                        "deposit_cents": "deposit_cents",
+                        "balance_cents": "balance_cents",
+                        "margin_cents": "margin_cents",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "status": "status",
+                        "completed_date": "completed_date",
+                        "cancelled_at": "cancelled_at",
+                        "cancel_reason": "cancel_reason",
+                        "priority": "priority"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-147 · Optical Frame Orders & Collection Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-147 · Optical Frame Orders & Collection Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_number",
+                    "type": "short_text",
+                    "label": "Order Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_date",
+                    "type": "date",
+                    "label": "Order Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prescriber_ref",
+                    "type": "short_text",
+                    "label": "Prescriber Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispensed_by",
+                    "type": "short_text",
+                    "label": "Dispensed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_price_cents",
+                    "type": "number",
+                    "label": "Total Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_rebate_cents",
+                    "type": "number",
+                    "label": "Total Rebate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_cents",
+                    "type": "number",
+                    "label": "Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "balance_cents",
+                    "type": "number",
+                    "label": "Balance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_cents",
+                    "type": "number",
+                    "label": "Margin (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "order_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-pairs",
+            "title": "Order Pairs",
+            "icon": "Glasses",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_pairs\" in FL-147 · Optical Frame Orders & Collection Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Pairs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-147-optical-frame-orders-app",
+                    "table": "order_pairs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pair_number": "pair_number",
+                        "order_id": "order_id",
+                        "customer_id": "customer_id",
+                        "frame_id": "frame_id",
+                        "lab_id": "lab_id",
+                        "owner_user_id": "owner_user_id",
+                        "pair_label": "pair_label",
+                        "lens_type": "lens_type",
+                        "lens_coating": "lens_coating",
+                        "coded_lab_ref": "coded_lab_ref",
+                        "rx_summary": "rx_summary",
+                        "expected_return_date": "expected_return_date",
+                        "remake_count": "remake_count",
+                        "collection_slot_date": "collection_slot_date",
+                        "collection_slot_time": "collection_slot_time",
+                        "pair_price_cents": "pair_price_cents",
+                        "lab_cost_cents": "lab_cost_cents",
+                        "rebate_cents": "rebate_cents",
+                        "notes": "notes",
+                        "status": "status",
+                        "collected_date": "collected_date",
+                        "cancelled_at": "cancelled_at",
+                        "cancel_reason": "cancel_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-147 · Optical Frame Orders & Collection Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Pairs",
+                    "description": "Read-only reporting view bound to SQLite table \"order_pairs\" in FL-147 · Optical Frame Orders & Collection Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pair_number",
+                    "type": "short_text",
+                    "label": "Pair Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "frame_id",
+                    "type": "linked_record",
+                    "label": "Frame",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:frames",
+                        "displayFieldIds": [
+                            "frame_sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lab_id",
+                    "type": "linked_record",
+                    "label": "Lab",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:labs",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pair_label",
+                    "type": "short_text",
+                    "label": "Pair Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lens_type",
+                    "type": "short_text",
+                    "label": "Lens Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lens_coating",
+                    "type": "short_text",
+                    "label": "Lens Coating",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coded_lab_ref",
+                    "type": "short_text",
+                    "label": "Coded Lab Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rx_summary",
+                    "type": "long_text",
+                    "label": "Rx Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_return_date",
+                    "type": "date",
+                    "label": "Expected Return Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "remake_count",
+                    "type": "number",
+                    "label": "Remake Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_slot_date",
+                    "type": "date",
+                    "label": "Collection Slot Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_slot_time",
+                    "type": "time",
+                    "label": "Collection Slot Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pair_price_cents",
+                    "type": "number",
+                    "label": "Pair Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lab_cost_cents",
+                    "type": "number",
+                    "label": "Lab Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rebate_cents",
+                    "type": "number",
+                    "label": "Rebate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Pairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-pairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Order Pairs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-pairs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Pairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-pairs",
+                                "titleField": "pair_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shipments",
+            "title": "Shipments",
+            "icon": "Glasses",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shipments\" in FL-147 · Optical Frame Orders & Collection Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shipments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-147-optical-frame-orders-app",
+                    "table": "shipments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "shipment_number": "shipment_number",
+                        "order_id": "order_id",
+                        "pair_id": "pair_id",
+                        "lab_id": "lab_id",
+                        "owner_user_id": "owner_user_id",
+                        "direction": "direction",
+                        "courier_ref": "courier_ref",
+                        "coded_lab_ref": "coded_lab_ref",
+                        "dispatched_date": "dispatched_date",
+                        "expected_date": "expected_date",
+                        "received_date": "received_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-147 · Optical Frame Orders & Collection Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shipments",
+                    "description": "Read-only reporting view bound to SQLite table \"shipments\" in FL-147 · Optical Frame Orders & Collection Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipment_number",
+                    "type": "short_text",
+                    "label": "Shipment Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pair_id",
+                    "type": "linked_record",
+                    "label": "Pair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-pairs",
+                        "displayFieldIds": [
+                            "pair_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lab_id",
+                    "type": "linked_record",
+                    "label": "Lab",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:labs",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "direction",
+                    "type": "short_text",
+                    "label": "Direction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "courier_ref",
+                    "type": "short_text",
+                    "label": "Courier Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coded_lab_ref",
+                    "type": "short_text",
+                    "label": "Coded Lab Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_date",
+                    "type": "date",
+                    "label": "Dispatched Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_date",
+                    "type": "date",
+                    "label": "Expected Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shipments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shipments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shipments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shipments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shipments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shipments",
+                                "titleField": "shipment_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "checks",
+            "title": "Checks",
+            "icon": "Glasses",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"checks\" in FL-147 · Optical Frame Orders & Collection Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Checks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-147-optical-frame-orders-app",
+                    "table": "checks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "check_number": "check_number",
+                        "order_id": "order_id",
+                        "pair_id": "pair_id",
+                        "owner_user_id": "owner_user_id",
+                        "checked_date": "checked_date",
+                        "checked_by": "checked_by",
+                        "rx_verified": "rx_verified",
+                        "pd_verified": "pd_verified",
+                        "frame_aligned": "frame_aligned",
+                        "result": "result",
+                        "defect_reason": "defect_reason",
+                        "notes": "notes",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "focimeter_note": "focimeter_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-147 · Optical Frame Orders & Collection Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Checks",
+                    "description": "Read-only reporting view bound to SQLite table \"checks\" in FL-147 · Optical Frame Orders & Collection Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_number",
+                    "type": "short_text",
+                    "label": "Check Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pair_id",
+                    "type": "linked_record",
+                    "label": "Pair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-pairs",
+                        "displayFieldIds": [
+                            "pair_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_date",
+                    "type": "date",
+                    "label": "Checked Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by",
+                    "type": "short_text",
+                    "label": "Checked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rx_verified",
+                    "type": "number",
+                    "label": "Rx Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pd_verified",
+                    "type": "number",
+                    "label": "Pd Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frame_aligned",
+                    "type": "number",
+                    "label": "Frame Aligned",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "result",
+                    "type": "short_text",
+                    "label": "Result",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "defect_reason",
+                    "type": "long_text",
+                    "label": "Defect Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "focimeter_note",
+                    "type": "short_text",
+                    "label": "Focimeter Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:checks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Checks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:checks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:checks",
+                                "titleField": "check_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collections",
+            "title": "Collections",
+            "icon": "Glasses",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in FL-147 · Optical Frame Orders & Collection Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-147-optical-frame-orders-app",
+                    "table": "collections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "collection_number": "collection_number",
+                        "order_id": "order_id",
+                        "pair_id": "pair_id",
+                        "customer_id": "customer_id",
+                        "owner_user_id": "owner_user_id",
+                        "collected_date": "collected_date",
+                        "collected_time": "collected_time",
+                        "collected_by_name": "collected_by_name",
+                        "handed_over_by": "handed_over_by",
+                        "fitting_adjusted": "fitting_adjusted",
+                        "receipt_ref": "receipt_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "care_kit_issued": "care_kit_issued"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-147 · Optical Frame Orders & Collection Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collections",
+                    "description": "Read-only reporting view bound to SQLite table \"collections\" in FL-147 · Optical Frame Orders & Collection Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_number",
+                    "type": "short_text",
+                    "label": "Collection Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pair_id",
+                    "type": "linked_record",
+                    "label": "Pair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-pairs",
+                        "displayFieldIds": [
+                            "pair_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_time",
+                    "type": "time",
+                    "label": "Collected Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handed_over_by",
+                    "type": "short_text",
+                    "label": "Handed Over By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitting_adjusted",
+                    "type": "number",
+                    "label": "Fitting Adjusted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_ref",
+                    "type": "short_text",
+                    "label": "Receipt Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "care_kit_issued",
+                    "type": "number",
+                    "label": "Care Kit Issued",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Collections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collections",
+                                "titleField": "collection_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-147-optical-frame-orders-app",
+            "name": "FL-147 · Optical Frame Orders & Collection Tracking",
+            "description": "Optical dispensary order timeline, frame stock, coded lab tracking, QC checks, remakes, and per-pair collection queue allowing independent collection of each pair in a multi-pair order.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-147-optical-frame-orders-forms",
+            "name": "FL-147 · Optical Frame Orders & Collection Tracking Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-147 · Optical Frame Orders & Collection Tracking's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-147-optical-frame-orders-app",
+                "linkedSoftnAppId": "@packApp:fl-147-optical-frame-orders-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "customers",
+                    "displayName": "Customers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "labs",
+                    "displayName": "Labs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "frames",
+                    "displayName": "Frames",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-pairs",
+                    "displayName": "Order Pairs",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shipments",
+                    "displayName": "Shipments",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "checks",
+                    "displayName": "Checks",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collections",
+                    "displayName": "Collections",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_customers",
+                    "kind": "chart",
+                    "name": "Total Customers",
+                    "spec": {
+                        "formId": "@pack:customers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_customers",
+                    "kind": "chart",
+                    "name": "Customers by Status",
+                    "spec": {
+                        "formId": "@pack:customers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_labs",
+                    "kind": "chart",
+                    "name": "Total Labs",
+                    "spec": {
+                        "formId": "@pack:labs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_labs",
+                    "kind": "chart",
+                    "name": "Labs by Status",
+                    "spec": {
+                        "formId": "@pack:labs",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_frames",
+                    "kind": "chart",
+                    "name": "Total Frames",
+                    "spec": {
+                        "formId": "@pack:frames",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_orders",
+                    "kind": "chart",
+                    "name": "Total Orders",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Customers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Labs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:labs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Labs by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:labs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Frames",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:frames",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "labs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "labs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "frames",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "frames",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-pairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-pairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "checks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "labs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "labs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "frames",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "frames",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-pairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-pairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "checks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

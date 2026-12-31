@@ -1,0 +1,2337 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-227-brokerage-enquiry-access",
+        "name": "FL-227 · Business Brokerage Enquiry & Information Access (SoftN + Reports)",
+        "description": "Anonymised business brokerage listings, buyer preference matching, confidentiality/NDA verification, revocable private information pack releases, and seller activity summaries separating initial interest from documented offers. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-227",
+            "FL-227",
+            "business sales",
+            "buyer register",
+            "business brokerage",
+            "nda",
+            "information memorandum",
+            "confidentiality",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "buyers",
+            "title": "Buyers",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"buyers\" in FL-227 · Business Brokerage Enquiry & Information Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Buyers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-227-brokerage-enquiry-access-app",
+                    "table": "buyers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "buyer_code": "buyer_code",
+                        "full_name": "full_name",
+                        "entity_name": "entity_name",
+                        "buyer_email": "buyer_email",
+                        "buyer_phone": "buyer_phone",
+                        "preferred_categories_csv": "preferred_categories_csv",
+                        "preferred_regions": "preferred_regions",
+                        "budget_min_cents": "budget_min_cents",
+                        "budget_max_cents": "budget_max_cents",
+                        "funding_status": "funding_status",
+                        "qualification_tier": "qualification_tier",
+                        "nda_standing_ref": "nda_standing_ref",
+                        "owner_user_id": "owner_user_id",
+                        "is_internal": "is_internal",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "qualification_note": "qualification_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-227 · Business Brokerage Enquiry & Information Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Buyers",
+                    "description": "Read-only reporting view bound to SQLite table \"buyers\" in FL-227 · Business Brokerage Enquiry & Information Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_code",
+                    "type": "short_text",
+                    "label": "Buyer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entity_name",
+                    "type": "short_text",
+                    "label": "Entity Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_email",
+                    "type": "email",
+                    "label": "Buyer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_phone",
+                    "type": "phone",
+                    "label": "Buyer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_categories_csv",
+                    "type": "short_text",
+                    "label": "Preferred Categories CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_regions",
+                    "type": "short_text",
+                    "label": "Preferred Regions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_min_cents",
+                    "type": "number",
+                    "label": "Budget Min (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_max_cents",
+                    "type": "number",
+                    "label": "Budget Max (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "funding_status",
+                    "type": "short_text",
+                    "label": "Funding Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qualification_tier",
+                    "type": "short_text",
+                    "label": "Qualification Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nda_standing_ref",
+                    "type": "short_text",
+                    "label": "Nda Standing Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qualification_note",
+                    "type": "short_text",
+                    "label": "Qualification Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Buyers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:buyers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Buyers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:buyers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Buyers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:buyers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "listings",
+            "title": "Listings",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"listings\" in FL-227 · Business Brokerage Enquiry & Information Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Listings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-227-brokerage-enquiry-access-app",
+                    "table": "listings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "listing_code": "listing_code",
+                        "teaser_headline": "teaser_headline",
+                        "category": "category",
+                        "region_label": "region_label",
+                        "asking_price_cents": "asking_price_cents",
+                        "ebitda_range_label": "ebitda_range_label",
+                        "revenue_range_label": "revenue_range_label",
+                        "premise_area_sqm": "premise_area_sqm",
+                        "teaser_summary": "teaser_summary",
+                        "access_stage_required": "access_stage_required",
+                        "vendor_name": "vendor_name",
+                        "business_legal_name": "business_legal_name",
+                        "abn": "abn",
+                        "exact_address": "exact_address",
+                        "private_financials": "private_financials",
+                        "private_pack_title": "private_pack_title",
+                        "private_pack_version": "private_pack_version",
+                        "private_pack_url": "private_pack_url",
+                        "private_pack_summary": "private_pack_summary",
+                        "private_documents_json": "private_documents_json",
+                        "marketing_retainer_cents": "marketing_retainer_cents",
+                        "commission_rate_bps": "commission_rate_bps",
+                        "retainer_payment_status": "retainer_payment_status",
+                        "retainer_paid_date": "retainer_paid_date",
+                        "retainer_payment_method": "retainer_payment_method",
+                        "retainer_payment_ref": "retainer_payment_ref",
+                        "vendor_email": "vendor_email",
+                        "vendor_phone": "vendor_phone",
+                        "is_internal": "is_internal",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "vendor_report_note": "vendor_report_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-227 · Business Brokerage Enquiry & Information Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Listings",
+                    "description": "Read-only reporting view bound to SQLite table \"listings\" in FL-227 · Business Brokerage Enquiry & Information Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_code",
+                    "type": "short_text",
+                    "label": "Listing Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "teaser_headline",
+                    "type": "short_text",
+                    "label": "Teaser Headline",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "region_label",
+                    "type": "short_text",
+                    "label": "Region Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asking_price_cents",
+                    "type": "number",
+                    "label": "Asking Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ebitda_range_label",
+                    "type": "short_text",
+                    "label": "Ebitda Range Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revenue_range_label",
+                    "type": "short_text",
+                    "label": "Revenue Range Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "premise_area_sqm",
+                    "type": "number",
+                    "label": "Premise Area Sqm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "teaser_summary",
+                    "type": "long_text",
+                    "label": "Teaser Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_stage_required",
+                    "type": "short_text",
+                    "label": "Access Stage Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_name",
+                    "type": "short_text",
+                    "label": "Vendor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_legal_name",
+                    "type": "short_text",
+                    "label": "Business Legal Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exact_address",
+                    "type": "long_text",
+                    "label": "Exact Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_financials",
+                    "type": "short_text",
+                    "label": "Private Financials",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_pack_title",
+                    "type": "short_text",
+                    "label": "Private Pack Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_pack_version",
+                    "type": "short_text",
+                    "label": "Private Pack Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_pack_url",
+                    "type": "url",
+                    "label": "Private Pack URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_pack_summary",
+                    "type": "long_text",
+                    "label": "Private Pack Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_documents_json",
+                    "type": "long_text",
+                    "label": "Private Documents Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "marketing_retainer_cents",
+                    "type": "number",
+                    "label": "Marketing Retainer (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_rate_bps",
+                    "type": "number",
+                    "label": "Commission Rate Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retainer_payment_status",
+                    "type": "short_text",
+                    "label": "Retainer Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retainer_paid_date",
+                    "type": "date",
+                    "label": "Retainer Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retainer_payment_method",
+                    "type": "short_text",
+                    "label": "Retainer Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retainer_payment_ref",
+                    "type": "short_text",
+                    "label": "Retainer Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_email",
+                    "type": "email",
+                    "label": "Vendor Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_phone",
+                    "type": "phone",
+                    "label": "Vendor Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_report_note",
+                    "type": "short_text",
+                    "label": "Vendor Report Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Listings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:listings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Listings by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:listings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Listings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:listings",
+                                "titleField": "listing_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "interests",
+            "title": "Interests",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"interests\" in FL-227 · Business Brokerage Enquiry & Information Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Interests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-227-brokerage-enquiry-access-app",
+                    "table": "interests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "interest_code": "interest_code",
+                        "buyer_id": "buyer_id",
+                        "listing_id": "listing_id",
+                        "owner_user_id": "owner_user_id",
+                        "match_score": "match_score",
+                        "enquiry_source": "enquiry_source",
+                        "enquiry_message": "enquiry_message",
+                        "nda_status": "nda_status",
+                        "nda_signed_by": "nda_signed_by",
+                        "nda_signed_at": "nda_signed_at",
+                        "nda_reference": "nda_reference",
+                        "nda_verified_by": "nda_verified_by",
+                        "nda_verified_at": "nda_verified_at",
+                        "pack_access_status": "pack_access_status",
+                        "access_stage": "access_stage",
+                        "access_expires_at": "access_expires_at",
+                        "revoked_at": "revoked_at",
+                        "revoked_reason": "revoked_reason",
+                        "is_internal": "is_internal",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "nda_ip_or_channel": "nda_ip_or_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-227 · Business Brokerage Enquiry & Information Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Interests",
+                    "description": "Read-only reporting view bound to SQLite table \"interests\" in FL-227 · Business Brokerage Enquiry & Information Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "interest_code",
+                    "type": "short_text",
+                    "label": "Interest Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_id",
+                    "type": "linked_record",
+                    "label": "Buyer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buyers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:listings",
+                        "displayFieldIds": [
+                            "listing_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "match_score",
+                    "type": "number",
+                    "label": "Match Score",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_source",
+                    "type": "short_text",
+                    "label": "Enquiry Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_message",
+                    "type": "short_text",
+                    "label": "Enquiry Message",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nda_status",
+                    "type": "short_text",
+                    "label": "Nda Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nda_signed_by",
+                    "type": "short_text",
+                    "label": "Nda Signed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nda_signed_at",
+                    "type": "short_text",
+                    "label": "Nda Signed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nda_reference",
+                    "type": "short_text",
+                    "label": "Nda Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nda_verified_by",
+                    "type": "short_text",
+                    "label": "Nda Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nda_verified_at",
+                    "type": "short_text",
+                    "label": "Nda Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_access_status",
+                    "type": "short_text",
+                    "label": "Pack Access Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_stage",
+                    "type": "short_text",
+                    "label": "Access Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_expires_at",
+                    "type": "short_text",
+                    "label": "Access Expires At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoked_at",
+                    "type": "short_text",
+                    "label": "Revoked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoked_reason",
+                    "type": "long_text",
+                    "label": "Revoked Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nda_ip_or_channel",
+                    "type": "short_text",
+                    "label": "Nda Ip Or Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Interests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Interests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Interests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:interests",
+                                "titleField": "interest_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "approvals",
+            "title": "Approvals",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-227 · Business Brokerage Enquiry & Information Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Approvals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-227-brokerage-enquiry-access-app",
+                    "table": "approvals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "approval_code": "approval_code",
+                        "interest_id": "interest_id",
+                        "buyer_id": "buyer_id",
+                        "listing_id": "listing_id",
+                        "owner_user_id": "owner_user_id",
+                        "decision": "decision",
+                        "approved_stage": "approved_stage",
+                        "approved_by": "approved_by",
+                        "decision_note": "decision_note",
+                        "nda_verified_snapshot": "nda_verified_snapshot",
+                        "expires_on": "expires_on",
+                        "revoked_at": "revoked_at",
+                        "revoked_by": "revoked_by",
+                        "revoked_reason": "revoked_reason",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-227 · Business Brokerage Enquiry & Information Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Approvals",
+                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-227 · Business Brokerage Enquiry & Information Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_code",
+                    "type": "short_text",
+                    "label": "Approval Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interest_id",
+                    "type": "linked_record",
+                    "label": "Interest",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:interests",
+                        "displayFieldIds": [
+                            "interest_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_id",
+                    "type": "linked_record",
+                    "label": "Buyer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buyers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:listings",
+                        "displayFieldIds": [
+                            "listing_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_stage",
+                    "type": "short_text",
+                    "label": "Approved Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_note",
+                    "type": "short_text",
+                    "label": "Decision Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nda_verified_snapshot",
+                    "type": "number",
+                    "label": "Nda Verified Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_on",
+                    "type": "short_text",
+                    "label": "Expires On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoked_at",
+                    "type": "short_text",
+                    "label": "Revoked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoked_by",
+                    "type": "short_text",
+                    "label": "Revoked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoked_reason",
+                    "type": "long_text",
+                    "label": "Revoked Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Approvals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:approvals",
+                                "titleField": "approval_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "releases",
+            "title": "Releases",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in FL-227 · Business Brokerage Enquiry & Information Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-227-brokerage-enquiry-access-app",
+                    "table": "releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "release_code": "release_code",
+                        "interest_id": "interest_id",
+                        "approval_id": "approval_id",
+                        "buyer_id": "buyer_id",
+                        "listing_id": "listing_id",
+                        "owner_user_id": "owner_user_id",
+                        "pack_version": "pack_version",
+                        "document_title": "document_title",
+                        "document_type": "document_type",
+                        "document_url": "document_url",
+                        "delivery_method": "delivery_method",
+                        "watermark_ref": "watermark_ref",
+                        "released_by": "released_by",
+                        "released_at": "released_at",
+                        "expires_on": "expires_on",
+                        "last_viewed_at": "last_viewed_at",
+                        "view_count": "view_count",
+                        "is_internal": "is_internal",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "access_audit_tag": "access_audit_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-227 · Business Brokerage Enquiry & Information Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"releases\" in FL-227 · Business Brokerage Enquiry & Information Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_code",
+                    "type": "short_text",
+                    "label": "Release Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interest_id",
+                    "type": "linked_record",
+                    "label": "Interest",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:interests",
+                        "displayFieldIds": [
+                            "interest_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "approval_id",
+                    "type": "linked_record",
+                    "label": "Approval",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:approvals",
+                        "displayFieldIds": [
+                            "approval_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_id",
+                    "type": "linked_record",
+                    "label": "Buyer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buyers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:listings",
+                        "displayFieldIds": [
+                            "listing_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_version",
+                    "type": "short_text",
+                    "label": "Pack Version",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "document_title",
+                    "type": "short_text",
+                    "label": "Document Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "document_type",
+                    "type": "short_text",
+                    "label": "Document Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_url",
+                    "type": "url",
+                    "label": "Document URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_method",
+                    "type": "short_text",
+                    "label": "Delivery Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "watermark_ref",
+                    "type": "short_text",
+                    "label": "Watermark Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_on",
+                    "type": "short_text",
+                    "label": "Expires On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_viewed_at",
+                    "type": "short_text",
+                    "label": "Last Viewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "view_count",
+                    "type": "number",
+                    "label": "View Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_audit_tag",
+                    "type": "short_text",
+                    "label": "Access AUDit Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Releases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:releases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:releases",
+                                "titleField": "release_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "offers",
+            "title": "Offers",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in FL-227 · Business Brokerage Enquiry & Information Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Offers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-227-brokerage-enquiry-access-app",
+                    "table": "offers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "offer_code": "offer_code",
+                        "interest_id": "interest_id",
+                        "buyer_id": "buyer_id",
+                        "listing_id": "listing_id",
+                        "owner_user_id": "owner_user_id",
+                        "offer_type": "offer_type",
+                        "offer_amount_cents": "offer_amount_cents",
+                        "deposit_cents": "deposit_cents",
+                        "settlement_days": "settlement_days",
+                        "finance_confirmed": "finance_confirmed",
+                        "conditions_summary": "conditions_summary",
+                        "submitted_date": "submitted_date",
+                        "expiry_date": "expiry_date",
+                        "counter_amount_cents": "counter_amount_cents",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "is_internal": "is_internal",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "solicitor_firm": "solicitor_firm"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-227 · Business Brokerage Enquiry & Information Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Offers",
+                    "description": "Read-only reporting view bound to SQLite table \"offers\" in FL-227 · Business Brokerage Enquiry & Information Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_code",
+                    "type": "short_text",
+                    "label": "Offer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interest_id",
+                    "type": "linked_record",
+                    "label": "Interest",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:interests",
+                        "displayFieldIds": [
+                            "interest_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_id",
+                    "type": "linked_record",
+                    "label": "Buyer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buyers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:listings",
+                        "displayFieldIds": [
+                            "listing_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_type",
+                    "type": "short_text",
+                    "label": "Offer Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_amount_cents",
+                    "type": "number",
+                    "label": "Offer Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_cents",
+                    "type": "number",
+                    "label": "Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settlement_days",
+                    "type": "number",
+                    "label": "Settlement Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finance_confirmed",
+                    "type": "number",
+                    "label": "Finance Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conditions_summary",
+                    "type": "long_text",
+                    "label": "Conditions Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_date",
+                    "type": "date",
+                    "label": "Submitted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counter_amount_cents",
+                    "type": "number",
+                    "label": "Counter Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "solicitor_firm",
+                    "type": "short_text",
+                    "label": "Solicitor Firm",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Offers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:offers",
+                                "titleField": "offer_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-227-brokerage-enquiry-access-app",
+            "name": "FL-227 · Business Brokerage Enquiry & Information Access",
+            "description": "Anonymised business brokerage listings, buyer preference matching, confidentiality/NDA verification, revocable private information pack releases, and seller activity summaries separating initial interest from documented offers.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-227-brokerage-enquiry-access-forms",
+            "name": "FL-227 · Business Brokerage Enquiry & Information Access Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-227 · Business Brokerage Enquiry & Information Access's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-227-brokerage-enquiry-access-app",
+                "linkedSoftnAppId": "@packApp:fl-227-brokerage-enquiry-access-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "buyers",
+                    "displayName": "Buyers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "listings",
+                    "displayName": "Listings",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "interests",
+                    "displayName": "Interests",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "approvals",
+                    "displayName": "Approvals",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "releases",
+                    "displayName": "Releases",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "offers",
+                    "displayName": "Offers",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_buyers",
+                    "kind": "chart",
+                    "name": "Total Buyers",
+                    "spec": {
+                        "formId": "@pack:buyers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_buyers",
+                    "kind": "chart",
+                    "name": "Buyers by Status",
+                    "spec": {
+                        "formId": "@pack:buyers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_listings",
+                    "kind": "chart",
+                    "name": "Total Listings",
+                    "spec": {
+                        "formId": "@pack:listings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_listings",
+                    "kind": "chart",
+                    "name": "Listings by Category",
+                    "spec": {
+                        "formId": "@pack:listings",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_interests",
+                    "kind": "chart",
+                    "name": "Total Interests",
+                    "spec": {
+                        "formId": "@pack:interests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_approvals",
+                    "kind": "chart",
+                    "name": "Total Approvals",
+                    "spec": {
+                        "formId": "@pack:approvals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Buyers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:buyers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Buyers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:buyers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Listings",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:listings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Listings by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:listings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Interests",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:interests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Approvals",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "buyers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "buyers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "listings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "listings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "buyers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "buyers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "listings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "listings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

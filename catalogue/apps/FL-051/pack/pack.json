@@ -1,0 +1,37 @@
+{
+  "id": "fl-051-self-storage-unit-management",
+  "slug": "fl-051-self-storage-unit-management",
+  "catalogueId": "FL-051",
+  "name": "Self-Storage Unit Management",
+  "shortName": "Self-Storage Unit Management",
+  "description": "Self-storage facility operations with colour-coded aisle floor plan, tenant move-in drawer, vacancy matcher, occupied vs available area analytics, mandatory post-vacate cleaning check gate, recurring rent billing, and manual receipts.",
+  "icon": "Warehouse",
+  "category": "Property, strata & storage",
+  "tags": [
+    "storage facility",
+    "storage lockers"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-051-self-storage-unit-management.softn",
+  "softnArchiveSha256": "5cc755e43b8c06dc283a4b14dacf799b3b253829c9b63079e658326ca3c4bfa4",
+  "softnPackAppId": "fl-051-self-storage-unit-management-app",
+  "formsPackAppId": "fl-051-self-storage-unit-management-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "units",
+    "tenants",
+    "agreements",
+    "inspections",
+    "charges",
+    "receipts"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

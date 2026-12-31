@@ -1,0 +1,65 @@
+{
+    "id": "fl-263-haul-truck-tyre-life-position-history",
+    "slug": "fl-263-haul-truck-tyre-life-position-history",
+    "catalogueId": "FL-263",
+    "name": "Haul Truck Tyre Life & Position History",
+    "shortName": "Haul Truck Tyre Life & Position History",
+    "description": "Draw interactive haul truck axle maps, move serialised tyres across positions and trucks, capture fitting, inspection, and removal meter readings per vehicle without cross-truck odometer subtraction, and compare cumulative distance and cost per casing.",
+    "icon": "Truck",
+    "category": "Quarries and fleet",
+    "tags": [
+        "fl-263",
+        "haul-truck-tyres",
+        "quarries-and-fleet",
+        "axle-map",
+        "casing-life",
+        "fleet-maintenance"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-263-haul-truck-tyre-life-position-history.softn",
+    "softnArchiveSha256": "24af5352fdbda3fbee72e7dfb0c2d7e6cb1ef817623780ecc58010170a48fd78",
+    "softnPackAppId": "fl-263-haul-truck-tyre-life-position-history-app",
+    "formsPackAppId": "fl-263-haul-truck-tyre-life-position-history-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "vehicles": 3,
+            "positions": 18,
+            "casings": 14,
+            "fitments": 14,
+            "readings": 26,
+            "repairs": 4
+        }
+    },
+    "tables": [
+        "vehicles",
+        "positions",
+        "casings",
+        "fitments",
+        "readings",
+        "repairs"
+    ],
+    "writableTables": [
+        "vehicles"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

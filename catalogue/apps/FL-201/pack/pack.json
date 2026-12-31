@@ -1,0 +1,43 @@
+{
+  "id": "fl-201-printing-signage-proofs",
+  "slug": "fl-201-printing-signage-proofs",
+  "catalogueId": "FL-201",
+  "name": "Printing & Signage Proof Approvals",
+  "shortName": "Printing & Signage Proof Approvals",
+  "description": "Printers upload artwork at a stated size and quantity. Clients pin comments to the proof, request a revision or approve the exact file. The production queue shows the released version, finish and delivery date beside a printable job ticket.",
+  "icon": "Printer",
+  "category": "Creative production & media",
+  "tags": [
+    "print shop",
+    "artwork sign-off",
+    "signage proofs",
+    "proof approvals"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-201-printing-signage-proofs.softn",
+  "softnArchiveSha256": "15ffe6a8e9c3511959fe5e5f4acba6f4fa3ab784286c0a14861e3cc2c3934ce7",
+  "softnPackAppId": "fl-201-printing-signage-proofs-app",
+  "formsPackAppId": "fl-201-printing-signage-proofs-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "print_finishes",
+    "clients",
+    "jobs",
+    "proofs",
+    "revisions",
+    "comments",
+    "decisions",
+    "tickets",
+    "job_payments",
+    "press_checks"
+  ],
+  "formCount": 10,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "fl-021-builder-selections",
+  "slug": "fl-021-builder-selections",
+  "catalogueId": "FL-021",
+  "name": "Builder Selection & Allowance Approvals",
+  "shortName": "Builder Selection & Allowance Approvals",
+  "description": "Residential builder room allowances, shortlisted showroom finishes, live upgrade and credit budget variance ($650 against $500 shows a $150 upgrade), frozen supplier order sheets, immutable approval snapshots, late-change variation review, manual upgrade payment tracking, and CSV exports.",
+  "icon": "Home",
+  "category": "Building, design & construction",
+  "tags": [
+    "home selections",
+    "upgrade budget"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-021-builder-selections.softn",
+  "softnArchiveSha256": "472ff3154da103d88de1754178f011e160fd60a856684bee2afcf7cd6a378290",
+  "softnPackAppId": "fl-021-builder-selections-app",
+  "formsPackAppId": "fl-021-builder-selections-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "projects",
+    "rooms",
+    "allowances",
+    "products",
+    "choices",
+    "approvals",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

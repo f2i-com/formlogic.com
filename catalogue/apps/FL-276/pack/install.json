@@ -1,0 +1,1917 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-276-pottery-studio-kiln-loads-collection",
+        "name": "Pottery Studio Kiln Loads & Collection (SoftN + Forms)",
+        "description": "Tag ceramic pieces by maker and studio-defined firing category, allocate kiln shelf area per load with strict cm2 capacity enforcement, track refires without duplicating pieces, and check fired pieces back to makers for collection.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-276",
+            "pottery-studio",
+            "kiln-loads",
+            "ceramics",
+            "shelf-allocation",
+            "collection"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "makers",
+            "title": "Makers",
+            "icon": "Flame",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"makers\" in Pottery Studio Kiln Loads & Collection.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Makers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-276-pottery-studio-kiln-loads-collection-app",
+                    "table": "makers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "maker_code": "maker_code",
+                        "full_name": "full_name",
+                        "studio_tag_prefix": "studio_tag_prefix",
+                        "membership_tier": "membership_tier",
+                        "email": "email",
+                        "phone": "phone",
+                        "notes": "notes",
+                        "shelf_cubby_code": "shelf_cubby_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#7c4a2d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Makers",
+                    "description": "Synced live to SQLite table \"makers\" in Pottery Studio Kiln Loads & Collection. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "maker_code",
+                    "type": "short_text",
+                    "label": "Maker Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "studio_tag_prefix",
+                    "type": "short_text",
+                    "label": "Studio Tag Prefix",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "membership_tier",
+                    "type": "short_text",
+                    "label": "Membership Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_cubby_code",
+                    "type": "short_text",
+                    "label": "Shelf Cubby Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Makers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:makers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Makers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:makers",
+                                "titleField": "full_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "firing-categories",
+            "title": "Firing Categories",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"firing_categories\" in Pottery Studio Kiln Loads & Collection.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Firing Categories",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-276-pottery-studio-kiln-loads-collection-app",
+                    "table": "firing_categories",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "category_code": "category_code",
+                        "name": "name",
+                        "firing_stage": "firing_stage",
+                        "compatibility_group": "compatibility_group",
+                        "rate_per_100cm2_cents": "rate_per_100cm2_cents",
+                        "description": "description",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pottery Studio Kiln Loads & Collection application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c4a2d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Firing Categories",
+                    "description": "Read-only reporting view bound to SQLite table \"firing_categories\" in Pottery Studio Kiln Loads & Collection. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category_code",
+                    "type": "short_text",
+                    "label": "Category Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "firing_stage",
+                    "type": "short_text",
+                    "label": "Firing Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compatibility_group",
+                    "type": "short_text",
+                    "label": "Compatibility Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_per_100cm2_cents",
+                    "type": "number",
+                    "label": "Rate Per 100cm2 (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Firing Categories",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:firing-categories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Firing Categories by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:firing-categories",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Firing Categories",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:firing-categories",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "kiln-loads",
+            "title": "Kiln Loads",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"kiln_loads\" in Pottery Studio Kiln Loads & Collection.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Kiln Loads",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-276-pottery-studio-kiln-loads-collection-app",
+                    "table": "kiln_loads",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "load_code": "load_code",
+                        "kiln_name": "kiln_name",
+                        "category_id": "category_id",
+                        "scheduled_date": "scheduled_date",
+                        "unloaded_date": "unloaded_date",
+                        "notes": "notes",
+                        "shelf_count": "shelf_count",
+                        "total_capacity_cm2": "total_capacity_cm2",
+                        "allocated_cm2": "allocated_cm2",
+                        "remaining_cm2": "remaining_cm2",
+                        "pieces_count": "pieces_count",
+                        "refire_pieces_count": "refire_pieces_count",
+                        "status": "status",
+                        "unloaded_by": "unloaded_by",
+                        "unloaded_at": "unloaded_at",
+                        "unload_note": "unload_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pottery Studio Kiln Loads & Collection application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c4a2d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Kiln Loads",
+                    "description": "Read-only reporting view bound to SQLite table \"kiln_loads\" in Pottery Studio Kiln Loads & Collection. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "load_code",
+                    "type": "short_text",
+                    "label": "Load Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "kiln_name",
+                    "type": "short_text",
+                    "label": "Kiln Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category_id",
+                    "type": "number",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unloaded_date",
+                    "type": "date",
+                    "label": "Unloaded Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_count",
+                    "type": "number",
+                    "label": "Shelf Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_capacity_cm2",
+                    "type": "number",
+                    "label": "Total Capacity Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cm2",
+                    "type": "number",
+                    "label": "Allocated Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_cm2",
+                    "type": "number",
+                    "label": "Remaining Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pieces_count",
+                    "type": "number",
+                    "label": "Pieces Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refire_pieces_count",
+                    "type": "number",
+                    "label": "Refire Pieces Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unloaded_by",
+                    "type": "short_text",
+                    "label": "Unloaded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unloaded_at",
+                    "type": "short_text",
+                    "label": "Unloaded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unload_note",
+                    "type": "short_text",
+                    "label": "Unload Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Kiln Loads",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kiln-loads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Kiln Loads by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kiln-loads",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Kiln Loads",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:kiln-loads",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "kiln-shelves",
+            "title": "Kiln Shelves",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"kiln_shelves\" in Pottery Studio Kiln Loads & Collection.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Kiln Shelves",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-276-pottery-studio-kiln-loads-collection-app",
+                    "table": "kiln_shelves",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "load_id": "load_id",
+                        "shelf_code": "shelf_code",
+                        "deck_number": "deck_number",
+                        "capacity_cm2": "capacity_cm2",
+                        "max_height_mm": "max_height_mm",
+                        "allocated_cm2": "allocated_cm2",
+                        "remaining_cm2": "remaining_cm2",
+                        "pieces_count": "pieces_count",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pottery Studio Kiln Loads & Collection application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c4a2d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Kiln Shelves",
+                    "description": "Read-only reporting view bound to SQLite table \"kiln_shelves\" in Pottery Studio Kiln Loads & Collection. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "load_id",
+                    "type": "linked_record",
+                    "label": "Load",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kiln-loads",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shelf_code",
+                    "type": "short_text",
+                    "label": "Shelf Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "deck_number",
+                    "type": "number",
+                    "label": "Deck Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_cm2",
+                    "type": "number",
+                    "label": "Capacity Cm2",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_height_mm",
+                    "type": "number",
+                    "label": "Max Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cm2",
+                    "type": "number",
+                    "label": "Allocated Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_cm2",
+                    "type": "number",
+                    "label": "Remaining Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pieces_count",
+                    "type": "number",
+                    "label": "Pieces Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Kiln Shelves",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kiln-shelves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Kiln Shelves by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kiln-shelves",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Kiln Shelves",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:kiln-shelves",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pieces",
+            "title": "Pieces",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pieces\" in Pottery Studio Kiln Loads & Collection.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pieces",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-276-pottery-studio-kiln-loads-collection-app",
+                    "table": "pieces",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tag_code": "tag_code",
+                        "maker_id": "maker_id",
+                        "category_id": "category_id",
+                        "title": "title",
+                        "clay_body": "clay_body",
+                        "glaze_note": "glaze_note",
+                        "footprint_cm2": "footprint_cm2",
+                        "height_mm": "height_mm",
+                        "firing_count": "firing_count",
+                        "refire_count": "refire_count",
+                        "current_load_id": "current_load_id",
+                        "current_shelf_id": "current_shelf_id",
+                        "collection_shelf_ref": "collection_shelf_ref",
+                        "fee_total_cents": "fee_total_cents",
+                        "status": "status",
+                        "status_reason": "status_reason",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pottery Studio Kiln Loads & Collection application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c4a2d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pieces",
+                    "description": "Read-only reporting view bound to SQLite table \"pieces\" in Pottery Studio Kiln Loads & Collection. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_code",
+                    "type": "short_text",
+                    "label": "Tag Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "maker_id",
+                    "type": "linked_record",
+                    "label": "Maker",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:makers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "category_id",
+                    "type": "number",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "clay_body",
+                    "type": "short_text",
+                    "label": "Clay Body",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "glaze_note",
+                    "type": "short_text",
+                    "label": "Glaze Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "footprint_cm2",
+                    "type": "number",
+                    "label": "Footprint Cm2",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "firing_count",
+                    "type": "number",
+                    "label": "Firing Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refire_count",
+                    "type": "number",
+                    "label": "Refire Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_load_id",
+                    "type": "number",
+                    "label": "Current Load",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_shelf_id",
+                    "type": "number",
+                    "label": "Current Shelf",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_shelf_ref",
+                    "type": "short_text",
+                    "label": "Collection Shelf Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_total_cents",
+                    "type": "number",
+                    "label": "Fee Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status_reason",
+                    "type": "long_text",
+                    "label": "Status Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pieces",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pieces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pieces by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pieces",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pieces",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pieces",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "load-bookings",
+            "title": "Load Bookings",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"load_bookings\" in Pottery Studio Kiln Loads & Collection.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Load Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-276-pottery-studio-kiln-loads-collection-app",
+                    "table": "load_bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "load_id": "load_id",
+                        "shelf_id": "shelf_id",
+                        "piece_id": "piece_id",
+                        "attempt_number": "attempt_number",
+                        "is_refire": "is_refire",
+                        "allocated_cm2": "allocated_cm2",
+                        "fee_cents": "fee_cents",
+                        "outcome": "outcome",
+                        "note": "note",
+                        "booked_by": "booked_by",
+                        "unloaded_at": "unloaded_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Pottery Studio Kiln Loads & Collection application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c4a2d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Load Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"load_bookings\" in Pottery Studio Kiln Loads & Collection. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "load_id",
+                    "type": "linked_record",
+                    "label": "Load",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kiln-loads",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shelf_id",
+                    "type": "number",
+                    "label": "Shelf",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "piece_id",
+                    "type": "linked_record",
+                    "label": "Piece",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pieces",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "attempt_number",
+                    "type": "number",
+                    "label": "Attempt Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_refire",
+                    "type": "number",
+                    "label": "Is Refire",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cm2",
+                    "type": "number",
+                    "label": "Allocated Cm2",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_cents",
+                    "type": "number",
+                    "label": "Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "note",
+                    "type": "short_text",
+                    "label": "Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booked_by",
+                    "type": "short_text",
+                    "label": "Booked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unloaded_at",
+                    "type": "short_text",
+                    "label": "Unloaded At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Load Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:load-bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Load Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:load-bookings",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "attempt_number"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collections",
+            "title": "Collections",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in Pottery Studio Kiln Loads & Collection.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-276-pottery-studio-kiln-loads-collection-app",
+                    "table": "collections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "collection_code": "collection_code",
+                        "maker_id": "maker_id",
+                        "piece_id": "piece_id",
+                        "pickup_by_name": "pickup_by_name",
+                        "checked_out_by": "checked_out_by",
+                        "collected_date": "collected_date",
+                        "condition_on_pickup": "condition_on_pickup",
+                        "fee_collected_cents": "fee_collected_cents",
+                        "notes": "notes",
+                        "status": "status",
+                        "reversed_at": "reversed_at",
+                        "reversal_reason": "reversal_reason",
+                        "pickup_bay_ref": "pickup_bay_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pottery Studio Kiln Loads & Collection application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c4a2d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collections",
+                    "description": "Read-only reporting view bound to SQLite table \"collections\" in Pottery Studio Kiln Loads & Collection. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_code",
+                    "type": "short_text",
+                    "label": "Collection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "maker_id",
+                    "type": "linked_record",
+                    "label": "Maker",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:makers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "piece_id",
+                    "type": "linked_record",
+                    "label": "Piece",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pieces",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pickup_by_name",
+                    "type": "short_text",
+                    "label": "Pickup By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_out_by",
+                    "type": "short_text",
+                    "label": "Checked Out By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_on_pickup",
+                    "type": "short_text",
+                    "label": "Condition On Pickup",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_collected_cents",
+                    "type": "number",
+                    "label": "Fee Collected (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_at",
+                    "type": "short_text",
+                    "label": "Reversed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_bay_ref",
+                    "type": "short_text",
+                    "label": "Pickup Bay Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Collections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collections",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-276-pottery-studio-kiln-loads-collection-app",
+            "name": "Pottery Studio Kiln Loads & Collection",
+            "description": "Tag ceramic pieces by maker and studio-defined firing category, allocate kiln shelf area per load with strict cm2 capacity enforcement, track refires without duplicating pieces, and check fired pieces back to makers for collection.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#7c4a2d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-276-pottery-studio-kiln-loads-collection-forms",
+            "name": "Pottery Studio Kiln Loads & Collection Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Pottery Studio Kiln Loads & Collection's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-276-pottery-studio-kiln-loads-collection-app",
+                "linkedSoftnAppId": "@packApp:fl-276-pottery-studio-kiln-loads-collection-app"
+            },
+            "theme": {
+                "primaryColor": "#7c4a2d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "makers",
+                    "displayName": "Makers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "firing-categories",
+                    "displayName": "Firing Categories",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "kiln-loads",
+                    "displayName": "Kiln Loads",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "kiln-shelves",
+                    "displayName": "Kiln Shelves",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pieces",
+                    "displayName": "Pieces",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "load-bookings",
+                    "displayName": "Load Bookings",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collections",
+                    "displayName": "Collections",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_makers",
+                    "kind": "chart",
+                    "name": "Total Makers",
+                    "spec": {
+                        "formId": "@pack:makers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_firing_categories",
+                    "kind": "chart",
+                    "name": "Total Firing Categories",
+                    "spec": {
+                        "formId": "@pack:firing-categories",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_firing_categories",
+                    "kind": "chart",
+                    "name": "Firing Categories by Status",
+                    "spec": {
+                        "formId": "@pack:firing-categories",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_kiln_loads",
+                    "kind": "chart",
+                    "name": "Total Kiln Loads",
+                    "spec": {
+                        "formId": "@pack:kiln-loads",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_kiln_shelves",
+                    "kind": "chart",
+                    "name": "Total Kiln Shelves",
+                    "spec": {
+                        "formId": "@pack:kiln-shelves",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Makers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:makers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Firing Categories",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:firing-categories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Firing Categories by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:firing-categories",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Kiln Loads",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:kiln-loads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Kiln Shelves",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:kiln-shelves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "makers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "makers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "makers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "makers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "firing-categories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "firing-categories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kiln-loads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kiln-loads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kiln-shelves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kiln-shelves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pieces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pieces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "load-bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "load-bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "makers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "makers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "firing-categories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "firing-categories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kiln-loads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kiln-loads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kiln-shelves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kiln-shelves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pieces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pieces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "load-bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "load-bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

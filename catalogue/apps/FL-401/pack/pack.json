@@ -1,0 +1,60 @@
+{
+    "id": "fl-401-hay-bale-stacks-feed-deliveries",
+    "slug": "fl-401-hay-bale-stacks-feed-deliveries",
+    "catalogueId": "FL-401",
+    "name": "Hay Bale Stacks & Feed Deliveries",
+    "shortName": "Hay Bale Stacks & Feed Deliveries",
+    "description": "Track baling runs, physical hay stack locations, damaged bales separately from saleable stock, customer commitments by bale size, and confirmed outbound feed deliveries.",
+    "icon": "Warehouse",
+    "category": "Rural contractors and growers",
+    "tags": [
+        "fl-401"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-401-hay-bale-stacks-feed-deliveries.softn",
+    "softnArchiveSha256": "75112410db8f08a47b324a900868bbd6ab3f243a02328745dacbe325f50eefa2",
+    "softnPackAppId": "fl-401-hay-bale-stacks-feed-deliveries-app",
+    "formsPackAppId": "fl-401-hay-bale-stacks-feed-deliveries-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "fields": 2,
+            "bale_types": 3,
+            "baling_runs": 2,
+            "hay_stacks": 2,
+            "reservations": 2,
+            "feed_loads": 2
+        }
+    },
+    "tables": [
+        "fields",
+        "bale_types",
+        "baling_runs",
+        "hay_stacks",
+        "reservations",
+        "feed_loads"
+    ],
+    "writableTables": [
+        "fields"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

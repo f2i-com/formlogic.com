@@ -1,0 +1,2175 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-288-museum-object-loans-condition-reports",
+        "name": "Museum Object Loans & Condition Reports (SoftN + Forms)",
+        "description": "Record borrowed artworks, match outgoing and incoming condition photographs by viewpoint across touring venues, and manage lender acknowledgements.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-288",
+            "museum-loans",
+            "condition-reports",
+            "travelling-exhibitions",
+            "conservation",
+            "registrars",
+            "galleries"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "lenders",
+            "title": "Lenders",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"lenders\" in Museum Object Loans & Condition Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lenders",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-288-museum-object-loans-condition-reports-app",
+                    "table": "lenders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "institution_code": "institution_code",
+                        "lender_code": "lender_code",
+                        "lender_name": "lender_name",
+                        "lender_type": "lender_type",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "city": "city",
+                        "state_region": "state_region",
+                        "country": "country",
+                        "website_url": "website_url",
+                        "credit_line_default": "credit_line_default",
+                        "notes": "notes",
+                        "accreditation_ref": "accreditation_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lenders",
+                    "description": "Synced live to SQLite table \"lenders\" in Museum Object Loans & Condition Reports. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "institution_code",
+                    "type": "short_text",
+                    "label": "Institution Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lender_code",
+                    "type": "short_text",
+                    "label": "Lender Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lender_name",
+                    "type": "short_text",
+                    "label": "Lender Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lender_type",
+                    "type": "short_text",
+                    "label": "Lender Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "city",
+                    "type": "short_text",
+                    "label": "City",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "state_region",
+                    "type": "short_text",
+                    "label": "State Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "country",
+                    "type": "short_text",
+                    "label": "Country",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_line_default",
+                    "type": "short_text",
+                    "label": "Credit Line Default",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accreditation_ref",
+                    "type": "short_text",
+                    "label": "Accreditation Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lenders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lenders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lenders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lenders",
+                                "titleField": "institution_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "venues",
+            "title": "Venues",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"venues\" in Museum Object Loans & Condition Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Venues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-288-museum-object-loans-condition-reports-app",
+                    "table": "venues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "institution_code": "institution_code",
+                        "venue_code": "venue_code",
+                        "venue_name": "venue_name",
+                        "city": "city",
+                        "state_region": "state_region",
+                        "country": "country",
+                        "tour_sequence": "tour_sequence",
+                        "facility_report_ref": "facility_report_ref",
+                        "climate_temp_target_tenths_c": "climate_temp_target_tenths_c",
+                        "climate_rh_target_pct": "climate_rh_target_pct",
+                        "registrar_contact": "registrar_contact",
+                        "registrar_email": "registrar_email",
+                        "status": "status",
+                        "inbound_legs_count": "inbound_legs_count",
+                        "outbound_legs_count": "outbound_legs_count",
+                        "pending_views_count": "pending_views_count",
+                        "notes": "notes",
+                        "loading_dock_spec": "loading_dock_spec"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Museum Object Loans & Condition Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Venues",
+                    "description": "Read-only reporting view bound to SQLite table \"venues\" in Museum Object Loans & Condition Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "institution_code",
+                    "type": "short_text",
+                    "label": "Institution Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_code",
+                    "type": "short_text",
+                    "label": "Venue Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "city",
+                    "type": "short_text",
+                    "label": "City",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "state_region",
+                    "type": "short_text",
+                    "label": "State Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "country",
+                    "type": "short_text",
+                    "label": "Country",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tour_sequence",
+                    "type": "number",
+                    "label": "Tour Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_report_ref",
+                    "type": "short_text",
+                    "label": "Facility Report Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "climate_temp_target_tenths_c",
+                    "type": "number",
+                    "label": "Climate Temp Target Tenths C",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "climate_rh_target_pct",
+                    "type": "number",
+                    "label": "Climate Rh Target Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registrar_contact",
+                    "type": "short_text",
+                    "label": "Registrar Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registrar_email",
+                    "type": "email",
+                    "label": "Registrar Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inbound_legs_count",
+                    "type": "number",
+                    "label": "Inbound Legs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outbound_legs_count",
+                    "type": "number",
+                    "label": "Outbound Legs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_views_count",
+                    "type": "number",
+                    "label": "Pending Views Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loading_dock_spec",
+                    "type": "short_text",
+                    "label": "Loading Dock Spec",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Venues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:venues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Venues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:venues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Venues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:venues",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "objects",
+            "title": "Objects",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"objects\" in Museum Object Loans & Condition Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Objects",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-288-museum-object-loans-condition-reports-app",
+                    "table": "objects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "institution_code": "institution_code",
+                        "lender_id": "lender_id",
+                        "home_venue_id": "home_venue_id",
+                        "current_venue_id": "current_venue_id",
+                        "accession_number": "accession_number",
+                        "loan_agreement_ref": "loan_agreement_ref",
+                        "title": "title",
+                        "artist_maker": "artist_maker",
+                        "creation_date_text": "creation_date_text",
+                        "medium": "medium",
+                        "dimensions_mm": "dimensions_mm",
+                        "weight_grams": "weight_grams",
+                        "crate_code": "crate_code",
+                        "insured_value_cents": "insured_value_cents",
+                        "loan_start_date": "loan_start_date",
+                        "loan_end_date": "loan_end_date",
+                        "required_viewpoints_csv": "required_viewpoints_csv",
+                        "catalogue_url": "catalogue_url",
+                        "status": "status",
+                        "legs_count": "legs_count",
+                        "completed_legs_count": "completed_legs_count",
+                        "pending_views_count": "pending_views_count",
+                        "flagged_views_count": "flagged_views_count",
+                        "pending_acks_count": "pending_acks_count",
+                        "notes": "notes",
+                        "handling_class": "handling_class"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Museum Object Loans & Condition Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Objects",
+                    "description": "Read-only reporting view bound to SQLite table \"objects\" in Museum Object Loans & Condition Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "institution_code",
+                    "type": "short_text",
+                    "label": "Institution Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lender_id",
+                    "type": "linked_record",
+                    "label": "Lender",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lenders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "home_venue_id",
+                    "type": "number",
+                    "label": "Home Venue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_venue_id",
+                    "type": "number",
+                    "label": "Current Venue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accession_number",
+                    "type": "short_text",
+                    "label": "Accession Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_agreement_ref",
+                    "type": "short_text",
+                    "label": "Loan Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "artist_maker",
+                    "type": "short_text",
+                    "label": "Artist Maker",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "creation_date_text",
+                    "type": "short_text",
+                    "label": "Creation Date Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "medium",
+                    "type": "short_text",
+                    "label": "Medium",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dimensions_mm",
+                    "type": "short_text",
+                    "label": "Dimensions Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crate_code",
+                    "type": "short_text",
+                    "label": "Crate Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "insured_value_cents",
+                    "type": "number",
+                    "label": "Insured Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_start_date",
+                    "type": "date",
+                    "label": "Loan Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_end_date",
+                    "type": "date",
+                    "label": "Loan End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_viewpoints_csv",
+                    "type": "short_text",
+                    "label": "Required Viewpoints CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogue_url",
+                    "type": "url",
+                    "label": "Catalogue URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "legs_count",
+                    "type": "number",
+                    "label": "Legs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_legs_count",
+                    "type": "number",
+                    "label": "Completed Legs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_views_count",
+                    "type": "number",
+                    "label": "Pending Views Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_views_count",
+                    "type": "number",
+                    "label": "Flagged Views Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_acks_count",
+                    "type": "number",
+                    "label": "Pending Acks Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handling_class",
+                    "type": "short_text",
+                    "label": "Handling Class",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Objects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:objects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Objects by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:objects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Objects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:objects",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "legs",
+            "title": "Legs",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"legs\" in Museum Object Loans & Condition Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Legs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-288-museum-object-loans-condition-reports-app",
+                    "table": "legs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "institution_code": "institution_code",
+                        "object_id": "object_id",
+                        "from_venue_id": "from_venue_id",
+                        "to_venue_id": "to_venue_id",
+                        "leg_code": "leg_code",
+                        "leg_sequence": "leg_sequence",
+                        "transfer_batch_code": "transfer_batch_code",
+                        "dispatch_date": "dispatch_date",
+                        "arrival_date": "arrival_date",
+                        "courier_name": "courier_name",
+                        "carrier_ref": "carrier_ref",
+                        "dispatch_seal_ref": "dispatch_seal_ref",
+                        "dispatched_by": "dispatched_by",
+                        "received_by": "received_by",
+                        "total_views_count": "total_views_count",
+                        "outgoing_views_count": "outgoing_views_count",
+                        "incoming_views_count": "incoming_views_count",
+                        "matched_views_count": "matched_views_count",
+                        "completed_views_count": "completed_views_count",
+                        "pending_views_count": "pending_views_count",
+                        "change_detected_count": "change_detected_count",
+                        "comparison_status": "comparison_status",
+                        "status": "status",
+                        "comparison_completed_at": "comparison_completed_at",
+                        "comparison_completed_by": "comparison_completed_by",
+                        "cancelled_at": "cancelled_at",
+                        "cancelled_by": "cancelled_by",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "transport_manifest_ref": "transport_manifest_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Museum Object Loans & Condition Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Legs",
+                    "description": "Read-only reporting view bound to SQLite table \"legs\" in Museum Object Loans & Condition Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "institution_code",
+                    "type": "short_text",
+                    "label": "Institution Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "object_id",
+                    "type": "linked_record",
+                    "label": "Object",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:objects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_venue_id",
+                    "type": "number",
+                    "label": "From Venue",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_venue_id",
+                    "type": "number",
+                    "label": "To Venue",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "leg_code",
+                    "type": "short_text",
+                    "label": "Leg Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "leg_sequence",
+                    "type": "number",
+                    "label": "Leg Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_batch_code",
+                    "type": "short_text",
+                    "label": "Transfer Batch Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_date",
+                    "type": "date",
+                    "label": "Arrival Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "courier_name",
+                    "type": "short_text",
+                    "label": "Courier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_ref",
+                    "type": "short_text",
+                    "label": "Carrier Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_seal_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Seal Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_by",
+                    "type": "short_text",
+                    "label": "Dispatched By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_by",
+                    "type": "short_text",
+                    "label": "Received By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_views_count",
+                    "type": "number",
+                    "label": "Total Views Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_views_count",
+                    "type": "number",
+                    "label": "Outgoing Views Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_views_count",
+                    "type": "number",
+                    "label": "Incoming Views Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_views_count",
+                    "type": "number",
+                    "label": "Matched Views Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_views_count",
+                    "type": "number",
+                    "label": "Completed Views Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_views_count",
+                    "type": "number",
+                    "label": "Pending Views Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_detected_count",
+                    "type": "number",
+                    "label": "Change Detected Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_status",
+                    "type": "short_text",
+                    "label": "Comparison Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_completed_at",
+                    "type": "short_text",
+                    "label": "Comparison Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_completed_by",
+                    "type": "short_text",
+                    "label": "Comparison Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by",
+                    "type": "short_text",
+                    "label": "Cancelled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transport_manifest_ref",
+                    "type": "short_text",
+                    "label": "Transport Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Legs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:legs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Legs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:legs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Legs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:legs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "condition-views",
+            "title": "Condition Views",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"condition_views\" in Museum Object Loans & Condition Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Condition Views",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-288-museum-object-loans-condition-reports-app",
+                    "table": "condition_views",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "institution_code": "institution_code",
+                        "object_id": "object_id",
+                        "leg_id": "leg_id",
+                        "view_code": "view_code",
+                        "viewpoint": "viewpoint",
+                        "viewpoint_label": "viewpoint_label",
+                        "outgoing_photo_ref": "outgoing_photo_ref",
+                        "outgoing_photo_url": "outgoing_photo_url",
+                        "outgoing_photo_sha256": "outgoing_photo_sha256",
+                        "outgoing_captured_at": "outgoing_captured_at",
+                        "outgoing_photographer": "outgoing_photographer",
+                        "outgoing_condition_grade": "outgoing_condition_grade",
+                        "outgoing_notes": "outgoing_notes",
+                        "outgoing_locked": "outgoing_locked",
+                        "incoming_photo_ref": "incoming_photo_ref",
+                        "incoming_photo_url": "incoming_photo_url",
+                        "incoming_photo_sha256": "incoming_photo_sha256",
+                        "incoming_captured_at": "incoming_captured_at",
+                        "incoming_photographer": "incoming_photographer",
+                        "incoming_condition_grade": "incoming_condition_grade",
+                        "incoming_notes": "incoming_notes",
+                        "is_late_arrival_image": "is_late_arrival_image",
+                        "comparison_status": "comparison_status",
+                        "comparison_outcome": "comparison_outcome",
+                        "compared_by": "compared_by",
+                        "compared_at": "compared_at",
+                        "comparison_notes": "comparison_notes",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "lighting_setup": "lighting_setup"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Museum Object Loans & Condition Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Condition Views",
+                    "description": "Read-only reporting view bound to SQLite table \"condition_views\" in Museum Object Loans & Condition Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "institution_code",
+                    "type": "short_text",
+                    "label": "Institution Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "object_id",
+                    "type": "linked_record",
+                    "label": "Object",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:objects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "leg_id",
+                    "type": "linked_record",
+                    "label": "Leg",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:legs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "view_code",
+                    "type": "short_text",
+                    "label": "View Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "viewpoint",
+                    "type": "short_text",
+                    "label": "Viewpoint",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "viewpoint_label",
+                    "type": "short_text",
+                    "label": "Viewpoint Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_photo_ref",
+                    "type": "short_text",
+                    "label": "Outgoing Photo Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_photo_url",
+                    "type": "url",
+                    "label": "Outgoing Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_photo_sha256",
+                    "type": "short_text",
+                    "label": "Outgoing Photo Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_captured_at",
+                    "type": "short_text",
+                    "label": "Outgoing Captured At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_photographer",
+                    "type": "short_text",
+                    "label": "Outgoing Photographer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_condition_grade",
+                    "type": "short_text",
+                    "label": "Outgoing Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_notes",
+                    "type": "long_text",
+                    "label": "Outgoing Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_locked",
+                    "type": "number",
+                    "label": "Outgoing Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_photo_ref",
+                    "type": "short_text",
+                    "label": "Incoming Photo Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_photo_url",
+                    "type": "url",
+                    "label": "Incoming Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_photo_sha256",
+                    "type": "short_text",
+                    "label": "Incoming Photo Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_captured_at",
+                    "type": "short_text",
+                    "label": "Incoming Captured At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_photographer",
+                    "type": "short_text",
+                    "label": "Incoming Photographer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_condition_grade",
+                    "type": "short_text",
+                    "label": "Incoming Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_notes",
+                    "type": "long_text",
+                    "label": "Incoming Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_late_arrival_image",
+                    "type": "number",
+                    "label": "Is Late Arrival Image",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_status",
+                    "type": "short_text",
+                    "label": "Comparison Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_outcome",
+                    "type": "short_text",
+                    "label": "Comparison Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compared_by",
+                    "type": "short_text",
+                    "label": "Compared By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compared_at",
+                    "type": "short_text",
+                    "label": "Compared At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_notes",
+                    "type": "long_text",
+                    "label": "Comparison Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lighting_setup",
+                    "type": "short_text",
+                    "label": "Lighting Setup",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Condition Views",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:condition-views",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Condition Views",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:condition-views",
+                                "titleField": "institution_code",
+                                "limit": 10,
+                                "subtitleField": "view_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "acknowledgements",
+            "title": "Acknowledgements",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"acknowledgements\" in Museum Object Loans & Condition Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Acknowledgements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-288-museum-object-loans-condition-reports-app",
+                    "table": "acknowledgements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "institution_code": "institution_code",
+                        "lender_id": "lender_id",
+                        "object_id": "object_id",
+                        "leg_id": "leg_id",
+                        "venue_id": "venue_id",
+                        "ack_code": "ack_code",
+                        "ack_type": "ack_type",
+                        "requested_date": "requested_date",
+                        "due_date": "due_date",
+                        "acknowledged_date": "acknowledged_date",
+                        "lender_signatory": "lender_signatory",
+                        "response_reference": "response_reference",
+                        "status": "status",
+                        "query_notes": "query_notes",
+                        "recorded_by": "recorded_by",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "signed_document_ref": "signed_document_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Museum Object Loans & Condition Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Acknowledgements",
+                    "description": "Read-only reporting view bound to SQLite table \"acknowledgements\" in Museum Object Loans & Condition Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "institution_code",
+                    "type": "short_text",
+                    "label": "Institution Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lender_id",
+                    "type": "linked_record",
+                    "label": "Lender",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lenders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "object_id",
+                    "type": "linked_record",
+                    "label": "Object",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:objects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "leg_id",
+                    "type": "linked_record",
+                    "label": "Leg",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:legs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "venue_id",
+                    "type": "linked_record",
+                    "label": "Venue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:venues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "ack_code",
+                    "type": "short_text",
+                    "label": "Ack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_type",
+                    "type": "short_text",
+                    "label": "Ack Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_date",
+                    "type": "date",
+                    "label": "Acknowledged Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lender_signatory",
+                    "type": "short_text",
+                    "label": "Lender Signatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_reference",
+                    "type": "short_text",
+                    "label": "Response Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "query_notes",
+                    "type": "long_text",
+                    "label": "Query Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_document_ref",
+                    "type": "short_text",
+                    "label": "Signed Document Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:acknowledgements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Acknowledgements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:acknowledgements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:acknowledgements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-288-museum-object-loans-condition-reports-app",
+            "name": "Museum Object Loans & Condition Reports",
+            "description": "Record borrowed artworks, match outgoing and incoming condition photographs by viewpoint across touring venues, and manage lender acknowledgements.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-288-museum-object-loans-condition-reports-forms",
+            "name": "Museum Object Loans & Condition Reports Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Museum Object Loans & Condition Reports's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-288-museum-object-loans-condition-reports-app",
+                "linkedSoftnAppId": "@packApp:fl-288-museum-object-loans-condition-reports-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "lenders",
+                    "displayName": "Lenders",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "venues",
+                    "displayName": "Venues",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "objects",
+                    "displayName": "Objects",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "legs",
+                    "displayName": "Legs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "condition-views",
+                    "displayName": "Condition Views",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "acknowledgements",
+                    "displayName": "Acknowledgements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_lenders",
+                    "kind": "chart",
+                    "name": "Total Lenders",
+                    "spec": {
+                        "formId": "@pack:lenders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_venues",
+                    "kind": "chart",
+                    "name": "Total Venues",
+                    "spec": {
+                        "formId": "@pack:venues",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_venues",
+                    "kind": "chart",
+                    "name": "Venues by Status",
+                    "spec": {
+                        "formId": "@pack:venues",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_objects",
+                    "kind": "chart",
+                    "name": "Total Objects",
+                    "spec": {
+                        "formId": "@pack:objects",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_legs",
+                    "kind": "chart",
+                    "name": "Total Legs",
+                    "spec": {
+                        "formId": "@pack:legs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Lenders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lenders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Venues",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:venues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Venues by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:venues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Objects",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:objects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Legs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:legs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "lenders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lenders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lenders",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "lenders",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "venues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "venues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "objects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "objects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "condition-views",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "condition-views",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "lenders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lenders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "venues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "venues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "objects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "objects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "condition-views",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "condition-views",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

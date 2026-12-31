@@ -1,0 +1,66 @@
+{
+    "id": "fl-298-community-workshop-machine-bookings",
+    "slug": "fl-298-community-workshop-machine-bookings",
+    "catalogueId": "FL-298",
+    "name": "Workshop Machine Bookings",
+    "shortName": "Workshop Machine Bookings",
+    "description": "Combine makerspace machine availability with member induction approvals, supervision windows, and per-machine maintenance blocks. Automatically flag bookings affected by later approval expiry, supervision gaps, or maintenance blocks for staff review.",
+    "icon": "Wrench",
+    "category": "Agriculture and community",
+    "tags": [
+        "fl-298",
+        "makerspace",
+        "tool-club",
+        "machine-bookings",
+        "inductions",
+        "supervision",
+        "maintenance-blocks"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-298-community-workshop-machine-bookings.softn",
+    "softnArchiveSha256": "ccf89ff21e819d74d274a3c6e38c343d7a5123f737105f6b90eee92fc472c627",
+    "softnPackAppId": "fl-298-community-workshop-machine-bookings-app",
+    "formsPackAppId": "fl-298-community-workshop-machine-bookings-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "members": 4,
+            "machines": 4,
+            "inductions": 5,
+            "supervisors": 3,
+            "reservations": 5,
+            "blocks": 1
+        }
+    },
+    "tables": [
+        "members",
+        "machines",
+        "inductions",
+        "supervisors",
+        "reservations",
+        "blocks"
+    ],
+    "writableTables": [
+        "members"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

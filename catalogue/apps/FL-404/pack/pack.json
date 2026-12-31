@@ -1,0 +1,66 @@
+{
+    "id": "fl-404-native-plant-revegetation-orders",
+    "slug": "fl-404-native-plant-revegetation-orders",
+    "catalogueId": "FL-404",
+    "name": "Native Plant Reveg Orders",
+    "shortName": "Native Plant Reveg Orders",
+    "description": "Translate restoration project planting schedules into species, provenance and delivery-stage requirements. Match qualifying nursery lots, track local-provenance shortfalls separately from other-origin stock, and document approved shortfall substitutions.",
+    "icon": "Sprout",
+    "category": "Rural contractors and growers",
+    "tags": [
+        "fl-404",
+        "native-plants",
+        "revegetation",
+        "restoration-nursery",
+        "provenance",
+        "planting-schedule",
+        "substitutions"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-404-native-plant-revegetation-orders.softn",
+    "softnArchiveSha256": "59c92da2b43970114b7cb2303fd1edc3414b26222cc109ffc9d6bbe58d43a3ce",
+    "softnPackAppId": "fl-404-native-plant-revegetation-orders-app",
+    "formsPackAppId": "fl-404-native-plant-revegetation-orders-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "provenances": 3,
+            "species": 3,
+            "projects": 2,
+            "nursery_lots": 4,
+            "planting_stages": 3,
+            "allocations": 4
+        }
+    },
+    "tables": [
+        "provenances",
+        "species",
+        "projects",
+        "nursery_lots",
+        "planting_stages",
+        "allocations"
+    ],
+    "writableTables": [
+        "provenances"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

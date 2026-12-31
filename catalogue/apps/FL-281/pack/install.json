@@ -1,0 +1,1936 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-281-vending-machine-refill-cash-reconciliation",
+        "name": "Vending Machine Refill & Cash Reconciliation (SoftN + Forms)",
+        "description": "Manage vending machine slot maps, route refill totes by product code, counter history, spoilage counts, and sealed cash bag reconciliation.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-281",
+            "vending",
+            "route-ops",
+            "cash-reconciliation",
+            "inventory",
+            "spoilage",
+            "refill-totes"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "machines",
+            "title": "Machines",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"machines\" in Vending Machine Refill & Cash Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Machines",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-281-vending-machine-refill-cash-reconciliation-app",
+                    "table": "machines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "machine_code": "machine_code",
+                        "machine_name": "machine_name",
+                        "route_code": "route_code",
+                        "site_name": "site_name",
+                        "location_detail": "location_detail",
+                        "serial_number": "serial_number",
+                        "cashless_terminal_ref": "cashless_terminal_ref",
+                        "par_fill_days": "par_fill_days",
+                        "notes": "notes",
+                        "asset_tag": "asset_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Machines",
+                    "description": "Synced live to SQLite table \"machines\" in Vending Machine Refill & Cash Reconciliation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_code",
+                    "type": "short_text",
+                    "label": "Machine Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_name",
+                    "type": "short_text",
+                    "label": "Machine Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "route_code",
+                    "type": "short_text",
+                    "label": "Route Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location_detail",
+                    "type": "short_text",
+                    "label": "Location Detail",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cashless_terminal_ref",
+                    "type": "short_text",
+                    "label": "Cashless Terminal Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "par_fill_days",
+                    "type": "number",
+                    "label": "Par Fill Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_tag",
+                    "type": "short_text",
+                    "label": "Asset Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Machines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:machines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Machines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:machines",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "slots",
+            "title": "Slots",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"slots\" in Vending Machine Refill & Cash Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Slots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-281-vending-machine-refill-cash-reconciliation-app",
+                    "table": "slots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "machine_id": "machine_id",
+                        "slot_code": "slot_code",
+                        "product_code": "product_code",
+                        "product_name": "product_name",
+                        "unit_price_cents": "unit_price_cents",
+                        "capacity_qty": "capacity_qty",
+                        "par_qty": "par_qty",
+                        "initial_stock_qty": "initial_stock_qty",
+                        "current_stock_qty": "current_stock_qty",
+                        "last_counted_at": "last_counted_at",
+                        "status": "status",
+                        "notes": "notes",
+                        "expiry_window_days": "expiry_window_days"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Vending Machine Refill & Cash Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Slots",
+                    "description": "Read-only reporting view bound to SQLite table \"slots\" in Vending Machine Refill & Cash Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_code",
+                    "type": "short_text",
+                    "label": "Slot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_code",
+                    "type": "short_text",
+                    "label": "Product Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_qty",
+                    "type": "number",
+                    "label": "Capacity Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "par_qty",
+                    "type": "number",
+                    "label": "Par Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "initial_stock_qty",
+                    "type": "number",
+                    "label": "Initial Stock Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_stock_qty",
+                    "type": "number",
+                    "label": "Current Stock Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_counted_at",
+                    "type": "short_text",
+                    "label": "Last Counted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_window_days",
+                    "type": "date",
+                    "label": "Expiry Window Days",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Slots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:slots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in Vending Machine Refill & Cash Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-281-vending-machine-refill-cash-reconciliation-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "machine_id": "machine_id",
+                        "visit_code": "visit_code",
+                        "route_code": "route_code",
+                        "visit_date": "visit_date",
+                        "operator_name": "operator_name",
+                        "card_sales_cents": "card_sales_cents",
+                        "total_starting_qty": "total_starting_qty",
+                        "total_inserted_qty": "total_inserted_qty",
+                        "total_ending_qty": "total_ending_qty",
+                        "total_damaged_qty": "total_damaged_qty",
+                        "total_expired_qty": "total_expired_qty",
+                        "total_spoilage_qty": "total_spoilage_qty",
+                        "total_sold_qty": "total_sold_qty",
+                        "gross_sales_cents": "gross_sales_cents",
+                        "expected_cash_cents": "expected_cash_cents",
+                        "actual_cash_cents": "actual_cash_cents",
+                        "cash_variance_cents": "cash_variance_cents",
+                        "meter_delta_vends": "meter_delta_vends",
+                        "has_meter_reading": "has_meter_reading",
+                        "meter_stock_discrepancy_qty": "meter_stock_discrepancy_qty",
+                        "status": "status",
+                        "reconciled_at": "reconciled_at",
+                        "reconciled_by": "reconciled_by",
+                        "variance_note": "variance_note",
+                        "voided_at": "voided_at",
+                        "voided_by": "voided_by",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "tote_manifest_ref": "tote_manifest_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Vending Machine Refill & Cash Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in Vending Machine Refill & Cash Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_code",
+                    "type": "short_text",
+                    "label": "Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "route_code",
+                    "type": "short_text",
+                    "label": "Route Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "card_sales_cents",
+                    "type": "number",
+                    "label": "Card Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_starting_qty",
+                    "type": "number",
+                    "label": "Total Starting Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_inserted_qty",
+                    "type": "number",
+                    "label": "Total Inserted Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_ending_qty",
+                    "type": "number",
+                    "label": "Total Ending Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_damaged_qty",
+                    "type": "number",
+                    "label": "Total Damaged Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_expired_qty",
+                    "type": "number",
+                    "label": "Total Expired Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_spoilage_qty",
+                    "type": "number",
+                    "label": "Total Spoilage Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_sold_qty",
+                    "type": "number",
+                    "label": "Total Sold Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_sales_cents",
+                    "type": "number",
+                    "label": "Gross Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_cash_cents",
+                    "type": "number",
+                    "label": "Expected Cash (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_cash_cents",
+                    "type": "number",
+                    "label": "Actual Cash (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cash_variance_cents",
+                    "type": "number",
+                    "label": "Cash Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_delta_vends",
+                    "type": "number",
+                    "label": "Meter Delta Vends",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_meter_reading",
+                    "type": "number",
+                    "label": "Has Meter Reading",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_stock_discrepancy_qty",
+                    "type": "number",
+                    "label": "Meter Stock Discrepancy Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciled_at",
+                    "type": "short_text",
+                    "label": "Reconciled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciled_by",
+                    "type": "short_text",
+                    "label": "Reconciled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_note",
+                    "type": "short_text",
+                    "label": "Variance Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tote_manifest_ref",
+                    "type": "short_text",
+                    "label": "Tote Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fills",
+            "title": "Fills",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fills\" in Vending Machine Refill & Cash Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fills",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-281-vending-machine-refill-cash-reconciliation-app",
+                    "table": "fills",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "machine_id": "machine_id",
+                        "visit_id": "visit_id",
+                        "slot_id": "slot_id",
+                        "product_code": "product_code",
+                        "product_name": "product_name",
+                        "unit_price_cents": "unit_price_cents",
+                        "opening_qty": "opening_qty",
+                        "inserted_qty": "inserted_qty",
+                        "closing_qty": "closing_qty",
+                        "damaged_qty": "damaged_qty",
+                        "expired_qty": "expired_qty",
+                        "spoilage_qty": "spoilage_qty",
+                        "sold_qty": "sold_qty",
+                        "line_sales_cents": "line_sales_cents",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Vending Machine Refill & Cash Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fills",
+                    "description": "Read-only reporting view bound to SQLite table \"fills\" in Vending Machine Refill & Cash Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_id",
+                    "type": "linked_record",
+                    "label": "Slot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:slots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_code",
+                    "type": "short_text",
+                    "label": "Product Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_qty",
+                    "type": "number",
+                    "label": "Opening Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inserted_qty",
+                    "type": "number",
+                    "label": "Inserted Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_qty",
+                    "type": "number",
+                    "label": "Closing Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "damaged_qty",
+                    "type": "number",
+                    "label": "Damaged Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expired_qty",
+                    "type": "number",
+                    "label": "Expired Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spoilage_qty",
+                    "type": "number",
+                    "label": "Spoilage Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sold_qty",
+                    "type": "number",
+                    "label": "Sold Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_sales_cents",
+                    "type": "number",
+                    "label": "Line Sales (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fills",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fills",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fills by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fills",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fills",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fills",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "meters",
+            "title": "Meters",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"meters\" in Vending Machine Refill & Cash Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Meters",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-281-vending-machine-refill-cash-reconciliation-app",
+                    "table": "meters",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "machine_id": "machine_id",
+                        "visit_id": "visit_id",
+                        "meter_code": "meter_code",
+                        "reading_date": "reading_date",
+                        "previous_vend_counter": "previous_vend_counter",
+                        "current_vend_counter": "current_vend_counter",
+                        "delta_vends": "delta_vends",
+                        "previous_cash_counter_cents": "previous_cash_counter_cents",
+                        "current_cash_counter_cents": "current_cash_counter_cents",
+                        "delta_cash_cents": "delta_cash_cents",
+                        "status": "status",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Vending Machine Refill & Cash Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Meters",
+                    "description": "Read-only reporting view bound to SQLite table \"meters\" in Vending Machine Refill & Cash Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "meter_code",
+                    "type": "short_text",
+                    "label": "Meter Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_date",
+                    "type": "date",
+                    "label": "Reading Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_vend_counter",
+                    "type": "number",
+                    "label": "Previous Vend Counter",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_vend_counter",
+                    "type": "number",
+                    "label": "Current Vend Counter",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_vends",
+                    "type": "number",
+                    "label": "Delta Vends",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_cash_counter_cents",
+                    "type": "number",
+                    "label": "Previous Cash Counter (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_cash_counter_cents",
+                    "type": "number",
+                    "label": "Current Cash Counter (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_cash_cents",
+                    "type": "number",
+                    "label": "Delta Cash (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Meters",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:meters",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Meters by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:meters",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Meters",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:meters",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cash-bags",
+            "title": "Cash Bags",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cash_bags\" in Vending Machine Refill & Cash Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cash Bags",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-281-vending-machine-refill-cash-reconciliation-app",
+                    "table": "cash_bags",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "machine_id": "machine_id",
+                        "visit_id": "visit_id",
+                        "bag_code": "bag_code",
+                        "seal_number": "seal_number",
+                        "counted_date": "counted_date",
+                        "coin_cents": "coin_cents",
+                        "note_cents": "note_cents",
+                        "actual_cash_cents": "actual_cash_cents",
+                        "expected_cash_cents_snapshot": "expected_cash_cents_snapshot",
+                        "variance_cents": "variance_cents",
+                        "counted_by": "counted_by",
+                        "verified_by": "verified_by",
+                        "verified_at": "verified_at",
+                        "status": "status",
+                        "variance_reason": "variance_reason",
+                        "notes": "notes",
+                        "deposit_ref": "deposit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Vending Machine Refill & Cash Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cash Bags",
+                    "description": "Read-only reporting view bound to SQLite table \"cash_bags\" in Vending Machine Refill & Cash Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bag_code",
+                    "type": "short_text",
+                    "label": "Bag Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_number",
+                    "type": "short_text",
+                    "label": "Seal Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_date",
+                    "type": "date",
+                    "label": "Counted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "coin_cents",
+                    "type": "number",
+                    "label": "Coin (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "note_cents",
+                    "type": "number",
+                    "label": "Note (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_cash_cents",
+                    "type": "number",
+                    "label": "Actual Cash (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_cash_cents_snapshot",
+                    "type": "number",
+                    "label": "Expected Cash (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_by",
+                    "type": "short_text",
+                    "label": "Counted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_at",
+                    "type": "short_text",
+                    "label": "Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_reason",
+                    "type": "long_text",
+                    "label": "Variance Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_ref",
+                    "type": "short_text",
+                    "label": "Deposit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cash Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cash-bags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cash Bags by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cash-bags",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cash Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cash-bags",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-281-vending-machine-refill-cash-reconciliation-app",
+            "name": "Vending Machine Refill & Cash Reconciliation",
+            "description": "Manage vending machine slot maps, route refill totes by product code, counter history, spoilage counts, and sealed cash bag reconciliation.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-281-vending-machine-refill-cash-reconciliation-forms",
+            "name": "Vending Machine Refill & Cash Reconciliation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Vending Machine Refill & Cash Reconciliation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-281-vending-machine-refill-cash-reconciliation-app",
+                "linkedSoftnAppId": "@packApp:fl-281-vending-machine-refill-cash-reconciliation-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "machines",
+                    "displayName": "Machines",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "slots",
+                    "displayName": "Slots",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fills",
+                    "displayName": "Fills",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "meters",
+                    "displayName": "Meters",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cash-bags",
+                    "displayName": "Cash Bags",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_machines",
+                    "kind": "chart",
+                    "name": "Total Machines",
+                    "spec": {
+                        "formId": "@pack:machines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_slots",
+                    "kind": "chart",
+                    "name": "Total Slots",
+                    "spec": {
+                        "formId": "@pack:slots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_slots",
+                    "kind": "chart",
+                    "name": "Slots by Status",
+                    "spec": {
+                        "formId": "@pack:slots",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_visits",
+                    "kind": "chart",
+                    "name": "Total Visits",
+                    "spec": {
+                        "formId": "@pack:visits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_fills",
+                    "kind": "chart",
+                    "name": "Total Fills",
+                    "spec": {
+                        "formId": "@pack:fills",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Machines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:machines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Slots",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Slots by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Fills",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fills",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fills",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fills",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "meters",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "meters",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cash-bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cash-bags",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fills",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fills",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "meters",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "meters",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cash-bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cash-bags",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

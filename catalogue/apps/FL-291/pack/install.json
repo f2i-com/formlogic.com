@@ -1,0 +1,1936 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-291-client-software-licence-rebilling",
+        "name": "Client Software Licence Rebilling (SoftN + Forms)",
+        "description": "Compare vendor-billed licence counts against client contracts and last invoices across managed IT tenants to capture unbilled seat increases, vendor price rises, mid-cycle prorations, and fixed-price margin drift.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-291"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "tenants",
+            "title": "Tenants",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"tenants\" in Client Software Licence Rebilling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tenants",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-291-client-software-licence-rebilling-app",
+                    "table": "tenants",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "tenant_code": "tenant_code",
+                        "client_name": "client_name",
+                        "primary_domain": "primary_domain",
+                        "billing_contact_name": "billing_contact_name",
+                        "billing_contact_email": "billing_contact_email",
+                        "billing_cycle": "billing_cycle",
+                        "portal_url": "portal_url",
+                        "partner_portal_ref": "partner_portal_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tenants",
+                    "description": "Synced live to SQLite table \"tenants\" in Client Software Licence Rebilling. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_code",
+                    "type": "short_text",
+                    "label": "Tenant Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_domain",
+                    "type": "short_text",
+                    "label": "Primary Domain",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_contact_name",
+                    "type": "short_text",
+                    "label": "Billing Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_contact_email",
+                    "type": "email",
+                    "label": "Billing Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_cycle",
+                    "type": "short_text",
+                    "label": "Billing Cycle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "partner_portal_ref",
+                    "type": "short_text",
+                    "label": "Partner Portal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tenants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tenants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tenants",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tenants",
+                                "titleField": "tenant_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contracts",
+            "title": "Contracts",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contracts\" in Client Software Licence Rebilling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contracts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-291-client-software-licence-rebilling-app",
+                    "table": "contracts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "contract_code": "contract_code",
+                        "tenant_id": "tenant_id",
+                        "vendor_name": "vendor_name",
+                        "product_sku": "product_sku",
+                        "product_name": "product_name",
+                        "billing_model": "billing_model",
+                        "contracted_seats": "contracted_seats",
+                        "sell_unit_price_cents": "sell_unit_price_cents",
+                        "vendor_unit_cost_cents": "vendor_unit_cost_cents",
+                        "fixed_fee_cents": "fixed_fee_cents",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "status": "status",
+                        "renewal_notes": "renewal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Client Software Licence Rebilling application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contracts",
+                    "description": "Read-only reporting view bound to SQLite table \"contracts\" in Client Software Licence Rebilling. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_code",
+                    "type": "short_text",
+                    "label": "Contract Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vendor_name",
+                    "type": "short_text",
+                    "label": "Vendor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_sku",
+                    "type": "short_text",
+                    "label": "Product SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_model",
+                    "type": "short_text",
+                    "label": "Billing Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contracted_seats",
+                    "type": "number",
+                    "label": "Contracted Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sell_unit_price_cents",
+                    "type": "number",
+                    "label": "Sell Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_unit_cost_cents",
+                    "type": "number",
+                    "label": "Vendor Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fixed_fee_cents",
+                    "type": "number",
+                    "label": "Fixed Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "renewal_notes",
+                    "type": "long_text",
+                    "label": "Renewal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contracts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contracts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Contracts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contracts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contracts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contracts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "vendor-lines",
+            "title": "Vendor Lines",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"vendor_lines\" in Client Software Licence Rebilling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vendor Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-291-client-software-licence-rebilling-app",
+                    "table": "vendor_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "line_code": "line_code",
+                        "billing_period": "billing_period",
+                        "tenant_id": "tenant_id",
+                        "contract_id": "contract_id",
+                        "vendor_name": "vendor_name",
+                        "vendor_invoice_ref": "vendor_invoice_ref",
+                        "product_sku": "product_sku",
+                        "product_name": "product_name",
+                        "charge_type": "charge_type",
+                        "billed_seats": "billed_seats",
+                        "vendor_unit_cost_cents": "vendor_unit_cost_cents",
+                        "vendor_line_total_cents": "vendor_line_total_cents",
+                        "effective_date": "effective_date",
+                        "proration_days": "proration_days",
+                        "cycle_days": "cycle_days",
+                        "source_channel": "source_channel",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "voided_reason": "voided_reason",
+                        "distributor_batch_ref": "distributor_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Client Software Licence Rebilling application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vendor Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"vendor_lines\" in Client Software Licence Rebilling. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_period",
+                    "type": "short_text",
+                    "label": "Billing Period",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contract_id",
+                    "type": "linked_record",
+                    "label": "Contract",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contracts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vendor_name",
+                    "type": "short_text",
+                    "label": "Vendor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_invoice_ref",
+                    "type": "short_text",
+                    "label": "Vendor Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_sku",
+                    "type": "short_text",
+                    "label": "Product SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_type",
+                    "type": "short_text",
+                    "label": "Charge Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_seats",
+                    "type": "number",
+                    "label": "Billed Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_unit_cost_cents",
+                    "type": "number",
+                    "label": "Vendor Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_line_total_cents",
+                    "type": "number",
+                    "label": "Vendor Line Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proration_days",
+                    "type": "number",
+                    "label": "Proration Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cycle_days",
+                    "type": "number",
+                    "label": "Cycle Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_channel",
+                    "type": "short_text",
+                    "label": "Source Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_reason",
+                    "type": "long_text",
+                    "label": "Voided Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_batch_ref",
+                    "type": "short_text",
+                    "label": "Distributor Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vendor Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vendor-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vendor Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vendor-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vendor Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vendor-lines",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "invoices",
+            "title": "Invoices",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"invoices\" in Client Software Licence Rebilling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Invoices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-291-client-software-licence-rebilling-app",
+                    "table": "invoices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "invoice_code": "invoice_code",
+                        "billing_period": "billing_period",
+                        "tenant_id": "tenant_id",
+                        "contract_id": "contract_id",
+                        "invoice_date": "invoice_date",
+                        "billed_seats": "billed_seats",
+                        "unit_price_cents": "unit_price_cents",
+                        "adjustment_cents": "adjustment_cents",
+                        "invoiced_total_cents": "invoiced_total_cents",
+                        "invoice_type": "invoice_type",
+                        "source_channel": "source_channel",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "voided_reason": "voided_reason",
+                        "accounting_ref": "accounting_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Client Software Licence Rebilling application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Invoices",
+                    "description": "Read-only reporting view bound to SQLite table \"invoices\" in Client Software Licence Rebilling. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_code",
+                    "type": "short_text",
+                    "label": "Invoice Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_period",
+                    "type": "short_text",
+                    "label": "Billing Period",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contract_id",
+                    "type": "linked_record",
+                    "label": "Contract",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contracts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "invoice_date",
+                    "type": "date",
+                    "label": "Invoice Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_seats",
+                    "type": "number",
+                    "label": "Billed Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_cents",
+                    "type": "number",
+                    "label": "Adjustment (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoiced_total_cents",
+                    "type": "number",
+                    "label": "Invoiced Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_type",
+                    "type": "short_text",
+                    "label": "Invoice Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_channel",
+                    "type": "short_text",
+                    "label": "Source Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_reason",
+                    "type": "long_text",
+                    "label": "Voided Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accounting_ref",
+                    "type": "short_text",
+                    "label": "Accounting Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:invoices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Invoices by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:invoices",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:invoices",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "billable-seats",
+            "title": "Billable Seats",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"billable_seats\" in Client Software Licence Rebilling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Billable Seats",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-291-client-software-licence-rebilling-app",
+                    "table": "billable_seats",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "snapshot_code": "snapshot_code",
+                        "billing_period": "billing_period",
+                        "tenant_id": "tenant_id",
+                        "contract_id": "contract_id",
+                        "billing_model": "billing_model",
+                        "contracted_seats": "contracted_seats",
+                        "vendor_billed_seats": "vendor_billed_seats",
+                        "mid_cycle_seat_delta": "mid_cycle_seat_delta",
+                        "expected_billable_seats": "expected_billable_seats",
+                        "client_invoiced_seats": "client_invoiced_seats",
+                        "uncaptured_seats": "uncaptured_seats",
+                        "absorbed_seats": "absorbed_seats",
+                        "overbilled_seats": "overbilled_seats",
+                        "contract_sell_unit_price_cents": "contract_sell_unit_price_cents",
+                        "contract_vendor_unit_cost_cents": "contract_vendor_unit_cost_cents",
+                        "observed_vendor_unit_cost_cents": "observed_vendor_unit_cost_cents",
+                        "vendor_cost_total_cents": "vendor_cost_total_cents",
+                        "mid_cycle_rebill_cents": "mid_cycle_rebill_cents",
+                        "expected_client_total_cents": "expected_client_total_cents",
+                        "client_invoiced_total_cents": "client_invoiced_total_cents",
+                        "uncovered_amount_cents": "uncovered_amount_cents",
+                        "overbilled_amount_cents": "overbilled_amount_cents",
+                        "vendor_price_change_cents": "vendor_price_change_cents",
+                        "absorbed_vendor_cost_cents": "absorbed_vendor_cost_cents",
+                        "coverage_status": "coverage_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Client Software Licence Rebilling application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Billable Seats",
+                    "description": "Read-only reporting view bound to SQLite table \"billable_seats\" in Client Software Licence Rebilling. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_period",
+                    "type": "short_text",
+                    "label": "Billing Period",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contract_id",
+                    "type": "linked_record",
+                    "label": "Contract",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contracts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "billing_model",
+                    "type": "short_text",
+                    "label": "Billing Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contracted_seats",
+                    "type": "number",
+                    "label": "Contracted Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_billed_seats",
+                    "type": "number",
+                    "label": "Vendor Billed Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mid_cycle_seat_delta",
+                    "type": "number",
+                    "label": "Mid Cycle Seat Delta",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_billable_seats",
+                    "type": "number",
+                    "label": "Expected Billable Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_invoiced_seats",
+                    "type": "number",
+                    "label": "Client Invoiced Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uncaptured_seats",
+                    "type": "number",
+                    "label": "Uncaptured Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "absorbed_seats",
+                    "type": "number",
+                    "label": "Absorbed Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overbilled_seats",
+                    "type": "number",
+                    "label": "Overbilled Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_sell_unit_price_cents",
+                    "type": "number",
+                    "label": "Contract Sell Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_vendor_unit_cost_cents",
+                    "type": "number",
+                    "label": "Contract Vendor Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_vendor_unit_cost_cents",
+                    "type": "number",
+                    "label": "Observed Vendor Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_cost_total_cents",
+                    "type": "number",
+                    "label": "Vendor Cost Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mid_cycle_rebill_cents",
+                    "type": "number",
+                    "label": "Mid Cycle Rebill (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_client_total_cents",
+                    "type": "number",
+                    "label": "Expected Client Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_invoiced_total_cents",
+                    "type": "number",
+                    "label": "Client Invoiced Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uncovered_amount_cents",
+                    "type": "number",
+                    "label": "Uncovered Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overbilled_amount_cents",
+                    "type": "number",
+                    "label": "Overbilled Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_price_change_cents",
+                    "type": "number",
+                    "label": "Vendor Price Change (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "absorbed_vendor_cost_cents",
+                    "type": "number",
+                    "label": "Absorbed Vendor Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_status",
+                    "type": "short_text",
+                    "label": "Coverage Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Billable Seats",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:billable-seats",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Billable Seats",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:billable-seats",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "snapshot_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "variances",
+            "title": "Variances",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"variances\" in Client Software Licence Rebilling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Variances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-291-client-software-licence-rebilling-app",
+                    "table": "variances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "variance_code": "variance_code",
+                        "billable_seat_id": "billable_seat_id",
+                        "billing_period": "billing_period",
+                        "tenant_id": "tenant_id",
+                        "contract_id": "contract_id",
+                        "variance_type": "variance_type",
+                        "billing_model": "billing_model",
+                        "delta_seats": "delta_seats",
+                        "uncovered_amount_cents": "uncovered_amount_cents",
+                        "cost_impact_cents": "cost_impact_cents",
+                        "overbilled_amount_cents": "overbilled_amount_cents",
+                        "explanation": "explanation",
+                        "status": "status",
+                        "reviewed_by_id": "reviewed_by_id",
+                        "reviewed_by_name": "reviewed_by_name",
+                        "reviewed_at": "reviewed_at",
+                        "resolution_action": "resolution_action",
+                        "resolution_note": "resolution_note",
+                        "true_up_invoice_id": "true_up_invoice_id",
+                        "followup_ref": "followup_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Client Software Licence Rebilling application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Variances",
+                    "description": "Read-only reporting view bound to SQLite table \"variances\" in Client Software Licence Rebilling. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_code",
+                    "type": "short_text",
+                    "label": "Variance Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billable_seat_id",
+                    "type": "linked_record",
+                    "label": "Billable Seat",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:billable-seats",
+                        "displayFieldIds": [
+                            "business_code",
+                            "snapshot_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "billing_period",
+                    "type": "short_text",
+                    "label": "Billing Period",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contract_id",
+                    "type": "linked_record",
+                    "label": "Contract",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contracts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "variance_type",
+                    "type": "short_text",
+                    "label": "Variance Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_model",
+                    "type": "short_text",
+                    "label": "Billing Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_seats",
+                    "type": "number",
+                    "label": "Delta Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uncovered_amount_cents",
+                    "type": "number",
+                    "label": "Uncovered Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_impact_cents",
+                    "type": "number",
+                    "label": "Cost Impact (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overbilled_amount_cents",
+                    "type": "number",
+                    "label": "Overbilled Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "explanation",
+                    "type": "short_text",
+                    "label": "Explanation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by_id",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by_name",
+                    "type": "short_text",
+                    "label": "Reviewed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_action",
+                    "type": "short_text",
+                    "label": "Resolution Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "true_up_invoice_id",
+                    "type": "number",
+                    "label": "True Up Invoice",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "followup_ref",
+                    "type": "short_text",
+                    "label": "Followup Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Variances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Variances by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Variances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:variances",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-291-client-software-licence-rebilling-app",
+            "name": "Client Software Licence Rebilling",
+            "description": "Compare vendor-billed licence counts against client contracts and last invoices across managed IT tenants to capture unbilled seat increases, vendor price rises, mid-cycle prorations, and fixed-price margin drift.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-291-client-software-licence-rebilling-forms",
+            "name": "Client Software Licence Rebilling Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Client Software Licence Rebilling's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-291-client-software-licence-rebilling-app",
+                "linkedSoftnAppId": "@packApp:fl-291-client-software-licence-rebilling-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "tenants",
+                    "displayName": "Tenants",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contracts",
+                    "displayName": "Contracts",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "vendor-lines",
+                    "displayName": "Vendor Lines",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "invoices",
+                    "displayName": "Invoices",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "billable-seats",
+                    "displayName": "Billable Seats",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "variances",
+                    "displayName": "Variances",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_tenants",
+                    "kind": "chart",
+                    "name": "Total Tenants",
+                    "spec": {
+                        "formId": "@pack:tenants",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_contracts",
+                    "kind": "chart",
+                    "name": "Total Contracts",
+                    "spec": {
+                        "formId": "@pack:contracts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_contracts",
+                    "kind": "chart",
+                    "name": "Contracts by Status",
+                    "spec": {
+                        "formId": "@pack:contracts",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_vendor_lines",
+                    "kind": "chart",
+                    "name": "Total Vendor Lines",
+                    "spec": {
+                        "formId": "@pack:vendor-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_invoices",
+                    "kind": "chart",
+                    "name": "Total Invoices",
+                    "spec": {
+                        "formId": "@pack:invoices",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Tenants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tenants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Contracts",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:contracts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Contracts by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:contracts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Vendor Lines",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vendor-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Invoices",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:invoices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "contracts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contracts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vendor-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vendor-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "billable-seats",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "billable-seats",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contracts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contracts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vendor-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vendor-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "billable-seats",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "billable-seats",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

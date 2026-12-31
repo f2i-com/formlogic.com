@@ -1,0 +1,38 @@
+{
+  "id": "fl-032-skip-bin-hire",
+  "slug": "fl-032-skip-bin-hire",
+  "catalogueId": "FL-032",
+  "name": "Skip Bin Hire & Collection Scheduling",
+  "shortName": "Skip Bin Hire & Collection Scheduling",
+  "description": "Serialised skip bin yard stock & dispatch board with atomic bin exchange (closing old placement and opening replacement placement in one transaction), driver run sheets distinguishing deliveries, exchanges and pickups, weighbridge disposal dockets with excess weight & prohibited-waste billing, tomorrow return forecasting, and manual payment reconciliation.",
+  "icon": "Truck",
+  "category": "Removals, freight & delivery",
+  "tags": [
+    "dumpster rental",
+    "skip delivery"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-032-skip-bin-hire.softn",
+  "softnArchiveSha256": "13677f3da9a16e8fee13343a68b24285c82347e4757cf1064dced11dec75b545",
+  "softnPackAppId": "fl-032-skip-bin-hire-app",
+  "formsPackAppId": "fl-032-skip-bin-hire-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "bins",
+    "orders",
+    "placements",
+    "stops",
+    "dockets",
+    "order_charges",
+    "order_payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

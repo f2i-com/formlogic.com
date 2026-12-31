@@ -1,0 +1,2773 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-132-pet-grooming-styles",
+        "name": "FL-132 · Pet Grooming Styles & Repeat Bookings (SoftN + Reports)",
+        "description": "Groomers retain coat notes, style photographs and time taken at the last groom. Owners choose a previous style or request a change. The booking diary reserves washing and grooming time separately, then suggests a return window for the next appointment. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-132",
+            "FL-132",
+            "dog wash",
+            "grooming salon",
+            "pet grooming",
+            "repeat bookings",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "stations",
+            "title": "Stations",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stations\" in FL-132 · Pet Grooming Styles & Repeat Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-132-pet-grooming-styles-app",
+                    "table": "stations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "station_code": "station_code",
+                        "name": "name",
+                        "station_type": "station_type",
+                        "is_shared": "is_shared",
+                        "max_weight_grams": "max_weight_grams",
+                        "default_duration_mins": "default_duration_mins",
+                        "equipment_notes": "equipment_notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-132 · Pet Grooming Styles & Repeat Bookings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stations",
+                    "description": "Read-only reporting view bound to SQLite table \"stations\" in FL-132 · Pet Grooming Styles & Repeat Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "station_code",
+                    "type": "short_text",
+                    "label": "Station Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "station_type",
+                    "type": "short_text",
+                    "label": "Station Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_shared",
+                    "type": "number",
+                    "label": "Is Shared",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_weight_grams",
+                    "type": "number",
+                    "label": "Max Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_duration_mins",
+                    "type": "number",
+                    "label": "Default Duration Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_notes",
+                    "type": "long_text",
+                    "label": "Equipment Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stations",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "clients",
+            "title": "Clients",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-132 · Pet Grooming Styles & Repeat Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Clients",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-132-pet-grooming-styles-app",
+                    "table": "clients",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "client_code": "client_code",
+                        "full_name": "full_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "emergency_contact": "emergency_contact",
+                        "preferred_contact": "preferred_contact",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-132 · Pet Grooming Styles & Repeat Bookings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Clients",
+                    "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-132 · Pet Grooming Styles & Repeat Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_code",
+                    "type": "short_text",
+                    "label": "Client Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "emergency_contact",
+                    "type": "short_text",
+                    "label": "Emergency Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_contact",
+                    "type": "short_text",
+                    "label": "Preferred Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Clients",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Clients by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Clients",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:clients",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pets",
+            "title": "Pets",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pets\" in FL-132 · Pet Grooming Styles & Repeat Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-132-pet-grooming-styles-app",
+                    "table": "pets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pet_code": "pet_code",
+                        "client_id": "client_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "name": "name",
+                        "species": "species",
+                        "breed": "breed",
+                        "coat_type": "coat_type",
+                        "weight_grams": "weight_grams",
+                        "temperament": "temperament",
+                        "coat_notes": "coat_notes",
+                        "allergies_medical": "allergies_medical",
+                        "default_return_weeks": "default_return_weeks",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-132 · Pet Grooming Styles & Repeat Bookings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pets",
+                    "description": "Read-only reporting view bound to SQLite table \"pets\" in FL-132 · Pet Grooming Styles & Repeat Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_code",
+                    "type": "short_text",
+                    "label": "Pet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "species",
+                    "type": "short_text",
+                    "label": "Species",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "breed",
+                    "type": "short_text",
+                    "label": "Breed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_type",
+                    "type": "short_text",
+                    "label": "Coat Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temperament",
+                    "type": "short_text",
+                    "label": "Temperament",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_notes",
+                    "type": "long_text",
+                    "label": "Coat Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allergies_medical",
+                    "type": "short_text",
+                    "label": "Allergies Medical",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_return_weeks",
+                    "type": "number",
+                    "label": "Default Return Weeks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pets",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "styles",
+            "title": "Styles",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"styles\" in FL-132 · Pet Grooming Styles & Repeat Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Styles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-132-pet-grooming-styles-app",
+                    "table": "styles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "style_code": "style_code",
+                        "pet_id": "pet_id",
+                        "client_id": "client_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "title": "title",
+                        "body_blade": "body_blade",
+                        "legs_comb": "legs_comb",
+                        "head_ears_tail": "head_ears_tail",
+                        "shampoo_formula": "shampoo_formula",
+                        "coat_notes": "coat_notes",
+                        "estimated_wash_mins": "estimated_wash_mins",
+                        "estimated_groom_mins": "estimated_groom_mins",
+                        "base_price_cents": "base_price_cents",
+                        "is_preferred": "is_preferred",
+                        "owner_change_request": "owner_change_request",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-132 · Pet Grooming Styles & Repeat Bookings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Styles",
+                    "description": "Read-only reporting view bound to SQLite table \"styles\" in FL-132 · Pet Grooming Styles & Repeat Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "style_code",
+                    "type": "short_text",
+                    "label": "Style Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "body_blade",
+                    "type": "short_text",
+                    "label": "Body Blade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "legs_comb",
+                    "type": "short_text",
+                    "label": "Legs Comb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "head_ears_tail",
+                    "type": "short_text",
+                    "label": "Head Ears Tail",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shampoo_formula",
+                    "type": "short_text",
+                    "label": "Shampoo Formula",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_notes",
+                    "type": "long_text",
+                    "label": "Coat Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_wash_mins",
+                    "type": "number",
+                    "label": "Estimated Wash Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_groom_mins",
+                    "type": "number",
+                    "label": "Estimated Groom Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_price_cents",
+                    "type": "number",
+                    "label": "Base Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_preferred",
+                    "type": "number",
+                    "label": "Is Preferred",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_change_request",
+                    "type": "short_text",
+                    "label": "Owner Change Request",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Styles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:styles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Styles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:styles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Styles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:styles",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "appointments",
+            "title": "Appointments",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"appointments\" in FL-132 · Pet Grooming Styles & Repeat Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Appointments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-132-pet-grooming-styles-app",
+                    "table": "appointments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "appointment_code": "appointment_code",
+                        "client_id": "client_id",
+                        "pet_id": "pet_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "style_id": "style_id",
+                        "style_title_snapshot": "style_title_snapshot",
+                        "style_change_request": "style_change_request",
+                        "booking_date": "booking_date",
+                        "bath_station_id": "bath_station_id",
+                        "bath_start_time": "bath_start_time",
+                        "bath_end_time": "bath_end_time",
+                        "bath_start_min": "bath_start_min",
+                        "bath_end_min": "bath_end_min",
+                        "groom_station_id": "groom_station_id",
+                        "groom_start_time": "groom_start_time",
+                        "groom_end_time": "groom_end_time",
+                        "groom_start_min": "groom_start_min",
+                        "groom_end_min": "groom_end_min",
+                        "groomer_name": "groomer_name",
+                        "currency": "currency",
+                        "price_cents": "price_cents",
+                        "return_weeks": "return_weeks",
+                        "suggested_return_from": "suggested_return_from",
+                        "suggested_return_to": "suggested_return_to",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "recorded_by": "recorded_by",
+                        "repeat_series_id": "repeat_series_id",
+                        "paid_cents": "paid_cents",
+                        "payment_status": "payment_status",
+                        "product_cost_cents": "product_cost_cents",
+                        "groomer_commission_cents": "groomer_commission_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-132 · Pet Grooming Styles & Repeat Bookings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Appointments",
+                    "description": "Read-only reporting view bound to SQLite table \"appointments\" in FL-132 · Pet Grooming Styles & Repeat Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "appointment_code",
+                    "type": "short_text",
+                    "label": "Appointment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "style_id",
+                    "type": "linked_record",
+                    "label": "Style",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:styles",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "style_title_snapshot",
+                    "type": "short_text",
+                    "label": "Style Title Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "style_change_request",
+                    "type": "short_text",
+                    "label": "Style Change Request",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_date",
+                    "type": "date",
+                    "label": "Booking Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bath_station_id",
+                    "type": "short_text",
+                    "label": "Bath Station",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bath_start_time",
+                    "type": "time",
+                    "label": "Bath Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bath_end_time",
+                    "type": "time",
+                    "label": "Bath End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bath_start_min",
+                    "type": "number",
+                    "label": "Bath Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bath_end_min",
+                    "type": "number",
+                    "label": "Bath End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "groom_station_id",
+                    "type": "short_text",
+                    "label": "Groom Station",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "groom_start_time",
+                    "type": "time",
+                    "label": "Groom Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "groom_end_time",
+                    "type": "time",
+                    "label": "Groom End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "groom_start_min",
+                    "type": "number",
+                    "label": "Groom Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "groom_end_min",
+                    "type": "number",
+                    "label": "Groom End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "groomer_name",
+                    "type": "short_text",
+                    "label": "Groomer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_cents",
+                    "type": "number",
+                    "label": "Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_weeks",
+                    "type": "number",
+                    "label": "Return Weeks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suggested_return_from",
+                    "type": "short_text",
+                    "label": "Suggested Return From",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suggested_return_to",
+                    "type": "short_text",
+                    "label": "Suggested Return To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repeat_series_id",
+                    "type": "linked_record",
+                    "label": "Repeat Series",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:repeat-series",
+                        "displayFieldIds": [
+                            "series_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_cost_cents",
+                    "type": "number",
+                    "label": "Product Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "groomer_commission_cents",
+                    "type": "number",
+                    "label": "Groomer Commission (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Appointments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:appointments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Appointments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:appointments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Appointments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:appointments",
+                                "titleField": "appointment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-132 · Pet Grooming Styles & Repeat Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-132-pet-grooming-styles-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "visit_code": "visit_code",
+                        "appointment_id": "appointment_id",
+                        "client_id": "client_id",
+                        "pet_id": "pet_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "style_id": "style_id",
+                        "visit_date": "visit_date",
+                        "actual_wash_mins": "actual_wash_mins",
+                        "actual_groom_mins": "actual_groom_mins",
+                        "actual_total_mins": "actual_total_mins",
+                        "coat_condition": "coat_condition",
+                        "groomer_name": "groomer_name",
+                        "coat_notes": "coat_notes",
+                        "blade_used": "blade_used",
+                        "next_return_weeks": "next_return_weeks",
+                        "suggested_return_from": "suggested_return_from",
+                        "suggested_return_to": "suggested_return_to",
+                        "internal_notes": "internal_notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-132 · Pet Grooming Styles & Repeat Bookings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-132 · Pet Grooming Styles & Repeat Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_code",
+                    "type": "short_text",
+                    "label": "Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "appointment_id",
+                    "type": "linked_record",
+                    "label": "Appointment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:appointments",
+                        "displayFieldIds": [
+                            "appointment_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "style_id",
+                    "type": "linked_record",
+                    "label": "Style",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:styles",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_wash_mins",
+                    "type": "number",
+                    "label": "Actual Wash Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_groom_mins",
+                    "type": "number",
+                    "label": "Actual Groom Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_total_mins",
+                    "type": "number",
+                    "label": "Actual Total Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_condition",
+                    "type": "short_text",
+                    "label": "Coat Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "groomer_name",
+                    "type": "short_text",
+                    "label": "Groomer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_notes",
+                    "type": "long_text",
+                    "label": "Coat Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blade_used",
+                    "type": "short_text",
+                    "label": "Blade Used",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_return_weeks",
+                    "type": "number",
+                    "label": "Next Return Weeks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suggested_return_from",
+                    "type": "short_text",
+                    "label": "Suggested Return From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suggested_return_to",
+                    "type": "short_text",
+                    "label": "Suggested Return To",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "visit_code",
+                                "limit": 10,
+                                "subtitleField": "owner_user_id_snapshot"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "photos",
+            "title": "Photos",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"photos\" in FL-132 · Pet Grooming Styles & Repeat Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Photos",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-132-pet-grooming-styles-app",
+                    "table": "photos",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "photo_code": "photo_code",
+                        "pet_id": "pet_id",
+                        "client_id": "client_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "style_id": "style_id",
+                        "visit_id": "visit_id",
+                        "stage": "stage",
+                        "caption": "caption",
+                        "taken_date": "taken_date",
+                        "image_url": "image_url",
+                        "coat_swatch": "coat_swatch",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the FL-132 · Pet Grooming Styles & Repeat Bookings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Photos",
+                    "description": "Read-only reporting view bound to SQLite table \"photos\" in FL-132 · Pet Grooming Styles & Repeat Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_code",
+                    "type": "short_text",
+                    "label": "Photo Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "style_id",
+                    "type": "linked_record",
+                    "label": "Style",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:styles",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "visit_code",
+                            "owner_user_id_snapshot"
+                        ]
+                    }
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caption",
+                    "type": "short_text",
+                    "label": "Caption",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "taken_date",
+                    "type": "date",
+                    "label": "Taken Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "image_url",
+                    "type": "url",
+                    "label": "Image URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_swatch",
+                    "type": "short_text",
+                    "label": "Coat Swatch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Photos",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:photos",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Photos",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:photos",
+                                "titleField": "photo_code",
+                                "limit": 10,
+                                "subtitleField": "owner_user_id_snapshot"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "repeat-series",
+            "title": "Repeat Series",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"repeat_series\" in FL-132 · Pet Grooming Styles & Repeat Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Repeat Series",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-132-pet-grooming-styles-app",
+                    "table": "repeat_series",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "series_code": "series_code",
+                        "client_id": "client_id",
+                        "pet_id": "pet_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "style_id": "style_id",
+                        "bath_station_id": "bath_station_id",
+                        "groom_station_id": "groom_station_id",
+                        "cadence_weeks": "cadence_weeks",
+                        "bath_start_time": "bath_start_time",
+                        "wash_mins": "wash_mins",
+                        "groom_mins": "groom_mins",
+                        "start_date": "start_date",
+                        "occurrences_target": "occurrences_target",
+                        "groomer_name": "groomer_name",
+                        "price_cents": "price_cents",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-132 · Pet Grooming Styles & Repeat Bookings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Repeat Series",
+                    "description": "Read-only reporting view bound to SQLite table \"repeat_series\" in FL-132 · Pet Grooming Styles & Repeat Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "series_code",
+                    "type": "short_text",
+                    "label": "Series Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "style_id",
+                    "type": "linked_record",
+                    "label": "Style",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:styles",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bath_station_id",
+                    "type": "short_text",
+                    "label": "Bath Station",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "groom_station_id",
+                    "type": "short_text",
+                    "label": "Groom Station",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cadence_weeks",
+                    "type": "number",
+                    "label": "Cadence Weeks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bath_start_time",
+                    "type": "time",
+                    "label": "Bath Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wash_mins",
+                    "type": "number",
+                    "label": "Wash Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "groom_mins",
+                    "type": "number",
+                    "label": "Groom Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "occurrences_target",
+                    "type": "number",
+                    "label": "Occurrences Target",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "groomer_name",
+                    "type": "short_text",
+                    "label": "Groomer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_cents",
+                    "type": "number",
+                    "label": "Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Repeat Series",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repeat-series",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Repeat Series by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repeat-series",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Repeat Series",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:repeat-series",
+                                "titleField": "series_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-132 · Pet Grooming Styles & Repeat Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-132-pet-grooming-styles-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_code": "payment_code",
+                        "appointment_id": "appointment_id",
+                        "client_id": "client_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "amount_cents": "amount_cents",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "paid_date": "paid_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-132 · Pet Grooming Styles & Repeat Bookings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-132 · Pet Grooming Styles & Repeat Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_code",
+                    "type": "short_text",
+                    "label": "Payment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "appointment_id",
+                    "type": "linked_record",
+                    "label": "Appointment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:appointments",
+                        "displayFieldIds": [
+                            "appointment_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "payment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-132-pet-grooming-styles-app",
+            "name": "FL-132 · Pet Grooming Styles & Repeat Bookings",
+            "description": "Groomers retain coat notes, style photographs and time taken at the last groom. Owners choose a previous style or request a change. The booking diary reserves washing and grooming time separately, then suggests a return window for the next appointment.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-132-pet-grooming-styles-forms",
+            "name": "FL-132 · Pet Grooming Styles & Repeat Bookings Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-132 · Pet Grooming Styles & Repeat Bookings's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-132-pet-grooming-styles-app",
+                "linkedSoftnAppId": "@packApp:fl-132-pet-grooming-styles-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "stations",
+                    "displayName": "Stations",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "clients",
+                    "displayName": "Clients",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pets",
+                    "displayName": "Pets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "styles",
+                    "displayName": "Styles",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "appointments",
+                    "displayName": "Appointments",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "photos",
+                    "displayName": "Photos",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "repeat-series",
+                    "displayName": "Repeat Series",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 8,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_stations",
+                    "kind": "chart",
+                    "name": "Total Stations",
+                    "spec": {
+                        "formId": "@pack:stations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_stations",
+                    "kind": "chart",
+                    "name": "Stations by Status",
+                    "spec": {
+                        "formId": "@pack:stations",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_clients",
+                    "kind": "chart",
+                    "name": "Total Clients",
+                    "spec": {
+                        "formId": "@pack:clients",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_clients",
+                    "kind": "chart",
+                    "name": "Clients by Status",
+                    "spec": {
+                        "formId": "@pack:clients",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_pets",
+                    "kind": "chart",
+                    "name": "Total Pets",
+                    "spec": {
+                        "formId": "@pack:pets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_styles",
+                    "kind": "chart",
+                    "name": "Total Styles",
+                    "spec": {
+                        "formId": "@pack:styles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Stations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Stations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:stations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Clients",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Clients by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Pets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Styles",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:styles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "styles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "styles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "appointments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "appointments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repeat-series",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repeat-series",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "styles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "styles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "appointments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "appointments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repeat-series",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repeat-series",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

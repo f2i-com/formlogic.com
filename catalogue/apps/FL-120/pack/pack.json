@@ -1,0 +1,39 @@
+{
+  "id": "fl-120-industrial-shutdown-kitting",
+  "slug": "fl-120-industrial-shutdown-kitting",
+  "catalogueId": "FL-120",
+  "name": "Industrial Shutdown Parts Kitting",
+  "shortName": "Industrial Shutdown Parts Kitting",
+  "description": "Australian heavy-industry and mining shutdown parts kitting workspace for importing planned turnaround jobs, allocating mandatory and optional BOM parts to labelled kits, managing bin picks, returns, and approved substitutions, staging kits across named laydown zones, tracking cross-job shortages before mobilisation, and exporting packing slips and CSV sheets.",
+  "icon": "Wrench",
+  "category": "Mining, quarrying & heavy industry",
+  "tags": [
+    "turnaround planning",
+    "maintenance kits"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-120-industrial-shutdown-kitting.softn",
+  "softnArchiveSha256": "347e4a3713523ccfba68a3da3b2a9f370a4da4210cd9b641acfc5afa718c876c",
+  "softnPackAppId": "fl-120-industrial-shutdown-kitting-app",
+  "formsPackAppId": "fl-120-industrial-shutdown-kitting-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "staging_zones",
+    "shutdowns",
+    "jobs",
+    "kits",
+    "requirements",
+    "substitutions",
+    "picks",
+    "kit_events"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

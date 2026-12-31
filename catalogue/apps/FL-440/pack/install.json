@@ -1,0 +1,2114 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-440-theatre-subscription-seat-renewals",
+        "name": "Theatre Subscription Seat Renewals (SoftN + Forms)",
+        "description": "Hold existing subscriber seats across a new theatre season, preserve seat continuity with per-performance exchange exceptions, flag subscriber pairs that would be separated by a move, prevent competing buyers from taking held seats, and release remaining unconfirmed seats to general sale after box-office review.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-440"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "subscribers",
+            "title": "Subscribers",
+            "icon": "Ticket",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"subscribers\" in Theatre Subscription Seat Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Subscribers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-440-theatre-subscription-seat-renewals-app",
+                    "table": "subscribers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "subscriber_code": "subscriber_code",
+                        "subscriber_name": "subscriber_name",
+                        "household_type": "household_type",
+                        "pair_group_code": "pair_group_code",
+                        "keep_together": "keep_together",
+                        "renewal_tier": "renewal_tier",
+                        "contact_email": "contact_email",
+                        "prior_season_ref": "prior_season_ref",
+                        "intake_date": "intake_date",
+                        "valid_until_date": "valid_until_date",
+                        "seating_brief_url": "seating_brief_url",
+                        "accessibility_note": "accessibility_note",
+                        "public_notes": "public_notes",
+                        "renewal_pack_ref": "renewal_pack_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#7c1d3d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Subscribers",
+                    "description": "Synced live to SQLite table \"subscribers\" in Theatre Subscription Seat Renewals. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subscriber_code",
+                    "type": "short_text",
+                    "label": "Subscriber Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subscriber_name",
+                    "type": "short_text",
+                    "label": "Subscriber Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "household_type",
+                    "type": "short_text",
+                    "label": "Household Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pair_group_code",
+                    "type": "short_text",
+                    "label": "Pair Group Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "keep_together",
+                    "type": "number",
+                    "label": "Keep Together",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "renewal_tier",
+                    "type": "short_text",
+                    "label": "Renewal Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prior_season_ref",
+                    "type": "short_text",
+                    "label": "Prior Season Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_until_date",
+                    "type": "date",
+                    "label": "Valid Until Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seating_brief_url",
+                    "type": "url",
+                    "label": "Seating Brief URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accessibility_note",
+                    "type": "short_text",
+                    "label": "Accessibility Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "renewal_pack_ref",
+                    "type": "short_text",
+                    "label": "Renewal Pack Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Subscribers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:subscribers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Subscribers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:subscribers",
+                                "titleField": "subscriber_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "seasons",
+            "title": "Seasons",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"seasons\" in Theatre Subscription Seat Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Seasons",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-440-theatre-subscription-seat-renewals-app",
+                    "table": "seasons",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "season_code": "season_code",
+                        "season_name": "season_name",
+                        "venue_name": "venue_name",
+                        "series_label": "series_label",
+                        "renewal_open_date": "renewal_open_date",
+                        "renewal_close_date": "renewal_close_date",
+                        "general_release_date": "general_release_date",
+                        "currency": "currency",
+                        "default_subscription_price_cents": "default_subscription_price_cents",
+                        "released_holds_count": "released_holds_count",
+                        "retained_holds_count": "retained_holds_count",
+                        "release_summary_json": "release_summary_json",
+                        "release_seal_sha256": "release_seal_sha256",
+                        "released_at": "released_at",
+                        "released_by": "released_by",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_released": "was_released",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "box_office_batch_ref": "box_office_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Subscription Seat Renewals application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c1d3d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Seasons",
+                    "description": "Read-only reporting view bound to SQLite table \"seasons\" in Theatre Subscription Seat Renewals. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_code",
+                    "type": "short_text",
+                    "label": "Season Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_name",
+                    "type": "short_text",
+                    "label": "Season Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "series_label",
+                    "type": "short_text",
+                    "label": "Series Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "renewal_open_date",
+                    "type": "date",
+                    "label": "Renewal Open Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "renewal_close_date",
+                    "type": "date",
+                    "label": "Renewal Close Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "general_release_date",
+                    "type": "date",
+                    "label": "General Release Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_subscription_price_cents",
+                    "type": "number",
+                    "label": "Default Subscription Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_holds_count",
+                    "type": "number",
+                    "label": "Released Holds Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retained_holds_count",
+                    "type": "number",
+                    "label": "Retained Holds Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_summary_json",
+                    "type": "long_text",
+                    "label": "Release Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_seal_sha256",
+                    "type": "short_text",
+                    "label": "Release Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_released",
+                    "type": "number",
+                    "label": "Was Released",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_office_batch_ref",
+                    "type": "short_text",
+                    "label": "Box Office Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Seasons",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seasons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Seasons by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seasons",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Seasons",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:seasons",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "performances",
+            "title": "Performances",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"performances\" in Theatre Subscription Seat Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Performances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-440-theatre-subscription-seat-renewals-app",
+                    "table": "performances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "performance_code": "performance_code",
+                        "season_id": "season_id",
+                        "series_index": "series_index",
+                        "production_title": "production_title",
+                        "performance_date": "performance_date",
+                        "curtain_time": "curtain_time",
+                        "auditorium_label": "auditorium_label",
+                        "single_seat_price_cents": "single_seat_price_cents",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "stage_manifest_ref": "stage_manifest_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Subscription Seat Renewals application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c1d3d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Performances",
+                    "description": "Read-only reporting view bound to SQLite table \"performances\" in Theatre Subscription Seat Renewals. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "performance_code",
+                    "type": "short_text",
+                    "label": "Performance Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_id",
+                    "type": "linked_record",
+                    "label": "Season",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:seasons",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "series_index",
+                    "type": "number",
+                    "label": "Series Index",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "production_title",
+                    "type": "short_text",
+                    "label": "Production Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "performance_date",
+                    "type": "date",
+                    "label": "Performance Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "curtain_time",
+                    "type": "time",
+                    "label": "Curtain Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "auditorium_label",
+                    "type": "short_text",
+                    "label": "AUDitorium Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "single_seat_price_cents",
+                    "type": "number",
+                    "label": "Single Seat Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_manifest_ref",
+                    "type": "short_text",
+                    "label": "Stage Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Performances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:performances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Performances by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:performances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Performances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:performances",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "seats",
+            "title": "Seats",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"seats\" in Theatre Subscription Seat Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Seats",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-440-theatre-subscription-seat-renewals-app",
+                    "table": "seats",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "seat_code": "seat_code",
+                        "season_id": "season_id",
+                        "section_name": "section_name",
+                        "row_label": "row_label",
+                        "seat_number": "seat_number",
+                        "seat_tier": "seat_tier",
+                        "price_per_show_cents": "price_per_show_cents",
+                        "is_aisle": "is_aisle",
+                        "is_accessible": "is_accessible",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "sightline_code_ref": "sightline_code_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Subscription Seat Renewals application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c1d3d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Seats",
+                    "description": "Read-only reporting view bound to SQLite table \"seats\" in Theatre Subscription Seat Renewals. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_code",
+                    "type": "short_text",
+                    "label": "Seat Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_id",
+                    "type": "linked_record",
+                    "label": "Season",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:seasons",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "section_name",
+                    "type": "short_text",
+                    "label": "Section Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "row_label",
+                    "type": "short_text",
+                    "label": "Row Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_number",
+                    "type": "number",
+                    "label": "Seat Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_tier",
+                    "type": "short_text",
+                    "label": "Seat Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_per_show_cents",
+                    "type": "number",
+                    "label": "Price Per Show (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_aisle",
+                    "type": "number",
+                    "label": "Is Aisle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_accessible",
+                    "type": "number",
+                    "label": "Is Accessible",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sightline_code_ref",
+                    "type": "short_text",
+                    "label": "Sightline Code Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Seats",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seats",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Seats by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seats",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Seats",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:seats",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "seat-holds",
+            "title": "Seat Holds",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"seat_holds\" in Theatre Subscription Seat Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Seat Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-440-theatre-subscription-seat-renewals-app",
+                    "table": "seat_holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "hold_code": "hold_code",
+                        "season_id": "season_id",
+                        "subscriber_id": "subscriber_id",
+                        "performance_id": "performance_id",
+                        "seat_id": "seat_id",
+                        "series_group_code": "series_group_code",
+                        "hold_origin": "hold_origin",
+                        "hold_start_date": "hold_start_date",
+                        "hold_expires_date": "hold_expires_date",
+                        "confirmed_date": "confirmed_date",
+                        "released_date": "released_date",
+                        "renewal_fee_cents": "renewal_fee_cents",
+                        "replaced_by_hold_id": "replaced_by_hold_id",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_confirmed": "was_confirmed",
+                        "was_released": "was_released",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "ticket_manifest_ref": "ticket_manifest_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Subscription Seat Renewals application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c1d3d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Seat Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"seat_holds\" in Theatre Subscription Seat Renewals. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_code",
+                    "type": "short_text",
+                    "label": "Hold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_id",
+                    "type": "linked_record",
+                    "label": "Season",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:seasons",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "subscriber_id",
+                    "type": "linked_record",
+                    "label": "Subscriber",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscribers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "performance_id",
+                    "type": "linked_record",
+                    "label": "Performance",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:performances",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "seat_id",
+                    "type": "linked_record",
+                    "label": "Seat",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:seats",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "series_group_code",
+                    "type": "short_text",
+                    "label": "Series Group Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_origin",
+                    "type": "short_text",
+                    "label": "Hold Origin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_start_date",
+                    "type": "date",
+                    "label": "Hold Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_expires_date",
+                    "type": "date",
+                    "label": "Hold Expires Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_date",
+                    "type": "date",
+                    "label": "Confirmed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_date",
+                    "type": "date",
+                    "label": "Released Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "renewal_fee_cents",
+                    "type": "number",
+                    "label": "Renewal Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replaced_by_hold_id",
+                    "type": "number",
+                    "label": "Replaced By Hold",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_confirmed",
+                    "type": "number",
+                    "label": "Was Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_released",
+                    "type": "number",
+                    "label": "Was Released",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_manifest_ref",
+                    "type": "short_text",
+                    "label": "Ticket Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Seat Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seat-holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Seat Holds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seat-holds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Seat Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:seat-holds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "seat-moves",
+            "title": "Seat Moves",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"seat_moves\" in Theatre Subscription Seat Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Seat Moves",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-440-theatre-subscription-seat-renewals-app",
+                    "table": "seat_moves",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "move_code": "move_code",
+                        "season_id": "season_id",
+                        "subscriber_id": "subscriber_id",
+                        "move_scope": "move_scope",
+                        "performance_id": "performance_id",
+                        "from_hold_ids_json": "from_hold_ids_json",
+                        "to_seat_ids_json": "to_seat_ids_json",
+                        "requested_date": "requested_date",
+                        "reviewed_date": "reviewed_date",
+                        "applied_date": "applied_date",
+                        "pair_check_status": "pair_check_status",
+                        "separated_pair_warning": "separated_pair_warning",
+                        "separation_reason": "separation_reason",
+                        "affected_bookings_count": "affected_bookings_count",
+                        "unaffected_bookings_count": "unaffected_bookings_count",
+                        "price_delta_cents": "price_delta_cents",
+                        "override_separation_confirmed": "override_separation_confirmed",
+                        "reason_text": "reason_text",
+                        "review_decision_note": "review_decision_note",
+                        "reviewed_by": "reviewed_by",
+                        "applied_by": "applied_by",
+                        "move_snapshot_json": "move_snapshot_json",
+                        "move_seal_sha256": "move_seal_sha256",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_applied": "was_applied",
+                        "was_declined": "was_declined",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "exchange_docket_ref": "exchange_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Subscription Seat Renewals application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#7c1d3d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Seat Moves",
+                    "description": "Read-only reporting view bound to SQLite table \"seat_moves\" in Theatre Subscription Seat Renewals. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "move_code",
+                    "type": "short_text",
+                    "label": "Move Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_id",
+                    "type": "linked_record",
+                    "label": "Season",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:seasons",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "subscriber_id",
+                    "type": "linked_record",
+                    "label": "Subscriber",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscribers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "move_scope",
+                    "type": "short_text",
+                    "label": "Move Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performance_id",
+                    "type": "linked_record",
+                    "label": "Performance",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:performances",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_hold_ids_json",
+                    "type": "long_text",
+                    "label": "From Hold Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_seat_ids_json",
+                    "type": "long_text",
+                    "label": "To Seat Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_date",
+                    "type": "date",
+                    "label": "Reviewed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_date",
+                    "type": "date",
+                    "label": "Applied Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pair_check_status",
+                    "type": "short_text",
+                    "label": "Pair Check Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "separated_pair_warning",
+                    "type": "number",
+                    "label": "Separated Pair Warning",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "separation_reason",
+                    "type": "long_text",
+                    "label": "Separation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_bookings_count",
+                    "type": "number",
+                    "label": "Affected Bookings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unaffected_bookings_count",
+                    "type": "number",
+                    "label": "Unaffected Bookings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_delta_cents",
+                    "type": "number",
+                    "label": "Price Delta (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "override_separation_confirmed",
+                    "type": "number",
+                    "label": "Override Separation Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_text",
+                    "type": "long_text",
+                    "label": "Reason Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_decision_note",
+                    "type": "short_text",
+                    "label": "Review Decision Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_by",
+                    "type": "short_text",
+                    "label": "Applied By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_snapshot_json",
+                    "type": "long_text",
+                    "label": "Move Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_seal_sha256",
+                    "type": "short_text",
+                    "label": "Move Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_applied",
+                    "type": "number",
+                    "label": "Was Applied",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_declined",
+                    "type": "number",
+                    "label": "Was Declined",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exchange_docket_ref",
+                    "type": "short_text",
+                    "label": "Exchange Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Seat Moves",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seat-moves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Seat Moves by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seat-moves",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Seat Moves",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:seat-moves",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-440-theatre-subscription-seat-renewals-app",
+            "name": "Theatre Subscription Seat Renewals",
+            "description": "Hold existing subscriber seats across a new theatre season, preserve seat continuity with per-performance exchange exceptions, flag subscriber pairs that would be separated by a move, prevent competing buyers from taking held seats, and release remaining unconfirmed seats to general sale after box-office review.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#7c1d3d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-440-theatre-subscription-seat-renewals-forms",
+            "name": "Theatre Subscription Seat Renewals Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Theatre Subscription Seat Renewals's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-440-theatre-subscription-seat-renewals-app",
+                "linkedSoftnAppId": "@packApp:fl-440-theatre-subscription-seat-renewals-app"
+            },
+            "theme": {
+                "primaryColor": "#7c1d3d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "subscribers",
+                    "displayName": "Subscribers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "seasons",
+                    "displayName": "Seasons",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "performances",
+                    "displayName": "Performances",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "seats",
+                    "displayName": "Seats",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "seat-holds",
+                    "displayName": "Seat Holds",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "seat-moves",
+                    "displayName": "Seat Moves",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_subscribers",
+                    "kind": "chart",
+                    "name": "Total Subscribers",
+                    "spec": {
+                        "formId": "@pack:subscribers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_seasons",
+                    "kind": "chart",
+                    "name": "Total Seasons",
+                    "spec": {
+                        "formId": "@pack:seasons",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_seasons",
+                    "kind": "chart",
+                    "name": "Seasons by Status",
+                    "spec": {
+                        "formId": "@pack:seasons",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_performances",
+                    "kind": "chart",
+                    "name": "Total Performances",
+                    "spec": {
+                        "formId": "@pack:performances",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_seats",
+                    "kind": "chart",
+                    "name": "Total Seats",
+                    "spec": {
+                        "formId": "@pack:seats",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Subscribers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:subscribers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Seasons",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:seasons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Seasons by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:seasons",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Performances",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:performances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Seats",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:seats",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "subscribers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subscribers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "subscribers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "subscribers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "seasons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seasons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "performances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "performances",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seats",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seats",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seat-holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seat-holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seat-moves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seat-moves",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "subscribers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subscribers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seasons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seasons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "performances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "performances",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seats",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seats",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seat-holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seat-holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seat-moves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seat-moves",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

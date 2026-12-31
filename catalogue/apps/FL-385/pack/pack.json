@@ -1,0 +1,66 @@
+{
+    "id": "fl-385-household-contents-distribution-register",
+    "slug": "fl-385-household-contents-distribution-register",
+    "catalogueId": "FL-385",
+    "name": "Household Contents Distribution Register",
+    "shortName": "Household Contents Distribution Register",
+    "description": "Catalogue room contents by tag, invite private expressions of interest, flag conflicting requests and hold contested belongings for explicit owner decisions, and record immutable handover, sale or donation receipts without deleting competing requests.",
+    "icon": "PackageCheck",
+    "category": "Memorial and family services",
+    "tags": [
+        "fl-385",
+        "household-contents",
+        "downsizing",
+        "distribution-register",
+        "expressions-of-interest",
+        "handover-receipts",
+        "organiser"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-385-household-contents-distribution-register.softn",
+    "softnArchiveSha256": "9ef9ea0cd5705febddf6964d56b21d71ddc00dd5ab8f6960bfee626600a3087c",
+    "softnPackAppId": "fl-385-household-contents-distribution-register-app",
+    "formsPackAppId": "fl-385-household-contents-distribution-register-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "households": 2,
+            "recipients": 5,
+            "items": 8,
+            "interest_requests": 8,
+            "owner_decisions": 5,
+            "distribution_receipts": 2
+        }
+    },
+    "tables": [
+        "households",
+        "recipients",
+        "items",
+        "interest_requests",
+        "owner_decisions",
+        "distribution_receipts"
+    ],
+    "writableTables": [
+        "households"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

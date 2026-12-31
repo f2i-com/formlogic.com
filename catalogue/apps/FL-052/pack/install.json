@@ -1,0 +1,2228 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-052-strata-requests-committee",
+    "name": "FL-052 · Strata Requests & Committee Decisions (SoftN + Reports)",
+    "description": "Australian Owners Corporation and strata management workspace separating private lot enquiries from common-property work, collecting trade quotes, recording quorum-checked committee decisions, publishing safe owner progress notes, and exporting outstanding meeting actions without exposing private correspondence. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.1",
+    "author": "FormLogic",
+    "tags": [
+      "fl-052",
+      "FL-052",
+      "body corporate",
+      "HOA management",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "committee-roles",
+      "title": "Committee Roles",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"committee_roles\" in FL-052 · Strata Requests & Committee Decisions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Committee Roles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-052-strata-requests-committee-app",
+          "table": "committee_roles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "role_code": "role_code",
+            "role_title": "role_title",
+            "holder_name": "holder_name",
+            "holder_email": "holder_email",
+            "lot_label": "lot_label",
+            "can_vote": "can_vote",
+            "status": "status",
+            "sort_order": "sort_order"
+          },
+          "createdAtColumn": null,
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-052 · Strata Requests & Committee Decisions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Committee Roles",
+          "description": "Read-only reporting view bound to SQLite table \"committee_roles\" in FL-052 · Strata Requests & Committee Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "role_code",
+          "type": "short_text",
+          "label": "Role Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "holder_name",
+          "type": "short_text",
+          "label": "Holder Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "holder_email",
+          "type": "email",
+          "label": "Holder Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lot_label",
+          "type": "short_text",
+          "label": "Lot Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "can_vote",
+          "type": "number",
+          "label": "Can Vote",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Committee Roles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:committee-roles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Committee Roles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:committee-roles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Committee Roles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:committee-roles",
+                "titleField": "role_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "buildings",
+      "title": "Buildings",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"buildings\" in FL-052 · Strata Requests & Committee Decisions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Buildings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-052-strata-requests-committee-app",
+          "table": "buildings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "building_code": "building_code",
+            "name": "name",
+            "address_line": "address_line",
+            "floors_count": "floors_count",
+            "lots_planned": "lots_planned",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-052 · Strata Requests & Committee Decisions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Buildings",
+          "description": "Read-only reporting view bound to SQLite table \"buildings\" in FL-052 · Strata Requests & Committee Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "building_code",
+          "type": "short_text",
+          "label": "Building Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "address_line",
+          "type": "long_text",
+          "label": "Address Line",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floors_count",
+          "type": "number",
+          "label": "Floors Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lots_planned",
+          "type": "number",
+          "label": "Lots Planned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Buildings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:buildings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Buildings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:buildings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Buildings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:buildings",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "lots",
+      "title": "Lots",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"lots\" in FL-052 · Strata Requests & Committee Decisions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Lots",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-052-strata-requests-committee-app",
+          "table": "lots",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "building_id": "building_id",
+            "lot_number": "lot_number",
+            "unit_number": "unit_number",
+            "floor_level": "floor_level",
+            "floor_area_sqm_tenths": "floor_area_sqm_tenths",
+            "unit_entitlement": "unit_entitlement",
+            "occupancy_type": "occupancy_type",
+            "owner_name": "owner_name",
+            "owner_phone": "owner_phone",
+            "owner_email": "owner_email",
+            "owner_user_id": "owner_user_id",
+            "levy_arrears_cents": "levy_arrears_cents",
+            "private_notes": "private_notes",
+            "manager_internal_notes": "manager_internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-052 · Strata Requests & Committee Decisions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Lots",
+          "description": "Read-only reporting view bound to SQLite table \"lots\" in FL-052 · Strata Requests & Committee Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "building_id",
+          "type": "linked_record",
+          "label": "Building",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:buildings",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "lot_number",
+          "type": "short_text",
+          "label": "Lot Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_number",
+          "type": "short_text",
+          "label": "Unit Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_level",
+          "type": "short_text",
+          "label": "Floor Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_area_sqm_tenths",
+          "type": "number",
+          "label": "Floor Area Sqm Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_entitlement",
+          "type": "number",
+          "label": "Unit Entitlement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "occupancy_type",
+          "type": "short_text",
+          "label": "Occupancy Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_name",
+          "type": "short_text",
+          "label": "Owner Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_phone",
+          "type": "phone",
+          "label": "Owner Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_email",
+          "type": "email",
+          "label": "Owner Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "levy_arrears_cents",
+          "type": "number",
+          "label": "Levy Arrears (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_notes",
+          "type": "long_text",
+          "label": "Private Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manager_internal_notes",
+          "type": "long_text",
+          "label": "Manager Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Lots",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Lots by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lots",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Lots",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:lots",
+                "titleField": "lot_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-052 · Strata Requests & Committee Decisions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-052-strata-requests-committee-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "request_code": "request_code",
+            "building_id": "building_id",
+            "lot_id": "lot_id",
+            "scope": "scope",
+            "category": "category",
+            "priority": "priority",
+            "title": "title",
+            "description": "description",
+            "private_notes": "private_notes",
+            "manager_internal_notes": "manager_internal_notes",
+            "owner_progress_note": "owner_progress_note",
+            "photo_url": "photo_url",
+            "reported_date": "reported_date",
+            "target_date": "target_date",
+            "approved_quote_id": "approved_quote_id",
+            "status": "status",
+            "external_work_order_ref": "external_work_order_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-052 · Strata Requests & Committee Decisions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-052 · Strata Requests & Committee Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_code",
+          "type": "short_text",
+          "label": "Request Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "building_id",
+          "type": "linked_record",
+          "label": "Building",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:buildings",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "lot_id",
+          "type": "linked_record",
+          "label": "Lot",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:lots",
+            "displayFieldIds": [
+              "lot_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "scope",
+          "type": "short_text",
+          "label": "Scope",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_notes",
+          "type": "long_text",
+          "label": "Private Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manager_internal_notes",
+          "type": "long_text",
+          "label": "Manager Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_progress_note",
+          "type": "short_text",
+          "label": "Owner Progress Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reported_date",
+          "type": "date",
+          "label": "Reported Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "target_date",
+          "type": "date",
+          "label": "Target Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_quote_id",
+          "type": "short_text",
+          "label": "Approved Quote",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_work_order_ref",
+          "type": "short_text",
+          "label": "External Work Order Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "quotes",
+      "title": "Quotes",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in FL-052 · Strata Requests & Committee Decisions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Quotes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-052-strata-requests-committee-app",
+          "table": "quotes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_code": "quote_code",
+            "request_id": "request_id",
+            "contractor_name": "contractor_name",
+            "contractor_abn": "contractor_abn",
+            "contractor_contact": "contractor_contact",
+            "trade_category": "trade_category",
+            "quote_date": "quote_date",
+            "valid_until": "valid_until",
+            "amount_cents": "amount_cents",
+            "gst_cents": "gst_cents",
+            "scope_summary": "scope_summary",
+            "internal_evaluation_notes": "internal_evaluation_notes",
+            "document_url": "document_url",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-052 · Strata Requests & Committee Decisions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Quotes",
+          "description": "Read-only reporting view bound to SQLite table \"quotes\" in FL-052 · Strata Requests & Committee Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_code",
+          "type": "short_text",
+          "label": "Quote Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "contractor_name",
+          "type": "short_text",
+          "label": "Contractor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contractor_abn",
+          "type": "short_text",
+          "label": "Contractor ABN",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contractor_contact",
+          "type": "short_text",
+          "label": "Contractor Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trade_category",
+          "type": "short_text",
+          "label": "Trade Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_date",
+          "type": "date",
+          "label": "Quote Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "valid_until",
+          "type": "short_text",
+          "label": "Valid Until",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scope_summary",
+          "type": "long_text",
+          "label": "Scope Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_evaluation_notes",
+          "type": "long_text",
+          "label": "Internal Evaluation Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "document_url",
+          "type": "url",
+          "label": "Document URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Quotes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Quotes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Quotes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:quotes",
+                "titleField": "quote_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "decisions",
+      "title": "Decisions",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-052 · Strata Requests & Committee Decisions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Decisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-052-strata-requests-committee-app",
+          "table": "decisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "motion_number": "motion_number",
+            "request_id": "request_id",
+            "quote_id": "quote_id",
+            "meeting_type": "meeting_type",
+            "decision_date": "decision_date",
+            "title": "title",
+            "outcome": "outcome",
+            "votes_for": "votes_for",
+            "votes_against": "votes_against",
+            "votes_abstain": "votes_abstain",
+            "quorum_met": "quorum_met",
+            "approved_budget_cents": "approved_budget_cents",
+            "owner_summary_note": "owner_summary_note",
+            "private_deliberation_notes": "private_deliberation_notes",
+            "decided_by_role_id": "decided_by_role_id",
+            "minutes_ref": "minutes_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-052 · Strata Requests & Committee Decisions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Decisions",
+          "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-052 · Strata Requests & Committee Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "motion_number",
+          "type": "short_text",
+          "label": "Motion Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "quote_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "meeting_type",
+          "type": "short_text",
+          "label": "Meeting Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_date",
+          "type": "date",
+          "label": "Decision Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "outcome",
+          "type": "short_text",
+          "label": "Outcome",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "votes_for",
+          "type": "number",
+          "label": "Votes For",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "votes_against",
+          "type": "number",
+          "label": "Votes Against",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "votes_abstain",
+          "type": "number",
+          "label": "Votes Abstain",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quorum_met",
+          "type": "number",
+          "label": "Quorum Met",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_budget_cents",
+          "type": "number",
+          "label": "Approved Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_summary_note",
+          "type": "long_text",
+          "label": "Owner Summary Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_deliberation_notes",
+          "type": "long_text",
+          "label": "Private Deliberation Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_by_role_id",
+          "type": "short_text",
+          "label": "Decided By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "minutes_ref",
+          "type": "short_text",
+          "label": "Minutes Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Decisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:decisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Decisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:decisions",
+                "titleField": "title",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "actions",
+      "title": "Actions",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"actions\" in FL-052 · Strata Requests & Committee Decisions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Actions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-052-strata-requests-committee-app",
+          "table": "actions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "action_code": "action_code",
+            "request_id": "request_id",
+            "decision_id": "decision_id",
+            "building_id": "building_id",
+            "title": "title",
+            "assigned_to": "assigned_to",
+            "due_date": "due_date",
+            "priority": "priority",
+            "public_update": "public_update",
+            "private_notes": "private_notes",
+            "status": "status",
+            "completed_at": "completed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-052 · Strata Requests & Committee Decisions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Actions",
+          "description": "Read-only reporting view bound to SQLite table \"actions\" in FL-052 · Strata Requests & Committee Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "action_code",
+          "type": "short_text",
+          "label": "Action Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "decision_id",
+          "type": "linked_record",
+          "label": "Decision",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:decisions",
+            "displayFieldIds": [
+              "title"
+            ]
+          }
+        },
+        {
+          "id": "building_id",
+          "type": "linked_record",
+          "label": "Building",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:buildings",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "assigned_to",
+          "type": "short_text",
+          "label": "Assigned To",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "public_update",
+          "type": "short_text",
+          "label": "Public Update",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_notes",
+          "type": "long_text",
+          "label": "Private Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Actions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Actions by Priority",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "priority",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Actions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:actions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-052 · Strata Requests & Committee Decisions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-052-strata-requests-committee-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "request_id": "request_id",
+            "quote_id": "quote_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "funding_source": "funding_source",
+            "method": "method",
+            "reference": "reference",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-052 · Strata Requests & Committee Decisions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-052 · Strata Requests & Committee Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "quote_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "funding_source",
+          "type": "short_text",
+          "label": "Funding Source",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-052-strata-requests-committee-app",
+      "name": "FL-052 · Strata Requests & Committee Decisions",
+      "description": "Australian Owners Corporation and strata management workspace separating private lot enquiries from common-property work, collecting trade quotes, recording quorum-checked committee decisions, publishing safe owner progress notes, and exporting outstanding meeting actions without exposing private correspondence.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-052-strata-requests-committee-forms",
+      "name": "FL-052 · Strata Requests & Committee Decisions Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-052 · Strata Requests & Committee Decisions's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-052-strata-requests-committee-app",
+        "linkedSoftnAppId": "@packApp:fl-052-strata-requests-committee-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "committee-roles",
+          "displayName": "Committee Roles",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "buildings",
+          "displayName": "Buildings",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "lots",
+          "displayName": "Lots",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "quotes",
+          "displayName": "Quotes",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "decisions",
+          "displayName": "Decisions",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "actions",
+          "displayName": "Actions",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_committee_roles",
+          "kind": "chart",
+          "name": "Total Committee Roles",
+          "spec": {
+            "formId": "@pack:committee-roles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_committee_roles",
+          "kind": "chart",
+          "name": "Committee Roles by Status",
+          "spec": {
+            "formId": "@pack:committee-roles",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_buildings",
+          "kind": "chart",
+          "name": "Total Buildings",
+          "spec": {
+            "formId": "@pack:buildings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_buildings",
+          "kind": "chart",
+          "name": "Buildings by Status",
+          "spec": {
+            "formId": "@pack:buildings",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_lots",
+          "kind": "chart",
+          "name": "Total Lots",
+          "spec": {
+            "formId": "@pack:lots",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_requests",
+          "kind": "chart",
+          "name": "Total Requests",
+          "spec": {
+            "formId": "@pack:requests",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Committee Roles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:committee-roles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Committee Roles by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:committee-roles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Buildings",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:buildings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Buildings by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:buildings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Lots",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:lots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Requests",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "committee-roles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "committee-roles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "buildings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "buildings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "committee-roles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "committee-roles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "buildings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "buildings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

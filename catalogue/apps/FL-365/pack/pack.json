@@ -1,0 +1,67 @@
+{
+    "id": "fl-365-office-cleaning-contract-changeovers",
+    "slug": "fl-365-office-cleaning-contract-changeovers",
+    "catalogueId": "FL-365",
+    "name": "Office Cleaning Contract Changeovers",
+    "shortName": "Office Cleaning Contract Changeovers",
+    "description": "Manage commercial office cleaning contract changeovers between outgoing and incoming service providers. Lock immutable baseline condition reports with photographic references, count customer-owned supplies and key custody items, track outstanding tasks and go-live blockers, and freeze versioned acknowledgements for each party.",
+    "icon": "ClipboardCheck",
+    "category": "Cleaning and building services",
+    "tags": [
+        "fl-365",
+        "cleaning-changeover",
+        "contract-handover",
+        "facility-management",
+        "baseline-condition",
+        "custody-handoff"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-365-office-cleaning-contract-changeovers.softn",
+    "softnArchiveSha256": "508fbbf3743d0cfd8fed0f1716bab3701c5016c580a085bcdb8da6718c052ff7",
+    "softnPackAppId": "fl-365-office-cleaning-contract-changeovers-app",
+    "formsPackAppId": "fl-365-office-cleaning-contract-changeovers-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "expectedRows": {
+            "sites": 2,
+            "parties": 5,
+            "zones": 12,
+            "inventory_items": 5,
+            "changeover_exceptions": 4,
+            "handover_packs": 2,
+            "party_acknowledgements": 3
+        }
+    },
+    "tables": [
+        "sites",
+        "parties",
+        "zones",
+        "inventory_items",
+        "changeover_exceptions",
+        "handover_packs",
+        "party_acknowledgements"
+    ],
+    "writableTables": [
+        "sites"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

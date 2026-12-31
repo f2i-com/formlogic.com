@@ -1,0 +1,1964 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-455-shop-footfall-sales-conversion",
+        "name": "Shop Footfall Conversion (SoftN + Forms)",
+        "description": "Combine anonymous aggregate entrance counts with eligible till transactions across aligned non-overlapping local-time intervals, exclude missing counter windows and zero-visit sales anomalies from paired conversion rates, compute weighted transactions per 100 visits and sales per visit across branches and shifts, and seal immutable shift comparison dossiers without identifying individuals.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-455",
+            "retail",
+            "footfall",
+            "sales-conversion",
+            "shift-comparison",
+            "aggregates",
+            "coverage"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "branches",
+            "title": "Branches",
+            "icon": "TrendingUp",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"branches\" in Shop Footfall Conversion.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Branches",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-455-shop-footfall-sales-conversion-app",
+                    "table": "branches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "branch_code": "branch_code",
+                        "branch_name": "branch_name",
+                        "region_zone": "region_zone",
+                        "store_format": "store_format",
+                        "interval_minutes": "interval_minutes",
+                        "open_time_local": "open_time_local",
+                        "close_time_local": "close_time_local",
+                        "floor_area_sqm": "floor_area_sqm",
+                        "entrance_count": "entrance_count",
+                        "manager_contact_email": "manager_contact_email",
+                        "counter_spec_url": "counter_spec_url",
+                        "public_notes": "public_notes",
+                        "entrance_sensor_note": "entrance_sensor_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Branches",
+                    "description": "Synced live to SQLite table \"branches\" in Shop Footfall Conversion. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_name",
+                    "type": "short_text",
+                    "label": "Branch Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region_zone",
+                    "type": "short_text",
+                    "label": "Region Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "store_format",
+                    "type": "short_text",
+                    "label": "Store Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "interval_minutes",
+                    "type": "number",
+                    "label": "Interval Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_time_local",
+                    "type": "short_text",
+                    "label": "Open Time Local",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "close_time_local",
+                    "type": "short_text",
+                    "label": "Close Time Local",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_area_sqm",
+                    "type": "number",
+                    "label": "Floor Area Sqm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entrance_count",
+                    "type": "number",
+                    "label": "Entrance Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_contact_email",
+                    "type": "email",
+                    "label": "Manager Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counter_spec_url",
+                    "type": "url",
+                    "label": "Counter Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entrance_sensor_note",
+                    "type": "short_text",
+                    "label": "Entrance Sensor Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:branches",
+                                "titleField": "branch_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "store-intervals",
+            "title": "Store Intervals",
+            "icon": "TrendingUp",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"store_intervals\" in Shop Footfall Conversion.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Store Intervals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-455-shop-footfall-sales-conversion-app",
+                    "table": "store_intervals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "interval_code": "interval_code",
+                        "branch_id": "branch_id",
+                        "interval_label": "interval_label",
+                        "interval_date": "interval_date",
+                        "start_time_local": "start_time_local",
+                        "end_time_local": "end_time_local",
+                        "duration_minutes": "duration_minutes",
+                        "shift_band": "shift_band",
+                        "staff_on_floor": "staff_on_floor",
+                        "is_closed": "is_closed",
+                        "closure_reason": "closure_reason",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "weather_event_note": "weather_event_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shop Footfall Conversion application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Store Intervals",
+                    "description": "Read-only reporting view bound to SQLite table \"store_intervals\" in Shop Footfall Conversion. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "interval_code",
+                    "type": "short_text",
+                    "label": "Interval Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "interval_label",
+                    "type": "short_text",
+                    "label": "Interval Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interval_date",
+                    "type": "date",
+                    "label": "Interval Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time_local",
+                    "type": "short_text",
+                    "label": "Start Time Local",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time_local",
+                    "type": "short_text",
+                    "label": "End Time Local",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_band",
+                    "type": "short_text",
+                    "label": "Shift Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_on_floor",
+                    "type": "number",
+                    "label": "Staff On Floor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_closed",
+                    "type": "number",
+                    "label": "Is Closed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_reason",
+                    "type": "long_text",
+                    "label": "Closure Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_event_note",
+                    "type": "short_text",
+                    "label": "Weather Event Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Store Intervals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:store-intervals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Store Intervals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:store-intervals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Store Intervals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:store-intervals",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visitor-counts",
+            "title": "Visitor Counts",
+            "icon": "TrendingUp",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visitor_counts\" in Shop Footfall Conversion.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visitor Counts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-455-shop-footfall-sales-conversion-app",
+                    "table": "visitor_counts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "count_code": "count_code",
+                        "branch_id": "branch_id",
+                        "interval_id": "interval_id",
+                        "visit_count": "visit_count",
+                        "is_missing": "is_missing",
+                        "reset_detected": "reset_detected",
+                        "counter_channel": "counter_channel",
+                        "source_import_ref": "source_import_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "calibration_check_note": "calibration_check_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shop Footfall Conversion application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visitor Counts",
+                    "description": "Read-only reporting view bound to SQLite table \"visitor_counts\" in Shop Footfall Conversion. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "count_code",
+                    "type": "short_text",
+                    "label": "Count Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "interval_id",
+                    "type": "linked_record",
+                    "label": "Interval",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:store-intervals",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_count",
+                    "type": "number",
+                    "label": "Visit Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_missing",
+                    "type": "number",
+                    "label": "Is Missing",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reset_detected",
+                    "type": "number",
+                    "label": "Reset Detected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counter_channel",
+                    "type": "short_text",
+                    "label": "Counter Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_import_ref",
+                    "type": "short_text",
+                    "label": "Source Import Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calibration_check_note",
+                    "type": "short_text",
+                    "label": "Calibration Check Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visitor Counts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visitor-counts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visitor Counts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visitor-counts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visitor Counts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visitor-counts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "till-transactions",
+            "title": "Till Transactions",
+            "icon": "TrendingUp",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"till_transactions\" in Shop Footfall Conversion.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Till Transactions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-455-shop-footfall-sales-conversion-app",
+                    "table": "till_transactions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "tx_code": "tx_code",
+                        "branch_id": "branch_id",
+                        "interval_id": "interval_id",
+                        "eligible_tx_count": "eligible_tx_count",
+                        "net_sales_cents": "net_sales_cents",
+                        "currency": "currency",
+                        "till_batch_ref": "till_batch_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "pos_register_group": "pos_register_group"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shop Footfall Conversion application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Till Transactions",
+                    "description": "Read-only reporting view bound to SQLite table \"till_transactions\" in Shop Footfall Conversion. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tx_code",
+                    "type": "short_text",
+                    "label": "Tx Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "interval_id",
+                    "type": "linked_record",
+                    "label": "Interval",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:store-intervals",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "eligible_tx_count",
+                    "type": "number",
+                    "label": "Eligible Tx Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_sales_cents",
+                    "type": "number",
+                    "label": "Net Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "till_batch_ref",
+                    "type": "short_text",
+                    "label": "Till Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pos_register_group",
+                    "type": "short_text",
+                    "label": "Pos Register Group",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Till Transactions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:till-transactions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Till Transactions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:till-transactions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Till Transactions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:till-transactions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "interval-exclusions",
+            "title": "Interval Exclusions",
+            "icon": "TrendingUp",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"interval_exclusions\" in Shop Footfall Conversion.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Interval Exclusions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-455-shop-footfall-sales-conversion-app",
+                    "table": "interval_exclusions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "exclusion_code": "exclusion_code",
+                        "branch_id": "branch_id",
+                        "interval_id": "interval_id",
+                        "exclusion_type": "exclusion_type",
+                        "reason": "reason",
+                        "auto_flagged": "auto_flagged",
+                        "resolution_status": "resolution_status",
+                        "resolution_note": "resolution_note",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "audit_ticket_ref": "audit_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shop Footfall Conversion application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Interval Exclusions",
+                    "description": "Read-only reporting view bound to SQLite table \"interval_exclusions\" in Shop Footfall Conversion. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclusion_code",
+                    "type": "short_text",
+                    "label": "Exclusion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "interval_id",
+                    "type": "linked_record",
+                    "label": "Interval",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:store-intervals",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exclusion_type",
+                    "type": "short_text",
+                    "label": "Exclusion Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "auto_flagged",
+                    "type": "number",
+                    "label": "Auto Flagged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_status",
+                    "type": "short_text",
+                    "label": "Resolution Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "audit_ticket_ref",
+                    "type": "short_text",
+                    "label": "AUDit Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Interval Exclusions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interval-exclusions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Interval Exclusions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interval-exclusions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Interval Exclusions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:interval-exclusions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shift-comparisons",
+            "title": "Shift Comparisons",
+            "icon": "TrendingUp",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shift_comparisons\" in Shop Footfall Conversion.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shift Comparisons",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-455-shop-footfall-sales-conversion-app",
+                    "table": "shift_comparisons",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "comparison_code": "comparison_code",
+                        "title": "title",
+                        "branch_id": "branch_id",
+                        "date_from": "date_from",
+                        "date_to": "date_to",
+                        "shift_band_filter": "shift_band_filter",
+                        "comparison_notes": "comparison_notes",
+                        "currency": "currency",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_sealed": "was_sealed",
+                        "sealed_date": "sealed_date",
+                        "sealed_by_actor": "sealed_by_actor",
+                        "sealed_by_name": "sealed_by_name",
+                        "seal_notes": "seal_notes",
+                        "currency_snapshot": "currency_snapshot",
+                        "frozen_included_intervals": "frozen_included_intervals",
+                        "frozen_excluded_intervals": "frozen_excluded_intervals",
+                        "frozen_included_visits": "frozen_included_visits",
+                        "frozen_included_tx": "frozen_included_tx",
+                        "frozen_included_sales_cents": "frozen_included_sales_cents",
+                        "frozen_tx_per_100_x100": "frozen_tx_per_100_x100",
+                        "frozen_sales_per_visit_cents": "frozen_sales_per_visit_cents",
+                        "frozen_coverage_bps": "frozen_coverage_bps",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "conversion_seal_sha256": "conversion_seal_sha256",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "staffing_review_note": "staffing_review_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shop Footfall Conversion application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shift Comparisons",
+                    "description": "Read-only reporting view bound to SQLite table \"shift_comparisons\" in Shop Footfall Conversion. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_code",
+                    "type": "short_text",
+                    "label": "Comparison Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "date_from",
+                    "type": "short_text",
+                    "label": "Date From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "date_to",
+                    "type": "short_text",
+                    "label": "Date To",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_band_filter",
+                    "type": "short_text",
+                    "label": "Shift Band Filter",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_notes",
+                    "type": "long_text",
+                    "label": "Comparison Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_date",
+                    "type": "date",
+                    "label": "Sealed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_actor",
+                    "type": "short_text",
+                    "label": "Sealed By Actor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_name",
+                    "type": "short_text",
+                    "label": "Sealed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_notes",
+                    "type": "long_text",
+                    "label": "Seal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_included_intervals",
+                    "type": "number",
+                    "label": "Frozen Included Intervals",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_excluded_intervals",
+                    "type": "number",
+                    "label": "Frozen Excluded Intervals",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_included_visits",
+                    "type": "number",
+                    "label": "Frozen Included Visits",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_included_tx",
+                    "type": "number",
+                    "label": "Frozen Included Tx",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_included_sales_cents",
+                    "type": "number",
+                    "label": "Frozen Included Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_tx_per_100_x100",
+                    "type": "number",
+                    "label": "Frozen Tx Per 100 X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_sales_per_visit_cents",
+                    "type": "number",
+                    "label": "Frozen Sales Per Visit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_coverage_bps",
+                    "type": "number",
+                    "label": "Frozen Coverage Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conversion_seal_sha256",
+                    "type": "short_text",
+                    "label": "Conversion Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staffing_review_note",
+                    "type": "short_text",
+                    "label": "Staffing Review Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shift Comparisons",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shift-comparisons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shift Comparisons by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shift-comparisons",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shift Comparisons",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shift-comparisons",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-455-shop-footfall-sales-conversion-app",
+            "name": "Shop Footfall Conversion",
+            "description": "Combine anonymous aggregate entrance counts with eligible till transactions across aligned non-overlapping local-time intervals, exclude missing counter windows and zero-visit sales anomalies from paired conversion rates, compute weighted transactions per 100 visits and sales per visit across branches and shifts, and seal immutable shift comparison dossiers without identifying individuals.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-455-shop-footfall-sales-conversion-forms",
+            "name": "Shop Footfall Conversion Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Shop Footfall Conversion's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-455-shop-footfall-sales-conversion-app",
+                "linkedSoftnAppId": "@packApp:fl-455-shop-footfall-sales-conversion-app"
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "branches",
+                    "displayName": "Branches",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "store-intervals",
+                    "displayName": "Store Intervals",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visitor-counts",
+                    "displayName": "Visitor Counts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "till-transactions",
+                    "displayName": "Till Transactions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "interval-exclusions",
+                    "displayName": "Interval Exclusions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shift-comparisons",
+                    "displayName": "Shift Comparisons",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_branches",
+                    "kind": "chart",
+                    "name": "Total Branches",
+                    "spec": {
+                        "formId": "@pack:branches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_store_intervals",
+                    "kind": "chart",
+                    "name": "Total Store Intervals",
+                    "spec": {
+                        "formId": "@pack:store-intervals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_store_intervals",
+                    "kind": "chart",
+                    "name": "Store Intervals by Status",
+                    "spec": {
+                        "formId": "@pack:store-intervals",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_visitor_counts",
+                    "kind": "chart",
+                    "name": "Total Visitor Counts",
+                    "spec": {
+                        "formId": "@pack:visitor-counts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_till_transactions",
+                    "kind": "chart",
+                    "name": "Total Till Transactions",
+                    "spec": {
+                        "formId": "@pack:till-transactions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Store Intervals",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:store-intervals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Store Intervals by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:store-intervals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Visitor Counts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:visitor-counts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Till Transactions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:till-transactions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "store-intervals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "store-intervals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visitor-counts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visitor-counts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "till-transactions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "till-transactions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interval-exclusions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interval-exclusions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shift-comparisons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shift-comparisons",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "store-intervals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "store-intervals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visitor-counts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visitor-counts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "till-transactions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "till-transactions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interval-exclusions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interval-exclusions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shift-comparisons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shift-comparisons",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

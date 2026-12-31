@@ -1,0 +1,41 @@
+{
+  "id": "fl-227-brokerage-enquiry-access",
+  "slug": "fl-227-brokerage-enquiry-access",
+  "catalogueId": "FL-227",
+  "name": "Business Brokerage Enquiry & Information Access",
+  "shortName": "Business Brokerage Enquiry & Information Access",
+  "description": "Anonymised business brokerage listings, buyer preference matching, confidentiality/NDA verification, revocable private information pack releases, and seller activity summaries separating initial interest from documented offers.",
+  "icon": "ShieldCheck",
+  "category": "Professional & advisory services",
+  "tags": [
+    "business sales",
+    "buyer register",
+    "business brokerage",
+    "nda",
+    "information memorandum",
+    "confidentiality"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-227-brokerage-enquiry-access.softn",
+  "softnArchiveSha256": "ea4e44431b34144e0c5df451cbac6914e5e08f34bb85affa34cfeb49bab03c65",
+  "softnPackAppId": "fl-227-brokerage-enquiry-access-app",
+  "formsPackAppId": "fl-227-brokerage-enquiry-access-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "buyers",
+    "listings",
+    "interests",
+    "approvals",
+    "releases",
+    "offers"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

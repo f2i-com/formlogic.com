@@ -1,0 +1,43 @@
+{
+  "id": "fl-161-dance-school-costumes",
+  "slug": "fl-161-dance-school-costumes",
+  "catalogueId": "FL-161",
+  "name": "Dance School Enrolments & Costumes",
+  "shortName": "Dance School Enrolments & Costumes",
+  "description": "Dance schools enrol students into term classes, collect costume sizes and assign recital numbers. Teachers check attendance while wardrobe staff consolidate orders by supplier and size. A family schedule brings sibling rehearsals and collection dates together.",
+  "icon": "Sparkles",
+  "category": "Education & training",
+  "tags": [
+    "dance studio",
+    "recital management",
+    "costumes",
+    "enrolments"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-161-dance-school-costumes.softn",
+  "softnArchiveSha256": "3d61f03a712b09da86028ec5fc6916b19452c0286494b030d8078fbfa7118461",
+  "softnPackAppId": "fl-161-dance-school-costumes-app",
+  "formsPackAppId": "fl-161-dance-school-costumes-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "families",
+    "students",
+    "costumes",
+    "classes",
+    "enrolments",
+    "garment_orders",
+    "attendance",
+    "rehearsals",
+    "supplier_batches",
+    "payments"
+  ],
+  "formCount": 10,
+  "appCount": 2,
+  "screenshots": []
+}

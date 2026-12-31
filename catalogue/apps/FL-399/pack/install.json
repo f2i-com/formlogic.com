@@ -1,0 +1,2219 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-399-boat-brokerage-sea-trial-feedback",
+        "name": "Boat Brokerage Sea Trial Feedback (SoftN + Forms)",
+        "description": "Maintain a buyer's shortlist across vessels, record multi-attendee sea trials without inflating buyer opportunity counts, collect feature-by-feature objections and requested follow-ups, and issue anonymous vendor reports with competing vessel details hidden.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-399"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "vessel-listings",
+            "title": "Vessel Listings",
+            "icon": "Anchor",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"vessel_listings\" in Boat Brokerage Sea Trial Feedback.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vessel Listings",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-399-boat-brokerage-sea-trial-feedback-app",
+                    "table": "vessel_listings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "listing_code": "listing_code",
+                        "vessel_name": "vessel_name",
+                        "make_model": "make_model",
+                        "vessel_type": "vessel_type",
+                        "year_built": "year_built",
+                        "length_ft_tenths": "length_ft_tenths",
+                        "home_marina": "home_marina",
+                        "vendor_name": "vendor_name",
+                        "vendor_email": "vendor_email",
+                        "listing_url": "listing_url",
+                        "asking_price_cents": "asking_price_cents",
+                        "listed_date": "listed_date",
+                        "public_summary": "public_summary",
+                        "hin_hull_ref": "hin_hull_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vessel Listings",
+                    "description": "Synced live to SQLite table \"vessel_listings\" in Boat Brokerage Sea Trial Feedback. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_code",
+                    "type": "short_text",
+                    "label": "Listing Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_name",
+                    "type": "short_text",
+                    "label": "Vessel Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "make_model",
+                    "type": "short_text",
+                    "label": "Make Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_type",
+                    "type": "short_text",
+                    "label": "Vessel Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "year_built",
+                    "type": "number",
+                    "label": "Year Built",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "length_ft_tenths",
+                    "type": "number",
+                    "label": "Length Ft Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_marina",
+                    "type": "short_text",
+                    "label": "Home Marina",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_name",
+                    "type": "short_text",
+                    "label": "Vendor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_email",
+                    "type": "email",
+                    "label": "Vendor Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_url",
+                    "type": "url",
+                    "label": "Listing URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asking_price_cents",
+                    "type": "number",
+                    "label": "Asking Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listed_date",
+                    "type": "date",
+                    "label": "Listed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_summary",
+                    "type": "long_text",
+                    "label": "Public Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hin_hull_ref",
+                    "type": "short_text",
+                    "label": "Hin Hull Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vessel Listings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vessel-listings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vessel Listings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vessel-listings",
+                                "titleField": "listing_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "buyer-references",
+            "title": "Buyer References",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"buyer_references\" in Boat Brokerage Sea Trial Feedback.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Buyer References",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-399-boat-brokerage-sea-trial-feedback-app",
+                    "table": "buyer_references",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "buyer_code": "buyer_code",
+                        "anonymous_handle": "anonymous_handle",
+                        "buyer_name": "buyer_name",
+                        "buyer_email": "buyer_email",
+                        "buyer_phone": "buyer_phone",
+                        "buyer_type": "buyer_type",
+                        "preferred_vessel_type": "preferred_vessel_type",
+                        "min_length_ft_tenths": "min_length_ft_tenths",
+                        "max_length_ft_tenths": "max_length_ft_tenths",
+                        "budget_max_cents": "budget_max_cents",
+                        "enquiry_date": "enquiry_date",
+                        "must_have_requirements": "must_have_requirements",
+                        "private_broker_notes": "private_broker_notes",
+                        "shortlisted_listing_ids_json": "shortlisted_listing_ids_json",
+                        "trials_count": "trials_count",
+                        "vessels_trialled_count": "vessels_trialled_count",
+                        "total_attendees_count": "total_attendees_count",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "crm_enquiry_ref": "crm_enquiry_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Brokerage Sea Trial Feedback application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Buyer References",
+                    "description": "Read-only reporting view bound to SQLite table \"buyer_references\" in Boat Brokerage Sea Trial Feedback. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_code",
+                    "type": "short_text",
+                    "label": "Buyer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "anonymous_handle",
+                    "type": "short_text",
+                    "label": "Anonymous Handle",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_email",
+                    "type": "email",
+                    "label": "Buyer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_phone",
+                    "type": "phone",
+                    "label": "Buyer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_type",
+                    "type": "short_text",
+                    "label": "Buyer Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_vessel_type",
+                    "type": "short_text",
+                    "label": "Preferred Vessel Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_length_ft_tenths",
+                    "type": "number",
+                    "label": "Min Length Ft Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_length_ft_tenths",
+                    "type": "number",
+                    "label": "Max Length Ft Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_max_cents",
+                    "type": "number",
+                    "label": "Budget Max (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_date",
+                    "type": "date",
+                    "label": "Enquiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "must_have_requirements",
+                    "type": "short_text",
+                    "label": "Must Have Requirements",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_broker_notes",
+                    "type": "long_text",
+                    "label": "Private Broker Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortlisted_listing_ids_json",
+                    "type": "long_text",
+                    "label": "Shortlisted Listing Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trials_count",
+                    "type": "number",
+                    "label": "Trials Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessels_trialled_count",
+                    "type": "number",
+                    "label": "Vessels Trialled Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_attendees_count",
+                    "type": "number",
+                    "label": "Total Attendees Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crm_enquiry_ref",
+                    "type": "short_text",
+                    "label": "Crm Enquiry Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Buyer References",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:buyer-references",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Buyer References by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:buyer-references",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Buyer References",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:buyer-references",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trial-features",
+            "title": "Trial Features",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trial_features\" in Boat Brokerage Sea Trial Feedback.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trial Features",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-399-boat-brokerage-sea-trial-feedback-app",
+                    "table": "trial_features",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "listing_id": "listing_id",
+                        "feature_code": "feature_code",
+                        "feature_name": "feature_name",
+                        "category": "category",
+                        "weight_bps": "weight_bps",
+                        "vendor_highlight": "vendor_highlight",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "spec_deck_ref": "spec_deck_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Brokerage Sea Trial Feedback application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trial Features",
+                    "description": "Read-only reporting view bound to SQLite table \"trial_features\" in Boat Brokerage Sea Trial Feedback. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessel-listings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "feature_code",
+                    "type": "short_text",
+                    "label": "Feature Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "feature_name",
+                    "type": "short_text",
+                    "label": "Feature Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_bps",
+                    "type": "number",
+                    "label": "Weight Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_highlight",
+                    "type": "short_text",
+                    "label": "Vendor Highlight",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_deck_ref",
+                    "type": "short_text",
+                    "label": "Spec Deck Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trial Features",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trial-features",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Trial Features by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trial-features",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trial Features",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trial-features",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sea-trials",
+            "title": "Sea Trials",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sea_trials\" in Boat Brokerage Sea Trial Feedback.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sea Trials",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-399-boat-brokerage-sea-trial-feedback-app",
+                    "table": "sea_trials",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "trial_code": "trial_code",
+                        "listing_id": "listing_id",
+                        "buyer_id": "buyer_id",
+                        "trial_date": "trial_date",
+                        "duration_mins": "duration_mins",
+                        "attendees_count": "attendees_count",
+                        "attendee_roles": "attendee_roles",
+                        "sea_state": "sea_state",
+                        "departure_marina": "departure_marina",
+                        "overall_interest": "overall_interest",
+                        "overall_score_tenths": "overall_score_tenths",
+                        "vendor_safe_summary": "vendor_safe_summary",
+                        "private_broker_notes": "private_broker_notes",
+                        "buyer_price_feedback_cents": "buyer_price_feedback_cents",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "weather_log_ref": "weather_log_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Brokerage Sea Trial Feedback application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sea Trials",
+                    "description": "Read-only reporting view bound to SQLite table \"sea_trials\" in Boat Brokerage Sea Trial Feedback. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trial_code",
+                    "type": "short_text",
+                    "label": "Trial Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessel-listings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_id",
+                    "type": "number",
+                    "label": "Buyer",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trial_date",
+                    "type": "date",
+                    "label": "Trial Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_mins",
+                    "type": "number",
+                    "label": "Duration Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendees_count",
+                    "type": "number",
+                    "label": "Attendees Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendee_roles",
+                    "type": "short_text",
+                    "label": "Attendee Roles",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sea_state",
+                    "type": "short_text",
+                    "label": "Sea State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_marina",
+                    "type": "short_text",
+                    "label": "Departure Marina",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overall_interest",
+                    "type": "short_text",
+                    "label": "Overall Interest",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overall_score_tenths",
+                    "type": "number",
+                    "label": "Overall Score Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_safe_summary",
+                    "type": "long_text",
+                    "label": "Vendor Safe Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_broker_notes",
+                    "type": "long_text",
+                    "label": "Private Broker Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_price_feedback_cents",
+                    "type": "number",
+                    "label": "Buyer Price Feedback (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_log_ref",
+                    "type": "short_text",
+                    "label": "Weather Log Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sea Trials",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sea-trials",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sea Trials by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sea-trials",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sea Trials",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sea-trials",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "feature-feedback",
+            "title": "Feature Feedback",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"feature_feedback\" in Boat Brokerage Sea Trial Feedback.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Feature Feedback",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-399-boat-brokerage-sea-trial-feedback-app",
+                    "table": "feature_feedback",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "feedback_code": "feedback_code",
+                        "trial_id": "trial_id",
+                        "listing_id": "listing_id",
+                        "feature_id": "feature_id",
+                        "rating_tenths": "rating_tenths",
+                        "sentiment": "sentiment",
+                        "is_objection": "is_objection",
+                        "vendor_safe_comment": "vendor_safe_comment",
+                        "private_comparison_note": "private_comparison_note",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "evidence_clip_ref": "evidence_clip_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Brokerage Sea Trial Feedback application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Feature Feedback",
+                    "description": "Read-only reporting view bound to SQLite table \"feature_feedback\" in Boat Brokerage Sea Trial Feedback. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "feedback_code",
+                    "type": "short_text",
+                    "label": "Feedback Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trial_id",
+                    "type": "linked_record",
+                    "label": "Trial",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sea-trials",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessel-listings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "feature_id",
+                    "type": "linked_record",
+                    "label": "Feature",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trial-features",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rating_tenths",
+                    "type": "number",
+                    "label": "Rating Tenths",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sentiment",
+                    "type": "short_text",
+                    "label": "Sentiment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_objection",
+                    "type": "number",
+                    "label": "Is Objection",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_safe_comment",
+                    "type": "short_text",
+                    "label": "Vendor Safe Comment",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "private_comparison_note",
+                    "type": "short_text",
+                    "label": "Private Comparison Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_clip_ref",
+                    "type": "long_text",
+                    "label": "Evidence Clip Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Feature Feedback",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:feature-feedback",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Feature Feedback by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:feature-feedback",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Feature Feedback",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:feature-feedback",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trial-followups",
+            "title": "Trial Followups",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trial_followups\" in Boat Brokerage Sea Trial Feedback.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trial Followups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-399-boat-brokerage-sea-trial-feedback-app",
+                    "table": "trial_followups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "followup_code": "followup_code",
+                        "trial_id": "trial_id",
+                        "listing_id": "listing_id",
+                        "feedback_id": "feedback_id",
+                        "action_type": "action_type",
+                        "priority": "priority",
+                        "vendor_safe_request": "vendor_safe_request",
+                        "private_broker_action": "private_broker_action",
+                        "requested_date": "requested_date",
+                        "due_date": "due_date",
+                        "resolved_date": "resolved_date",
+                        "vendor_response_summary": "vendor_response_summary",
+                        "was_resolved": "was_resolved",
+                        "was_declined": "was_declined",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "dispatch_ticket_ref": "dispatch_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Brokerage Sea Trial Feedback application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trial Followups",
+                    "description": "Read-only reporting view bound to SQLite table \"trial_followups\" in Boat Brokerage Sea Trial Feedback. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "followup_code",
+                    "type": "short_text",
+                    "label": "Followup Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trial_id",
+                    "type": "linked_record",
+                    "label": "Trial",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sea-trials",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessel-listings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "feedback_id",
+                    "type": "linked_record",
+                    "label": "Feedback",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:feature-feedback",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "action_type",
+                    "type": "short_text",
+                    "label": "Action Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_safe_request",
+                    "type": "short_text",
+                    "label": "Vendor Safe Request",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "private_broker_action",
+                    "type": "short_text",
+                    "label": "Private Broker Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_date",
+                    "type": "date",
+                    "label": "Resolved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_response_summary",
+                    "type": "long_text",
+                    "label": "Vendor Response Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_resolved",
+                    "type": "number",
+                    "label": "Was Resolved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_declined",
+                    "type": "number",
+                    "label": "Was Declined",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_ticket_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trial Followups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trial-followups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Trial Followups by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trial-followups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trial Followups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trial-followups",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "priority"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "vendor-reports",
+            "title": "Vendor Reports",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"vendor_reports\" in Boat Brokerage Sea Trial Feedback.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vendor Reports",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-399-boat-brokerage-sea-trial-feedback-app",
+                    "table": "vendor_reports",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "report_code": "report_code",
+                        "listing_id": "listing_id",
+                        "revision_no": "revision_no",
+                        "report_date": "report_date",
+                        "prepared_by": "prepared_by",
+                        "trials_included_count": "trials_included_count",
+                        "distinct_buyers_count": "distinct_buyers_count",
+                        "total_attendees_count": "total_attendees_count",
+                        "objections_count": "objections_count",
+                        "followups_count": "followups_count",
+                        "avg_feature_score_tenths": "avg_feature_score_tenths",
+                        "currency_code": "currency_code",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "status": "status",
+                        "superseded_by_id": "superseded_by_id",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "distribution_ref": "distribution_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Brokerage Sea Trial Feedback application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vendor Reports",
+                    "description": "Read-only reporting view bound to SQLite table \"vendor_reports\" in Boat Brokerage Sea Trial Feedback. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "report_code",
+                    "type": "short_text",
+                    "label": "Report Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessel-listings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "report_date",
+                    "type": "date",
+                    "label": "Report Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_by",
+                    "type": "short_text",
+                    "label": "Prepared By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trials_included_count",
+                    "type": "number",
+                    "label": "Trials Included Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distinct_buyers_count",
+                    "type": "number",
+                    "label": "Distinct Buyers Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_attendees_count",
+                    "type": "number",
+                    "label": "Total Attendees Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "objections_count",
+                    "type": "number",
+                    "label": "Objections Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "followups_count",
+                    "type": "number",
+                    "label": "Followups Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "avg_feature_score_tenths",
+                    "type": "number",
+                    "label": "Avg Feature Score Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_id",
+                    "type": "number",
+                    "label": "Superseded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distribution_ref",
+                    "type": "short_text",
+                    "label": "Distribution Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vendor Reports",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vendor-reports",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vendor Reports by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vendor-reports",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vendor Reports",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vendor-reports",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-399-boat-brokerage-sea-trial-feedback-app",
+            "name": "Boat Brokerage Sea Trial Feedback",
+            "description": "Maintain a buyer's shortlist across vessels, record multi-attendee sea trials without inflating buyer opportunity counts, collect feature-by-feature objections and requested follow-ups, and issue anonymous vendor reports with competing vessel details hidden.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-399-boat-brokerage-sea-trial-feedback-forms",
+            "name": "Boat Brokerage Sea Trial Feedback Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Boat Brokerage Sea Trial Feedback's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-399-boat-brokerage-sea-trial-feedback-app",
+                "linkedSoftnAppId": "@packApp:fl-399-boat-brokerage-sea-trial-feedback-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "vessel-listings",
+                    "displayName": "Vessel Listings",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "buyer-references",
+                    "displayName": "Buyer References",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trial-features",
+                    "displayName": "Trial Features",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sea-trials",
+                    "displayName": "Sea Trials",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "feature-feedback",
+                    "displayName": "Feature Feedback",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trial-followups",
+                    "displayName": "Trial Followups",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "vendor-reports",
+                    "displayName": "Vendor Reports",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_vessel_listings",
+                    "kind": "chart",
+                    "name": "Total Vessel Listings",
+                    "spec": {
+                        "formId": "@pack:vessel-listings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_buyer_references",
+                    "kind": "chart",
+                    "name": "Total Buyer References",
+                    "spec": {
+                        "formId": "@pack:buyer-references",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_buyer_references",
+                    "kind": "chart",
+                    "name": "Buyer References by Status",
+                    "spec": {
+                        "formId": "@pack:buyer-references",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_trial_features",
+                    "kind": "chart",
+                    "name": "Total Trial Features",
+                    "spec": {
+                        "formId": "@pack:trial-features",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_sea_trials",
+                    "kind": "chart",
+                    "name": "Total Sea Trials",
+                    "spec": {
+                        "formId": "@pack:sea-trials",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Vessel Listings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vessel-listings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Buyer References",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:buyer-references",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Buyer References by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:buyer-references",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Trial Features",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trial-features",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Sea Trials",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sea-trials",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vessel-listings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vessel-listings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vessel-listings",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "vessel-listings",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "buyer-references",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "buyer-references",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trial-features",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trial-features",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sea-trials",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sea-trials",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "feature-feedback",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "feature-feedback",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trial-followups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trial-followups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vendor-reports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vendor-reports",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vessel-listings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vessel-listings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "buyer-references",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "buyer-references",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trial-features",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trial-features",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sea-trials",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sea-trials",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "feature-feedback",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "feature-feedback",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trial-followups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trial-followups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vendor-reports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vendor-reports",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

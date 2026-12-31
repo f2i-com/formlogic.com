@@ -1,0 +1,2040 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-404-native-plant-revegetation-orders",
+        "name": "Native Plant Reveg Orders (SoftN + Forms)",
+        "description": "Translate restoration project planting schedules into species, provenance and delivery-stage requirements. Match qualifying nursery lots, track local-provenance shortfalls separately from other-origin stock, and document approved shortfall substitutions.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-404",
+            "native-plants",
+            "revegetation",
+            "restoration-nursery",
+            "provenance",
+            "planting-schedule",
+            "substitutions"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "provenances",
+            "title": "Provenances",
+            "icon": "Sprout",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"provenances\" in Native Plant Reveg Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Provenances",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-404-native-plant-revegetation-orders-app",
+                    "table": "provenances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "provenance_code": "provenance_code",
+                        "zone_name": "zone_name",
+                        "bioregion": "bioregion",
+                        "catchment_area": "catchment_area",
+                        "elevation_band": "elevation_band",
+                        "collector_email": "collector_email",
+                        "reference_url": "reference_url",
+                        "public_notes": "public_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Provenances",
+                    "description": "Synced live to SQLite table \"provenances\" in Native Plant Reveg Orders. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "provenance_code",
+                    "type": "short_text",
+                    "label": "Provenance Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bioregion",
+                    "type": "short_text",
+                    "label": "Bioregion",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catchment_area",
+                    "type": "short_text",
+                    "label": "Catchment Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "elevation_band",
+                    "type": "short_text",
+                    "label": "Elevation Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collector_email",
+                    "type": "email",
+                    "label": "Collector Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Provenances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:provenances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Provenances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:provenances",
+                                "titleField": "provenance_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "species",
+            "title": "Species",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"species\" in Native Plant Reveg Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Species",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-404-native-plant-revegetation-orders-app",
+                    "table": "species",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "species_code": "species_code",
+                        "botanical_name": "botanical_name",
+                        "common_name": "common_name",
+                        "growth_form": "growth_form",
+                        "container_size": "container_size",
+                        "unit_price_cents": "unit_price_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "germination_notes": "germination_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Native Plant Reveg Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Species",
+                    "description": "Read-only reporting view bound to SQLite table \"species\" in Native Plant Reveg Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "species_code",
+                    "type": "short_text",
+                    "label": "Species Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "botanical_name",
+                    "type": "short_text",
+                    "label": "Botanical Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "common_name",
+                    "type": "short_text",
+                    "label": "Common Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "growth_form",
+                    "type": "short_text",
+                    "label": "Growth Form",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_size",
+                    "type": "short_text",
+                    "label": "Container Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "germination_notes",
+                    "type": "long_text",
+                    "label": "Germination Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Species",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:species",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Species by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:species",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Species",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:species",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "projects",
+            "title": "Projects",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"projects\" in Native Plant Reveg Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Projects",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-404-native-plant-revegetation-orders-app",
+                    "table": "projects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "project_code": "project_code",
+                        "project_name": "project_name",
+                        "client_name": "client_name",
+                        "site_location": "site_location",
+                        "contract_ref": "contract_ref",
+                        "default_provenance_id": "default_provenance_id",
+                        "contractor_user_id": "contractor_user_id",
+                        "start_date": "start_date",
+                        "target_completion_date": "target_completion_date",
+                        "currency": "currency",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Native Plant Reveg Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Projects",
+                    "description": "Read-only reporting view bound to SQLite table \"projects\" in Native Plant Reveg Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_code",
+                    "type": "short_text",
+                    "label": "Project Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_name",
+                    "type": "short_text",
+                    "label": "Project Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_location",
+                    "type": "short_text",
+                    "label": "Site Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_ref",
+                    "type": "short_text",
+                    "label": "Contract Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_provenance_id",
+                    "type": "number",
+                    "label": "Default Provenance",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_user_id",
+                    "type": "short_text",
+                    "label": "Contractor User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_completion_date",
+                    "type": "date",
+                    "label": "Target Completion Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Projects by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:projects",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "nursery-lots",
+            "title": "Nursery Lots",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"nursery_lots\" in Native Plant Reveg Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Nursery Lots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-404-native-plant-revegetation-orders-app",
+                    "table": "nursery_lots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lot_code": "lot_code",
+                        "species_id": "species_id",
+                        "provenance_id": "provenance_id",
+                        "seed_batch_ref": "seed_batch_ref",
+                        "bench_location": "bench_location",
+                        "container_size": "container_size",
+                        "total_qty": "total_qty",
+                        "allocated_qty": "allocated_qty",
+                        "dispatched_qty": "dispatched_qty",
+                        "available_qty": "available_qty",
+                        "unit_price_cents": "unit_price_cents",
+                        "currency": "currency",
+                        "ready_date": "ready_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "hardening_status_note": "hardening_status_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Native Plant Reveg Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Nursery Lots",
+                    "description": "Read-only reporting view bound to SQLite table \"nursery_lots\" in Native Plant Reveg Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_code",
+                    "type": "short_text",
+                    "label": "Lot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "species_id",
+                    "type": "linked_record",
+                    "label": "Species",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:species",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "provenance_id",
+                    "type": "linked_record",
+                    "label": "Provenance",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:provenances",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "seed_batch_ref",
+                    "type": "short_text",
+                    "label": "Seed Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_location",
+                    "type": "short_text",
+                    "label": "Bench Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_size",
+                    "type": "short_text",
+                    "label": "Container Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_qty",
+                    "type": "number",
+                    "label": "Total Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_qty",
+                    "type": "number",
+                    "label": "Allocated Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_qty",
+                    "type": "number",
+                    "label": "Dispatched Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_qty",
+                    "type": "number",
+                    "label": "Available Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ready_date",
+                    "type": "date",
+                    "label": "Ready Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hardening_status_note",
+                    "type": "short_text",
+                    "label": "Hardening Status Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Nursery Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:nursery-lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Nursery Lots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:nursery-lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Nursery Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:nursery-lots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "planting-stages",
+            "title": "Planting Stages",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"planting_stages\" in Native Plant Reveg Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Planting Stages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-404-native-plant-revegetation-orders-app",
+                    "table": "planting_stages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "stage_code": "stage_code",
+                        "project_id": "project_id",
+                        "stage_name": "stage_name",
+                        "delivery_phase": "delivery_phase",
+                        "delivery_date": "delivery_date",
+                        "species_id": "species_id",
+                        "required_provenance_id": "required_provenance_id",
+                        "required_qty": "required_qty",
+                        "qualifying_allocated_qty": "qualifying_allocated_qty",
+                        "substitute_approved_qty": "substitute_approved_qty",
+                        "substitute_pending_qty": "substitute_pending_qty",
+                        "shortfall_qty": "shortfall_qty",
+                        "dispatched_qty": "dispatched_qty",
+                        "total_value_cents": "total_value_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "locked_at": "locked_at",
+                        "completed_at": "completed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "site_access_notes": "site_access_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Native Plant Reveg Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Planting Stages",
+                    "description": "Read-only reporting view bound to SQLite table \"planting_stages\" in Native Plant Reveg Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_code",
+                    "type": "short_text",
+                    "label": "Stage Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stage_name",
+                    "type": "short_text",
+                    "label": "Stage Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_phase",
+                    "type": "number",
+                    "label": "Delivery Phase",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "species_id",
+                    "type": "linked_record",
+                    "label": "Species",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:species",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "required_provenance_id",
+                    "type": "number",
+                    "label": "Required Provenance",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "required_qty",
+                    "type": "number",
+                    "label": "Required Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qualifying_allocated_qty",
+                    "type": "number",
+                    "label": "Qualifying Allocated Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substitute_approved_qty",
+                    "type": "number",
+                    "label": "Substitute Approved Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substitute_pending_qty",
+                    "type": "number",
+                    "label": "Substitute Pending Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_qty",
+                    "type": "number",
+                    "label": "Shortfall Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_qty",
+                    "type": "number",
+                    "label": "Dispatched Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_value_cents",
+                    "type": "number",
+                    "label": "Total Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locked_at",
+                    "type": "short_text",
+                    "label": "Locked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_access_notes",
+                    "type": "long_text",
+                    "label": "Site Access Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Planting Stages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:planting-stages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Planting Stages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:planting-stages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Planting Stages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:planting-stages",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in Native Plant Reveg Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-404-native-plant-revegetation-orders-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "allocation_code": "allocation_code",
+                        "stage_id": "stage_id",
+                        "project_id": "project_id",
+                        "nursery_lot_id": "nursery_lot_id",
+                        "species_id": "species_id",
+                        "provenance_id": "provenance_id",
+                        "allocation_type": "allocation_type",
+                        "substitution_kind": "substitution_kind",
+                        "quantity": "quantity",
+                        "unit_price_cents": "unit_price_cents",
+                        "line_value_cents": "line_value_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "substitution_reason": "substitution_reason",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "approval_notes": "approval_notes",
+                        "dispatched_at": "dispatched_at",
+                        "was_approved": "was_approved",
+                        "was_dispatched": "was_dispatched",
+                        "was_rejected": "was_rejected",
+                        "was_cancelled": "was_cancelled",
+                        "approval_snapshot_json": "approval_snapshot_json",
+                        "approval_snapshot_sha256": "approval_snapshot_sha256",
+                        "dispatch_snapshot_json": "dispatch_snapshot_json",
+                        "dispatch_snapshot_sha256": "dispatch_snapshot_sha256",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "dispatch_packing_note": "dispatch_packing_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Native Plant Reveg Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in Native Plant Reveg Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_code",
+                    "type": "short_text",
+                    "label": "Allocation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_id",
+                    "type": "linked_record",
+                    "label": "Stage",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:planting-stages",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "nursery_lot_id",
+                    "type": "linked_record",
+                    "label": "Nursery Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:nursery-lots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "species_id",
+                    "type": "linked_record",
+                    "label": "Species",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:species",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "provenance_id",
+                    "type": "linked_record",
+                    "label": "Provenance",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:provenances",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocation_type",
+                    "type": "short_text",
+                    "label": "Allocation Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "substitution_kind",
+                    "type": "short_text",
+                    "label": "Substitution Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_value_cents",
+                    "type": "number",
+                    "label": "Line Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substitution_reason",
+                    "type": "long_text",
+                    "label": "Substitution Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_notes",
+                    "type": "long_text",
+                    "label": "Approval Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_at",
+                    "type": "short_text",
+                    "label": "Dispatched At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_dispatched",
+                    "type": "number",
+                    "label": "Was Dispatched",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_rejected",
+                    "type": "number",
+                    "label": "Was Rejected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_snapshot_json",
+                    "type": "long_text",
+                    "label": "Approval Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Approval Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_snapshot_json",
+                    "type": "long_text",
+                    "label": "Dispatch Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Dispatch Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_packing_note",
+                    "type": "short_text",
+                    "label": "Dispatch Packing Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-404-native-plant-revegetation-orders-app",
+            "name": "Native Plant Reveg Orders",
+            "description": "Translate restoration project planting schedules into species, provenance and delivery-stage requirements. Match qualifying nursery lots, track local-provenance shortfalls separately from other-origin stock, and document approved shortfall substitutions.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-404-native-plant-revegetation-orders-forms",
+            "name": "Native Plant Reveg Orders Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Native Plant Reveg Orders's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-404-native-plant-revegetation-orders-app",
+                "linkedSoftnAppId": "@packApp:fl-404-native-plant-revegetation-orders-app"
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "provenances",
+                    "displayName": "Provenances",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "species",
+                    "displayName": "Species",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "projects",
+                    "displayName": "Projects",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "nursery-lots",
+                    "displayName": "Nursery Lots",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "planting-stages",
+                    "displayName": "Planting Stages",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_provenances",
+                    "kind": "chart",
+                    "name": "Total Provenances",
+                    "spec": {
+                        "formId": "@pack:provenances",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_species",
+                    "kind": "chart",
+                    "name": "Total Species",
+                    "spec": {
+                        "formId": "@pack:species",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_species",
+                    "kind": "chart",
+                    "name": "Species by Status",
+                    "spec": {
+                        "formId": "@pack:species",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_projects",
+                    "kind": "chart",
+                    "name": "Total Projects",
+                    "spec": {
+                        "formId": "@pack:projects",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_nursery_lots",
+                    "kind": "chart",
+                    "name": "Total Nursery Lots",
+                    "spec": {
+                        "formId": "@pack:nursery-lots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Provenances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:provenances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Species",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:species",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Species by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:species",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Projects",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Nursery Lots",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:nursery-lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "provenances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "provenances",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "provenances",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "provenances",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "species",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "species",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "nursery-lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "nursery-lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "planting-stages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "planting-stages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "provenances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "provenances",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "species",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "species",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "nursery-lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "nursery-lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "planting-stages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "planting-stages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

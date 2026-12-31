@@ -1,0 +1,2527 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-381-memorial-service-running-order",
+        "name": "Memorial Service Running Order (SoftN + Forms)",
+        "description": "Coordinate memorial service speakers, readings, transitions, venue time slots, speaker substitutions, family approvals, and separate private coordinator and public printed running sheets.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-381"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "speakers",
+            "title": "Speakers",
+            "icon": "ClipboardList",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"speakers\" in Memorial Service Running Order.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Speakers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-381-memorial-service-running-order-app",
+                    "table": "speakers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "speaker_code": "speaker_code",
+                        "full_name": "full_name",
+                        "role_type": "role_type",
+                        "relationship_label": "relationship_label",
+                        "phone": "phone",
+                        "email": "email",
+                        "profile_url": "profile_url",
+                        "bio_public": "bio_public",
+                        "standby_available": "standby_available",
+                        "availability_notes": "availability_notes",
+                        "pronunciation_guide": "pronunciation_guide"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Speakers",
+                    "description": "Synced live to SQLite table \"speakers\" in Memorial Service Running Order. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "speaker_code",
+                    "type": "short_text",
+                    "label": "Speaker Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "role_type",
+                    "type": "short_text",
+                    "label": "Role Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "relationship_label",
+                    "type": "short_text",
+                    "label": "Relationship Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_url",
+                    "type": "url",
+                    "label": "Profile URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bio_public",
+                    "type": "short_text",
+                    "label": "Bio Public",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standby_available",
+                    "type": "number",
+                    "label": "Standby Available",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "availability_notes",
+                    "type": "long_text",
+                    "label": "Availability Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pronunciation_guide",
+                    "type": "short_text",
+                    "label": "Pronunciation Guide",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Speakers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:speakers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Speakers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:speakers",
+                                "titleField": "full_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "memorial-services",
+            "title": "Memorial Services",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"memorial_services\" in Memorial Service Running Order.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Memorial Services",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-381-memorial-service-running-order-app",
+                    "table": "memorial_services",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "service_code": "service_code",
+                        "honoree_name": "honoree_name",
+                        "service_title": "service_title",
+                        "service_date": "service_date",
+                        "start_time": "start_time",
+                        "venue_name": "venue_name",
+                        "chapel_label": "chapel_label",
+                        "venue_slot_minutes": "venue_slot_minutes",
+                        "lead_celebrant_id": "lead_celebrant_id",
+                        "family_liaison_name": "family_liaison_name",
+                        "family_liaison_user_id": "family_liaison_user_id",
+                        "public_intro_text": "public_intro_text",
+                        "public_closing_text": "public_closing_text",
+                        "private_family_notes": "private_family_notes",
+                        "private_coordinator_notes": "private_coordinator_notes",
+                        "printed_copies_count": "printed_copies_count",
+                        "print_budget_cents": "print_budget_cents",
+                        "items_duration_minutes": "items_duration_minutes",
+                        "transitions_duration_minutes": "transitions_duration_minutes",
+                        "total_duration_minutes": "total_duration_minutes",
+                        "overrun_minutes": "overrun_minutes",
+                        "remaining_minutes": "remaining_minutes",
+                        "is_over_slot": "is_over_slot",
+                        "current_revision_no": "current_revision_no",
+                        "approval_status": "approval_status",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "order_reference": "order_reference"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Memorial Service Running Order application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Memorial Services",
+                    "description": "Read-only reporting view bound to SQLite table \"memorial_services\" in Memorial Service Running Order. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_code",
+                    "type": "short_text",
+                    "label": "Service Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "honoree_name",
+                    "type": "short_text",
+                    "label": "Honoree Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_title",
+                    "type": "short_text",
+                    "label": "Service Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chapel_label",
+                    "type": "short_text",
+                    "label": "Chapel Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_slot_minutes",
+                    "type": "number",
+                    "label": "Venue Slot Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_celebrant_id",
+                    "type": "number",
+                    "label": "Lead Celebrant",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "family_liaison_name",
+                    "type": "short_text",
+                    "label": "Family Liaison Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "family_liaison_user_id",
+                    "type": "short_text",
+                    "label": "Family Liaison User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_intro_text",
+                    "type": "short_text",
+                    "label": "Public Intro Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_closing_text",
+                    "type": "short_text",
+                    "label": "Public Closing Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_family_notes",
+                    "type": "long_text",
+                    "label": "Private Family Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_coordinator_notes",
+                    "type": "long_text",
+                    "label": "Private Coordinator Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printed_copies_count",
+                    "type": "number",
+                    "label": "Printed Copies Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "print_budget_cents",
+                    "type": "number",
+                    "label": "Print Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "items_duration_minutes",
+                    "type": "number",
+                    "label": "Items Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transitions_duration_minutes",
+                    "type": "number",
+                    "label": "Transitions Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_duration_minutes",
+                    "type": "number",
+                    "label": "Total Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overrun_minutes",
+                    "type": "number",
+                    "label": "Overrun Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_minutes",
+                    "type": "number",
+                    "label": "Remaining Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_over_slot",
+                    "type": "number",
+                    "label": "Is Over Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision_no",
+                    "type": "number",
+                    "label": "Current Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_status",
+                    "type": "short_text",
+                    "label": "Approval Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_reference",
+                    "type": "short_text",
+                    "label": "Order Reference",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Memorial Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:memorial-services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Memorial Services by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:memorial-services",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Memorial Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:memorial-services",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "service-items",
+            "title": "Service Items",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_items\" in Memorial Service Running Order.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Service Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-381-memorial-service-running-order-app",
+                    "table": "service_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "item_code": "item_code",
+                        "service_id": "service_id",
+                        "sequence_order": "sequence_order",
+                        "item_type": "item_type",
+                        "title_public": "title_public",
+                        "reading_or_music_ref": "reading_or_music_ref",
+                        "public_wording": "public_wording",
+                        "speaker_id": "speaker_id",
+                        "backup_speaker_id": "backup_speaker_id",
+                        "duration_minutes": "duration_minutes",
+                        "transition_minutes": "transition_minutes",
+                        "computed_start_offset_min": "computed_start_offset_min",
+                        "computed_end_offset_min": "computed_end_offset_min",
+                        "private_cue_notes": "private_cue_notes",
+                        "private_family_notes": "private_family_notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "cue_code": "cue_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Memorial Service Running Order application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Service Items",
+                    "description": "Read-only reporting view bound to SQLite table \"service_items\" in Memorial Service Running Order. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_code",
+                    "type": "short_text",
+                    "label": "Item Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:memorial-services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sequence_order",
+                    "type": "number",
+                    "label": "Sequence Order",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_type",
+                    "type": "short_text",
+                    "label": "Item Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title_public",
+                    "type": "short_text",
+                    "label": "Title Public",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_or_music_ref",
+                    "type": "short_text",
+                    "label": "Reading Or Music Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_wording",
+                    "type": "short_text",
+                    "label": "Public Wording",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "speaker_id",
+                    "type": "linked_record",
+                    "label": "Speaker",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:speakers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "backup_speaker_id",
+                    "type": "number",
+                    "label": "Backup Speaker",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transition_minutes",
+                    "type": "number",
+                    "label": "Transition Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "computed_start_offset_min",
+                    "type": "number",
+                    "label": "Computed Start Offset Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "computed_end_offset_min",
+                    "type": "number",
+                    "label": "Computed End Offset Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_cue_notes",
+                    "type": "long_text",
+                    "label": "Private Cue Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_family_notes",
+                    "type": "long_text",
+                    "label": "Private Family Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cue_code",
+                    "type": "short_text",
+                    "label": "Cue Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Service Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Service Items by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Service Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:service-items",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "speaker-substitutions",
+            "title": "Speaker Substitutions",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"speaker_substitutions\" in Memorial Service Running Order.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Speaker Substitutions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-381-memorial-service-running-order-app",
+                    "table": "speaker_substitutions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sub_code": "sub_code",
+                        "service_id": "service_id",
+                        "item_id": "item_id",
+                        "from_speaker_id": "from_speaker_id",
+                        "to_speaker_id": "to_speaker_id",
+                        "reason_public": "reason_public",
+                        "reason_private": "reason_private",
+                        "requires_reapproval": "requires_reapproval",
+                        "status": "status",
+                        "substituted_by": "substituted_by",
+                        "substituted_at": "substituted_at",
+                        "handover_ref": "handover_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Memorial Service Running Order application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Speaker Substitutions",
+                    "description": "Read-only reporting view bound to SQLite table \"speaker_substitutions\" in Memorial Service Running Order. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_code",
+                    "type": "short_text",
+                    "label": "Sub Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:memorial-services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:service-items",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_speaker_id",
+                    "type": "number",
+                    "label": "From Speaker",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_speaker_id",
+                    "type": "number",
+                    "label": "To Speaker",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_public",
+                    "type": "long_text",
+                    "label": "Reason Public",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_private",
+                    "type": "long_text",
+                    "label": "Reason Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_reapproval",
+                    "type": "number",
+                    "label": "Requires Reapproval",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substituted_by",
+                    "type": "short_text",
+                    "label": "Substituted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substituted_at",
+                    "type": "short_text",
+                    "label": "Substituted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_ref",
+                    "type": "short_text",
+                    "label": "Handover Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Speaker Substitutions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:speaker-substitutions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Speaker Substitutions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:speaker-substitutions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Speaker Substitutions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:speaker-substitutions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "duration-checks",
+            "title": "Duration Checks",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"duration_checks\" in Memorial Service Running Order.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Duration Checks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-381-memorial-service-running-order-app",
+                    "table": "duration_checks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "check_code": "check_code",
+                        "service_id": "service_id",
+                        "revision_no": "revision_no",
+                        "venue_slot_minutes": "venue_slot_minutes",
+                        "items_minutes": "items_minutes",
+                        "transitions_minutes": "transitions_minutes",
+                        "total_minutes": "total_minutes",
+                        "variance_minutes": "variance_minutes",
+                        "overrun_minutes": "overrun_minutes",
+                        "is_over_slot": "is_over_slot",
+                        "item_count": "item_count",
+                        "summary_text": "summary_text",
+                        "checked_by": "checked_by",
+                        "checked_at": "checked_at",
+                        "timing_tag": "timing_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Memorial Service Running Order application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Duration Checks",
+                    "description": "Read-only reporting view bound to SQLite table \"duration_checks\" in Memorial Service Running Order. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_code",
+                    "type": "short_text",
+                    "label": "Check Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:memorial-services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_slot_minutes",
+                    "type": "number",
+                    "label": "Venue Slot Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "items_minutes",
+                    "type": "number",
+                    "label": "Items Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "transitions_minutes",
+                    "type": "number",
+                    "label": "Transitions Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_minutes",
+                    "type": "number",
+                    "label": "Total Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_minutes",
+                    "type": "number",
+                    "label": "Variance Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overrun_minutes",
+                    "type": "number",
+                    "label": "Overrun Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_over_slot",
+                    "type": "number",
+                    "label": "Is Over Slot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_count",
+                    "type": "number",
+                    "label": "Item Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_text",
+                    "type": "long_text",
+                    "label": "Summary Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by",
+                    "type": "short_text",
+                    "label": "Checked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_at",
+                    "type": "short_text",
+                    "label": "Checked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timing_tag",
+                    "type": "short_text",
+                    "label": "Timing Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Duration Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duration-checks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Duration Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:duration-checks",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "check_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "running-order-revisions",
+            "title": "Running Order Revisions",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"running_order_revisions\" in Memorial Service Running Order.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Running Order Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-381-memorial-service-running-order-app",
+                    "table": "running_order_revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "revision_code": "revision_code",
+                        "service_id": "service_id",
+                        "revision_no": "revision_no",
+                        "change_summary": "change_summary",
+                        "venue_slot_minutes": "venue_slot_minutes",
+                        "items_minutes": "items_minutes",
+                        "transitions_minutes": "transitions_minutes",
+                        "total_minutes": "total_minutes",
+                        "overrun_minutes": "overrun_minutes",
+                        "is_over_slot": "is_over_slot",
+                        "currency": "currency",
+                        "print_budget_cents": "print_budget_cents",
+                        "snapshot_json": "snapshot_json",
+                        "public_checksum_sha256": "public_checksum_sha256",
+                        "coordinator_checksum_sha256": "coordinator_checksum_sha256",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "revision_label": "revision_label"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Memorial Service Running Order application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Running Order Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"running_order_revisions\" in Memorial Service Running Order. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:memorial-services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "change_summary",
+                    "type": "long_text",
+                    "label": "Change Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_slot_minutes",
+                    "type": "number",
+                    "label": "Venue Slot Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "items_minutes",
+                    "type": "number",
+                    "label": "Items Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "transitions_minutes",
+                    "type": "number",
+                    "label": "Transitions Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_minutes",
+                    "type": "number",
+                    "label": "Total Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overrun_minutes",
+                    "type": "number",
+                    "label": "Overrun Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_over_slot",
+                    "type": "number",
+                    "label": "Is Over Slot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "print_budget_cents",
+                    "type": "number",
+                    "label": "Print Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "public_checksum_sha256",
+                    "type": "short_text",
+                    "label": "Public Checksum Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "coordinator_checksum_sha256",
+                    "type": "short_text",
+                    "label": "Coordinator Checksum Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_label",
+                    "type": "short_text",
+                    "label": "Revision Label",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Running Order Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:running-order-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Running Order Revisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:running-order-revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Running Order Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:running-order-revisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "family-approvals",
+            "title": "Family Approvals",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"family_approvals\" in Memorial Service Running Order.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Family Approvals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-381-memorial-service-running-order-app",
+                    "table": "family_approvals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "approval_code": "approval_code",
+                        "service_id": "service_id",
+                        "revision_id": "revision_id",
+                        "revision_no": "revision_no",
+                        "reviewer_name": "reviewer_name",
+                        "reviewer_relationship": "reviewer_relationship",
+                        "reviewer_user_id": "reviewer_user_id",
+                        "decision": "decision",
+                        "public_wording_confirmed": "public_wording_confirmed",
+                        "overrun_acknowledged": "overrun_acknowledged",
+                        "family_comments_private": "family_comments_private",
+                        "decided_at": "decided_at",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "signoff_ref": "signoff_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Memorial Service Running Order application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Family Approvals",
+                    "description": "Read-only reporting view bound to SQLite table \"family_approvals\" in Memorial Service Running Order. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_code",
+                    "type": "short_text",
+                    "label": "Approval Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:memorial-services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:running-order-revisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_name",
+                    "type": "short_text",
+                    "label": "Reviewer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_relationship",
+                    "type": "short_text",
+                    "label": "Reviewer Relationship",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_user_id",
+                    "type": "short_text",
+                    "label": "Reviewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_wording_confirmed",
+                    "type": "number",
+                    "label": "Public Wording Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overrun_acknowledged",
+                    "type": "number",
+                    "label": "Overrun Acknowledged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "family_comments_private",
+                    "type": "short_text",
+                    "label": "Family Comments Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_ref",
+                    "type": "short_text",
+                    "label": "Signoff Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Family Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:family-approvals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Family Approvals by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:family-approvals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Family Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:family-approvals",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "issued-sheets",
+            "title": "Issued Sheets",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"issued_sheets\" in Memorial Service Running Order.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Issued Sheets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-381-memorial-service-running-order-app",
+                    "table": "issued_sheets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sheet_code": "sheet_code",
+                        "service_id": "service_id",
+                        "revision_id": "revision_id",
+                        "revision_no": "revision_no",
+                        "sheet_type": "sheet_type",
+                        "issued_for_label": "issued_for_label",
+                        "venue_slot_minutes": "venue_slot_minutes",
+                        "items_minutes": "items_minutes",
+                        "transitions_minutes": "transitions_minutes",
+                        "total_minutes": "total_minutes",
+                        "overrun_minutes": "overrun_minutes",
+                        "is_over_slot": "is_over_slot",
+                        "currency": "currency",
+                        "print_budget_cents": "print_budget_cents",
+                        "rendered_payload_json": "rendered_payload_json",
+                        "checksum_sha256": "checksum_sha256",
+                        "status": "status",
+                        "issued_by": "issued_by",
+                        "issued_at": "issued_at",
+                        "print_batch_ref": "print_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Memorial Service Running Order application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Issued Sheets",
+                    "description": "Read-only reporting view bound to SQLite table \"issued_sheets\" in Memorial Service Running Order. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_code",
+                    "type": "short_text",
+                    "label": "Sheet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:memorial-services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:running-order-revisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_type",
+                    "type": "short_text",
+                    "label": "Sheet Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_for_label",
+                    "type": "short_text",
+                    "label": "Issued For Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_slot_minutes",
+                    "type": "number",
+                    "label": "Venue Slot Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "items_minutes",
+                    "type": "number",
+                    "label": "Items Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "transitions_minutes",
+                    "type": "number",
+                    "label": "Transitions Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_minutes",
+                    "type": "number",
+                    "label": "Total Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overrun_minutes",
+                    "type": "number",
+                    "label": "Overrun Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_over_slot",
+                    "type": "number",
+                    "label": "Is Over Slot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "print_budget_cents",
+                    "type": "number",
+                    "label": "Print Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rendered_payload_json",
+                    "type": "long_text",
+                    "label": "Rendered Payload Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "print_batch_ref",
+                    "type": "short_text",
+                    "label": "Print Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Issued Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issued-sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Issued Sheets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issued-sheets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Issued Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:issued-sheets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-381-memorial-service-running-order-app",
+            "name": "Memorial Service Running Order",
+            "description": "Coordinate memorial service speakers, readings, transitions, venue time slots, speaker substitutions, family approvals, and separate private coordinator and public printed running sheets.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-381-memorial-service-running-order-forms",
+            "name": "Memorial Service Running Order Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Memorial Service Running Order's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-381-memorial-service-running-order-app",
+                "linkedSoftnAppId": "@packApp:fl-381-memorial-service-running-order-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "speakers",
+                    "displayName": "Speakers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "memorial-services",
+                    "displayName": "Memorial Services",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "service-items",
+                    "displayName": "Service Items",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "speaker-substitutions",
+                    "displayName": "Speaker Substitutions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "duration-checks",
+                    "displayName": "Duration Checks",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "running-order-revisions",
+                    "displayName": "Running Order Revisions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "family-approvals",
+                    "displayName": "Family Approvals",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "issued-sheets",
+                    "displayName": "Issued Sheets",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_speakers",
+                    "kind": "chart",
+                    "name": "Total Speakers",
+                    "spec": {
+                        "formId": "@pack:speakers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_memorial_services",
+                    "kind": "chart",
+                    "name": "Total Memorial Services",
+                    "spec": {
+                        "formId": "@pack:memorial-services",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_memorial_services",
+                    "kind": "chart",
+                    "name": "Memorial Services by Status",
+                    "spec": {
+                        "formId": "@pack:memorial-services",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_service_items",
+                    "kind": "chart",
+                    "name": "Total Service Items",
+                    "spec": {
+                        "formId": "@pack:service-items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_speaker_substitutions",
+                    "kind": "chart",
+                    "name": "Total Speaker Substitutions",
+                    "spec": {
+                        "formId": "@pack:speaker-substitutions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Speakers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:speakers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Memorial Services",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:memorial-services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Memorial Services by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:memorial-services",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Service Items",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:service-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Speaker Substitutions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:speaker-substitutions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "speakers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "speakers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "speakers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "speakers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "memorial-services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "memorial-services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "speaker-substitutions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "speaker-substitutions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "duration-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duration-checks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "running-order-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "running-order-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "family-approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "family-approvals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issued-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issued-sheets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "speakers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "speakers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "memorial-services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "memorial-services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "speaker-substitutions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "speaker-substitutions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "duration-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duration-checks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "running-order-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "running-order-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "family-approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "family-approvals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issued-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issued-sheets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

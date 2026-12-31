@@ -1,0 +1,70 @@
+{
+    "id": "fl-389-quilt-block-layout-fabric-requirements",
+    "slug": "fl-389-quilt-block-layout-fabric-requirements",
+    "catalogueId": "FL-389",
+    "name": "Quilt Block Layout & Fabric Requirements",
+    "shortName": "Quilt Block Layout & Fabric Requirements",
+    "description": "Arrange coloured quilt blocks in a visual grid, count unique fabric pieces with exact seam and waste allowances, recalculate per-colour cutting and shopping lists automatically without altering overall dimensions, and issue immutable maker-confirmed cutting estimates.",
+    "icon": "Grid2x2",
+    "category": "Textiles and apparel",
+    "tags": [
+        "fl-389",
+        "quilting",
+        "quilt-blocks",
+        "fabric-requirements",
+        "cutting-list",
+        "seam-allowance",
+        "textiles"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-389-quilt-block-layout-fabric-requirements.softn",
+    "softnArchiveSha256": "805d0c0af60cf2e5b66d885976f14e79067dc866c7a25d94480adc4d16a8717b",
+    "softnPackAppId": "fl-389-quilt-block-layout-fabric-requirements-app",
+    "formsPackAppId": "fl-389-quilt-block-layout-fabric-requirements-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "fabrics": 4,
+            "block_templates": 3,
+            "block_pieces": 5,
+            "quilt_projects": 2,
+            "layout_cells": 36,
+            "fabric_requirements": 5,
+            "estimate_confirmations": 1,
+            "cutting_checklists": 3
+        }
+    },
+    "tables": [
+        "fabrics",
+        "block_templates",
+        "block_pieces",
+        "quilt_projects",
+        "layout_cells",
+        "fabric_requirements",
+        "estimate_confirmations",
+        "cutting_checklists"
+    ],
+    "writableTables": [
+        "fabrics"
+    ],
+    "formCount": 8,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,65 @@
+{
+    "id": "fl-309-vehicle-handover-promises-dealer-extras",
+    "slug": "fl-309-vehicle-handover-promises-dealer-extras",
+    "catalogueId": "FL-309",
+    "name": "Vehicle Handover Promises & Dealer Extras",
+    "shortName": "Vehicle Handover Promises & Dealer Extras",
+    "description": "Turn commitments from a completed vehicle sale into a delivery board covering accessories, cosmetic work, spare keys, supplier bookings, completion proof, and handover sign-offs. Print a buyer-safe We-Owe slip of agreed outstanding items even after the car leaves.",
+    "icon": "Car",
+    "category": "Automotive and parts",
+    "tags": [
+        "fl-309",
+        "vehicle-handover",
+        "dealer-extras",
+        "we-owe",
+        "aftermarket",
+        "automotive"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-309-vehicle-handover-promises-dealer-extras.softn",
+    "softnArchiveSha256": "3108282970929e377da86cde5f1c538a867235e2617e00b69969643486e4b1c8",
+    "softnPackAppId": "fl-309-vehicle-handover-promises-dealer-extras-app",
+    "formsPackAppId": "fl-309-vehicle-handover-promises-dealer-extras-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "suppliers": 4,
+            "sales": 3,
+            "promises": 10,
+            "fittings": 5,
+            "proofs": 5,
+            "handovers": 2
+        }
+    },
+    "tables": [
+        "suppliers",
+        "sales",
+        "promises",
+        "fittings",
+        "proofs",
+        "handovers"
+    ],
+    "writableTables": [
+        "suppliers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

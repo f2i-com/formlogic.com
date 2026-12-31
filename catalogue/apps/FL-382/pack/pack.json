@@ -1,0 +1,60 @@
+{
+    "id": "fl-382-memorial-tribute-collection-approval",
+    "slug": "fl-382-memorial-tribute-collection-approval",
+    "catalogueId": "FL-382",
+    "name": "Memorial Tribute Collection & Approval",
+    "shortName": "Memorial Tribute Collection & Approval",
+    "description": "Invite written memories and photo references for a private review queue, record agreed uses per output channel, and maintain separate slideshow and printed-book manifests.",
+    "icon": "BookHeart",
+    "category": "Memorial and family services",
+    "tags": [
+        "fl-382"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-382-memorial-tribute-collection-approval.softn",
+    "softnArchiveSha256": "471c3b5f18203263fae5cc777ff128f99e63bf8cb3cdb32ddde7607925a12d5e",
+    "softnPackAppId": "fl-382-memorial-tribute-collection-approval-app",
+    "formsPackAppId": "fl-382-memorial-tribute-collection-approval-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "tributes": 1,
+            "contributors": 4,
+            "assets": 12,
+            "permissions": 16,
+            "reviews": 11,
+            "collections": 2
+        }
+    },
+    "tables": [
+        "tributes",
+        "contributors",
+        "assets",
+        "permissions",
+        "reviews",
+        "collections"
+    ],
+    "writableTables": [
+        "tributes"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

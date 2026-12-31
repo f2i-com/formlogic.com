@@ -1,0 +1,37 @@
+{
+  "id": "fl-127-solar-installation-enquiries",
+  "slug": "fl-127-solar-installation-enquiries",
+  "catalogueId": "FL-127",
+  "name": "Solar Installation Enquiries & Proposal Tracking",
+  "shortName": "Solar Installation Enquiries & Proposal Tracking",
+  "description": "Solar rooftop enquiry, roof site assessment, electricity usage tracking, equipment option comparison, immutable revision-bound approvals preventing earlier approval reuse, and installation handover checklist.",
+  "icon": "Sun",
+  "category": "Waste, utilities & environment",
+  "tags": [
+    "solar sales",
+    "rooftop proposals"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-127-solar-installation-enquiries.softn",
+  "softnArchiveSha256": "b8c25083b59f11554f9730a9879bdda0ce31ecbc62dceaa42c269da50e1969f2",
+  "softnPackAppId": "fl-127-solar-installation-enquiries-app",
+  "formsPackAppId": "fl-127-solar-installation-enquiries-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "leads",
+    "sites",
+    "usage_entries",
+    "options",
+    "proposals",
+    "approvals"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

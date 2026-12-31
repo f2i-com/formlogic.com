@@ -1,0 +1,2054 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-083-florist-orders-deliveries",
+        "name": "FL-083 · Florist Orders & Timed Deliveries (SoftN + Reports)",
+        "description": "Florist bouquet bench and timed delivery workspace separating price-free gift enclosure cards and driver run sheets from purchaser tax invoices, with pre-wrapping flower substitution approvals, proof of delivery, and manual payment tracking. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-083",
+            "FL-083",
+            "flower shop",
+            "bouquet delivery",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "zones",
+            "title": "Zones",
+            "icon": "Flower2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"zones\" in FL-083 · Florist Orders & Timed Deliveries.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Zones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-083-florist-orders-deliveries-app",
+                    "table": "zones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "zone_code": "zone_code",
+                        "name": "name",
+                        "suburbs": "suburbs",
+                        "delivery_fee_cents": "delivery_fee_cents",
+                        "max_daily_drops": "max_daily_drops",
+                        "cutoff_time": "cutoff_time",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-083 · Florist Orders & Timed Deliveries application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Zones",
+                    "description": "Read-only reporting view bound to SQLite table \"zones\" in FL-083 · Florist Orders & Timed Deliveries. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_code",
+                    "type": "short_text",
+                    "label": "Zone Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburbs",
+                    "type": "short_text",
+                    "label": "Suburbs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_daily_drops",
+                    "type": "number",
+                    "label": "Max Daily Drops",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_time",
+                    "type": "time",
+                    "label": "Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:zones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Zones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:zones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:zones",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "arrangements",
+            "title": "Arrangements",
+            "icon": "Flower2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"arrangements\" in FL-083 · Florist Orders & Timed Deliveries.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Arrangements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-083-florist-orders-deliveries-app",
+                    "table": "arrangements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sku": "sku",
+                        "name": "name",
+                        "category": "category",
+                        "stem_summary": "stem_summary",
+                        "stem_height_cm": "stem_height_cm",
+                        "unit_price_cents": "unit_price_cents",
+                        "stem_cost_cents": "stem_cost_cents",
+                        "care_instructions": "care_instructions",
+                        "photo_url": "photo_url",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-083 · Florist Orders & Timed Deliveries application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Arrangements",
+                    "description": "Read-only reporting view bound to SQLite table \"arrangements\" in FL-083 · Florist Orders & Timed Deliveries. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stem_summary",
+                    "type": "long_text",
+                    "label": "Stem Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stem_height_cm",
+                    "type": "number",
+                    "label": "Stem Height Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stem_cost_cents",
+                    "type": "number",
+                    "label": "Stem Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "care_instructions",
+                    "type": "short_text",
+                    "label": "Care Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Arrangements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:arrangements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Arrangements by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:arrangements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Arrangements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:arrangements",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "sku"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Flower2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-083 · Florist Orders & Timed Deliveries.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-083-florist-orders-deliveries-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_ref": "order_ref",
+                        "arrangement_id": "arrangement_id",
+                        "zone_id": "zone_id",
+                        "owner_user_id": "owner_user_id",
+                        "occasion": "occasion",
+                        "arrangement_name_snapshot": "arrangement_name_snapshot",
+                        "sku_snapshot": "sku_snapshot",
+                        "qty": "qty",
+                        "unit_price_cents_snapshot": "unit_price_cents_snapshot",
+                        "stem_cost_cents_snapshot": "stem_cost_cents_snapshot",
+                        "delivery_fee_cents_snapshot": "delivery_fee_cents_snapshot",
+                        "gst_percent_snapshot": "gst_percent_snapshot",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "purchaser_name": "purchaser_name",
+                        "purchaser_phone": "purchaser_phone",
+                        "purchaser_email": "purchaser_email",
+                        "delivery_date": "delivery_date",
+                        "delivery_window": "delivery_window",
+                        "window_start_time": "window_start_time",
+                        "window_end_time": "window_end_time",
+                        "internal_florist_notes": "internal_florist_notes",
+                        "status": "status",
+                        "cancelled_reason": "cancelled_reason",
+                        "invoice_number": "invoice_number",
+                        "external_pos_ref": "external_pos_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-083 · Florist Orders & Timed Deliveries application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-083 · Florist Orders & Timed Deliveries. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_ref",
+                    "type": "short_text",
+                    "label": "Order Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arrangement_id",
+                    "type": "linked_record",
+                    "label": "Arrangement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:arrangements",
+                        "displayFieldIds": [
+                            "name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "zone_id",
+                    "type": "linked_record",
+                    "label": "Zone",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:zones",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occasion",
+                    "type": "short_text",
+                    "label": "Occasion",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrangement_name_snapshot",
+                    "type": "short_text",
+                    "label": "Arrangement Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_snapshot",
+                    "type": "short_text",
+                    "label": "SKU Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty",
+                    "type": "number",
+                    "label": "Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents_snapshot",
+                    "type": "number",
+                    "label": "Unit Price (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stem_cost_cents_snapshot",
+                    "type": "number",
+                    "label": "Stem Cost (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents_snapshot",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_percent_snapshot",
+                    "type": "number",
+                    "label": "GST Percent Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchaser_name",
+                    "type": "short_text",
+                    "label": "Purchaser Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "purchaser_phone",
+                    "type": "phone",
+                    "label": "Purchaser Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchaser_email",
+                    "type": "email",
+                    "label": "Purchaser Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_window",
+                    "type": "short_text",
+                    "label": "Delivery Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_start_time",
+                    "type": "time",
+                    "label": "Window Start Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_end_time",
+                    "type": "time",
+                    "label": "Window End Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_florist_notes",
+                    "type": "long_text",
+                    "label": "Internal Florist Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_reason",
+                    "type": "long_text",
+                    "label": "Cancelled Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_number",
+                    "type": "short_text",
+                    "label": "Invoice Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_pos_ref",
+                    "type": "short_text",
+                    "label": "External Pos Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "invoice_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "messages",
+            "title": "Messages",
+            "icon": "Flower2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"messages\" in FL-083 · Florist Orders & Timed Deliveries.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Messages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-083-florist-orders-deliveries-app",
+                    "table": "messages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "owner_user_id": "owner_user_id",
+                        "recipient_name": "recipient_name",
+                        "card_message": "card_message",
+                        "sender_signature": "sender_signature",
+                        "is_anonymous": "is_anonymous",
+                        "care_instructions": "care_instructions",
+                        "printed_at": "printed_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-083 · Florist Orders & Timed Deliveries application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Messages",
+                    "description": "Read-only reporting view bound to SQLite table \"messages\" in FL-083 · Florist Orders & Timed Deliveries. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "invoice_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_name",
+                    "type": "short_text",
+                    "label": "Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "card_message",
+                    "type": "short_text",
+                    "label": "Card Message",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sender_signature",
+                    "type": "short_text",
+                    "label": "Sender Signature",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_anonymous",
+                    "type": "number",
+                    "label": "Is Anonymous",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "care_instructions",
+                    "type": "short_text",
+                    "label": "Care Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printed_at",
+                    "type": "short_text",
+                    "label": "Printed At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Messages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:messages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Messages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:messages",
+                                "titleField": "recipient_name",
+                                "limit": 10,
+                                "subtitleField": "card_message"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "substitutions",
+            "title": "Substitutions",
+            "icon": "Flower2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"substitutions\" in FL-083 · Florist Orders & Timed Deliveries.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Substitutions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-083-florist-orders-deliveries-app",
+                    "table": "substitutions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "owner_user_id": "owner_user_id",
+                        "original_flower": "original_flower",
+                        "proposed_flower": "proposed_flower",
+                        "reason": "reason",
+                        "price_adjustment_cents": "price_adjustment_cents",
+                        "proposed_by": "proposed_by",
+                        "status": "status",
+                        "decision_by": "decision_by",
+                        "decision_note": "decision_note",
+                        "decided_at": "decided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-083 · Florist Orders & Timed Deliveries application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Substitutions",
+                    "description": "Read-only reporting view bound to SQLite table \"substitutions\" in FL-083 · Florist Orders & Timed Deliveries. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "invoice_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_flower",
+                    "type": "short_text",
+                    "label": "Original Flower",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_flower",
+                    "type": "short_text",
+                    "label": "Proposed Flower",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_adjustment_cents",
+                    "type": "number",
+                    "label": "Price Adjustment (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_by",
+                    "type": "short_text",
+                    "label": "Proposed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_by",
+                    "type": "short_text",
+                    "label": "Decision By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_note",
+                    "type": "short_text",
+                    "label": "Decision Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Substitutions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:substitutions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Substitutions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:substitutions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Substitutions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:substitutions",
+                                "titleField": "decided_at",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "deliveries",
+            "title": "Deliveries",
+            "icon": "Flower2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"deliveries\" in FL-083 · Florist Orders & Timed Deliveries.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Deliveries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-083-florist-orders-deliveries-app",
+                    "table": "deliveries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "zone_id": "zone_id",
+                        "owner_user_id": "owner_user_id",
+                        "recipient_name": "recipient_name",
+                        "recipient_phone": "recipient_phone",
+                        "recipient_address": "recipient_address",
+                        "suburb": "suburb",
+                        "delivery_date": "delivery_date",
+                        "delivery_window": "delivery_window",
+                        "window_start_time": "window_start_time",
+                        "window_end_time": "window_end_time",
+                        "run_sequence": "run_sequence",
+                        "driver_name": "driver_name",
+                        "delivery_instructions": "delivery_instructions",
+                        "authority_to_leave": "authority_to_leave",
+                        "status": "status",
+                        "dispatched_at": "dispatched_at",
+                        "delivered_at": "delivered_at",
+                        "pod_recipient_name": "pod_recipient_name",
+                        "pod_notes": "pod_notes",
+                        "pod_photo_url": "pod_photo_url",
+                        "failure_reason": "failure_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-083 · Florist Orders & Timed Deliveries application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Deliveries",
+                    "description": "Read-only reporting view bound to SQLite table \"deliveries\" in FL-083 · Florist Orders & Timed Deliveries. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "invoice_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "zone_id",
+                    "type": "linked_record",
+                    "label": "Zone",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:zones",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_name",
+                    "type": "short_text",
+                    "label": "Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_phone",
+                    "type": "phone",
+                    "label": "Recipient Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_address",
+                    "type": "long_text",
+                    "label": "Recipient Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_window",
+                    "type": "short_text",
+                    "label": "Delivery Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_start_time",
+                    "type": "time",
+                    "label": "Window Start Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_end_time",
+                    "type": "time",
+                    "label": "Window End Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_sequence",
+                    "type": "number",
+                    "label": "Run Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_instructions",
+                    "type": "short_text",
+                    "label": "Delivery Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "authority_to_leave",
+                    "type": "number",
+                    "label": "Authority To Leave",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_at",
+                    "type": "short_text",
+                    "label": "Dispatched At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_at",
+                    "type": "short_text",
+                    "label": "Delivered At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pod_recipient_name",
+                    "type": "short_text",
+                    "label": "Pod Recipient Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pod_notes",
+                    "type": "long_text",
+                    "label": "Pod Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pod_photo_url",
+                    "type": "url",
+                    "label": "Pod Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "failure_reason",
+                    "type": "long_text",
+                    "label": "Failure Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Deliveries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Deliveries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Deliveries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:deliveries",
+                                "titleField": "delivery_date",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Flower2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-083 · Florist Orders & Timed Deliveries.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-083-florist-orders-deliveries-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "owner_user_id": "owner_user_id",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "payment_type": "payment_type",
+                        "method": "method",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-083 · Florist Orders & Timed Deliveries application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-083 · Florist Orders & Timed Deliveries. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "invoice_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_type",
+                    "type": "short_text",
+                    "label": "Payment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-083-florist-orders-deliveries-app",
+            "name": "FL-083 · Florist Orders & Timed Deliveries",
+            "description": "Florist bouquet bench and timed delivery workspace separating price-free gift enclosure cards and driver run sheets from purchaser tax invoices, with pre-wrapping flower substitution approvals, proof of delivery, and manual payment tracking.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-083-florist-orders-deliveries-forms",
+            "name": "FL-083 · Florist Orders & Timed Deliveries Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-083 · Florist Orders & Timed Deliveries's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-083-florist-orders-deliveries-app",
+                "linkedSoftnAppId": "@packApp:fl-083-florist-orders-deliveries-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "zones",
+                    "displayName": "Zones",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "arrangements",
+                    "displayName": "Arrangements",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "messages",
+                    "displayName": "Messages",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "substitutions",
+                    "displayName": "Substitutions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "deliveries",
+                    "displayName": "Deliveries",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_zones",
+                    "kind": "chart",
+                    "name": "Total Zones",
+                    "spec": {
+                        "formId": "@pack:zones",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_zones",
+                    "kind": "chart",
+                    "name": "Zones by Status",
+                    "spec": {
+                        "formId": "@pack:zones",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_arrangements",
+                    "kind": "chart",
+                    "name": "Total Arrangements",
+                    "spec": {
+                        "formId": "@pack:arrangements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_arrangements",
+                    "kind": "chart",
+                    "name": "Arrangements by Category",
+                    "spec": {
+                        "formId": "@pack:arrangements",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_orders",
+                    "kind": "chart",
+                    "name": "Total Orders",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_messages",
+                    "kind": "chart",
+                    "name": "Total Messages",
+                    "spec": {
+                        "formId": "@pack:messages",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:zones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Zones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:zones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Arrangements",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:arrangements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Arrangements by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:arrangements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Messages",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:messages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "zones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "zones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "arrangements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "arrangements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "messages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "messages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "substitutions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "substitutions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "zones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "zones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "arrangements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "arrangements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "messages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "messages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "substitutions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "substitutions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

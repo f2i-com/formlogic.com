@@ -1,0 +1,65 @@
+{
+    "id": "fl-354-invoice-disputes-payment-promises",
+    "slug": "fl-354-invoice-disputes-payment-promises",
+    "catalogueId": "FL-354",
+    "name": "Invoice Disputes & Payment Promises",
+    "shortName": "Invoice Disputes & Payment Promises",
+    "description": "Split contested invoice lines from undisputed balances, record customer payment promises and instalments, allocate manual receipts once, show only missed commitments on a daily call list, and seal immutable dispute resolutions.",
+    "icon": "Scale",
+    "category": "Finance & Credit Control",
+    "tags": [
+        "fl-354",
+        "credit-control",
+        "accounts-receivable",
+        "disputes",
+        "payment-promises",
+        "collections"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-354-invoice-disputes-payment-promises.softn",
+    "softnArchiveSha256": "f7ff018f0e2cdabf9916831e3b642f94ce08080f2a304f4046ffa09b994b6d09",
+    "softnPackAppId": "fl-354-invoice-disputes-payment-promises-app",
+    "formsPackAppId": "fl-354-invoice-disputes-payment-promises-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "invoices": 4,
+            "disputes": 3,
+            "promises": 4,
+            "instalments": 5,
+            "receipts": 3,
+            "resolutions": 1
+        }
+    },
+    "tables": [
+        "invoices",
+        "disputes",
+        "promises",
+        "instalments",
+        "receipts",
+        "resolutions"
+    ],
+    "writableTables": [
+        "invoices"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

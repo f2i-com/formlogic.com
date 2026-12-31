@@ -1,0 +1,68 @@
+{
+    "id": "fl-394-mural-wall-survey-colour-takeoff",
+    "slug": "fl-394-mural-wall-survey-colour-takeoff",
+    "catalogueId": "FL-394",
+    "name": "Mural Wall Survey & Colour Takeoff",
+    "shortName": "Mural Wall Survey & Colour Takeoff",
+    "description": "Survey mural walls, subtract doors and openings, divide surfaces into coloured regions, calculate paint quantities by colour and coat from entered coverage figures and waste factors, seal immutable takeoffs, and compare estimates against actual site usage.",
+    "icon": "Paintbrush",
+    "category": "Art, framing and restoration",
+    "tags": [
+        "fl-394",
+        "mural",
+        "wall-survey",
+        "colour-takeoff",
+        "sign-painting",
+        "paint-coverage",
+        "art-studio"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-394-mural-wall-survey-colour-takeoff.softn",
+    "softnArchiveSha256": "96d8cfc5806f6413277e5b489a3c151770c32f371e6ed62c7eb433f721e4775c",
+    "softnPackAppId": "fl-394-mural-wall-survey-colour-takeoff-app",
+    "formsPackAppId": "fl-394-mural-wall-survey-colour-takeoff-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "paint_colours": 4,
+            "wall_surveys": 2,
+            "wall_openings": 3,
+            "colour_regions": 4,
+            "colour_takeoffs": 4,
+            "takeoff_snapshots": 1,
+            "actual_usage_logs": 3
+        }
+    },
+    "tables": [
+        "paint_colours",
+        "wall_surveys",
+        "wall_openings",
+        "colour_regions",
+        "colour_takeoffs",
+        "takeoff_snapshots",
+        "actual_usage_logs"
+    ],
+    "writableTables": [
+        "paint_colours"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

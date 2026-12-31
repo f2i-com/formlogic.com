@@ -1,0 +1,1703 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-273-trade-callback-repeat-fault-analysis",
+        "name": "Trade Callback & Repeat Fault Analysis (SoftN + Forms)",
+        "description": "Link repeat service visits to the original trade installation, classify workmanship, parts, and unrelated causes, approve unpaid callback labour hours, and report repeat fault costs by job type and failure pattern.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-273",
+            "trade-callbacks",
+            "repeat-faults",
+            "hvac",
+            "plumbing",
+            "electrical",
+            "root-cause"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "jobs",
+            "title": "Jobs",
+            "icon": "Wrench",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"jobs\" in Trade Callback & Repeat Fault Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Jobs",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-273-trade-callback-repeat-fault-analysis-app",
+                    "table": "jobs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_ref": "job_ref",
+                        "customer_name": "customer_name",
+                        "site_address": "site_address",
+                        "trade_type": "trade_type",
+                        "job_type": "job_type",
+                        "installed_date": "installed_date",
+                        "original_technician": "original_technician",
+                        "notes": "notes",
+                        "site_region": "site_region"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Jobs",
+                    "description": "Synced live to SQLite table \"jobs\" in Trade Callback & Repeat Fault Analysis. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_ref",
+                    "type": "short_text",
+                    "label": "Job Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_type",
+                    "type": "short_text",
+                    "label": "Trade Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_type",
+                    "type": "short_text",
+                    "label": "Job Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_date",
+                    "type": "date",
+                    "label": "Installed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_technician",
+                    "type": "short_text",
+                    "label": "Original Technician",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_region",
+                    "type": "short_text",
+                    "label": "Site Region",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:jobs",
+                                "titleField": "customer_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assets",
+            "title": "Assets",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assets\" in Trade Callback & Repeat Fault Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-273-trade-callback-repeat-fault-analysis-app",
+                    "table": "assets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_id": "job_id",
+                        "asset_tag": "asset_tag",
+                        "asset_type": "asset_type",
+                        "manufacturer": "manufacturer",
+                        "model": "model",
+                        "serial_number": "serial_number",
+                        "location_detail": "location_detail",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Trade Callback & Repeat Fault Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assets",
+                    "description": "Read-only reporting view bound to SQLite table \"assets\" in Trade Callback & Repeat Fault Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "asset_tag",
+                    "type": "short_text",
+                    "label": "Asset Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_type",
+                    "type": "short_text",
+                    "label": "Asset Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer",
+                    "type": "short_text",
+                    "label": "Manufacturer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "model",
+                    "type": "short_text",
+                    "label": "Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_detail",
+                    "type": "short_text",
+                    "label": "Location Detail",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Assets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "causes",
+            "title": "Causes",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"causes\" in Trade Callback & Repeat Fault Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Causes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-273-trade-callback-repeat-fault-analysis-app",
+                    "table": "causes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "cause_code": "cause_code",
+                        "name": "name",
+                        "category": "category",
+                        "trade_type": "trade_type",
+                        "failure_pattern": "failure_pattern",
+                        "description": "description",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Trade Callback & Repeat Fault Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Causes",
+                    "description": "Read-only reporting view bound to SQLite table \"causes\" in Trade Callback & Repeat Fault Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cause_code",
+                    "type": "short_text",
+                    "label": "Cause Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_type",
+                    "type": "short_text",
+                    "label": "Trade Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "failure_pattern",
+                    "type": "short_text",
+                    "label": "Failure Pattern",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Causes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:causes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Causes by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:causes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Causes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:causes",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in Trade Callback & Repeat Fault Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-273-trade-callback-repeat-fault-analysis-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_id": "job_id",
+                        "asset_id": "asset_id",
+                        "cause_id": "cause_id",
+                        "visit_ref": "visit_ref",
+                        "fault_group_ref": "fault_group_ref",
+                        "visit_date": "visit_date",
+                        "technician_name": "technician_name",
+                        "symptom_summary": "symptom_summary",
+                        "work_performed": "work_performed",
+                        "classification": "classification",
+                        "review_status": "review_status",
+                        "status": "status",
+                        "approved_minutes": "approved_minutes",
+                        "pending_minutes": "pending_minutes",
+                        "approved_cost_cents": "approved_cost_cents",
+                        "notes": "notes",
+                        "service_ticket_ref": "service_ticket_ref",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Trade Callback & Repeat Fault Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in Trade Callback & Repeat Fault Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cause_id",
+                    "type": "linked_record",
+                    "label": "Cause",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:causes",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_ref",
+                    "type": "short_text",
+                    "label": "Visit Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fault_group_ref",
+                    "type": "short_text",
+                    "label": "Fault Group Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "technician_name",
+                    "type": "short_text",
+                    "label": "Technician Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "symptom_summary",
+                    "type": "long_text",
+                    "label": "Symptom Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_performed",
+                    "type": "short_text",
+                    "label": "Work Performed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "classification",
+                    "type": "short_text",
+                    "label": "Classification",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_status",
+                    "type": "short_text",
+                    "label": "Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_minutes",
+                    "type": "number",
+                    "label": "Approved Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_minutes",
+                    "type": "number",
+                    "label": "Pending Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_cost_cents",
+                    "type": "number",
+                    "label": "Approved Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_ticket_ref",
+                    "type": "short_text",
+                    "label": "Service Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "labour",
+            "title": "Labour",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"labour\" in Trade Callback & Repeat Fault Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Labour",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-273-trade-callback-repeat-fault-analysis-app",
+                    "table": "labour",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_id": "job_id",
+                        "visit_id": "visit_id",
+                        "technician_name": "technician_name",
+                        "work_date": "work_date",
+                        "duration_minutes": "duration_minutes",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "cost_cents": "cost_cents",
+                        "is_unpaid_callback": "is_unpaid_callback",
+                        "approval_status": "approval_status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "decision_note": "decision_note",
+                        "status": "status",
+                        "notes": "notes",
+                        "cost_centre_code": "cost_centre_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Trade Callback & Repeat Fault Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Labour",
+                    "description": "Read-only reporting view bound to SQLite table \"labour\" in Trade Callback & Repeat Fault Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "technician_name",
+                    "type": "short_text",
+                    "label": "Technician Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_date",
+                    "type": "date",
+                    "label": "Work Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_cents",
+                    "type": "number",
+                    "label": "Cost (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_unpaid_callback",
+                    "type": "number",
+                    "label": "Is Unpaid Callback",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_status",
+                    "type": "short_text",
+                    "label": "Approval Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_note",
+                    "type": "short_text",
+                    "label": "Decision Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_code",
+                    "type": "short_text",
+                    "label": "Cost Centre Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Labour",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:labour",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Labour by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:labour",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Labour",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:labour",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reviews",
+            "title": "Reviews",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in Trade Callback & Repeat Fault Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-273-trade-callback-repeat-fault-analysis-app",
+                    "table": "reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_id": "job_id",
+                        "visit_id": "visit_id",
+                        "cause_id": "cause_id",
+                        "classification": "classification",
+                        "fault_group_ref": "fault_group_ref",
+                        "reviewer_id": "reviewer_id",
+                        "reviewer_name": "reviewer_name",
+                        "reviewer_role": "reviewer_role",
+                        "summary": "summary",
+                        "corrective_action": "corrective_action",
+                        "approved_minutes_snapshot": "approved_minutes_snapshot",
+                        "approved_cost_cents_snapshot": "approved_cost_cents_snapshot",
+                        "is_current": "is_current",
+                        "superseded_by_review_id": "superseded_by_review_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Trade Callback & Repeat Fault Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"reviews\" in Trade Callback & Repeat Fault Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cause_id",
+                    "type": "linked_record",
+                    "label": "Cause",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:causes",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "classification",
+                    "type": "short_text",
+                    "label": "Classification",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fault_group_ref",
+                    "type": "short_text",
+                    "label": "Fault Group Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_id",
+                    "type": "short_text",
+                    "label": "Reviewer",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_name",
+                    "type": "short_text",
+                    "label": "Reviewer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_role",
+                    "type": "short_text",
+                    "label": "Reviewer Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "corrective_action",
+                    "type": "short_text",
+                    "label": "Corrective Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_minutes_snapshot",
+                    "type": "number",
+                    "label": "Approved Minutes Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_cost_cents_snapshot",
+                    "type": "number",
+                    "label": "Approved Cost (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current",
+                    "type": "number",
+                    "label": "Is Current",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_review_id",
+                    "type": "number",
+                    "label": "Superseded By Review",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reviews",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "classification"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-273-trade-callback-repeat-fault-analysis-app",
+            "name": "Trade Callback & Repeat Fault Analysis",
+            "description": "Link repeat service visits to the original trade installation, classify workmanship, parts, and unrelated causes, approve unpaid callback labour hours, and report repeat fault costs by job type and failure pattern.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-273-trade-callback-repeat-fault-analysis-forms",
+            "name": "Trade Callback & Repeat Fault Analysis Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Trade Callback & Repeat Fault Analysis's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-273-trade-callback-repeat-fault-analysis-app",
+                "linkedSoftnAppId": "@packApp:fl-273-trade-callback-repeat-fault-analysis-app"
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "jobs",
+                    "displayName": "Jobs",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assets",
+                    "displayName": "Assets",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "causes",
+                    "displayName": "Causes",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "labour",
+                    "displayName": "Labour",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reviews",
+                    "displayName": "Reviews",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_jobs",
+                    "kind": "chart",
+                    "name": "Total Jobs",
+                    "spec": {
+                        "formId": "@pack:jobs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_assets",
+                    "kind": "chart",
+                    "name": "Total Assets",
+                    "spec": {
+                        "formId": "@pack:assets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_assets",
+                    "kind": "chart",
+                    "name": "Assets by Status",
+                    "spec": {
+                        "formId": "@pack:assets",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_causes",
+                    "kind": "chart",
+                    "name": "Total Causes",
+                    "spec": {
+                        "formId": "@pack:causes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_visits",
+                    "kind": "chart",
+                    "name": "Total Visits",
+                    "spec": {
+                        "formId": "@pack:visits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Assets by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Causes",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:causes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "causes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "causes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "labour",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "labour",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "causes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "causes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "labour",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "labour",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

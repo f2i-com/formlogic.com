@@ -1,0 +1,66 @@
+{
+    "id": "fl-408-community-carpool-cost-sharing",
+    "slug": "fl-408-community-carpool-cost-sharing",
+    "catalogueId": "FL-408",
+    "name": "Community Carpool Cost Sharing",
+    "shortName": "Community Carpool Cost Sharing",
+    "description": "Offer recurring commuter rides, reserve seats by route segment (A-B, B-C, A-C), confirm attendance, and split entered trip expenses among attending riders while keeping exact pickup details private.",
+    "icon": "Layers",
+    "category": "Transport & Commuting",
+    "tags": [
+        "fl-408",
+        "carpool",
+        "commuter",
+        "business-park",
+        "segment-seats",
+        "cost-sharing",
+        "ride-share"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-408-community-carpool-cost-sharing.softn",
+    "softnArchiveSha256": "0826b001562798523f5e66506a660cf3a5c5a790c4f6820e776ab910e7221f3b",
+    "softnPackAppId": "fl-408-community-carpool-cost-sharing-app",
+    "formsPackAppId": "fl-408-community-carpool-cost-sharing-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "carpool_routes": 3,
+            "route_segments": 6,
+            "carpool_rides": 3,
+            "seat_reservations": 10,
+            "ride_attendance": 7,
+            "cost_shares": 7
+        }
+    },
+    "tables": [
+        "carpool_routes",
+        "route_segments",
+        "carpool_rides",
+        "seat_reservations",
+        "ride_attendance",
+        "cost_shares"
+    ],
+    "writableTables": [
+        "carpool_routes"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

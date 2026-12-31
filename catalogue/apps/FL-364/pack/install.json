@@ -1,0 +1,2456 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-364-commercial-bin-store-allocation",
+        "name": "Commercial Bin Store Allocation (SoftN + Forms)",
+        "description": "Assign shared commercial bins across building bin rooms and tenant groups, enforce bay and litre capacity limits, record collection counts and weigh-ins, split agreed service charges by share ratios or entered weights with automatic hold on missing weights, explain disputed usage on immutable tenant statements.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-364",
+            "bin-store-allocation",
+            "commercial-waste",
+            "shopping-centre",
+            "tenant-cost-split",
+            "cleaning-and-building-services"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "bin-stores",
+            "title": "Bin Stores",
+            "icon": "Trash2",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"bin_stores\" in Commercial Bin Store Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bin Stores",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-364-commercial-bin-store-allocation-app",
+                    "table": "bin_stores",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "store_code": "store_code",
+                        "store_name": "store_name",
+                        "building_level": "building_level",
+                        "floor_area_sqm": "floor_area_sqm",
+                        "max_bays": "max_bays",
+                        "max_capacity_litres": "max_capacity_litres",
+                        "contractor_name": "contractor_name",
+                        "access_notes": "access_notes",
+                        "contact_email": "contact_email",
+                        "site_guide_url": "site_guide_url",
+                        "notes": "notes",
+                        "asset_register_ref": "asset_register_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bin Stores",
+                    "description": "Synced live to SQLite table \"bin_stores\" in Commercial Bin Store Allocation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "store_code",
+                    "type": "short_text",
+                    "label": "Store Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "store_name",
+                    "type": "short_text",
+                    "label": "Store Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "building_level",
+                    "type": "short_text",
+                    "label": "Building Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_area_sqm",
+                    "type": "number",
+                    "label": "Floor Area Sqm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_bays",
+                    "type": "number",
+                    "label": "Max Bays",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_capacity_litres",
+                    "type": "number",
+                    "label": "Max Capacity Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_name",
+                    "type": "short_text",
+                    "label": "Contractor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_guide_url",
+                    "type": "url",
+                    "label": "Site Guide URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_register_ref",
+                    "type": "short_text",
+                    "label": "Asset Register Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bin Stores",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bin-stores",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bin Stores",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bin-stores",
+                                "titleField": "store_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "tenants",
+            "title": "Tenants",
+            "icon": "Trash2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"tenants\" in Commercial Bin Store Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tenants",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-364-commercial-bin-store-allocation-app",
+                    "table": "tenants",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tenant_code": "tenant_code",
+                        "tenant_name": "tenant_name",
+                        "shop_number": "shop_number",
+                        "tenant_group": "tenant_group",
+                        "billing_contact": "billing_contact",
+                        "billing_email": "billing_email",
+                        "tenant_user_id": "tenant_user_id",
+                        "status": "status",
+                        "notes": "notes",
+                        "lease_ref": "lease_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Bin Store Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tenants",
+                    "description": "Read-only reporting view bound to SQLite table \"tenants\" in Commercial Bin Store Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_code",
+                    "type": "short_text",
+                    "label": "Tenant Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_name",
+                    "type": "short_text",
+                    "label": "Tenant Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shop_number",
+                    "type": "short_text",
+                    "label": "Shop Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_group",
+                    "type": "short_text",
+                    "label": "Tenant Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_contact",
+                    "type": "short_text",
+                    "label": "Billing Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_email",
+                    "type": "email",
+                    "label": "Billing Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_user_id",
+                    "type": "short_text",
+                    "label": "Tenant User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lease_ref",
+                    "type": "short_text",
+                    "label": "Lease Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tenants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tenants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Tenants by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tenants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tenants",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tenants",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shared-bins",
+            "title": "Shared Bins",
+            "icon": "Trash2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shared_bins\" in Commercial Bin Store Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shared Bins",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-364-commercial-bin-store-allocation-app",
+                    "table": "shared_bins",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "bin_code": "bin_code",
+                        "store_id": "store_id",
+                        "bin_label": "bin_label",
+                        "waste_stream": "waste_stream",
+                        "capacity_litres": "capacity_litres",
+                        "bays_occupied": "bays_occupied",
+                        "collection_frequency": "collection_frequency",
+                        "collection_days": "collection_days",
+                        "allocation_policy": "allocation_policy",
+                        "active_shares_count": "active_shares_count",
+                        "total_share_units": "total_share_units",
+                        "status": "status",
+                        "notes": "notes",
+                        "asset_tag_ref": "asset_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Bin Store Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shared Bins",
+                    "description": "Read-only reporting view bound to SQLite table \"shared_bins\" in Commercial Bin Store Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_code",
+                    "type": "short_text",
+                    "label": "Bin Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "store_id",
+                    "type": "linked_record",
+                    "label": "Store",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bin-stores",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_label",
+                    "type": "short_text",
+                    "label": "Bin Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_stream",
+                    "type": "short_text",
+                    "label": "Waste Stream",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_litres",
+                    "type": "number",
+                    "label": "Capacity Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bays_occupied",
+                    "type": "number",
+                    "label": "Bays Occupied",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_frequency",
+                    "type": "short_text",
+                    "label": "Collection Frequency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_days",
+                    "type": "short_text",
+                    "label": "Collection Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_policy",
+                    "type": "short_text",
+                    "label": "Allocation Policy",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_shares_count",
+                    "type": "number",
+                    "label": "Active Shares Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_share_units",
+                    "type": "number",
+                    "label": "Total Share Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_tag_ref",
+                    "type": "short_text",
+                    "label": "Asset Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shared Bins",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shared-bins",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shared Bins by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shared-bins",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shared Bins",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shared-bins",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocation-shares",
+            "title": "Allocation Shares",
+            "icon": "Trash2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocation_shares\" in Commercial Bin Store Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocation Shares",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-364-commercial-bin-store-allocation-app",
+                    "table": "allocation_shares",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "share_code": "share_code",
+                        "bin_id": "bin_id",
+                        "tenant_id": "tenant_id",
+                        "share_units": "share_units",
+                        "expected_weight_required": "expected_weight_required",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "status": "status",
+                        "notes": "notes",
+                        "schedule_clause_ref": "schedule_clause_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Bin Store Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocation Shares",
+                    "description": "Read-only reporting view bound to SQLite table \"allocation_shares\" in Commercial Bin Store Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "share_code",
+                    "type": "short_text",
+                    "label": "Share Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shared-bins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "share_units",
+                    "type": "number",
+                    "label": "Share Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_weight_required",
+                    "type": "number",
+                    "label": "Expected Weight Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "schedule_clause_ref",
+                    "type": "short_text",
+                    "label": "Schedule Clause Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocation Shares",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocation-shares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocation Shares by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocation-shares",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocation Shares",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocation-shares",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "billing-periods",
+            "title": "Billing Periods",
+            "icon": "Trash2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"billing_periods\" in Commercial Bin Store Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Billing Periods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-364-commercial-bin-store-allocation-app",
+                    "table": "billing_periods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "period_code": "period_code",
+                        "store_id": "store_id",
+                        "bin_id": "bin_id",
+                        "period_label": "period_label",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "allocation_policy": "allocation_policy",
+                        "agreed_charge_cents": "agreed_charge_cents",
+                        "currency": "currency",
+                        "scheduled_collections": "scheduled_collections",
+                        "recorded_collections": "recorded_collections",
+                        "total_weight_grams": "total_weight_grams",
+                        "expected_tenants_count": "expected_tenants_count",
+                        "missing_weights_count": "missing_weights_count",
+                        "hold_reason": "hold_reason",
+                        "status": "status",
+                        "signed_off_at": "signed_off_at",
+                        "signed_off_by": "signed_off_by",
+                        "signoff_notes": "signoff_notes",
+                        "cancelled_at": "cancelled_at",
+                        "cancelled_by": "cancelled_by",
+                        "cancel_reason": "cancel_reason",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "contractor_invoice_ref": "contractor_invoice_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Bin Store Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Billing Periods",
+                    "description": "Read-only reporting view bound to SQLite table \"billing_periods\" in Commercial Bin Store Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "store_id",
+                    "type": "linked_record",
+                    "label": "Store",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bin-stores",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shared-bins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_label",
+                    "type": "short_text",
+                    "label": "Period Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_policy",
+                    "type": "short_text",
+                    "label": "Allocation Policy",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_charge_cents",
+                    "type": "number",
+                    "label": "Agreed Charge (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_collections",
+                    "type": "number",
+                    "label": "Scheduled Collections",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_collections",
+                    "type": "number",
+                    "label": "Recorded Collections",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_weight_grams",
+                    "type": "number",
+                    "label": "Total Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_tenants_count",
+                    "type": "number",
+                    "label": "Expected Tenants Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_weights_count",
+                    "type": "number",
+                    "label": "Missing Weights Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_reason",
+                    "type": "long_text",
+                    "label": "Hold Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_at",
+                    "type": "short_text",
+                    "label": "Signed Off At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_by",
+                    "type": "short_text",
+                    "label": "Signed Off By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_notes",
+                    "type": "long_text",
+                    "label": "Signoff Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by",
+                    "type": "short_text",
+                    "label": "Cancelled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_invoice_ref",
+                    "type": "short_text",
+                    "label": "Contractor Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Billing Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:billing-periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Billing Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:billing-periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Billing Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:billing-periods",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "weight-entries",
+            "title": "Weight Entries",
+            "icon": "Trash2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"weight_entries\" in Commercial Bin Store Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Weight Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-364-commercial-bin-store-allocation-app",
+                    "table": "weight_entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "entry_code": "entry_code",
+                        "period_id": "period_id",
+                        "bin_id": "bin_id",
+                        "tenant_id": "tenant_id",
+                        "entry_date": "entry_date",
+                        "collection_count": "collection_count",
+                        "weight_grams": "weight_grams",
+                        "docket_ref": "docket_ref",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "scale_ticket_ref": "scale_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Bin Store Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Weight Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"weight_entries\" in Commercial Bin Store Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_code",
+                    "type": "short_text",
+                    "label": "Entry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:billing-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shared-bins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_date",
+                    "type": "date",
+                    "label": "Entry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_count",
+                    "type": "number",
+                    "label": "Collection Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_ref",
+                    "type": "short_text",
+                    "label": "Docket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_ticket_ref",
+                    "type": "short_text",
+                    "label": "Scale Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Weight Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:weight-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Weight Entries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:weight-entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Weight Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:weight-entries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "usage-incidents",
+            "title": "Usage Incidents",
+            "icon": "Trash2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"usage_incidents\" in Commercial Bin Store Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Usage Incidents",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-364-commercial-bin-store-allocation-app",
+                    "table": "usage_incidents",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "incident_code": "incident_code",
+                        "store_id": "store_id",
+                        "bin_id": "bin_id",
+                        "period_id": "period_id",
+                        "tenant_id": "tenant_id",
+                        "incident_type": "incident_type",
+                        "incident_date": "incident_date",
+                        "severity": "severity",
+                        "summary": "summary",
+                        "tenant_explanation": "tenant_explanation",
+                        "resolution_notes": "resolution_notes",
+                        "adjustment_cents": "adjustment_cents",
+                        "status": "status",
+                        "resolved_at": "resolved_at",
+                        "resolved_by": "resolved_by",
+                        "notes": "notes",
+                        "evidence_ref": "evidence_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Bin Store Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Usage Incidents",
+                    "description": "Read-only reporting view bound to SQLite table \"usage_incidents\" in Commercial Bin Store Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incident_code",
+                    "type": "short_text",
+                    "label": "Incident Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "store_id",
+                    "type": "linked_record",
+                    "label": "Store",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bin-stores",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shared-bins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:billing-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "incident_type",
+                    "type": "short_text",
+                    "label": "Incident Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "incident_date",
+                    "type": "date",
+                    "label": "Incident Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_explanation",
+                    "type": "short_text",
+                    "label": "Tenant Explanation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_cents",
+                    "type": "number",
+                    "label": "Adjustment (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Usage Incidents",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:usage-incidents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Usage Incidents by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:usage-incidents",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Usage Incidents",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:usage-incidents",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "tenant-statements",
+            "title": "Tenant Statements",
+            "icon": "Trash2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"tenant_statements\" in Commercial Bin Store Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tenant Statements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-364-commercial-bin-store-allocation-app",
+                    "table": "tenant_statements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_code": "statement_code",
+                        "period_id": "period_id",
+                        "store_id": "store_id",
+                        "bin_id": "bin_id",
+                        "tenant_id": "tenant_id",
+                        "statement_date": "statement_date",
+                        "currency": "currency",
+                        "allocation_policy": "allocation_policy",
+                        "period_total_cents": "period_total_cents",
+                        "allocated_cents": "allocated_cents",
+                        "share_units": "share_units",
+                        "total_share_units": "total_share_units",
+                        "weight_grams": "weight_grams",
+                        "total_weight_grams": "total_weight_grams",
+                        "collections_count": "collections_count",
+                        "disputes_explained_count": "disputes_explained_count",
+                        "issued_by": "issued_by",
+                        "status": "status",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "notice_dispatch_ref": "notice_dispatch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Bin Store Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tenant Statements",
+                    "description": "Read-only reporting view bound to SQLite table \"tenant_statements\" in Commercial Bin Store Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_code",
+                    "type": "short_text",
+                    "label": "Statement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:billing-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "store_id",
+                    "type": "linked_record",
+                    "label": "Store",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bin-stores",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shared-bins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "statement_date",
+                    "type": "date",
+                    "label": "Statement Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_policy",
+                    "type": "short_text",
+                    "label": "Allocation Policy",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_total_cents",
+                    "type": "number",
+                    "label": "Period Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cents",
+                    "type": "number",
+                    "label": "Allocated (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "share_units",
+                    "type": "number",
+                    "label": "Share Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_share_units",
+                    "type": "number",
+                    "label": "Total Share Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_weight_grams",
+                    "type": "number",
+                    "label": "Total Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collections_count",
+                    "type": "number",
+                    "label": "Collections Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputes_explained_count",
+                    "type": "number",
+                    "label": "Disputes Explained Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_dispatch_ref",
+                    "type": "short_text",
+                    "label": "Notice Dispatch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tenant Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tenant-statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Tenant Statements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tenant-statements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tenant Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tenant-statements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-364-commercial-bin-store-allocation-app",
+            "name": "Commercial Bin Store Allocation",
+            "description": "Assign shared commercial bins across building bin rooms and tenant groups, enforce bay and litre capacity limits, record collection counts and weigh-ins, split agreed service charges by share ratios or entered weights with automatic hold on missing weights, explain disputed usage on immutable tenant statements.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-364-commercial-bin-store-allocation-forms",
+            "name": "Commercial Bin Store Allocation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Commercial Bin Store Allocation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-364-commercial-bin-store-allocation-app",
+                "linkedSoftnAppId": "@packApp:fl-364-commercial-bin-store-allocation-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "bin-stores",
+                    "displayName": "Bin Stores",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "tenants",
+                    "displayName": "Tenants",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shared-bins",
+                    "displayName": "Shared Bins",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocation-shares",
+                    "displayName": "Allocation Shares",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "billing-periods",
+                    "displayName": "Billing Periods",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "weight-entries",
+                    "displayName": "Weight Entries",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "usage-incidents",
+                    "displayName": "Usage Incidents",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "tenant-statements",
+                    "displayName": "Tenant Statements",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_bin_stores",
+                    "kind": "chart",
+                    "name": "Total Bin Stores",
+                    "spec": {
+                        "formId": "@pack:bin-stores",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_tenants",
+                    "kind": "chart",
+                    "name": "Total Tenants",
+                    "spec": {
+                        "formId": "@pack:tenants",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_tenants",
+                    "kind": "chart",
+                    "name": "Tenants by Status",
+                    "spec": {
+                        "formId": "@pack:tenants",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_shared_bins",
+                    "kind": "chart",
+                    "name": "Total Shared Bins",
+                    "spec": {
+                        "formId": "@pack:shared-bins",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_allocation_shares",
+                    "kind": "chart",
+                    "name": "Total Allocation Shares",
+                    "spec": {
+                        "formId": "@pack:allocation-shares",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Bin Stores",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bin-stores",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Tenants",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tenants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Tenants by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:tenants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Shared Bins",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shared-bins",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Allocation Shares",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:allocation-shares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "bin-stores",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bin-stores",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bin-stores",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "bin-stores",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shared-bins",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shared-bins",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocation-shares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocation-shares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "weight-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "weight-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "usage-incidents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "usage-incidents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tenant-statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tenant-statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "bin-stores",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bin-stores",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shared-bins",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shared-bins",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocation-shares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocation-shares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "weight-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "weight-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "usage-incidents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "usage-incidents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tenant-statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tenant-statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

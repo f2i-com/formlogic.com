@@ -1,0 +1,37 @@
+{
+  "id": "fl-040-freight-damage-claims",
+  "slug": "fl-040-freight-damage-claims",
+  "catalogueId": "FL-040",
+  "name": "Freight Damage & Shortage Claims",
+  "shortName": "Freight Damage & Shortage Claims",
+  "description": "Receiving dock discrepancy logging, damage photo evidence checklists, carrier settlement offers, and freight recovery ledger separating replacement stock cartons ($0 cash) from cash payouts and credit notes.",
+  "icon": "PackageX",
+  "category": "Removals, freight & delivery",
+  "tags": [
+    "cargo claims",
+    "delivery discrepancies"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-040-freight-damage-claims.softn",
+  "softnArchiveSha256": "cfdeda096a295217486e33d503d7c4a77399066a852a7f59b99b93b84dac0d88",
+  "softnPackAppId": "fl-040-freight-damage-claims-app",
+  "formsPackAppId": "fl-040-freight-damage-claims-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "deliveries",
+    "claims",
+    "discrepancies",
+    "evidence",
+    "offers",
+    "recoveries"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

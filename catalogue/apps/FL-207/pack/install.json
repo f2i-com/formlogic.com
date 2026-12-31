@@ -1,0 +1,2221 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-207-voiceover-script-pickups",
+        "name": "Voice-Over Script & Pickup Management (SoftN + Reports)",
+        "description": "Import numbered voice-over scripts, attach pronunciation and pacing notes, manage recorded take references, and generate targeted line-level pickup scripts when single lines change without reopening approved takes elsewhere. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-207",
+            "FL-207",
+            "voice actor",
+            "narration revisions",
+            "voice-over script",
+            "pickup script",
+            "pronunciation notes",
+            "take selector",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "scripts",
+            "title": "Scripts",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scripts\" in Voice-Over Script & Pickup Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scripts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-207-voiceover-script-pickups-app",
+                    "table": "scripts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "script_code": "script_code",
+                        "owner_user_id": "owner_user_id",
+                        "title": "title",
+                        "client_name": "client_name",
+                        "client_email": "client_email",
+                        "client_phone": "client_phone",
+                        "billing_address": "billing_address",
+                        "voice_artist_name": "voice_artist_name",
+                        "director_name": "director_name",
+                        "project_language": "project_language",
+                        "line_number_style": "line_number_style",
+                        "current_version_no": "current_version_no",
+                        "session_date": "session_date",
+                        "delivery_due_date": "delivery_due_date",
+                        "brief_notes": "brief_notes",
+                        "reference_audio_url": "reference_audio_url",
+                        "session_fee_cents": "session_fee_cents",
+                        "pickup_fee_cents": "pickup_fee_cents",
+                        "paid_cents": "paid_cents",
+                        "artist_buyout_cents": "artist_buyout_cents",
+                        "internal_notes": "internal_notes",
+                        "cancellation_reason": "cancellation_reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "sample_rate_hz": "sample_rate_hz",
+                        "bit_depth": "bit_depth",
+                        "delivery_format": "delivery_format",
+                        "studio_room": "studio_room"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Voice-Over Script & Pickup Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scripts",
+                    "description": "Read-only reporting view bound to SQLite table \"scripts\" in Voice-Over Script & Pickup Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "script_code",
+                    "type": "short_text",
+                    "label": "Script Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_email",
+                    "type": "email",
+                    "label": "Client Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_phone",
+                    "type": "phone",
+                    "label": "Client Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_address",
+                    "type": "long_text",
+                    "label": "Billing Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voice_artist_name",
+                    "type": "short_text",
+                    "label": "Voice Artist Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "director_name",
+                    "type": "short_text",
+                    "label": "Director Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_language",
+                    "type": "short_text",
+                    "label": "Project Language",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_number_style",
+                    "type": "short_text",
+                    "label": "Line Number Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_version_no",
+                    "type": "number",
+                    "label": "Current Version No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "session_date",
+                    "type": "date",
+                    "label": "Session Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_due_date",
+                    "type": "date",
+                    "label": "Delivery Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "brief_notes",
+                    "type": "long_text",
+                    "label": "Brief Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_audio_url",
+                    "type": "url",
+                    "label": "Reference AUDio URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "session_fee_cents",
+                    "type": "number",
+                    "label": "Session Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_fee_cents",
+                    "type": "number",
+                    "label": "Pickup Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artist_buyout_cents",
+                    "type": "number",
+                    "label": "Artist Buyout (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_rate_hz",
+                    "type": "number",
+                    "label": "Sample Rate Hz",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bit_depth",
+                    "type": "number",
+                    "label": "Bit Depth",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_format",
+                    "type": "short_text",
+                    "label": "Delivery Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "studio_room",
+                    "type": "short_text",
+                    "label": "Studio Room",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scripts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scripts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scripts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scripts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scripts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scripts",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "versions",
+            "title": "Versions",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"versions\" in Voice-Over Script & Pickup Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-207-voiceover-script-pickups-app",
+                    "table": "versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "version_code": "version_code",
+                        "script_id": "script_id",
+                        "owner_user_id": "owner_user_id",
+                        "version_number": "version_number",
+                        "change_summary": "change_summary",
+                        "changed_line_numbers_csv": "changed_line_numbers_csv",
+                        "lines_changed_count": "lines_changed_count",
+                        "source_label": "source_label",
+                        "created_by_name": "created_by_name",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Voice-Over Script & Pickup Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"versions\" in Voice-Over Script & Pickup Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "version_code",
+                    "type": "short_text",
+                    "label": "Version Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "script_id",
+                    "type": "linked_record",
+                    "label": "Script",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scripts",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "version_number",
+                    "type": "number",
+                    "label": "Version Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "change_summary",
+                    "type": "long_text",
+                    "label": "Change Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "changed_line_numbers_csv",
+                    "type": "short_text",
+                    "label": "Changed Line Numbers CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lines_changed_count",
+                    "type": "number",
+                    "label": "Lines Changed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_label",
+                    "type": "short_text",
+                    "label": "Source Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_name",
+                    "type": "short_text",
+                    "label": "Created By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Versions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:versions",
+                                "titleField": "version_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lines",
+            "title": "Lines",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lines\" in Voice-Over Script & Pickup Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-207-voiceover-script-pickups-app",
+                    "table": "lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "line_code": "line_code",
+                        "script_id": "script_id",
+                        "owner_user_id": "owner_user_id",
+                        "line_number": "line_number",
+                        "display_label": "display_label",
+                        "script_text": "script_text",
+                        "previous_text": "previous_text",
+                        "direction_cue": "direction_cue",
+                        "revision_no": "revision_no",
+                        "last_version_id": "last_version_id",
+                        "approved_take_id": "approved_take_id",
+                        "approved_take_ref": "approved_take_ref",
+                        "approved_text_snapshot": "approved_text_snapshot",
+                        "approved_at": "approved_at",
+                        "approved_by_name": "approved_by_name",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "character_role": "character_role",
+                        "timecode_cue": "timecode_cue"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Voice-Over Script & Pickup Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"lines\" in Voice-Over Script & Pickup Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "script_id",
+                    "type": "linked_record",
+                    "label": "Script",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scripts",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_number",
+                    "type": "number",
+                    "label": "Line Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_label",
+                    "type": "short_text",
+                    "label": "Display Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "script_text",
+                    "type": "short_text",
+                    "label": "Script Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_text",
+                    "type": "short_text",
+                    "label": "Previous Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "direction_cue",
+                    "type": "short_text",
+                    "label": "Direction Cue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_version_id",
+                    "type": "short_text",
+                    "label": "Last Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_take_id",
+                    "type": "short_text",
+                    "label": "Approved Take",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_take_ref",
+                    "type": "short_text",
+                    "label": "Approved Take Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_text_snapshot",
+                    "type": "short_text",
+                    "label": "Approved Text Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "character_role",
+                    "type": "short_text",
+                    "label": "Character Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timecode_cue",
+                    "type": "short_text",
+                    "label": "Timecode Cue",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lines",
+                                "titleField": "line_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "takes",
+            "title": "Takes",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"takes\" in Voice-Over Script & Pickup Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Takes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-207-voiceover-script-pickups-app",
+                    "table": "takes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "take_code": "take_code",
+                        "script_id": "script_id",
+                        "line_id": "line_id",
+                        "owner_user_id": "owner_user_id",
+                        "take_number": "take_number",
+                        "line_revision_no": "line_revision_no",
+                        "take_ref": "take_ref",
+                        "file_ref": "file_ref",
+                        "audio_url": "audio_url",
+                        "duration_sec": "duration_sec",
+                        "engineer_notes": "engineer_notes",
+                        "client_feedback": "client_feedback",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "peak_dbfs": "peak_dbfs"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Voice-Over Script & Pickup Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Takes",
+                    "description": "Read-only reporting view bound to SQLite table \"takes\" in Voice-Over Script & Pickup Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "take_code",
+                    "type": "short_text",
+                    "label": "Take Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "script_id",
+                    "type": "linked_record",
+                    "label": "Script",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scripts",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "line_id",
+                    "type": "linked_record",
+                    "label": "Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lines",
+                        "displayFieldIds": [
+                            "line_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "take_number",
+                    "type": "number",
+                    "label": "Take Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_revision_no",
+                    "type": "number",
+                    "label": "Line Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "take_ref",
+                    "type": "short_text",
+                    "label": "Take Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_ref",
+                    "type": "short_text",
+                    "label": "File Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "audio_url",
+                    "type": "url",
+                    "label": "AUDio URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_sec",
+                    "type": "number",
+                    "label": "Duration Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "engineer_notes",
+                    "type": "long_text",
+                    "label": "Engineer Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_feedback",
+                    "type": "short_text",
+                    "label": "Client Feedback",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "peak_dbfs",
+                    "type": "short_text",
+                    "label": "Peak Dbfs",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Takes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:takes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Takes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:takes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Takes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:takes",
+                                "titleField": "take_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "notes",
+            "title": "Notes",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"notes\" in Voice-Over Script & Pickup Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Notes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-207-voiceover-script-pickups-app",
+                    "table": "notes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "note_code": "note_code",
+                        "script_id": "script_id",
+                        "line_id": "line_id",
+                        "owner_user_id": "owner_user_id",
+                        "note_type": "note_type",
+                        "term": "term",
+                        "phonetic_guide": "phonetic_guide",
+                        "body": "body",
+                        "author_name": "author_name",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Voice-Over Script & Pickup Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Notes",
+                    "description": "Read-only reporting view bound to SQLite table \"notes\" in Voice-Over Script & Pickup Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "note_code",
+                    "type": "short_text",
+                    "label": "Note Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "script_id",
+                    "type": "linked_record",
+                    "label": "Script",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scripts",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "line_id",
+                    "type": "linked_record",
+                    "label": "Line",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:lines",
+                        "displayFieldIds": [
+                            "line_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "note_type",
+                    "type": "short_text",
+                    "label": "Note Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "term",
+                    "type": "short_text",
+                    "label": "Term",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phonetic_guide",
+                    "type": "short_text",
+                    "label": "Phonetic Guide",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "body",
+                    "type": "short_text",
+                    "label": "Body",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "author_name",
+                    "type": "short_text",
+                    "label": "Author Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Notes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:notes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Notes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:notes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Notes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:notes",
+                                "titleField": "note_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pickups",
+            "title": "Pickups",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pickups\" in Voice-Over Script & Pickup Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pickups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-207-voiceover-script-pickups-app",
+                    "table": "pickups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pickup_code": "pickup_code",
+                        "script_id": "script_id",
+                        "line_id": "line_id",
+                        "version_id": "version_id",
+                        "owner_user_id": "owner_user_id",
+                        "line_number": "line_number",
+                        "line_revision_no": "line_revision_no",
+                        "reason_type": "reason_type",
+                        "old_text": "old_text",
+                        "new_text": "new_text",
+                        "client_comment": "client_comment",
+                        "assigned_artist": "assigned_artist",
+                        "resolved_take_id": "resolved_take_id",
+                        "resolved_at": "resolved_at",
+                        "status": "status",
+                        "due_date": "due_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Voice-Over Script & Pickup Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pickups",
+                    "description": "Read-only reporting view bound to SQLite table \"pickups\" in Voice-Over Script & Pickup Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_code",
+                    "type": "short_text",
+                    "label": "Pickup Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "script_id",
+                    "type": "linked_record",
+                    "label": "Script",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scripts",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "line_id",
+                    "type": "linked_record",
+                    "label": "Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lines",
+                        "displayFieldIds": [
+                            "line_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_id",
+                    "type": "linked_record",
+                    "label": "Version",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:versions",
+                        "displayFieldIds": [
+                            "version_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_number",
+                    "type": "number",
+                    "label": "Line Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_revision_no",
+                    "type": "number",
+                    "label": "Line Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_type",
+                    "type": "long_text",
+                    "label": "Reason Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "old_text",
+                    "type": "short_text",
+                    "label": "Old Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_text",
+                    "type": "short_text",
+                    "label": "New Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_comment",
+                    "type": "short_text",
+                    "label": "Client Comment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_artist",
+                    "type": "short_text",
+                    "label": "Assigned Artist",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_take_id",
+                    "type": "short_text",
+                    "label": "Resolved Take",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pickups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pickups",
+                                "titleField": "pickup_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in Voice-Over Script & Pickup Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-207-voiceover-script-pickups-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_code": "payment_code",
+                        "script_id": "script_id",
+                        "owner_user_id": "owner_user_id",
+                        "payment_type": "payment_type",
+                        "amount_cents": "amount_cents",
+                        "due_date": "due_date",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "invoice_ref": "invoice_ref",
+                        "notes": "notes",
+                        "void_reason": "void_reason",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Voice-Over Script & Pickup Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in Voice-Over Script & Pickup Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_code",
+                    "type": "short_text",
+                    "label": "Payment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "script_id",
+                    "type": "linked_record",
+                    "label": "Script",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scripts",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_type",
+                    "type": "short_text",
+                    "label": "Payment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "payment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-207-voiceover-script-pickups-app",
+            "name": "Voice-Over Script & Pickup Management",
+            "description": "Import numbered voice-over scripts, attach pronunciation and pacing notes, manage recorded take references, and generate targeted line-level pickup scripts when single lines change without reopening approved takes elsewhere.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-207-voiceover-script-pickups-forms",
+            "name": "Voice-Over Script & Pickup Management Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to Voice-Over Script & Pickup Management's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-207-voiceover-script-pickups-app",
+                "linkedSoftnAppId": "@packApp:fl-207-voiceover-script-pickups-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "scripts",
+                    "displayName": "Scripts",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "versions",
+                    "displayName": "Versions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lines",
+                    "displayName": "Lines",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "takes",
+                    "displayName": "Takes",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "notes",
+                    "displayName": "Notes",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pickups",
+                    "displayName": "Pickups",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_scripts",
+                    "kind": "chart",
+                    "name": "Total Scripts",
+                    "spec": {
+                        "formId": "@pack:scripts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_scripts",
+                    "kind": "chart",
+                    "name": "Scripts by Status",
+                    "spec": {
+                        "formId": "@pack:scripts",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_versions",
+                    "kind": "chart",
+                    "name": "Total Versions",
+                    "spec": {
+                        "formId": "@pack:versions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_versions",
+                    "kind": "chart",
+                    "name": "Versions by Status",
+                    "spec": {
+                        "formId": "@pack:versions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_lines",
+                    "kind": "chart",
+                    "name": "Total Lines",
+                    "spec": {
+                        "formId": "@pack:lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_takes",
+                    "kind": "chart",
+                    "name": "Total Takes",
+                    "spec": {
+                        "formId": "@pack:takes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Scripts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:scripts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Scripts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:scripts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Versions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Versions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Lines",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Takes",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:takes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "scripts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scripts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "takes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "takes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "notes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "notes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "scripts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scripts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "takes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "takes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "notes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "notes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

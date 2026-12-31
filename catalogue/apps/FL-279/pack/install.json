@@ -1,0 +1,1854 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-279-outsourced-manufacturing-job-returns",
+        "name": "Outsourced Manufacturing & Job Returns (SoftN + Forms)",
+        "description": "Build send-out manifests from routing steps, record external workshop acknowledgements and idempotent partial return dockets, require supervisor scrap approvals, and track exact stock still off-site by operation and supplier.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-279",
+            "outsourced-manufacturing",
+            "subcontracting",
+            "wip-tracking",
+            "job-returns"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "vendors",
+            "title": "Vendors",
+            "icon": "Factory",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"vendors\" in Outsourced Manufacturing & Job Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vendors",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-279-outsourced-manufacturing-job-returns-app",
+                    "table": "vendors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vendor_code": "vendor_code",
+                        "vendor_name": "vendor_name",
+                        "specialty": "specialty",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "address": "address",
+                        "default_lead_days": "default_lead_days",
+                        "notes": "notes",
+                        "quality_cert_ref": "quality_cert_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#14213d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vendors",
+                    "description": "Synced live to SQLite table \"vendors\" in Outsourced Manufacturing & Job Returns. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_code",
+                    "type": "short_text",
+                    "label": "Vendor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_name",
+                    "type": "short_text",
+                    "label": "Vendor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "specialty",
+                    "type": "short_text",
+                    "label": "Specialty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "address",
+                    "type": "long_text",
+                    "label": "Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_lead_days",
+                    "type": "number",
+                    "label": "Default Lead Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quality_cert_ref",
+                    "type": "short_text",
+                    "label": "Quality Cert Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vendors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vendors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vendors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vendors",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "work-orders",
+            "title": "Work Orders",
+            "icon": "Factory",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"work_orders\" in Outsourced Manufacturing & Job Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Work Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-279-outsourced-manufacturing-job-returns-app",
+                    "table": "work_orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "wo_number": "wo_number",
+                        "part_number": "part_number",
+                        "part_description": "part_description",
+                        "routing_ref": "routing_ref",
+                        "batch_qty": "batch_qty",
+                        "unit_value_cents": "unit_value_cents",
+                        "due_date": "due_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "drawing_rev_ref": "drawing_rev_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Outsourced Manufacturing & Job Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#14213d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Work Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"work_orders\" in Outsourced Manufacturing & Job Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wo_number",
+                    "type": "short_text",
+                    "label": "Wo Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "part_number",
+                    "type": "short_text",
+                    "label": "Part Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "part_description",
+                    "type": "long_text",
+                    "label": "Part Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "routing_ref",
+                    "type": "short_text",
+                    "label": "Routing Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_qty",
+                    "type": "number",
+                    "label": "Batch Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_value_cents",
+                    "type": "number",
+                    "label": "Unit Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drawing_rev_ref",
+                    "type": "short_text",
+                    "label": "Drawing Rev Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Work Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:work-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Work Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:work-orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Work Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:work-orders",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "operations",
+            "title": "Operations",
+            "icon": "Factory",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"operations\" in Outsourced Manufacturing & Job Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Operations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-279-outsourced-manufacturing-job-returns-app",
+                    "table": "operations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "operation_code": "operation_code",
+                        "work_order_id": "work_order_id",
+                        "vendor_id": "vendor_id",
+                        "step_sequence": "step_sequence",
+                        "operation_name": "operation_name",
+                        "process_spec": "process_spec",
+                        "planned_qty": "planned_qty",
+                        "unit_service_cost_cents": "unit_service_cost_cents",
+                        "sent_qty": "sent_qty",
+                        "returned_good_qty": "returned_good_qty",
+                        "returned_rework_qty": "returned_rework_qty",
+                        "approved_scrap_qty": "approved_scrap_qty",
+                        "pending_scrap_qty": "pending_scrap_qty",
+                        "offsite_qty": "offsite_qty",
+                        "status": "status",
+                        "due_date": "due_date",
+                        "notes": "notes",
+                        "routing_step_ref": "routing_step_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Outsourced Manufacturing & Job Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#14213d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Operations",
+                    "description": "Read-only reporting view bound to SQLite table \"operations\" in Outsourced Manufacturing & Job Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operation_code",
+                    "type": "short_text",
+                    "label": "Operation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_id",
+                    "type": "linked_record",
+                    "label": "Work Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-orders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vendor_id",
+                    "type": "linked_record",
+                    "label": "Vendor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vendors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "step_sequence",
+                    "type": "number",
+                    "label": "Step Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operation_name",
+                    "type": "short_text",
+                    "label": "Operation Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "process_spec",
+                    "type": "short_text",
+                    "label": "Process Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_qty",
+                    "type": "number",
+                    "label": "Planned Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_service_cost_cents",
+                    "type": "number",
+                    "label": "Unit Service Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_qty",
+                    "type": "number",
+                    "label": "Sent Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_good_qty",
+                    "type": "number",
+                    "label": "Returned Good Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_rework_qty",
+                    "type": "number",
+                    "label": "Returned Rework Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_scrap_qty",
+                    "type": "number",
+                    "label": "Approved Scrap Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_scrap_qty",
+                    "type": "number",
+                    "label": "Pending Scrap Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offsite_qty",
+                    "type": "number",
+                    "label": "Offsite Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "routing_step_ref",
+                    "type": "short_text",
+                    "label": "Routing Step Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Operations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:operations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Operations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:operations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Operations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:operations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dispatches",
+            "title": "Dispatches",
+            "icon": "Factory",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dispatches\" in Outsourced Manufacturing & Job Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dispatches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-279-outsourced-manufacturing-job-returns-app",
+                    "table": "dispatches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "manifest_number": "manifest_number",
+                        "operation_id": "operation_id",
+                        "work_order_id": "work_order_id",
+                        "vendor_id": "vendor_id",
+                        "dispatched_qty": "dispatched_qty",
+                        "dispatch_date": "dispatch_date",
+                        "expected_return_date": "expected_return_date",
+                        "carrier_name": "carrier_name",
+                        "packing_notes": "packing_notes",
+                        "status": "status",
+                        "vendor_ack_ref": "vendor_ack_ref",
+                        "acknowledged_date": "acknowledged_date",
+                        "acknowledged_by": "acknowledged_by",
+                        "cancelled_reason": "cancelled_reason",
+                        "notes": "notes",
+                        "carrier_connote": "carrier_connote"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Outsourced Manufacturing & Job Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#14213d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dispatches",
+                    "description": "Read-only reporting view bound to SQLite table \"dispatches\" in Outsourced Manufacturing & Job Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_number",
+                    "type": "short_text",
+                    "label": "Manifest Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operation_id",
+                    "type": "linked_record",
+                    "label": "Operation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:operations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "work_order_id",
+                    "type": "linked_record",
+                    "label": "Work Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-orders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vendor_id",
+                    "type": "linked_record",
+                    "label": "Vendor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vendors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispatched_qty",
+                    "type": "number",
+                    "label": "Dispatched Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_return_date",
+                    "type": "date",
+                    "label": "Expected Return Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_name",
+                    "type": "short_text",
+                    "label": "Carrier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packing_notes",
+                    "type": "long_text",
+                    "label": "Packing Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_ack_ref",
+                    "type": "short_text",
+                    "label": "Vendor Ack Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_date",
+                    "type": "date",
+                    "label": "Acknowledged Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_by",
+                    "type": "short_text",
+                    "label": "Acknowledged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_reason",
+                    "type": "long_text",
+                    "label": "Cancelled Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_connote",
+                    "type": "short_text",
+                    "label": "Carrier Connote",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dispatches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispatches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dispatches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispatches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dispatches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dispatches",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "job-returns",
+            "title": "Job Returns",
+            "icon": "Factory",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"job_returns\" in Outsourced Manufacturing & Job Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Job Returns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-279-outsourced-manufacturing-job-returns-app",
+                    "table": "job_returns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "docket_number": "docket_number",
+                        "operation_id": "operation_id",
+                        "dispatch_id": "dispatch_id",
+                        "work_order_id": "work_order_id",
+                        "vendor_id": "vendor_id",
+                        "good_qty": "good_qty",
+                        "rework_qty": "rework_qty",
+                        "received_date": "received_date",
+                        "received_by": "received_by",
+                        "inspection_status": "inspection_status",
+                        "status": "status",
+                        "reversed_by": "reversed_by",
+                        "reversed_at": "reversed_at",
+                        "reverse_reason": "reverse_reason",
+                        "notes": "notes",
+                        "qc_certificate_ref": "qc_certificate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Outsourced Manufacturing & Job Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#14213d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Job Returns",
+                    "description": "Read-only reporting view bound to SQLite table \"job_returns\" in Outsourced Manufacturing & Job Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_number",
+                    "type": "short_text",
+                    "label": "Docket Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operation_id",
+                    "type": "linked_record",
+                    "label": "Operation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:operations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispatch_id",
+                    "type": "linked_record",
+                    "label": "Dispatch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:dispatches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "work_order_id",
+                    "type": "linked_record",
+                    "label": "Work Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-orders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vendor_id",
+                    "type": "linked_record",
+                    "label": "Vendor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vendors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "good_qty",
+                    "type": "number",
+                    "label": "Good Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rework_qty",
+                    "type": "number",
+                    "label": "Rework Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_by",
+                    "type": "short_text",
+                    "label": "Received By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_status",
+                    "type": "short_text",
+                    "label": "Inspection Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_by",
+                    "type": "short_text",
+                    "label": "Reversed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_at",
+                    "type": "short_text",
+                    "label": "Reversed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reverse_reason",
+                    "type": "long_text",
+                    "label": "Reverse Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qc_certificate_ref",
+                    "type": "short_text",
+                    "label": "Qc Certificate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Job Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:job-returns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Job Returns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:job-returns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Job Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:job-returns",
+                                "titleField": "docket_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scrap-approvals",
+            "title": "Scrap Approvals",
+            "icon": "Factory",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scrap_approvals\" in Outsourced Manufacturing & Job Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scrap Approvals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-279-outsourced-manufacturing-job-returns-app",
+                    "table": "scrap_approvals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "scrap_ref": "scrap_ref",
+                        "operation_id": "operation_id",
+                        "work_order_id": "work_order_id",
+                        "vendor_id": "vendor_id",
+                        "scrap_qty": "scrap_qty",
+                        "responsibility": "responsibility",
+                        "reason": "reason",
+                        "reported_date": "reported_date",
+                        "reported_by": "reported_by",
+                        "status": "status",
+                        "decided_by": "decided_by",
+                        "decided_at": "decided_at",
+                        "decision_date": "decision_date",
+                        "decision_notes": "decision_notes",
+                        "notes": "notes",
+                        "root_cause_code": "root_cause_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Outsourced Manufacturing & Job Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#14213d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scrap Approvals",
+                    "description": "Read-only reporting view bound to SQLite table \"scrap_approvals\" in Outsourced Manufacturing & Job Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scrap_ref",
+                    "type": "short_text",
+                    "label": "Scrap Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operation_id",
+                    "type": "linked_record",
+                    "label": "Operation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:operations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "work_order_id",
+                    "type": "linked_record",
+                    "label": "Work Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-orders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vendor_id",
+                    "type": "linked_record",
+                    "label": "Vendor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vendors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scrap_qty",
+                    "type": "number",
+                    "label": "Scrap Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responsibility",
+                    "type": "short_text",
+                    "label": "Responsibility",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_date",
+                    "type": "date",
+                    "label": "Reported Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_by",
+                    "type": "short_text",
+                    "label": "Reported By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by",
+                    "type": "short_text",
+                    "label": "Decided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "root_cause_code",
+                    "type": "short_text",
+                    "label": "Root Cause Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scrap Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scrap-approvals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scrap Approvals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scrap-approvals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scrap Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scrap-approvals",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-279-outsourced-manufacturing-job-returns-app",
+            "name": "Outsourced Manufacturing & Job Returns",
+            "description": "Build send-out manifests from routing steps, record external workshop acknowledgements and idempotent partial return dockets, require supervisor scrap approvals, and track exact stock still off-site by operation and supplier.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#14213d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-279-outsourced-manufacturing-job-returns-forms",
+            "name": "Outsourced Manufacturing & Job Returns Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Outsourced Manufacturing & Job Returns's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-279-outsourced-manufacturing-job-returns-app",
+                "linkedSoftnAppId": "@packApp:fl-279-outsourced-manufacturing-job-returns-app"
+            },
+            "theme": {
+                "primaryColor": "#14213d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "vendors",
+                    "displayName": "Vendors",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "work-orders",
+                    "displayName": "Work Orders",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "operations",
+                    "displayName": "Operations",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dispatches",
+                    "displayName": "Dispatches",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "job-returns",
+                    "displayName": "Job Returns",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scrap-approvals",
+                    "displayName": "Scrap Approvals",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_vendors",
+                    "kind": "chart",
+                    "name": "Total Vendors",
+                    "spec": {
+                        "formId": "@pack:vendors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_work_orders",
+                    "kind": "chart",
+                    "name": "Total Work Orders",
+                    "spec": {
+                        "formId": "@pack:work-orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_work_orders",
+                    "kind": "chart",
+                    "name": "Work Orders by Status",
+                    "spec": {
+                        "formId": "@pack:work-orders",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_operations",
+                    "kind": "chart",
+                    "name": "Total Operations",
+                    "spec": {
+                        "formId": "@pack:operations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_dispatches",
+                    "kind": "chart",
+                    "name": "Total Dispatches",
+                    "spec": {
+                        "formId": "@pack:dispatches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Vendors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vendors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Work Orders",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:work-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Work Orders by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:work-orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Operations",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:operations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Dispatches",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:dispatches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "operations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "operations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "job-returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "job-returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scrap-approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scrap-approvals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "operations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "operations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "job-returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "job-returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scrap-approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scrap-approvals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

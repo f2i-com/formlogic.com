@@ -1,0 +1,2156 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-327-print-sheet-layout-run-quantity-estimator",
+        "name": "Print Sheet Layout & Run Estimator (SoftN + Forms)",
+        "description": "Arrange rectangular print products on printable press sheets with margins, gutters, and allowed rotations. Compare orientations, visualise unused sheet space, and estimate exact press run sheet quantities and waste.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-327"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "sheets",
+            "title": "Sheets",
+            "icon": "LayoutGrid",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"sheets\" in Print Sheet Layout & Run Estimator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sheets",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-327-print-sheet-layout-run-quantity-estimator-app",
+                    "table": "sheets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sheet_code": "sheet_code",
+                        "sheet_name": "sheet_name",
+                        "stock_type": "stock_type",
+                        "gsm": "gsm",
+                        "grain_direction": "grain_direction",
+                        "sheet_width_mm": "sheet_width_mm",
+                        "sheet_height_mm": "sheet_height_mm",
+                        "default_margin_top_mm": "default_margin_top_mm",
+                        "default_margin_right_mm": "default_margin_right_mm",
+                        "default_margin_bottom_mm": "default_margin_bottom_mm",
+                        "default_margin_left_mm": "default_margin_left_mm",
+                        "cost_per_sheet_cents": "cost_per_sheet_cents",
+                        "click_cost_cents": "click_cost_cents",
+                        "supplier_name": "supplier_name",
+                        "spec_url": "spec_url",
+                        "notes": "notes",
+                        "mill_batch_ref": "mill_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sheets",
+                    "description": "Synced live to SQLite table \"sheets\" in Print Sheet Layout & Run Estimator. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_code",
+                    "type": "short_text",
+                    "label": "Sheet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_name",
+                    "type": "short_text",
+                    "label": "Sheet Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stock_type",
+                    "type": "short_text",
+                    "label": "Stock Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gsm",
+                    "type": "number",
+                    "label": "Gsm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grain_direction",
+                    "type": "short_text",
+                    "label": "Grain Direction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_width_mm",
+                    "type": "number",
+                    "label": "Sheet Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_height_mm",
+                    "type": "number",
+                    "label": "Sheet Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_margin_top_mm",
+                    "type": "number",
+                    "label": "Default Margin Top Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_margin_right_mm",
+                    "type": "number",
+                    "label": "Default Margin Right Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_margin_bottom_mm",
+                    "type": "number",
+                    "label": "Default Margin Bottom Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_margin_left_mm",
+                    "type": "number",
+                    "label": "Default Margin Left Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_per_sheet_cents",
+                    "type": "number",
+                    "label": "Cost Per Sheet (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "click_cost_cents",
+                    "type": "number",
+                    "label": "Click Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mill_batch_ref",
+                    "type": "short_text",
+                    "label": "Mill Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sheets",
+                                "titleField": "supplier_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "margin-profiles",
+            "title": "Margin Profiles",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"margin_profiles\" in Print Sheet Layout & Run Estimator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Margin Profiles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-327-print-sheet-layout-run-quantity-estimator-app",
+                    "table": "margin_profiles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "profile_code": "profile_code",
+                        "profile_name": "profile_name",
+                        "press_name": "press_name",
+                        "margin_top_mm": "margin_top_mm",
+                        "margin_right_mm": "margin_right_mm",
+                        "margin_bottom_mm": "margin_bottom_mm",
+                        "margin_left_mm": "margin_left_mm",
+                        "gutter_x_mm": "gutter_x_mm",
+                        "gutter_y_mm": "gutter_y_mm",
+                        "bleed_mm": "bleed_mm",
+                        "status": "status",
+                        "notes": "notes",
+                        "press_profile_ref": "press_profile_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Print Sheet Layout & Run Estimator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Margin Profiles",
+                    "description": "Read-only reporting view bound to SQLite table \"margin_profiles\" in Print Sheet Layout & Run Estimator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_code",
+                    "type": "short_text",
+                    "label": "Profile Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_name",
+                    "type": "short_text",
+                    "label": "Profile Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "press_name",
+                    "type": "short_text",
+                    "label": "Press Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_top_mm",
+                    "type": "number",
+                    "label": "Margin Top Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_right_mm",
+                    "type": "number",
+                    "label": "Margin Right Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_bottom_mm",
+                    "type": "number",
+                    "label": "Margin Bottom Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_left_mm",
+                    "type": "number",
+                    "label": "Margin Left Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gutter_x_mm",
+                    "type": "number",
+                    "label": "Gutter X Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gutter_y_mm",
+                    "type": "number",
+                    "label": "Gutter Y Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bleed_mm",
+                    "type": "number",
+                    "label": "Bleed Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "press_profile_ref",
+                    "type": "short_text",
+                    "label": "Press Profile Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Margin Profiles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:margin-profiles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Margin Profiles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:margin-profiles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Margin Profiles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:margin-profiles",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "products",
+            "title": "Products",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in Print Sheet Layout & Run Estimator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Products",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-327-print-sheet-layout-run-quantity-estimator-app",
+                    "table": "products",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "product_code": "product_code",
+                        "product_name": "product_name",
+                        "customer_name": "customer_name",
+                        "category_label": "category_label",
+                        "width_mm": "width_mm",
+                        "height_mm": "height_mm",
+                        "rotation_policy": "rotation_policy",
+                        "duplex_sides": "duplex_sides",
+                        "grain_locked": "grain_locked",
+                        "status": "status",
+                        "notes": "notes",
+                        "die_line_ref": "die_line_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Print Sheet Layout & Run Estimator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Products",
+                    "description": "Read-only reporting view bound to SQLite table \"products\" in Print Sheet Layout & Run Estimator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_code",
+                    "type": "short_text",
+                    "label": "Product Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category_label",
+                    "type": "short_text",
+                    "label": "Category Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rotation_policy",
+                    "type": "short_text",
+                    "label": "Rotation Policy",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplex_sides",
+                    "type": "number",
+                    "label": "Duplex Sides",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grain_locked",
+                    "type": "number",
+                    "label": "Grain Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "die_line_ref",
+                    "type": "short_text",
+                    "label": "Die Line Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Products by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:products",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "layout-plans",
+            "title": "Layout Plans",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"layout_plans\" in Print Sheet Layout & Run Estimator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Layout Plans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-327-print-sheet-layout-run-quantity-estimator-app",
+                    "table": "layout_plans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "layout_code": "layout_code",
+                        "layout_name": "layout_name",
+                        "sheet_id": "sheet_id",
+                        "margin_profile_id": "margin_profile_id",
+                        "product_id": "product_id",
+                        "margin_top_mm": "margin_top_mm",
+                        "margin_right_mm": "margin_right_mm",
+                        "margin_bottom_mm": "margin_bottom_mm",
+                        "margin_left_mm": "margin_left_mm",
+                        "gutter_x_mm": "gutter_x_mm",
+                        "gutter_y_mm": "gutter_y_mm",
+                        "rotation_policy": "rotation_policy",
+                        "printable_width_mm": "printable_width_mm",
+                        "printable_height_mm": "printable_height_mm",
+                        "sheet_area_mm2": "sheet_area_mm2",
+                        "printable_area_mm2": "printable_area_mm2",
+                        "selected_orientation": "selected_orientation",
+                        "items_per_sheet": "items_per_sheet",
+                        "cols_main": "cols_main",
+                        "rows_main": "rows_main",
+                        "cols_strip": "cols_strip",
+                        "rows_strip": "rows_strip",
+                        "orientation_0_up": "orientation_0_up",
+                        "orientation_90_up": "orientation_90_up",
+                        "orientation_mixed_up": "orientation_mixed_up",
+                        "used_product_area_mm2": "used_product_area_mm2",
+                        "printable_unused_area_mm2": "printable_unused_area_mm2",
+                        "sheet_waste_area_mm2": "sheet_waste_area_mm2",
+                        "printable_utilisation_bps": "printable_utilisation_bps",
+                        "sheet_utilisation_bps": "sheet_utilisation_bps",
+                        "sheet_waste_bps": "sheet_waste_bps",
+                        "placements_json": "placements_json",
+                        "comparison_json": "comparison_json",
+                        "status": "status",
+                        "notes": "notes",
+                        "imposition_template_ref": "imposition_template_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Print Sheet Layout & Run Estimator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Layout Plans",
+                    "description": "Read-only reporting view bound to SQLite table \"layout_plans\" in Print Sheet Layout & Run Estimator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "layout_code",
+                    "type": "short_text",
+                    "label": "Layout Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "layout_name",
+                    "type": "short_text",
+                    "label": "Layout Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_id",
+                    "type": "linked_record",
+                    "label": "Sheet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sheets",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "margin_profile_id",
+                    "type": "linked_record",
+                    "label": "Margin Profile",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:margin-profiles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "margin_top_mm",
+                    "type": "number",
+                    "label": "Margin Top Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_right_mm",
+                    "type": "number",
+                    "label": "Margin Right Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_bottom_mm",
+                    "type": "number",
+                    "label": "Margin Bottom Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_left_mm",
+                    "type": "number",
+                    "label": "Margin Left Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gutter_x_mm",
+                    "type": "number",
+                    "label": "Gutter X Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gutter_y_mm",
+                    "type": "number",
+                    "label": "Gutter Y Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rotation_policy",
+                    "type": "short_text",
+                    "label": "Rotation Policy",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printable_width_mm",
+                    "type": "number",
+                    "label": "Printable Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printable_height_mm",
+                    "type": "number",
+                    "label": "Printable Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_area_mm2",
+                    "type": "number",
+                    "label": "Sheet Area Mm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printable_area_mm2",
+                    "type": "number",
+                    "label": "Printable Area Mm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "selected_orientation",
+                    "type": "short_text",
+                    "label": "Selected Orientation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "items_per_sheet",
+                    "type": "number",
+                    "label": "Items Per Sheet",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cols_main",
+                    "type": "number",
+                    "label": "Cols Main",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rows_main",
+                    "type": "number",
+                    "label": "Rows Main",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cols_strip",
+                    "type": "number",
+                    "label": "Cols Strip",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rows_strip",
+                    "type": "number",
+                    "label": "Rows Strip",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "orientation_0_up",
+                    "type": "number",
+                    "label": "Orientation 0 Up",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "orientation_90_up",
+                    "type": "number",
+                    "label": "Orientation 90 Up",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "orientation_mixed_up",
+                    "type": "number",
+                    "label": "Orientation Mixed Up",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "used_product_area_mm2",
+                    "type": "number",
+                    "label": "Used Product Area Mm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printable_unused_area_mm2",
+                    "type": "number",
+                    "label": "Printable Unused Area Mm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_waste_area_mm2",
+                    "type": "number",
+                    "label": "Sheet Waste Area Mm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printable_utilisation_bps",
+                    "type": "number",
+                    "label": "Printable Utilisation Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_utilisation_bps",
+                    "type": "number",
+                    "label": "Sheet Utilisation Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_waste_bps",
+                    "type": "number",
+                    "label": "Sheet Waste Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placements_json",
+                    "type": "long_text",
+                    "label": "Placements Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_json",
+                    "type": "long_text",
+                    "label": "Comparison Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "imposition_template_ref",
+                    "type": "short_text",
+                    "label": "Imposition Template Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Layout Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:layout-plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Layout Plans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:layout-plans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Layout Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:layout-plans",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "press-runs",
+            "title": "Press Runs",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"press_runs\" in Print Sheet Layout & Run Estimator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Press Runs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-327-print-sheet-layout-run-quantity-estimator-app",
+                    "table": "press_runs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "run_code": "run_code",
+                        "job_title": "job_title",
+                        "customer_name": "customer_name",
+                        "layout_plan_id": "layout_plan_id",
+                        "sheet_id": "sheet_id",
+                        "product_id": "product_id",
+                        "run_date": "run_date",
+                        "order_quantity": "order_quantity",
+                        "spoilage_sheets": "spoilage_sheets",
+                        "duplex_sides": "duplex_sides",
+                        "setup_cost_cents": "setup_cost_cents",
+                        "items_per_sheet": "items_per_sheet",
+                        "selected_orientation": "selected_orientation",
+                        "net_sheets_required": "net_sheets_required",
+                        "total_sheets_required": "total_sheets_required",
+                        "total_impressions": "total_impressions",
+                        "printed_pieces": "printed_pieces",
+                        "overrun_pieces": "overrun_pieces",
+                        "stock_cost_cents": "stock_cost_cents",
+                        "click_cost_total_cents": "click_cost_total_cents",
+                        "total_run_cost_cents": "total_run_cost_cents",
+                        "status": "status",
+                        "locked_by_id": "locked_by_id",
+                        "locked_by_name": "locked_by_name",
+                        "locked_date": "locked_date",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "press_ticket_ref": "press_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Print Sheet Layout & Run Estimator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Press Runs",
+                    "description": "Read-only reporting view bound to SQLite table \"press_runs\" in Print Sheet Layout & Run Estimator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_code",
+                    "type": "short_text",
+                    "label": "Run Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "job_title",
+                    "type": "short_text",
+                    "label": "Job Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "layout_plan_id",
+                    "type": "linked_record",
+                    "label": "Layout Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:layout-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sheet_id",
+                    "type": "linked_record",
+                    "label": "Sheet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sheets",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_date",
+                    "type": "date",
+                    "label": "Run Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_quantity",
+                    "type": "number",
+                    "label": "Order Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spoilage_sheets",
+                    "type": "number",
+                    "label": "Spoilage Sheets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplex_sides",
+                    "type": "number",
+                    "label": "Duplex Sides",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "setup_cost_cents",
+                    "type": "number",
+                    "label": "Setup Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "items_per_sheet",
+                    "type": "number",
+                    "label": "Items Per Sheet",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "selected_orientation",
+                    "type": "short_text",
+                    "label": "Selected Orientation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_sheets_required",
+                    "type": "number",
+                    "label": "Net Sheets Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_sheets_required",
+                    "type": "number",
+                    "label": "Total Sheets Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_impressions",
+                    "type": "number",
+                    "label": "Total Impressions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printed_pieces",
+                    "type": "number",
+                    "label": "Printed Pieces",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overrun_pieces",
+                    "type": "number",
+                    "label": "Overrun Pieces",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stock_cost_cents",
+                    "type": "number",
+                    "label": "Stock Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "click_cost_total_cents",
+                    "type": "number",
+                    "label": "Click Cost Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_run_cost_cents",
+                    "type": "number",
+                    "label": "Total Run Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locked_by_id",
+                    "type": "short_text",
+                    "label": "Locked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locked_by_name",
+                    "type": "short_text",
+                    "label": "Locked By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locked_date",
+                    "type": "date",
+                    "label": "Locked Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "press_ticket_ref",
+                    "type": "short_text",
+                    "label": "Press Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Press Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:press-runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Press Runs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:press-runs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Press Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:press-runs",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "waste-summaries",
+            "title": "Waste Summaries",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"waste_summaries\" in Print Sheet Layout & Run Estimator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Waste Summaries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-327-print-sheet-layout-run-quantity-estimator-app",
+                    "table": "waste_summaries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "waste_code": "waste_code",
+                        "run_id": "run_id",
+                        "layout_plan_id": "layout_plan_id",
+                        "sheet_area_mm2": "sheet_area_mm2",
+                        "printable_area_mm2": "printable_area_mm2",
+                        "used_product_area_mm2": "used_product_area_mm2",
+                        "margin_waste_mm2_per_sheet": "margin_waste_mm2_per_sheet",
+                        "gutter_offcut_mm2_per_sheet": "gutter_offcut_mm2_per_sheet",
+                        "total_waste_mm2_per_sheet": "total_waste_mm2_per_sheet",
+                        "sheet_utilisation_bps": "sheet_utilisation_bps",
+                        "sheet_waste_bps": "sheet_waste_bps",
+                        "printable_utilisation_bps": "printable_utilisation_bps",
+                        "printable_waste_bps": "printable_waste_bps",
+                        "net_sheets": "net_sheets",
+                        "spoilage_sheets": "spoilage_sheets",
+                        "total_sheets": "total_sheets",
+                        "overrun_pieces": "overrun_pieces",
+                        "waste_stock_cost_cents": "waste_stock_cost_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "offcut_bin_ref": "offcut_bin_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Print Sheet Layout & Run Estimator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Waste Summaries",
+                    "description": "Read-only reporting view bound to SQLite table \"waste_summaries\" in Print Sheet Layout & Run Estimator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_code",
+                    "type": "short_text",
+                    "label": "Waste Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:press-runs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "layout_plan_id",
+                    "type": "linked_record",
+                    "label": "Layout Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:layout-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sheet_area_mm2",
+                    "type": "number",
+                    "label": "Sheet Area Mm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printable_area_mm2",
+                    "type": "number",
+                    "label": "Printable Area Mm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "used_product_area_mm2",
+                    "type": "number",
+                    "label": "Used Product Area Mm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_waste_mm2_per_sheet",
+                    "type": "number",
+                    "label": "Margin Waste Mm2 Per Sheet",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gutter_offcut_mm2_per_sheet",
+                    "type": "number",
+                    "label": "Gutter Offcut Mm2 Per Sheet",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_waste_mm2_per_sheet",
+                    "type": "number",
+                    "label": "Total Waste Mm2 Per Sheet",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_utilisation_bps",
+                    "type": "number",
+                    "label": "Sheet Utilisation Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_waste_bps",
+                    "type": "number",
+                    "label": "Sheet Waste Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printable_utilisation_bps",
+                    "type": "number",
+                    "label": "Printable Utilisation Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printable_waste_bps",
+                    "type": "number",
+                    "label": "Printable Waste Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_sheets",
+                    "type": "number",
+                    "label": "Net Sheets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spoilage_sheets",
+                    "type": "number",
+                    "label": "Spoilage Sheets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_sheets",
+                    "type": "number",
+                    "label": "Total Sheets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overrun_pieces",
+                    "type": "number",
+                    "label": "Overrun Pieces",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_stock_cost_cents",
+                    "type": "number",
+                    "label": "Waste Stock Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offcut_bin_ref",
+                    "type": "short_text",
+                    "label": "Offcut Bin Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Waste Summaries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:waste-summaries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Waste Summaries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:waste-summaries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Waste Summaries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:waste-summaries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-327-print-sheet-layout-run-quantity-estimator-app",
+            "name": "Print Sheet Layout & Run Estimator",
+            "description": "Arrange rectangular print products on printable press sheets with margins, gutters, and allowed rotations. Compare orientations, visualise unused sheet space, and estimate exact press run sheet quantities and waste.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-327-print-sheet-layout-run-quantity-estimator-forms",
+            "name": "Print Sheet Layout & Run Estimator Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Print Sheet Layout & Run Estimator's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-327-print-sheet-layout-run-quantity-estimator-app",
+                "linkedSoftnAppId": "@packApp:fl-327-print-sheet-layout-run-quantity-estimator-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "sheets",
+                    "displayName": "Sheets",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "margin-profiles",
+                    "displayName": "Margin Profiles",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "products",
+                    "displayName": "Products",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "layout-plans",
+                    "displayName": "Layout Plans",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "press-runs",
+                    "displayName": "Press Runs",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "waste-summaries",
+                    "displayName": "Waste Summaries",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_sheets",
+                    "kind": "chart",
+                    "name": "Total Sheets",
+                    "spec": {
+                        "formId": "@pack:sheets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_margin_profiles",
+                    "kind": "chart",
+                    "name": "Total Margin Profiles",
+                    "spec": {
+                        "formId": "@pack:margin-profiles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_margin_profiles",
+                    "kind": "chart",
+                    "name": "Margin Profiles by Status",
+                    "spec": {
+                        "formId": "@pack:margin-profiles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_products",
+                    "kind": "chart",
+                    "name": "Total Products",
+                    "spec": {
+                        "formId": "@pack:products",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_layout_plans",
+                    "kind": "chart",
+                    "name": "Total Layout Plans",
+                    "spec": {
+                        "formId": "@pack:layout-plans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Margin Profiles",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:margin-profiles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Margin Profiles by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:margin-profiles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Layout Plans",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:layout-plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sheets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sheets",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "sheets",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "margin-profiles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "margin-profiles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "layout-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "layout-plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "press-runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "press-runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "waste-summaries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "waste-summaries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sheets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "margin-profiles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "margin-profiles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "layout-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "layout-plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "press-runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "press-runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "waste-summaries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "waste-summaries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

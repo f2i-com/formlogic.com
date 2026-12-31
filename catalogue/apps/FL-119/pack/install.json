@@ -1,0 +1,2691 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-119-contract-mining-claims",
+    "name": "FL-119 · Contract Mining Quantity Claims (SoftN + Reports)",
+    "description": "Australian contract mining and earthmoving progress claim workspace reconciling end-of-period survey figures against submitted production dockets by pit, material class, and Schedule of Rates item, keeping disputed and excluded quantities strictly out of approved subtotals until resolved, tracing every disputed line to its original period and supporting entries, with printable claim schedules, manual payment ledgers, and CSV exports. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-119",
+      "FL-119",
+      "earthmoving claims",
+      "production measurement",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "contracts",
+      "title": "Contracts",
+      "icon": "Pickaxe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"contracts\" in FL-119 · Contract Mining Quantity Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Contracts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-119-contract-mining-claims-app",
+          "table": "contracts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "contract_code": "contract_code",
+            "contract_name": "contract_name",
+            "principal_name": "principal_name",
+            "contractor_name": "contractor_name",
+            "site_location": "site_location",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "contract_cap_cents": "contract_cap_cents",
+            "retention_bps": "retention_bps",
+            "portal_url": "portal_url",
+            "owner_user_id": "owner_user_id",
+            "internal_margin_target_bps": "internal_margin_target_bps",
+            "internal_contract_notes": "internal_contract_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-119 · Contract Mining Quantity Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Contracts",
+          "description": "Read-only reporting view bound to SQLite table \"contracts\" in FL-119 · Contract Mining Quantity Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_code",
+          "type": "short_text",
+          "label": "Contract Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contract_name",
+          "type": "short_text",
+          "label": "Contract Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "principal_name",
+          "type": "short_text",
+          "label": "Principal Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contractor_name",
+          "type": "short_text",
+          "label": "Contractor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_location",
+          "type": "short_text",
+          "label": "Site Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_cap_cents",
+          "type": "number",
+          "label": "Contract Cap (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retention_bps",
+          "type": "number",
+          "label": "Retention Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portal_url",
+          "type": "url",
+          "label": "Portal URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_margin_target_bps",
+          "type": "number",
+          "label": "Internal Margin Target Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_contract_notes",
+          "type": "long_text",
+          "label": "Internal Contract Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Contracts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Contracts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Contracts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:contracts",
+                "titleField": "contract_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rate-items",
+      "title": "Rate Items",
+      "icon": "Pickaxe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rate_items\" in FL-119 · Contract Mining Quantity Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rate Items",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-119-contract-mining-claims-app",
+          "table": "rate_items",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "contract_id": "contract_id",
+            "owner_user_id": "owner_user_id",
+            "item_code": "item_code",
+            "description": "description",
+            "material_class": "material_class",
+            "unit": "unit",
+            "unit_rate_cents": "unit_rate_cents",
+            "internal_unit_cost_cents": "internal_unit_cost_cents",
+            "internal_rate_notes": "internal_rate_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-119 · Contract Mining Quantity Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rate Items",
+          "description": "Read-only reporting view bound to SQLite table \"rate_items\" in FL-119 · Contract Mining Quantity Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_code",
+          "type": "short_text",
+          "label": "Item Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "material_class",
+          "type": "short_text",
+          "label": "Material Class",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_rate_cents",
+          "type": "number",
+          "label": "Unit Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_unit_cost_cents",
+          "type": "number",
+          "label": "Internal Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_rate_notes",
+          "type": "long_text",
+          "label": "Internal Rate Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rate Items",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rate-items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rate Items by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rate-items",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rate Items",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rate-items",
+                "titleField": "item_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "periods",
+      "title": "Periods",
+      "icon": "Pickaxe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in FL-119 · Contract Mining Quantity Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Periods",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-119-contract-mining-claims-app",
+          "table": "periods",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "contract_id": "contract_id",
+            "owner_user_id": "owner_user_id",
+            "period_code": "period_code",
+            "label": "label",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "cutoff_date": "cutoff_date",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-119 · Contract Mining Quantity Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Periods",
+          "description": "Read-only reporting view bound to SQLite table \"periods\" in FL-119 · Contract Mining Quantity Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_code",
+          "type": "short_text",
+          "label": "Period Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cutoff_date",
+          "type": "date",
+          "label": "Cutoff Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Periods",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Periods by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Periods",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:periods",
+                "titleField": "period_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "dockets",
+      "title": "Dockets",
+      "icon": "Pickaxe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"dockets\" in FL-119 · Contract Mining Quantity Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Dockets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-119-contract-mining-claims-app",
+          "table": "dockets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "docket_code": "docket_code",
+            "contract_id": "contract_id",
+            "period_id": "period_id",
+            "rate_item_id": "rate_item_id",
+            "owner_user_id": "owner_user_id",
+            "work_date": "work_date",
+            "pit_name": "pit_name",
+            "bench_ref": "bench_ref",
+            "material_class": "material_class",
+            "fleet_ref": "fleet_ref",
+            "submitted_qty_tenths": "submitted_qty_tenths",
+            "unit": "unit",
+            "submitted_by": "submitted_by",
+            "evidence_url": "evidence_url",
+            "notes": "notes",
+            "internal_cost_cents": "internal_cost_cents",
+            "internal_docket_notes": "internal_docket_notes",
+            "is_voided": "is_voided",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-119 · Contract Mining Quantity Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Dockets",
+          "description": "Read-only reporting view bound to SQLite table \"dockets\" in FL-119 · Contract Mining Quantity Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_code",
+          "type": "short_text",
+          "label": "Docket Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "period_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "rate_item_id",
+          "type": "linked_record",
+          "label": "Rate Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rate-items",
+            "displayFieldIds": [
+              "item_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_date",
+          "type": "date",
+          "label": "Work Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pit_name",
+          "type": "short_text",
+          "label": "Pit Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bench_ref",
+          "type": "short_text",
+          "label": "Bench Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "material_class",
+          "type": "short_text",
+          "label": "Material Class",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fleet_ref",
+          "type": "short_text",
+          "label": "Fleet Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_qty_tenths",
+          "type": "number",
+          "label": "Submitted Qty Tenths",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_by",
+          "type": "short_text",
+          "label": "Submitted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_docket_notes",
+          "type": "long_text",
+          "label": "Internal Docket Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_voided",
+          "type": "number",
+          "label": "Is Voided",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Dockets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:dockets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Dockets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:dockets",
+                "titleField": "docket_code",
+                "limit": 10,
+                "subtitleField": "work_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "surveys",
+      "title": "Surveys",
+      "icon": "Pickaxe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"surveys\" in FL-119 · Contract Mining Quantity Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Surveys",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-119-contract-mining-claims-app",
+          "table": "surveys",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "survey_code": "survey_code",
+            "contract_id": "contract_id",
+            "period_id": "period_id",
+            "rate_item_id": "rate_item_id",
+            "owner_user_id": "owner_user_id",
+            "survey_date": "survey_date",
+            "pit_name": "pit_name",
+            "material_class": "material_class",
+            "method": "method",
+            "measured_qty_tenths": "measured_qty_tenths",
+            "unit": "unit",
+            "surveyor_name": "surveyor_name",
+            "surface_ref": "surface_ref",
+            "report_url": "report_url",
+            "notes": "notes",
+            "is_voided": "is_voided",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-119 · Contract Mining Quantity Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Surveys",
+          "description": "Read-only reporting view bound to SQLite table \"surveys\" in FL-119 · Contract Mining Quantity Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "survey_code",
+          "type": "short_text",
+          "label": "Survey Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "period_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "rate_item_id",
+          "type": "linked_record",
+          "label": "Rate Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rate-items",
+            "displayFieldIds": [
+              "item_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "survey_date",
+          "type": "date",
+          "label": "Survey Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pit_name",
+          "type": "short_text",
+          "label": "Pit Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "material_class",
+          "type": "short_text",
+          "label": "Material Class",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "measured_qty_tenths",
+          "type": "number",
+          "label": "Measured Qty Tenths",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "surveyor_name",
+          "type": "short_text",
+          "label": "Surveyor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "surface_ref",
+          "type": "short_text",
+          "label": "Surface Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "report_url",
+          "type": "url",
+          "label": "Report URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_voided",
+          "type": "number",
+          "label": "Is Voided",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Surveys",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:surveys",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Surveys",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:surveys",
+                "titleField": "survey_code",
+                "limit": 10,
+                "subtitleField": "survey_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "claims",
+      "title": "Claims",
+      "icon": "Pickaxe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"claims\" in FL-119 · Contract Mining Quantity Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Claims",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-119-contract-mining-claims-app",
+          "table": "claims",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_number": "claim_number",
+            "contract_id": "contract_id",
+            "period_id": "period_id",
+            "owner_user_id": "owner_user_id",
+            "claim_date": "claim_date",
+            "due_date": "due_date",
+            "claimed_subtotal_cents": "claimed_subtotal_cents",
+            "excluded_subtotal_cents": "excluded_subtotal_cents",
+            "disputed_subtotal_cents": "disputed_subtotal_cents",
+            "approved_subtotal_cents": "approved_subtotal_cents",
+            "retention_cents": "retention_cents",
+            "gst_percent_snapshot": "gst_percent_snapshot",
+            "gst_cents": "gst_cents",
+            "approved_total_cents": "approved_total_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "gross_margin_cents": "gross_margin_cents",
+            "status": "status",
+            "submitted_by": "submitted_by",
+            "submitted_at": "submitted_at",
+            "approved_by": "approved_by",
+            "approved_at": "approved_at",
+            "claim_notes": "claim_notes",
+            "cancel_reason": "cancel_reason",
+            "reviewed_by": "reviewed_by",
+            "reviewed_at": "reviewed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-119 · Contract Mining Quantity Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Claims",
+          "description": "Read-only reporting view bound to SQLite table \"claims\" in FL-119 · Contract Mining Quantity Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_number",
+          "type": "short_text",
+          "label": "Claim Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contract_id",
+          "type": "linked_record",
+          "label": "Contract",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:contracts",
+            "displayFieldIds": [
+              "contract_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "period_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_date",
+          "type": "date",
+          "label": "Claim Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "claimed_subtotal_cents",
+          "type": "number",
+          "label": "Claimed Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excluded_subtotal_cents",
+          "type": "number",
+          "label": "Excluded Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "disputed_subtotal_cents",
+          "type": "number",
+          "label": "Disputed Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_subtotal_cents",
+          "type": "number",
+          "label": "Approved Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retention_cents",
+          "type": "number",
+          "label": "Retention (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_percent_snapshot",
+          "type": "number",
+          "label": "GST Percent Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_total_cents",
+          "type": "number",
+          "label": "Approved Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_margin_cents",
+          "type": "number",
+          "label": "Gross Margin (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_by",
+          "type": "short_text",
+          "label": "Submitted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_at",
+          "type": "short_text",
+          "label": "Submitted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_at",
+          "type": "short_text",
+          "label": "Approved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_notes",
+          "type": "long_text",
+          "label": "Claim Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewed_by",
+          "type": "short_text",
+          "label": "Reviewed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewed_at",
+          "type": "short_text",
+          "label": "Reviewed At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Claims",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Claims by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claims",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Claims",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:claims",
+                "titleField": "claim_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "claim-lines",
+      "title": "Claim Lines",
+      "icon": "Pickaxe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"claim_lines\" in FL-119 · Contract Mining Quantity Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Claim Lines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-119-contract-mining-claims-app",
+          "table": "claim_lines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_id": "claim_id",
+            "origin_period_id": "origin_period_id",
+            "rate_item_id": "rate_item_id",
+            "owner_user_id": "owner_user_id",
+            "pit_name": "pit_name",
+            "material_class": "material_class",
+            "unit": "unit",
+            "unit_rate_cents": "unit_rate_cents",
+            "internal_unit_cost_cents": "internal_unit_cost_cents",
+            "docket_qty_tenths": "docket_qty_tenths",
+            "survey_qty_tenths": "survey_qty_tenths",
+            "variance_qty_tenths": "variance_qty_tenths",
+            "claimed_qty_tenths": "claimed_qty_tenths",
+            "excluded_qty_tenths": "excluded_qty_tenths",
+            "disputed_qty_tenths": "disputed_qty_tenths",
+            "approved_qty_tenths": "approved_qty_tenths",
+            "claimed_amount_cents": "claimed_amount_cents",
+            "excluded_amount_cents": "excluded_amount_cents",
+            "disputed_amount_cents": "disputed_amount_cents",
+            "approved_amount_cents": "approved_amount_cents",
+            "line_cost_cents": "line_cost_cents",
+            "line_status": "line_status",
+            "exclusion_reason": "exclusion_reason",
+            "dispute_reason": "dispute_reason",
+            "resolution_notes": "resolution_notes",
+            "resolved_by": "resolved_by",
+            "resolved_at": "resolved_at",
+            "supporting_docket_ids_json": "supporting_docket_ids_json",
+            "supporting_survey_ids_json": "supporting_survey_ids_json"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-119 · Contract Mining Quantity Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Claim Lines",
+          "description": "Read-only reporting view bound to SQLite table \"claim_lines\" in FL-119 · Contract Mining Quantity Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "origin_period_id",
+          "type": "short_text",
+          "label": "Origin Period",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rate_item_id",
+          "type": "linked_record",
+          "label": "Rate Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rate-items",
+            "displayFieldIds": [
+              "item_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pit_name",
+          "type": "short_text",
+          "label": "Pit Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "material_class",
+          "type": "short_text",
+          "label": "Material Class",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_rate_cents",
+          "type": "number",
+          "label": "Unit Rate (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "internal_unit_cost_cents",
+          "type": "number",
+          "label": "Internal Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_qty_tenths",
+          "type": "number",
+          "label": "Docket Qty Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "survey_qty_tenths",
+          "type": "number",
+          "label": "Survey Qty Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "variance_qty_tenths",
+          "type": "number",
+          "label": "Variance Qty Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claimed_qty_tenths",
+          "type": "number",
+          "label": "Claimed Qty Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excluded_qty_tenths",
+          "type": "number",
+          "label": "Excluded Qty Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "disputed_qty_tenths",
+          "type": "number",
+          "label": "Disputed Qty Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_qty_tenths",
+          "type": "number",
+          "label": "Approved Qty Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claimed_amount_cents",
+          "type": "number",
+          "label": "Claimed Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excluded_amount_cents",
+          "type": "number",
+          "label": "Excluded Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "disputed_amount_cents",
+          "type": "number",
+          "label": "Disputed Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_amount_cents",
+          "type": "number",
+          "label": "Approved Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_cost_cents",
+          "type": "number",
+          "label": "Line Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_status",
+          "type": "short_text",
+          "label": "Line Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exclusion_reason",
+          "type": "long_text",
+          "label": "Exclusion Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispute_reason",
+          "type": "long_text",
+          "label": "Dispute Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_notes",
+          "type": "long_text",
+          "label": "Resolution Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_by",
+          "type": "short_text",
+          "label": "Resolved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supporting_docket_ids_json",
+          "type": "long_text",
+          "label": "Supporting Docket Ids Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supporting_survey_ids_json",
+          "type": "long_text",
+          "label": "Supporting Survey Ids Json",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Claim Lines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claim-lines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Claim Lines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:claim-lines",
+                "titleField": "pit_name",
+                "limit": 10,
+                "subtitleField": "material_class"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "dispute-events",
+      "title": "Dispute Events",
+      "icon": "Pickaxe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"dispute_events\" in FL-119 · Contract Mining Quantity Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Dispute Events",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-119-contract-mining-claims-app",
+          "table": "dispute_events",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_line_id": "claim_line_id",
+            "claim_id": "claim_id",
+            "origin_period_id": "origin_period_id",
+            "sequence_no": "sequence_no",
+            "event_type": "event_type",
+            "previous_disputed_tenths": "previous_disputed_tenths",
+            "new_disputed_tenths": "new_disputed_tenths",
+            "approved_delta_tenths": "approved_delta_tenths",
+            "excluded_delta_tenths": "excluded_delta_tenths",
+            "reason": "reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-119 · Contract Mining Quantity Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Dispute Events",
+          "description": "Read-only reporting view bound to SQLite table \"dispute_events\" in FL-119 · Contract Mining Quantity Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_line_id",
+          "type": "linked_record",
+          "label": "Claim Line",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claim-lines",
+            "displayFieldIds": [
+              "pit_name",
+              "material_class"
+            ]
+          }
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "origin_period_id",
+          "type": "short_text",
+          "label": "Origin Period",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sequence_no",
+          "type": "number",
+          "label": "Sequence No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "event_type",
+          "type": "short_text",
+          "label": "Event Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "previous_disputed_tenths",
+          "type": "number",
+          "label": "Previous Disputed Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "new_disputed_tenths",
+          "type": "number",
+          "label": "New Disputed Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_delta_tenths",
+          "type": "number",
+          "label": "Approved Delta Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excluded_delta_tenths",
+          "type": "number",
+          "label": "Excluded Delta Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Dispute Events",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:dispute-events",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Dispute Events",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:dispute-events",
+                "titleField": "sequence_no",
+                "limit": 10,
+                "subtitleField": "event_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "claim-payments",
+      "title": "Claim Payments",
+      "icon": "Pickaxe",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"claim_payments\" in FL-119 · Contract Mining Quantity Claims.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Claim Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-119-contract-mining-claims-app",
+          "table": "claim_payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "claim_id": "claim_id",
+            "owner_user_id": "owner_user_id",
+            "payment_type": "payment_type",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "reference": "reference",
+            "recorded_by": "recorded_by",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-119 · Contract Mining Quantity Claims application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Claim Payments",
+          "description": "Read-only reporting view bound to SQLite table \"claim_payments\" in FL-119 · Contract Mining Quantity Claims. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_id",
+          "type": "linked_record",
+          "label": "Claim",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:claims",
+            "displayFieldIds": [
+              "claim_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_type",
+          "type": "short_text",
+          "label": "Payment Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Claim Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claim-payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Claim Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:claim-payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Claim Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:claim-payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-119-contract-mining-claims-app",
+      "name": "FL-119 · Contract Mining Quantity Claims",
+      "description": "Australian contract mining and earthmoving progress claim workspace reconciling end-of-period survey figures against submitted production dockets by pit, material class, and Schedule of Rates item, keeping disputed and excluded quantities strictly out of approved subtotals until resolved, tracing every disputed line to its original period and supporting entries, with printable claim schedules, manual payment ledgers, and CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-119-contract-mining-claims-forms",
+      "name": "FL-119 · Contract Mining Quantity Claims Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-119 · Contract Mining Quantity Claims's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-119-contract-mining-claims-app",
+        "linkedSoftnAppId": "@packApp:fl-119-contract-mining-claims-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "contracts",
+          "displayName": "Contracts",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rate-items",
+          "displayName": "Rate Items",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "periods",
+          "displayName": "Periods",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "dockets",
+          "displayName": "Dockets",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "surveys",
+          "displayName": "Surveys",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "claims",
+          "displayName": "Claims",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "claim-lines",
+          "displayName": "Claim Lines",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "dispute-events",
+          "displayName": "Dispute Events",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "claim-payments",
+          "displayName": "Claim Payments",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_contracts",
+          "kind": "chart",
+          "name": "Total Contracts",
+          "spec": {
+            "formId": "@pack:contracts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_contracts",
+          "kind": "chart",
+          "name": "Contracts by Status",
+          "spec": {
+            "formId": "@pack:contracts",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_rate_items",
+          "kind": "chart",
+          "name": "Total Rate Items",
+          "spec": {
+            "formId": "@pack:rate-items",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_rate_items",
+          "kind": "chart",
+          "name": "Rate Items by Status",
+          "spec": {
+            "formId": "@pack:rate-items",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_periods",
+          "kind": "chart",
+          "name": "Total Periods",
+          "spec": {
+            "formId": "@pack:periods",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_dockets",
+          "kind": "chart",
+          "name": "Total Dockets",
+          "spec": {
+            "formId": "@pack:dockets",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Contracts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Contracts by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:contracts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Rate Items",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rate-items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Rate Items by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:rate-items",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Periods",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Dockets",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:dockets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rate-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rate-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dockets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dockets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "surveys",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "surveys",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claim-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claim-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dispute-events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dispute-events",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claim-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claim-payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "contracts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rate-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rate-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dockets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dockets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "surveys",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "surveys",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claims",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claim-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claim-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dispute-events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dispute-events",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "claim-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "claim-payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

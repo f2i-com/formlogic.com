@@ -1,0 +1,68 @@
+{
+    "id": "fl-396-boat-share-usage-owner-rotations",
+    "slug": "fl-396-boat-share-usage-owner-rotations",
+    "catalogueId": "FL-396",
+    "name": "Boat Share Usage & Owner Rotations",
+    "shortName": "Boat Share Usage & Owner Rotations",
+    "description": "Track syndicate ownership shares, seasonal weekend and peak-period allowances, voluntary two-owner swaps with zero balance drift, shared maintenance closures that block pending swap legs, and a private syndicate cost ledger. Represents ownership allowances across seasons without berth assignment, passenger ticketing, or vessel operation decisions.",
+    "icon": "Anchor",
+    "category": "Marine operations",
+    "tags": [
+        "fl-396",
+        "boat-share",
+        "marine-syndicate",
+        "owner-rotations",
+        "weekend-swaps",
+        "maintenance-closures",
+        "cost-ledger"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-396-boat-share-usage-owner-rotations.softn",
+    "softnArchiveSha256": "8882b017c028095c3be874e8bcfeaab6cd2ec7b3ee3dd1e27650c296bbe81ed7",
+    "softnPackAppId": "fl-396-boat-share-usage-owner-rotations-app",
+    "formsPackAppId": "fl-396-boat-share-usage-owner-rotations-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "vessels": 2,
+            "shares": 4,
+            "entitlements": 4,
+            "periods": 6,
+            "exchanges": 2,
+            "closures": 2,
+            "cost_entries": 4
+        }
+    },
+    "tables": [
+        "vessels",
+        "shares",
+        "entitlements",
+        "periods",
+        "closures",
+        "exchanges",
+        "cost_entries"
+    ],
+    "writableTables": [
+        "vessels"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,1789 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-325-retail-display-space-supplier-promotions",
+        "name": "Retail Display Space & Supplier Promotions (SoftN + Forms)",
+        "description": "Map paid shelf bays and end displays by week for independent grocers and specialist retailers. Assign supplier brands, block overlapping bookings, record setup photos, subtract missed days, and generate supplier-facing proof reports.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-325",
+            "retail-display",
+            "end-cap",
+            "supplier-promotions",
+            "proof-report",
+            "independent-retail"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "stores",
+            "title": "Stores",
+            "icon": "Store",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"stores\" in Retail Display Space & Supplier Promotions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stores",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-325-retail-display-space-supplier-promotions-app",
+                    "table": "stores",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "store_code": "store_code",
+                        "store_name": "store_name",
+                        "suburb_region": "suburb_region",
+                        "store_format": "store_format",
+                        "manager_name": "manager_name",
+                        "contact_email": "contact_email",
+                        "store_url": "store_url",
+                        "notes": "notes",
+                        "store_ref": "store_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stores",
+                    "description": "Synced live to SQLite table \"stores\" in Retail Display Space & Supplier Promotions. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "store_code",
+                    "type": "short_text",
+                    "label": "Store Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "store_name",
+                    "type": "short_text",
+                    "label": "Store Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_region",
+                    "type": "short_text",
+                    "label": "Suburb Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "store_format",
+                    "type": "short_text",
+                    "label": "Store Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_name",
+                    "type": "short_text",
+                    "label": "Manager Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "store_url",
+                    "type": "url",
+                    "label": "Store URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "store_ref",
+                    "type": "short_text",
+                    "label": "Store Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stores",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stores",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stores",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stores",
+                                "titleField": "store_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bays",
+            "title": "Bays",
+            "icon": "Store",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bays\" in Retail Display Space & Supplier Promotions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bays",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-325-retail-display-space-supplier-promotions-app",
+                    "table": "bays",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "bay_code": "bay_code",
+                        "store_id": "store_id",
+                        "bay_name": "bay_name",
+                        "fixture_type": "fixture_type",
+                        "aisle_location": "aisle_location",
+                        "weekly_rate_cents": "weekly_rate_cents",
+                        "shelf_levels": "shelf_levels",
+                        "active_bookings_count": "active_bookings_count",
+                        "total_promised_days": "total_promised_days",
+                        "total_delivered_days": "total_delivered_days",
+                        "status": "status",
+                        "notes": "notes",
+                        "planogram_ref": "planogram_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Retail Display Space & Supplier Promotions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bays",
+                    "description": "Read-only reporting view bound to SQLite table \"bays\" in Retail Display Space & Supplier Promotions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_code",
+                    "type": "short_text",
+                    "label": "Bay Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "store_id",
+                    "type": "linked_record",
+                    "label": "Store",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stores",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bay_name",
+                    "type": "short_text",
+                    "label": "Bay Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fixture_type",
+                    "type": "short_text",
+                    "label": "Fixture Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aisle_location",
+                    "type": "short_text",
+                    "label": "Aisle Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weekly_rate_cents",
+                    "type": "number",
+                    "label": "Weekly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_levels",
+                    "type": "number",
+                    "label": "Shelf Levels",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_bookings_count",
+                    "type": "number",
+                    "label": "Active Bookings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_promised_days",
+                    "type": "number",
+                    "label": "Total Promised Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_delivered_days",
+                    "type": "number",
+                    "label": "Total Delivered Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planogram_ref",
+                    "type": "short_text",
+                    "label": "Planogram Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bays by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bays",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "promotions",
+            "title": "Promotions",
+            "icon": "Store",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"promotions\" in Retail Display Space & Supplier Promotions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Promotions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-325-retail-display-space-supplier-promotions-app",
+                    "table": "promotions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "promotion_code": "promotion_code",
+                        "brand_name": "brand_name",
+                        "supplier_name": "supplier_name",
+                        "campaign_title": "campaign_title",
+                        "supplier_contact": "supplier_contact",
+                        "supplier_email": "supplier_email",
+                        "supplier_user_id": "supplier_user_id",
+                        "campaign_start_date": "campaign_start_date",
+                        "campaign_end_date": "campaign_end_date",
+                        "agreed_budget_cents": "agreed_budget_cents",
+                        "bookings_count": "bookings_count",
+                        "promised_days_total": "promised_days_total",
+                        "missed_days_total": "missed_days_total",
+                        "delivered_days_total": "delivered_days_total",
+                        "delivered_fee_cents": "delivered_fee_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "co_op_po_ref": "co_op_po_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Retail Display Space & Supplier Promotions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Promotions",
+                    "description": "Read-only reporting view bound to SQLite table \"promotions\" in Retail Display Space & Supplier Promotions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "promotion_code",
+                    "type": "short_text",
+                    "label": "Promotion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand_name",
+                    "type": "short_text",
+                    "label": "Brand Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_title",
+                    "type": "short_text",
+                    "label": "Campaign Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_contact",
+                    "type": "short_text",
+                    "label": "Supplier Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_email",
+                    "type": "email",
+                    "label": "Supplier Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_user_id",
+                    "type": "short_text",
+                    "label": "Supplier User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_start_date",
+                    "type": "date",
+                    "label": "Campaign Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_end_date",
+                    "type": "date",
+                    "label": "Campaign End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_budget_cents",
+                    "type": "number",
+                    "label": "Agreed Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bookings_count",
+                    "type": "number",
+                    "label": "Bookings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_days_total",
+                    "type": "number",
+                    "label": "Promised Days Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_days_total",
+                    "type": "number",
+                    "label": "Missed Days Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_days_total",
+                    "type": "number",
+                    "label": "Delivered Days Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_fee_cents",
+                    "type": "number",
+                    "label": "Delivered Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "co_op_po_ref",
+                    "type": "short_text",
+                    "label": "Co Op PO Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Promotions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:promotions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Promotions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:promotions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Promotions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:promotions",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bookings",
+            "title": "Bookings",
+            "icon": "Store",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in Retail Display Space & Supplier Promotions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-325-retail-display-space-supplier-promotions-app",
+                    "table": "bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "booking_code": "booking_code",
+                        "bay_id": "bay_id",
+                        "promotion_id": "promotion_id",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "promised_days": "promised_days",
+                        "missed_days": "missed_days",
+                        "delivered_days": "delivered_days",
+                        "agreed_fee_cents": "agreed_fee_cents",
+                        "pro_rata_deduction_cents": "pro_rata_deduction_cents",
+                        "delivered_fee_cents": "delivered_fee_cents",
+                        "evidence_count": "evidence_count",
+                        "setup_verified": "setup_verified",
+                        "status": "status",
+                        "reconciled_at": "reconciled_at",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "install_brief_ref": "install_brief_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Retail Display Space & Supplier Promotions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in Retail Display Space & Supplier Promotions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_id",
+                    "type": "linked_record",
+                    "label": "Bay",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "promotion_id",
+                    "type": "linked_record",
+                    "label": "Promotion",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:promotions",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_days",
+                    "type": "number",
+                    "label": "Promised Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_days",
+                    "type": "number",
+                    "label": "Missed Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_days",
+                    "type": "number",
+                    "label": "Delivered Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_fee_cents",
+                    "type": "number",
+                    "label": "Agreed Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pro_rata_deduction_cents",
+                    "type": "number",
+                    "label": "Pro Rata Deduction (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_fee_cents",
+                    "type": "number",
+                    "label": "Delivered Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_count",
+                    "type": "number",
+                    "label": "Evidence Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "setup_verified",
+                    "type": "number",
+                    "label": "Setup Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciled_at",
+                    "type": "short_text",
+                    "label": "Reconciled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "install_brief_ref",
+                    "type": "short_text",
+                    "label": "Install Brief Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bookings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "evidence",
+            "title": "Evidence",
+            "icon": "Store",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in Retail Display Space & Supplier Promotions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Evidence",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-325-retail-display-space-supplier-promotions-app",
+                    "table": "evidence",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "evidence_code": "evidence_code",
+                        "booking_id": "booking_id",
+                        "evidence_type": "evidence_type",
+                        "captured_date": "captured_date",
+                        "captured_time": "captured_time",
+                        "captured_by": "captured_by",
+                        "photo_url": "photo_url",
+                        "photo_caption": "photo_caption",
+                        "ticket_compliance": "ticket_compliance",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "photo_file_ref": "photo_file_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Retail Display Space & Supplier Promotions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Evidence",
+                    "description": "Read-only reporting view bound to SQLite table \"evidence\" in Retail Display Space & Supplier Promotions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_code",
+                    "type": "long_text",
+                    "label": "Evidence Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "evidence_type",
+                    "type": "long_text",
+                    "label": "Evidence Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "captured_date",
+                    "type": "date",
+                    "label": "Captured Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "captured_time",
+                    "type": "time",
+                    "label": "Captured Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "captured_by",
+                    "type": "short_text",
+                    "label": "Captured By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_caption",
+                    "type": "short_text",
+                    "label": "Photo Caption",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_compliance",
+                    "type": "short_text",
+                    "label": "Ticket Compliance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_file_ref",
+                    "type": "short_text",
+                    "label": "Photo File Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Evidence",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Evidence by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Evidence",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:evidence",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "missed-days",
+            "title": "Missed Days",
+            "icon": "Store",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"missed_days\" in Retail Display Space & Supplier Promotions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Missed Days",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-325-retail-display-space-supplier-promotions-app",
+                    "table": "missed_days",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "missed_code": "missed_code",
+                        "booking_id": "booking_id",
+                        "reason_category": "reason_category",
+                        "missed_start_date": "missed_start_date",
+                        "missed_end_date": "missed_end_date",
+                        "days_count": "days_count",
+                        "reason_detail": "reason_detail",
+                        "reported_by": "reported_by",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "credit_memo_ref": "credit_memo_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Retail Display Space & Supplier Promotions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Missed Days",
+                    "description": "Read-only reporting view bound to SQLite table \"missed_days\" in Retail Display Space & Supplier Promotions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_code",
+                    "type": "short_text",
+                    "label": "Missed Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reason_category",
+                    "type": "long_text",
+                    "label": "Reason Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_start_date",
+                    "type": "date",
+                    "label": "Missed Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_end_date",
+                    "type": "date",
+                    "label": "Missed End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "days_count",
+                    "type": "number",
+                    "label": "Days Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_detail",
+                    "type": "long_text",
+                    "label": "Reason Detail",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_by",
+                    "type": "short_text",
+                    "label": "Reported By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_memo_ref",
+                    "type": "short_text",
+                    "label": "Credit Memo Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Missed Days",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:missed-days",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Missed Days by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:missed-days",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Missed Days",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:missed-days",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-325-retail-display-space-supplier-promotions-app",
+            "name": "Retail Display Space & Supplier Promotions",
+            "description": "Map paid shelf bays and end displays by week for independent grocers and specialist retailers. Assign supplier brands, block overlapping bookings, record setup photos, subtract missed days, and generate supplier-facing proof reports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-325-retail-display-space-supplier-promotions-forms",
+            "name": "Retail Display Space & Supplier Promotions Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Retail Display Space & Supplier Promotions's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-325-retail-display-space-supplier-promotions-app",
+                "linkedSoftnAppId": "@packApp:fl-325-retail-display-space-supplier-promotions-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "stores",
+                    "displayName": "Stores",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bays",
+                    "displayName": "Bays",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "promotions",
+                    "displayName": "Promotions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bookings",
+                    "displayName": "Bookings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "evidence",
+                    "displayName": "Evidence",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "missed-days",
+                    "displayName": "Missed Days",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_stores",
+                    "kind": "chart",
+                    "name": "Total Stores",
+                    "spec": {
+                        "formId": "@pack:stores",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_bays",
+                    "kind": "chart",
+                    "name": "Total Bays",
+                    "spec": {
+                        "formId": "@pack:bays",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_bays",
+                    "kind": "chart",
+                    "name": "Bays by Status",
+                    "spec": {
+                        "formId": "@pack:bays",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_promotions",
+                    "kind": "chart",
+                    "name": "Total Promotions",
+                    "spec": {
+                        "formId": "@pack:promotions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_bookings",
+                    "kind": "chart",
+                    "name": "Total Bookings",
+                    "spec": {
+                        "formId": "@pack:bookings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Stores",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stores",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Bays",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Bays by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Promotions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:promotions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "promotions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "promotions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "missed-days",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "missed-days",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "promotions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "promotions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "missed-days",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "missed-days",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "fl-247-customer-warranty-returns",
+  "slug": "fl-247-customer-warranty-returns",
+  "catalogueId": "FL-247",
+  "name": "Customer Warranty & Return Authorisations",
+  "shortName": "Customer Warranty & Return Authorisations",
+  "description": "Line-level customer warranty claims and return authorisations (RMA), technical bench inspections, remedy decisions, replacement/repair/collection shipment tracking, and customer status instructions.",
+  "icon": "RotateCcw",
+  "category": "Small business & customer service",
+  "tags": [
+    "rma",
+    "product returns",
+    "warranty",
+    "return authorisation",
+    "replacements",
+    "repairs",
+    "inspections"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-247-customer-warranty-returns.softn",
+  "softnArchiveSha256": "fac76a68b12d2742b9632ccbd855fcbce48fe8bca84b602828db01b04962372a",
+  "softnPackAppId": "fl-247-customer-warranty-returns-app",
+  "formsPackAppId": "fl-247-customer-warranty-returns-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "orders",
+    "items",
+    "requests",
+    "inspections",
+    "decisions",
+    "shipments"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fl-072-custom-cake-orders",
+  "slug": "fl-072-custom-cake-orders",
+  "catalogueId": "FL-072",
+  "name": "Custom Cake Orders & Design Approval",
+  "shortName": "Custom Cake Orders & Design Approval",
+  "description": "Australian custom cake studio and wedding cake order register featuring an interactive SVG multi-tier designer, immutable design revision approval workflow where any new revision invalidates prior production approval, production calendar & bench tasks, printable decorator bench cards, and manual deposit/balance tracking.",
+  "icon": "Cake",
+  "category": "Food production & hospitality",
+  "tags": [
+    "wedding cakes",
+    "cake decorating"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-072-custom-cake-orders.softn",
+  "softnArchiveSha256": "145723f72c434ae88d5baac3f97ea4d297bbc0aab24c6ea2bfc7aaa7abf06f5b",
+  "softnPackAppId": "fl-072-custom-cake-orders-app",
+  "formsPackAppId": "fl-072-custom-cake-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "flavours",
+    "orders",
+    "tiers",
+    "designs",
+    "revisions",
+    "approvals",
+    "tasks",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

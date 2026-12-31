@@ -1,0 +1,38 @@
+{
+  "id": "fl-250-job-profitability-review",
+  "slug": "fl-250-job-profitability-review",
+  "catalogueId": "FL-250",
+  "name": "Small Business Job Profitability Review",
+  "shortName": "Small Business Job Profitability Review",
+  "description": "Compare accepted estimates against recorded labour, materials, subcontractors, and customer-accepted extras with variance reviews and actual-quantity estimate reuse.",
+  "icon": "TrendingUp",
+  "category": "Small business & customer service",
+  "tags": [
+    "project margin",
+    "cost overrun",
+    "job profitability"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-250-job-profitability-review.softn",
+  "softnArchiveSha256": "81471c001af7537e1cff705897ebdc94965b5901bbc7e1fe4f7edffa492a8a4b",
+  "softnPackAppId": "fl-250-job-profitability-review-app",
+  "formsPackAppId": "fl-250-job-profitability-review-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "jobs",
+    "estimates",
+    "cost_lines",
+    "time_entries",
+    "extras",
+    "reviews"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

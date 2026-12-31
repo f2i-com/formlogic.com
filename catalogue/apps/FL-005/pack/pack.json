@@ -1,0 +1,38 @@
+{
+  "id": "fl-005-trailer-hire",
+  "slug": "fl-005-trailer-hire",
+  "catalogueId": "FL-005",
+  "name": "Trailer Hire & Depot Returns",
+  "shortName": "Trailer Hire & Depot Returns",
+  "description": "Multi-depot Australian trailer hire and one-way depot return management with server-calculated duration and one-way quotes, depot timeline, daily expected arrivals, away-from-home repositioning transfers, pre-hire and return safety checklists, separate damage and late fees, manual counter payments, printable hire agreements, and CSV exports.",
+  "icon": "Truck",
+  "category": "Equipment hire & lending",
+  "tags": [
+    "trailer rental",
+    "one-way hire"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-005-trailer-hire.softn",
+  "softnArchiveSha256": "39b735d063fab0ba7d758a73167dfde97d9ba03eca5f73d228150049f7cbd004",
+  "softnPackAppId": "fl-005-trailer-hire-app",
+  "formsPackAppId": "fl-005-trailer-hire-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "depots",
+    "trailers",
+    "hires",
+    "returns",
+    "transfers",
+    "charges",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

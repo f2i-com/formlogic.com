@@ -1,0 +1,42 @@
+{
+  "id": "fl-132-pet-grooming-styles",
+  "slug": "fl-132-pet-grooming-styles",
+  "catalogueId": "FL-132",
+  "name": "Pet Grooming Styles & Repeat Bookings",
+  "shortName": "Pet Grooming Styles & Repeat Bookings",
+  "description": "Groomers retain coat notes, style photographs and time taken at the last groom. Owners choose a previous style or request a change. The booking diary reserves washing and grooming time separately, then suggests a return window for the next appointment.",
+  "icon": "Scissors",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "dog wash",
+    "grooming salon",
+    "pet grooming",
+    "repeat bookings"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-132-pet-grooming-styles.softn",
+  "softnArchiveSha256": "f921b7e059ff8013dc06edfdfa67b9a7b43924c7981e2e34b5ad7720df6d1d73",
+  "softnPackAppId": "fl-132-pet-grooming-styles-app",
+  "formsPackAppId": "fl-132-pet-grooming-styles-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "stations",
+    "clients",
+    "pets",
+    "styles",
+    "appointments",
+    "visits",
+    "photos",
+    "repeat_series",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

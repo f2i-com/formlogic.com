@@ -1,0 +1,61 @@
+{
+    "id": "fl-417-product-bundle-stock-availability",
+    "slug": "fl-417-product-bundle-stock-availability",
+    "catalogueId": "FL-417",
+    "name": "Product Bundle Stock Availability",
+    "shortName": "Product Bundle Stock Availability",
+    "description": "Calculate buildable product bundles from shared component stock, account for loose-unit and kit reservations across storefronts without double-booking, and pinpoint which component blocks the next sale.",
+    "icon": "PackageCheck",
+    "category": "Online stores and catalogue teams",
+    "tags": [
+        "fl-417"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-417-product-bundle-stock-availability.softn",
+    "softnArchiveSha256": "c41871cebe920fcfdfc9d9593a4742cec0d6cc1a17c4ceeddedf56f868ca393f",
+    "softnPackAppId": "fl-417-product-bundle-stock-availability-app",
+    "formsPackAppId": "fl-417-product-bundle-stock-availability-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney"
+        },
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "components": 4,
+            "bundles": 2,
+            "bundle_items": 6,
+            "stock_snapshots": 4,
+            "stock_reservations": 1,
+            "availability_records": 1
+        }
+    },
+    "tables": [
+        "components",
+        "bundles",
+        "bundle_items",
+        "stock_snapshots",
+        "stock_reservations",
+        "availability_records"
+    ],
+    "writableTables": [
+        "components"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fl-076-market-stall-sales",
+  "slug": "fl-076-market-stall-sales",
+  "catalogueId": "FL-076",
+  "name": "Market Stall Sales & Unsold Stock",
+  "shortName": "Market Stall Sales & Unsold Stock",
+  "description": "Farmers market and artisan stall workspace for stock load-out, large-button quick till sales, pack-down reconciliation separating returned-to-store inventory from spoilage wastage, cash/EFTPOS banking reconciliation, owner P&L analysis, and suggested packing lists.",
+  "icon": "ShoppingBag",
+  "category": "Food production & hospitality",
+  "tags": [
+    "farmers market",
+    "market vendor"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-076-market-stall-sales.softn",
+  "softnArchiveSha256": "3119ff13bc00f857d6d7d8db5911532f6f7b6e355c1965d8814454a3b8675d77",
+  "softnPackAppId": "fl-076-market-stall-sales-app",
+  "formsPackAppId": "fl-076-market-stall-sales-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "venues",
+    "products",
+    "markets",
+    "loads",
+    "sales",
+    "returns",
+    "costs",
+    "settlements"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

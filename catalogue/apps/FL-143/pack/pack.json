@@ -1,0 +1,41 @@
+{
+  "id": "fl-143-dental-lab-case-tracking",
+  "slug": "fl-143-dental-lab-case-tracking",
+  "catalogueId": "FL-143",
+  "name": "Dental Laboratory Case & Courier Tracking",
+  "shortName": "Dental Laboratory Case & Courier Tracking",
+  "description": "Dental laboratories receive coded case references from practices, record requested work and assign bench stages. Staff track incoming impressions or files, dispatch dates and remakes. A practice portal shows progress for its own orders without displaying other practices’ work.",
+  "icon": "Package",
+  "category": "Health & support service administration",
+  "tags": [
+    "dental lab",
+    "prosthetics orders",
+    "case tracking",
+    "courier manifest"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-143-dental-lab-case-tracking.softn",
+  "softnArchiveSha256": "2fdc821f07718481339c4a3df5e94136ab6ed65f69da5d7d560ee29fe71c9ebd",
+  "softnPackAppId": "fl-143-dental-lab-case-tracking-app",
+  "formsPackAppId": "fl-143-dental-lab-case-tracking-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "stages",
+    "practices",
+    "cases",
+    "inputs",
+    "dispatches",
+    "remakes",
+    "courier_rounds",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

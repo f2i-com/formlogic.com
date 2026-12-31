@@ -1,0 +1,56 @@
+{
+    "id": "fl-284-knife-tool-sharpening-exchange-runs",
+    "slug": "fl-284-knife-tool-sharpening-exchange-runs",
+    "catalogueId": "FL-284",
+    "name": "Knife & Tool Sharpening Exchange Runs",
+    "shortName": "Knife & Tool Sharpening Exchange Runs",
+    "description": "Manage customer knife and tool sets, issue sharp loan substitutes during collection runs, reconcile workshop sharpening batches, and print dual-custody swap receipts showing originals pending and loan stock still out.",
+    "icon": "Layers",
+    "category": "Field Services & Trades",
+    "tags": [
+        "fl-284"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-284-knife-tool-sharpening-exchange-runs.softn",
+    "softnArchiveSha256": "9629897602e83be5e97764a01ccd9e6123c6728f55ff69c92f0667cfcdd3bb83",
+    "softnPackAppId": "fl-284-knife-tool-sharpening-exchange-runs-app",
+    "formsPackAppId": "fl-284-knife-tool-sharpening-exchange-runs-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "customer_sets": 3,
+            "tools": 14,
+            "substitutes": 14,
+            "runs": 2,
+            "jobs": 3,
+            "exchanges": 37
+        }
+    },
+    "tables": [
+        "customer_sets",
+        "tools",
+        "substitutes",
+        "runs",
+        "jobs",
+        "exchanges"
+    ],
+    "writableTables": [
+        "customer_sets"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

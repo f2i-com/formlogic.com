@@ -1,0 +1,62 @@
+{
+    "id": "fl-339-software-feature-retirement-customer-migration",
+    "slug": "fl-339-software-feature-retirement-customer-migration",
+    "catalogueId": "FL-339",
+    "name": "Feature Retirement & Migration",
+    "shortName": "Feature Retirement & Migration",
+    "description": "Identify customer accounts still using an outgoing API or feature, assign a replacement, record acknowledgements, verify post-claim usage imports, and track retirement readiness.",
+    "icon": "GitPullRequestDraft",
+    "category": "SaaS teams replacing an API or older product feature",
+    "tags": [
+        "fl-339",
+        "feature-retirement",
+        "customer-migration",
+        "deprecation",
+        "saas"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-339-software-feature-retirement-customer-migration.softn",
+    "softnArchiveSha256": "95d7760d43dc36371c5069dcef6540bb8c0062e7f1e9c0d157073889bcdf2ddb",
+    "softnPackAppId": "fl-339-software-feature-retirement-customer-migration-app",
+    "formsPackAppId": "fl-339-software-feature-retirement-customer-migration-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "accounts": 20,
+            "replacements": 2,
+            "features": 2,
+            "account_migrations": 22,
+            "usage_samples": 33,
+            "milestones": 4,
+            "exceptions": 2
+        }
+    },
+    "tables": [
+        "accounts",
+        "replacements",
+        "features",
+        "account_migrations",
+        "usage_samples",
+        "milestones",
+        "exceptions"
+    ],
+    "writableTables": [
+        "accounts"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

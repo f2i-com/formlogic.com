@@ -1,0 +1,64 @@
+{
+    "id": "fl-277-stone-slab-layout-remnant-inventory",
+    "slug": "fl-277-stone-slab-layout-remnant-inventory",
+    "catalogueId": "FL-277",
+    "name": "Stone Slab Layout & Remnant Inventory",
+    "shortName": "Stone Slab Layout & Remnant Inventory",
+    "description": "Map numbered stone slabs on a scaled millimetre grid, mark defect exclusion zones, validate rectangular cuts against exact saw kerf gaps and exclusions, and reserve reusable offcut remnants by actual shape for future quotes.",
+    "icon": "LayoutGrid",
+    "category": "Workshops and production",
+    "tags": [
+        "fl-277",
+        "stone-slabs",
+        "benchtop-fabrication",
+        "cut-layout",
+        "remnant-inventory"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-277-stone-slab-layout-remnant-inventory.softn",
+    "softnArchiveSha256": "0c64b767625035c33b66b2cf2d251179b32dbebc47de5800ad8c6cd7957788aa",
+    "softnPackAppId": "fl-277-stone-slab-layout-remnant-inventory-app",
+    "formsPackAppId": "fl-277-stone-slab-layout-remnant-inventory-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "slabs": 3,
+            "gap_rules": 2,
+            "defect_zones": 4,
+            "cut_rectangles": 4,
+            "remnants": 2,
+            "remnant_reservations": 1
+        }
+    },
+    "tables": [
+        "gap_rules",
+        "slabs",
+        "defect_zones",
+        "cut_rectangles",
+        "remnants",
+        "remnant_reservations"
+    ],
+    "writableTables": [
+        "slabs"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,67 @@
+{
+    "id": "fl-369-textbook-class-set-distribution",
+    "slug": "fl-369-textbook-class-set-distribution",
+    "catalogueId": "FL-369",
+    "name": "Textbook Class Set Distribution",
+    "shortName": "Textbook Class Set Distribution",
+    "description": "Build edition-specific school textbook class sets, track barcoded physical copies and condition grades, flag exact usable stock and edition shortages, link barcodes to private borrower references for term issue and homeroom return collection, track manual lost/damaged replacement fees, and publish immutable end-of-term reconciliation packs without exposing learner names.",
+    "icon": "BookOpen",
+    "category": "Education and training administration",
+    "tags": [
+        "fl-369",
+        "textbook-class-sets",
+        "school-library",
+        "edition-tracking",
+        "homeroom-returns",
+        "education-and-training-administration"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-369-textbook-class-set-distribution.softn",
+    "softnArchiveSha256": "715454a92953c3d9e789ff899ddc5cb255f9d793d58d6b79c62920cc55a30a91",
+    "softnPackAppId": "fl-369-textbook-class-set-distribution-app",
+    "formsPackAppId": "fl-369-textbook-class-set-distribution-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "textbook_titles": 2,
+            "textbook_editions": 3,
+            "book_copies": 34,
+            "school_classes": 2,
+            "copy_issues": 5,
+            "condition_logs": 5,
+            "return_packs": 1
+        }
+    },
+    "tables": [
+        "textbook_titles",
+        "textbook_editions",
+        "book_copies",
+        "school_classes",
+        "copy_issues",
+        "condition_logs",
+        "return_packs"
+    ],
+    "writableTables": [
+        "textbook_titles"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

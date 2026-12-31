@@ -1,0 +1,2078 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-286-image-licensing-usage-expiry",
+        "name": "Image Licensing & Usage Expiry (SoftN + Forms)",
+        "description": "Record permitted channels, territories, and usage date windows per asset version. Highlight campaign placements not covered by recorded permissions, keep unknown terms visible for human review, and draft renewal tasks.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-286",
+            "image-licensing",
+            "usage-rights",
+            "creative-ops",
+            "campaigns",
+            "expiry"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "channels",
+            "title": "Channels",
+            "icon": "Image",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"channels\" in Image Licensing & Usage Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Channels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-286-image-licensing-usage-expiry-app",
+                    "table": "channels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "channel_code": "channel_code",
+                        "name": "name",
+                        "channel_group": "channel_group",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Image Licensing & Usage Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Channels",
+                    "description": "Read-only reporting view bound to SQLite table \"channels\" in Image Licensing & Usage Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_code",
+                    "type": "short_text",
+                    "label": "Channel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_group",
+                    "type": "short_text",
+                    "label": "Channel Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Channels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Channels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Channels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:channels",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "territories",
+            "title": "Territories",
+            "icon": "Image",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"territories\" in Image Licensing & Usage Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Territories",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-286-image-licensing-usage-expiry-app",
+                    "table": "territories",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "territory_code": "territory_code",
+                        "name": "name",
+                        "region_group": "region_group",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Image Licensing & Usage Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Territories",
+                    "description": "Read-only reporting view bound to SQLite table \"territories\" in Image Licensing & Usage Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "territory_code",
+                    "type": "short_text",
+                    "label": "Territory Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region_group",
+                    "type": "short_text",
+                    "label": "Region Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Territories",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:territories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Territories by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:territories",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Territories",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:territories",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assets",
+            "title": "Assets",
+            "icon": "Image",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"assets\" in Image Licensing & Usage Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assets",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-286-image-licensing-usage-expiry-app",
+                    "table": "assets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "asset_code": "asset_code",
+                        "title": "title",
+                        "shoot_ref": "shoot_ref",
+                        "client_brand": "client_brand",
+                        "creator_name": "creator_name",
+                        "rights_holder": "rights_holder",
+                        "preview_url": "preview_url",
+                        "notes": "notes",
+                        "agency_credit": "agency_credit"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assets",
+                    "description": "Synced live to SQLite table \"assets\" in Image Licensing & Usage Expiry. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_code",
+                    "type": "short_text",
+                    "label": "Asset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shoot_ref",
+                    "type": "short_text",
+                    "label": "Shoot Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_brand",
+                    "type": "short_text",
+                    "label": "Client Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "creator_name",
+                    "type": "short_text",
+                    "label": "Creator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rights_holder",
+                    "type": "short_text",
+                    "label": "Rights Holder",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preview_url",
+                    "type": "url",
+                    "label": "Preview URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agency_credit",
+                    "type": "short_text",
+                    "label": "Agency Credit",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assets",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "editions",
+            "title": "Editions",
+            "icon": "Image",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"editions\" in Image Licensing & Usage Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Editions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-286-image-licensing-usage-expiry-app",
+                    "table": "editions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "asset_id": "asset_id",
+                        "edition_code": "edition_code",
+                        "version_label": "version_label",
+                        "format_spec": "format_spec",
+                        "aspect_ratio": "aspect_ratio",
+                        "delivery_ref": "delivery_ref",
+                        "delivered_date": "delivered_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "colour_profile": "colour_profile"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Image Licensing & Usage Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Editions",
+                    "description": "Read-only reporting view bound to SQLite table \"editions\" in Image Licensing & Usage Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_code",
+                    "type": "short_text",
+                    "label": "Edition Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "version_label",
+                    "type": "short_text",
+                    "label": "Version Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "format_spec",
+                    "type": "short_text",
+                    "label": "Format Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aspect_ratio",
+                    "type": "short_text",
+                    "label": "Aspect Ratio",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_ref",
+                    "type": "short_text",
+                    "label": "Delivery Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_date",
+                    "type": "date",
+                    "label": "Delivered Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_profile",
+                    "type": "short_text",
+                    "label": "Colour Profile",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Editions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:editions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Editions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:editions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Editions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:editions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "permissions",
+            "title": "Permissions",
+            "icon": "Image",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"permissions\" in Image Licensing & Usage Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Permissions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-286-image-licensing-usage-expiry-app",
+                    "table": "permissions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "asset_id": "asset_id",
+                        "edition_id": "edition_id",
+                        "channel_id": "channel_id",
+                        "territory_id": "territory_id",
+                        "permission_ref": "permission_ref",
+                        "licensor_name": "licensor_name",
+                        "agreement_ref": "agreement_ref",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "exclusivity": "exclusivity",
+                        "fee_cents": "fee_cents",
+                        "renewal_notice_days": "renewal_notice_days",
+                        "status": "status",
+                        "status_reason": "status_reason",
+                        "notes": "notes",
+                        "contract_url": "contract_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Image Licensing & Usage Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Permissions",
+                    "description": "Read-only reporting view bound to SQLite table \"permissions\" in Image Licensing & Usage Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:editions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "territory_id",
+                    "type": "linked_record",
+                    "label": "Territory",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:territories",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "permission_ref",
+                    "type": "short_text",
+                    "label": "Permission Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "licensor_name",
+                    "type": "short_text",
+                    "label": "Licensor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_ref",
+                    "type": "short_text",
+                    "label": "Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclusivity",
+                    "type": "short_text",
+                    "label": "Exclusivity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_cents",
+                    "type": "number",
+                    "label": "Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "renewal_notice_days",
+                    "type": "number",
+                    "label": "Renewal Notice Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status_reason",
+                    "type": "long_text",
+                    "label": "Status Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_url",
+                    "type": "url",
+                    "label": "Contract URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Permissions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:permissions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Permissions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:permissions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Permissions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:permissions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "placements",
+            "title": "Placements",
+            "icon": "Image",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"placements\" in Image Licensing & Usage Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Placements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-286-image-licensing-usage-expiry-app",
+                    "table": "placements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "asset_id": "asset_id",
+                        "edition_id": "edition_id",
+                        "channel_id": "channel_id",
+                        "territory_id": "territory_id",
+                        "placement_ref": "placement_ref",
+                        "campaign_name": "campaign_name",
+                        "client_brand": "client_brand",
+                        "planned_start_date": "planned_start_date",
+                        "planned_end_date": "planned_end_date",
+                        "placement_url": "placement_url",
+                        "media_spend_cents": "media_spend_cents",
+                        "coverage_status": "coverage_status",
+                        "matched_permission_id": "matched_permission_id",
+                        "gap_summary": "gap_summary",
+                        "gap_reasons_json": "gap_reasons_json",
+                        "has_unknowns": "has_unknowns",
+                        "human_review_status": "human_review_status",
+                        "human_reviewed_by": "human_reviewed_by",
+                        "human_reviewed_at": "human_reviewed_at",
+                        "human_review_note": "human_review_note",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "campaign_owner": "campaign_owner",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Image Licensing & Usage Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Placements",
+                    "description": "Read-only reporting view bound to SQLite table \"placements\" in Image Licensing & Usage Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:editions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "territory_id",
+                    "type": "linked_record",
+                    "label": "Territory",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:territories",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "placement_ref",
+                    "type": "short_text",
+                    "label": "Placement Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_name",
+                    "type": "short_text",
+                    "label": "Campaign Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_brand",
+                    "type": "short_text",
+                    "label": "Client Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_start_date",
+                    "type": "date",
+                    "label": "Planned Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_end_date",
+                    "type": "date",
+                    "label": "Planned End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_url",
+                    "type": "url",
+                    "label": "Placement URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "media_spend_cents",
+                    "type": "number",
+                    "label": "Media Spend (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_status",
+                    "type": "short_text",
+                    "label": "Coverage Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_permission_id",
+                    "type": "number",
+                    "label": "Matched Permission",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gap_summary",
+                    "type": "long_text",
+                    "label": "Gap Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gap_reasons_json",
+                    "type": "long_text",
+                    "label": "Gap Reasons Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_unknowns",
+                    "type": "number",
+                    "label": "Has Unknowns",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "human_review_status",
+                    "type": "short_text",
+                    "label": "Human Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "human_reviewed_by",
+                    "type": "short_text",
+                    "label": "Human Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "human_reviewed_at",
+                    "type": "short_text",
+                    "label": "Human Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "human_review_note",
+                    "type": "short_text",
+                    "label": "Human Review Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_owner",
+                    "type": "short_text",
+                    "label": "Campaign Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Placements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:placements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "renewal-tasks",
+            "title": "Renewal Tasks",
+            "icon": "Image",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"renewal_tasks\" in Image Licensing & Usage Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Renewal Tasks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-286-image-licensing-usage-expiry-app",
+                    "table": "renewal_tasks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "asset_id": "asset_id",
+                        "edition_id": "edition_id",
+                        "placement_id": "placement_id",
+                        "permission_id": "permission_id",
+                        "requested_channel_id": "requested_channel_id",
+                        "requested_territory_id": "requested_territory_id",
+                        "task_ref": "task_ref",
+                        "requested_start_date": "requested_start_date",
+                        "requested_end_date": "requested_end_date",
+                        "licensor_contact": "licensor_contact",
+                        "estimated_fee_cents": "estimated_fee_cents",
+                        "draft_request_note": "draft_request_note",
+                        "assigned_to": "assigned_to",
+                        "status": "status",
+                        "completed_permission_id": "completed_permission_id",
+                        "completed_at": "completed_at",
+                        "completed_by": "completed_by",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "priority": "priority"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Image Licensing & Usage Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Renewal Tasks",
+                    "description": "Read-only reporting view bound to SQLite table \"renewal_tasks\" in Image Licensing & Usage Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:editions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "permission_id",
+                    "type": "linked_record",
+                    "label": "Permission",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:permissions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requested_channel_id",
+                    "type": "number",
+                    "label": "Requested Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_territory_id",
+                    "type": "number",
+                    "label": "Requested Territory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "task_ref",
+                    "type": "short_text",
+                    "label": "Task Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_start_date",
+                    "type": "date",
+                    "label": "Requested Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_end_date",
+                    "type": "date",
+                    "label": "Requested End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "licensor_contact",
+                    "type": "short_text",
+                    "label": "Licensor Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_fee_cents",
+                    "type": "number",
+                    "label": "Estimated Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "draft_request_note",
+                    "type": "short_text",
+                    "label": "Draft Request Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_to",
+                    "type": "short_text",
+                    "label": "Assigned To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_permission_id",
+                    "type": "number",
+                    "label": "Completed Permission",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Renewal Tasks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:renewal-tasks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Renewal Tasks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:renewal-tasks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Renewal Tasks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:renewal-tasks",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-286-image-licensing-usage-expiry-app",
+            "name": "Image Licensing & Usage Expiry",
+            "description": "Record permitted channels, territories, and usage date windows per asset version. Highlight campaign placements not covered by recorded permissions, keep unknown terms visible for human review, and draft renewal tasks.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-286-image-licensing-usage-expiry-forms",
+            "name": "Image Licensing & Usage Expiry Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Image Licensing & Usage Expiry's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-286-image-licensing-usage-expiry-app",
+                "linkedSoftnAppId": "@packApp:fl-286-image-licensing-usage-expiry-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "channels",
+                    "displayName": "Channels",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "territories",
+                    "displayName": "Territories",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assets",
+                    "displayName": "Assets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "editions",
+                    "displayName": "Editions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "permissions",
+                    "displayName": "Permissions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "placements",
+                    "displayName": "Placements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "renewal-tasks",
+                    "displayName": "Renewal Tasks",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_channels",
+                    "kind": "chart",
+                    "name": "Total Channels",
+                    "spec": {
+                        "formId": "@pack:channels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_channels",
+                    "kind": "chart",
+                    "name": "Channels by Status",
+                    "spec": {
+                        "formId": "@pack:channels",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_territories",
+                    "kind": "chart",
+                    "name": "Total Territories",
+                    "spec": {
+                        "formId": "@pack:territories",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_territories",
+                    "kind": "chart",
+                    "name": "Territories by Status",
+                    "spec": {
+                        "formId": "@pack:territories",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_assets",
+                    "kind": "chart",
+                    "name": "Total Assets",
+                    "spec": {
+                        "formId": "@pack:assets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_editions",
+                    "kind": "chart",
+                    "name": "Total Editions",
+                    "spec": {
+                        "formId": "@pack:editions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Channels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Channels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Territories",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:territories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Territories by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:territories",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Editions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:editions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "territories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "territories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "permissions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "permissions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "renewal-tasks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "renewal-tasks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "territories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "territories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "permissions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "permissions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "renewal-tasks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "renewal-tasks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

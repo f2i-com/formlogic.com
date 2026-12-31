@@ -1,0 +1,37 @@
+{
+  "id": "fl-125-environmental-sample-custody",
+  "slug": "fl-125-environmental-sample-custody",
+  "catalogueId": "FL-125",
+  "name": "Environmental Sample Collection & Custody",
+  "shortName": "Environmental Sample Collection & Custody",
+  "description": "Field sampling and chain-of-custody ledger where environmental officers log sampling sites, field trips, samples, assigned containers, custody handovers and laboratory intake receipts, ensuring any missing container remains flagged when the rest of a shipment arrives and cannot be silently closed.",
+  "icon": "Droplets",
+  "category": "Waste, utilities & environment",
+  "tags": [
+    "water sampling",
+    "field samples"
+  ],
+  "version": "1.0.3",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-125-environmental-sample-custody.softn",
+  "softnArchiveSha256": "3ca3191816a9b0f8d96f18aed6057a5bd3e34b538c0a355fee9c8535c6cbfab7",
+  "softnPackAppId": "fl-125-environmental-sample-custody-app",
+  "formsPackAppId": "fl-125-environmental-sample-custody-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "trips",
+    "samples",
+    "containers",
+    "transfers",
+    "receipts"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,58 @@
+{
+    "id": "fl-338-app-upgrade-compatibility-matrix",
+    "slug": "fl-338-app-upgrade-compatibility-matrix",
+    "catalogueId": "FL-338",
+    "name": "App Upgrade Compatibility Matrix",
+    "shortName": "App Upgrade Compatibility Matrix",
+    "description": "Show tested combinations of application, runtime, plugin and database versions from imported results, group installations by exact version-environment pair, attach result evidence, and assemble upgrade lists.",
+    "icon": "Grid3x3",
+    "category": "Software & Hosting",
+    "tags": [
+        "fl-338"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-338-app-upgrade-compatibility-matrix.softn",
+    "softnArchiveSha256": "7494dffd748dbd3e7251868aa3fa46569e3af18c0f492ccf0c886ea89821e0bb",
+    "softnPackAppId": "fl-338-app-upgrade-compatibility-matrix-app",
+    "formsPackAppId": "fl-338-app-upgrade-compatibility-matrix-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/sample/load",
+        "resetEndpoint": "/api/sample/reset",
+        "expectedRows": {
+            "products": 2,
+            "product_versions": 3,
+            "version_dependencies": 3,
+            "environments": 2,
+            "compatibility_results": 3,
+            "installations": 4,
+            "upgrade_plans": 2
+        }
+    },
+    "tables": [
+        "products",
+        "product_versions",
+        "version_dependencies",
+        "environments",
+        "compatibility_results",
+        "installations",
+        "upgrade_plans"
+    ],
+    "writableTables": [
+        "products"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

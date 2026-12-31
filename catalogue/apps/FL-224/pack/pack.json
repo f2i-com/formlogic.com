@@ -1,0 +1,40 @@
+{
+  "id": "fl-224-consulting-scope-milestones",
+  "slug": "fl-224-consulting-scope-milestones",
+  "catalogueId": "FL-224",
+  "name": "Consulting Project Scope & Milestone Acceptance",
+  "shortName": "Consulting Project Scope & Milestone Acceptance",
+  "description": "Consulting scope baselines, milestone deliverables, acceptance criteria checklists, revision-tracked submissions, formal client sign-off decisions, and gated scope change extensions.",
+  "icon": "ClipboardCheck",
+  "category": "Professional & advisory services",
+  "tags": [
+    "consultant",
+    "deliverable sign-off",
+    "scope change",
+    "milestones",
+    "advisory"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-224-consulting-scope-milestones.softn",
+  "softnArchiveSha256": "cfc2b08004861e2921fbcd0608cb42f9bc446c0bc0f527585deb10cc9b09a2af",
+  "softnPackAppId": "fl-224-consulting-scope-milestones-app",
+  "formsPackAppId": "fl-224-consulting-scope-milestones-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "projects",
+    "milestones",
+    "criteria",
+    "submissions",
+    "decisions",
+    "changes"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

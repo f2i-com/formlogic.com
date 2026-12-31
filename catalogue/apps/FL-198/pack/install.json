@@ -1,0 +1,2135 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-198-exhibition-stand-orders",
+        "name": "FL-198 · Exhibition Stand Orders & Contractor Access (SoftN + Reports)",
+        "description": "Issue stand-specific exhibition order forms for furniture, signage, power and AV extras, coordinate contractor loading-dock arrival windows, generate supplier work lists where cancelling one exhibitor's furniture removes only their units, and give exhibitors private visibility of their own accepted extras and delivery times. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-198",
+            "FL-198",
+            "trade show",
+            "exhibitor services",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "exhibitors",
+            "title": "Exhibitors",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exhibitors\" in FL-198 · Exhibition Stand Orders & Contractor Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exhibitors",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-198-exhibition-stand-orders-app",
+                    "table": "exhibitors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "exhibitor_code": "exhibitor_code",
+                        "company_name": "company_name",
+                        "sector": "sector",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "abn": "abn",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-198 · Exhibition Stand Orders & Contractor Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exhibitors",
+                    "description": "Read-only reporting view bound to SQLite table \"exhibitors\" in FL-198 · Exhibition Stand Orders & Contractor Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_code",
+                    "type": "short_text",
+                    "label": "Exhibitor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sector",
+                    "type": "short_text",
+                    "label": "Sector",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exhibitors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exhibitors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exhibitors by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exhibitors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exhibitors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exhibitors",
+                                "titleField": "exhibitor_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stands",
+            "title": "Stands",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stands\" in FL-198 · Exhibition Stand Orders & Contractor Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stands",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-198-exhibition-stand-orders-app",
+                    "table": "stands",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "stand_code": "stand_code",
+                        "hall_zone": "hall_zone",
+                        "stand_type": "stand_type",
+                        "width_cm": "width_cm",
+                        "depth_cm": "depth_cm",
+                        "area_sqm_x100": "area_sqm_x100",
+                        "power_phase": "power_phase",
+                        "exhibitor_id": "exhibitor_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "floorplan_note": "floorplan_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-198 · Exhibition Stand Orders & Contractor Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stands",
+                    "description": "Read-only reporting view bound to SQLite table \"stands\" in FL-198 · Exhibition Stand Orders & Contractor Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stand_code",
+                    "type": "short_text",
+                    "label": "Stand Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hall_zone",
+                    "type": "short_text",
+                    "label": "Hall Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stand_type",
+                    "type": "short_text",
+                    "label": "Stand Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_cm",
+                    "type": "number",
+                    "label": "Width Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "depth_cm",
+                    "type": "number",
+                    "label": "Depth Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_sqm_x100",
+                    "type": "number",
+                    "label": "Area Sqm X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "power_phase",
+                    "type": "short_text",
+                    "label": "Power Phase",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_id",
+                    "type": "linked_record",
+                    "label": "Exhibitor",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:exhibitors",
+                        "displayFieldIds": [
+                            "exhibitor_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floorplan_note",
+                    "type": "short_text",
+                    "label": "Floorplan Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stands",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stands",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stands by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stands",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stands",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stands",
+                                "titleField": "stand_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "services",
+            "title": "Services",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-198 · Exhibition Stand Orders & Contractor Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Services",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-198-exhibition-stand-orders-app",
+                    "table": "services",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "service_code": "service_code",
+                        "name": "name",
+                        "category": "category",
+                        "supplier_name": "supplier_name",
+                        "unit": "unit",
+                        "sell_price_cents": "sell_price_cents",
+                        "supplier_cost_cents": "supplier_cost_cents",
+                        "lead_notes": "lead_notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "spec_sheet_url": "spec_sheet_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-198 · Exhibition Stand Orders & Contractor Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Services",
+                    "description": "Read-only reporting view bound to SQLite table \"services\" in FL-198 · Exhibition Stand Orders & Contractor Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_code",
+                    "type": "short_text",
+                    "label": "Service Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sell_price_cents",
+                    "type": "number",
+                    "label": "Sell Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_cost_cents",
+                    "type": "number",
+                    "label": "Supplier Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_notes",
+                    "type": "long_text",
+                    "label": "Lead Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Services by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:services",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-198 · Exhibition Stand Orders & Contractor Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-198-exhibition-stand-orders-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_code": "order_code",
+                        "stand_id": "stand_id",
+                        "exhibitor_id": "exhibitor_id",
+                        "service_id": "service_id",
+                        "supplier_name_snapshot": "supplier_name_snapshot",
+                        "category_snapshot": "category_snapshot",
+                        "quantity": "quantity",
+                        "unit_price_cents": "unit_price_cents",
+                        "line_total_cents": "line_total_cents",
+                        "supplier_cost_total_cents": "supplier_cost_total_cents",
+                        "paid_cents": "paid_cents",
+                        "payment_status": "payment_status",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "paid_date": "paid_date",
+                        "ordered_date": "ordered_date",
+                        "delivery_date": "delivery_date",
+                        "delivery_window": "delivery_window",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "cancelled_at": "cancelled_at",
+                        "delivered_at": "delivered_at",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "delivery_note": "delivery_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-198 · Exhibition Stand Orders & Contractor Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-198 · Exhibition Stand Orders & Contractor Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_code",
+                    "type": "short_text",
+                    "label": "Order Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stand_id",
+                    "type": "linked_record",
+                    "label": "Stand",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stands",
+                        "displayFieldIds": [
+                            "stand_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exhibitor_id",
+                    "type": "linked_record",
+                    "label": "Exhibitor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:exhibitors",
+                        "displayFieldIds": [
+                            "exhibitor_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_name_snapshot",
+                    "type": "short_text",
+                    "label": "Supplier Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category_snapshot",
+                    "type": "short_text",
+                    "label": "Category Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_cost_total_cents",
+                    "type": "number",
+                    "label": "Supplier Cost Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ordered_date",
+                    "type": "date",
+                    "label": "Ordered Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_window",
+                    "type": "short_text",
+                    "label": "Delivery Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_at",
+                    "type": "short_text",
+                    "label": "Delivered At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_note",
+                    "type": "short_text",
+                    "label": "Delivery Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "order_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contractors",
+            "title": "Contractors",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contractors\" in FL-198 · Exhibition Stand Orders & Contractor Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contractors",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-198-exhibition-stand-orders-app",
+                    "table": "contractors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "contractor_code": "contractor_code",
+                        "company_name": "company_name",
+                        "trade_type": "trade_type",
+                        "induction_status": "induction_status",
+                        "insurance_expiry": "insurance_expiry",
+                        "public_liability_url": "public_liability_url",
+                        "site_lead_name": "site_lead_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "licence_number": "licence_number",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-198 · Exhibition Stand Orders & Contractor Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contractors",
+                    "description": "Read-only reporting view bound to SQLite table \"contractors\" in FL-198 · Exhibition Stand Orders & Contractor Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_code",
+                    "type": "short_text",
+                    "label": "Contractor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_type",
+                    "type": "short_text",
+                    "label": "Trade Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "induction_status",
+                    "type": "short_text",
+                    "label": "Induction Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "insurance_expiry",
+                    "type": "date",
+                    "label": "Insurance Expiry",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_liability_url",
+                    "type": "url",
+                    "label": "Public Liability URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_lead_name",
+                    "type": "short_text",
+                    "label": "Site Lead Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "licence_number",
+                    "type": "short_text",
+                    "label": "Licence Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contractors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contractors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Contractors by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contractors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contractors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contractors",
+                                "titleField": "contractor_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "access-slots",
+            "title": "Access Slots",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"access_slots\" in FL-198 · Exhibition Stand Orders & Contractor Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Access Slots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-198-exhibition-stand-orders-app",
+                    "table": "access_slots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "slot_code": "slot_code",
+                        "contractor_id": "contractor_id",
+                        "stand_id": "stand_id",
+                        "loading_bay": "loading_bay",
+                        "access_phase": "access_phase",
+                        "access_date": "access_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "duration_mins": "duration_mins",
+                        "vehicle_rego": "vehicle_rego",
+                        "crew_count": "crew_count",
+                        "status": "status",
+                        "checked_in_at": "checked_in_at",
+                        "completed_at": "completed_at",
+                        "cancel_reason": "cancel_reason",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "stand_owner_user_id_snapshot": "stand_owner_user_id_snapshot",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-198 · Exhibition Stand Orders & Contractor Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Access Slots",
+                    "description": "Read-only reporting view bound to SQLite table \"access_slots\" in FL-198 · Exhibition Stand Orders & Contractor Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_code",
+                    "type": "short_text",
+                    "label": "Slot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_id",
+                    "type": "linked_record",
+                    "label": "Contractor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contractors",
+                        "displayFieldIds": [
+                            "contractor_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stand_id",
+                    "type": "linked_record",
+                    "label": "Stand",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:stands",
+                        "displayFieldIds": [
+                            "stand_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loading_bay",
+                    "type": "short_text",
+                    "label": "Loading Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_phase",
+                    "type": "short_text",
+                    "label": "Access Phase",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_date",
+                    "type": "date",
+                    "label": "Access Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_mins",
+                    "type": "number",
+                    "label": "Duration Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_rego",
+                    "type": "short_text",
+                    "label": "Vehicle Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_count",
+                    "type": "number",
+                    "label": "Crew Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_in_at",
+                    "type": "short_text",
+                    "label": "Checked In At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stand_owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Stand Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Access Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:access-slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Access Slots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:access-slots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Access Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:access-slots",
+                                "titleField": "slot_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "supplier-dispatches",
+            "title": "Supplier Dispatches",
+            "icon": "LayoutGrid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"supplier_dispatches\" in FL-198 · Exhibition Stand Orders & Contractor Access.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supplier Dispatches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-198-exhibition-stand-orders-app",
+                    "table": "supplier_dispatches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "dispatch_code": "dispatch_code",
+                        "supplier_name": "supplier_name",
+                        "category": "category",
+                        "service_id": "service_id",
+                        "dispatch_date": "dispatch_date",
+                        "expected_units": "expected_units",
+                        "po_cost_cents": "po_cost_cents",
+                        "dispatch_status": "dispatch_status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-198 · Exhibition Stand Orders & Contractor Access application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supplier Dispatches",
+                    "description": "Read-only reporting view bound to SQLite table \"supplier_dispatches\" in FL-198 · Exhibition Stand Orders & Contractor Access. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_code",
+                    "type": "short_text",
+                    "label": "Dispatch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_units",
+                    "type": "number",
+                    "label": "Expected Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "po_cost_cents",
+                    "type": "number",
+                    "label": "PO Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_status",
+                    "type": "short_text",
+                    "label": "Dispatch Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supplier Dispatches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supplier-dispatches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supplier Dispatches by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supplier-dispatches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supplier Dispatches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supplier-dispatches",
+                                "titleField": "dispatch_code",
+                                "limit": 10,
+                                "subtitleField": "supplier_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-198-exhibition-stand-orders-app",
+            "name": "FL-198 · Exhibition Stand Orders & Contractor Access",
+            "description": "Issue stand-specific exhibition order forms for furniture, signage, power and AV extras, coordinate contractor loading-dock arrival windows, generate supplier work lists where cancelling one exhibitor's furniture removes only their units, and give exhibitors private visibility of their own accepted extras and delivery times.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-198-exhibition-stand-orders-forms",
+            "name": "FL-198 · Exhibition Stand Orders & Contractor Access Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-198 · Exhibition Stand Orders & Contractor Access's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-198-exhibition-stand-orders-app",
+                "linkedSoftnAppId": "@packApp:fl-198-exhibition-stand-orders-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "exhibitors",
+                    "displayName": "Exhibitors",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stands",
+                    "displayName": "Stands",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "services",
+                    "displayName": "Services",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contractors",
+                    "displayName": "Contractors",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "access-slots",
+                    "displayName": "Access Slots",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "supplier-dispatches",
+                    "displayName": "Supplier Dispatches",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_exhibitors",
+                    "kind": "chart",
+                    "name": "Total Exhibitors",
+                    "spec": {
+                        "formId": "@pack:exhibitors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_exhibitors",
+                    "kind": "chart",
+                    "name": "Exhibitors by Status",
+                    "spec": {
+                        "formId": "@pack:exhibitors",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_stands",
+                    "kind": "chart",
+                    "name": "Total Stands",
+                    "spec": {
+                        "formId": "@pack:stands",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_stands",
+                    "kind": "chart",
+                    "name": "Stands by Status",
+                    "spec": {
+                        "formId": "@pack:stands",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_services",
+                    "kind": "chart",
+                    "name": "Total Services",
+                    "spec": {
+                        "formId": "@pack:services",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_orders",
+                    "kind": "chart",
+                    "name": "Total Orders",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Exhibitors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:exhibitors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Exhibitors by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:exhibitors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Stands",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stands",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Stands by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:stands",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "exhibitors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exhibitors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "access-slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "access-slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supplier-dispatches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supplier-dispatches",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "exhibitors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exhibitors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "access-slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "access-slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supplier-dispatches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supplier-dispatches",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,65 @@
+{
+    "id": "fl-282-self-service-laundry-faults-refund-requests",
+    "slug": "fl-282-self-service-laundry-faults-refund-requests",
+    "catalogueId": "FL-282",
+    "name": "Laundry Faults & Refunds",
+    "shortName": "Laundry Faults & Refunds",
+    "description": "Log customer failed-cycle reports by machine number and synthetic receipt reference, group incidents into machine outages, deduplicate repeat claims per paid cycle, and reconcile individually reviewed manual remedies.",
+    "icon": "Wrench",
+    "category": "Independent businesses",
+    "tags": [
+        "fl-282",
+        "laundromat",
+        "self-service-laundry",
+        "fault-reports",
+        "outages",
+        "manual-refunds"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-282-self-service-laundry-faults-refund-requests.softn",
+    "softnArchiveSha256": "94d90581725e1ecb9753823a21db2a38820ec9eb3ae3dba5e762dac8d29a1f17",
+    "softnPackAppId": "fl-282-self-service-laundry-faults-refund-requests-app",
+    "formsPackAppId": "fl-282-self-service-laundry-faults-refund-requests-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "sites": 2,
+            "machines": 4,
+            "cycles": 4,
+            "outages": 2,
+            "reports": 5,
+            "remedies": 3
+        }
+    },
+    "tables": [
+        "sites",
+        "machines",
+        "outages",
+        "cycles",
+        "reports",
+        "remedies"
+    ],
+    "writableTables": [
+        "reports"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

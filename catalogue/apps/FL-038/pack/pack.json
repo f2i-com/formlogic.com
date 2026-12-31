@@ -1,0 +1,39 @@
+{
+  "id": "fl-038-mobile-storage-containers",
+  "slug": "fl-038-mobile-storage-containers",
+  "catalogueId": "FL-038",
+  "name": "Mobile Storage Container Tracking",
+  "shortName": "Mobile Storage Container Tracking",
+  "description": "Australian portable storage pod & mobile container tracker: configure container sizes and yard bays, book empty unit deliveries, confirm customer packing & tamper-evident seals, enforce atomic single-location yard occupancy (zero ghost bays while in transit), locate units for yard access visits, plan final returns without reopening original rental records, and track separated storage vs transport billing.",
+  "icon": "Box",
+  "category": "Removals, freight & delivery",
+  "tags": [
+    "storage pods",
+    "container moves"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-038-mobile-storage-containers.softn",
+  "softnArchiveSha256": "1266ff24baa094e0c1cb4ce9c9d45764a4bfc20769ca068aa8f9240f1ffd79f8",
+  "softnPackAppId": "fl-038-mobile-storage-containers-app",
+  "formsPackAppId": "fl-038-mobile-storage-containers-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "container_sizes",
+    "locations",
+    "containers",
+    "bookings",
+    "moves",
+    "access_visits",
+    "charges",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

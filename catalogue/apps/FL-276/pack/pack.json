@@ -1,0 +1,67 @@
+{
+    "id": "fl-276-pottery-studio-kiln-loads-collection",
+    "slug": "fl-276-pottery-studio-kiln-loads-collection",
+    "catalogueId": "FL-276",
+    "name": "Pottery Studio Kiln Loads & Collection",
+    "shortName": "Pottery Studio Kiln Loads & Collection",
+    "description": "Tag ceramic pieces by maker and studio-defined firing category, allocate kiln shelf area per load with strict cm2 capacity enforcement, track refires without duplicating pieces, and check fired pieces back to makers for collection.",
+    "icon": "Flame",
+    "category": "Workshops and production",
+    "tags": [
+        "fl-276",
+        "pottery-studio",
+        "kiln-loads",
+        "ceramics",
+        "shelf-allocation",
+        "collection"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-276-pottery-studio-kiln-loads-collection.softn",
+    "softnArchiveSha256": "0691a5d649bf409956208bc08e7ba4f46ae2f48639f51c51192a8cf67e63ce8a",
+    "softnPackAppId": "fl-276-pottery-studio-kiln-loads-collection-app",
+    "formsPackAppId": "fl-276-pottery-studio-kiln-loads-collection-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "makers": 3,
+            "firing_categories": 3,
+            "pieces": 5,
+            "kiln_loads": 3,
+            "kiln_shelves": 4,
+            "load_bookings": 3,
+            "collections": 1
+        }
+    },
+    "tables": [
+        "makers",
+        "firing_categories",
+        "kiln_loads",
+        "kiln_shelves",
+        "pieces",
+        "load_bookings",
+        "collections"
+    ],
+    "writableTables": [
+        "makers"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

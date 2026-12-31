@@ -1,0 +1,2135 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-449-mine-equipment-hour-meter-reconciliation",
+        "name": "Mine Equipment Hour Meter Reconciliation (SoftN + Forms)",
+        "description": "Compare shift readings, workshop inspections, meter exchanges, and supplier hour statements for mine mobile plant using exact integer tenths-of-hours arithmetic. Preserve continuous cumulative machine hours across meter replacements and crossing shifts without negative utilisation resets, flag backward readings and discrepancies, and seal SHA-256 reconciliation statements.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-449",
+            "mining",
+            "hour-meter",
+            "reconciliation",
+            "fleet-maintenance",
+            "meter-exchange",
+            "hire-hours"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "mine-assets",
+            "title": "Mine Assets",
+            "icon": "Gauge",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"mine_assets\" in Mine Equipment Hour Meter Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Mine Assets",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-449-mine-equipment-hour-meter-reconciliation-app",
+                    "table": "mine_assets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "asset_code": "asset_code",
+                        "asset_name": "asset_name",
+                        "fleet_class": "fleet_class",
+                        "site_name": "site_name",
+                        "supplier_name": "supplier_name",
+                        "serial_number": "serial_number",
+                        "supervisor_name": "supervisor_name",
+                        "supervisor_email": "supervisor_email",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "commissioned_date": "commissioned_date",
+                        "indicative_rate_cents": "indicative_rate_cents",
+                        "currency": "currency",
+                        "notes": "notes",
+                        "pit_zone_ref": "pit_zone_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Mine Assets",
+                    "description": "Synced live to SQLite table \"mine_assets\" in Mine Equipment Hour Meter Reconciliation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_code",
+                    "type": "short_text",
+                    "label": "Asset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_name",
+                    "type": "short_text",
+                    "label": "Asset Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_class",
+                    "type": "short_text",
+                    "label": "Fleet Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_name",
+                    "type": "short_text",
+                    "label": "Supervisor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_email",
+                    "type": "email",
+                    "label": "Supervisor Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commissioned_date",
+                    "type": "date",
+                    "label": "Commissioned Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "indicative_rate_cents",
+                    "type": "number",
+                    "label": "Indicative Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pit_zone_ref",
+                    "type": "short_text",
+                    "label": "Pit Zone Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Mine Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:mine-assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Mine Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:mine-assets",
+                                "titleField": "supplier_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "meter-series",
+            "title": "Meter Series",
+            "icon": "Gauge",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"meter_series\" in Mine Equipment Hour Meter Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Meter Series",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-449-mine-equipment-hour-meter-reconciliation-app",
+                    "table": "meter_series",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "series_code": "series_code",
+                        "asset_id": "asset_id",
+                        "series_seq": "series_seq",
+                        "meter_serial": "meter_serial",
+                        "meter_type": "meter_type",
+                        "installed_at": "installed_at",
+                        "retired_at": "retired_at",
+                        "baseline_cumulative_x10": "baseline_cumulative_x10",
+                        "install_reading_x10": "install_reading_x10",
+                        "latest_reading_x10": "latest_reading_x10",
+                        "closing_reading_x10": "closing_reading_x10",
+                        "series_hours_x10": "series_hours_x10",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "calibration_cert_ref": "calibration_cert_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Equipment Hour Meter Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Meter Series",
+                    "description": "Read-only reporting view bound to SQLite table \"meter_series\" in Mine Equipment Hour Meter Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "series_code",
+                    "type": "short_text",
+                    "label": "Series Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:mine-assets",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "series_seq",
+                    "type": "number",
+                    "label": "Series Seq",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_serial",
+                    "type": "short_text",
+                    "label": "Meter Serial",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_type",
+                    "type": "short_text",
+                    "label": "Meter Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_at",
+                    "type": "short_text",
+                    "label": "Installed At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "retired_at",
+                    "type": "short_text",
+                    "label": "Retired At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_cumulative_x10",
+                    "type": "number",
+                    "label": "Baseline Cumulative X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "install_reading_x10",
+                    "type": "number",
+                    "label": "Install Reading X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_reading_x10",
+                    "type": "number",
+                    "label": "Latest Reading X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_reading_x10",
+                    "type": "number",
+                    "label": "Closing Reading X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "series_hours_x10",
+                    "type": "number",
+                    "label": "Series Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calibration_cert_ref",
+                    "type": "short_text",
+                    "label": "Calibration Cert Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Meter Series",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:meter-series",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Meter Series by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:meter-series",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Meter Series",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:meter-series",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shift-logs",
+            "title": "Shift Logs",
+            "icon": "Gauge",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shift_logs\" in Mine Equipment Hour Meter Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shift Logs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-449-mine-equipment-hour-meter-reconciliation-app",
+                    "table": "shift_logs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "shift_code": "shift_code",
+                        "asset_id": "asset_id",
+                        "shift_date": "shift_date",
+                        "shift_type": "shift_type",
+                        "crosses_midnight": "crosses_midnight",
+                        "started_at": "started_at",
+                        "ended_at": "ended_at",
+                        "operator_name": "operator_name",
+                        "crew_name": "crew_name",
+                        "reading_count": "reading_count",
+                        "reconciled_hours_x10": "reconciled_hours_x10",
+                        "crosses_replacement": "crosses_replacement",
+                        "anomaly_count": "anomaly_count",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "roster_cycle_ref": "roster_cycle_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Equipment Hour Meter Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shift Logs",
+                    "description": "Read-only reporting view bound to SQLite table \"shift_logs\" in Mine Equipment Hour Meter Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_code",
+                    "type": "short_text",
+                    "label": "Shift Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:mine-assets",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_type",
+                    "type": "short_text",
+                    "label": "Shift Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crosses_midnight",
+                    "type": "number",
+                    "label": "Crosses Midnight",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "started_at",
+                    "type": "short_text",
+                    "label": "Started At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ended_at",
+                    "type": "short_text",
+                    "label": "Ended At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_name",
+                    "type": "short_text",
+                    "label": "Crew Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_count",
+                    "type": "number",
+                    "label": "Reading Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciled_hours_x10",
+                    "type": "number",
+                    "label": "Reconciled Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crosses_replacement",
+                    "type": "number",
+                    "label": "Crosses Replacement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "anomaly_count",
+                    "type": "number",
+                    "label": "Anomaly Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roster_cycle_ref",
+                    "type": "short_text",
+                    "label": "Roster Cycle Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shift Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shift-logs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shift Logs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shift-logs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shift Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shift-logs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "hour-readings",
+            "title": "Hour Readings",
+            "icon": "Gauge",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"hour_readings\" in Mine Equipment Hour Meter Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Hour Readings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-449-mine-equipment-hour-meter-reconciliation-app",
+                    "table": "hour_readings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reading_code": "reading_code",
+                        "asset_id": "asset_id",
+                        "meter_series_id": "meter_series_id",
+                        "shift_id": "shift_id",
+                        "source_type": "source_type",
+                        "recorded_at": "recorded_at",
+                        "recorded_date": "recorded_date",
+                        "meter_reading_x10": "meter_reading_x10",
+                        "cumulative_hours_x10": "cumulative_hours_x10",
+                        "delta_hours_x10": "delta_hours_x10",
+                        "anomaly_flag": "anomaly_flag",
+                        "anomaly_note": "anomaly_note",
+                        "anomaly_resolved": "anomaly_resolved",
+                        "resolution_reason": "resolution_reason",
+                        "recorded_by_name": "recorded_by_name",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "docket_sheet_ref": "docket_sheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Equipment Hour Meter Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Hour Readings",
+                    "description": "Read-only reporting view bound to SQLite table \"hour_readings\" in Mine Equipment Hour Meter Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_code",
+                    "type": "short_text",
+                    "label": "Reading Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:mine-assets",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "meter_series_id",
+                    "type": "linked_record",
+                    "label": "Meter Series",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:meter-series",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_id",
+                    "type": "number",
+                    "label": "Shift",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_type",
+                    "type": "short_text",
+                    "label": "Source Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_date",
+                    "type": "date",
+                    "label": "Recorded Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_reading_x10",
+                    "type": "number",
+                    "label": "Meter Reading X10",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cumulative_hours_x10",
+                    "type": "number",
+                    "label": "Cumulative Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_hours_x10",
+                    "type": "number",
+                    "label": "Delta Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "anomaly_flag",
+                    "type": "short_text",
+                    "label": "Anomaly Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "anomaly_note",
+                    "type": "short_text",
+                    "label": "Anomaly Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "anomaly_resolved",
+                    "type": "number",
+                    "label": "Anomaly Resolved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_reason",
+                    "type": "long_text",
+                    "label": "Resolution Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_name",
+                    "type": "short_text",
+                    "label": "Recorded By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_sheet_ref",
+                    "type": "short_text",
+                    "label": "Docket Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Hour Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hour-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Hour Readings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hour-readings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Hour Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:hour-readings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "meter-replacements",
+            "title": "Meter Replacements",
+            "icon": "Gauge",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"meter_replacements\" in Mine Equipment Hour Meter Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Meter Replacements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-449-mine-equipment-hour-meter-reconciliation-app",
+                    "table": "meter_replacements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "replacement_code": "replacement_code",
+                        "asset_id": "asset_id",
+                        "old_series_id": "old_series_id",
+                        "new_series_id": "new_series_id",
+                        "shift_id": "shift_id",
+                        "replaced_at": "replaced_at",
+                        "replaced_date": "replaced_date",
+                        "old_closing_reading_x10": "old_closing_reading_x10",
+                        "new_install_reading_x10": "new_install_reading_x10",
+                        "cumulative_carryover_x10": "cumulative_carryover_x10",
+                        "technician_name": "technician_name",
+                        "work_order_ref": "work_order_ref",
+                        "reason": "reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "parts_tag_ref": "parts_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Equipment Hour Meter Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Meter Replacements",
+                    "description": "Read-only reporting view bound to SQLite table \"meter_replacements\" in Mine Equipment Hour Meter Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_code",
+                    "type": "short_text",
+                    "label": "Replacement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:mine-assets",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "old_series_id",
+                    "type": "number",
+                    "label": "Old Series",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "new_series_id",
+                    "type": "number",
+                    "label": "New Series",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_id",
+                    "type": "number",
+                    "label": "Shift",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replaced_at",
+                    "type": "short_text",
+                    "label": "Replaced At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replaced_date",
+                    "type": "date",
+                    "label": "Replaced Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "old_closing_reading_x10",
+                    "type": "number",
+                    "label": "Old Closing Reading X10",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "new_install_reading_x10",
+                    "type": "number",
+                    "label": "New Install Reading X10",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cumulative_carryover_x10",
+                    "type": "number",
+                    "label": "Cumulative Carryover X10",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "technician_name",
+                    "type": "short_text",
+                    "label": "Technician Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parts_tag_ref",
+                    "type": "short_text",
+                    "label": "Parts Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Meter Replacements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:meter-replacements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Meter Replacements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:meter-replacements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Meter Replacements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:meter-replacements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "supplier-statements",
+            "title": "Supplier Statements",
+            "icon": "Gauge",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"supplier_statements\" in Mine Equipment Hour Meter Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supplier Statements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-449-mine-equipment-hour-meter-reconciliation-app",
+                    "table": "supplier_statements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_code": "statement_code",
+                        "asset_id": "asset_id",
+                        "supplier_name": "supplier_name",
+                        "statement_ref": "statement_ref",
+                        "period_start_date": "period_start_date",
+                        "period_end_date": "period_end_date",
+                        "period_start_at": "period_start_at",
+                        "period_end_at": "period_end_at",
+                        "supplier_hours_x10": "supplier_hours_x10",
+                        "tolerance_hours_x10": "tolerance_hours_x10",
+                        "reconciled_hours_x10": "reconciled_hours_x10",
+                        "old_meter_hours_x10": "old_meter_hours_x10",
+                        "replacement_meter_hours_x10": "replacement_meter_hours_x10",
+                        "variance_hours_x10": "variance_hours_x10",
+                        "hours_for_review_x10": "hours_for_review_x10",
+                        "readings_in_period_count": "readings_in_period_count",
+                        "replacements_in_period_count": "replacements_in_period_count",
+                        "unresolved_anomalies_count": "unresolved_anomalies_count",
+                        "currency_snapshot": "currency_snapshot",
+                        "indicative_rate_cents_snapshot": "indicative_rate_cents_snapshot",
+                        "indicative_variance_cents_snapshot": "indicative_variance_cents_snapshot",
+                        "reconciliation_status": "reconciliation_status",
+                        "resolution_note": "resolution_note",
+                        "signed_by": "signed_by",
+                        "signed_at": "signed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "sealed_snapshot_sha256": "sealed_snapshot_sha256",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "supplier_batch_ref": "supplier_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Equipment Hour Meter Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supplier Statements",
+                    "description": "Read-only reporting view bound to SQLite table \"supplier_statements\" in Mine Equipment Hour Meter Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_code",
+                    "type": "short_text",
+                    "label": "Statement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:mine-assets",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_ref",
+                    "type": "short_text",
+                    "label": "Statement Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start_date",
+                    "type": "date",
+                    "label": "Period Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end_date",
+                    "type": "date",
+                    "label": "Period End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start_at",
+                    "type": "short_text",
+                    "label": "Period Start At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end_at",
+                    "type": "short_text",
+                    "label": "Period End At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_hours_x10",
+                    "type": "number",
+                    "label": "Supplier Hours X10",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tolerance_hours_x10",
+                    "type": "number",
+                    "label": "Tolerance Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciled_hours_x10",
+                    "type": "number",
+                    "label": "Reconciled Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "old_meter_hours_x10",
+                    "type": "number",
+                    "label": "Old Meter Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_meter_hours_x10",
+                    "type": "number",
+                    "label": "Replacement Meter Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_hours_x10",
+                    "type": "number",
+                    "label": "Variance Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hours_for_review_x10",
+                    "type": "number",
+                    "label": "Hours For Review X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "readings_in_period_count",
+                    "type": "number",
+                    "label": "Readings In Period Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacements_in_period_count",
+                    "type": "number",
+                    "label": "Replacements In Period Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unresolved_anomalies_count",
+                    "type": "number",
+                    "label": "Unresolved Anomalies Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "indicative_rate_cents_snapshot",
+                    "type": "number",
+                    "label": "Indicative Rate (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "indicative_variance_cents_snapshot",
+                    "type": "number",
+                    "label": "Indicative Variance (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciliation_status",
+                    "type": "short_text",
+                    "label": "Reconciliation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by",
+                    "type": "short_text",
+                    "label": "Signed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_at",
+                    "type": "short_text",
+                    "label": "Signed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_batch_ref",
+                    "type": "short_text",
+                    "label": "Supplier Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supplier Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supplier-statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supplier Statements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supplier-statements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supplier Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supplier-statements",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-449-mine-equipment-hour-meter-reconciliation-app",
+            "name": "Mine Equipment Hour Meter Reconciliation",
+            "description": "Compare shift readings, workshop inspections, meter exchanges, and supplier hour statements for mine mobile plant using exact integer tenths-of-hours arithmetic. Preserve continuous cumulative machine hours across meter replacements and crossing shifts without negative utilisation resets, flag backward readings and discrepancies, and seal SHA-256 reconciliation statements.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-449-mine-equipment-hour-meter-reconciliation-forms",
+            "name": "Mine Equipment Hour Meter Reconciliation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Mine Equipment Hour Meter Reconciliation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-449-mine-equipment-hour-meter-reconciliation-app",
+                "linkedSoftnAppId": "@packApp:fl-449-mine-equipment-hour-meter-reconciliation-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "mine-assets",
+                    "displayName": "Mine Assets",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "meter-series",
+                    "displayName": "Meter Series",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shift-logs",
+                    "displayName": "Shift Logs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "hour-readings",
+                    "displayName": "Hour Readings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "meter-replacements",
+                    "displayName": "Meter Replacements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "supplier-statements",
+                    "displayName": "Supplier Statements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_mine_assets",
+                    "kind": "chart",
+                    "name": "Total Mine Assets",
+                    "spec": {
+                        "formId": "@pack:mine-assets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_meter_series",
+                    "kind": "chart",
+                    "name": "Total Meter Series",
+                    "spec": {
+                        "formId": "@pack:meter-series",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_meter_series",
+                    "kind": "chart",
+                    "name": "Meter Series by Status",
+                    "spec": {
+                        "formId": "@pack:meter-series",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_shift_logs",
+                    "kind": "chart",
+                    "name": "Total Shift Logs",
+                    "spec": {
+                        "formId": "@pack:shift-logs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_hour_readings",
+                    "kind": "chart",
+                    "name": "Total Hour Readings",
+                    "spec": {
+                        "formId": "@pack:hour-readings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Mine Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:mine-assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Meter Series",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:meter-series",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Meter Series by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:meter-series",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Shift Logs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shift-logs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Hour Readings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:hour-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "mine-assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "mine-assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "mine-assets",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "mine-assets",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "meter-series",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "meter-series",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shift-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shift-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hour-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hour-readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "meter-replacements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "meter-replacements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supplier-statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supplier-statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "mine-assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "mine-assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "meter-series",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "meter-series",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shift-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shift-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hour-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hour-readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "meter-replacements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "meter-replacements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supplier-statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supplier-statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

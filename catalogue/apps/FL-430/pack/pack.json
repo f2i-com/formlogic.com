@@ -1,0 +1,60 @@
+{
+    "id": "fl-430-reusable-packaging-refill-station-sales",
+    "slug": "fl-430-reusable-packaging-refill-station-sales",
+    "catalogueId": "FL-430",
+    "name": "Reusable Packaging Refill Station Sales",
+    "shortName": "Reusable Packaging Refill Station Sales",
+    "description": "Save customer-owned container tares, record bulk grocery and refill products dispensed by exact net weight, block lighter-than-tare scale readings, and issue SHA-256 sealed itemised receipts with a full manual tare override history.",
+    "icon": "Scale",
+    "category": "Energy, water and resource recovery",
+    "tags": [
+        "fl-430"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-430-reusable-packaging-refill-station-sales.softn",
+    "softnArchiveSha256": "412f6a82071f2e7a0672bcf665aaf83842dd250aada80113054cf63236916fb7",
+    "softnPackAppId": "fl-430-reusable-packaging-refill-station-sales-app",
+    "formsPackAppId": "fl-430-reusable-packaging-refill-station-sales-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "customer_containers": 2,
+            "container_tares": 3,
+            "refill_products": 3,
+            "unit_prices": 3,
+            "scale_readings": 3,
+            "refill_receipts": 2
+        }
+    },
+    "tables": [
+        "customer_containers",
+        "container_tares",
+        "refill_products",
+        "unit_prices",
+        "refill_receipts",
+        "scale_readings"
+    ],
+    "writableTables": [
+        "customer_containers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

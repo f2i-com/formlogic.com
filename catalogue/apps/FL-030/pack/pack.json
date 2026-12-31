@@ -1,0 +1,38 @@
+{
+  "id": "fl-030-progress-claims-retention",
+  "slug": "fl-030-progress-claims-retention",
+  "catalogueId": "FL-030",
+  "name": "Progress Claims & Retention Tracking",
+  "shortName": "Progress Claims & Retention Tracking",
+  "description": "Construction contract work-package progress claims, cumulative-vs-prior waterfall calculations, assessed adjustments, capped retention ledgers, staged PC/DLP retention releases, and manual payment tracking.",
+  "icon": "FileSpreadsheet",
+  "category": "Building, design & construction",
+  "tags": [
+    "construction billing",
+    "staged claims"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-030-progress-claims-retention.softn",
+  "softnArchiveSha256": "a22388447229623ee465f0ec7fcdc73826b072a5b4811f2f645cf9f4ff15138a",
+  "softnPackAppId": "fl-030-progress-claims-retention-app",
+  "formsPackAppId": "fl-030-progress-claims-retention-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "contracts",
+    "packages",
+    "claims",
+    "assessments",
+    "retentions",
+    "releases",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

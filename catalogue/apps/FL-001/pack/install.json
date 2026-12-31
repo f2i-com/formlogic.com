@@ -1,0 +1,2403 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-001-equipment-hire",
+    "name": "FL-001 · Equipment Hire & Rental Management (SoftN + Reports)",
+    "description": "Equipment hire, tool rental, and plant hire management with period availability grid, bulk and serialised asset tracking, accessory checkout, return inspection photo comparison, separate damage charges, and manual payment tracking. Includes the standalone SoftN v2 application plus 10 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.1",
+    "author": "FormLogic",
+    "tags": [
+      "fl-001",
+      "FL-001",
+      "tool rental",
+      "plant hire",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "assets",
+      "title": "Assets",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assets\" in FL-001 · Equipment Hire & Rental Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-001-equipment-hire-app",
+          "table": "assets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sku": "sku",
+            "external_ref_id": "external_ref_id",
+            "name": "name",
+            "category": "category",
+            "tracking_mode": "tracking_mode",
+            "total_qty": "total_qty",
+            "maintenance_qty": "maintenance_qty",
+            "quantity_unit": "quantity_unit",
+            "daily_rate_cents": "daily_rate_cents",
+            "deposit_cents": "deposit_cents",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-001 · Equipment Hire & Rental Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assets",
+          "description": "Read-only reporting view bound to SQLite table \"assets\" in FL-001 · Equipment Hire & Rental Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku",
+          "type": "short_text",
+          "label": "SKU",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tracking_mode",
+          "type": "short_text",
+          "label": "Tracking Mode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_qty",
+          "type": "number",
+          "label": "Total Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "maintenance_qty",
+          "type": "number",
+          "label": "Maintenance Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity_unit",
+          "type": "short_text",
+          "label": "Quantity Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_cents",
+          "type": "number",
+          "label": "Deposit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Assets by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assets",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "sku"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "asset-units",
+      "title": "Asset Units",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"asset_units\" in FL-001 · Equipment Hire & Rental Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Asset Units",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-001-equipment-hire-app",
+          "table": "asset_units",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "asset_id": "asset_id",
+            "serial_number": "serial_number",
+            "external_tag_id": "external_tag_id",
+            "condition_grade": "condition_grade",
+            "status": "status",
+            "maintenance_notes": "maintenance_notes",
+            "service_due_date": "service_due_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-001 · Equipment Hire & Rental Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Asset Units",
+          "description": "Read-only reporting view bound to SQLite table \"asset_units\" in FL-001 · Equipment Hire & Rental Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "asset_id",
+          "type": "linked_record",
+          "label": "Asset",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assets",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_tag_id",
+          "type": "short_text",
+          "label": "External Tag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_grade",
+          "type": "short_text",
+          "label": "Condition Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "maintenance_notes",
+          "type": "long_text",
+          "label": "Maintenance Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_due_date",
+          "type": "date",
+          "label": "Service Due Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Asset Units",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:asset-units",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Asset Units by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:asset-units",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Asset Units",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:asset-units",
+                "titleField": "serial_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "asset-accessories",
+      "title": "Asset Accessories",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"asset_accessories\" in FL-001 · Equipment Hire & Rental Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Asset Accessories",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-001-equipment-hire-app",
+          "table": "asset_accessories",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "asset_id": "asset_id",
+            "name": "name",
+            "qty_per_unit": "qty_per_unit",
+            "unit_label": "unit_label",
+            "replacement_cost_cents": "replacement_cost_cents"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-001 · Equipment Hire & Rental Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Asset Accessories",
+          "description": "Read-only reporting view bound to SQLite table \"asset_accessories\" in FL-001 · Equipment Hire & Rental Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "asset_id",
+          "type": "linked_record",
+          "label": "Asset",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assets",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qty_per_unit",
+          "type": "number",
+          "label": "Qty Per Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_cost_cents",
+          "type": "number",
+          "label": "Replacement Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Asset Accessories",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:asset-accessories",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Asset Accessories",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:asset-accessories",
+                "titleField": "name",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bookings",
+      "title": "Bookings",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-001 · Equipment Hire & Rental Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bookings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-001-equipment-hire-app",
+          "table": "bookings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_code": "booking_code",
+            "customer_name": "customer_name",
+            "customer_contact": "customer_contact",
+            "customer_user_id": "customer_user_id",
+            "period_type": "period_type",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "status": "status",
+            "hire_subtotal_cents": "hire_subtotal_cents",
+            "notes": "notes",
+            "created_by_user_id": "created_by_user_id",
+            "customer_ref": "customer_ref",
+            "deposit_cents": "deposit_cents",
+            "deposit_status": "deposit_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-001 · Equipment Hire & Rental Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bookings",
+          "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-001 · Equipment Hire & Rental Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_code",
+          "type": "short_text",
+          "label": "Booking Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_contact",
+          "type": "short_text",
+          "label": "Customer Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_user_id",
+          "type": "short_text",
+          "label": "Customer User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_type",
+          "type": "short_text",
+          "label": "Period Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hire_subtotal_cents",
+          "type": "number",
+          "label": "Hire Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by_user_id",
+          "type": "short_text",
+          "label": "Created By User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_ref",
+          "type": "short_text",
+          "label": "Customer Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_cents",
+          "type": "number",
+          "label": "Deposit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_status",
+          "type": "short_text",
+          "label": "Deposit Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bookings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bookings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bookings",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "booking-lines",
+      "title": "Booking Lines",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"booking_lines\" in FL-001 · Equipment Hire & Rental Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Booking Lines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-001-equipment-hire-app",
+          "table": "booking_lines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "asset_id": "asset_id",
+            "asset_unit_id": "asset_unit_id",
+            "qty_hired": "qty_hired",
+            "qty_returned": "qty_returned",
+            "quantity_unit": "quantity_unit",
+            "rate_cents": "rate_cents",
+            "line_total_cents": "line_total_cents",
+            "checkout_condition": "checkout_condition",
+            "checkout_photo_data": "checkout_photo_data",
+            "status": "status"
+          },
+          "createdAtColumn": null,
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-001 · Equipment Hire & Rental Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Booking Lines",
+          "description": "Read-only reporting view bound to SQLite table \"booking_lines\" in FL-001 · Equipment Hire & Rental Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "asset_id",
+          "type": "linked_record",
+          "label": "Asset",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assets",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "asset_unit_id",
+          "type": "linked_record",
+          "label": "Asset Unit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:asset-units",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "qty_hired",
+          "type": "number",
+          "label": "Qty Hired",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_returned",
+          "type": "number",
+          "label": "Qty Returned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity_unit",
+          "type": "short_text",
+          "label": "Quantity Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_cents",
+          "type": "number",
+          "label": "Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_total_cents",
+          "type": "number",
+          "label": "Line Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkout_condition",
+          "type": "short_text",
+          "label": "Checkout Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkout_photo_data",
+          "type": "short_text",
+          "label": "Checkout Photo Data",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Booking Lines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:booking-lines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Booking Lines by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:booking-lines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Booking Lines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:booking-lines",
+                "titleField": "booking_id",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "booking-accessories",
+      "title": "Booking Accessories",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"booking_accessories\" in FL-001 · Equipment Hire & Rental Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Booking Accessories",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-001-equipment-hire-app",
+          "table": "booking_accessories",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "booking_line_id": "booking_line_id",
+            "accessory_id": "accessory_id",
+            "name": "name",
+            "qty_issued": "qty_issued",
+            "qty_returned": "qty_returned",
+            "qty_missing_or_damaged": "qty_missing_or_damaged",
+            "replacement_cost_cents": "replacement_cost_cents",
+            "notes": "notes"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-001 · Equipment Hire & Rental Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Booking Accessories",
+          "description": "Read-only reporting view bound to SQLite table \"booking_accessories\" in FL-001 · Equipment Hire & Rental Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "booking_line_id",
+          "type": "linked_record",
+          "label": "Booking Line",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:booking-lines",
+            "displayFieldIds": [
+              "booking_id",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "accessory_id",
+          "type": "number",
+          "label": "Accessory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qty_issued",
+          "type": "number",
+          "label": "Qty Issued",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_returned",
+          "type": "number",
+          "label": "Qty Returned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_missing_or_damaged",
+          "type": "number",
+          "label": "Qty Missing Or Damaged",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_cost_cents",
+          "type": "number",
+          "label": "Replacement Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Booking Accessories",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:booking-accessories",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Booking Accessories",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:booking-accessories",
+                "titleField": "name",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "returns",
+      "title": "Returns",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in FL-001 · Equipment Hire & Rental Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Returns",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-001-equipment-hire-app",
+          "table": "returns",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "return_code": "return_code",
+            "booking_id": "booking_id",
+            "returned_at": "returned_at",
+            "processed_by_user_id": "processed_by_user_id",
+            "notes": "notes"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-001 · Equipment Hire & Rental Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Returns",
+          "description": "Read-only reporting view bound to SQLite table \"returns\" in FL-001 · Equipment Hire & Rental Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_code",
+          "type": "short_text",
+          "label": "Return Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "processed_by_user_id",
+          "type": "short_text",
+          "label": "Processed By User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Returns",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:returns",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Returns",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:returns",
+                "titleField": "return_code",
+                "limit": 10,
+                "subtitleField": "returned_at"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "inspections",
+      "title": "Inspections",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"inspections\" in FL-001 · Equipment Hire & Rental Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Inspections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-001-equipment-hire-app",
+          "table": "inspections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "return_id": "return_id",
+            "booking_id": "booking_id",
+            "booking_line_id": "booking_line_id",
+            "asset_id": "asset_id",
+            "asset_unit_id": "asset_unit_id",
+            "qty_returned": "qty_returned",
+            "checkout_condition": "checkout_condition",
+            "return_condition": "return_condition",
+            "checkout_photo_data": "checkout_photo_data",
+            "return_photo_data": "return_photo_data",
+            "checklist_json": "checklist_json",
+            "placed_in_maintenance": "placed_in_maintenance",
+            "inspector_notes": "inspector_notes",
+            "inspected_at": "inspected_at",
+            "checkout_photo_meta": "checkout_photo_meta",
+            "return_photo_meta": "return_photo_meta"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-001 · Equipment Hire & Rental Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Inspections",
+          "description": "Read-only reporting view bound to SQLite table \"inspections\" in FL-001 · Equipment Hire & Rental Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_id",
+          "type": "linked_record",
+          "label": "Return",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:returns",
+            "displayFieldIds": [
+              "return_code",
+              "returned_at"
+            ]
+          }
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "booking_line_id",
+          "type": "linked_record",
+          "label": "Booking Line",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:booking-lines",
+            "displayFieldIds": [
+              "booking_id",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "asset_id",
+          "type": "linked_record",
+          "label": "Asset",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:assets",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "asset_unit_id",
+          "type": "linked_record",
+          "label": "Asset Unit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:asset-units",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "qty_returned",
+          "type": "number",
+          "label": "Qty Returned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkout_condition",
+          "type": "short_text",
+          "label": "Checkout Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_condition",
+          "type": "short_text",
+          "label": "Return Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkout_photo_data",
+          "type": "short_text",
+          "label": "Checkout Photo Data",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_photo_data",
+          "type": "short_text",
+          "label": "Return Photo Data",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checklist_json",
+          "type": "long_text",
+          "label": "Checklist Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "placed_in_maintenance",
+          "type": "number",
+          "label": "Placed In Maintenance",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspector_notes",
+          "type": "long_text",
+          "label": "Inspector Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspected_at",
+          "type": "short_text",
+          "label": "Inspected At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkout_photo_meta",
+          "type": "short_text",
+          "label": "Checkout Photo Meta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_photo_meta",
+          "type": "short_text",
+          "label": "Return Photo Meta",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Inspections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Inspections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:inspections",
+                "titleField": "qty_returned",
+                "limit": 10,
+                "subtitleField": "checkout_condition"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-001 · Equipment Hire & Rental Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-001-equipment-hire-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "return_id": "return_id",
+            "inspection_id": "inspection_id",
+            "charge_type": "charge_type",
+            "description": "description",
+            "quantity": "quantity",
+            "unit_amount_cents": "unit_amount_cents",
+            "amount_cents": "amount_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-001 · Equipment Hire & Rental Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-001 · Equipment Hire & Rental Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "return_id",
+          "type": "linked_record",
+          "label": "Return",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:returns",
+            "displayFieldIds": [
+              "return_code",
+              "returned_at"
+            ]
+          }
+        },
+        {
+          "id": "inspection_id",
+          "type": "linked_record",
+          "label": "Inspection",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:inspections",
+            "displayFieldIds": [
+              "qty_returned",
+              "checkout_condition"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_amount_cents",
+          "type": "number",
+          "label": "Unit Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-001 · Equipment Hire & Rental Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-001-equipment-hire-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "allocation": "allocation",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "reference": "reference",
+            "recorded_by_user_id": "recorded_by_user_id",
+            "recorded_at": "recorded_at"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-001 · Equipment Hire & Rental Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-001 · Equipment Hire & Rental Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "allocation",
+          "type": "short_text",
+          "label": "Allocation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by_user_id",
+          "type": "short_text",
+          "label": "Recorded By User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_at",
+          "type": "short_text",
+          "label": "Recorded At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-001-equipment-hire-app",
+      "name": "FL-001 · Equipment Hire & Rental Management",
+      "description": "Equipment hire, tool rental, and plant hire management with period availability grid, bulk and serialised asset tracking, accessory checkout, return inspection photo comparison, separate damage charges, and manual payment tracking.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-001-equipment-hire-forms",
+      "name": "FL-001 · Equipment Hire & Rental Management Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-001 · Equipment Hire & Rental Management's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-001-equipment-hire-app",
+        "linkedSoftnAppId": "@packApp:fl-001-equipment-hire-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "assets",
+          "displayName": "Assets",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "asset-units",
+          "displayName": "Asset Units",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "asset-accessories",
+          "displayName": "Asset Accessories",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bookings",
+          "displayName": "Bookings",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "booking-lines",
+          "displayName": "Booking Lines",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "booking-accessories",
+          "displayName": "Booking Accessories",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "returns",
+          "displayName": "Returns",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "inspections",
+          "displayName": "Inspections",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 8,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 9,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_assets",
+          "kind": "chart",
+          "name": "Total Assets",
+          "spec": {
+            "formId": "@pack:assets",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_assets",
+          "kind": "chart",
+          "name": "Assets by Category",
+          "spec": {
+            "formId": "@pack:assets",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_asset_units",
+          "kind": "chart",
+          "name": "Total Asset Units",
+          "spec": {
+            "formId": "@pack:asset-units",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_asset_units",
+          "kind": "chart",
+          "name": "Asset Units by Status",
+          "spec": {
+            "formId": "@pack:asset-units",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_asset_accessories",
+          "kind": "chart",
+          "name": "Total Asset Accessories",
+          "spec": {
+            "formId": "@pack:asset-accessories",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_bookings",
+          "kind": "chart",
+          "name": "Total Bookings",
+          "spec": {
+            "formId": "@pack:bookings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Assets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:assets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Assets by Category",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:assets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Asset Units",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:asset-units",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Asset Units by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:asset-units",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Asset Accessories",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:asset-accessories",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "asset-units",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "asset-units",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "asset-accessories",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "asset-accessories",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "booking-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "booking-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "booking-accessories",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "booking-accessories",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "asset-units",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "asset-units",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "asset-accessories",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "asset-accessories",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "booking-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "booking-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "booking-accessories",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "booking-accessories",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

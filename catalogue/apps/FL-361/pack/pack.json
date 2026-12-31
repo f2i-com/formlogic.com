@@ -1,0 +1,56 @@
+{
+    "id": "fl-361-commercial-cleaning-scope-estimator",
+    "slug": "fl-361-commercial-cleaning-scope-estimator",
+    "catalogueId": "FL-361",
+    "name": "Commercial Cleaning Scope Estimator",
+    "shortName": "Commercial Cleaning Scope Estimator",
+    "description": "Build a multi-storey commercial room schedule by surface, task, frequency and entered productivity rate. Convert it into exact weekly labour minutes and a client-facing cleaning scope with exclusions while keeping internal labour costs hidden from clients.",
+    "icon": "Sparkles",
+    "category": "Cleaning and building services",
+    "tags": [
+        "fl-361"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-361-commercial-cleaning-scope-estimator.softn",
+    "softnArchiveSha256": "1f056d9edd98aae735cf583732602c666b7a3da5953c17adc370399d0fd806f7",
+    "softnPackAppId": "fl-361-commercial-cleaning-scope-estimator-app",
+    "formsPackAppId": "fl-361-commercial-cleaning-scope-estimator-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "buildings": 2,
+            "rate_cards": 5,
+            "rooms": 12,
+            "cleaning_tasks": 12,
+            "scope_exclusions": 5,
+            "scope_revisions": 3
+        }
+    },
+    "tables": [
+        "buildings",
+        "rate_cards",
+        "rooms",
+        "cleaning_tasks",
+        "scope_exclusions",
+        "scope_revisions"
+    ],
+    "writableTables": [
+        "buildings"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

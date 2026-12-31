@@ -1,0 +1,66 @@
+{
+    "id": "fl-428-rainwater-tank-storage-demand-planner",
+    "slug": "fl-428-rainwater-tank-storage-demand-planner",
+    "catalogueId": "FL-428",
+    "name": "Rainwater Tank Planner",
+    "shortName": "Rainwater Tank Planner",
+    "description": "Simulate daily rainwater tank balances from operator-entered inflows and demand under a stated event order, compare tank capacity scenarios side by side, highlight overflow losses, and record shortfall days when demand exceeds available water.",
+    "icon": "Droplets",
+    "category": "Energy, water and resource recovery",
+    "tags": [
+        "fl-428",
+        "rainwater",
+        "water-storage",
+        "tank-sizing",
+        "nursery",
+        "irrigation",
+        "hydrology"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-428-rainwater-tank-storage-demand-planner.softn",
+    "softnArchiveSha256": "d8ad8a0b4f6850638bb4ee0fa5da2007926ac73be101ee729ee76496e721a41b",
+    "softnPackAppId": "fl-428-rainwater-tank-storage-demand-planner-app",
+    "formsPackAppId": "fl-428-rainwater-tank-storage-demand-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "tanks": 3,
+            "capacity_scenarios": 3,
+            "inflows": 5,
+            "demands": 7,
+            "overflow_events": 2,
+            "shortfall_events": 2
+        }
+    },
+    "tables": [
+        "tanks",
+        "capacity_scenarios",
+        "inflows",
+        "demands",
+        "overflow_events",
+        "shortfall_events"
+    ],
+    "writableTables": [
+        "tanks"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

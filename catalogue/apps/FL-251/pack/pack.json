@@ -1,0 +1,66 @@
+{
+    "id": "fl-251-supplier-invoice-matching",
+    "slug": "fl-251-supplier-invoice-matching",
+    "catalogueId": "FL-251",
+    "name": "Supplier Invoice Matching",
+    "shortName": "Supplier Invoice Matching",
+    "description": "Put purchase orders, goods receipts, and supplier bills side by side. Allocate received quantities to invoice lines at zero tolerance in integer cents and route variances to reviewers with a printable hold report.",
+    "icon": "FileCheck2",
+    "category": "Five to try first",
+    "tags": [
+        "fl-251",
+        "three-way-match",
+        "accounts-payable",
+        "purchasing",
+        "invoice-matching"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-251-supplier-invoice-matching.softn",
+    "softnArchiveSha256": "e101dd5b0416cfa20f50fe05fd0403a4c0b5b5913c4b9933a0a8274ecd646591",
+    "softnPackAppId": "fl-251-supplier-invoice-matching-app",
+    "formsPackAppId": "fl-251-supplier-invoice-matching-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "suppliers": 3,
+            "po_lines": 5,
+            "receipts": 4,
+            "bill_lines": 6,
+            "allocations": 4,
+            "holds": 3,
+            "decisions": 1
+        }
+    },
+    "tables": [
+        "suppliers",
+        "po_lines",
+        "receipts",
+        "bill_lines",
+        "allocations",
+        "holds",
+        "decisions"
+    ],
+    "writableTables": [
+        "suppliers"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

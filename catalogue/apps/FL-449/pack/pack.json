@@ -1,0 +1,66 @@
+{
+    "id": "fl-449-mine-equipment-hour-meter-reconciliation",
+    "slug": "fl-449-mine-equipment-hour-meter-reconciliation",
+    "catalogueId": "FL-449",
+    "name": "Mine Equipment Hour Meter Reconciliation",
+    "shortName": "Mine Equipment Hour Meter Reconciliation",
+    "description": "Compare shift readings, workshop inspections, meter exchanges, and supplier hour statements for mine mobile plant using exact integer tenths-of-hours arithmetic. Preserve continuous cumulative machine hours across meter replacements and crossing shifts without negative utilisation resets, flag backward readings and discrepancies, and seal SHA-256 reconciliation statements.",
+    "icon": "Gauge",
+    "category": "Mining dispatch and maintenance",
+    "tags": [
+        "fl-449",
+        "mining",
+        "hour-meter",
+        "reconciliation",
+        "fleet-maintenance",
+        "meter-exchange",
+        "hire-hours"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-449-mine-equipment-hour-meter-reconciliation.softn",
+    "softnArchiveSha256": "8cd7e23aa1996d1d99fb40d22c690e08d2d478f90685ac2c84823131639d4425",
+    "softnPackAppId": "fl-449-mine-equipment-hour-meter-reconciliation-app",
+    "formsPackAppId": "fl-449-mine-equipment-hour-meter-reconciliation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Perth",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "mine_assets": 2,
+            "meter_series": 3,
+            "shift_logs": 2,
+            "hour_readings": 7,
+            "meter_replacements": 1,
+            "supplier_statements": 2
+        }
+    },
+    "tables": [
+        "mine_assets",
+        "meter_series",
+        "shift_logs",
+        "hour_readings",
+        "meter_replacements",
+        "supplier_statements"
+    ],
+    "writableTables": [
+        "mine_assets"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

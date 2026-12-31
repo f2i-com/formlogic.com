@@ -1,0 +1,43 @@
+{
+  "id": "fl-195-conference-programme",
+  "slug": "fl-195-conference-programme",
+  "catalogueId": "FL-195",
+  "name": "Conference Programme & Speaker Submissions",
+  "shortName": "Conference Programme & Speaker Submissions",
+  "description": "Collect conference abstracts, assign independent private reviewers, shortlist and accept talks, place sessions into multi-track timetables while blocking simultaneous speaker double-bookings across tracks, publish speaker bios and room changes, and track Owner-only honoraria.",
+  "icon": "CalendarDays",
+  "category": "Events & entertainment",
+  "tags": [
+    "call for papers",
+    "session planning",
+    "conference programme",
+    "speaker submissions",
+    "abstract review",
+    "track timetable"
+  ],
+  "version": "1.0.1",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-195-conference-programme.softn",
+  "softnArchiveSha256": "115114ef427c6881c796397d8f73c4c919be3ba623bb3805b2341b8811244594",
+  "softnPackAppId": "fl-195-conference-programme-app",
+  "formsPackAppId": "fl-195-conference-programme-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "tracks",
+    "rooms",
+    "speakers",
+    "submissions",
+    "reviews",
+    "sessions",
+    "appearances",
+    "honoraria"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

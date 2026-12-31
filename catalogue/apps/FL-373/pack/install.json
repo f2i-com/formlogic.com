@@ -1,0 +1,1977 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-373-community-noticeboard-moderation",
+        "name": "Community Noticeboard Moderation (SoftN + Forms)",
+        "description": "Collect community notices, assign moderation review by venue, reserve scarce physical noticeboard space by size and date range, queue overflow notices until a placement ends, print expired or withdrawn removal lists, and seal privacy-safe board digests without exposing paid ads or private submitter details.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-373",
+            "community-noticeboard",
+            "moderation",
+            "venue-boards",
+            "space-allocation",
+            "removal-lists"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "notice-boards",
+            "title": "Notice Boards",
+            "icon": "ClipboardCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"notice_boards\" in Community Noticeboard Moderation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Notice Boards",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-373-community-noticeboard-moderation-app",
+                    "table": "notice_boards",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "board_code": "board_code",
+                        "board_name": "board_name",
+                        "venue_name": "venue_name",
+                        "location_detail": "location_detail",
+                        "total_spaces": "total_spaces",
+                        "max_display_days": "max_display_days",
+                        "guidelines_url": "guidelines_url",
+                        "venue_contact_email": "venue_contact_email",
+                        "notes": "notes",
+                        "council_asset_ref": "council_asset_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Notice Boards",
+                    "description": "Synced live to SQLite table \"notice_boards\" in Community Noticeboard Moderation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "board_code",
+                    "type": "short_text",
+                    "label": "Board Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "board_name",
+                    "type": "short_text",
+                    "label": "Board Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location_detail",
+                    "type": "short_text",
+                    "label": "Location Detail",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_spaces",
+                    "type": "number",
+                    "label": "Total Spaces",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_display_days",
+                    "type": "number",
+                    "label": "Max Display Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guidelines_url",
+                    "type": "url",
+                    "label": "Guidelines URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_contact_email",
+                    "type": "email",
+                    "label": "Venue Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "council_asset_ref",
+                    "type": "short_text",
+                    "label": "Council Asset Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Notice Boards",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:notice-boards",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Notice Boards",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:notice-boards",
+                                "titleField": "board_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "applicants",
+            "title": "Applicants",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"applicants\" in Community Noticeboard Moderation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Applicants",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-373-community-noticeboard-moderation-app",
+                    "table": "applicants",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "applicant_code": "applicant_code",
+                        "organisation_name": "organisation_name",
+                        "applicant_type": "applicant_type",
+                        "public_contact_label": "public_contact_label",
+                        "private_submitter_name": "private_submitter_name",
+                        "private_contact_email": "private_contact_email",
+                        "private_contact_phone": "private_contact_phone",
+                        "applicant_user_id": "applicant_user_id",
+                        "total_submissions": "total_submissions",
+                        "flagged_count": "flagged_count",
+                        "status": "status",
+                        "notes": "notes",
+                        "community_reg_ref": "community_reg_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Community Noticeboard Moderation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Applicants",
+                    "description": "Read-only reporting view bound to SQLite table \"applicants\" in Community Noticeboard Moderation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applicant_code",
+                    "type": "short_text",
+                    "label": "Applicant Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organisation_name",
+                    "type": "short_text",
+                    "label": "Organisation Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "applicant_type",
+                    "type": "short_text",
+                    "label": "Applicant Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_contact_label",
+                    "type": "short_text",
+                    "label": "Public Contact Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_submitter_name",
+                    "type": "short_text",
+                    "label": "Private Submitter Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_contact_email",
+                    "type": "email",
+                    "label": "Private Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_contact_phone",
+                    "type": "phone",
+                    "label": "Private Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applicant_user_id",
+                    "type": "short_text",
+                    "label": "Applicant User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_submissions",
+                    "type": "number",
+                    "label": "Total Submissions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_count",
+                    "type": "number",
+                    "label": "Flagged Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "community_reg_ref",
+                    "type": "short_text",
+                    "label": "Community Reg Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Applicants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:applicants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Applicants by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:applicants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Applicants",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:applicants",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "notice-sizes",
+            "title": "Notice Sizes",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"notice_sizes\" in Community Noticeboard Moderation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Notice Sizes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-373-community-noticeboard-moderation-app",
+                    "table": "notice_sizes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "size_code": "size_code",
+                        "size_label": "size_label",
+                        "space_units": "space_units",
+                        "dimensions_mm": "dimensions_mm",
+                        "status": "status",
+                        "notes": "notes",
+                        "template_spec_ref": "template_spec_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Community Noticeboard Moderation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Notice Sizes",
+                    "description": "Read-only reporting view bound to SQLite table \"notice_sizes\" in Community Noticeboard Moderation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_code",
+                    "type": "short_text",
+                    "label": "Size Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_label",
+                    "type": "short_text",
+                    "label": "Size Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "space_units",
+                    "type": "number",
+                    "label": "Space Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dimensions_mm",
+                    "type": "short_text",
+                    "label": "Dimensions Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "template_spec_ref",
+                    "type": "short_text",
+                    "label": "Template Spec Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Notice Sizes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:notice-sizes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Notice Sizes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:notice-sizes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Notice Sizes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:notice-sizes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "notices",
+            "title": "Notices",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"notices\" in Community Noticeboard Moderation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Notices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-373-community-noticeboard-moderation-app",
+                    "table": "notices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "notice_code": "notice_code",
+                        "board_id": "board_id",
+                        "applicant_id": "applicant_id",
+                        "size_id": "size_id",
+                        "headline": "headline",
+                        "category": "category",
+                        "summary_text": "summary_text",
+                        "public_display_contact": "public_display_contact",
+                        "submission_date": "submission_date",
+                        "requested_start_date": "requested_start_date",
+                        "requested_end_date": "requested_end_date",
+                        "moderation_status": "moderation_status",
+                        "decision_reason": "decision_reason",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "notes": "notes",
+                        "intake_ref": "intake_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Community Noticeboard Moderation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Notices",
+                    "description": "Read-only reporting view bound to SQLite table \"notices\" in Community Noticeboard Moderation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_code",
+                    "type": "short_text",
+                    "label": "Notice Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "board_id",
+                    "type": "linked_record",
+                    "label": "Board",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:notice-boards",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "applicant_id",
+                    "type": "linked_record",
+                    "label": "Applicant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:applicants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "size_id",
+                    "type": "linked_record",
+                    "label": "Size",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:notice-sizes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "headline",
+                    "type": "short_text",
+                    "label": "Headline",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_text",
+                    "type": "long_text",
+                    "label": "Summary Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_display_contact",
+                    "type": "short_text",
+                    "label": "Public Display Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submission_date",
+                    "type": "date",
+                    "label": "Submission Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_start_date",
+                    "type": "date",
+                    "label": "Requested Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_end_date",
+                    "type": "date",
+                    "label": "Requested End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "moderation_status",
+                    "type": "short_text",
+                    "label": "Moderation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_reason",
+                    "type": "long_text",
+                    "label": "Decision Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_ref",
+                    "type": "short_text",
+                    "label": "Intake Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Notices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:notices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Notices by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:notices",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Notices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:notices",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "notice_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "board-placements",
+            "title": "Board Placements",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"board_placements\" in Community Noticeboard Moderation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Board Placements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-373-community-noticeboard-moderation-app",
+                    "table": "board_placements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "placement_code": "placement_code",
+                        "board_id": "board_id",
+                        "notice_id": "notice_id",
+                        "applicant_id": "applicant_id",
+                        "size_id": "size_id",
+                        "space_units": "space_units",
+                        "start_date": "start_date",
+                        "expiry_date": "expiry_date",
+                        "placement_status": "placement_status",
+                        "queue_position": "queue_position",
+                        "removal_reason": "removal_reason",
+                        "removed_date": "removed_date",
+                        "placed_by": "placed_by",
+                        "removed_by": "removed_by",
+                        "notes": "notes",
+                        "pin_zone_ref": "pin_zone_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Community Noticeboard Moderation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Board Placements",
+                    "description": "Read-only reporting view bound to SQLite table \"board_placements\" in Community Noticeboard Moderation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_code",
+                    "type": "short_text",
+                    "label": "Placement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "board_id",
+                    "type": "linked_record",
+                    "label": "Board",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:notice-boards",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "notice_id",
+                    "type": "linked_record",
+                    "label": "Notice",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:notices",
+                        "displayFieldIds": [
+                            "business_code",
+                            "notice_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "applicant_id",
+                    "type": "linked_record",
+                    "label": "Applicant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:applicants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "size_id",
+                    "type": "linked_record",
+                    "label": "Size",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:notice-sizes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "space_units",
+                    "type": "number",
+                    "label": "Space Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_status",
+                    "type": "short_text",
+                    "label": "Placement Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "queue_position",
+                    "type": "number",
+                    "label": "Queue Position",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_reason",
+                    "type": "long_text",
+                    "label": "Removal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_date",
+                    "type": "date",
+                    "label": "Removed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placed_by",
+                    "type": "short_text",
+                    "label": "Placed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_by",
+                    "type": "short_text",
+                    "label": "Removed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pin_zone_ref",
+                    "type": "short_text",
+                    "label": "Pin Zone Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Board Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:board-placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Board Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:board-placements",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "placement_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "moderation-logs",
+            "title": "Moderation Logs",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"moderation_logs\" in Community Noticeboard Moderation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Moderation Logs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-373-community-noticeboard-moderation-app",
+                    "table": "moderation_logs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "log_code": "log_code",
+                        "board_id": "board_id",
+                        "notice_id": "notice_id",
+                        "applicant_id": "applicant_id",
+                        "placement_id": "placement_id",
+                        "event_type": "event_type",
+                        "reason": "reason",
+                        "event_date": "event_date",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "case_ref": "case_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Community Noticeboard Moderation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Moderation Logs",
+                    "description": "Read-only reporting view bound to SQLite table \"moderation_logs\" in Community Noticeboard Moderation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "log_code",
+                    "type": "short_text",
+                    "label": "Log Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "board_id",
+                    "type": "linked_record",
+                    "label": "Board",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:notice-boards",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "notice_id",
+                    "type": "linked_record",
+                    "label": "Notice",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:notices",
+                        "displayFieldIds": [
+                            "business_code",
+                            "notice_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "applicant_id",
+                    "type": "linked_record",
+                    "label": "Applicant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:applicants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:board-placements",
+                        "displayFieldIds": [
+                            "business_code",
+                            "placement_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "case_ref",
+                    "type": "short_text",
+                    "label": "Case Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Moderation Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:moderation-logs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Moderation Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:moderation-logs",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "log_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "board-digests",
+            "title": "Board Digests",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"board_digests\" in Community Noticeboard Moderation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Board Digests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-373-community-noticeboard-moderation-app",
+                    "table": "board_digests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "digest_code": "digest_code",
+                        "board_id": "board_id",
+                        "digest_title": "digest_title",
+                        "as_of_date": "as_of_date",
+                        "total_spaces": "total_spaces",
+                        "occupied_spaces": "occupied_spaces",
+                        "available_spaces": "available_spaces",
+                        "active_count": "active_count",
+                        "queued_count": "queued_count",
+                        "due_for_removal_count": "due_for_removal_count",
+                        "published_by": "published_by",
+                        "status": "status",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "print_run_ref": "print_run_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Community Noticeboard Moderation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Board Digests",
+                    "description": "Read-only reporting view bound to SQLite table \"board_digests\" in Community Noticeboard Moderation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "digest_code",
+                    "type": "short_text",
+                    "label": "Digest Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "board_id",
+                    "type": "linked_record",
+                    "label": "Board",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:notice-boards",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "digest_title",
+                    "type": "short_text",
+                    "label": "Digest Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "as_of_date",
+                    "type": "date",
+                    "label": "As Of Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_spaces",
+                    "type": "number",
+                    "label": "Total Spaces",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "occupied_spaces",
+                    "type": "number",
+                    "label": "Occupied Spaces",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "available_spaces",
+                    "type": "number",
+                    "label": "Available Spaces",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "active_count",
+                    "type": "number",
+                    "label": "Active Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "queued_count",
+                    "type": "number",
+                    "label": "Queued Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_for_removal_count",
+                    "type": "number",
+                    "label": "Due For Removal Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_by",
+                    "type": "short_text",
+                    "label": "Published By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "print_run_ref",
+                    "type": "short_text",
+                    "label": "Print Run Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Board Digests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:board-digests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Board Digests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:board-digests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Board Digests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:board-digests",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-373-community-noticeboard-moderation-app",
+            "name": "Community Noticeboard Moderation",
+            "description": "Collect community notices, assign moderation review by venue, reserve scarce physical noticeboard space by size and date range, queue overflow notices until a placement ends, print expired or withdrawn removal lists, and seal privacy-safe board digests without exposing paid ads or private submitter details.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-373-community-noticeboard-moderation-forms",
+            "name": "Community Noticeboard Moderation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Community Noticeboard Moderation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-373-community-noticeboard-moderation-app",
+                "linkedSoftnAppId": "@packApp:fl-373-community-noticeboard-moderation-app"
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "notice-boards",
+                    "displayName": "Notice Boards",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "applicants",
+                    "displayName": "Applicants",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "notice-sizes",
+                    "displayName": "Notice Sizes",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "notices",
+                    "displayName": "Notices",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "board-placements",
+                    "displayName": "Board Placements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "moderation-logs",
+                    "displayName": "Moderation Logs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "board-digests",
+                    "displayName": "Board Digests",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_notice_boards",
+                    "kind": "chart",
+                    "name": "Total Notice Boards",
+                    "spec": {
+                        "formId": "@pack:notice-boards",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_applicants",
+                    "kind": "chart",
+                    "name": "Total Applicants",
+                    "spec": {
+                        "formId": "@pack:applicants",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_applicants",
+                    "kind": "chart",
+                    "name": "Applicants by Status",
+                    "spec": {
+                        "formId": "@pack:applicants",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_notice_sizes",
+                    "kind": "chart",
+                    "name": "Total Notice Sizes",
+                    "spec": {
+                        "formId": "@pack:notice-sizes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_notices",
+                    "kind": "chart",
+                    "name": "Total Notices",
+                    "spec": {
+                        "formId": "@pack:notices",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Notice Boards",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:notice-boards",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Applicants",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:applicants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Applicants by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:applicants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Notice Sizes",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:notice-sizes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Notices",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:notices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "notice-boards",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "notice-boards",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "notice-boards",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "notice-boards",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "applicants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "applicants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "notice-sizes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "notice-sizes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "notices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "notices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "board-placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "board-placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "moderation-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "moderation-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "board-digests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "board-digests",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "notice-boards",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "notice-boards",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "applicants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "applicants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "notice-sizes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "notice-sizes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "notices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "notices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "board-placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "board-placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "moderation-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "moderation-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "board-digests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "board-digests",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

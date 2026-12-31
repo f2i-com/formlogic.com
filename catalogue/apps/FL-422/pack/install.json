@@ -1,0 +1,2288 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-422-warehouse-slotting-pick-distance-review",
+        "name": "Warehouse Slotting Review (SoftN + Forms)",
+        "description": "Import historical pick frequency, map warehouse bins to measured walking distances, compare current versus proposed slotting scenarios counting every displaced item's extra travel, and protect fixed and incompatible locations without moving live inventory.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-422",
+            "warehouse",
+            "slotting",
+            "pick-distance",
+            "pick-routes",
+            "bin-layout",
+            "logistics"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "locations",
+            "title": "Locations",
+            "icon": "MapPin",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"locations\" in Warehouse Slotting Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Locations",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-422-warehouse-slotting-pick-distance-review-app",
+                    "table": "locations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "location_code": "location_code",
+                        "location_name": "location_name",
+                        "zone_code": "zone_code",
+                        "aisle_bay": "aisle_bay",
+                        "bin_level": "bin_level",
+                        "storage_class": "storage_class",
+                        "max_weight_grams": "max_weight_grams",
+                        "is_fixed_bin": "is_fixed_bin",
+                        "zone_supervisor_email": "zone_supervisor_email",
+                        "layout_map_url": "layout_map_url",
+                        "public_notes": "public_notes",
+                        "slotting_notes": "slotting_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Locations",
+                    "description": "Synced live to SQLite table \"locations\" in Warehouse Slotting Review. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_code",
+                    "type": "short_text",
+                    "label": "Location Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location_name",
+                    "type": "short_text",
+                    "label": "Location Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_code",
+                    "type": "short_text",
+                    "label": "Zone Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aisle_bay",
+                    "type": "short_text",
+                    "label": "Aisle Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_level",
+                    "type": "short_text",
+                    "label": "Bin Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_class",
+                    "type": "short_text",
+                    "label": "Storage Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_weight_grams",
+                    "type": "number",
+                    "label": "Max Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_fixed_bin",
+                    "type": "number",
+                    "label": "Is Fixed Bin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_supervisor_email",
+                    "type": "email",
+                    "label": "Zone Supervisor Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "layout_map_url",
+                    "type": "url",
+                    "label": "Layout Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slotting_notes",
+                    "type": "long_text",
+                    "label": "Slotting Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:locations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:locations",
+                                "titleField": "location_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "distances",
+            "title": "Distances",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"distances\" in Warehouse Slotting Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Distances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-422-warehouse-slotting-pick-distance-review-app",
+                    "table": "distances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "distance_code": "distance_code",
+                        "location_id": "location_id",
+                        "origin_point": "origin_point",
+                        "one_way_distance_cm": "one_way_distance_cm",
+                        "measurement_method": "measurement_method",
+                        "measured_date": "measured_date",
+                        "measured_by": "measured_by",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "measurement_notes": "measurement_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Slotting Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Distances",
+                    "description": "Read-only reporting view bound to SQLite table \"distances\" in Warehouse Slotting Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distance_code",
+                    "type": "short_text",
+                    "label": "Distance Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location_id",
+                    "type": "linked_record",
+                    "label": "Location",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:locations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "origin_point",
+                    "type": "short_text",
+                    "label": "Origin Point",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "one_way_distance_cm",
+                    "type": "number",
+                    "label": "One Way Distance Cm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_method",
+                    "type": "short_text",
+                    "label": "Measurement Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_date",
+                    "type": "date",
+                    "label": "Measured Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_by",
+                    "type": "short_text",
+                    "label": "Measured By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_notes",
+                    "type": "long_text",
+                    "label": "Measurement Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Distances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:distances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Distances by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:distances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Distances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:distances",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "skus",
+            "title": "SKUs",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"skus\" in Warehouse Slotting Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save SKUs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-422-warehouse-slotting-pick-distance-review-app",
+                    "table": "skus",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sku_code": "sku_code",
+                        "sku_title": "sku_title",
+                        "category_name": "category_name",
+                        "current_location_id": "current_location_id",
+                        "handling_class": "handling_class",
+                        "unit_weight_grams": "unit_weight_grams",
+                        "unit_value_cents": "unit_value_cents",
+                        "currency": "currency",
+                        "is_fixed_location": "is_fixed_location",
+                        "fixed_reason": "fixed_reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "ergonomic_notes": "ergonomic_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Slotting Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "SKUs",
+                    "description": "Read-only reporting view bound to SQLite table \"skus\" in Warehouse Slotting Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_title",
+                    "type": "short_text",
+                    "label": "SKU Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category_name",
+                    "type": "short_text",
+                    "label": "Category Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_location_id",
+                    "type": "number",
+                    "label": "Current Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handling_class",
+                    "type": "short_text",
+                    "label": "Handling Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_weight_grams",
+                    "type": "number",
+                    "label": "Unit Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_value_cents",
+                    "type": "number",
+                    "label": "Unit Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_fixed_location",
+                    "type": "number",
+                    "label": "Is Fixed Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fixed_reason",
+                    "type": "long_text",
+                    "label": "Fixed Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ergonomic_notes",
+                    "type": "long_text",
+                    "label": "Ergonomic Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total SKUs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "SKUs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent SKUs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:skus",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pick-history",
+            "title": "Pick History",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pick_history\" in Warehouse Slotting Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pick History",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-422-warehouse-slotting-pick-distance-review-app",
+                    "table": "pick_history",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "history_code": "history_code",
+                        "sku_id": "sku_id",
+                        "period_code": "period_code",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "pick_count": "pick_count",
+                        "units_picked": "units_picked",
+                        "source_ref": "source_ref",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "import_batch_note": "import_batch_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Slotting Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pick History",
+                    "description": "Read-only reporting view bound to SQLite table \"pick_history\" in Warehouse Slotting Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "history_code",
+                    "type": "short_text",
+                    "label": "History Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pick_count",
+                    "type": "number",
+                    "label": "Pick Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "units_picked",
+                    "type": "number",
+                    "label": "Units Picked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_ref",
+                    "type": "short_text",
+                    "label": "Source Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_note",
+                    "type": "short_text",
+                    "label": "Import Batch Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pick History",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pick-history",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pick History by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pick-history",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pick History",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pick-history",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "restrictions",
+            "title": "Restrictions",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"restrictions\" in Warehouse Slotting Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Restrictions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-422-warehouse-slotting-pick-distance-review-app",
+                    "table": "restrictions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "restriction_code": "restriction_code",
+                        "restriction_name": "restriction_name",
+                        "rule_type": "rule_type",
+                        "sku_id": "sku_id",
+                        "location_id": "location_id",
+                        "handling_class": "handling_class",
+                        "target_storage_class": "target_storage_class",
+                        "target_zone_code": "target_zone_code",
+                        "max_weight_grams": "max_weight_grams",
+                        "severity": "severity",
+                        "reason": "reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "compliance_ref": "compliance_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Slotting Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Restrictions",
+                    "description": "Read-only reporting view bound to SQLite table \"restrictions\" in Warehouse Slotting Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "restriction_code",
+                    "type": "short_text",
+                    "label": "Restriction Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "restriction_name",
+                    "type": "short_text",
+                    "label": "Restriction Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_type",
+                    "type": "short_text",
+                    "label": "Rule Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "location_id",
+                    "type": "linked_record",
+                    "label": "Location",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:locations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "handling_class",
+                    "type": "short_text",
+                    "label": "Handling Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_storage_class",
+                    "type": "short_text",
+                    "label": "Target Storage Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_zone_code",
+                    "type": "short_text",
+                    "label": "Target Zone Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_weight_grams",
+                    "type": "number",
+                    "label": "Max Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compliance_ref",
+                    "type": "short_text",
+                    "label": "Compliance Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Restrictions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:restrictions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Restrictions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:restrictions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Restrictions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:restrictions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scenarios",
+            "title": "Scenarios",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scenarios\" in Warehouse Slotting Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scenarios",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-422-warehouse-slotting-pick-distance-review-app",
+                    "table": "scenarios",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "scenario_code": "scenario_code",
+                        "scenario_name": "scenario_name",
+                        "period_code": "period_code",
+                        "origin_point": "origin_point",
+                        "travel_basis": "travel_basis",
+                        "reviewer_user_id": "reviewer_user_id",
+                        "est_rebin_cost_cents": "est_rebin_cost_cents",
+                        "currency": "currency",
+                        "warehouse_current_travel_cm": "warehouse_current_travel_cm",
+                        "warehouse_proposed_travel_cm": "warehouse_proposed_travel_cm",
+                        "gross_savings_cm": "gross_savings_cm",
+                        "displaced_extra_travel_cm": "displaced_extra_travel_cm",
+                        "net_savings_cm": "net_savings_cm",
+                        "net_savings_bps": "net_savings_bps",
+                        "moved_sku_count": "moved_sku_count",
+                        "displaced_sku_count": "displaced_sku_count",
+                        "total_picks_evaluated": "total_picks_evaluated",
+                        "blocked_violation_count": "blocked_violation_count",
+                        "warning_count": "warning_count",
+                        "unresolved_collision_count": "unresolved_collision_count",
+                        "compliance_status": "compliance_status",
+                        "violations_json": "violations_json",
+                        "warnings_json": "warnings_json",
+                        "needs_recalc": "needs_recalc",
+                        "last_evaluated_date": "last_evaluated_date",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_sealed": "was_sealed",
+                        "sealed_at": "sealed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "review_summary_note": "review_summary_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Slotting Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scenarios",
+                    "description": "Read-only reporting view bound to SQLite table \"scenarios\" in Warehouse Slotting Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_code",
+                    "type": "short_text",
+                    "label": "Scenario Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_name",
+                    "type": "short_text",
+                    "label": "Scenario Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_point",
+                    "type": "short_text",
+                    "label": "Origin Point",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "travel_basis",
+                    "type": "short_text",
+                    "label": "Travel Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_user_id",
+                    "type": "short_text",
+                    "label": "Reviewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "est_rebin_cost_cents",
+                    "type": "number",
+                    "label": "Est Rebin Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_current_travel_cm",
+                    "type": "number",
+                    "label": "Warehouse Current Travel Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_proposed_travel_cm",
+                    "type": "number",
+                    "label": "Warehouse Proposed Travel Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_savings_cm",
+                    "type": "number",
+                    "label": "Gross Savings Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "displaced_extra_travel_cm",
+                    "type": "number",
+                    "label": "Displaced Extra Travel Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_savings_cm",
+                    "type": "number",
+                    "label": "Net Savings Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_savings_bps",
+                    "type": "number",
+                    "label": "Net Savings Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "moved_sku_count",
+                    "type": "number",
+                    "label": "Moved SKU Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "displaced_sku_count",
+                    "type": "number",
+                    "label": "Displaced SKU Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_picks_evaluated",
+                    "type": "number",
+                    "label": "Total Picks Evaluated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocked_violation_count",
+                    "type": "number",
+                    "label": "Blocked Violation Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warning_count",
+                    "type": "number",
+                    "label": "Warning Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unresolved_collision_count",
+                    "type": "number",
+                    "label": "Unresolved Collision Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compliance_status",
+                    "type": "short_text",
+                    "label": "Compliance Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "violations_json",
+                    "type": "long_text",
+                    "label": "Violations Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warnings_json",
+                    "type": "long_text",
+                    "label": "Warnings Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_recalc",
+                    "type": "number",
+                    "label": "Needs Recalc",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_evaluated_date",
+                    "type": "date",
+                    "label": "Last Evaluated Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_summary_note",
+                    "type": "long_text",
+                    "label": "Review Summary Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scenarios by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scenarios",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scenario-moves",
+            "title": "Scenario Moves",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scenario_moves\" in Warehouse Slotting Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scenario Moves",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-422-warehouse-slotting-pick-distance-review-app",
+                    "table": "scenario_moves",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "move_code": "move_code",
+                        "scenario_id": "scenario_id",
+                        "sku_id": "sku_id",
+                        "from_location_id": "from_location_id",
+                        "to_location_id": "to_location_id",
+                        "move_role": "move_role",
+                        "linked_move_code": "linked_move_code",
+                        "pick_count": "pick_count",
+                        "from_distance_cm": "from_distance_cm",
+                        "to_distance_cm": "to_distance_cm",
+                        "current_travel_cm": "current_travel_cm",
+                        "proposed_travel_cm": "proposed_travel_cm",
+                        "savings_cm": "savings_cm",
+                        "extra_travel_cm": "extra_travel_cm",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "displacement_note": "displacement_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Slotting Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scenario Moves",
+                    "description": "Read-only reporting view bound to SQLite table \"scenario_moves\" in Warehouse Slotting Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_code",
+                    "type": "short_text",
+                    "label": "Move Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scenarios",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_location_id",
+                    "type": "number",
+                    "label": "From Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_location_id",
+                    "type": "number",
+                    "label": "To Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "move_role",
+                    "type": "short_text",
+                    "label": "Move Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_move_code",
+                    "type": "url",
+                    "label": "Linked Move Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pick_count",
+                    "type": "number",
+                    "label": "Pick Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "from_distance_cm",
+                    "type": "number",
+                    "label": "From Distance Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_distance_cm",
+                    "type": "number",
+                    "label": "To Distance Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_travel_cm",
+                    "type": "number",
+                    "label": "Current Travel Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_travel_cm",
+                    "type": "number",
+                    "label": "Proposed Travel Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "savings_cm",
+                    "type": "number",
+                    "label": "Savings Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extra_travel_cm",
+                    "type": "number",
+                    "label": "Extra Travel Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "displacement_note",
+                    "type": "short_text",
+                    "label": "Displacement Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scenario Moves",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenario-moves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scenario Moves by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenario-moves",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scenario Moves",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scenario-moves",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-422-warehouse-slotting-pick-distance-review-app",
+            "name": "Warehouse Slotting Review",
+            "description": "Import historical pick frequency, map warehouse bins to measured walking distances, compare current versus proposed slotting scenarios counting every displaced item's extra travel, and protect fixed and incompatible locations without moving live inventory.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-422-warehouse-slotting-pick-distance-review-forms",
+            "name": "Warehouse Slotting Review Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Warehouse Slotting Review's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-422-warehouse-slotting-pick-distance-review-app",
+                "linkedSoftnAppId": "@packApp:fl-422-warehouse-slotting-pick-distance-review-app"
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "locations",
+                    "displayName": "Locations",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "distances",
+                    "displayName": "Distances",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "skus",
+                    "displayName": "SKUs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pick-history",
+                    "displayName": "Pick History",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "restrictions",
+                    "displayName": "Restrictions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scenarios",
+                    "displayName": "Scenarios",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scenario-moves",
+                    "displayName": "Scenario Moves",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_locations",
+                    "kind": "chart",
+                    "name": "Total Locations",
+                    "spec": {
+                        "formId": "@pack:locations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_distances",
+                    "kind": "chart",
+                    "name": "Total Distances",
+                    "spec": {
+                        "formId": "@pack:distances",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_distances",
+                    "kind": "chart",
+                    "name": "Distances by Status",
+                    "spec": {
+                        "formId": "@pack:distances",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_skus",
+                    "kind": "chart",
+                    "name": "Total SKUs",
+                    "spec": {
+                        "formId": "@pack:skus",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_pick_history",
+                    "kind": "chart",
+                    "name": "Total Pick History",
+                    "spec": {
+                        "formId": "@pack:pick-history",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:locations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Distances",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:distances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Distances by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:distances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total SKUs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Pick History",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pick-history",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "distances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "distances",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pick-history",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pick-history",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "restrictions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "restrictions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenario-moves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenario-moves",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "distances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "distances",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pick-history",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pick-history",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "restrictions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "restrictions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenario-moves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenario-moves",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

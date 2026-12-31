@@ -1,0 +1,1981 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-355-tender-win-loss-debriefs",
+        "name": "Tender Win & Loss Debriefs (SoftN + Forms)",
+        "description": "Capture bid effort, decision dates and buyer feedback after submission. Compare wins, losses and bid cost by service line with a separate view for withdrawn responses.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-355"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "bids",
+            "title": "Bids",
+            "icon": "Award",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"bids\" in Tender Win & Loss Debriefs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bids",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-355-tender-win-loss-debriefs-app",
+                    "table": "bids",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "opportunity_code": "opportunity_code",
+                        "tender_title": "tender_title",
+                        "buyer_name": "buyer_name",
+                        "customer_segment": "customer_segment",
+                        "service_line": "service_line",
+                        "submitted_date": "submitted_date",
+                        "submitted_value_cents": "submitted_value_cents",
+                        "estimator_name": "estimator_name",
+                        "crm_ref": "crm_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bids",
+                    "description": "Synced live to SQLite table \"bids\" in Tender Win & Loss Debriefs. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opportunity_code",
+                    "type": "short_text",
+                    "label": "Opportunity Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tender_title",
+                    "type": "short_text",
+                    "label": "Tender Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_segment",
+                    "type": "short_text",
+                    "label": "Customer Segment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_line",
+                    "type": "short_text",
+                    "label": "Service Line",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_date",
+                    "type": "date",
+                    "label": "Submitted Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_value_cents",
+                    "type": "number",
+                    "label": "Submitted Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimator_name",
+                    "type": "short_text",
+                    "label": "Estimator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crm_ref",
+                    "type": "short_text",
+                    "label": "Crm Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bids",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bids",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bids",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bids",
+                                "titleField": "opportunity_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bid-hours",
+            "title": "Bid Hours",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bid_hours\" in Tender Win & Loss Debriefs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bid Hours",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-355-tender-win-loss-debriefs-app",
+                    "table": "bid_hours",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "hour_code": "hour_code",
+                        "bid_id": "bid_id",
+                        "person_name": "person_name",
+                        "role_label": "role_label",
+                        "effort_phase": "effort_phase",
+                        "recorded_date": "recorded_date",
+                        "hours_tenths": "hours_tenths",
+                        "internal_rate_cents": "internal_rate_cents",
+                        "labour_cost_cents": "labour_cost_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "recorded_by_user_id": "recorded_by_user_id",
+                        "timesheet_ref": "timesheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tender Win & Loss Debriefs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bid Hours",
+                    "description": "Read-only reporting view bound to SQLite table \"bid_hours\" in Tender Win & Loss Debriefs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hour_code",
+                    "type": "short_text",
+                    "label": "Hour Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bid_id",
+                    "type": "linked_record",
+                    "label": "Bid",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bids",
+                        "displayFieldIds": [
+                            "business_code",
+                            "opportunity_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "person_name",
+                    "type": "short_text",
+                    "label": "Person Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "role_label",
+                    "type": "short_text",
+                    "label": "Role Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effort_phase",
+                    "type": "short_text",
+                    "label": "Effort Phase",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_date",
+                    "type": "date",
+                    "label": "Recorded Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hours_tenths",
+                    "type": "number",
+                    "label": "Hours Tenths",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_rate_cents",
+                    "type": "number",
+                    "label": "Internal Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_cost_cents",
+                    "type": "number",
+                    "label": "Labour Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_user_id",
+                    "type": "short_text",
+                    "label": "Recorded By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timesheet_ref",
+                    "type": "short_text",
+                    "label": "Timesheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bid Hours",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bid-hours",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bid Hours by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bid-hours",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bid Hours",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bid-hours",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bid-costs",
+            "title": "Bid Costs",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bid_costs\" in Tender Win & Loss Debriefs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bid Costs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-355-tender-win-loss-debriefs-app",
+                    "table": "bid_costs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "cost_code": "cost_code",
+                        "bid_id": "bid_id",
+                        "cost_category": "cost_category",
+                        "description": "description",
+                        "incurred_date": "incurred_date",
+                        "amount_cents": "amount_cents",
+                        "is_internal_only": "is_internal_only",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by_user_id": "recorded_by_user_id",
+                        "invoice_ref": "invoice_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tender Win & Loss Debriefs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bid Costs",
+                    "description": "Read-only reporting view bound to SQLite table \"bid_costs\" in Tender Win & Loss Debriefs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_code",
+                    "type": "short_text",
+                    "label": "Cost Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bid_id",
+                    "type": "linked_record",
+                    "label": "Bid",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bids",
+                        "displayFieldIds": [
+                            "business_code",
+                            "opportunity_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "cost_category",
+                    "type": "short_text",
+                    "label": "Cost Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "incurred_date",
+                    "type": "date",
+                    "label": "Incurred Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal_only",
+                    "type": "number",
+                    "label": "Is Internal Only",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_user_id",
+                    "type": "short_text",
+                    "label": "Recorded By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bid Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bid-costs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bid Costs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bid-costs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bid Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bid-costs",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bid-outcomes",
+            "title": "Bid Outcomes",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bid_outcomes\" in Tender Win & Loss Debriefs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bid Outcomes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-355-tender-win-loss-debriefs-app",
+                    "table": "bid_outcomes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "outcome_code": "outcome_code",
+                        "bid_id": "bid_id",
+                        "outcome_status": "outcome_status",
+                        "previous_status": "previous_status",
+                        "decision_date": "decision_date",
+                        "is_late_decision": "is_late_decision",
+                        "is_correction": "is_correction",
+                        "loss_reason": "loss_reason",
+                        "winning_bidder": "winning_bidder",
+                        "winning_value_cents": "winning_value_cents",
+                        "notes": "notes",
+                        "recorded_by_user_id": "recorded_by_user_id",
+                        "award_notice_ref": "award_notice_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Tender Win & Loss Debriefs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bid Outcomes",
+                    "description": "Read-only reporting view bound to SQLite table \"bid_outcomes\" in Tender Win & Loss Debriefs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome_code",
+                    "type": "short_text",
+                    "label": "Outcome Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bid_id",
+                    "type": "linked_record",
+                    "label": "Bid",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bids",
+                        "displayFieldIds": [
+                            "business_code",
+                            "opportunity_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "outcome_status",
+                    "type": "short_text",
+                    "label": "Outcome Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_status",
+                    "type": "short_text",
+                    "label": "Previous Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_late_decision",
+                    "type": "number",
+                    "label": "Is Late Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_correction",
+                    "type": "number",
+                    "label": "Is Correction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loss_reason",
+                    "type": "long_text",
+                    "label": "Loss Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "winning_bidder",
+                    "type": "short_text",
+                    "label": "Winning Bidder",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "winning_value_cents",
+                    "type": "number",
+                    "label": "Winning Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_user_id",
+                    "type": "short_text",
+                    "label": "Recorded By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "award_notice_ref",
+                    "type": "short_text",
+                    "label": "Award Notice Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bid Outcomes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bid-outcomes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bid Outcomes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bid-outcomes",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "outcome_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bid-feedback",
+            "title": "Bid Feedback",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bid_feedback\" in Tender Win & Loss Debriefs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bid Feedback",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-355-tender-win-loss-debriefs-app",
+                    "table": "bid_feedback",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "feedback_code": "feedback_code",
+                        "bid_id": "bid_id",
+                        "criterion_name": "criterion_name",
+                        "weight_pct": "weight_pct",
+                        "our_score_tenths": "our_score_tenths",
+                        "max_score_tenths": "max_score_tenths",
+                        "winner_score_tenths": "winner_score_tenths",
+                        "feedback_date": "feedback_date",
+                        "buyer_contact": "buyer_contact",
+                        "summary": "summary",
+                        "is_client_safe": "is_client_safe",
+                        "recorded_by_user_id": "recorded_by_user_id",
+                        "debrief_ref": "debrief_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Tender Win & Loss Debriefs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bid Feedback",
+                    "description": "Read-only reporting view bound to SQLite table \"bid_feedback\" in Tender Win & Loss Debriefs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feedback_code",
+                    "type": "short_text",
+                    "label": "Feedback Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bid_id",
+                    "type": "linked_record",
+                    "label": "Bid",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bids",
+                        "displayFieldIds": [
+                            "business_code",
+                            "opportunity_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "criterion_name",
+                    "type": "short_text",
+                    "label": "Criterion Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_pct",
+                    "type": "number",
+                    "label": "Weight Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "our_score_tenths",
+                    "type": "number",
+                    "label": "Our Score Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_score_tenths",
+                    "type": "number",
+                    "label": "Max Score Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "winner_score_tenths",
+                    "type": "number",
+                    "label": "Winner Score Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feedback_date",
+                    "type": "date",
+                    "label": "Feedback Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_contact",
+                    "type": "short_text",
+                    "label": "Buyer Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_client_safe",
+                    "type": "number",
+                    "label": "Is Client Safe",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_user_id",
+                    "type": "short_text",
+                    "label": "Recorded By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "debrief_ref",
+                    "type": "short_text",
+                    "label": "Debrief Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bid Feedback",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bid-feedback",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bid Feedback",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bid-feedback",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "feedback_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "debrief-actions",
+            "title": "Debrief Actions",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"debrief_actions\" in Tender Win & Loss Debriefs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Debrief Actions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-355-tender-win-loss-debriefs-app",
+                    "table": "debrief_actions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "action_code": "action_code",
+                        "bid_id": "bid_id",
+                        "action_title": "action_title",
+                        "category": "category",
+                        "owner_name": "owner_name",
+                        "due_date": "due_date",
+                        "status": "status",
+                        "completed_date": "completed_date",
+                        "outcome_note": "outcome_note",
+                        "recorded_by_user_id": "recorded_by_user_id",
+                        "ticket_ref": "ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tender Win & Loss Debriefs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Debrief Actions",
+                    "description": "Read-only reporting view bound to SQLite table \"debrief_actions\" in Tender Win & Loss Debriefs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "action_code",
+                    "type": "short_text",
+                    "label": "Action Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bid_id",
+                    "type": "linked_record",
+                    "label": "Bid",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bids",
+                        "displayFieldIds": [
+                            "business_code",
+                            "opportunity_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "action_title",
+                    "type": "short_text",
+                    "label": "Action Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome_note",
+                    "type": "short_text",
+                    "label": "Outcome Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_user_id",
+                    "type": "short_text",
+                    "label": "Recorded By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_ref",
+                    "type": "short_text",
+                    "label": "Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Debrief Actions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:debrief-actions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Debrief Actions by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:debrief-actions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Debrief Actions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:debrief-actions",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "debrief-reports",
+            "title": "Debrief Reports",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"debrief_reports\" in Tender Win & Loss Debriefs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Debrief Reports",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-355-tender-win-loss-debriefs-app",
+                    "table": "debrief_reports",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "report_code": "report_code",
+                        "title": "title",
+                        "period_from": "period_from",
+                        "period_to": "period_to",
+                        "effort_cutoff_date": "effort_cutoff_date",
+                        "filter_segment": "filter_segment",
+                        "filter_service_line": "filter_service_line",
+                        "status": "status",
+                        "finalised_by_name": "finalised_by_name",
+                        "finalised_date": "finalised_date",
+                        "total_bids_count": "total_bids_count",
+                        "wins_count": "wins_count",
+                        "losses_count": "losses_count",
+                        "decided_count": "decided_count",
+                        "pending_count": "pending_count",
+                        "withdrawn_count": "withdrawn_count",
+                        "win_rate_tenths": "win_rate_tenths",
+                        "total_bid_cost_cents": "total_bid_cost_cents",
+                        "snapshot_json": "snapshot_json",
+                        "client_safe_snapshot_json": "client_safe_snapshot_json",
+                        "checksum_sha256": "checksum_sha256",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "pack_ref": "pack_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tender Win & Loss Debriefs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Debrief Reports",
+                    "description": "Read-only reporting view bound to SQLite table \"debrief_reports\" in Tender Win & Loss Debriefs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "report_code",
+                    "type": "short_text",
+                    "label": "Report Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_from",
+                    "type": "short_text",
+                    "label": "Period From",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_to",
+                    "type": "short_text",
+                    "label": "Period To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effort_cutoff_date",
+                    "type": "date",
+                    "label": "Effort Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "filter_segment",
+                    "type": "short_text",
+                    "label": "Filter Segment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "filter_service_line",
+                    "type": "short_text",
+                    "label": "Filter Service Line",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finalised_by_name",
+                    "type": "short_text",
+                    "label": "Finalised By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finalised_date",
+                    "type": "date",
+                    "label": "Finalised Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_bids_count",
+                    "type": "number",
+                    "label": "Total Bids Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wins_count",
+                    "type": "number",
+                    "label": "Wins Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "losses_count",
+                    "type": "number",
+                    "label": "Losses Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_count",
+                    "type": "number",
+                    "label": "Decided Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_count",
+                    "type": "number",
+                    "label": "Pending Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdrawn_count",
+                    "type": "number",
+                    "label": "Withdrawn Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "win_rate_tenths",
+                    "type": "number",
+                    "label": "Win Rate Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_bid_cost_cents",
+                    "type": "number",
+                    "label": "Total Bid Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_safe_snapshot_json",
+                    "type": "long_text",
+                    "label": "Client Safe Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_ref",
+                    "type": "short_text",
+                    "label": "Pack Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Debrief Reports",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:debrief-reports",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Debrief Reports by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:debrief-reports",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Debrief Reports",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:debrief-reports",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-355-tender-win-loss-debriefs-app",
+            "name": "Tender Win & Loss Debriefs",
+            "description": "Capture bid effort, decision dates and buyer feedback after submission. Compare wins, losses and bid cost by service line with a separate view for withdrawn responses.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-355-tender-win-loss-debriefs-forms",
+            "name": "Tender Win & Loss Debriefs Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Tender Win & Loss Debriefs's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-355-tender-win-loss-debriefs-app",
+                "linkedSoftnAppId": "@packApp:fl-355-tender-win-loss-debriefs-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "bids",
+                    "displayName": "Bids",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bid-hours",
+                    "displayName": "Bid Hours",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bid-costs",
+                    "displayName": "Bid Costs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bid-outcomes",
+                    "displayName": "Bid Outcomes",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bid-feedback",
+                    "displayName": "Bid Feedback",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "debrief-actions",
+                    "displayName": "Debrief Actions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "debrief-reports",
+                    "displayName": "Debrief Reports",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_bids",
+                    "kind": "chart",
+                    "name": "Total Bids",
+                    "spec": {
+                        "formId": "@pack:bids",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_bid_hours",
+                    "kind": "chart",
+                    "name": "Total Bid Hours",
+                    "spec": {
+                        "formId": "@pack:bid-hours",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_bid_hours",
+                    "kind": "chart",
+                    "name": "Bid Hours by Status",
+                    "spec": {
+                        "formId": "@pack:bid-hours",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_bid_costs",
+                    "kind": "chart",
+                    "name": "Total Bid Costs",
+                    "spec": {
+                        "formId": "@pack:bid-costs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_bid_outcomes",
+                    "kind": "chart",
+                    "name": "Total Bid Outcomes",
+                    "spec": {
+                        "formId": "@pack:bid-outcomes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Bids",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bids",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Bid Hours",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bid-hours",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Bid Hours by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:bid-hours",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Bid Costs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bid-costs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Bid Outcomes",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bid-outcomes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "bids",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bids",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bids",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "bids",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "bid-hours",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bid-hours",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bid-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bid-costs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bid-outcomes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bid-outcomes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bid-feedback",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bid-feedback",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "debrief-actions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "debrief-actions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "debrief-reports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "debrief-reports",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "bids",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bids",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bid-hours",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bid-hours",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bid-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bid-costs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bid-outcomes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bid-outcomes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bid-feedback",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bid-feedback",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "debrief-actions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "debrief-actions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "debrief-reports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "debrief-reports",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

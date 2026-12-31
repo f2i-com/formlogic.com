@@ -1,0 +1,2418 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-462-equipment-hire-rate-comparison",
+        "name": "Equipment Hire Rate Comparison (SoftN + Forms)",
+        "description": "Compare permitted hourly, daily, weekly, and monthly equipment hire billing combinations on a visual timeline and explain the lowest valid price using the chosen tariff version. Flag asset classes with minimum hire periods or excluded billing combinations, and lock saved and issued quotes with immutable SHA-256 rate snapshots.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-462",
+            "equipment-hire",
+            "rental-rates",
+            "tariff-comparison",
+            "hire-quotes",
+            "minimum-periods",
+            "billing-combinations"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "asset-classes",
+            "title": "Asset Classes",
+            "icon": "Calculator",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"asset_classes\" in Equipment Hire Rate Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Asset Classes",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-462-equipment-hire-rate-comparison-app",
+                    "table": "asset_classes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "class_code": "class_code",
+                        "class_name": "class_name",
+                        "category": "category",
+                        "yard_location": "yard_location",
+                        "default_hours_per_day": "default_hours_per_day",
+                        "default_days_per_week": "default_days_per_week",
+                        "default_days_per_month": "default_days_per_month",
+                        "contact_email": "contact_email",
+                        "hire_notes": "hire_notes",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#183536",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Asset Classes",
+                    "description": "Synced live to SQLite table \"asset_classes\" in Equipment Hire Rate Comparison. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "class_code",
+                    "type": "short_text",
+                    "label": "Class Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_name",
+                    "type": "short_text",
+                    "label": "Class Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "yard_location",
+                    "type": "short_text",
+                    "label": "Yard Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_hours_per_day",
+                    "type": "number",
+                    "label": "Default Hours Per Day",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_days_per_week",
+                    "type": "number",
+                    "label": "Default Days Per Week",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_days_per_month",
+                    "type": "number",
+                    "label": "Default Days Per Month",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_notes",
+                    "type": "long_text",
+                    "label": "Hire Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Asset Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:asset-classes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Asset Classes by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:asset-classes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Asset Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:asset-classes",
+                                "titleField": "class_code",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "tariffs",
+            "title": "Tariffs",
+            "icon": "Calculator",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"tariffs\" in Equipment Hire Rate Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tariffs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-462-equipment-hire-rate-comparison-app",
+                    "table": "tariffs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "asset_class_id": "asset_class_id",
+                        "tariff_code": "tariff_code",
+                        "tariff_name": "tariff_name",
+                        "version_label": "version_label",
+                        "currency_code": "currency_code",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "hour_cents": "hour_cents",
+                        "day_cents": "day_cents",
+                        "week_cents": "week_cents",
+                        "month_cents": "month_cents",
+                        "hours_per_day": "hours_per_day",
+                        "days_per_week": "days_per_week",
+                        "days_per_month": "days_per_month",
+                        "allow_hourly": "allow_hourly",
+                        "allow_daily": "allow_daily",
+                        "allow_weekly": "allow_weekly",
+                        "allow_monthly": "allow_monthly",
+                        "mix_allowed": "mix_allowed",
+                        "is_current": "is_current",
+                        "supersedes_tariff_id": "supersedes_tariff_id",
+                        "revision_reason": "revision_reason",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rate_sheet_ref": "rate_sheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Equipment Hire Rate Comparison application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#183536",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tariffs",
+                    "description": "Read-only reporting view bound to SQLite table \"tariffs\" in Equipment Hire Rate Comparison. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_class_id",
+                    "type": "linked_record",
+                    "label": "Asset Class",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:asset-classes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tariff_code",
+                    "type": "short_text",
+                    "label": "Tariff Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tariff_name",
+                    "type": "short_text",
+                    "label": "Tariff Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "version_label",
+                    "type": "short_text",
+                    "label": "Version Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hour_cents",
+                    "type": "number",
+                    "label": "Hour (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "day_cents",
+                    "type": "number",
+                    "label": "Day (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "week_cents",
+                    "type": "number",
+                    "label": "Week (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "month_cents",
+                    "type": "number",
+                    "label": "Month (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hours_per_day",
+                    "type": "number",
+                    "label": "Hours Per Day",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "days_per_week",
+                    "type": "number",
+                    "label": "Days Per Week",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "days_per_month",
+                    "type": "number",
+                    "label": "Days Per Month",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_hourly",
+                    "type": "url",
+                    "label": "Allow Hourly",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_daily",
+                    "type": "number",
+                    "label": "Allow Daily",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_weekly",
+                    "type": "number",
+                    "label": "Allow Weekly",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_monthly",
+                    "type": "number",
+                    "label": "Allow Monthly",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mix_allowed",
+                    "type": "number",
+                    "label": "Mix Allowed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current",
+                    "type": "number",
+                    "label": "Is Current",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_tariff_id",
+                    "type": "number",
+                    "label": "Supersedes Tariff",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_reason",
+                    "type": "long_text",
+                    "label": "Revision Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_sheet_ref",
+                    "type": "short_text",
+                    "label": "Rate Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tariffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tariffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Tariffs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tariffs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tariffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tariffs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "minimum-rules",
+            "title": "Minimum Rules",
+            "icon": "Calculator",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"minimum_rules\" in Equipment Hire Rate Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Minimum Rules",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-462-equipment-hire-rate-comparison-app",
+                    "table": "minimum_rules",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "asset_class_id": "asset_class_id",
+                        "tariff_id": "tariff_id",
+                        "rule_code": "rule_code",
+                        "rule_type": "rule_type",
+                        "min_unit": "min_unit",
+                        "min_value": "min_value",
+                        "enforcement_mode": "enforcement_mode",
+                        "excluded_pattern": "excluded_pattern",
+                        "reason": "reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "policy_ref": "policy_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Equipment Hire Rate Comparison application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#183536",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Minimum Rules",
+                    "description": "Read-only reporting view bound to SQLite table \"minimum_rules\" in Equipment Hire Rate Comparison. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_class_id",
+                    "type": "linked_record",
+                    "label": "Asset Class",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:asset-classes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tariff_id",
+                    "type": "linked_record",
+                    "label": "Tariff",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:tariffs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rule_code",
+                    "type": "short_text",
+                    "label": "Rule Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_type",
+                    "type": "short_text",
+                    "label": "Rule Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "min_unit",
+                    "type": "short_text",
+                    "label": "Min Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_value",
+                    "type": "number",
+                    "label": "Min Value",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enforcement_mode",
+                    "type": "short_text",
+                    "label": "Enforcement Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_pattern",
+                    "type": "short_text",
+                    "label": "Excluded Pattern",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "policy_ref",
+                    "type": "short_text",
+                    "label": "Policy Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Minimum Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:minimum-rules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Minimum Rules by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:minimum-rules",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Minimum Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:minimum-rules",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "duration-scenarios",
+            "title": "Duration Scenarios",
+            "icon": "Calculator",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"duration_scenarios\" in Equipment Hire Rate Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Duration Scenarios",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-462-equipment-hire-rate-comparison-app",
+                    "table": "duration_scenarios",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "asset_class_id": "asset_class_id",
+                        "tariff_id": "tariff_id",
+                        "scenario_code": "scenario_code",
+                        "title": "title",
+                        "customer_name": "customer_name",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "duration_unit": "duration_unit",
+                        "requested_days": "requested_days",
+                        "requested_hours": "requested_hours",
+                        "quantity": "quantity",
+                        "lowest_option_key": "lowest_option_key",
+                        "lowest_label": "lowest_label",
+                        "lowest_total_cents": "lowest_total_cents",
+                        "daily_only_cents": "daily_only_cents",
+                        "savings_vs_daily_cents": "savings_vs_daily_cents",
+                        "currency_code": "currency_code",
+                        "minimum_flagged": "minimum_flagged",
+                        "exclusion_flagged": "exclusion_flagged",
+                        "flag_summary": "flag_summary",
+                        "explanation_text": "explanation_text",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "site_reference": "site_reference"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Equipment Hire Rate Comparison application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#183536",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Duration Scenarios",
+                    "description": "Read-only reporting view bound to SQLite table \"duration_scenarios\" in Equipment Hire Rate Comparison. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_class_id",
+                    "type": "linked_record",
+                    "label": "Asset Class",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:asset-classes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tariff_id",
+                    "type": "linked_record",
+                    "label": "Tariff",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tariffs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scenario_code",
+                    "type": "short_text",
+                    "label": "Scenario Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_unit",
+                    "type": "short_text",
+                    "label": "Duration Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_days",
+                    "type": "number",
+                    "label": "Requested Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_hours",
+                    "type": "number",
+                    "label": "Requested Hours",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lowest_option_key",
+                    "type": "short_text",
+                    "label": "Lowest Option Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lowest_label",
+                    "type": "short_text",
+                    "label": "Lowest Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lowest_total_cents",
+                    "type": "number",
+                    "label": "Lowest Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_only_cents",
+                    "type": "number",
+                    "label": "Daily Only (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "savings_vs_daily_cents",
+                    "type": "number",
+                    "label": "Savings Vs Daily (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "minimum_flagged",
+                    "type": "number",
+                    "label": "Minimum Flagged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclusion_flagged",
+                    "type": "number",
+                    "label": "Exclusion Flagged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flag_summary",
+                    "type": "long_text",
+                    "label": "Flag Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "explanation_text",
+                    "type": "short_text",
+                    "label": "Explanation Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_reference",
+                    "type": "short_text",
+                    "label": "Site Reference",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Duration Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duration-scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Duration Scenarios by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duration-scenarios",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Duration Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:duration-scenarios",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "customer_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "combination-evaluations",
+            "title": "Combination Evaluations",
+            "icon": "Calculator",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"combination_evaluations\" in Equipment Hire Rate Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Combination Evaluations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-462-equipment-hire-rate-comparison-app",
+                    "table": "combination_evaluations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "asset_class_id": "asset_class_id",
+                        "scenario_id": "scenario_id",
+                        "tariff_id": "tariff_id",
+                        "combination_code": "combination_code",
+                        "option_key": "option_key",
+                        "label": "label",
+                        "months_qty": "months_qty",
+                        "weeks_qty": "weeks_qty",
+                        "days_qty": "days_qty",
+                        "hours_qty": "hours_qty",
+                        "billed_hours": "billed_hours",
+                        "billed_days": "billed_days",
+                        "unit_price_cents": "unit_price_cents",
+                        "total_cents": "total_cents",
+                        "currency_code": "currency_code",
+                        "is_permitted": "is_permitted",
+                        "is_lowest_valid": "is_lowest_valid",
+                        "minimum_applied": "minimum_applied",
+                        "exclusion_reason": "exclusion_reason",
+                        "timeline_segments_json": "timeline_segments_json",
+                        "explanation": "explanation",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rule_audit_ref": "rule_audit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Equipment Hire Rate Comparison application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#183536",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Combination Evaluations",
+                    "description": "Read-only reporting view bound to SQLite table \"combination_evaluations\" in Equipment Hire Rate Comparison. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_class_id",
+                    "type": "linked_record",
+                    "label": "Asset Class",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:asset-classes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:duration-scenarios",
+                        "displayFieldIds": [
+                            "title",
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "tariff_id",
+                    "type": "linked_record",
+                    "label": "Tariff",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tariffs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "combination_code",
+                    "type": "short_text",
+                    "label": "Combination Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "option_key",
+                    "type": "short_text",
+                    "label": "Option Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "months_qty",
+                    "type": "number",
+                    "label": "Months Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weeks_qty",
+                    "type": "number",
+                    "label": "Weeks Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "days_qty",
+                    "type": "number",
+                    "label": "Days Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hours_qty",
+                    "type": "number",
+                    "label": "Hours Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_hours",
+                    "type": "number",
+                    "label": "Billed Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_days",
+                    "type": "number",
+                    "label": "Billed Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_permitted",
+                    "type": "number",
+                    "label": "Is Permitted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_lowest_valid",
+                    "type": "number",
+                    "label": "Is Lowest Valid",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "minimum_applied",
+                    "type": "number",
+                    "label": "Minimum Applied",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclusion_reason",
+                    "type": "long_text",
+                    "label": "Exclusion Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timeline_segments_json",
+                    "type": "long_text",
+                    "label": "Timeline Segments Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "explanation",
+                    "type": "short_text",
+                    "label": "Explanation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_audit_ref",
+                    "type": "short_text",
+                    "label": "Rule AUDit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Combination Evaluations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:combination-evaluations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Combination Evaluations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:combination-evaluations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Combination Evaluations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:combination-evaluations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "quotes",
+            "title": "Quotes",
+            "icon": "Calculator",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in Equipment Hire Rate Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quotes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-462-equipment-hire-rate-comparison-app",
+                    "table": "quotes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "asset_class_id": "asset_class_id",
+                        "tariff_id": "tariff_id",
+                        "scenario_id": "scenario_id",
+                        "quote_code": "quote_code",
+                        "customer_name": "customer_name",
+                        "customer_contact": "customer_contact",
+                        "project_ref": "project_ref",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "duration_unit": "duration_unit",
+                        "requested_days": "requested_days",
+                        "requested_hours": "requested_hours",
+                        "quantity": "quantity",
+                        "chosen_option_key": "chosen_option_key",
+                        "chosen_label": "chosen_label",
+                        "chosen_months_qty": "chosen_months_qty",
+                        "chosen_weeks_qty": "chosen_weeks_qty",
+                        "chosen_days_qty": "chosen_days_qty",
+                        "chosen_hours_qty": "chosen_hours_qty",
+                        "chosen_total_cents": "chosen_total_cents",
+                        "daily_only_cents": "daily_only_cents",
+                        "savings_vs_daily_cents": "savings_vs_daily_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "tariff_snapshot_json": "tariff_snapshot_json",
+                        "rules_snapshot_json": "rules_snapshot_json",
+                        "combinations_snapshot_json": "combinations_snapshot_json",
+                        "minimum_flagged": "minimum_flagged",
+                        "exclusion_flagged": "exclusion_flagged",
+                        "flag_summary": "flag_summary",
+                        "explanation_text": "explanation_text",
+                        "quote_status": "quote_status",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "superseded_by_quote_id": "superseded_by_quote_id",
+                        "supersede_reason": "supersede_reason",
+                        "issued_at": "issued_at",
+                        "issued_by": "issued_by",
+                        "quote_validity_days": "quote_validity_days",
+                        "valid_until": "valid_until",
+                        "customer_notes": "customer_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "approval_ref": "approval_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Equipment Hire Rate Comparison application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#183536",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quotes",
+                    "description": "Read-only reporting view bound to SQLite table \"quotes\" in Equipment Hire Rate Comparison. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_class_id",
+                    "type": "linked_record",
+                    "label": "Asset Class",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:asset-classes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tariff_id",
+                    "type": "linked_record",
+                    "label": "Tariff",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tariffs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:duration-scenarios",
+                        "displayFieldIds": [
+                            "title",
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "quote_code",
+                    "type": "short_text",
+                    "label": "Quote Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_contact",
+                    "type": "short_text",
+                    "label": "Customer Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_ref",
+                    "type": "short_text",
+                    "label": "Project Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_unit",
+                    "type": "short_text",
+                    "label": "Duration Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_days",
+                    "type": "number",
+                    "label": "Requested Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_hours",
+                    "type": "number",
+                    "label": "Requested Hours",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chosen_option_key",
+                    "type": "short_text",
+                    "label": "Chosen Option Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chosen_label",
+                    "type": "short_text",
+                    "label": "Chosen Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chosen_months_qty",
+                    "type": "number",
+                    "label": "Chosen Months Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chosen_weeks_qty",
+                    "type": "number",
+                    "label": "Chosen Weeks Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chosen_days_qty",
+                    "type": "number",
+                    "label": "Chosen Days Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chosen_hours_qty",
+                    "type": "number",
+                    "label": "Chosen Hours Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chosen_total_cents",
+                    "type": "number",
+                    "label": "Chosen Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_only_cents",
+                    "type": "number",
+                    "label": "Daily Only (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "savings_vs_daily_cents",
+                    "type": "number",
+                    "label": "Savings Vs Daily (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tariff_snapshot_json",
+                    "type": "long_text",
+                    "label": "Tariff Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rules_snapshot_json",
+                    "type": "long_text",
+                    "label": "Rules Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "combinations_snapshot_json",
+                    "type": "long_text",
+                    "label": "Combinations Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "minimum_flagged",
+                    "type": "number",
+                    "label": "Minimum Flagged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclusion_flagged",
+                    "type": "number",
+                    "label": "Exclusion Flagged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flag_summary",
+                    "type": "long_text",
+                    "label": "Flag Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "explanation_text",
+                    "type": "short_text",
+                    "label": "Explanation Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_status",
+                    "type": "short_text",
+                    "label": "Quote Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_quote_id",
+                    "type": "number",
+                    "label": "Superseded By Quote",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersede_reason",
+                    "type": "long_text",
+                    "label": "Supersede Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_validity_days",
+                    "type": "number",
+                    "label": "Quote Validity Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_until",
+                    "type": "short_text",
+                    "label": "Valid Until",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_notes",
+                    "type": "long_text",
+                    "label": "Customer Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_ref",
+                    "type": "short_text",
+                    "label": "Approval Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quotes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quotes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Quotes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quotes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quotes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quotes",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-462-equipment-hire-rate-comparison-app",
+            "name": "Equipment Hire Rate Comparison",
+            "description": "Compare permitted hourly, daily, weekly, and monthly equipment hire billing combinations on a visual timeline and explain the lowest valid price using the chosen tariff version. Flag asset classes with minimum hire periods or excluded billing combinations, and lock saved and issued quotes with immutable SHA-256 rate snapshots.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#183536",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-462-equipment-hire-rate-comparison-forms",
+            "name": "Equipment Hire Rate Comparison Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Equipment Hire Rate Comparison's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-462-equipment-hire-rate-comparison-app",
+                "linkedSoftnAppId": "@packApp:fl-462-equipment-hire-rate-comparison-app"
+            },
+            "theme": {
+                "primaryColor": "#183536",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "asset-classes",
+                    "displayName": "Asset Classes",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "tariffs",
+                    "displayName": "Tariffs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "minimum-rules",
+                    "displayName": "Minimum Rules",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "duration-scenarios",
+                    "displayName": "Duration Scenarios",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "combination-evaluations",
+                    "displayName": "Combination Evaluations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "quotes",
+                    "displayName": "Quotes",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_asset_classes",
+                    "kind": "chart",
+                    "name": "Total Asset Classes",
+                    "spec": {
+                        "formId": "@pack:asset-classes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_asset_classes",
+                    "kind": "chart",
+                    "name": "Asset Classes by Category",
+                    "spec": {
+                        "formId": "@pack:asset-classes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_tariffs",
+                    "kind": "chart",
+                    "name": "Total Tariffs",
+                    "spec": {
+                        "formId": "@pack:tariffs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_tariffs",
+                    "kind": "chart",
+                    "name": "Tariffs by Status",
+                    "spec": {
+                        "formId": "@pack:tariffs",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_minimum_rules",
+                    "kind": "chart",
+                    "name": "Total Minimum Rules",
+                    "spec": {
+                        "formId": "@pack:minimum-rules",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_duration_scenarios",
+                    "kind": "chart",
+                    "name": "Total Duration Scenarios",
+                    "spec": {
+                        "formId": "@pack:duration-scenarios",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Asset Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:asset-classes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Asset Classes by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:asset-classes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Tariffs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tariffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Tariffs by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:tariffs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Minimum Rules",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:minimum-rules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Duration Scenarios",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:duration-scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "asset-classes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "asset-classes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "asset-classes",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "asset-classes",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "tariffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tariffs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "minimum-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "minimum-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "duration-scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duration-scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "combination-evaluations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "combination-evaluations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "asset-classes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "asset-classes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tariffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tariffs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "minimum-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "minimum-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "duration-scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duration-scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "combination-evaluations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "combination-evaluations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

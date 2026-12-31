@@ -1,0 +1,42 @@
+{
+  "id": "fl-237-workplace-visitor-signin",
+  "slug": "fl-237-workplace-visitor-signin",
+  "catalogueId": "FL-237",
+  "name": "Workplace Visitor & Contractor Sign-In",
+  "shortName": "Workplace Visitor & Contractor Sign-In",
+  "description": "Reception kiosk for visitor and contractor arrival, host selection, single-issue temporary badge allocation, live occupancy and evacuation muster roll, day's-end unreturned badge review, and private visitor confirmation pass.",
+  "icon": "BadgeCheck",
+  "category": "Staffing & workplace operations",
+  "tags": [
+    "reception kiosk",
+    "guest register",
+    "visitor sign-in",
+    "contractor register",
+    "temporary badges",
+    "occupancy roll",
+    "evacuation muster"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-237-workplace-visitor-signin.softn",
+  "softnArchiveSha256": "41fec4a251f3c6ab1463589aa6db0b08b4803e2bb757f627fa671f159bec1f9c",
+  "softnPackAppId": "fl-237-workplace-visitor-signin-app",
+  "formsPackAppId": "fl-237-workplace-visitor-signin-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "hosts",
+    "visitors",
+    "badges",
+    "visits",
+    "issues",
+    "checkouts"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

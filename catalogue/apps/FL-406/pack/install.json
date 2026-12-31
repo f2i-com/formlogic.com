@@ -1,0 +1,1905 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-406-airport-shuttle-flight-change-board",
+        "name": "Airport Shuttle Flight Change Board (SoftN + Forms)",
+        "description": "Link manually updated flight arrival times to passenger groups, collection buffers, and shared shuttle runs. Highlight connections that need a new vehicle without silently moving any party while leaving other flights unchanged.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-406"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "shuttle-vehicles",
+            "title": "Shuttle Vehicles",
+            "icon": "Plane",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"shuttle_vehicles\" in Airport Shuttle Flight Change Board.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shuttle Vehicles",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-406-airport-shuttle-flight-change-board-app",
+                    "table": "shuttle_vehicles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "vehicle_code": "vehicle_code",
+                        "vehicle_name": "vehicle_name",
+                        "vehicle_class": "vehicle_class",
+                        "registration_plate": "registration_plate",
+                        "seat_capacity": "seat_capacity",
+                        "luggage_capacity": "luggage_capacity",
+                        "home_depot": "home_depot",
+                        "driver_contact_email": "driver_contact_email",
+                        "depot_spec_url": "depot_spec_url",
+                        "public_notes": "public_notes",
+                        "fleet_rego_ref": "fleet_rego_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shuttle Vehicles",
+                    "description": "Synced live to SQLite table \"shuttle_vehicles\" in Airport Shuttle Flight Change Board. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_code",
+                    "type": "short_text",
+                    "label": "Vehicle Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_name",
+                    "type": "short_text",
+                    "label": "Vehicle Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_class",
+                    "type": "short_text",
+                    "label": "Vehicle Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registration_plate",
+                    "type": "short_text",
+                    "label": "Registration Plate",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_capacity",
+                    "type": "number",
+                    "label": "Seat Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "luggage_capacity",
+                    "type": "number",
+                    "label": "Luggage Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_depot",
+                    "type": "short_text",
+                    "label": "Home Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_contact_email",
+                    "type": "email",
+                    "label": "Driver Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_spec_url",
+                    "type": "url",
+                    "label": "Depot Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_rego_ref",
+                    "type": "short_text",
+                    "label": "Fleet Rego Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shuttle Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shuttle-vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shuttle Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shuttle-vehicles",
+                                "titleField": "vehicle_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "flights",
+            "title": "Flights",
+            "icon": "Plane",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"flights\" in Airport Shuttle Flight Change Board.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Flights",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-406-airport-shuttle-flight-change-board-app",
+                    "table": "flights",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "flight_code": "flight_code",
+                        "flight_number": "flight_number",
+                        "airline_name": "airline_name",
+                        "origin_airport": "origin_airport",
+                        "terminal_gate": "terminal_gate",
+                        "service_date": "service_date",
+                        "scheduled_arrival_mins": "scheduled_arrival_mins",
+                        "current_arrival_mins": "current_arrival_mins",
+                        "collection_buffer_mins": "collection_buffer_mins",
+                        "earliest_pickup_mins": "earliest_pickup_mins",
+                        "linked_parties_count": "linked_parties_count",
+                        "open_conflicts_count": "open_conflicts_count",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "terminal_carousel_ref": "terminal_carousel_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Airport Shuttle Flight Change Board application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Flights",
+                    "description": "Read-only reporting view bound to SQLite table \"flights\" in Airport Shuttle Flight Change Board. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "flight_code",
+                    "type": "short_text",
+                    "label": "Flight Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "flight_number",
+                    "type": "short_text",
+                    "label": "Flight Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "airline_name",
+                    "type": "short_text",
+                    "label": "Airline Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_airport",
+                    "type": "short_text",
+                    "label": "Origin Airport",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "terminal_gate",
+                    "type": "short_text",
+                    "label": "Terminal Gate",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_arrival_mins",
+                    "type": "number",
+                    "label": "Scheduled Arrival Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_arrival_mins",
+                    "type": "number",
+                    "label": "Current Arrival Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_buffer_mins",
+                    "type": "number",
+                    "label": "Collection Buffer Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "earliest_pickup_mins",
+                    "type": "number",
+                    "label": "Earliest Pickup Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_parties_count",
+                    "type": "url",
+                    "label": "Linked Parties Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_conflicts_count",
+                    "type": "number",
+                    "label": "Open Conflicts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "terminal_carousel_ref",
+                    "type": "short_text",
+                    "label": "Terminal Carousel Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Flights",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:flights",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Flights by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:flights",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Flights",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:flights",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "flight-updates",
+            "title": "Flight Updates",
+            "icon": "Plane",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"flight_updates\" in Airport Shuttle Flight Change Board.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Flight Updates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-406-airport-shuttle-flight-change-board-app",
+                    "table": "flight_updates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "update_code": "update_code",
+                        "flight_id": "flight_id",
+                        "previous_arrival_mins": "previous_arrival_mins",
+                        "new_arrival_mins": "new_arrival_mins",
+                        "delta_mins": "delta_mins",
+                        "source_label": "source_label",
+                        "reason_note": "reason_note",
+                        "affected_parties_count": "affected_parties_count",
+                        "flagged_conflicts_count": "flagged_conflicts_count",
+                        "recorded_by": "recorded_by",
+                        "recorded_at": "recorded_at",
+                        "advisory_ref": "advisory_ref"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Airport Shuttle Flight Change Board application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Flight Updates",
+                    "description": "Read-only reporting view bound to SQLite table \"flight_updates\" in Airport Shuttle Flight Change Board. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "update_code",
+                    "type": "short_text",
+                    "label": "Update Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "flight_id",
+                    "type": "linked_record",
+                    "label": "Flight",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:flights",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "previous_arrival_mins",
+                    "type": "number",
+                    "label": "Previous Arrival Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "new_arrival_mins",
+                    "type": "number",
+                    "label": "New Arrival Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_mins",
+                    "type": "number",
+                    "label": "Delta Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_label",
+                    "type": "short_text",
+                    "label": "Source Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_note",
+                    "type": "long_text",
+                    "label": "Reason Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_parties_count",
+                    "type": "number",
+                    "label": "Affected Parties Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_conflicts_count",
+                    "type": "number",
+                    "label": "Flagged Conflicts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "advisory_ref",
+                    "type": "short_text",
+                    "label": "Advisory Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Flight Updates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:flight-updates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Flight Updates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:flight-updates",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "update_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shuttle-pickups",
+            "title": "Shuttle Pickups",
+            "icon": "Plane",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shuttle_pickups\" in Airport Shuttle Flight Change Board.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shuttle Pickups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-406-airport-shuttle-flight-change-board-app",
+                    "table": "shuttle_pickups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pickup_code": "pickup_code",
+                        "vehicle_id": "vehicle_id",
+                        "service_date": "service_date",
+                        "departure_mins": "departure_mins",
+                        "pickup_zone": "pickup_zone",
+                        "destination_corridor": "destination_corridor",
+                        "seat_capacity": "seat_capacity",
+                        "assigned_seats_count": "assigned_seats_count",
+                        "available_seats_count": "available_seats_count",
+                        "conflict_parties_count": "conflict_parties_count",
+                        "fare_per_seat_cents": "fare_per_seat_cents",
+                        "currency_code": "currency_code",
+                        "manifest_snapshot_json": "manifest_snapshot_json",
+                        "manifest_sha256": "manifest_sha256",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "bay_permit_ref": "bay_permit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Airport Shuttle Flight Change Board application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shuttle Pickups",
+                    "description": "Read-only reporting view bound to SQLite table \"shuttle_pickups\" in Airport Shuttle Flight Change Board. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_code",
+                    "type": "short_text",
+                    "label": "Pickup Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shuttle-vehicles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_mins",
+                    "type": "number",
+                    "label": "Departure Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_zone",
+                    "type": "short_text",
+                    "label": "Pickup Zone",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_corridor",
+                    "type": "short_text",
+                    "label": "Destination Corridor",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_capacity",
+                    "type": "number",
+                    "label": "Seat Capacity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_seats_count",
+                    "type": "number",
+                    "label": "Assigned Seats Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_seats_count",
+                    "type": "number",
+                    "label": "Available Seats Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_parties_count",
+                    "type": "number",
+                    "label": "Conflict Parties Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fare_per_seat_cents",
+                    "type": "number",
+                    "label": "Fare Per Seat (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_snapshot_json",
+                    "type": "long_text",
+                    "label": "Manifest Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_sha256",
+                    "type": "short_text",
+                    "label": "Manifest Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_permit_ref",
+                    "type": "short_text",
+                    "label": "Bay Permit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shuttle Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shuttle-pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shuttle Pickups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shuttle-pickups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shuttle Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shuttle-pickups",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "passenger-parties",
+            "title": "Passenger Parties",
+            "icon": "Plane",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"passenger_parties\" in Airport Shuttle Flight Change Board.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Passenger Parties",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-406-airport-shuttle-flight-change-board-app",
+                    "table": "passenger_parties",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "party_code": "party_code",
+                        "flight_id": "flight_id",
+                        "pickup_id": "pickup_id",
+                        "lead_passenger_name": "lead_passenger_name",
+                        "passenger_count": "passenger_count",
+                        "luggage_count": "luggage_count",
+                        "collection_buffer_override_mins": "collection_buffer_override_mins",
+                        "pickup_fare_cents": "pickup_fare_cents",
+                        "connection_status": "connection_status",
+                        "contact_phone_private": "contact_phone_private",
+                        "private_dispatch_notes": "private_dispatch_notes",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "booking_voucher_ref": "booking_voucher_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Airport Shuttle Flight Change Board application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Passenger Parties",
+                    "description": "Read-only reporting view bound to SQLite table \"passenger_parties\" in Airport Shuttle Flight Change Board. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "party_code",
+                    "type": "short_text",
+                    "label": "Party Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "flight_id",
+                    "type": "linked_record",
+                    "label": "Flight",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:flights",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pickup_id",
+                    "type": "linked_record",
+                    "label": "Pickup",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shuttle-pickups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lead_passenger_name",
+                    "type": "short_text",
+                    "label": "Lead Passenger Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "passenger_count",
+                    "type": "number",
+                    "label": "Passenger Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "luggage_count",
+                    "type": "number",
+                    "label": "Luggage Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_buffer_override_mins",
+                    "type": "number",
+                    "label": "Collection Buffer Override Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_fare_cents",
+                    "type": "number",
+                    "label": "Pickup Fare (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "connection_status",
+                    "type": "short_text",
+                    "label": "Connection Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone_private",
+                    "type": "phone",
+                    "label": "Contact Phone Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_dispatch_notes",
+                    "type": "long_text",
+                    "label": "Private Dispatch Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_voucher_ref",
+                    "type": "short_text",
+                    "label": "Booking Voucher Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Passenger Parties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:passenger-parties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Passenger Parties by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:passenger-parties",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Passenger Parties",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:passenger-parties",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pickup-conflicts",
+            "title": "Pickup Conflicts",
+            "icon": "Plane",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pickup_conflicts\" in Airport Shuttle Flight Change Board.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pickup Conflicts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-406-airport-shuttle-flight-change-board-app",
+                    "table": "pickup_conflicts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "conflict_code": "conflict_code",
+                        "flight_id": "flight_id",
+                        "flight_update_id": "flight_update_id",
+                        "party_id": "party_id",
+                        "pickup_id": "pickup_id",
+                        "required_earliest_mins": "required_earliest_mins",
+                        "pickup_departure_mins": "pickup_departure_mins",
+                        "shortfall_mins": "shortfall_mins",
+                        "conflict_type": "conflict_type",
+                        "recommended_pickup_id": "recommended_pickup_id",
+                        "resolution_action": "resolution_action",
+                        "resolved_to_pickup_id": "resolved_to_pickup_id",
+                        "resolution_note": "resolution_note",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "was_resolved": "was_resolved",
+                        "was_dismissed": "was_dismissed",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "escalation_ticket_ref": "escalation_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Airport Shuttle Flight Change Board application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pickup Conflicts",
+                    "description": "Read-only reporting view bound to SQLite table \"pickup_conflicts\" in Airport Shuttle Flight Change Board. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_code",
+                    "type": "short_text",
+                    "label": "Conflict Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "flight_id",
+                    "type": "linked_record",
+                    "label": "Flight",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:flights",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "flight_update_id",
+                    "type": "linked_record",
+                    "label": "Flight Update",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:flight-updates",
+                        "displayFieldIds": [
+                            "business_code",
+                            "update_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "party_id",
+                    "type": "number",
+                    "label": "Party",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_id",
+                    "type": "linked_record",
+                    "label": "Pickup",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shuttle-pickups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "required_earliest_mins",
+                    "type": "number",
+                    "label": "Required Earliest Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_departure_mins",
+                    "type": "number",
+                    "label": "Pickup Departure Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_mins",
+                    "type": "number",
+                    "label": "Shortfall Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_type",
+                    "type": "short_text",
+                    "label": "Conflict Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommended_pickup_id",
+                    "type": "number",
+                    "label": "Recommended Pickup",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_action",
+                    "type": "short_text",
+                    "label": "Resolution Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_to_pickup_id",
+                    "type": "number",
+                    "label": "Resolved To Pickup",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_resolved",
+                    "type": "number",
+                    "label": "Was Resolved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_dismissed",
+                    "type": "number",
+                    "label": "Was Dismissed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_ticket_ref",
+                    "type": "short_text",
+                    "label": "Escalation Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pickup Conflicts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickup-conflicts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pickup Conflicts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickup-conflicts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pickup Conflicts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pickup-conflicts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-406-airport-shuttle-flight-change-board-app",
+            "name": "Airport Shuttle Flight Change Board",
+            "description": "Link manually updated flight arrival times to passenger groups, collection buffers, and shared shuttle runs. Highlight connections that need a new vehicle without silently moving any party while leaving other flights unchanged.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-406-airport-shuttle-flight-change-board-forms",
+            "name": "Airport Shuttle Flight Change Board Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Airport Shuttle Flight Change Board's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-406-airport-shuttle-flight-change-board-app",
+                "linkedSoftnAppId": "@packApp:fl-406-airport-shuttle-flight-change-board-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "shuttle-vehicles",
+                    "displayName": "Shuttle Vehicles",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "flights",
+                    "displayName": "Flights",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "flight-updates",
+                    "displayName": "Flight Updates",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shuttle-pickups",
+                    "displayName": "Shuttle Pickups",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "passenger-parties",
+                    "displayName": "Passenger Parties",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pickup-conflicts",
+                    "displayName": "Pickup Conflicts",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_shuttle_vehicles",
+                    "kind": "chart",
+                    "name": "Total Shuttle Vehicles",
+                    "spec": {
+                        "formId": "@pack:shuttle-vehicles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_flights",
+                    "kind": "chart",
+                    "name": "Total Flights",
+                    "spec": {
+                        "formId": "@pack:flights",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_flights",
+                    "kind": "chart",
+                    "name": "Flights by Status",
+                    "spec": {
+                        "formId": "@pack:flights",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_flight_updates",
+                    "kind": "chart",
+                    "name": "Total Flight Updates",
+                    "spec": {
+                        "formId": "@pack:flight-updates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_shuttle_pickups",
+                    "kind": "chart",
+                    "name": "Total Shuttle Pickups",
+                    "spec": {
+                        "formId": "@pack:shuttle-pickups",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Shuttle Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shuttle-vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Flights",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:flights",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Flights by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:flights",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Flight Updates",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:flight-updates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Shuttle Pickups",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shuttle-pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shuttle-vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shuttle-vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shuttle-vehicles",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "shuttle-vehicles",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "flights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "flights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "flight-updates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "flight-updates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shuttle-pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shuttle-pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "passenger-parties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "passenger-parties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickup-conflicts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickup-conflicts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shuttle-vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shuttle-vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "flights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "flights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "flight-updates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "flight-updates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shuttle-pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shuttle-pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "passenger-parties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "passenger-parties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickup-conflicts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickup-conflicts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,2074 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-326-book-sales-author-royalty-statements",
+        "name": "Book Sales & Author Royalty Statements (SoftN + Forms)",
+        "description": "Import edition unit sales and returns by sales channel, apply contributor royalty splits to recorded net bases, preserve immutable statement versions, and show late adjustments in the next statement.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-326"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "editions",
+            "title": "Editions",
+            "icon": "BookOpen",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"editions\" in Book Sales & Author Royalty Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Editions",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-326-book-sales-author-royalty-statements-app",
+                    "table": "editions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "edition_code": "edition_code",
+                        "isbn13": "isbn13",
+                        "title": "title",
+                        "subtitle": "subtitle",
+                        "format_type": "format_type",
+                        "imprint": "imprint",
+                        "publication_date": "publication_date",
+                        "default_net_base_cents": "default_net_base_cents",
+                        "default_royalty_rate_bps": "default_royalty_rate_bps",
+                        "notes": "notes",
+                        "catalog_url": "catalog_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Editions",
+                    "description": "Synced live to SQLite table \"editions\" in Book Sales & Author Royalty Statements. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_code",
+                    "type": "short_text",
+                    "label": "Edition Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "isbn13",
+                    "type": "short_text",
+                    "label": "Isbn13",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subtitle",
+                    "type": "short_text",
+                    "label": "Subtitle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "format_type",
+                    "type": "short_text",
+                    "label": "Format Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "imprint",
+                    "type": "short_text",
+                    "label": "Imprint",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publication_date",
+                    "type": "date",
+                    "label": "Publication Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_net_base_cents",
+                    "type": "number",
+                    "label": "Default Net Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_royalty_rate_bps",
+                    "type": "number",
+                    "label": "Default Royalty Rate Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalog_url",
+                    "type": "url",
+                    "label": "Catalog URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Editions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:editions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Editions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:editions",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contributors",
+            "title": "Contributors",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contributors\" in Book Sales & Author Royalty Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contributors",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-326-book-sales-author-royalty-statements-app",
+                    "table": "contributors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "contributor_code": "contributor_code",
+                        "full_name": "full_name",
+                        "pen_name": "pen_name",
+                        "contributor_role": "contributor_role",
+                        "email": "email",
+                        "abn_tax_ref": "abn_tax_ref",
+                        "account_user_id": "account_user_id",
+                        "status": "status",
+                        "total_earned_cents": "total_earned_cents",
+                        "total_adjustments_cents": "total_adjustments_cents",
+                        "statements_count": "statements_count",
+                        "notes": "notes",
+                        "statement_delivery_pref": "statement_delivery_pref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Book Sales & Author Royalty Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contributors",
+                    "description": "Read-only reporting view bound to SQLite table \"contributors\" in Book Sales & Author Royalty Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_code",
+                    "type": "short_text",
+                    "label": "Contributor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pen_name",
+                    "type": "short_text",
+                    "label": "Pen Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_role",
+                    "type": "short_text",
+                    "label": "Contributor Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn_tax_ref",
+                    "type": "short_text",
+                    "label": "ABN Tax Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_user_id",
+                    "type": "short_text",
+                    "label": "Account User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_earned_cents",
+                    "type": "number",
+                    "label": "Total Earned (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_adjustments_cents",
+                    "type": "number",
+                    "label": "Total Adjustments (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statements_count",
+                    "type": "number",
+                    "label": "Statements Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_delivery_pref",
+                    "type": "short_text",
+                    "label": "Statement Delivery Pref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contributors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contributors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Contributors by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contributors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contributors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contributors",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "splits",
+            "title": "Splits",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"splits\" in Book Sales & Author Royalty Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Splits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-326-book-sales-author-royalty-statements-app",
+                    "table": "splits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "split_code": "split_code",
+                        "edition_id": "edition_id",
+                        "contributor_id": "contributor_id",
+                        "split_bps": "split_bps",
+                        "effective_date": "effective_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "contract_ref": "contract_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Book Sales & Author Royalty Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Splits",
+                    "description": "Read-only reporting view bound to SQLite table \"splits\" in Book Sales & Author Royalty Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "split_code",
+                    "type": "short_text",
+                    "label": "Split Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:editions",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contributor_id",
+                    "type": "linked_record",
+                    "label": "Contributor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contributors",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "split_bps",
+                    "type": "number",
+                    "label": "Split Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_ref",
+                    "type": "short_text",
+                    "label": "Contract Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Splits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:splits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Splits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:splits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Splits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:splits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "periods",
+            "title": "Periods",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in Book Sales & Author Royalty Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Periods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-326-book-sales-author-royalty-statements-app",
+                    "table": "periods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "period_code": "period_code",
+                        "period_name": "period_name",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "statement_due_date": "statement_due_date",
+                        "status": "status",
+                        "closed_at": "closed_at",
+                        "closed_by": "closed_by",
+                        "total_gross_units": "total_gross_units",
+                        "total_return_units": "total_return_units",
+                        "total_net_units": "total_net_units",
+                        "total_royalty_cents": "total_royalty_cents",
+                        "statements_count": "statements_count",
+                        "notes": "notes",
+                        "statement_sequence": "statement_sequence"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Book Sales & Author Royalty Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Periods",
+                    "description": "Read-only reporting view bound to SQLite table \"periods\" in Book Sales & Author Royalty Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_name",
+                    "type": "short_text",
+                    "label": "Period Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_due_date",
+                    "type": "date",
+                    "label": "Statement Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_at",
+                    "type": "short_text",
+                    "label": "Closed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_by",
+                    "type": "short_text",
+                    "label": "Closed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_gross_units",
+                    "type": "number",
+                    "label": "Total Gross Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_return_units",
+                    "type": "number",
+                    "label": "Total Return Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_net_units",
+                    "type": "number",
+                    "label": "Total Net Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_royalty_cents",
+                    "type": "number",
+                    "label": "Total Royalty (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statements_count",
+                    "type": "number",
+                    "label": "Statements Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_sequence",
+                    "type": "number",
+                    "label": "Statement Sequence",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:periods",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sales-lines",
+            "title": "Sales Lines",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sales_lines\" in Book Sales & Author Royalty Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sales Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-326-book-sales-author-royalty-statements-app",
+                    "table": "sales_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sales_code": "sales_code",
+                        "edition_id": "edition_id",
+                        "period_id": "period_id",
+                        "sales_channel": "sales_channel",
+                        "sale_date": "sale_date",
+                        "units_sold": "units_sold",
+                        "net_base_cents": "net_base_cents",
+                        "royalty_rate_bps": "royalty_rate_bps",
+                        "gross_royalty_cents": "gross_royalty_cents",
+                        "source_batch_ref": "source_batch_ref",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "distributor_ref": "distributor_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Book Sales & Author Royalty Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sales Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"sales_lines\" in Book Sales & Author Royalty Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sales_code",
+                    "type": "short_text",
+                    "label": "Sales Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:editions",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sales_channel",
+                    "type": "short_text",
+                    "label": "Sales Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_date",
+                    "type": "date",
+                    "label": "Sale Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "units_sold",
+                    "type": "number",
+                    "label": "Units Sold",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_base_cents",
+                    "type": "number",
+                    "label": "Net Base (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "royalty_rate_bps",
+                    "type": "number",
+                    "label": "Royalty Rate Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_royalty_cents",
+                    "type": "number",
+                    "label": "Gross Royalty (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_batch_ref",
+                    "type": "short_text",
+                    "label": "Source Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_ref",
+                    "type": "short_text",
+                    "label": "Distributor Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sales Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sales Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sales Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sales-lines",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "returns",
+            "title": "Returns",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in Book Sales & Author Royalty Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Returns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-326-book-sales-author-royalty-statements-app",
+                    "table": "returns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "return_code": "return_code",
+                        "edition_id": "edition_id",
+                        "period_id": "period_id",
+                        "original_period_id": "original_period_id",
+                        "sales_channel": "sales_channel",
+                        "return_date": "return_date",
+                        "units_returned": "units_returned",
+                        "net_base_cents": "net_base_cents",
+                        "royalty_rate_bps": "royalty_rate_bps",
+                        "royalty_deduction_cents": "royalty_deduction_cents",
+                        "is_late_adjustment": "is_late_adjustment",
+                        "source_batch_ref": "source_batch_ref",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "credit_memo_ref": "credit_memo_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Book Sales & Author Royalty Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Returns",
+                    "description": "Read-only reporting view bound to SQLite table \"returns\" in Book Sales & Author Royalty Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_code",
+                    "type": "short_text",
+                    "label": "Return Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:editions",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_period_id",
+                    "type": "number",
+                    "label": "Original Period",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sales_channel",
+                    "type": "short_text",
+                    "label": "Sales Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_date",
+                    "type": "date",
+                    "label": "Return Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "units_returned",
+                    "type": "number",
+                    "label": "Units Returned",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_base_cents",
+                    "type": "number",
+                    "label": "Net Base (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "royalty_rate_bps",
+                    "type": "number",
+                    "label": "Royalty Rate Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "royalty_deduction_cents",
+                    "type": "number",
+                    "label": "Royalty Deduction (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_late_adjustment",
+                    "type": "number",
+                    "label": "Is Late Adjustment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_batch_ref",
+                    "type": "short_text",
+                    "label": "Source Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_memo_ref",
+                    "type": "short_text",
+                    "label": "Credit Memo Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Returns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:returns",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "statements",
+            "title": "Statements",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"statements\" in Book Sales & Author Royalty Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Statements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-326-book-sales-author-royalty-statements-app",
+                    "table": "statements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_code": "statement_code",
+                        "period_id": "period_id",
+                        "contributor_id": "contributor_id",
+                        "statement_version": "statement_version",
+                        "statement_date": "statement_date",
+                        "gross_units": "gross_units",
+                        "current_return_units": "current_return_units",
+                        "late_return_units": "late_return_units",
+                        "net_units": "net_units",
+                        "gross_royalty_cents": "gross_royalty_cents",
+                        "current_return_deduction_cents": "current_return_deduction_cents",
+                        "late_adjustment_cents": "late_adjustment_cents",
+                        "net_payable_cents": "net_payable_cents",
+                        "breakdown_json": "breakdown_json",
+                        "status": "status",
+                        "issued_date": "issued_date",
+                        "void_reason": "void_reason",
+                        "generated_by": "generated_by",
+                        "notes": "notes",
+                        "payment_ref_note": "payment_ref_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Book Sales & Author Royalty Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Statements",
+                    "description": "Read-only reporting view bound to SQLite table \"statements\" in Book Sales & Author Royalty Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_code",
+                    "type": "short_text",
+                    "label": "Statement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contributor_id",
+                    "type": "linked_record",
+                    "label": "Contributor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contributors",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "statement_version",
+                    "type": "number",
+                    "label": "Statement Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_date",
+                    "type": "date",
+                    "label": "Statement Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_units",
+                    "type": "number",
+                    "label": "Gross Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_return_units",
+                    "type": "number",
+                    "label": "Current Return Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_return_units",
+                    "type": "number",
+                    "label": "Late Return Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_units",
+                    "type": "number",
+                    "label": "Net Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_royalty_cents",
+                    "type": "number",
+                    "label": "Gross Royalty (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_return_deduction_cents",
+                    "type": "number",
+                    "label": "Current Return Deduction (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_adjustment_cents",
+                    "type": "number",
+                    "label": "Late Adjustment (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_payable_cents",
+                    "type": "number",
+                    "label": "Net Payable (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "breakdown_json",
+                    "type": "long_text",
+                    "label": "Breakdown Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "generated_by",
+                    "type": "short_text",
+                    "label": "Generated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref_note",
+                    "type": "short_text",
+                    "label": "Payment Ref Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Statements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:statements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-326-book-sales-author-royalty-statements-app",
+            "name": "Book Sales & Author Royalty Statements",
+            "description": "Import edition unit sales and returns by sales channel, apply contributor royalty splits to recorded net bases, preserve immutable statement versions, and show late adjustments in the next statement.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-326-book-sales-author-royalty-statements-forms",
+            "name": "Book Sales & Author Royalty Statements Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Book Sales & Author Royalty Statements's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-326-book-sales-author-royalty-statements-app",
+                "linkedSoftnAppId": "@packApp:fl-326-book-sales-author-royalty-statements-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "editions",
+                    "displayName": "Editions",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contributors",
+                    "displayName": "Contributors",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "splits",
+                    "displayName": "Splits",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "periods",
+                    "displayName": "Periods",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sales-lines",
+                    "displayName": "Sales Lines",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "returns",
+                    "displayName": "Returns",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "statements",
+                    "displayName": "Statements",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_editions",
+                    "kind": "chart",
+                    "name": "Total Editions",
+                    "spec": {
+                        "formId": "@pack:editions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_contributors",
+                    "kind": "chart",
+                    "name": "Total Contributors",
+                    "spec": {
+                        "formId": "@pack:contributors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_contributors",
+                    "kind": "chart",
+                    "name": "Contributors by Status",
+                    "spec": {
+                        "formId": "@pack:contributors",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_splits",
+                    "kind": "chart",
+                    "name": "Total Splits",
+                    "spec": {
+                        "formId": "@pack:splits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_periods",
+                    "kind": "chart",
+                    "name": "Total Periods",
+                    "spec": {
+                        "formId": "@pack:periods",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Editions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:editions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Contributors",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:contributors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Contributors by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:contributors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Splits",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:splits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Periods",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "contributors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contributors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "splits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "splits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contributors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contributors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "splits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "splits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

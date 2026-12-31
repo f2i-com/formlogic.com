@@ -1,0 +1,1623 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-036-loading-dock-appointments",
+        "name": "FL-036 · Warehouse Loading Dock Appointments (SoftN + Reports)",
+        "description": "Australian warehouse loading dock scheduler with bay capability and operating-hour windows, purchase-order booking requests, non-displacing delay standby and alternative bay reassignment, gate arrival/bay-on/unloading/departure dwell tracking by carrier and shift, detention billing with manual payments, and printable dock sheets and CSV exports. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-036",
+            "FL-036",
+            "dock booking",
+            "delivery slots",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "bays",
+            "title": "Bays",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bays\" in FL-036 · Warehouse Loading Dock Appointments.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bays",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-036-loading-dock-appointments-app",
+                    "table": "bays",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bay_code": "bay_code",
+                        "bay_name": "bay_name",
+                        "bay_type": "bay_type",
+                        "allowed_vehicle_classes_json": "allowed_vehicle_classes_json",
+                        "max_length_m": "max_length_m",
+                        "has_dock_leveller": "has_dock_leveller",
+                        "temperature_controlled": "temperature_controlled",
+                        "open_time": "open_time",
+                        "close_time": "close_time",
+                        "notes": "notes",
+                        "status": "status",
+                        "forklift_zone": "forklift_zone"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-036 · Warehouse Loading Dock Appointments application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bays",
+                    "description": "Read-only reporting view bound to SQLite table \"bays\" in FL-036 · Warehouse Loading Dock Appointments. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_code",
+                    "type": "short_text",
+                    "label": "Bay Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_name",
+                    "type": "short_text",
+                    "label": "Bay Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_type",
+                    "type": "short_text",
+                    "label": "Bay Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allowed_vehicle_classes_json",
+                    "type": "long_text",
+                    "label": "Allowed Vehicle Classes Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_length_m",
+                    "type": "short_text",
+                    "label": "Max Length M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_dock_leveller",
+                    "type": "number",
+                    "label": "Has Dock Leveller",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temperature_controlled",
+                    "type": "number",
+                    "label": "Temperature Controlled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_time",
+                    "type": "time",
+                    "label": "Open Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "close_time",
+                    "type": "time",
+                    "label": "Close Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "forklift_zone",
+                    "type": "short_text",
+                    "label": "Forklift Zone",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bays by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bays",
+                                "titleField": "bay_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "carriers",
+            "title": "Carriers",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"carriers\" in FL-036 · Warehouse Loading Dock Appointments.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Carriers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-036-loading-dock-appointments-app",
+                    "table": "carriers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "carrier_code": "carrier_code",
+                        "company_name": "company_name",
+                        "contact_name": "contact_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "owner_user_id": "owner_user_id",
+                        "internal_detention_cost_cents": "internal_detention_cost_cents",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-036 · Warehouse Loading Dock Appointments application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Carriers",
+                    "description": "Read-only reporting view bound to SQLite table \"carriers\" in FL-036 · Warehouse Loading Dock Appointments. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_code",
+                    "type": "short_text",
+                    "label": "Carrier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_detention_cost_cents",
+                    "type": "number",
+                    "label": "Internal Detention Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Carriers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Carriers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Carriers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:carriers",
+                                "titleField": "carrier_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bookings",
+            "title": "Bookings",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-036 · Warehouse Loading Dock Appointments.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-036-loading-dock-appointments-app",
+                    "table": "bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_ref": "booking_ref",
+                        "bay_id": "bay_id",
+                        "carrier_id": "carrier_id",
+                        "owner_user_id": "owner_user_id",
+                        "booking_date": "booking_date",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "shift_label": "shift_label",
+                        "vehicle_class": "vehicle_class",
+                        "rego_number": "rego_number",
+                        "driver_name": "driver_name",
+                        "pallet_count": "pallet_count",
+                        "load_type": "load_type",
+                        "status": "status",
+                        "delay_minutes": "delay_minutes",
+                        "delay_reason": "delay_reason",
+                        "arrived_at": "arrived_at",
+                        "bay_on_at": "bay_on_at",
+                        "unloading_started_at": "unloading_started_at",
+                        "departed_at": "departed_at",
+                        "actual_dwell_minutes": "actual_dwell_minutes",
+                        "detention_fee_cents": "detention_fee_cents",
+                        "detention_paid_cents": "detention_paid_cents",
+                        "dock_doc_url": "dock_doc_url",
+                        "notes": "notes",
+                        "seal_number": "seal_number",
+                        "gate_pass_ref": "gate_pass_ref",
+                        "unloading_minutes": "unloading_minutes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-036 · Warehouse Loading Dock Appointments application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-036 · Warehouse Loading Dock Appointments. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_ref",
+                    "type": "short_text",
+                    "label": "Booking Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_id",
+                    "type": "linked_record",
+                    "label": "Bay",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bays",
+                        "displayFieldIds": [
+                            "bay_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "carrier_id",
+                    "type": "linked_record",
+                    "label": "Carrier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:carriers",
+                        "displayFieldIds": [
+                            "carrier_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_date",
+                    "type": "date",
+                    "label": "Booking Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_label",
+                    "type": "short_text",
+                    "label": "Shift Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_class",
+                    "type": "short_text",
+                    "label": "Vehicle Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rego_number",
+                    "type": "short_text",
+                    "label": "Rego Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pallet_count",
+                    "type": "number",
+                    "label": "Pallet Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "load_type",
+                    "type": "short_text",
+                    "label": "Load Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delay_minutes",
+                    "type": "number",
+                    "label": "Delay Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delay_reason",
+                    "type": "long_text",
+                    "label": "Delay Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_at",
+                    "type": "short_text",
+                    "label": "Arrived At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_on_at",
+                    "type": "short_text",
+                    "label": "Bay On At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unloading_started_at",
+                    "type": "short_text",
+                    "label": "Unloading Started At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departed_at",
+                    "type": "short_text",
+                    "label": "Departed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_dwell_minutes",
+                    "type": "number",
+                    "label": "Actual Dwell Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "detention_fee_cents",
+                    "type": "number",
+                    "label": "Detention Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "detention_paid_cents",
+                    "type": "number",
+                    "label": "Detention Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dock_doc_url",
+                    "type": "url",
+                    "label": "Dock Doc URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_number",
+                    "type": "short_text",
+                    "label": "Seal Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_pass_ref",
+                    "type": "short_text",
+                    "label": "Gate Pass Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unloading_minutes",
+                    "type": "number",
+                    "label": "Unloading Minutes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bookings",
+                                "titleField": "booking_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-refs",
+            "title": "Order Refs",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_refs\" in FL-036 · Warehouse Loading Dock Appointments.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Refs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-036-loading-dock-appointments-app",
+                    "table": "order_refs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_id": "booking_id",
+                        "po_number": "po_number",
+                        "supplier_name": "supplier_name",
+                        "expected_pallets": "expected_pallets",
+                        "expected_cartons": "expected_cartons",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-036 · Warehouse Loading Dock Appointments application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Refs",
+                    "description": "Read-only reporting view bound to SQLite table \"order_refs\" in FL-036 · Warehouse Loading Dock Appointments. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "booking_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "po_number",
+                    "type": "short_text",
+                    "label": "PO Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_pallets",
+                    "type": "number",
+                    "label": "Expected Pallets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_cartons",
+                    "type": "number",
+                    "label": "Expected Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Refs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-refs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Refs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-refs",
+                                "titleField": "po_number",
+                                "limit": 10,
+                                "subtitleField": "supplier_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "gate-events",
+            "title": "Gate Events",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"gate_events\" in FL-036 · Warehouse Loading Dock Appointments.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Gate Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-036-loading-dock-appointments-app",
+                    "table": "gate_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_id": "booking_id",
+                        "event_type": "event_type",
+                        "event_time": "event_time",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-036 · Warehouse Loading Dock Appointments application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Gate Events",
+                    "description": "Read-only reporting view bound to SQLite table \"gate_events\" in FL-036 · Warehouse Loading Dock Appointments. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "booking_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_time",
+                    "type": "time",
+                    "label": "Event Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Gate Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:gate-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Gate Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:gate-events",
+                                "titleField": "event_type",
+                                "limit": 10,
+                                "subtitleField": "event_time"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-036 · Warehouse Loading Dock Appointments.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-036-loading-dock-appointments-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_id": "booking_id",
+                        "method": "method",
+                        "amount_cents": "amount_cents",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-036 · Warehouse Loading Dock Appointments application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-036 · Warehouse Loading Dock Appointments. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "booking_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-036-loading-dock-appointments-app",
+            "name": "FL-036 · Warehouse Loading Dock Appointments",
+            "description": "Australian warehouse loading dock scheduler with bay capability and operating-hour windows, purchase-order booking requests, non-displacing delay standby and alternative bay reassignment, gate arrival/bay-on/unloading/departure dwell tracking by carrier and shift, detention billing with manual payments, and printable dock sheets and CSV exports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-036-loading-dock-appointments-forms",
+            "name": "FL-036 · Warehouse Loading Dock Appointments Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-036 · Warehouse Loading Dock Appointments's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-036-loading-dock-appointments-app",
+                "linkedSoftnAppId": "@packApp:fl-036-loading-dock-appointments-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "bays",
+                    "displayName": "Bays",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "carriers",
+                    "displayName": "Carriers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bookings",
+                    "displayName": "Bookings",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-refs",
+                    "displayName": "Order Refs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "gate-events",
+                    "displayName": "Gate Events",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_bays",
+                    "kind": "chart",
+                    "name": "Total Bays",
+                    "spec": {
+                        "formId": "@pack:bays",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_bays",
+                    "kind": "chart",
+                    "name": "Bays by Status",
+                    "spec": {
+                        "formId": "@pack:bays",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_carriers",
+                    "kind": "chart",
+                    "name": "Total Carriers",
+                    "spec": {
+                        "formId": "@pack:carriers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_carriers",
+                    "kind": "chart",
+                    "name": "Carriers by Status",
+                    "spec": {
+                        "formId": "@pack:carriers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_bookings",
+                    "kind": "chart",
+                    "name": "Total Bookings",
+                    "spec": {
+                        "formId": "@pack:bookings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_order_refs",
+                    "kind": "chart",
+                    "name": "Total Order Refs",
+                    "spec": {
+                        "formId": "@pack:order-refs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Bays by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Carriers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Carriers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Order Refs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:order-refs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-refs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-refs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gate-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gate-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-refs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-refs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gate-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gate-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

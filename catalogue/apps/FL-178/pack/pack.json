@@ -1,0 +1,42 @@
+{
+  "id": "fl-178-bowling-league-standings",
+  "slug": "fl-178-bowling-league-standings",
+  "catalogueId": "FL-178",
+  "name": "Bowling League Lineups & Standings",
+  "shortName": "Bowling League Lineups & Standings",
+  "description": "Tenpin bowling league secretary desk featuring a League Standings Ladder, Weekly Lane Schedule & Fixture Sheet, 3-Game Lineup & Substitute Assignment manager, authoritative single-pass standings recalculation on game score corrections without duplicating fixtures, captain score dispute & correction workflows prior to result locking, manual weekly lineage & prize fund tracking, and formula-safe CSV exports.",
+  "icon": "Trophy",
+  "category": "Sport & recreation",
+  "tags": [
+    "tenpin bowling",
+    "league scoring",
+    "standings",
+    "handicap"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-178-bowling-league-standings.softn",
+  "softnArchiveSha256": "91876234ac8fd4b8fef4bf59beb898a2f39ed030f4485ecfa7723171465cb995",
+  "softnPackAppId": "fl-178-bowling-league-standings-app",
+  "formsPackAppId": "fl-178-bowling-league-standings-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "seasons",
+    "teams",
+    "bowlers",
+    "fixtures",
+    "lineups",
+    "game_scores",
+    "standings",
+    "score_corrections",
+    "league_fees"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

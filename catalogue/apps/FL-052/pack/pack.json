@@ -1,0 +1,39 @@
+{
+  "id": "fl-052-strata-requests-committee",
+  "slug": "fl-052-strata-requests-committee",
+  "catalogueId": "FL-052",
+  "name": "Strata Requests & Committee Decisions",
+  "shortName": "Strata Requests & Committee Decisions",
+  "description": "Australian Owners Corporation and strata management workspace separating private lot enquiries from common-property work, collecting trade quotes, recording quorum-checked committee decisions, publishing safe owner progress notes, and exporting outstanding meeting actions without exposing private correspondence.",
+  "icon": "Building2",
+  "category": "Property, strata & storage",
+  "tags": [
+    "body corporate",
+    "hoa management"
+  ],
+  "version": "1.0.1",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-052-strata-requests-committee.softn",
+  "softnArchiveSha256": "58f6d89b145f9f91fb0e0b03d9b69fbdfc4ddd8990383f3cdcd45919f91aa8b1",
+  "softnPackAppId": "fl-052-strata-requests-committee-app",
+  "formsPackAppId": "fl-052-strata-requests-committee-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "committee_roles",
+    "buildings",
+    "lots",
+    "requests",
+    "quotes",
+    "decisions",
+    "actions",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

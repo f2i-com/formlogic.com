@@ -1,0 +1,2666 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-170-school-resource-kits",
+        "name": "FL-170 · School Resource Kit Checkout (SoftN + Reports)",
+        "description": "School STEM, robotics, science, and art resource room checkout manager featuring a Period Timetable and Box Checklist screen, per-kit required vs optional component verification ensuring a returned box missing a required controller cannot be issued as complete, smaller available substitute kit recommendations, missing parts and restock queue, manual replacement charge tracking, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-170",
+            "FL-170",
+            "classroom kits",
+            "teaching supplies",
+            "resource room",
+            "robotics",
+            "stem",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "periods",
+            "title": "Periods",
+            "icon": "Box",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in FL-170 · School Resource Kit Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Periods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-170-school-resource-kits-app",
+                    "table": "periods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "period_code": "period_code",
+                        "name": "name",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "sort_order": "sort_order",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-170 · School Resource Kit Checkout application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Periods",
+                    "description": "Read-only reporting view bound to SQLite table \"periods\" in FL-170 · School Resource Kit Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:periods",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "teachers",
+            "title": "Teachers",
+            "icon": "Box",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"teachers\" in FL-170 · School Resource Kit Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Teachers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-170-school-resource-kits-app",
+                    "table": "teachers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "teacher_code": "teacher_code",
+                        "full_name": "full_name",
+                        "faculty": "faculty",
+                        "default_room": "default_room",
+                        "owner_user_id": "owner_user_id",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "profile_url": "profile_url",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-170 · School Resource Kit Checkout application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Teachers",
+                    "description": "Read-only reporting view bound to SQLite table \"teachers\" in FL-170 · School Resource Kit Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "teacher_code",
+                    "type": "short_text",
+                    "label": "Teacher Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "faculty",
+                    "type": "short_text",
+                    "label": "Faculty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_room",
+                    "type": "short_text",
+                    "label": "Default Room",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_url",
+                    "type": "url",
+                    "label": "Profile URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Teachers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:teachers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Teachers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:teachers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Teachers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:teachers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "kits",
+            "title": "Kits",
+            "icon": "Box",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"kits\" in FL-170 · School Resource Kit Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Kits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-170-school-resource-kits-app",
+                    "table": "kits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "kit_code": "kit_code",
+                        "name": "name",
+                        "category": "category",
+                        "kit_family": "kit_family",
+                        "kit_size": "kit_size",
+                        "capacity_students": "capacity_students",
+                        "shelf_location": "shelf_location",
+                        "photo_url": "photo_url",
+                        "replacement_value_cents": "replacement_value_cents",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "weight_grams": "weight_grams",
+                        "last_inspected_date": "last_inspected_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-170 · School Resource Kit Checkout application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Kits",
+                    "description": "Read-only reporting view bound to SQLite table \"kits\" in FL-170 · School Resource Kit Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_code",
+                    "type": "short_text",
+                    "label": "Kit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_family",
+                    "type": "short_text",
+                    "label": "Kit Family",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_size",
+                    "type": "short_text",
+                    "label": "Kit Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_students",
+                    "type": "number",
+                    "label": "Capacity Students",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_location",
+                    "type": "short_text",
+                    "label": "Shelf Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_value_cents",
+                    "type": "number",
+                    "label": "Replacement Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_inspected_date",
+                    "type": "date",
+                    "label": "Last Inspected Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Kits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Kits by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Kits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:kits",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "kit-components",
+            "title": "Kit Components",
+            "icon": "Box",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"kit_components\" in FL-170 · School Resource Kit Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Kit Components",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-170-school-resource-kits-app",
+                    "table": "kit_components",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "component_code": "component_code",
+                        "kit_id": "kit_id",
+                        "component_name": "component_name",
+                        "component_role": "component_role",
+                        "is_required": "is_required",
+                        "required_qty": "required_qty",
+                        "present_qty": "present_qty",
+                        "unit_label": "unit_label",
+                        "replacement_unit_cost_cents": "replacement_unit_cost_cents",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-170 · School Resource Kit Checkout application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Kit Components",
+                    "description": "Read-only reporting view bound to SQLite table \"kit_components\" in FL-170 · School Resource Kit Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "component_code",
+                    "type": "short_text",
+                    "label": "Component Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "component_name",
+                    "type": "short_text",
+                    "label": "Component Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "component_role",
+                    "type": "short_text",
+                    "label": "Component Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required",
+                    "type": "number",
+                    "label": "Is Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_qty",
+                    "type": "number",
+                    "label": "Required Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "present_qty",
+                    "type": "number",
+                    "label": "Present Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_unit_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Kit Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kit-components",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Kit Components by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kit-components",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Kit Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:kit-components",
+                                "titleField": "component_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loans",
+            "title": "Loans",
+            "icon": "Box",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loans\" in FL-170 · School Resource Kit Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-170-school-resource-kits-app",
+                    "table": "loans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "loan_code": "loan_code",
+                        "kit_id": "kit_id",
+                        "substituted_from_kit_id": "substituted_from_kit_id",
+                        "teacher_id": "teacher_id",
+                        "owner_user_id": "owner_user_id",
+                        "period_id": "period_id",
+                        "loan_date": "loan_date",
+                        "due_date": "due_date",
+                        "issue_mode": "issue_mode",
+                        "room_label": "room_label",
+                        "class_group": "class_group",
+                        "issued_at": "issued_at",
+                        "returned_at": "returned_at",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-170 · School Resource Kit Checkout application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loans",
+                    "description": "Read-only reporting view bound to SQLite table \"loans\" in FL-170 · School Resource Kit Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_code",
+                    "type": "short_text",
+                    "label": "Loan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "substituted_from_kit_id",
+                    "type": "short_text",
+                    "label": "Substituted From Kit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "teacher_id",
+                    "type": "linked_record",
+                    "label": "Teacher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:teachers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:periods",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loan_date",
+                    "type": "date",
+                    "label": "Loan Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_mode",
+                    "type": "short_text",
+                    "label": "Issue Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_label",
+                    "type": "short_text",
+                    "label": "Room Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "class_group",
+                    "type": "short_text",
+                    "label": "Class Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_at",
+                    "type": "short_text",
+                    "label": "Returned At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loans",
+                                "titleField": "loan_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "return-checks",
+            "title": "Return Checks",
+            "icon": "Box",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"return_checks\" in FL-170 · School Resource Kit Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Return Checks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-170-school-resource-kits-app",
+                    "table": "return_checks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "check_code": "check_code",
+                        "loan_id": "loan_id",
+                        "kit_id": "kit_id",
+                        "teacher_id": "teacher_id",
+                        "owner_user_id": "owner_user_id",
+                        "check_date": "check_date",
+                        "checked_by_name": "checked_by_name",
+                        "outcome": "outcome",
+                        "component_results_json": "component_results_json",
+                        "notes": "notes",
+                        "void_reason": "void_reason",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-170 · School Resource Kit Checkout application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Return Checks",
+                    "description": "Read-only reporting view bound to SQLite table \"return_checks\" in FL-170 · School Resource Kit Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_code",
+                    "type": "short_text",
+                    "label": "Check Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_id",
+                    "type": "linked_record",
+                    "label": "Loan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loans",
+                        "displayFieldIds": [
+                            "loan_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "teacher_id",
+                    "type": "linked_record",
+                    "label": "Teacher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:teachers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_date",
+                    "type": "date",
+                    "label": "Check Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by_name",
+                    "type": "short_text",
+                    "label": "Checked By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "component_results_json",
+                    "type": "long_text",
+                    "label": "Component Results Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Return Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:return-checks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Return Checks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:return-checks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Return Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:return-checks",
+                                "titleField": "check_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exceptions",
+            "title": "Exceptions",
+            "icon": "Box",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in FL-170 · School Resource Kit Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-170-school-resource-kits-app",
+                    "table": "exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "exception_code": "exception_code",
+                        "kit_id": "kit_id",
+                        "kit_component_id": "kit_component_id",
+                        "loan_id": "loan_id",
+                        "return_check_id": "return_check_id",
+                        "teacher_id": "teacher_id",
+                        "owner_user_id": "owner_user_id",
+                        "exception_date": "exception_date",
+                        "issue_type": "issue_type",
+                        "missing_qty": "missing_qty",
+                        "resolved_qty": "resolved_qty",
+                        "resolution_action": "resolution_action",
+                        "resolved_date": "resolved_date",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "estimated_cost_cents": "estimated_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-170 · School Resource Kit Checkout application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in FL-170 · School Resource Kit Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "kit_component_id",
+                    "type": "linked_record",
+                    "label": "Kit Component",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kit-components",
+                        "displayFieldIds": [
+                            "component_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loan_id",
+                    "type": "linked_record",
+                    "label": "Loan",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:loans",
+                        "displayFieldIds": [
+                            "loan_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "return_check_id",
+                    "type": "linked_record",
+                    "label": "Return Check",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:return-checks",
+                        "displayFieldIds": [
+                            "check_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "teacher_id",
+                    "type": "linked_record",
+                    "label": "Teacher",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:teachers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_date",
+                    "type": "date",
+                    "label": "Exception Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_type",
+                    "type": "short_text",
+                    "label": "Issue Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_qty",
+                    "type": "number",
+                    "label": "Missing Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_qty",
+                    "type": "number",
+                    "label": "Resolved Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_action",
+                    "type": "short_text",
+                    "label": "Resolution Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_date",
+                    "type": "date",
+                    "label": "Resolved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exceptions",
+                                "titleField": "exception_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "restock-logs",
+            "title": "Restock Logs",
+            "icon": "Box",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"restock_logs\" in FL-170 · School Resource Kit Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Restock Logs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-170-school-resource-kits-app",
+                    "table": "restock_logs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "restock_code": "restock_code",
+                        "kit_id": "kit_id",
+                        "kit_component_id": "kit_component_id",
+                        "exception_id": "exception_id",
+                        "restock_date": "restock_date",
+                        "action_type": "action_type",
+                        "qty_restored": "qty_restored",
+                        "supplier_name": "supplier_name",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "total_cost_cents": "total_cost_cents",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "void_reason": "void_reason",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-170 · School Resource Kit Checkout application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Restock Logs",
+                    "description": "Read-only reporting view bound to SQLite table \"restock_logs\" in FL-170 · School Resource Kit Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "restock_code",
+                    "type": "short_text",
+                    "label": "Restock Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "kit_component_id",
+                    "type": "linked_record",
+                    "label": "Kit Component",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kit-components",
+                        "displayFieldIds": [
+                            "component_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_id",
+                    "type": "linked_record",
+                    "label": "Exception",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:exceptions",
+                        "displayFieldIds": [
+                            "exception_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "restock_date",
+                    "type": "date",
+                    "label": "Restock Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "action_type",
+                    "type": "short_text",
+                    "label": "Action Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_restored",
+                    "type": "number",
+                    "label": "Qty Restored",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Restock Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:restock-logs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Restock Logs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:restock-logs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Restock Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:restock-logs",
+                                "titleField": "restock_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "replacement-charges",
+            "title": "Replacement Charges",
+            "icon": "Box",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"replacement_charges\" in FL-170 · School Resource Kit Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Replacement Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-170-school-resource-kits-app",
+                    "table": "replacement_charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "charge_code": "charge_code",
+                        "exception_id": "exception_id",
+                        "loan_id": "loan_id",
+                        "kit_id": "kit_id",
+                        "teacher_id": "teacher_id",
+                        "owner_user_id": "owner_user_id",
+                        "charge_date": "charge_date",
+                        "due_date": "due_date",
+                        "amount_cents": "amount_cents",
+                        "paid_cents": "paid_cents",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "cost_centre_code": "cost_centre_code",
+                        "bank_remittance_notes": "bank_remittance_notes",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "void_reason": "void_reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-170 · School Resource Kit Checkout application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Replacement Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"replacement_charges\" in FL-170 · School Resource Kit Checkout. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_code",
+                    "type": "short_text",
+                    "label": "Charge Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_id",
+                    "type": "linked_record",
+                    "label": "Exception",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:exceptions",
+                        "displayFieldIds": [
+                            "exception_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loan_id",
+                    "type": "linked_record",
+                    "label": "Loan",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:loans",
+                        "displayFieldIds": [
+                            "loan_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "teacher_id",
+                    "type": "linked_record",
+                    "label": "Teacher",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:teachers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_date",
+                    "type": "date",
+                    "label": "Charge Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_code",
+                    "type": "short_text",
+                    "label": "Cost Centre Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bank_remittance_notes",
+                    "type": "long_text",
+                    "label": "Bank Remittance Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Replacement Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacement-charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Replacement Charges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacement-charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Replacement Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:replacement-charges",
+                                "titleField": "charge_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-170-school-resource-kits-app",
+            "name": "FL-170 · School Resource Kit Checkout",
+            "description": "School STEM, robotics, science, and art resource room checkout manager featuring a Period Timetable and Box Checklist screen, per-kit required vs optional component verification ensuring a returned box missing a required controller cannot be issued as complete, smaller available substitute kit recommendations, missing parts and restock queue, manual replacement charge tracking, and formula-safe CSV exports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-170-school-resource-kits-forms",
+            "name": "FL-170 · School Resource Kit Checkout Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-170 · School Resource Kit Checkout's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-170-school-resource-kits-app",
+                "linkedSoftnAppId": "@packApp:fl-170-school-resource-kits-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "periods",
+                    "displayName": "Periods",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "teachers",
+                    "displayName": "Teachers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "kits",
+                    "displayName": "Kits",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "kit-components",
+                    "displayName": "Kit Components",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loans",
+                    "displayName": "Loans",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "return-checks",
+                    "displayName": "Return Checks",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exceptions",
+                    "displayName": "Exceptions",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "restock-logs",
+                    "displayName": "Restock Logs",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "replacement-charges",
+                    "displayName": "Replacement Charges",
+                    "sortOrder": 8,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_periods",
+                    "kind": "chart",
+                    "name": "Total Periods",
+                    "spec": {
+                        "formId": "@pack:periods",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_periods",
+                    "kind": "chart",
+                    "name": "Periods by Status",
+                    "spec": {
+                        "formId": "@pack:periods",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_teachers",
+                    "kind": "chart",
+                    "name": "Total Teachers",
+                    "spec": {
+                        "formId": "@pack:teachers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_teachers",
+                    "kind": "chart",
+                    "name": "Teachers by Status",
+                    "spec": {
+                        "formId": "@pack:teachers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_kits",
+                    "kind": "chart",
+                    "name": "Total Kits",
+                    "spec": {
+                        "formId": "@pack:kits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_kit_components",
+                    "kind": "chart",
+                    "name": "Total Kit Components",
+                    "spec": {
+                        "formId": "@pack:kit-components",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Teachers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:teachers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Teachers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:teachers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Kits",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:kits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Kit Components",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:kit-components",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "teachers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "teachers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kit-components",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kit-components",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "return-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "return-checks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "restock-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "restock-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacement-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacement-charges",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "teachers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "teachers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kit-components",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kit-components",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "return-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "return-checks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "restock-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "restock-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacement-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacement-charges",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

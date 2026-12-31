@@ -1,0 +1,68 @@
+{
+    "id": "fl-457-new-branch-opening-planner",
+    "slug": "fl-457-new-branch-opening-planner",
+    "catalogueId": "FL-457",
+    "name": "New Branch Opening Planner",
+    "shortName": "New Branch Opening Planner",
+    "description": "Work backwards from a retail store or franchise target opening date through premises access, fit-out, equipment deliveries, staff induction, and trial trading. Prevent circular dependencies, preserve the original target baseline with immutable SHA-256 seals, highlight dependencies that threaten opening, and compare recovery dates.",
+    "icon": "Store",
+    "category": "Retail and store operations",
+    "tags": [
+        "fl-457",
+        "branch-opening",
+        "store-launch",
+        "retail-expansion",
+        "franchise-rollout",
+        "critical-path",
+        "recovery-dates"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-457-new-branch-opening-planner.softn",
+    "softnArchiveSha256": "c0d7ab7ec6e9d4394739dfa502b5d8a4a9dc527d0cd7743bf4a37cd27f150438",
+    "softnPackAppId": "fl-457-new-branch-opening-planner-app",
+    "formsPackAppId": "fl-457-new-branch-opening-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "branches": 3,
+            "workstream_owners": 5,
+            "milestones": 13,
+            "dependencies": 11,
+            "duration_estimates": 6,
+            "baselines": 4,
+            "revisions": 4
+        }
+    },
+    "tables": [
+        "branches",
+        "workstream_owners",
+        "milestones",
+        "dependencies",
+        "duration_estimates",
+        "baselines",
+        "revisions"
+    ],
+    "writableTables": [
+        "branches"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,2436 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-464-hire-fleet-utilisation-disposal-review",
+        "name": "Hire Fleet Utilisation (SoftN + Forms)",
+        "description": "Compare calendar days, unavailable days, paid hire days and contribution by serial number. Explain low utilisation caused by downtime or lack of bookings, flag conflicting intervals, and save manager disposal review notes without auto-retiring assets.",
+        "version": "2.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-464",
+            "hire-fleet",
+            "utilisation",
+            "disposal-review",
+            "equipment-rental",
+            "asset-economics"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "assets",
+            "title": "Assets",
+            "icon": "BarChart3",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"assets\" in Hire Fleet Utilisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assets",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-464-hire-fleet-utilisation-disposal-review-app",
+                    "table": "assets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "serial_number": "serial_number",
+                        "asset_code": "asset_code",
+                        "asset_name": "asset_name",
+                        "equipment_class": "equipment_class",
+                        "home_yard": "home_yard",
+                        "make_model": "make_model",
+                        "manufacture_year": "manufacture_year",
+                        "acquisition_date": "acquisition_date",
+                        "standard_day_rate_cents": "standard_day_rate_cents",
+                        "asset_notes": "asset_notes",
+                        "asset_spec_url": "asset_spec_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1E293B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assets",
+                    "description": "Synced live to SQLite table \"assets\" in Hire Fleet Utilisation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_code",
+                    "type": "short_text",
+                    "label": "Asset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_name",
+                    "type": "short_text",
+                    "label": "Asset Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_class",
+                    "type": "short_text",
+                    "label": "Equipment Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_yard",
+                    "type": "short_text",
+                    "label": "Home Yard",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "make_model",
+                    "type": "short_text",
+                    "label": "Make Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacture_year",
+                    "type": "number",
+                    "label": "Manufacture Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acquisition_date",
+                    "type": "date",
+                    "label": "Acquisition Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standard_day_rate_cents",
+                    "type": "number",
+                    "label": "Standard Day Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_notes",
+                    "type": "long_text",
+                    "label": "Asset Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_spec_url",
+                    "type": "url",
+                    "label": "Asset Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assets",
+                                "titleField": "serial_number",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "calendars",
+            "title": "Calendars",
+            "icon": "BarChart3",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"calendars\" in Hire Fleet Utilisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Calendars",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-464-hire-fleet-utilisation-disposal-review-app",
+                    "table": "calendars",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "calendar_code": "calendar_code",
+                        "asset_id": "asset_id",
+                        "serial_number": "serial_number",
+                        "period_label": "period_label",
+                        "period_start_date": "period_start_date",
+                        "period_end_date": "period_end_date",
+                        "calendar_days": "calendar_days",
+                        "currency_snapshot": "currency_snapshot",
+                        "raw_outage_days": "raw_outage_days",
+                        "unavailable_days": "unavailable_days",
+                        "outage_overlap_days": "outage_overlap_days",
+                        "available_days": "available_days",
+                        "raw_hire_days": "raw_hire_days",
+                        "paid_days": "paid_days",
+                        "hire_overlap_days": "hire_overlap_days",
+                        "hire_outage_conflict_days": "hire_outage_conflict_days",
+                        "idle_available_days": "idle_available_days",
+                        "has_interval_conflict": "has_interval_conflict",
+                        "conflict_count": "conflict_count",
+                        "calendar_utilisation_bps": "calendar_utilisation_bps",
+                        "available_utilisation_bps": "available_utilisation_bps",
+                        "available_rate_status": "available_rate_status",
+                        "utilisation_driver": "utilisation_driver",
+                        "has_mixed_currency": "has_mixed_currency",
+                        "effective_currency": "effective_currency",
+                        "total_revenue_cents": "total_revenue_cents",
+                        "total_direct_cost_cents": "total_direct_cost_cents",
+                        "contribution_cents": "contribution_cents",
+                        "contribution_per_paid_day_cents": "contribution_per_paid_day_cents",
+                        "contribution_per_available_day_cents": "contribution_per_available_day_cents",
+                        "calendar_notes": "calendar_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "source_schedule_ref": "source_schedule_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Fleet Utilisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E293B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Calendars",
+                    "description": "Read-only reporting view bound to SQLite table \"calendars\" in Hire Fleet Utilisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_code",
+                    "type": "short_text",
+                    "label": "Calendar Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_label",
+                    "type": "short_text",
+                    "label": "Period Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start_date",
+                    "type": "date",
+                    "label": "Period Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end_date",
+                    "type": "date",
+                    "label": "Period End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_days",
+                    "type": "number",
+                    "label": "Calendar Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "raw_outage_days",
+                    "type": "number",
+                    "label": "Raw Outage Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unavailable_days",
+                    "type": "number",
+                    "label": "Unavailable Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outage_overlap_days",
+                    "type": "number",
+                    "label": "Outage Overlap Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_days",
+                    "type": "number",
+                    "label": "Available Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "raw_hire_days",
+                    "type": "number",
+                    "label": "Raw Hire Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_days",
+                    "type": "number",
+                    "label": "Paid Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_overlap_days",
+                    "type": "number",
+                    "label": "Hire Overlap Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_outage_conflict_days",
+                    "type": "number",
+                    "label": "Hire Outage Conflict Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "idle_available_days",
+                    "type": "number",
+                    "label": "Idle Available Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_interval_conflict",
+                    "type": "number",
+                    "label": "Has Interval Conflict",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_count",
+                    "type": "number",
+                    "label": "Conflict Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_utilisation_bps",
+                    "type": "number",
+                    "label": "Calendar Utilisation Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_utilisation_bps",
+                    "type": "number",
+                    "label": "Available Utilisation Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_rate_status",
+                    "type": "short_text",
+                    "label": "Available Rate Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "utilisation_driver",
+                    "type": "short_text",
+                    "label": "Utilisation Driver",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_mixed_currency",
+                    "type": "number",
+                    "label": "Has Mixed Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_currency",
+                    "type": "short_text",
+                    "label": "Effective Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_revenue_cents",
+                    "type": "number",
+                    "label": "Total Revenue (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_direct_cost_cents",
+                    "type": "number",
+                    "label": "Total Direct Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contribution_cents",
+                    "type": "number",
+                    "label": "Contribution (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contribution_per_paid_day_cents",
+                    "type": "number",
+                    "label": "Contribution Per Paid Day (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contribution_per_available_day_cents",
+                    "type": "number",
+                    "label": "Contribution Per Available Day (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_notes",
+                    "type": "long_text",
+                    "label": "Calendar Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_schedule_ref",
+                    "type": "short_text",
+                    "label": "Source Schedule Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Calendars",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:calendars",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Calendars by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:calendars",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Calendars",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:calendars",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "hire-intervals",
+            "title": "Hire Intervals",
+            "icon": "BarChart3",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"hire_intervals\" in Hire Fleet Utilisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Hire Intervals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-464-hire-fleet-utilisation-disposal-review-app",
+                    "table": "hire_intervals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "interval_code": "interval_code",
+                        "asset_id": "asset_id",
+                        "calendar_id": "calendar_id",
+                        "contract_ref": "contract_ref",
+                        "customer_name": "customer_name",
+                        "start_day": "start_day",
+                        "end_day": "end_day",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "paid_days": "paid_days",
+                        "billing_basis": "billing_basis",
+                        "source_system": "source_system",
+                        "notes": "notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "source_docket_ref": "source_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Fleet Utilisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E293B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Hire Intervals",
+                    "description": "Read-only reporting view bound to SQLite table \"hire_intervals\" in Hire Fleet Utilisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interval_code",
+                    "type": "short_text",
+                    "label": "Interval Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "calendar_id",
+                    "type": "linked_record",
+                    "label": "Calendar",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:calendars",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contract_ref",
+                    "type": "short_text",
+                    "label": "Contract Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_day",
+                    "type": "number",
+                    "label": "Start Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_day",
+                    "type": "number",
+                    "label": "End Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_days",
+                    "type": "number",
+                    "label": "Paid Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_basis",
+                    "type": "short_text",
+                    "label": "Billing Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_system",
+                    "type": "short_text",
+                    "label": "Source System",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_docket_ref",
+                    "type": "short_text",
+                    "label": "Source Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Hire Intervals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hire-intervals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Hire Intervals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hire-intervals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Hire Intervals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:hire-intervals",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "outages",
+            "title": "Outages",
+            "icon": "BarChart3",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"outages\" in Hire Fleet Utilisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Outages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-464-hire-fleet-utilisation-disposal-review-app",
+                    "table": "outages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "outage_code": "outage_code",
+                        "asset_id": "asset_id",
+                        "calendar_id": "calendar_id",
+                        "outage_reason": "outage_reason",
+                        "start_day": "start_day",
+                        "end_day": "end_day",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "raw_days": "raw_days",
+                        "work_order_ref": "work_order_ref",
+                        "source_system": "source_system",
+                        "notes": "notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "workshop_ref_url": "workshop_ref_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Fleet Utilisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E293B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Outages",
+                    "description": "Read-only reporting view bound to SQLite table \"outages\" in Hire Fleet Utilisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outage_code",
+                    "type": "short_text",
+                    "label": "Outage Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "calendar_id",
+                    "type": "linked_record",
+                    "label": "Calendar",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:calendars",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outage_reason",
+                    "type": "long_text",
+                    "label": "Outage Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_day",
+                    "type": "number",
+                    "label": "Start Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_day",
+                    "type": "number",
+                    "label": "End Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "raw_days",
+                    "type": "number",
+                    "label": "Raw Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_system",
+                    "type": "short_text",
+                    "label": "Source System",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "workshop_ref_url",
+                    "type": "url",
+                    "label": "Workshop Ref URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Outages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Outages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Outages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:outages",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "revenues",
+            "title": "Revenues",
+            "icon": "BarChart3",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"revenues\" in Hire Fleet Utilisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Revenues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-464-hire-fleet-utilisation-disposal-review-app",
+                    "table": "revenues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "revenue_code": "revenue_code",
+                        "asset_id": "asset_id",
+                        "calendar_id": "calendar_id",
+                        "hire_interval_id": "hire_interval_id",
+                        "revenue_category": "revenue_category",
+                        "amount_cents": "amount_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "recognized_date": "recognized_date",
+                        "invoice_ref": "invoice_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "source_ledger_ref": "source_ledger_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Fleet Utilisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E293B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Revenues",
+                    "description": "Read-only reporting view bound to SQLite table \"revenues\" in Hire Fleet Utilisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revenue_code",
+                    "type": "short_text",
+                    "label": "Revenue Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "calendar_id",
+                    "type": "linked_record",
+                    "label": "Calendar",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:calendars",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "hire_interval_id",
+                    "type": "linked_record",
+                    "label": "Hire Interval",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:hire-intervals",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revenue_category",
+                    "type": "short_text",
+                    "label": "Revenue Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recognized_date",
+                    "type": "date",
+                    "label": "Recognized Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_ledger_ref",
+                    "type": "short_text",
+                    "label": "Source Ledger Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Revenues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:revenues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Revenues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:revenues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Revenues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:revenues",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "direct-costs",
+            "title": "Direct Costs",
+            "icon": "BarChart3",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"direct_costs\" in Hire Fleet Utilisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Direct Costs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-464-hire-fleet-utilisation-disposal-review-app",
+                    "table": "direct_costs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "cost_code": "cost_code",
+                        "asset_id": "asset_id",
+                        "calendar_id": "calendar_id",
+                        "outage_id": "outage_id",
+                        "cost_category": "cost_category",
+                        "amount_cents": "amount_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "incurred_date": "incurred_date",
+                        "supplier_or_wo_ref": "supplier_or_wo_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "cost_voucher_ref": "cost_voucher_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Fleet Utilisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E293B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Direct Costs",
+                    "description": "Read-only reporting view bound to SQLite table \"direct_costs\" in Hire Fleet Utilisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_code",
+                    "type": "short_text",
+                    "label": "Cost Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "calendar_id",
+                    "type": "linked_record",
+                    "label": "Calendar",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:calendars",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outage_id",
+                    "type": "linked_record",
+                    "label": "Outage",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:outages",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cost_category",
+                    "type": "short_text",
+                    "label": "Cost Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incurred_date",
+                    "type": "date",
+                    "label": "Incurred Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_or_wo_ref",
+                    "type": "short_text",
+                    "label": "Supplier Or Wo Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_voucher_ref",
+                    "type": "short_text",
+                    "label": "Cost Voucher Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Direct Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:direct-costs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Direct Costs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:direct-costs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Direct Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:direct-costs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reviews",
+            "title": "Reviews",
+            "icon": "BarChart3",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in Hire Fleet Utilisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-464-hire-fleet-utilisation-disposal-review-app",
+                    "table": "reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "review_code": "review_code",
+                        "asset_id": "asset_id",
+                        "calendar_id": "calendar_id",
+                        "review_status": "review_status",
+                        "recommendation": "recommendation",
+                        "utilisation_driver": "utilisation_driver",
+                        "calendar_days_snapshot": "calendar_days_snapshot",
+                        "unavailable_days_snapshot": "unavailable_days_snapshot",
+                        "available_days_snapshot": "available_days_snapshot",
+                        "paid_days_snapshot": "paid_days_snapshot",
+                        "calendar_utilisation_bps_snapshot": "calendar_utilisation_bps_snapshot",
+                        "available_utilisation_bps_snapshot": "available_utilisation_bps_snapshot",
+                        "available_rate_status_snapshot": "available_rate_status_snapshot",
+                        "conflict_count_snapshot": "conflict_count_snapshot",
+                        "has_mixed_currency_snapshot": "has_mixed_currency_snapshot",
+                        "currency_snapshot": "currency_snapshot",
+                        "total_revenue_cents_snapshot": "total_revenue_cents_snapshot",
+                        "total_direct_cost_cents_snapshot": "total_direct_cost_cents_snapshot",
+                        "contribution_cents_snapshot": "contribution_cents_snapshot",
+                        "manager_notes": "manager_notes",
+                        "next_review_date": "next_review_date",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "sealed_at": "sealed_at",
+                        "sealed_by": "sealed_by",
+                        "superseded_at": "superseded_at",
+                        "superseded_by": "superseded_by",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "decision_memo_ref": "decision_memo_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Fleet Utilisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E293B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"reviews\" in Hire Fleet Utilisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_code",
+                    "type": "short_text",
+                    "label": "Review Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "calendar_id",
+                    "type": "linked_record",
+                    "label": "Calendar",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:calendars",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "review_status",
+                    "type": "short_text",
+                    "label": "Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommendation",
+                    "type": "short_text",
+                    "label": "Recommendation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "utilisation_driver",
+                    "type": "short_text",
+                    "label": "Utilisation Driver",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_days_snapshot",
+                    "type": "number",
+                    "label": "Calendar Days Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unavailable_days_snapshot",
+                    "type": "number",
+                    "label": "Unavailable Days Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_days_snapshot",
+                    "type": "number",
+                    "label": "Available Days Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_days_snapshot",
+                    "type": "number",
+                    "label": "Paid Days Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_utilisation_bps_snapshot",
+                    "type": "number",
+                    "label": "Calendar Utilisation Bps Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_utilisation_bps_snapshot",
+                    "type": "number",
+                    "label": "Available Utilisation Bps Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_rate_status_snapshot",
+                    "type": "short_text",
+                    "label": "Available Rate Status Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_count_snapshot",
+                    "type": "number",
+                    "label": "Conflict Count Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_mixed_currency_snapshot",
+                    "type": "number",
+                    "label": "Has Mixed Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_revenue_cents_snapshot",
+                    "type": "number",
+                    "label": "Total Revenue (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_direct_cost_cents_snapshot",
+                    "type": "number",
+                    "label": "Total Direct Cost (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contribution_cents_snapshot",
+                    "type": "number",
+                    "label": "Contribution (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_notes",
+                    "type": "long_text",
+                    "label": "Manager Notes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "next_review_date",
+                    "type": "date",
+                    "label": "Next Review Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_at",
+                    "type": "short_text",
+                    "label": "Superseded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by",
+                    "type": "short_text",
+                    "label": "Superseded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_memo_ref",
+                    "type": "short_text",
+                    "label": "Decision Memo Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reviews by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reviews",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reviews",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-464-hire-fleet-utilisation-disposal-review-app",
+            "name": "Hire Fleet Utilisation",
+            "description": "Compare calendar days, unavailable days, paid hire days and contribution by serial number. Explain low utilisation caused by downtime or lack of bookings, flag conflicting intervals, and save manager disposal review notes without auto-retiring assets.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1E293B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-464-hire-fleet-utilisation-disposal-review-forms",
+            "name": "Hire Fleet Utilisation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Hire Fleet Utilisation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-464-hire-fleet-utilisation-disposal-review-app",
+                "linkedSoftnAppId": "@packApp:fl-464-hire-fleet-utilisation-disposal-review-app"
+            },
+            "theme": {
+                "primaryColor": "#1E293B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "assets",
+                    "displayName": "Assets",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "calendars",
+                    "displayName": "Calendars",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "hire-intervals",
+                    "displayName": "Hire Intervals",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "outages",
+                    "displayName": "Outages",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "revenues",
+                    "displayName": "Revenues",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "direct-costs",
+                    "displayName": "Direct Costs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reviews",
+                    "displayName": "Reviews",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_assets",
+                    "kind": "chart",
+                    "name": "Total Assets",
+                    "spec": {
+                        "formId": "@pack:assets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_calendars",
+                    "kind": "chart",
+                    "name": "Total Calendars",
+                    "spec": {
+                        "formId": "@pack:calendars",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_calendars",
+                    "kind": "chart",
+                    "name": "Calendars by Status",
+                    "spec": {
+                        "formId": "@pack:calendars",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_hire_intervals",
+                    "kind": "chart",
+                    "name": "Total Hire Intervals",
+                    "spec": {
+                        "formId": "@pack:hire-intervals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_outages",
+                    "kind": "chart",
+                    "name": "Total Outages",
+                    "spec": {
+                        "formId": "@pack:outages",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Calendars",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:calendars",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Calendars by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:calendars",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Hire Intervals",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:hire-intervals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Outages",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:outages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "calendars",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "calendars",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hire-intervals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hire-intervals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "revenues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "revenues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "direct-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "direct-costs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "calendars",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "calendars",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hire-intervals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hire-intervals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "revenues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "revenues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "direct-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "direct-costs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

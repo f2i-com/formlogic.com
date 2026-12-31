@@ -1,0 +1,56 @@
+{
+    "id": "fl-311-hotel-room-block-pickup-release",
+    "slug": "fl-311-hotel-room-block-pickup-release",
+    "catalogueId": "FL-311",
+    "name": "Hotel Room Block Pickup & Release",
+    "shortName": "Hotel Room Block Pickup & Release",
+    "description": "Manage commercial hotel group room allotments by night, track individual multi-night pickup uptake, release unused inventory at cutoff dates, and produce guest-identity-free organiser summaries.",
+    "icon": "Layers",
+    "category": "Hospitality & Accommodation",
+    "tags": [
+        "fl-311"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-311-hotel-room-block-pickup-release.softn",
+    "softnArchiveSha256": "2ac1aeae8b090b64e68c1ca198eac1a4bec5a7adb523ce8fb90afa7e4e837eb5",
+    "softnPackAppId": "fl-311-hotel-room-block-pickup-release-app",
+    "formsPackAppId": "fl-311-hotel-room-block-pickup-release-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "room_types": 3,
+            "groups": 2,
+            "block_nights": 4,
+            "allotments": 5,
+            "pickups": 11,
+            "releases": 2
+        }
+    },
+    "tables": [
+        "room_types",
+        "groups",
+        "block_nights",
+        "allotments",
+        "pickups",
+        "releases"
+    ],
+    "writableTables": [
+        "room_types"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

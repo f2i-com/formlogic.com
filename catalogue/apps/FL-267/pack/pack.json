@@ -1,0 +1,64 @@
+{
+    "id": "fl-267-empty-return-trip-matching",
+    "slug": "fl-267-empty-return-trip-matching",
+    "catalogueId": "FL-267",
+    "name": "Empty Return Trip Matching",
+    "shortName": "Empty Return Trip Matching",
+    "description": "Show confirmed return legs with free deck space beside unassigned loads. Match by depot, outbound arrival time window, equipment, and pallet capacity with reversible holds and consolidation handoff.",
+    "icon": "Truck",
+    "category": "Freight and depots",
+    "tags": [
+        "fl-267",
+        "backhaul",
+        "empty-return",
+        "transport-dispatch",
+        "capacity-matching"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-267-empty-return-trip-matching.softn",
+    "softnArchiveSha256": "1a4ee9afb2b490acd84c91864ee2d90fe7458a89db39fe4b04db3525bb70ed59",
+    "softnPackAppId": "fl-267-empty-return-trip-matching-app",
+    "formsPackAppId": "fl-267-empty-return-trip-matching-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "trips": 3,
+            "legs": 6,
+            "capacities": 6,
+            "loads": 6,
+            "holds": 2,
+            "assignments": 2
+        }
+    },
+    "tables": [
+        "trips",
+        "legs",
+        "capacities",
+        "loads",
+        "holds",
+        "assignments"
+    ],
+    "writableTables": [
+        "loads"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

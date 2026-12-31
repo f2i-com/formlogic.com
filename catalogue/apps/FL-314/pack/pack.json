@@ -1,0 +1,65 @@
+{
+    "id": "fl-314-tour-departure-break-even-planner",
+    "slug": "fl-314-tour-departure-break-even-planner",
+    "catalogueId": "FL-314",
+    "name": "Tour Departure Break-Even Planner",
+    "shortName": "Tour Departure Break-Even Planner",
+    "description": "Compare confirmed tour passengers and ticket tiers against fixed hire, per-person variable costs, and operator-set minimums. Calculate the remaining break-even gap, how many additional full-price seats cover it, and what-if scenarios to support run-or-reschedule decisions.",
+    "icon": "Compass",
+    "category": "Accommodation and travel",
+    "tags": [
+        "fl-314",
+        "tour-departures",
+        "break-even",
+        "yield-planning",
+        "travel",
+        "shared-tours"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-314-tour-departure-break-even-planner.softn",
+    "softnArchiveSha256": "858899c0ce132ce095bf863775cf72e74dbbe00773492940c28379698df1a451",
+    "softnPackAppId": "fl-314-tour-departure-break-even-planner-app",
+    "formsPackAppId": "fl-314-tour-departure-break-even-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Brisbane",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "departures": 3,
+            "fares": 6,
+            "paid_places": 10,
+            "fixed_costs": 5,
+            "variable_costs": 5,
+            "scenarios": 4
+        }
+    },
+    "tables": [
+        "departures",
+        "fares",
+        "paid_places",
+        "fixed_costs",
+        "variable_costs",
+        "scenarios"
+    ],
+    "writableTables": [
+        "departures"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

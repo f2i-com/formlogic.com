@@ -1,0 +1,2002 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-141-allied-health-waitlist",
+        "name": "FL-141 · Allied Health Referral & Waitlist Management (SoftN + Reports)",
+        "description": "Australian allied health referral intake, administrative document checks, structured appointment preferences, clinician vacancy matching, outreach logs, and offer history where declining one day never removes a person from the waiting list. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-141",
+            "FL-141",
+            "therapy referrals",
+            "appointment vacancies",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "referrals",
+            "title": "Referrals",
+            "icon": "Stethoscope",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"referrals\" in FL-141 · Allied Health Referral & Waitlist Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Referrals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-141-allied-health-waitlist-app",
+                    "table": "referrals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "referral_code": "referral_code",
+                        "client_name": "client_name",
+                        "client_dob": "client_dob",
+                        "client_contact": "client_contact",
+                        "service_type": "service_type",
+                        "funding_stream": "funding_stream",
+                        "priority_tier": "priority_tier",
+                        "referring_clinician": "referring_clinician",
+                        "referral_date": "referral_date",
+                        "queue_joined_date": "queue_joined_date",
+                        "clinical_summary": "clinical_summary",
+                        "funding_cap_cents": "funding_cap_cents",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "withdrawal_reason": "withdrawal_reason",
+                        "medicare_or_ndis_ref": "medicare_or_ndis_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-141 · Allied Health Referral & Waitlist Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Referrals",
+                    "description": "Read-only reporting view bound to SQLite table \"referrals\" in FL-141 · Allied Health Referral & Waitlist Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_code",
+                    "type": "short_text",
+                    "label": "Referral Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_dob",
+                    "type": "short_text",
+                    "label": "Client Dob",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_contact",
+                    "type": "short_text",
+                    "label": "Client Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_type",
+                    "type": "short_text",
+                    "label": "Service Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "funding_stream",
+                    "type": "short_text",
+                    "label": "Funding Stream",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_tier",
+                    "type": "short_text",
+                    "label": "Priority Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referring_clinician",
+                    "type": "short_text",
+                    "label": "Referring Clinician",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_date",
+                    "type": "date",
+                    "label": "Referral Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "queue_joined_date",
+                    "type": "date",
+                    "label": "Queue Joined Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "clinical_summary",
+                    "type": "long_text",
+                    "label": "Clinical Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "funding_cap_cents",
+                    "type": "number",
+                    "label": "Funding Cap (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdrawal_reason",
+                    "type": "long_text",
+                    "label": "Withdrawal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "medicare_or_ndis_ref",
+                    "type": "short_text",
+                    "label": "Medicare Or Ndis Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Referrals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:referrals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Referrals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:referrals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Referrals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:referrals",
+                                "titleField": "referral_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "documents",
+            "title": "Documents",
+            "icon": "Stethoscope",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"documents\" in FL-141 · Allied Health Referral & Waitlist Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Documents",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-141-allied-health-waitlist-app",
+                    "table": "documents",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "referral_id": "referral_id",
+                        "owner_user_id": "owner_user_id",
+                        "document_type": "document_type",
+                        "title": "title",
+                        "received_date": "received_date",
+                        "document_url": "document_url",
+                        "status": "status",
+                        "verified_date": "verified_date",
+                        "verified_by": "verified_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-141 · Allied Health Referral & Waitlist Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Documents",
+                    "description": "Read-only reporting view bound to SQLite table \"documents\" in FL-141 · Allied Health Referral & Waitlist Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_id",
+                    "type": "linked_record",
+                    "label": "Referral",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:referrals",
+                        "displayFieldIds": [
+                            "referral_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_type",
+                    "type": "short_text",
+                    "label": "Document Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "document_url",
+                    "type": "url",
+                    "label": "Document URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_date",
+                    "type": "date",
+                    "label": "Verified Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Documents",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:documents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Documents by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:documents",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Documents",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:documents",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "preferences",
+            "title": "Preferences",
+            "icon": "Stethoscope",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"preferences\" in FL-141 · Allied Health Referral & Waitlist Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Preferences",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-141-allied-health-waitlist-app",
+                    "table": "preferences",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "referral_id": "referral_id",
+                        "owner_user_id": "owner_user_id",
+                        "day_of_week": "day_of_week",
+                        "contact_window": "contact_window",
+                        "modality": "modality",
+                        "preference_level": "preference_level",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-141 · Allied Health Referral & Waitlist Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Preferences",
+                    "description": "Read-only reporting view bound to SQLite table \"preferences\" in FL-141 · Allied Health Referral & Waitlist Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_id",
+                    "type": "linked_record",
+                    "label": "Referral",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:referrals",
+                        "displayFieldIds": [
+                            "referral_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "day_of_week",
+                    "type": "short_text",
+                    "label": "Day Of Week",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_window",
+                    "type": "short_text",
+                    "label": "Contact Window",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "modality",
+                    "type": "short_text",
+                    "label": "Modality",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preference_level",
+                    "type": "short_text",
+                    "label": "Preference Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Preferences",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preferences",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Preferences by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preferences",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Preferences",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:preferences",
+                                "titleField": "day_of_week",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "slots",
+            "title": "Slots",
+            "icon": "Stethoscope",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"slots\" in FL-141 · Allied Health Referral & Waitlist Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Slots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-141-allied-health-waitlist-app",
+                    "table": "slots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "slot_code": "slot_code",
+                        "service_type": "service_type",
+                        "clinician_name": "clinician_name",
+                        "modality": "modality",
+                        "slot_date": "slot_date",
+                        "day_of_week": "day_of_week",
+                        "start_time": "start_time",
+                        "duration_minutes": "duration_minutes",
+                        "contact_window": "contact_window",
+                        "session_fee_cents": "session_fee_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "clinic_room": "clinic_room"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-141 · Allied Health Referral & Waitlist Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Slots",
+                    "description": "Read-only reporting view bound to SQLite table \"slots\" in FL-141 · Allied Health Referral & Waitlist Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_code",
+                    "type": "short_text",
+                    "label": "Slot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_type",
+                    "type": "short_text",
+                    "label": "Service Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "clinician_name",
+                    "type": "short_text",
+                    "label": "Clinician Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "modality",
+                    "type": "short_text",
+                    "label": "Modality",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_date",
+                    "type": "date",
+                    "label": "Slot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "day_of_week",
+                    "type": "short_text",
+                    "label": "Day Of Week",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_window",
+                    "type": "short_text",
+                    "label": "Contact Window",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "session_fee_cents",
+                    "type": "number",
+                    "label": "Session Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clinic_room",
+                    "type": "short_text",
+                    "label": "Clinic Room",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Slots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:slots",
+                                "titleField": "slot_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "offers",
+            "title": "Offers",
+            "icon": "Stethoscope",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in FL-141 · Allied Health Referral & Waitlist Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Offers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-141-allied-health-waitlist-app",
+                    "table": "offers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "offer_ref": "offer_ref",
+                        "referral_id": "referral_id",
+                        "slot_id": "slot_id",
+                        "owner_user_id": "owner_user_id",
+                        "offered_date": "offered_date",
+                        "expires_date": "expires_date",
+                        "contact_window": "contact_window",
+                        "offered_day_of_week": "offered_day_of_week",
+                        "status": "status",
+                        "response_date": "response_date",
+                        "decline_reason": "decline_reason",
+                        "contact_notes": "contact_notes",
+                        "offered_by": "offered_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-141 · Allied Health Referral & Waitlist Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Offers",
+                    "description": "Read-only reporting view bound to SQLite table \"offers\" in FL-141 · Allied Health Referral & Waitlist Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_ref",
+                    "type": "short_text",
+                    "label": "Offer Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_id",
+                    "type": "linked_record",
+                    "label": "Referral",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:referrals",
+                        "displayFieldIds": [
+                            "referral_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_id",
+                    "type": "linked_record",
+                    "label": "Slot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:slots",
+                        "displayFieldIds": [
+                            "slot_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offered_date",
+                    "type": "date",
+                    "label": "Offered Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_date",
+                    "type": "date",
+                    "label": "Expires Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_window",
+                    "type": "short_text",
+                    "label": "Contact Window",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "offered_day_of_week",
+                    "type": "short_text",
+                    "label": "Offered Day Of Week",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_date",
+                    "type": "date",
+                    "label": "Response Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decline_reason",
+                    "type": "long_text",
+                    "label": "Decline Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_notes",
+                    "type": "long_text",
+                    "label": "Contact Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offered_by",
+                    "type": "short_text",
+                    "label": "Offered By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Offers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:offers",
+                                "titleField": "offer_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "outcomes",
+            "title": "Outcomes",
+            "icon": "Stethoscope",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"outcomes\" in FL-141 · Allied Health Referral & Waitlist Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Outcomes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-141-allied-health-waitlist-app",
+                    "table": "outcomes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "outcome_ref": "outcome_ref",
+                        "referral_id": "referral_id",
+                        "slot_id": "slot_id",
+                        "offer_id": "offer_id",
+                        "owner_user_id": "owner_user_id",
+                        "outcome_type": "outcome_type",
+                        "outcome_date": "outcome_date",
+                        "fee_cents": "fee_cents",
+                        "paid_cents": "paid_cents",
+                        "payment_status": "payment_status",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "payment_date": "payment_date",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "recorded_by": "recorded_by",
+                        "handover_notes": "handover_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-141 · Allied Health Referral & Waitlist Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Outcomes",
+                    "description": "Read-only reporting view bound to SQLite table \"outcomes\" in FL-141 · Allied Health Referral & Waitlist Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome_ref",
+                    "type": "short_text",
+                    "label": "Outcome Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_id",
+                    "type": "linked_record",
+                    "label": "Referral",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:referrals",
+                        "displayFieldIds": [
+                            "referral_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_id",
+                    "type": "linked_record",
+                    "label": "Slot",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:slots",
+                        "displayFieldIds": [
+                            "slot_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "offer_id",
+                    "type": "linked_record",
+                    "label": "Offer",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:offers",
+                        "displayFieldIds": [
+                            "offer_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome_type",
+                    "type": "short_text",
+                    "label": "Outcome Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome_date",
+                    "type": "date",
+                    "label": "Outcome Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_cents",
+                    "type": "number",
+                    "label": "Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_notes",
+                    "type": "long_text",
+                    "label": "Handover Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Outcomes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outcomes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Outcomes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outcomes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Outcomes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:outcomes",
+                                "titleField": "outcome_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contact-attempts",
+            "title": "Contact Attempts",
+            "icon": "Stethoscope",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contact_attempts\" in FL-141 · Allied Health Referral & Waitlist Management.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contact Attempts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-141-allied-health-waitlist-app",
+                    "table": "contact_attempts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "offer_id": "offer_id",
+                        "referral_id": "referral_id",
+                        "owner_user_id": "owner_user_id",
+                        "attempt_date": "attempt_date",
+                        "channel": "channel",
+                        "result": "result",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-141 · Allied Health Referral & Waitlist Management application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contact Attempts",
+                    "description": "Read-only reporting view bound to SQLite table \"contact_attempts\" in FL-141 · Allied Health Referral & Waitlist Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_id",
+                    "type": "linked_record",
+                    "label": "Offer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:offers",
+                        "displayFieldIds": [
+                            "offer_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "referral_id",
+                    "type": "linked_record",
+                    "label": "Referral",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:referrals",
+                        "displayFieldIds": [
+                            "referral_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attempt_date",
+                    "type": "date",
+                    "label": "Attempt Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "result",
+                    "type": "short_text",
+                    "label": "Result",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contact Attempts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contact-attempts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contact Attempts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contact-attempts",
+                                "titleField": "attempt_date",
+                                "limit": 10,
+                                "subtitleField": "channel"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-141-allied-health-waitlist-app",
+            "name": "FL-141 · Allied Health Referral & Waitlist Management",
+            "description": "Australian allied health referral intake, administrative document checks, structured appointment preferences, clinician vacancy matching, outreach logs, and offer history where declining one day never removes a person from the waiting list.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-141-allied-health-waitlist-forms",
+            "name": "FL-141 · Allied Health Referral & Waitlist Management Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-141 · Allied Health Referral & Waitlist Management's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-141-allied-health-waitlist-app",
+                "linkedSoftnAppId": "@packApp:fl-141-allied-health-waitlist-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "referrals",
+                    "displayName": "Referrals",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "documents",
+                    "displayName": "Documents",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "preferences",
+                    "displayName": "Preferences",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "slots",
+                    "displayName": "Slots",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "offers",
+                    "displayName": "Offers",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "outcomes",
+                    "displayName": "Outcomes",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contact-attempts",
+                    "displayName": "Contact Attempts",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_referrals",
+                    "kind": "chart",
+                    "name": "Total Referrals",
+                    "spec": {
+                        "formId": "@pack:referrals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_referrals",
+                    "kind": "chart",
+                    "name": "Referrals by Status",
+                    "spec": {
+                        "formId": "@pack:referrals",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_documents",
+                    "kind": "chart",
+                    "name": "Total Documents",
+                    "spec": {
+                        "formId": "@pack:documents",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_documents",
+                    "kind": "chart",
+                    "name": "Documents by Status",
+                    "spec": {
+                        "formId": "@pack:documents",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_preferences",
+                    "kind": "chart",
+                    "name": "Total Preferences",
+                    "spec": {
+                        "formId": "@pack:preferences",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_slots",
+                    "kind": "chart",
+                    "name": "Total Slots",
+                    "spec": {
+                        "formId": "@pack:slots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Referrals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:referrals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Referrals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:referrals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Documents",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:documents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Documents by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:documents",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Preferences",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:preferences",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Slots",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "referrals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "referrals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outcomes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outcomes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contact-attempts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contact-attempts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "referrals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "referrals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outcomes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outcomes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contact-attempts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contact-attempts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

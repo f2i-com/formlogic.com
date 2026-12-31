@@ -1,0 +1,67 @@
+{
+    "id": "fl-390-workwear-repair-replacement-history",
+    "slug": "fl-390-workwear-repair-replacement-history",
+    "catalogueId": "FL-390",
+    "name": "Workwear Repair & Replacement History",
+    "shortName": "Workwear Repair & Replacement History",
+    "description": "Scan each tagged garment at inspection, log recurring faults across laundry service cycles, compare cumulative paid repairs and new repair estimates against a supplied replacement threshold, and send replacement suggestions for human approval. Tracks individual garment history after issue without automatic disposal or protective suitability rulings.",
+    "icon": "Shirt",
+    "category": "Textiles and apparel",
+    "tags": [
+        "fl-390",
+        "industrial-laundry",
+        "workwear-tracking",
+        "garment-repairs",
+        "replacement-threshold",
+        "approval-workflow"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-390-workwear-repair-replacement-history.softn",
+    "softnArchiveSha256": "33650dc4482fc530331b63210cbc384cb83a33294229afccc91ad33e4c097c72",
+    "softnPackAppId": "fl-390-workwear-repair-replacement-history-app",
+    "formsPackAppId": "fl-390-workwear-repair-replacement-history-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "client_accounts": 2,
+            "replacement_thresholds": 3,
+            "garments": 3,
+            "service_cycles": 6,
+            "garment_defects": 5,
+            "repair_entries": 6,
+            "replacement_decisions": 2
+        }
+    },
+    "tables": [
+        "client_accounts",
+        "replacement_thresholds",
+        "garments",
+        "service_cycles",
+        "garment_defects",
+        "repair_entries",
+        "replacement_decisions"
+    ],
+    "writableTables": [
+        "client_accounts"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

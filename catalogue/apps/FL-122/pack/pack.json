@@ -1,0 +1,40 @@
+{
+  "id": "fl-122-scrap-metal-purchasing",
+  "slug": "fl-122-scrap-metal-purchasing",
+  "catalogueId": "FL-122",
+  "name": "Scrap Metal Purchasing & Yard Inventory",
+  "shortName": "Scrap Metal Purchasing & Yard Inventory",
+  "description": "Yard staff record incoming loads by material grade and net weight, applying the price agreed at intake. Sorting changes the grade balances through documented transfers. Managers reconcile outbound loads with remaining inventory and print supplier purchase statements.",
+  "icon": "Recycle",
+  "category": "Waste, utilities & environment",
+  "tags": [
+    "recycling yard",
+    "scrap buying",
+    "scrap metal",
+    "yard inventory"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-122-scrap-metal-purchasing.softn",
+  "softnArchiveSha256": "883b8e21f05c0d664f10bf696a6d557a782cf64b9ac55f0b545702972dfa926d",
+  "softnPackAppId": "fl-122-scrap-metal-purchasing-app",
+  "formsPackAppId": "fl-122-scrap-metal-purchasing-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "suppliers",
+    "grades",
+    "prices",
+    "receipts",
+    "movements",
+    "sales",
+    "payouts"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

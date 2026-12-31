@@ -1,0 +1,1889 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-297-produce-grading-grower-sales-returns",
+        "name": "Produce Grading & Grower Sales Returns (SoftN + Forms)",
+        "description": "Carry post-packing crate identities through shared grade pools and part-sales. Allocate proceeds, commissions, and remaining unsold weights back to growers and issue separate grower return statements.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-297",
+            "produce-grading",
+            "grower-returns",
+            "grade-pools",
+            "crate-traceability",
+            "consignment-statements"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "growers",
+            "title": "Growers",
+            "icon": "Sprout",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"growers\" in Produce Grading & Grower Sales Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Growers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-297-produce-grading-grower-sales-returns-app",
+                    "table": "growers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "grower_code": "grower_code",
+                        "farm_name": "farm_name",
+                        "contact_name": "contact_name",
+                        "abn": "abn",
+                        "region": "region",
+                        "email": "email",
+                        "phone": "phone",
+                        "portal_url": "portal_url",
+                        "default_commission_bps": "default_commission_bps",
+                        "notes": "notes",
+                        "statement_email": "statement_email"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Growers",
+                    "description": "Synced live to SQLite table \"growers\" in Produce Grading & Grower Sales Returns. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grower_code",
+                    "type": "short_text",
+                    "label": "Grower Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "farm_name",
+                    "type": "short_text",
+                    "label": "Farm Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "region",
+                    "type": "short_text",
+                    "label": "Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_commission_bps",
+                    "type": "number",
+                    "label": "Default Commission Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_email",
+                    "type": "email",
+                    "label": "Statement Email",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Growers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:growers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Growers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:growers",
+                                "titleField": "email",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "grades",
+            "title": "Grades",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"grades\" in Produce Grading & Grower Sales Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Grades",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-297-produce-grading-grower-sales-returns-app",
+                    "table": "grades",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "grade_code": "grade_code",
+                        "commodity": "commodity",
+                        "variety": "variety",
+                        "grade_name": "grade_name",
+                        "min_size_mm": "min_size_mm",
+                        "target_price_cents": "target_price_cents",
+                        "unit_label": "unit_label",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Produce Grading & Grower Sales Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Grades",
+                    "description": "Read-only reporting view bound to SQLite table \"grades\" in Produce Grading & Grower Sales Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_code",
+                    "type": "short_text",
+                    "label": "Grade Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "commodity",
+                    "type": "short_text",
+                    "label": "Commodity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variety",
+                    "type": "short_text",
+                    "label": "Variety",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_name",
+                    "type": "short_text",
+                    "label": "Grade Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "min_size_mm",
+                    "type": "number",
+                    "label": "Min Size Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_price_cents",
+                    "type": "number",
+                    "label": "Target Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Grades by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:grades",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pools",
+            "title": "Pools",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pools\" in Produce Grading & Grower Sales Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pools",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-297-produce-grading-grower-sales-returns-app",
+                    "table": "pools",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "grade_id": "grade_id",
+                        "pool_code": "pool_code",
+                        "pool_name": "pool_name",
+                        "market_date": "market_date",
+                        "packhouse_batch_ref": "packhouse_batch_ref",
+                        "commission_bps": "commission_bps",
+                        "status": "status",
+                        "unsold_disposition": "unsold_disposition",
+                        "settled_by": "settled_by",
+                        "settled_at": "settled_at",
+                        "settlement_note": "settlement_note",
+                        "crates_count": "crates_count",
+                        "intakes_count": "intakes_count",
+                        "growers_count": "growers_count",
+                        "contributed_grams": "contributed_grams",
+                        "sold_grams": "sold_grams",
+                        "unsold_grams": "unsold_grams",
+                        "gross_proceeds_cents": "gross_proceeds_cents",
+                        "commission_cents": "commission_cents",
+                        "net_proceeds_cents": "net_proceeds_cents",
+                        "notes": "notes",
+                        "floor_agent": "floor_agent"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Produce Grading & Grower Sales Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pools",
+                    "description": "Read-only reporting view bound to SQLite table \"pools\" in Produce Grading & Grower Sales Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_id",
+                    "type": "linked_record",
+                    "label": "Grade",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grades",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pool_code",
+                    "type": "short_text",
+                    "label": "Pool Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_name",
+                    "type": "short_text",
+                    "label": "Pool Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "market_date",
+                    "type": "date",
+                    "label": "Market Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packhouse_batch_ref",
+                    "type": "short_text",
+                    "label": "Packhouse Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_bps",
+                    "type": "number",
+                    "label": "Commission Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unsold_disposition",
+                    "type": "short_text",
+                    "label": "Unsold Disposition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settled_by",
+                    "type": "short_text",
+                    "label": "Settled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settled_at",
+                    "type": "short_text",
+                    "label": "Settled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settlement_note",
+                    "type": "short_text",
+                    "label": "Settlement Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crates_count",
+                    "type": "number",
+                    "label": "Crates Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intakes_count",
+                    "type": "number",
+                    "label": "Intakes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "growers_count",
+                    "type": "number",
+                    "label": "Growers Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contributed_grams",
+                    "type": "number",
+                    "label": "Contributed Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sold_grams",
+                    "type": "number",
+                    "label": "Sold Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unsold_grams",
+                    "type": "number",
+                    "label": "Unsold Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_proceeds_cents",
+                    "type": "number",
+                    "label": "Gross Proceeds (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_cents",
+                    "type": "number",
+                    "label": "Commission (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_proceeds_cents",
+                    "type": "number",
+                    "label": "Net Proceeds (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_agent",
+                    "type": "short_text",
+                    "label": "Floor Agent",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pools",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pools",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pools by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pools",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pools",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pools",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "intakes",
+            "title": "Intakes",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"intakes\" in Produce Grading & Grower Sales Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Intakes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-297-produce-grading-grower-sales-returns-app",
+                    "table": "intakes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "grower_id": "grower_id",
+                        "grade_id": "grade_id",
+                        "pool_id": "pool_id",
+                        "intake_code": "intake_code",
+                        "crate_tag": "crate_tag",
+                        "intake_date": "intake_date",
+                        "crate_count": "crate_count",
+                        "packhouse_ref": "packhouse_ref",
+                        "net_weight_grams": "net_weight_grams",
+                        "allocated_grams": "allocated_grams",
+                        "unsold_grams": "unsold_grams",
+                        "gross_proceeds_cents": "gross_proceeds_cents",
+                        "commission_cents": "commission_cents",
+                        "net_return_cents": "net_return_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "coolroom_bay": "coolroom_bay"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Produce Grading & Grower Sales Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Intakes",
+                    "description": "Read-only reporting view bound to SQLite table \"intakes\" in Produce Grading & Grower Sales Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grower_id",
+                    "type": "linked_record",
+                    "label": "Grower",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:growers",
+                        "displayFieldIds": [
+                            "status",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "grade_id",
+                    "type": "linked_record",
+                    "label": "Grade",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grades",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pool_id",
+                    "type": "linked_record",
+                    "label": "Pool",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pools",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "intake_code",
+                    "type": "short_text",
+                    "label": "Intake Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crate_tag",
+                    "type": "short_text",
+                    "label": "Crate Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crate_count",
+                    "type": "number",
+                    "label": "Crate Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packhouse_ref",
+                    "type": "short_text",
+                    "label": "Packhouse Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_weight_grams",
+                    "type": "number",
+                    "label": "Net Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_grams",
+                    "type": "number",
+                    "label": "Allocated Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unsold_grams",
+                    "type": "number",
+                    "label": "Unsold Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_proceeds_cents",
+                    "type": "number",
+                    "label": "Gross Proceeds (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_cents",
+                    "type": "number",
+                    "label": "Commission (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_return_cents",
+                    "type": "number",
+                    "label": "Net Return (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coolroom_bay",
+                    "type": "short_text",
+                    "label": "Coolroom Bay",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Intakes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:intakes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Intakes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:intakes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Intakes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:intakes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sales",
+            "title": "Sales",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sales\" in Produce Grading & Grower Sales Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sales",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-297-produce-grading-grower-sales-returns-app",
+                    "table": "sales",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pool_id": "pool_id",
+                        "sale_code": "sale_code",
+                        "sale_date": "sale_date",
+                        "buyer_name": "buyer_name",
+                        "buyer_ref": "buyer_ref",
+                        "docket_ref": "docket_ref",
+                        "sold_grams": "sold_grams",
+                        "unit_price_cents": "unit_price_cents",
+                        "commission_bps": "commission_bps",
+                        "gross_cents": "gross_cents",
+                        "commission_cents": "commission_cents",
+                        "net_proceeds_cents": "net_proceeds_cents",
+                        "allocations_count": "allocations_count",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "market_stand": "market_stand"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Produce Grading & Grower Sales Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sales",
+                    "description": "Read-only reporting view bound to SQLite table \"sales\" in Produce Grading & Grower Sales Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_id",
+                    "type": "linked_record",
+                    "label": "Pool",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pools",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sale_code",
+                    "type": "short_text",
+                    "label": "Sale Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_date",
+                    "type": "date",
+                    "label": "Sale Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_ref",
+                    "type": "short_text",
+                    "label": "Buyer Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_ref",
+                    "type": "short_text",
+                    "label": "Docket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sold_grams",
+                    "type": "number",
+                    "label": "Sold Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_bps",
+                    "type": "number",
+                    "label": "Commission Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_cents",
+                    "type": "number",
+                    "label": "Gross (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_cents",
+                    "type": "number",
+                    "label": "Commission (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_proceeds_cents",
+                    "type": "number",
+                    "label": "Net Proceeds (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocations_count",
+                    "type": "number",
+                    "label": "Allocations Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "market_stand",
+                    "type": "short_text",
+                    "label": "Market Stand",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sales by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sales",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in Produce Grading & Grower Sales Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-297-produce-grading-grower-sales-returns-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sale_id": "sale_id",
+                        "pool_id": "pool_id",
+                        "intake_id": "intake_id",
+                        "grower_id": "grower_id",
+                        "allocation_code": "allocation_code",
+                        "crate_tag": "crate_tag",
+                        "share_bps": "share_bps",
+                        "allocated_grams": "allocated_grams",
+                        "unsold_grams_after": "unsold_grams_after",
+                        "gross_cents": "gross_cents",
+                        "commission_cents": "commission_cents",
+                        "net_return_cents": "net_return_cents",
+                        "statement_ref": "statement_ref",
+                        "status": "status",
+                        "notes": "notes",
+                        "settlement_batch_ref": "settlement_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Produce Grading & Grower Sales Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in Produce Grading & Grower Sales Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_id",
+                    "type": "linked_record",
+                    "label": "Sale",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sales",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pool_id",
+                    "type": "linked_record",
+                    "label": "Pool",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pools",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "intake_id",
+                    "type": "linked_record",
+                    "label": "Intake",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:intakes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "grower_id",
+                    "type": "linked_record",
+                    "label": "Grower",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:growers",
+                        "displayFieldIds": [
+                            "status",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocation_code",
+                    "type": "short_text",
+                    "label": "Allocation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crate_tag",
+                    "type": "short_text",
+                    "label": "Crate Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "share_bps",
+                    "type": "number",
+                    "label": "Share Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_grams",
+                    "type": "number",
+                    "label": "Allocated Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unsold_grams_after",
+                    "type": "number",
+                    "label": "Unsold Grams After",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_cents",
+                    "type": "number",
+                    "label": "Gross (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_cents",
+                    "type": "number",
+                    "label": "Commission (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_return_cents",
+                    "type": "number",
+                    "label": "Net Return (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_ref",
+                    "type": "short_text",
+                    "label": "Statement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settlement_batch_ref",
+                    "type": "short_text",
+                    "label": "Settlement Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-297-produce-grading-grower-sales-returns-app",
+            "name": "Produce Grading & Grower Sales Returns",
+            "description": "Carry post-packing crate identities through shared grade pools and part-sales. Allocate proceeds, commissions, and remaining unsold weights back to growers and issue separate grower return statements.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-297-produce-grading-grower-sales-returns-forms",
+            "name": "Produce Grading & Grower Sales Returns Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Produce Grading & Grower Sales Returns's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-297-produce-grading-grower-sales-returns-app",
+                "linkedSoftnAppId": "@packApp:fl-297-produce-grading-grower-sales-returns-app"
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "growers",
+                    "displayName": "Growers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "grades",
+                    "displayName": "Grades",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pools",
+                    "displayName": "Pools",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "intakes",
+                    "displayName": "Intakes",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sales",
+                    "displayName": "Sales",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_growers",
+                    "kind": "chart",
+                    "name": "Total Growers",
+                    "spec": {
+                        "formId": "@pack:growers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_grades",
+                    "kind": "chart",
+                    "name": "Total Grades",
+                    "spec": {
+                        "formId": "@pack:grades",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_grades",
+                    "kind": "chart",
+                    "name": "Grades by Status",
+                    "spec": {
+                        "formId": "@pack:grades",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_pools",
+                    "kind": "chart",
+                    "name": "Total Pools",
+                    "spec": {
+                        "formId": "@pack:pools",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_intakes",
+                    "kind": "chart",
+                    "name": "Total Intakes",
+                    "spec": {
+                        "formId": "@pack:intakes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Growers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:growers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Grades",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Grades by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Pools",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pools",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Intakes",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:intakes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "growers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "growers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "growers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "growers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "intakes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "intakes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "growers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "growers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "intakes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "intakes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

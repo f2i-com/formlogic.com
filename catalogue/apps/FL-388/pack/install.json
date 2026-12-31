@@ -1,0 +1,2399 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-388-garment-pattern-grading-review",
+        "name": "Garment Pattern Grading Review (SoftN + Forms)",
+        "description": "Display graded garment measurements against a base sample, highlight missing sizes and out-of-tolerance variances against designer-supplied grade rules, manage exception sign-offs, and seal immutable production pattern versions.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-388"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "garment-patterns",
+            "title": "Garment Patterns",
+            "icon": "Ruler",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"garment_patterns\" in Garment Pattern Grading Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Garment Patterns",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-388-garment-pattern-grading-review-app",
+                    "table": "garment_patterns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pattern_code": "pattern_code",
+                        "style_name": "style_name",
+                        "garment_category": "garment_category",
+                        "season_code": "season_code",
+                        "base_size_label": "base_size_label",
+                        "fabric_spec": "fabric_spec",
+                        "designer_name": "designer_name",
+                        "designer_email": "designer_email",
+                        "tech_pack_url": "tech_pack_url",
+                        "public_notes": "public_notes",
+                        "block_ref": "block_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Garment Patterns",
+                    "description": "Synced live to SQLite table \"garment_patterns\" in Garment Pattern Grading Review. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_code",
+                    "type": "short_text",
+                    "label": "Pattern Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "style_name",
+                    "type": "short_text",
+                    "label": "Style Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_category",
+                    "type": "short_text",
+                    "label": "Garment Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "season_code",
+                    "type": "short_text",
+                    "label": "Season Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_size_label",
+                    "type": "short_text",
+                    "label": "Base Size Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_spec",
+                    "type": "short_text",
+                    "label": "Fabric Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "designer_name",
+                    "type": "short_text",
+                    "label": "Designer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "designer_email",
+                    "type": "email",
+                    "label": "Designer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tech_pack_url",
+                    "type": "url",
+                    "label": "Tech Pack URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "block_ref",
+                    "type": "short_text",
+                    "label": "Block Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Garment Patterns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garment-patterns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Garment Patterns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:garment-patterns",
+                                "titleField": "pattern_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pattern-sizes",
+            "title": "Pattern Sizes",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pattern_sizes\" in Garment Pattern Grading Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pattern Sizes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-388-garment-pattern-grading-review-app",
+                    "table": "pattern_sizes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "size_code": "size_code",
+                        "pattern_id": "pattern_id",
+                        "size_label": "size_label",
+                        "size_step": "size_step",
+                        "sort_order": "sort_order",
+                        "is_base_size": "is_base_size",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "size_system_ref": "size_system_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Garment Pattern Grading Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pattern Sizes",
+                    "description": "Read-only reporting view bound to SQLite table \"pattern_sizes\" in Garment Pattern Grading Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_code",
+                    "type": "short_text",
+                    "label": "Size Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_id",
+                    "type": "linked_record",
+                    "label": "Pattern",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garment-patterns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "size_label",
+                    "type": "short_text",
+                    "label": "Size Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_step",
+                    "type": "number",
+                    "label": "Size Step",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_base_size",
+                    "type": "number",
+                    "label": "Is Base Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_system_ref",
+                    "type": "short_text",
+                    "label": "Size System Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pattern Sizes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pattern-sizes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pattern Sizes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pattern-sizes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pattern Sizes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pattern-sizes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "measurement-points",
+            "title": "Measurement Points",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"measurement_points\" in Garment Pattern Grading Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Measurement Points",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-388-garment-pattern-grading-review-app",
+                    "table": "measurement_points",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pom_code": "pom_code",
+                        "pattern_id": "pattern_id",
+                        "pom_label": "pom_label",
+                        "base_measure_mm": "base_measure_mm",
+                        "increment_per_size_mm": "increment_per_size_mm",
+                        "tolerance_mm": "tolerance_mm",
+                        "how_to_measure": "how_to_measure",
+                        "sort_order": "sort_order",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "pom_spec_ref": "pom_spec_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Garment Pattern Grading Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Measurement Points",
+                    "description": "Read-only reporting view bound to SQLite table \"measurement_points\" in Garment Pattern Grading Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pom_code",
+                    "type": "short_text",
+                    "label": "Pom Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_id",
+                    "type": "linked_record",
+                    "label": "Pattern",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garment-patterns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pom_label",
+                    "type": "short_text",
+                    "label": "Pom Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "base_measure_mm",
+                    "type": "number",
+                    "label": "Base Measure Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "increment_per_size_mm",
+                    "type": "number",
+                    "label": "Increment Per Size Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tolerance_mm",
+                    "type": "number",
+                    "label": "Tolerance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "how_to_measure",
+                    "type": "short_text",
+                    "label": "How To Measure",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pom_spec_ref",
+                    "type": "short_text",
+                    "label": "Pom Spec Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Measurement Points",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:measurement-points",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Measurement Points by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:measurement-points",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Measurement Points",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:measurement-points",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pattern-versions",
+            "title": "Pattern Versions",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pattern_versions\" in Garment Pattern Grading Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pattern Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-388-garment-pattern-grading-review-app",
+                    "table": "pattern_versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "version_code": "version_code",
+                        "pattern_id": "pattern_id",
+                        "version_no": "version_no",
+                        "version_label": "version_label",
+                        "change_summary": "change_summary",
+                        "currency": "currency",
+                        "sample_cost_cents": "sample_cost_cents",
+                        "expected_cells_count": "expected_cells_count",
+                        "measured_cells_count": "measured_cells_count",
+                        "missing_cells_count": "missing_cells_count",
+                        "within_tolerance_count": "within_tolerance_count",
+                        "out_of_tolerance_count": "out_of_tolerance_count",
+                        "open_exceptions_count": "open_exceptions_count",
+                        "live_content_sha256": "live_content_sha256",
+                        "release_snapshot_json": "release_snapshot_json",
+                        "release_checksum_sha256": "release_checksum_sha256",
+                        "released_by": "released_by",
+                        "released_at": "released_at",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "marker_ref": "marker_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Garment Pattern Grading Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pattern Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"pattern_versions\" in Garment Pattern Grading Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "version_code",
+                    "type": "short_text",
+                    "label": "Version Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_id",
+                    "type": "linked_record",
+                    "label": "Pattern",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garment-patterns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_no",
+                    "type": "number",
+                    "label": "Version No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "version_label",
+                    "type": "short_text",
+                    "label": "Version Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_summary",
+                    "type": "long_text",
+                    "label": "Change Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_cost_cents",
+                    "type": "number",
+                    "label": "Sample Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_cells_count",
+                    "type": "number",
+                    "label": "Expected Cells Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_cells_count",
+                    "type": "number",
+                    "label": "Measured Cells Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_cells_count",
+                    "type": "number",
+                    "label": "Missing Cells Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "within_tolerance_count",
+                    "type": "number",
+                    "label": "Within Tolerance Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "out_of_tolerance_count",
+                    "type": "number",
+                    "label": "Out Of Tolerance Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exceptions_count",
+                    "type": "number",
+                    "label": "Open Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "live_content_sha256",
+                    "type": "short_text",
+                    "label": "Live Content Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_snapshot_json",
+                    "type": "long_text",
+                    "label": "Release Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_checksum_sha256",
+                    "type": "short_text",
+                    "label": "Release Checksum Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "marker_ref",
+                    "type": "short_text",
+                    "label": "Marker Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pattern Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pattern-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pattern Versions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pattern-versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pattern Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pattern-versions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "grading-increments",
+            "title": "Grading Increments",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"grading_increments\" in Garment Pattern Grading Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Grading Increments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-388-garment-pattern-grading-review-app",
+                    "table": "grading_increments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "inc_code": "inc_code",
+                        "pattern_id": "pattern_id",
+                        "version_id": "version_id",
+                        "pom_id": "pom_id",
+                        "size_id": "size_id",
+                        "size_step": "size_step",
+                        "base_measure_mm": "base_measure_mm",
+                        "increment_per_size_mm": "increment_per_size_mm",
+                        "expected_mm": "expected_mm",
+                        "tolerance_mm": "tolerance_mm",
+                        "rule_note": "rule_note",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "grade_rule_ref": "grade_rule_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Garment Pattern Grading Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Grading Increments",
+                    "description": "Read-only reporting view bound to SQLite table \"grading_increments\" in Garment Pattern Grading Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inc_code",
+                    "type": "short_text",
+                    "label": "Inc Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_id",
+                    "type": "linked_record",
+                    "label": "Pattern",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garment-patterns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_id",
+                    "type": "linked_record",
+                    "label": "Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pattern-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pom_id",
+                    "type": "number",
+                    "label": "Pom",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_id",
+                    "type": "linked_record",
+                    "label": "Size",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pattern-sizes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "size_step",
+                    "type": "number",
+                    "label": "Size Step",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "base_measure_mm",
+                    "type": "number",
+                    "label": "Base Measure Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "increment_per_size_mm",
+                    "type": "number",
+                    "label": "Increment Per Size Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_mm",
+                    "type": "number",
+                    "label": "Expected Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tolerance_mm",
+                    "type": "number",
+                    "label": "Tolerance Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_note",
+                    "type": "short_text",
+                    "label": "Rule Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_rule_ref",
+                    "type": "short_text",
+                    "label": "Grade Rule Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Grading Increments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grading-increments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Grading Increments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grading-increments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Grading Increments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:grading-increments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "graded-measurements",
+            "title": "Graded Measurements",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"graded_measurements\" in Garment Pattern Grading Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Graded Measurements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-388-garment-pattern-grading-review-app",
+                    "table": "graded_measurements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "meas_code": "meas_code",
+                        "pattern_id": "pattern_id",
+                        "version_id": "version_id",
+                        "pom_id": "pom_id",
+                        "size_id": "size_id",
+                        "expected_mm": "expected_mm",
+                        "tolerance_mm": "tolerance_mm",
+                        "measured_mm": "measured_mm",
+                        "variance_mm": "variance_mm",
+                        "abs_diff_mm": "abs_diff_mm",
+                        "check_status": "check_status",
+                        "measured_by": "measured_by",
+                        "measured_at": "measured_at",
+                        "notes": "notes",
+                        "sample_tag_ref": "sample_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Garment Pattern Grading Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Graded Measurements",
+                    "description": "Read-only reporting view bound to SQLite table \"graded_measurements\" in Garment Pattern Grading Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meas_code",
+                    "type": "short_text",
+                    "label": "Meas Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_id",
+                    "type": "linked_record",
+                    "label": "Pattern",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garment-patterns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_id",
+                    "type": "linked_record",
+                    "label": "Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pattern-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pom_id",
+                    "type": "number",
+                    "label": "Pom",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_id",
+                    "type": "linked_record",
+                    "label": "Size",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pattern-sizes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "expected_mm",
+                    "type": "number",
+                    "label": "Expected Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tolerance_mm",
+                    "type": "number",
+                    "label": "Tolerance Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_mm",
+                    "type": "number",
+                    "label": "Measured Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_mm",
+                    "type": "number",
+                    "label": "Variance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abs_diff_mm",
+                    "type": "number",
+                    "label": "Abs Diff Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_status",
+                    "type": "short_text",
+                    "label": "Check Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_by",
+                    "type": "short_text",
+                    "label": "Measured By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_at",
+                    "type": "short_text",
+                    "label": "Measured At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_tag_ref",
+                    "type": "short_text",
+                    "label": "Sample Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Graded Measurements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:graded-measurements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Graded Measurements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:graded-measurements",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "meas_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "grading-exceptions",
+            "title": "Grading Exceptions",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"grading_exceptions\" in Garment Pattern Grading Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Grading Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-388-garment-pattern-grading-review-app",
+                    "table": "grading_exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exc_code": "exc_code",
+                        "pattern_id": "pattern_id",
+                        "version_id": "version_id",
+                        "measurement_id": "measurement_id",
+                        "pom_id": "pom_id",
+                        "size_id": "size_id",
+                        "exception_type": "exception_type",
+                        "expected_mm": "expected_mm",
+                        "measured_mm": "measured_mm",
+                        "diff_mm": "diff_mm",
+                        "tolerance_mm": "tolerance_mm",
+                        "resolution_status": "resolution_status",
+                        "resolution_note": "resolution_note",
+                        "decided_by": "decided_by",
+                        "decided_at": "decided_at",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "exception_ref": "exception_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Garment Pattern Grading Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Grading Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"grading_exceptions\" in Garment Pattern Grading Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exc_code",
+                    "type": "short_text",
+                    "label": "Exc Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_id",
+                    "type": "linked_record",
+                    "label": "Pattern",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garment-patterns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_id",
+                    "type": "linked_record",
+                    "label": "Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pattern-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "measurement_id",
+                    "type": "linked_record",
+                    "label": "Measurement",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:graded-measurements",
+                        "displayFieldIds": [
+                            "business_code",
+                            "meas_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "pom_id",
+                    "type": "number",
+                    "label": "Pom",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_id",
+                    "type": "linked_record",
+                    "label": "Size",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pattern-sizes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_mm",
+                    "type": "number",
+                    "label": "Expected Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_mm",
+                    "type": "number",
+                    "label": "Measured Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "diff_mm",
+                    "type": "number",
+                    "label": "Diff Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tolerance_mm",
+                    "type": "number",
+                    "label": "Tolerance Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_status",
+                    "type": "short_text",
+                    "label": "Resolution Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by",
+                    "type": "short_text",
+                    "label": "Decided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_ref",
+                    "type": "short_text",
+                    "label": "Exception Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Grading Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grading-exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Grading Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grading-exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Grading Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:grading-exceptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "production-releases",
+            "title": "Production Releases",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"production_releases\" in Garment Pattern Grading Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Production Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-388-garment-pattern-grading-review-app",
+                    "table": "production_releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "release_code": "release_code",
+                        "pattern_id": "pattern_id",
+                        "version_id": "version_id",
+                        "version_no": "version_no",
+                        "release_label": "release_label",
+                        "currency": "currency",
+                        "sample_cost_cents": "sample_cost_cents",
+                        "size_count": "size_count",
+                        "pom_count": "pom_count",
+                        "measured_cells_count": "measured_cells_count",
+                        "waived_exceptions_count": "waived_exceptions_count",
+                        "snapshot_json": "snapshot_json",
+                        "checksum_sha256": "checksum_sha256",
+                        "released_by": "released_by",
+                        "released_at": "released_at",
+                        "status": "status",
+                        "cut_sheet_ref": "cut_sheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Garment Pattern Grading Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Production Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"production_releases\" in Garment Pattern Grading Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_code",
+                    "type": "short_text",
+                    "label": "Release Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_id",
+                    "type": "linked_record",
+                    "label": "Pattern",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garment-patterns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_id",
+                    "type": "linked_record",
+                    "label": "Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pattern-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_no",
+                    "type": "number",
+                    "label": "Version No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_label",
+                    "type": "short_text",
+                    "label": "Release Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_cost_cents",
+                    "type": "number",
+                    "label": "Sample Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_count",
+                    "type": "number",
+                    "label": "Size Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pom_count",
+                    "type": "number",
+                    "label": "Pom Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_cells_count",
+                    "type": "number",
+                    "label": "Measured Cells Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_exceptions_count",
+                    "type": "number",
+                    "label": "Waived Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_sheet_ref",
+                    "type": "short_text",
+                    "label": "Cut Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Production Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:production-releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Production Releases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:production-releases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Production Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:production-releases",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-388-garment-pattern-grading-review-app",
+            "name": "Garment Pattern Grading Review",
+            "description": "Display graded garment measurements against a base sample, highlight missing sizes and out-of-tolerance variances against designer-supplied grade rules, manage exception sign-offs, and seal immutable production pattern versions.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-388-garment-pattern-grading-review-forms",
+            "name": "Garment Pattern Grading Review Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Garment Pattern Grading Review's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-388-garment-pattern-grading-review-app",
+                "linkedSoftnAppId": "@packApp:fl-388-garment-pattern-grading-review-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "garment-patterns",
+                    "displayName": "Garment Patterns",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pattern-sizes",
+                    "displayName": "Pattern Sizes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "measurement-points",
+                    "displayName": "Measurement Points",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pattern-versions",
+                    "displayName": "Pattern Versions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "grading-increments",
+                    "displayName": "Grading Increments",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "graded-measurements",
+                    "displayName": "Graded Measurements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "grading-exceptions",
+                    "displayName": "Grading Exceptions",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "production-releases",
+                    "displayName": "Production Releases",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_garment_patterns",
+                    "kind": "chart",
+                    "name": "Total Garment Patterns",
+                    "spec": {
+                        "formId": "@pack:garment-patterns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_pattern_sizes",
+                    "kind": "chart",
+                    "name": "Total Pattern Sizes",
+                    "spec": {
+                        "formId": "@pack:pattern-sizes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_pattern_sizes",
+                    "kind": "chart",
+                    "name": "Pattern Sizes by Status",
+                    "spec": {
+                        "formId": "@pack:pattern-sizes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_measurement_points",
+                    "kind": "chart",
+                    "name": "Total Measurement Points",
+                    "spec": {
+                        "formId": "@pack:measurement-points",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_pattern_versions",
+                    "kind": "chart",
+                    "name": "Total Pattern Versions",
+                    "spec": {
+                        "formId": "@pack:pattern-versions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Garment Patterns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:garment-patterns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Pattern Sizes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pattern-sizes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Pattern Sizes by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:pattern-sizes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Measurement Points",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:measurement-points",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Pattern Versions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pattern-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "garment-patterns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garment-patterns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garment-patterns",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "garment-patterns",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "pattern-sizes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pattern-sizes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "measurement-points",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "measurement-points",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pattern-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pattern-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "grading-increments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grading-increments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "graded-measurements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "graded-measurements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "grading-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grading-exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "production-releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "production-releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "garment-patterns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garment-patterns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pattern-sizes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pattern-sizes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "measurement-points",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "measurement-points",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pattern-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pattern-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "grading-increments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grading-increments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "graded-measurements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "graded-measurements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "grading-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grading-exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "production-releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "production-releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

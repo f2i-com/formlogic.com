@@ -1,0 +1,56 @@
+{
+    "id": "fl-291-client-software-licence-rebilling",
+    "slug": "fl-291-client-software-licence-rebilling",
+    "catalogueId": "FL-291",
+    "name": "Client Software Licence Rebilling",
+    "shortName": "Client Software Licence Rebilling",
+    "description": "Compare vendor-billed licence counts against client contracts and last invoices across managed IT tenants to capture unbilled seat increases, vendor price rises, mid-cycle prorations, and fixed-price margin drift.",
+    "icon": "Layers",
+    "category": "Technology & Agencies",
+    "tags": [
+        "fl-291"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-291-client-software-licence-rebilling.softn",
+    "softnArchiveSha256": "73e8dce17ea72bf2a0d6107c761b73221005befe946b1f59a9e94fb03ec9a6e7",
+    "softnPackAppId": "fl-291-client-software-licence-rebilling-app",
+    "formsPackAppId": "fl-291-client-software-licence-rebilling-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "tenants": 3,
+            "contracts": 4,
+            "vendor_lines": 5,
+            "invoices": 4,
+            "billable_seats": 4,
+            "variances": 4
+        }
+    },
+    "tables": [
+        "tenants",
+        "contracts",
+        "vendor_lines",
+        "invoices",
+        "billable_seats",
+        "variances"
+    ],
+    "writableTables": [
+        "tenants"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

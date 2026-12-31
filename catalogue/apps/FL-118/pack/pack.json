@@ -1,0 +1,37 @@
+{
+  "id": "fl-118-remote-work-camp-rooms",
+  "slug": "fl-118-remote-work-camp-rooms",
+  "catalogueId": "FL-118",
+  "name": "Remote Work Camp Rooms & Crew Swings",
+  "shortName": "Remote Work Camp Rooms & Crew Swings",
+  "description": "FIFO work camp room allocation grid, crew swing patterns, charter travel arrival manifests showing rooms awaiting release, changeover cleaning scheduling, and extended-stay overlap flagging before reassignment.",
+  "icon": "BedDouble",
+  "category": "Mining, quarrying & heavy industry",
+  "tags": [
+    "fifo accommodation",
+    "camp bookings"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-118-remote-work-camp-rooms.softn",
+  "softnArchiveSha256": "6f0a4774f20206d8adde26529dc3a0937622278959c924a68b9d110b3a33ce3f",
+  "softnPackAppId": "fl-118-remote-work-camp-rooms-app",
+  "formsPackAppId": "fl-118-remote-work-camp-rooms-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "workers",
+    "swings",
+    "rooms",
+    "stays",
+    "arrivals",
+    "cleaning"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

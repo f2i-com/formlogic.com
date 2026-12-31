@@ -1,0 +1,2125 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-208-book-editing-manuscript",
+    "name": "FL-208 · Book Editing & Manuscript Delivery (SoftN + Reports)",
+    "description": "Quote book editing from chapter word counts and agreed passes, track staged chapter file deliveries where replacing a chapter file marks only its affected editing pass for review, manage numbered author queries, and export proofreading readiness & manuscript manifests. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.1",
+    "author": "FormLogic",
+    "tags": [
+      "fl-208",
+      "FL-208",
+      "copyediting",
+      "publishing workflow",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "books",
+      "title": "Books",
+      "icon": "BookOpen",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"books\" in FL-208 · Book Editing & Manuscript Delivery.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Books",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-208-book-editing-manuscript-app",
+          "table": "books",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "book_code": "book_code",
+            "title": "title",
+            "author_name": "author_name",
+            "genre": "genre",
+            "isbn_or_ref": "isbn_or_ref",
+            "author_email": "author_email",
+            "author_phone": "author_phone",
+            "owner_user_id": "owner_user_id",
+            "start_date": "start_date",
+            "target_delivery_date": "target_delivery_date",
+            "agreed_passes_json": "agreed_passes_json",
+            "quoted_cents": "quoted_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "paid_date": "paid_date",
+            "status": "status",
+            "delivered_at": "delivered_at",
+            "final_manifest_sha256": "final_manifest_sha256",
+            "final_manifest_json": "final_manifest_json",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "style_guide_url": "style_guide_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-208 · Book Editing & Manuscript Delivery application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Books",
+          "description": "Read-only reporting view bound to SQLite table \"books\" in FL-208 · Book Editing & Manuscript Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "book_code",
+          "type": "short_text",
+          "label": "Book Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "author_name",
+          "type": "short_text",
+          "label": "Author Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "genre",
+          "type": "short_text",
+          "label": "Genre",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "isbn_or_ref",
+          "type": "short_text",
+          "label": "Isbn Or Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "author_email",
+          "type": "email",
+          "label": "Author Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "author_phone",
+          "type": "phone",
+          "label": "Author Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_delivery_date",
+          "type": "date",
+          "label": "Target Delivery Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agreed_passes_json",
+          "type": "long_text",
+          "label": "Agreed Passes Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quoted_cents",
+          "type": "number",
+          "label": "Quoted (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivered_at",
+          "type": "short_text",
+          "label": "Delivered At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "final_manifest_sha256",
+          "type": "short_text",
+          "label": "Final Manifest Sha256",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "final_manifest_json",
+          "type": "long_text",
+          "label": "Final Manifest Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "style_guide_url",
+          "type": "url",
+          "label": "Style Guide URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Books",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:books",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Books by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:books",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Books",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:books",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "chapters",
+      "title": "Chapters",
+      "icon": "BookOpen",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"chapters\" in FL-208 · Book Editing & Manuscript Delivery.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Chapters",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-208-book-editing-manuscript-app",
+          "table": "chapters",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "book_id": "book_id",
+            "chapter_code": "chapter_code",
+            "chapter_number": "chapter_number",
+            "title": "title",
+            "word_count": "word_count",
+            "current_delivery_id": "current_delivery_id",
+            "current_version_no": "current_version_no",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "status": "status",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "proofread_ready_note": "proofread_ready_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-208 · Book Editing & Manuscript Delivery application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Chapters",
+          "description": "Read-only reporting view bound to SQLite table \"chapters\" in FL-208 · Book Editing & Manuscript Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "book_id",
+          "type": "linked_record",
+          "label": "Book",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:books",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "chapter_code",
+          "type": "short_text",
+          "label": "Chapter Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "chapter_number",
+          "type": "number",
+          "label": "Chapter Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "word_count",
+          "type": "number",
+          "label": "Word Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_delivery_id",
+          "type": "short_text",
+          "label": "Current Delivery",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_version_no",
+          "type": "number",
+          "label": "Current Version No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proofread_ready_note",
+          "type": "short_text",
+          "label": "Proofread Ready Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Chapters",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:chapters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Chapters by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:chapters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Chapters",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:chapters",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "deliveries",
+      "title": "Deliveries",
+      "icon": "BookOpen",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"deliveries\" in FL-208 · Book Editing & Manuscript Delivery.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Deliveries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-208-book-editing-manuscript-app",
+          "table": "deliveries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "book_id": "book_id",
+            "chapter_id": "chapter_id",
+            "delivery_code": "delivery_code",
+            "version_no": "version_no",
+            "file_name": "file_name",
+            "file_sha256": "file_sha256",
+            "word_count": "word_count",
+            "target_pass_id": "target_pass_id",
+            "supplied_by": "supplied_by",
+            "supplied_date": "supplied_date",
+            "change_summary": "change_summary",
+            "status": "status",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "notes": "notes",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-208 · Book Editing & Manuscript Delivery application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Deliveries",
+          "description": "Read-only reporting view bound to SQLite table \"deliveries\" in FL-208 · Book Editing & Manuscript Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "book_id",
+          "type": "linked_record",
+          "label": "Book",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:books",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "chapter_id",
+          "type": "linked_record",
+          "label": "Chapter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:chapters",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "delivery_code",
+          "type": "short_text",
+          "label": "Delivery Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "version_no",
+          "type": "number",
+          "label": "Version No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "file_name",
+          "type": "short_text",
+          "label": "File Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "file_sha256",
+          "type": "short_text",
+          "label": "File Sha256",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "word_count",
+          "type": "number",
+          "label": "Word Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "target_pass_id",
+          "type": "short_text",
+          "label": "Target Pass",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplied_by",
+          "type": "short_text",
+          "label": "Supplied By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplied_date",
+          "type": "date",
+          "label": "Supplied Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "change_summary",
+          "type": "long_text",
+          "label": "Change Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Deliveries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:deliveries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Deliveries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:deliveries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Deliveries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:deliveries",
+                "titleField": "delivery_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "passes",
+      "title": "Passes",
+      "icon": "BookOpen",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"passes\" in FL-208 · Book Editing & Manuscript Delivery.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Passes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-208-book-editing-manuscript-app",
+          "table": "passes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "book_id": "book_id",
+            "chapter_id": "chapter_id",
+            "pass_code": "pass_code",
+            "pass_type": "pass_type",
+            "pass_order": "pass_order",
+            "assigned_editor": "assigned_editor",
+            "rate_per_1k_cents": "rate_per_1k_cents",
+            "estimated_fee_cents": "estimated_fee_cents",
+            "reviewed_delivery_id": "reviewed_delivery_id",
+            "reviewed_version_no": "reviewed_version_no",
+            "status": "status",
+            "review_reason": "review_reason",
+            "approved_at": "approved_at",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "notes": "notes",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-208 · Book Editing & Manuscript Delivery application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Passes",
+          "description": "Read-only reporting view bound to SQLite table \"passes\" in FL-208 · Book Editing & Manuscript Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "book_id",
+          "type": "linked_record",
+          "label": "Book",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:books",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "chapter_id",
+          "type": "linked_record",
+          "label": "Chapter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:chapters",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "pass_code",
+          "type": "short_text",
+          "label": "Pass Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pass_type",
+          "type": "short_text",
+          "label": "Pass Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pass_order",
+          "type": "number",
+          "label": "Pass Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_editor",
+          "type": "short_text",
+          "label": "Assigned Editor",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_per_1k_cents",
+          "type": "number",
+          "label": "Rate Per 1k (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_fee_cents",
+          "type": "number",
+          "label": "Estimated Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewed_delivery_id",
+          "type": "short_text",
+          "label": "Reviewed Delivery",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewed_version_no",
+          "type": "number",
+          "label": "Reviewed Version No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_reason",
+          "type": "long_text",
+          "label": "Review Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_at",
+          "type": "short_text",
+          "label": "Approved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Passes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:passes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Passes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:passes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Passes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:passes",
+                "titleField": "reviewed_version_no",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "queries",
+      "title": "Queries",
+      "icon": "BookOpen",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"queries\" in FL-208 · Book Editing & Manuscript Delivery.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Queries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-208-book-editing-manuscript-app",
+          "table": "queries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "book_id": "book_id",
+            "chapter_id": "chapter_id",
+            "pass_id": "pass_id",
+            "delivery_id": "delivery_id",
+            "query_number": "query_number",
+            "query_code": "query_code",
+            "location_ref": "location_ref",
+            "excerpt": "excerpt",
+            "question_text": "question_text",
+            "severity": "severity",
+            "is_internal": "is_internal",
+            "status": "status",
+            "resolved_at": "resolved_at",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "resolution_note": "resolution_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-208 · Book Editing & Manuscript Delivery application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Queries",
+          "description": "Read-only reporting view bound to SQLite table \"queries\" in FL-208 · Book Editing & Manuscript Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "book_id",
+          "type": "linked_record",
+          "label": "Book",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:books",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "chapter_id",
+          "type": "linked_record",
+          "label": "Chapter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:chapters",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "pass_id",
+          "type": "linked_record",
+          "label": "Pass",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:passes",
+            "displayFieldIds": [
+              "reviewed_version_no",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "delivery_id",
+          "type": "linked_record",
+          "label": "Delivery",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:deliveries",
+            "displayFieldIds": [
+              "delivery_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "query_number",
+          "type": "number",
+          "label": "Query Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "query_code",
+          "type": "short_text",
+          "label": "Query Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "location_ref",
+          "type": "short_text",
+          "label": "Location Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excerpt",
+          "type": "short_text",
+          "label": "Excerpt",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "question_text",
+          "type": "short_text",
+          "label": "Question Text",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_note",
+          "type": "short_text",
+          "label": "Resolution Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Queries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:queries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Queries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:queries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Queries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:queries",
+                "titleField": "query_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "responses",
+      "title": "Responses",
+      "icon": "BookOpen",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"responses\" in FL-208 · Book Editing & Manuscript Delivery.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Responses",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-208-book-editing-manuscript-app",
+          "table": "responses",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "book_id": "book_id",
+            "query_id": "query_id",
+            "response_code": "response_code",
+            "author_role": "author_role",
+            "responder_name": "responder_name",
+            "response_text": "response_text",
+            "proposed_change": "proposed_change",
+            "status": "status",
+            "owner_user_id_snapshot": "owner_user_id_snapshot"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-208 · Book Editing & Manuscript Delivery application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Responses",
+          "description": "Read-only reporting view bound to SQLite table \"responses\" in FL-208 · Book Editing & Manuscript Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "book_id",
+          "type": "linked_record",
+          "label": "Book",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:books",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "query_id",
+          "type": "linked_record",
+          "label": "Query",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:queries",
+            "displayFieldIds": [
+              "query_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "response_code",
+          "type": "short_text",
+          "label": "Response Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "author_role",
+          "type": "short_text",
+          "label": "Author Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "responder_name",
+          "type": "short_text",
+          "label": "Responder Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "response_text",
+          "type": "short_text",
+          "label": "Response Text",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "proposed_change",
+          "type": "short_text",
+          "label": "Proposed Change",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Responses",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:responses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Responses by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:responses",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Responses",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:responses",
+                "titleField": "response_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "style-decisions",
+      "title": "Style Decisions",
+      "icon": "BookOpen",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"style_decisions\" in FL-208 · Book Editing & Manuscript Delivery.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Style Decisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-208-book-editing-manuscript-app",
+          "table": "style_decisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "book_id": "book_id",
+            "decision_code": "decision_code",
+            "category": "category",
+            "rule_term": "rule_term",
+            "preferred_form": "preferred_form",
+            "rationale": "rationale",
+            "status": "status",
+            "owner_user_id_snapshot": "owner_user_id_snapshot"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-208 · Book Editing & Manuscript Delivery application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Style Decisions",
+          "description": "Read-only reporting view bound to SQLite table \"style_decisions\" in FL-208 · Book Editing & Manuscript Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "book_id",
+          "type": "linked_record",
+          "label": "Book",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:books",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "decision_code",
+          "type": "short_text",
+          "label": "Decision Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rule_term",
+          "type": "short_text",
+          "label": "Rule Term",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preferred_form",
+          "type": "short_text",
+          "label": "Preferred Form",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rationale",
+          "type": "short_text",
+          "label": "Rationale",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Style Decisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:style-decisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Style Decisions by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:style-decisions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Style Decisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:style-decisions",
+                "titleField": "decision_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-208-book-editing-manuscript-app",
+      "name": "FL-208 · Book Editing & Manuscript Delivery",
+      "description": "Quote book editing from chapter word counts and agreed passes, track staged chapter file deliveries where replacing a chapter file marks only its affected editing pass for review, manage numbered author queries, and export proofreading readiness & manuscript manifests.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-208-book-editing-manuscript-forms",
+      "name": "FL-208 · Book Editing & Manuscript Delivery Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-208 · Book Editing & Manuscript Delivery's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-208-book-editing-manuscript-app",
+        "linkedSoftnAppId": "@packApp:fl-208-book-editing-manuscript-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "books",
+          "displayName": "Books",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "chapters",
+          "displayName": "Chapters",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "deliveries",
+          "displayName": "Deliveries",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "passes",
+          "displayName": "Passes",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "queries",
+          "displayName": "Queries",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "responses",
+          "displayName": "Responses",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "style-decisions",
+          "displayName": "Style Decisions",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_books",
+          "kind": "chart",
+          "name": "Total Books",
+          "spec": {
+            "formId": "@pack:books",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_books",
+          "kind": "chart",
+          "name": "Books by Status",
+          "spec": {
+            "formId": "@pack:books",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_chapters",
+          "kind": "chart",
+          "name": "Total Chapters",
+          "spec": {
+            "formId": "@pack:chapters",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_chapters",
+          "kind": "chart",
+          "name": "Chapters by Status",
+          "spec": {
+            "formId": "@pack:chapters",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_deliveries",
+          "kind": "chart",
+          "name": "Total Deliveries",
+          "spec": {
+            "formId": "@pack:deliveries",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_passes",
+          "kind": "chart",
+          "name": "Total Passes",
+          "spec": {
+            "formId": "@pack:passes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Books",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:books",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Books by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:books",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Chapters",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:chapters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Chapters by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:chapters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Deliveries",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:deliveries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Passes",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:passes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "books",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "books",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "chapters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "chapters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "passes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "passes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "queries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "queries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "style-decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "style-decisions",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "books",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "books",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "chapters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "chapters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "passes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "passes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "queries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "queries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "style-decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "style-decisions",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

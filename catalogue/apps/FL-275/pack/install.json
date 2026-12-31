@@ -1,0 +1,1748 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-275-commercial-fit-out-make-good-tracker",
+        "name": "Commercial Fit-Out Make-Good Tracker (SoftN + Forms)",
+        "description": "Compare agreed original lease condition against current commercial fit-out by room. Assign remove, retain, or reinstate per fixture, record written landlord waivers with permanent reopen history, and hand over an itemised make-good scope with completion evidence.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-275",
+            "make-good",
+            "commercial-fit-out",
+            "lease-exit",
+            "waivers",
+            "property-management"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "tenancies",
+            "title": "Tenancies",
+            "icon": "ClipboardCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"tenancies\" in Commercial Fit-Out Make-Good Tracker.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tenancies",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-275-commercial-fit-out-make-good-tracker-app",
+                    "table": "tenancies",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tenancy_code": "tenancy_code",
+                        "property_name": "property_name",
+                        "suite_label": "suite_label",
+                        "tenant_name": "tenant_name",
+                        "landlord_name": "landlord_name",
+                        "lease_ref": "lease_ref",
+                        "entry_condition_ref": "entry_condition_ref",
+                        "lease_commencement_date": "lease_commencement_date",
+                        "vacancy_date": "vacancy_date",
+                        "handover_contact": "handover_contact",
+                        "notes": "notes",
+                        "make_good_clause_ref": "make_good_clause_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tenancies",
+                    "description": "Synced live to SQLite table \"tenancies\" in Commercial Fit-Out Make-Good Tracker. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenancy_code",
+                    "type": "short_text",
+                    "label": "Tenancy Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "property_name",
+                    "type": "short_text",
+                    "label": "Property Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suite_label",
+                    "type": "short_text",
+                    "label": "Suite Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_name",
+                    "type": "short_text",
+                    "label": "Tenant Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "landlord_name",
+                    "type": "short_text",
+                    "label": "Landlord Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lease_ref",
+                    "type": "short_text",
+                    "label": "Lease Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_condition_ref",
+                    "type": "short_text",
+                    "label": "Entry Condition Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lease_commencement_date",
+                    "type": "date",
+                    "label": "Lease Commencement Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vacancy_date",
+                    "type": "date",
+                    "label": "Vacancy Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_contact",
+                    "type": "short_text",
+                    "label": "Handover Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "make_good_clause_ref",
+                    "type": "short_text",
+                    "label": "Make Good Clause Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tenancies",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tenancies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tenancies",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tenancies",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in Commercial Fit-Out Make-Good Tracker.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-275-commercial-fit-out-make-good-tracker-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tenancy_id": "tenancy_id",
+                        "room_code": "room_code",
+                        "name": "name",
+                        "floor_level": "floor_level",
+                        "area_sqm_tenths": "area_sqm_tenths",
+                        "original_condition_ref": "original_condition_ref",
+                        "original_condition_summary": "original_condition_summary",
+                        "current_fitout_summary": "current_fitout_summary",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Commercial Fit-Out Make-Good Tracker application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in Commercial Fit-Out Make-Good Tracker. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenancy_id",
+                    "type": "linked_record",
+                    "label": "Tenancy",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenancies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_code",
+                    "type": "short_text",
+                    "label": "Room Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_level",
+                    "type": "short_text",
+                    "label": "Floor Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_sqm_tenths",
+                    "type": "number",
+                    "label": "Area Sqm Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_condition_ref",
+                    "type": "short_text",
+                    "label": "Original Condition Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_condition_summary",
+                    "type": "long_text",
+                    "label": "Original Condition Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_fitout_summary",
+                    "type": "long_text",
+                    "label": "Current Fitout Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fixtures",
+            "title": "Fixtures",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fixtures\" in Commercial Fit-Out Make-Good Tracker.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fixtures",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-275-commercial-fit-out-make-good-tracker-app",
+                    "table": "fixtures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tenancy_id": "tenancy_id",
+                        "room_id": "room_id",
+                        "fixture_code": "fixture_code",
+                        "name": "name",
+                        "category": "category",
+                        "condition_ref": "condition_ref",
+                        "original_condition": "original_condition",
+                        "current_fitout": "current_fitout",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "baseline_action": "baseline_action",
+                        "current_action": "current_action",
+                        "current_agreed_action_id": "current_agreed_action_id",
+                        "active_waiver_id": "active_waiver_id",
+                        "has_prior_waiver_history": "has_prior_waiver_history",
+                        "completion_status": "completion_status",
+                        "notes": "notes",
+                        "evidence_ref": "evidence_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Commercial Fit-Out Make-Good Tracker application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fixtures",
+                    "description": "Read-only reporting view bound to SQLite table \"fixtures\" in Commercial Fit-Out Make-Good Tracker. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenancy_id",
+                    "type": "linked_record",
+                    "label": "Tenancy",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenancies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "fixture_code",
+                    "type": "short_text",
+                    "label": "Fixture Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_ref",
+                    "type": "short_text",
+                    "label": "Condition Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_condition",
+                    "type": "short_text",
+                    "label": "Original Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_fitout",
+                    "type": "short_text",
+                    "label": "Current Fitout",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_action",
+                    "type": "short_text",
+                    "label": "Baseline Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_action",
+                    "type": "short_text",
+                    "label": "Current Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_agreed_action_id",
+                    "type": "number",
+                    "label": "Current Agreed Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_waiver_id",
+                    "type": "number",
+                    "label": "Active Waiver",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_prior_waiver_history",
+                    "type": "number",
+                    "label": "Has Prior Waiver History",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completion_status",
+                    "type": "short_text",
+                    "label": "Completion Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fixtures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fixtures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fixtures by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fixtures",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fixtures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fixtures",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "agreed-actions",
+            "title": "Agreed Actions",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"agreed_actions\" in Commercial Fit-Out Make-Good Tracker.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Agreed Actions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-275-commercial-fit-out-make-good-tracker-app",
+                    "table": "agreed_actions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tenancy_id": "tenancy_id",
+                        "room_id": "room_id",
+                        "fixture_id": "fixture_id",
+                        "action_code": "action_code",
+                        "action_type": "action_type",
+                        "decision_source": "decision_source",
+                        "agreed_by_party": "agreed_by_party",
+                        "written_ref": "written_ref",
+                        "effective_date": "effective_date",
+                        "rationale": "rationale",
+                        "is_current": "is_current",
+                        "superseded_by_id": "superseded_by_id",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Commercial Fit-Out Make-Good Tracker application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Agreed Actions",
+                    "description": "Read-only reporting view bound to SQLite table \"agreed_actions\" in Commercial Fit-Out Make-Good Tracker. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenancy_id",
+                    "type": "linked_record",
+                    "label": "Tenancy",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenancies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "fixture_id",
+                    "type": "linked_record",
+                    "label": "Fixture",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fixtures",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "action_code",
+                    "type": "short_text",
+                    "label": "Action Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "action_type",
+                    "type": "short_text",
+                    "label": "Action Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_source",
+                    "type": "short_text",
+                    "label": "Decision Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_by_party",
+                    "type": "short_text",
+                    "label": "Agreed By Party",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "written_ref",
+                    "type": "short_text",
+                    "label": "Written Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rationale",
+                    "type": "short_text",
+                    "label": "Rationale",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current",
+                    "type": "number",
+                    "label": "Is Current",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_id",
+                    "type": "number",
+                    "label": "Superseded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Agreed Actions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:agreed-actions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Agreed Actions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:agreed-actions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "action_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "waivers",
+            "title": "Waivers",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"waivers\" in Commercial Fit-Out Make-Good Tracker.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Waivers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-275-commercial-fit-out-make-good-tracker-app",
+                    "table": "waivers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tenancy_id": "tenancy_id",
+                        "room_id": "room_id",
+                        "fixture_id": "fixture_id",
+                        "waiver_code": "waiver_code",
+                        "prior_action": "prior_action",
+                        "accepted_by_name": "accepted_by_name",
+                        "written_ref": "written_ref",
+                        "accepted_date": "accepted_date",
+                        "conditions_text": "conditions_text",
+                        "evidence_ref": "evidence_ref",
+                        "status": "status",
+                        "reopened_at": "reopened_at",
+                        "reopened_by": "reopened_by",
+                        "reopen_reason": "reopen_reason",
+                        "reopen_written_ref": "reopen_written_ref",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Fit-Out Make-Good Tracker application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Waivers",
+                    "description": "Read-only reporting view bound to SQLite table \"waivers\" in Commercial Fit-Out Make-Good Tracker. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenancy_id",
+                    "type": "linked_record",
+                    "label": "Tenancy",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenancies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "fixture_id",
+                    "type": "linked_record",
+                    "label": "Fixture",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fixtures",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "waiver_code",
+                    "type": "short_text",
+                    "label": "Waiver Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prior_action",
+                    "type": "short_text",
+                    "label": "Prior Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_by_name",
+                    "type": "short_text",
+                    "label": "Accepted By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "written_ref",
+                    "type": "short_text",
+                    "label": "Written Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_date",
+                    "type": "date",
+                    "label": "Accepted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "conditions_text",
+                    "type": "short_text",
+                    "label": "Conditions Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reopened_at",
+                    "type": "short_text",
+                    "label": "Reopened At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reopened_by",
+                    "type": "short_text",
+                    "label": "Reopened By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reopen_reason",
+                    "type": "long_text",
+                    "label": "Reopen Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reopen_written_ref",
+                    "type": "short_text",
+                    "label": "Reopen Written Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Waivers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:waivers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Waivers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:waivers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Waivers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:waivers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "completions",
+            "title": "Completions",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"completions\" in Commercial Fit-Out Make-Good Tracker.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Completions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-275-commercial-fit-out-make-good-tracker-app",
+                    "table": "completions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tenancy_id": "tenancy_id",
+                        "room_id": "room_id",
+                        "fixture_id": "fixture_id",
+                        "completion_code": "completion_code",
+                        "work_performed_action": "work_performed_action",
+                        "completed_date": "completed_date",
+                        "contractor_name": "contractor_name",
+                        "evidence_ref": "evidence_ref",
+                        "actual_cost_cents": "actual_cost_cents",
+                        "verified_by": "verified_by",
+                        "verified_at": "verified_at",
+                        "status": "status",
+                        "reversed_by": "reversed_by",
+                        "reversed_at": "reversed_at",
+                        "reversal_reason": "reversal_reason",
+                        "notes": "notes",
+                        "certificate_ref": "certificate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Fit-Out Make-Good Tracker application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Completions",
+                    "description": "Read-only reporting view bound to SQLite table \"completions\" in Commercial Fit-Out Make-Good Tracker. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenancy_id",
+                    "type": "linked_record",
+                    "label": "Tenancy",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenancies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "fixture_id",
+                    "type": "linked_record",
+                    "label": "Fixture",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fixtures",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "completion_code",
+                    "type": "short_text",
+                    "label": "Completion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_performed_action",
+                    "type": "short_text",
+                    "label": "Work Performed Action",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_name",
+                    "type": "short_text",
+                    "label": "Contractor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_cost_cents",
+                    "type": "number",
+                    "label": "Actual Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_at",
+                    "type": "short_text",
+                    "label": "Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_by",
+                    "type": "short_text",
+                    "label": "Reversed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_at",
+                    "type": "short_text",
+                    "label": "Reversed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "certificate_ref",
+                    "type": "short_text",
+                    "label": "Certificate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Completions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:completions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Completions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:completions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Completions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:completions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-275-commercial-fit-out-make-good-tracker-app",
+            "name": "Commercial Fit-Out Make-Good Tracker",
+            "description": "Compare agreed original lease condition against current commercial fit-out by room. Assign remove, retain, or reinstate per fixture, record written landlord waivers with permanent reopen history, and hand over an itemised make-good scope with completion evidence.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-275-commercial-fit-out-make-good-tracker-forms",
+            "name": "Commercial Fit-Out Make-Good Tracker Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Commercial Fit-Out Make-Good Tracker's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-275-commercial-fit-out-make-good-tracker-app",
+                "linkedSoftnAppId": "@packApp:fl-275-commercial-fit-out-make-good-tracker-app"
+            },
+            "theme": {
+                "primaryColor": "#3730a3",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "tenancies",
+                    "displayName": "Tenancies",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fixtures",
+                    "displayName": "Fixtures",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "agreed-actions",
+                    "displayName": "Agreed Actions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "waivers",
+                    "displayName": "Waivers",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "completions",
+                    "displayName": "Completions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_tenancies",
+                    "kind": "chart",
+                    "name": "Total Tenancies",
+                    "spec": {
+                        "formId": "@pack:tenancies",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_fixtures",
+                    "kind": "chart",
+                    "name": "Total Fixtures",
+                    "spec": {
+                        "formId": "@pack:fixtures",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_agreed_actions",
+                    "kind": "chart",
+                    "name": "Total Agreed Actions",
+                    "spec": {
+                        "formId": "@pack:agreed-actions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Tenancies",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tenancies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Fixtures",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fixtures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Agreed Actions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:agreed-actions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tenancies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tenancies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tenancies",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "tenancies",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fixtures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fixtures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "agreed-actions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "agreed-actions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "waivers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "waivers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "completions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "completions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tenancies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tenancies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fixtures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fixtures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "agreed-actions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "agreed-actions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "waivers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "waivers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "completions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "completions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

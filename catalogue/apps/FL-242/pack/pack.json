@@ -1,0 +1,41 @@
+{
+  "id": "fl-242-online-quotes-options",
+  "slug": "fl-242-online-quotes-options",
+  "catalogueId": "FL-242",
+  "name": "Online Quotes & Customer Option Selection",
+  "shortName": "Online Quotes & Customer Option Selection",
+  "description": "Send versioned quotes with comparable packages and selectable optional extras, calculate live GST totals as customers toggle options, lock accepted pricing immutably against later price-list changes, and generate an office work sheet that excludes every declined extra.",
+  "icon": "FileText",
+  "category": "Small business & customer service",
+  "tags": [
+    "estimate builder",
+    "proposal acceptance",
+    "quotes",
+    "options"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-242-online-quotes-options.softn",
+  "softnArchiveSha256": "5c343e4eebedde77f880e77dac718e34149ebf8a5fa801d67ad377154824c28e",
+  "softnPackAppId": "fl-242-online-quotes-options-app",
+  "formsPackAppId": "fl-242-online-quotes-options-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "catalogue",
+    "quotes",
+    "versions",
+    "packages",
+    "options",
+    "selections",
+    "acceptances",
+    "work_sheets"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

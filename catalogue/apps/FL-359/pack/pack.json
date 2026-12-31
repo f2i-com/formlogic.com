@@ -1,0 +1,65 @@
+{
+    "id": "fl-359-reception-answer-review-expiry",
+    "slug": "fl-359-reception-answer-review-expiry",
+    "catalogueId": "FL-359",
+    "name": "Reception Answer Review & Expiry",
+    "shortName": "Reception Answer Review & Expiry",
+    "description": "Collect unanswered reception questions, group caller examples, assign content owners, publish branch-scoped approved answers with explicit review and expiry dates, block expired replies with review prompts, and freeze published front-desk answer packs.",
+    "icon": "ClipboardCheck",
+    "category": "Reception and customer contact",
+    "tags": [
+        "fl-359",
+        "reception-answers",
+        "knowledge-review",
+        "answer-expiry",
+        "branch-scope",
+        "reception-and-customer-contact"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-359-reception-answer-review-expiry.softn",
+    "softnArchiveSha256": "38180d6ee8b145cc983351d77a4e4243cefdc8a9d15483f0f28d6b520e9508e3",
+    "softnPackAppId": "fl-359-reception-answer-review-expiry-app",
+    "formsPackAppId": "fl-359-reception-answer-review-expiry-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "branches": 3,
+            "questions": 4,
+            "enquiry_examples": 5,
+            "answers": 5,
+            "review_events": 5,
+            "answer_packs": 2
+        }
+    },
+    "tables": [
+        "branches",
+        "questions",
+        "enquiry_examples",
+        "answers",
+        "review_events",
+        "answer_packs"
+    ],
+    "writableTables": [
+        "branches"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

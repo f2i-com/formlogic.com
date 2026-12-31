@@ -1,0 +1,40 @@
+{
+  "id": "fl-129-habitat-restoration-monitoring",
+  "slug": "fl-129-habitat-restoration-monitoring",
+  "catalogueId": "FL-129",
+  "name": "Habitat Restoration Project Monitoring",
+  "shortName": "Habitat Restoration Project Monitoring",
+  "description": "Restoration crews map planting plots, record species and counts, and schedule repeat photo visits from the same marked points. Coordinators compare observed survival with original plantings and separate replacements from the initial cohort in partner reports.",
+  "icon": "Sprout",
+  "category": "Waste, utilities & environment",
+  "tags": [
+    "revegetation",
+    "landcare",
+    "bushcare",
+    "habitat restoration"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-129-habitat-restoration-monitoring.softn",
+  "softnArchiveSha256": "22f121d6cf45f850a7a7c5daf44cc78437431d5128a8840e65f2fbea4912415c",
+  "softnPackAppId": "fl-129-habitat-restoration-monitoring-app",
+  "formsPackAppId": "fl-129-habitat-restoration-monitoring-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "plots",
+    "species",
+    "cohorts",
+    "plantings",
+    "visits",
+    "observations",
+    "milestones"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

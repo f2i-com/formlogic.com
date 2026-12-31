@@ -1,0 +1,41 @@
+{
+  "id": "fl-175-martial-arts-grading",
+  "slug": "fl-175-martial-arts-grading",
+  "catalogueId": "FL-175",
+  "name": "Martial Arts Grading & Belt Records",
+  "shortName": "Martial Arts Grading & Belt Records",
+  "description": "Instructors track attendance, syllabus checkpoints and grading invitations by rank. A grading panel records individual results and any topics for reassessment. Staff print a promotion list, update immutable student belt history and prepare a belt order by size. An invitation to grading never automatically awards a higher rank.",
+  "icon": "Layers",
+  "category": "Sport & recreation",
+  "tags": [
+    "dojo",
+    "belt promotion"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-175-martial-arts-grading.softn",
+  "softnArchiveSha256": "59a08da8413789d68b054133bcbd760e510e413762d9d3ed38873563ad2b1e10",
+  "softnPackAppId": "fl-175-martial-arts-grading-app",
+  "formsPackAppId": "fl-175-martial-arts-grading-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "ranks",
+    "skills",
+    "students",
+    "observations",
+    "gradings",
+    "invitations",
+    "decisions",
+    "rank_history",
+    "grading_fees",
+    "belt_orders"
+  ],
+  "formCount": 10,
+  "appCount": 2,
+  "screenshots": []
+}

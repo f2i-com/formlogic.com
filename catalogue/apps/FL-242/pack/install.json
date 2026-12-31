@@ -1,0 +1,2571 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-242-online-quotes-options",
+    "name": "FL-242 · Online Quotes & Customer Option Selection (SoftN + Reports)",
+    "description": "Send versioned quotes with comparable packages and selectable optional extras, calculate live GST totals as customers toggle options, lock accepted pricing immutably against later price-list changes, and generate an office work sheet that excludes every declined extra. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-242",
+      "FL-242",
+      "estimate builder",
+      "proposal acceptance",
+      "quotes",
+      "options",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "catalogue",
+      "title": "Catalogue",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"catalogue\" in FL-242 · Online Quotes & Customer Option Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Catalogue",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-242-online-quotes-options-app",
+          "table": "catalogue",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "item_code": "item_code",
+            "item_type": "item_type",
+            "name": "name",
+            "description": "description",
+            "inclusions_text": "inclusions_text",
+            "unit": "unit",
+            "unit_price_cents": "unit_price_cents",
+            "cost_price_cents": "cost_price_cents",
+            "taxable": "taxable",
+            "status": "status",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-242 · Online Quotes & Customer Option Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Catalogue",
+          "description": "Read-only reporting view bound to SQLite table \"catalogue\" in FL-242 · Online Quotes & Customer Option Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_code",
+          "type": "short_text",
+          "label": "Item Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_type",
+          "type": "short_text",
+          "label": "Item Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inclusions_text",
+          "type": "short_text",
+          "label": "Inclusions Text",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_price_cents",
+          "type": "number",
+          "label": "Cost Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "taxable",
+          "type": "number",
+          "label": "Taxable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Catalogue",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:catalogue",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Catalogue by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:catalogue",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Catalogue",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:catalogue",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "quotes",
+      "title": "Quotes",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in FL-242 · Online Quotes & Customer Option Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Quotes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-242-online-quotes-options-app",
+          "table": "quotes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_code": "quote_code",
+            "title": "title",
+            "customer_name": "customer_name",
+            "customer_company": "customer_company",
+            "customer_email": "customer_email",
+            "customer_phone": "customer_phone",
+            "site_address": "site_address",
+            "reference_url": "reference_url",
+            "valid_until": "valid_until",
+            "status": "status",
+            "active_version_id": "active_version_id",
+            "accepted_version_id": "accepted_version_id",
+            "accepted_package_id": "accepted_package_id",
+            "accepted_subtotal_cents": "accepted_subtotal_cents",
+            "accepted_tax_cents": "accepted_tax_cents",
+            "accepted_total_cents": "accepted_total_cents",
+            "accepted_cost_cents": "accepted_cost_cents",
+            "accepted_at": "accepted_at",
+            "accepted_by_name": "accepted_by_name",
+            "deposit_cents": "deposit_cents",
+            "deposit_status": "deposit_status",
+            "deposit_paid_at": "deposit_paid_at",
+            "deposit_reference": "deposit_reference",
+            "deposit_method": "deposit_method",
+            "owner_user_id": "owner_user_id",
+            "customer_notes": "customer_notes",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "customer_po_ref": "customer_po_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-242 · Online Quotes & Customer Option Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Quotes",
+          "description": "Read-only reporting view bound to SQLite table \"quotes\" in FL-242 · Online Quotes & Customer Option Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_code",
+          "type": "short_text",
+          "label": "Quote Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_company",
+          "type": "short_text",
+          "label": "Customer Company",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_email",
+          "type": "email",
+          "label": "Customer Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_phone",
+          "type": "phone",
+          "label": "Customer Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_address",
+          "type": "long_text",
+          "label": "Site Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "valid_until",
+          "type": "short_text",
+          "label": "Valid Until",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active_version_id",
+          "type": "short_text",
+          "label": "Active Version",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_version_id",
+          "type": "short_text",
+          "label": "Accepted Version",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_package_id",
+          "type": "short_text",
+          "label": "Accepted Package",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_subtotal_cents",
+          "type": "number",
+          "label": "Accepted Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_tax_cents",
+          "type": "number",
+          "label": "Accepted Tax (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_total_cents",
+          "type": "number",
+          "label": "Accepted Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_cost_cents",
+          "type": "number",
+          "label": "Accepted Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_at",
+          "type": "short_text",
+          "label": "Accepted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_by_name",
+          "type": "short_text",
+          "label": "Accepted By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_cents",
+          "type": "number",
+          "label": "Deposit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_status",
+          "type": "short_text",
+          "label": "Deposit Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_paid_at",
+          "type": "short_text",
+          "label": "Deposit Paid At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_reference",
+          "type": "short_text",
+          "label": "Deposit Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_method",
+          "type": "short_text",
+          "label": "Deposit Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_notes",
+          "type": "long_text",
+          "label": "Customer Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_po_ref",
+          "type": "short_text",
+          "label": "Customer PO Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Quotes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Quotes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Quotes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:quotes",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "customer_name"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "versions",
+      "title": "Versions",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"versions\" in FL-242 · Online Quotes & Customer Option Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Versions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-242-online-quotes-options-app",
+          "table": "versions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_id": "quote_id",
+            "version_number": "version_number",
+            "version_code": "version_code",
+            "label": "label",
+            "issued_date": "issued_date",
+            "valid_until": "valid_until",
+            "tax_rate_bps": "tax_rate_bps",
+            "status": "status",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-242 · Online Quotes & Customer Option Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Versions",
+          "description": "Read-only reporting view bound to SQLite table \"versions\" in FL-242 · Online Quotes & Customer Option Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "version_number",
+          "type": "number",
+          "label": "Version Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "version_code",
+          "type": "short_text",
+          "label": "Version Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_date",
+          "type": "date",
+          "label": "Issued Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "valid_until",
+          "type": "short_text",
+          "label": "Valid Until",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tax_rate_bps",
+          "type": "number",
+          "label": "Tax Rate Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Versions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:versions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Versions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:versions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Versions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:versions",
+                "titleField": "version_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "packages",
+      "title": "Packages",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-242 · Online Quotes & Customer Option Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Packages",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-242-online-quotes-options-app",
+          "table": "packages",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_id": "quote_id",
+            "version_id": "version_id",
+            "catalogue_id": "catalogue_id",
+            "package_code": "package_code",
+            "tier_name": "tier_name",
+            "summary": "summary",
+            "inclusions_text": "inclusions_text",
+            "base_price_cents": "base_price_cents",
+            "cost_price_cents": "cost_price_cents",
+            "taxable": "taxable",
+            "is_recommended": "is_recommended",
+            "sort_order": "sort_order",
+            "status": "status",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-242 · Online Quotes & Customer Option Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Packages",
+          "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-242 · Online Quotes & Customer Option Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "version_id",
+          "type": "linked_record",
+          "label": "Version",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:versions",
+            "displayFieldIds": [
+              "version_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "catalogue_id",
+          "type": "linked_record",
+          "label": "Catalogue",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:catalogue",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "package_code",
+          "type": "short_text",
+          "label": "Package Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tier_name",
+          "type": "short_text",
+          "label": "Tier Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inclusions_text",
+          "type": "short_text",
+          "label": "Inclusions Text",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_price_cents",
+          "type": "number",
+          "label": "Base Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_price_cents",
+          "type": "number",
+          "label": "Cost Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "taxable",
+          "type": "number",
+          "label": "Taxable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_recommended",
+          "type": "number",
+          "label": "Is Recommended",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Packages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Packages by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Packages",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:packages",
+                "titleField": "package_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "options",
+      "title": "Options",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"options\" in FL-242 · Online Quotes & Customer Option Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Options",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-242-online-quotes-options-app",
+          "table": "options",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_id": "quote_id",
+            "version_id": "version_id",
+            "catalogue_id": "catalogue_id",
+            "option_code": "option_code",
+            "name": "name",
+            "description": "description",
+            "unit": "unit",
+            "default_quantity": "default_quantity",
+            "max_quantity": "max_quantity",
+            "unit_price_cents": "unit_price_cents",
+            "cost_price_cents": "cost_price_cents",
+            "taxable": "taxable",
+            "is_required": "is_required",
+            "default_selected": "default_selected",
+            "sort_order": "sort_order",
+            "status": "status",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-242 · Online Quotes & Customer Option Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Options",
+          "description": "Read-only reporting view bound to SQLite table \"options\" in FL-242 · Online Quotes & Customer Option Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "version_id",
+          "type": "linked_record",
+          "label": "Version",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:versions",
+            "displayFieldIds": [
+              "version_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "catalogue_id",
+          "type": "linked_record",
+          "label": "Catalogue",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:catalogue",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "option_code",
+          "type": "short_text",
+          "label": "Option Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_quantity",
+          "type": "number",
+          "label": "Default Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_quantity",
+          "type": "number",
+          "label": "Max Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_price_cents",
+          "type": "number",
+          "label": "Cost Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "taxable",
+          "type": "number",
+          "label": "Taxable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_required",
+          "type": "number",
+          "label": "Is Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_selected",
+          "type": "number",
+          "label": "Default Selected",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Options",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Options by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:options",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Options",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:options",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "selections",
+      "title": "Selections",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"selections\" in FL-242 · Online Quotes & Customer Option Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Selections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-242-online-quotes-options-app",
+          "table": "selections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_id": "quote_id",
+            "version_id": "version_id",
+            "package_id": "package_id",
+            "option_id": "option_id",
+            "item_kind": "item_kind",
+            "selected": "selected",
+            "quantity": "quantity",
+            "unit_price_cents_snapshot": "unit_price_cents_snapshot",
+            "cost_price_cents_snapshot": "cost_price_cents_snapshot",
+            "line_total_cents_snapshot": "line_total_cents_snapshot",
+            "is_locked": "is_locked",
+            "selected_by_actor": "selected_by_actor"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-242 · Online Quotes & Customer Option Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Selections",
+          "description": "Read-only reporting view bound to SQLite table \"selections\" in FL-242 · Online Quotes & Customer Option Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "version_id",
+          "type": "linked_record",
+          "label": "Version",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:versions",
+            "displayFieldIds": [
+              "version_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "package_id",
+          "type": "linked_record",
+          "label": "Package",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packages",
+            "displayFieldIds": [
+              "package_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "option_id",
+          "type": "linked_record",
+          "label": "Option",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:options",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_kind",
+          "type": "short_text",
+          "label": "Item Kind",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selected",
+          "type": "number",
+          "label": "Selected",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents_snapshot",
+          "type": "number",
+          "label": "Unit Price (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_price_cents_snapshot",
+          "type": "number",
+          "label": "Cost Price (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_total_cents_snapshot",
+          "type": "number",
+          "label": "Line Total (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_locked",
+          "type": "number",
+          "label": "Is Locked",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selected_by_actor",
+          "type": "short_text",
+          "label": "Selected By Actor",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Selections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:selections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Selections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:selections",
+                "titleField": "item_kind",
+                "limit": 10,
+                "subtitleField": "selected"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "acceptances",
+      "title": "Acceptances",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"acceptances\" in FL-242 · Online Quotes & Customer Option Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Acceptances",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-242-online-quotes-options-app",
+          "table": "acceptances",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_id": "quote_id",
+            "version_id": "version_id",
+            "package_id": "package_id",
+            "quote_code_snapshot": "quote_code_snapshot",
+            "version_code_snapshot": "version_code_snapshot",
+            "package_code_snapshot": "package_code_snapshot",
+            "package_name_snapshot": "package_name_snapshot",
+            "package_inclusions_snapshot": "package_inclusions_snapshot",
+            "package_price_cents_snapshot": "package_price_cents_snapshot",
+            "selected_options_json": "selected_options_json",
+            "declined_options_json": "declined_options_json",
+            "selected_options_count": "selected_options_count",
+            "declined_options_count": "declined_options_count",
+            "tax_rate_bps_snapshot": "tax_rate_bps_snapshot",
+            "subtotal_cents_snapshot": "subtotal_cents_snapshot",
+            "tax_cents_snapshot": "tax_cents_snapshot",
+            "total_cents_snapshot": "total_cents_snapshot",
+            "cost_cents_snapshot": "cost_cents_snapshot",
+            "accepted_by_name": "accepted_by_name",
+            "accepted_by_actor": "accepted_by_actor",
+            "acceptance_note": "acceptance_note",
+            "accepted_at": "accepted_at",
+            "work_sheet_code": "work_sheet_code"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-242 · Online Quotes & Customer Option Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Acceptances",
+          "description": "Read-only reporting view bound to SQLite table \"acceptances\" in FL-242 · Online Quotes & Customer Option Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "version_id",
+          "type": "linked_record",
+          "label": "Version",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:versions",
+            "displayFieldIds": [
+              "version_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "package_id",
+          "type": "linked_record",
+          "label": "Package",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packages",
+            "displayFieldIds": [
+              "package_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "quote_code_snapshot",
+          "type": "short_text",
+          "label": "Quote Code Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "version_code_snapshot",
+          "type": "short_text",
+          "label": "Version Code Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "package_code_snapshot",
+          "type": "short_text",
+          "label": "Package Code Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "package_name_snapshot",
+          "type": "short_text",
+          "label": "Package Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "package_inclusions_snapshot",
+          "type": "short_text",
+          "label": "Package Inclusions Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "package_price_cents_snapshot",
+          "type": "number",
+          "label": "Package Price (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selected_options_json",
+          "type": "long_text",
+          "label": "Selected Options Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "declined_options_json",
+          "type": "long_text",
+          "label": "Declined Options Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selected_options_count",
+          "type": "number",
+          "label": "Selected Options Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "declined_options_count",
+          "type": "number",
+          "label": "Declined Options Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tax_rate_bps_snapshot",
+          "type": "number",
+          "label": "Tax Rate Bps Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents_snapshot",
+          "type": "number",
+          "label": "Subtotal (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tax_cents_snapshot",
+          "type": "number",
+          "label": "Tax (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents_snapshot",
+          "type": "number",
+          "label": "Total (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_cents_snapshot",
+          "type": "number",
+          "label": "Cost (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_by_name",
+          "type": "short_text",
+          "label": "Accepted By Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "accepted_by_actor",
+          "type": "short_text",
+          "label": "Accepted By Actor",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "acceptance_note",
+          "type": "short_text",
+          "label": "Acceptance Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_at",
+          "type": "short_text",
+          "label": "Accepted At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "work_sheet_code",
+          "type": "short_text",
+          "label": "Work Sheet Code",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Acceptances",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:acceptances",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Acceptances",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:acceptances",
+                "titleField": "quote_code_snapshot",
+                "limit": 10,
+                "subtitleField": "version_code_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "work-sheets",
+      "title": "Work Sheets",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"work_sheets\" in FL-242 · Online Quotes & Customer Option Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Work Sheets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-242-online-quotes-options-app",
+          "table": "work_sheets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "work_sheet_code": "work_sheet_code",
+            "quote_id": "quote_id",
+            "acceptance_id": "acceptance_id",
+            "version_id": "version_id",
+            "quote_code_snapshot": "quote_code_snapshot",
+            "version_code_snapshot": "version_code_snapshot",
+            "customer_name_snapshot": "customer_name_snapshot",
+            "site_address_snapshot": "site_address_snapshot",
+            "customer_po_ref_snapshot": "customer_po_ref_snapshot",
+            "package_code_snapshot": "package_code_snapshot",
+            "package_name_snapshot": "package_name_snapshot",
+            "package_inclusions_snapshot": "package_inclusions_snapshot",
+            "approved_items_json": "approved_items_json",
+            "approved_item_count": "approved_item_count",
+            "excluded_declined_count": "excluded_declined_count",
+            "subtotal_cents": "subtotal_cents",
+            "tax_cents": "tax_cents",
+            "total_cents": "total_cents",
+            "status": "status",
+            "issued_at": "issued_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-242 · Online Quotes & Customer Option Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Work Sheets",
+          "description": "Read-only reporting view bound to SQLite table \"work_sheets\" in FL-242 · Online Quotes & Customer Option Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_sheet_code",
+          "type": "short_text",
+          "label": "Work Sheet Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "acceptance_id",
+          "type": "linked_record",
+          "label": "Acceptance",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:acceptances",
+            "displayFieldIds": [
+              "quote_code_snapshot",
+              "version_code_snapshot"
+            ]
+          }
+        },
+        {
+          "id": "version_id",
+          "type": "linked_record",
+          "label": "Version",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:versions",
+            "displayFieldIds": [
+              "version_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "quote_code_snapshot",
+          "type": "short_text",
+          "label": "Quote Code Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "version_code_snapshot",
+          "type": "short_text",
+          "label": "Version Code Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_name_snapshot",
+          "type": "short_text",
+          "label": "Customer Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_address_snapshot",
+          "type": "long_text",
+          "label": "Site Address Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_po_ref_snapshot",
+          "type": "short_text",
+          "label": "Customer PO Ref Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "package_code_snapshot",
+          "type": "short_text",
+          "label": "Package Code Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "package_name_snapshot",
+          "type": "short_text",
+          "label": "Package Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "package_inclusions_snapshot",
+          "type": "short_text",
+          "label": "Package Inclusions Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_items_json",
+          "type": "long_text",
+          "label": "Approved Items Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_item_count",
+          "type": "number",
+          "label": "Approved Item Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excluded_declined_count",
+          "type": "number",
+          "label": "Excluded Declined Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tax_cents",
+          "type": "number",
+          "label": "Tax (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_at",
+          "type": "short_text",
+          "label": "Issued At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Work Sheets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:work-sheets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Work Sheets by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:work-sheets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Work Sheets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:work-sheets",
+                "titleField": "work_sheet_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-242-online-quotes-options-app",
+      "name": "FL-242 · Online Quotes & Customer Option Selection",
+      "description": "Send versioned quotes with comparable packages and selectable optional extras, calculate live GST totals as customers toggle options, lock accepted pricing immutably against later price-list changes, and generate an office work sheet that excludes every declined extra.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-242-online-quotes-options-forms",
+      "name": "FL-242 · Online Quotes & Customer Option Selection Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-242 · Online Quotes & Customer Option Selection's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-242-online-quotes-options-app",
+        "linkedSoftnAppId": "@packApp:fl-242-online-quotes-options-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "catalogue",
+          "displayName": "Catalogue",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "quotes",
+          "displayName": "Quotes",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "versions",
+          "displayName": "Versions",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "packages",
+          "displayName": "Packages",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "options",
+          "displayName": "Options",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "selections",
+          "displayName": "Selections",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "acceptances",
+          "displayName": "Acceptances",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "work-sheets",
+          "displayName": "Work Sheets",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_catalogue",
+          "kind": "chart",
+          "name": "Total Catalogue",
+          "spec": {
+            "formId": "@pack:catalogue",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_catalogue",
+          "kind": "chart",
+          "name": "Catalogue by Status",
+          "spec": {
+            "formId": "@pack:catalogue",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_quotes",
+          "kind": "chart",
+          "name": "Total Quotes",
+          "spec": {
+            "formId": "@pack:quotes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_quotes",
+          "kind": "chart",
+          "name": "Quotes by Status",
+          "spec": {
+            "formId": "@pack:quotes",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_versions",
+          "kind": "chart",
+          "name": "Total Versions",
+          "spec": {
+            "formId": "@pack:versions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_packages",
+          "kind": "chart",
+          "name": "Total Packages",
+          "spec": {
+            "formId": "@pack:packages",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Catalogue",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:catalogue",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Catalogue by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:catalogue",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Quotes",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Quotes by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Versions",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:versions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Packages",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "catalogue",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "catalogue",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "acceptances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "acceptances",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "work-sheets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "work-sheets",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "catalogue",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "catalogue",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "options",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "acceptances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "acceptances",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "work-sheets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "work-sheets",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

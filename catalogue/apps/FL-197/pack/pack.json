@@ -1,0 +1,42 @@
+{
+  "id": "fl-197-photo-booth-hire",
+  "slug": "fl-197-photo-booth-hire",
+  "catalogueId": "FL-197",
+  "name": "Photo Booth Hire & Event Templates",
+  "shortName": "Photo Booth Hire & Event Templates",
+  "description": "Reserve photo booth kits, backdrops and attendants together, manage print layout templates and versioned customer artwork proofs where outdated proofs cannot replace approved setup sheet artwork, and track packing and post-event equipment collection.",
+  "icon": "Camera",
+  "category": "Events & entertainment",
+  "tags": [
+    "photobooth rental",
+    "event prints",
+    "photo booth hire",
+    "print templates",
+    "setup sheet",
+    "packing list"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-197-photo-booth-hire.softn",
+  "softnArchiveSha256": "4a4dbf5d9d253efe3525e6a1c49e5f7323b666b64fe958396c7ad47d80e864ad",
+  "softnPackAppId": "fl-197-photo-booth-hire-app",
+  "formsPackAppId": "fl-197-photo-booth-hire-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "booths",
+    "layouts",
+    "events",
+    "proofs",
+    "approvals",
+    "equipment",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

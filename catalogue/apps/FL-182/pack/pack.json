@@ -1,0 +1,43 @@
+{
+  "id": "fl-182-volunteer-shift-coordination",
+  "slug": "fl-182-volunteer-shift-coordination",
+  "catalogueId": "FL-182",
+  "name": "Volunteer Shift & Availability Coordination",
+  "shortName": "Volunteer Shift & Availability Coordination",
+  "description": "Charity volunteer shift roster, cross-site overlap prevention, availability nominations, sign-in kiosk, delivered hours tracking, reversible attendance adjustments, manual travel reimbursements, and location coverage reporting.",
+  "icon": "Users",
+  "category": "Community organisations & membership",
+  "tags": [
+    "charity roster",
+    "volunteer scheduling",
+    "shift coverage",
+    "sign-in kiosk",
+    "availability"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-182-volunteer-shift-coordination.softn",
+  "softnArchiveSha256": "cb2fa10a52f2f95dd6188ba1b05245528cd3d88df3d4551880f1242940535cbb",
+  "softnPackAppId": "fl-182-volunteer-shift-coordination-app",
+  "formsPackAppId": "fl-182-volunteer-shift-coordination-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "skills",
+    "volunteers",
+    "shifts",
+    "requests",
+    "assignments",
+    "attendance",
+    "attendance_adjustments",
+    "reimbursements"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

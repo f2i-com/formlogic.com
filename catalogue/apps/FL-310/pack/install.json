@@ -1,0 +1,1733 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-310-fleet-toll-charges-trip-allocation",
+        "name": "Fleet Toll Charges & Trip Allocation (SoftN + Forms)",
+        "description": "Import road toll statements, match registration plate history and timestamps against half-open signed-out vehicle custody trips, propose responsible project or rental cost centres with no automatic charging, and route overlaps, unassigned trips, and stale plates to a structured review queue.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-310"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "vehicles",
+            "title": "Vehicles",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"vehicles\" in Fleet Toll Charges & Trip Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vehicles",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-310-fleet-toll-charges-trip-allocation-app",
+                    "table": "vehicles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "vehicle_code": "vehicle_code",
+                        "vehicle_name": "vehicle_name",
+                        "make_model": "make_model",
+                        "depot_location": "depot_location",
+                        "current_plate": "current_plate",
+                        "tag_ref": "tag_ref",
+                        "info_url": "info_url",
+                        "notes": "notes",
+                        "fleet_group": "fleet_group"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vehicles",
+                    "description": "Synced live to SQLite table \"vehicles\" in Fleet Toll Charges & Trip Allocation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_code",
+                    "type": "short_text",
+                    "label": "Vehicle Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_name",
+                    "type": "short_text",
+                    "label": "Vehicle Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "make_model",
+                    "type": "short_text",
+                    "label": "Make Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_location",
+                    "type": "short_text",
+                    "label": "Depot Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_plate",
+                    "type": "short_text",
+                    "label": "Current Plate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_ref",
+                    "type": "short_text",
+                    "label": "Tag Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "info_url",
+                    "type": "url",
+                    "label": "Info URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_group",
+                    "type": "short_text",
+                    "label": "Fleet Group",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vehicles",
+                                "titleField": "vehicle_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "plate-histories",
+            "title": "Plate Histories",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"plate_histories\" in Fleet Toll Charges & Trip Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plate Histories",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-310-fleet-toll-charges-trip-allocation-app",
+                    "table": "plate_histories",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "history_code": "history_code",
+                        "vehicle_id": "vehicle_id",
+                        "plate_number": "plate_number",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "status": "status",
+                        "reason": "reason",
+                        "notes": "notes",
+                        "rego_state": "rego_state"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fleet Toll Charges & Trip Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plate Histories",
+                    "description": "Read-only reporting view bound to SQLite table \"plate_histories\" in Fleet Toll Charges & Trip Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "history_code",
+                    "type": "short_text",
+                    "label": "History Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plate_number",
+                    "type": "short_text",
+                    "label": "Plate Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rego_state",
+                    "type": "short_text",
+                    "label": "Rego State",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plate Histories",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plate-histories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Plate Histories by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plate-histories",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plate Histories",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plate-histories",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trips",
+            "title": "Trips",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trips\" in Fleet Toll Charges & Trip Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trips",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-310-fleet-toll-charges-trip-allocation-app",
+                    "table": "trips",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "trip_code": "trip_code",
+                        "vehicle_id": "vehicle_id",
+                        "cost_centre_code": "cost_centre_code",
+                        "cost_centre_type": "cost_centre_type",
+                        "cost_centre_label": "cost_centre_label",
+                        "driver_label": "driver_label",
+                        "driver_personal_details": "driver_personal_details",
+                        "starts_at": "starts_at",
+                        "ends_at": "ends_at",
+                        "status": "status",
+                        "cancelled_at": "cancelled_at",
+                        "cancelled_reason": "cancelled_reason",
+                        "notes": "notes",
+                        "booking_ref": "booking_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fleet Toll Charges & Trip Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trips",
+                    "description": "Read-only reporting view bound to SQLite table \"trips\" in Fleet Toll Charges & Trip Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_code",
+                    "type": "short_text",
+                    "label": "Trip Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cost_centre_code",
+                    "type": "short_text",
+                    "label": "Cost Centre Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_type",
+                    "type": "short_text",
+                    "label": "Cost Centre Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_label",
+                    "type": "short_text",
+                    "label": "Cost Centre Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_label",
+                    "type": "short_text",
+                    "label": "Driver Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_personal_details",
+                    "type": "long_text",
+                    "label": "Driver Personal Details",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "starts_at",
+                    "type": "short_text",
+                    "label": "Starts At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ends_at",
+                    "type": "short_text",
+                    "label": "Ends At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_reason",
+                    "type": "long_text",
+                    "label": "Cancelled Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_ref",
+                    "type": "short_text",
+                    "label": "Booking Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trips",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trips",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Trips by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trips",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trips",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trips",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "toll-events",
+            "title": "Toll Events",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"toll_events\" in Fleet Toll Charges & Trip Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Toll Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-310-fleet-toll-charges-trip-allocation-app",
+                    "table": "toll_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "toll_ref": "toll_ref",
+                        "statement_ref": "statement_ref",
+                        "provider_name": "provider_name",
+                        "plate_number": "plate_number",
+                        "toll_at": "toll_at",
+                        "gantry_name": "gantry_name",
+                        "vehicle_class": "vehicle_class",
+                        "amount_cents": "amount_cents",
+                        "matched_vehicle_id": "matched_vehicle_id",
+                        "matched_plate_history_id": "matched_plate_history_id",
+                        "match_status": "match_status",
+                        "review_reason": "review_reason",
+                        "candidate_trip_ids_json": "candidate_trip_ids_json",
+                        "source_channel": "source_channel",
+                        "notes": "notes",
+                        "tag_serial": "tag_serial"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Fleet Toll Charges & Trip Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Toll Events",
+                    "description": "Read-only reporting view bound to SQLite table \"toll_events\" in Fleet Toll Charges & Trip Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "toll_ref",
+                    "type": "short_text",
+                    "label": "Toll Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_ref",
+                    "type": "short_text",
+                    "label": "Statement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "provider_name",
+                    "type": "short_text",
+                    "label": "Provider Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plate_number",
+                    "type": "short_text",
+                    "label": "Plate Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "toll_at",
+                    "type": "short_text",
+                    "label": "Toll At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gantry_name",
+                    "type": "short_text",
+                    "label": "Gantry Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_class",
+                    "type": "short_text",
+                    "label": "Vehicle Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_vehicle_id",
+                    "type": "number",
+                    "label": "Matched Vehicle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_plate_history_id",
+                    "type": "number",
+                    "label": "Matched Plate History",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "match_status",
+                    "type": "short_text",
+                    "label": "Match Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_reason",
+                    "type": "long_text",
+                    "label": "Review Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "candidate_trip_ids_json",
+                    "type": "long_text",
+                    "label": "Candidate Trip Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_channel",
+                    "type": "short_text",
+                    "label": "Source Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_serial",
+                    "type": "short_text",
+                    "label": "Tag Serial",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Toll Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:toll-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Toll Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:toll-events",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "toll_ref"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assignments",
+            "title": "Assignments",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in Fleet Toll Charges & Trip Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assignments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-310-fleet-toll-charges-trip-allocation-app",
+                    "table": "assignments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "assignment_code": "assignment_code",
+                        "toll_event_id": "toll_event_id",
+                        "vehicle_id": "vehicle_id",
+                        "trip_id": "trip_id",
+                        "cost_centre_code": "cost_centre_code",
+                        "cost_centre_type": "cost_centre_type",
+                        "cost_centre_label": "cost_centre_label",
+                        "allocated_cents": "allocated_cents",
+                        "status": "status",
+                        "billing_mode": "billing_mode",
+                        "proposed_by": "proposed_by",
+                        "decided_by_id": "decided_by_id",
+                        "decided_by_name": "decided_by_name",
+                        "decided_at": "decided_at",
+                        "decision_note": "decision_note",
+                        "gl_export_code": "gl_export_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fleet Toll Charges & Trip Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assignments",
+                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in Fleet Toll Charges & Trip Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assignment_code",
+                    "type": "short_text",
+                    "label": "Assignment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "toll_event_id",
+                    "type": "linked_record",
+                    "label": "Toll Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:toll-events",
+                        "displayFieldIds": [
+                            "business_code",
+                            "toll_ref"
+                        ]
+                    }
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "trip_id",
+                    "type": "linked_record",
+                    "label": "Trip",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:trips",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cost_centre_code",
+                    "type": "short_text",
+                    "label": "Cost Centre Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_type",
+                    "type": "short_text",
+                    "label": "Cost Centre Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_label",
+                    "type": "short_text",
+                    "label": "Cost Centre Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cents",
+                    "type": "number",
+                    "label": "Allocated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_mode",
+                    "type": "short_text",
+                    "label": "Billing Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_by",
+                    "type": "short_text",
+                    "label": "Proposed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_id",
+                    "type": "short_text",
+                    "label": "Decided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_name",
+                    "type": "short_text",
+                    "label": "Decided By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_note",
+                    "type": "short_text",
+                    "label": "Decision Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gl_export_code",
+                    "type": "short_text",
+                    "label": "Gl Export Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Assignments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assignments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "corrections",
+            "title": "Corrections",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"corrections\" in Fleet Toll Charges & Trip Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Corrections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-310-fleet-toll-charges-trip-allocation-app",
+                    "table": "corrections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "correction_code": "correction_code",
+                        "toll_event_id": "toll_event_id",
+                        "prior_assignment_id": "prior_assignment_id",
+                        "new_assignment_id": "new_assignment_id",
+                        "correction_type": "correction_type",
+                        "prior_cost_centre_code": "prior_cost_centre_code",
+                        "new_cost_centre_code": "new_cost_centre_code",
+                        "prior_amount_cents": "prior_amount_cents",
+                        "new_amount_cents": "new_amount_cents",
+                        "reason": "reason",
+                        "corrected_by_id": "corrected_by_id",
+                        "corrected_by_name": "corrected_by_name",
+                        "corrected_at": "corrected_at",
+                        "status": "status",
+                        "ticket_ref": "ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fleet Toll Charges & Trip Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Corrections",
+                    "description": "Read-only reporting view bound to SQLite table \"corrections\" in Fleet Toll Charges & Trip Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "correction_code",
+                    "type": "short_text",
+                    "label": "Correction Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "toll_event_id",
+                    "type": "linked_record",
+                    "label": "Toll Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:toll-events",
+                        "displayFieldIds": [
+                            "business_code",
+                            "toll_ref"
+                        ]
+                    }
+                },
+                {
+                    "id": "prior_assignment_id",
+                    "type": "number",
+                    "label": "Prior Assignment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_assignment_id",
+                    "type": "number",
+                    "label": "New Assignment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "correction_type",
+                    "type": "short_text",
+                    "label": "Correction Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prior_cost_centre_code",
+                    "type": "short_text",
+                    "label": "Prior Cost Centre Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_cost_centre_code",
+                    "type": "short_text",
+                    "label": "New Cost Centre Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prior_amount_cents",
+                    "type": "number",
+                    "label": "Prior Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_amount_cents",
+                    "type": "number",
+                    "label": "New Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "corrected_by_id",
+                    "type": "short_text",
+                    "label": "Corrected By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "corrected_by_name",
+                    "type": "short_text",
+                    "label": "Corrected By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "corrected_at",
+                    "type": "short_text",
+                    "label": "Corrected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_ref",
+                    "type": "short_text",
+                    "label": "Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Corrections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:corrections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Corrections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:corrections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Corrections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:corrections",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-310-fleet-toll-charges-trip-allocation-app",
+            "name": "Fleet Toll Charges & Trip Allocation",
+            "description": "Import road toll statements, match registration plate history and timestamps against half-open signed-out vehicle custody trips, propose responsible project or rental cost centres with no automatic charging, and route overlaps, unassigned trips, and stale plates to a structured review queue.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-310-fleet-toll-charges-trip-allocation-forms",
+            "name": "Fleet Toll Charges & Trip Allocation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Fleet Toll Charges & Trip Allocation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-310-fleet-toll-charges-trip-allocation-app",
+                "linkedSoftnAppId": "@packApp:fl-310-fleet-toll-charges-trip-allocation-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "vehicles",
+                    "displayName": "Vehicles",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "plate-histories",
+                    "displayName": "Plate Histories",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trips",
+                    "displayName": "Trips",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "toll-events",
+                    "displayName": "Toll Events",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assignments",
+                    "displayName": "Assignments",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "corrections",
+                    "displayName": "Corrections",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_vehicles",
+                    "kind": "chart",
+                    "name": "Total Vehicles",
+                    "spec": {
+                        "formId": "@pack:vehicles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_plate_histories",
+                    "kind": "chart",
+                    "name": "Total Plate Histories",
+                    "spec": {
+                        "formId": "@pack:plate-histories",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_plate_histories",
+                    "kind": "chart",
+                    "name": "Plate Histories by Status",
+                    "spec": {
+                        "formId": "@pack:plate-histories",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_trips",
+                    "kind": "chart",
+                    "name": "Total Trips",
+                    "spec": {
+                        "formId": "@pack:trips",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_toll_events",
+                    "kind": "chart",
+                    "name": "Total Toll Events",
+                    "spec": {
+                        "formId": "@pack:toll-events",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Plate Histories",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:plate-histories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Plate Histories by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:plate-histories",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Trips",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trips",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Toll Events",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:toll-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "plate-histories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plate-histories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "toll-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "toll-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "corrections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "corrections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plate-histories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plate-histories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "toll-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "toll-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "corrections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "corrections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

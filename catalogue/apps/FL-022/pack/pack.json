@@ -1,0 +1,38 @@
+{
+  "id": "fl-022-architectural-drawing-register",
+  "slug": "fl-022-architectural-drawing-register",
+  "catalogueId": "FL-022",
+  "name": "Architectural Drawing Issue Register",
+  "shortName": "Architectural Drawing Issue Register",
+  "description": "Architectural drawing control and document transmittal register for Australian studios: drawing revision matrix, issue set composer with immutable issued sheet-list snapshots, superseded copy visibility, per-recipient acknowledgement chasing, historical sheet-list reproduction by issue date, and pure-PHP formula-safe CSV exports.",
+  "icon": "Layers",
+  "category": "Building, design & construction",
+  "tags": [
+    "drawing control",
+    "transmittals"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-022-architectural-drawing-register.softn",
+  "softnArchiveSha256": "05f877f13dbb7b81452db2450b10983fc898633173868ad1b2de048a23748702",
+  "softnPackAppId": "fl-022-architectural-drawing-register-app",
+  "formsPackAppId": "fl-022-architectural-drawing-register-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "projects",
+    "drawings",
+    "revisions",
+    "recipients",
+    "issues",
+    "issue_items",
+    "receipts"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "fl-180-sports-equipment-issue",
+  "slug": "fl-180-sports-equipment-issue",
+  "catalogueId": "FL-180",
+  "name": "Community Sports Equipment & Uniform Issue",
+  "shortName": "Community Sports Equipment & Uniform Issue",
+  "description": "Issue numbered team jerseys, training bags and shared gear, track mid-season swaps, and verify return desk custody so reassigned kit is owed only by the current holder.",
+  "icon": "Shield",
+  "category": "Sport & recreation",
+  "tags": [
+    "team kit",
+    "jersey allocation",
+    "equipment issue",
+    "returns desk",
+    "uniforms"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-180-sports-equipment-issue.softn",
+  "softnArchiveSha256": "eb1bfb459b86b0a8736c247d6ec77635dd3b0e022643891f5e0999239c51e889",
+  "softnPackAppId": "fl-180-sports-equipment-issue-app",
+  "formsPackAppId": "fl-180-sports-equipment-issue-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "teams",
+    "players",
+    "stock",
+    "issues",
+    "returns",
+    "swaps",
+    "bonds"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

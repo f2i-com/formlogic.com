@@ -1,0 +1,2385 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-235-new-starter-desk-access",
+    "name": "FL-235 · New Starter Desk & Access Coordination (SoftN + Reports)",
+    "description": "Workplace onboarding coordination console for hiring managers, facilities, IT operations, HR, and team leads featuring role-based desk/equipment/access checklist templates, start-date countdown & readiness matrix, atomic start-date shifts that recalculate open deadlines while strictly preserving completed tasks, immutable task confirmations (without storing credentials), equipment cost ledger, and formula-safe pure-PHP CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-235",
+      "FL-235",
+      "employee onboarding",
+      "first day setup",
+      "desk allocation",
+      "access coordination",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "roles",
+      "title": "Roles",
+      "icon": "UserPlus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"roles\" in FL-235 · New Starter Desk & Access Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Roles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-235-new-starter-desk-access-app",
+          "table": "roles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "role_code": "role_code",
+            "title": "title",
+            "department": "department",
+            "default_location": "default_location",
+            "work_mode": "work_mode",
+            "equipment_budget_cents": "equipment_budget_cents",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "previous_status": "previous_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-235 · New Starter Desk & Access Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Roles",
+          "description": "Read-only reporting view bound to SQLite table \"roles\" in FL-235 · New Starter Desk & Access Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "role_code",
+          "type": "short_text",
+          "label": "Role Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_location",
+          "type": "short_text",
+          "label": "Default Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_mode",
+          "type": "short_text",
+          "label": "Work Mode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_budget_cents",
+          "type": "number",
+          "label": "Equipment Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_status",
+          "type": "short_text",
+          "label": "Previous Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Roles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:roles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Roles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:roles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Roles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:roles",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "templates",
+      "title": "Templates",
+      "icon": "UserPlus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"templates\" in FL-235 · New Starter Desk & Access Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Templates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-235-new-starter-desk-access-app",
+          "table": "templates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "template_code": "template_code",
+            "role_id": "role_id",
+            "department_queue": "department_queue",
+            "category": "category",
+            "title": "title",
+            "description": "description",
+            "offset_days": "offset_days",
+            "is_mandatory": "is_mandatory",
+            "is_internal": "is_internal",
+            "default_assignee": "default_assignee",
+            "estimated_cost_cents": "estimated_cost_cents",
+            "status": "status",
+            "previous_status": "previous_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-235 · New Starter Desk & Access Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Templates",
+          "description": "Read-only reporting view bound to SQLite table \"templates\" in FL-235 · New Starter Desk & Access Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "template_code",
+          "type": "short_text",
+          "label": "Template Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_id",
+          "type": "linked_record",
+          "label": "Role",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:roles",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "department_queue",
+          "type": "short_text",
+          "label": "Department Queue",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offset_days",
+          "type": "number",
+          "label": "Offset Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_assignee",
+          "type": "short_text",
+          "label": "Default Assignee",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_cost_cents",
+          "type": "number",
+          "label": "Estimated Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_status",
+          "type": "short_text",
+          "label": "Previous Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Templates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:templates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Templates by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:templates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Templates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:templates",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "starters",
+      "title": "Starters",
+      "icon": "UserPlus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"starters\" in FL-235 · New Starter Desk & Access Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Starters",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-235-new-starter-desk-access-app",
+          "table": "starters",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "starter_code": "starter_code",
+            "full_name": "full_name",
+            "preferred_name": "preferred_name",
+            "personal_email": "personal_email",
+            "personal_phone": "personal_phone",
+            "owner_user_id": "owner_user_id",
+            "role_id": "role_id",
+            "location": "location",
+            "desk_zone": "desk_zone",
+            "hiring_manager": "hiring_manager",
+            "start_date": "start_date",
+            "original_start_date": "original_start_date",
+            "start_date_shift_count": "start_date_shift_count",
+            "equipment_budget_cents": "equipment_budget_cents",
+            "salary_band_note": "salary_band_note",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "previous_status": "previous_status",
+            "withdraw_reason": "withdraw_reason",
+            "buddy_name": "buddy_name"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-235 · New Starter Desk & Access Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Starters",
+          "description": "Read-only reporting view bound to SQLite table \"starters\" in FL-235 · New Starter Desk & Access Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "starter_code",
+          "type": "short_text",
+          "label": "Starter Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preferred_name",
+          "type": "short_text",
+          "label": "Preferred Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "personal_email",
+          "type": "email",
+          "label": "Personal Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "personal_phone",
+          "type": "phone",
+          "label": "Personal Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "role_id",
+          "type": "linked_record",
+          "label": "Role",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:roles",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "location",
+          "type": "short_text",
+          "label": "Location",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "desk_zone",
+          "type": "short_text",
+          "label": "Desk Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hiring_manager",
+          "type": "short_text",
+          "label": "Hiring Manager",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "original_start_date",
+          "type": "date",
+          "label": "Original Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_date_shift_count",
+          "type": "number",
+          "label": "Start Date Shift Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_budget_cents",
+          "type": "number",
+          "label": "Equipment Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "salary_band_note",
+          "type": "short_text",
+          "label": "Salary Band Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_status",
+          "type": "short_text",
+          "label": "Previous Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "withdraw_reason",
+          "type": "long_text",
+          "label": "Withdraw Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "buddy_name",
+          "type": "short_text",
+          "label": "Buddy Name",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Starters",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:starters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Starters by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:starters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Starters",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:starters",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tasks",
+      "title": "Tasks",
+      "icon": "UserPlus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tasks\" in FL-235 · New Starter Desk & Access Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tasks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-235-new-starter-desk-access-app",
+          "table": "tasks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "task_code": "task_code",
+            "starter_id": "starter_id",
+            "template_id": "template_id",
+            "owner_user_id": "owner_user_id",
+            "department_queue": "department_queue",
+            "category": "category",
+            "title": "title",
+            "description": "description",
+            "offset_days": "offset_days",
+            "due_date": "due_date",
+            "original_due_date": "original_due_date",
+            "due_date_recalc_count": "due_date_recalc_count",
+            "depends_on_task_id": "depends_on_task_id",
+            "is_mandatory": "is_mandatory",
+            "is_internal": "is_internal",
+            "estimated_cost_cents": "estimated_cost_cents",
+            "reference_url": "reference_url",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "previous_status": "previous_status",
+            "completed_at": "completed_at",
+            "completed_by": "completed_by",
+            "waive_reason": "waive_reason",
+            "blocker_note": "blocker_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-235 · New Starter Desk & Access Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tasks",
+          "description": "Read-only reporting view bound to SQLite table \"tasks\" in FL-235 · New Starter Desk & Access Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "task_code",
+          "type": "short_text",
+          "label": "Task Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "starter_id",
+          "type": "linked_record",
+          "label": "Starter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:starters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "template_id",
+          "type": "linked_record",
+          "label": "Template",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:templates",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "department_queue",
+          "type": "short_text",
+          "label": "Department Queue",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offset_days",
+          "type": "number",
+          "label": "Offset Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "original_due_date",
+          "type": "date",
+          "label": "Original Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date_recalc_count",
+          "type": "number",
+          "label": "Due Date Recalc Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "depends_on_task_id",
+          "type": "short_text",
+          "label": "Depends On Task",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_cost_cents",
+          "type": "number",
+          "label": "Estimated Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_status",
+          "type": "short_text",
+          "label": "Previous Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_by",
+          "type": "short_text",
+          "label": "Completed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waive_reason",
+          "type": "long_text",
+          "label": "Waive Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "blocker_note",
+          "type": "short_text",
+          "label": "Blocker Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tasks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tasks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tasks by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tasks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tasks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tasks",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "assignments",
+      "title": "Assignments",
+      "icon": "UserPlus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-235 · New Starter Desk & Access Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assignments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-235-new-starter-desk-access-app",
+          "table": "assignments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "assignment_code": "assignment_code",
+            "task_id": "task_id",
+            "starter_id": "starter_id",
+            "owner_user_id": "owner_user_id",
+            "department_queue": "department_queue",
+            "assignee_name": "assignee_name",
+            "desk_or_asset_ref": "desk_or_asset_ref",
+            "ticket_ref": "ticket_ref",
+            "notes": "notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "assigned_at": "assigned_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-235 · New Starter Desk & Access Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assignments",
+          "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-235 · New Starter Desk & Access Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assignment_code",
+          "type": "short_text",
+          "label": "Assignment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "task_id",
+          "type": "linked_record",
+          "label": "Task",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tasks",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "starter_id",
+          "type": "linked_record",
+          "label": "Starter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:starters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "department_queue",
+          "type": "short_text",
+          "label": "Department Queue",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "assignee_name",
+          "type": "short_text",
+          "label": "Assignee Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "desk_or_asset_ref",
+          "type": "short_text",
+          "label": "Desk Or Asset Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ticket_ref",
+          "type": "short_text",
+          "label": "Ticket Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_at",
+          "type": "short_text",
+          "label": "Assigned At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assignments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Assignments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assignments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assignments",
+                "titleField": "assignment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "confirmations",
+      "title": "Confirmations",
+      "icon": "UserPlus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"confirmations\" in FL-235 · New Starter Desk & Access Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Confirmations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-235-new-starter-desk-access-app",
+          "table": "confirmations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "confirmation_code": "confirmation_code",
+            "task_id": "task_id",
+            "starter_id": "starter_id",
+            "owner_user_id": "owner_user_id",
+            "action_type": "action_type",
+            "confirmed_by": "confirmed_by",
+            "actor_role": "actor_role",
+            "desk_or_asset_ref": "desk_or_asset_ref",
+            "evidence_url": "evidence_url",
+            "confirmation_notes": "confirmation_notes",
+            "is_internal": "is_internal",
+            "confirmed_at": "confirmed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-235 · New Starter Desk & Access Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Confirmations",
+          "description": "Read-only reporting view bound to SQLite table \"confirmations\" in FL-235 · New Starter Desk & Access Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "confirmation_code",
+          "type": "short_text",
+          "label": "Confirmation Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "task_id",
+          "type": "linked_record",
+          "label": "Task",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tasks",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "starter_id",
+          "type": "linked_record",
+          "label": "Starter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:starters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "action_type",
+          "type": "short_text",
+          "label": "Action Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "confirmed_by",
+          "type": "short_text",
+          "label": "Confirmed By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actor_role",
+          "type": "short_text",
+          "label": "Actor Role",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "desk_or_asset_ref",
+          "type": "short_text",
+          "label": "Desk Or Asset Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "confirmation_notes",
+          "type": "long_text",
+          "label": "Confirmation Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "confirmed_at",
+          "type": "short_text",
+          "label": "Confirmed At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Confirmations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:confirmations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Confirmations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:confirmations",
+                "titleField": "confirmation_code",
+                "limit": 10,
+                "subtitleField": "action_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "start-date-changes",
+      "title": "Start Date Changes",
+      "icon": "UserPlus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"start_date_changes\" in FL-235 · New Starter Desk & Access Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Start Date Changes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-235-new-starter-desk-access-app",
+          "table": "start_date_changes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "change_code": "change_code",
+            "starter_id": "starter_id",
+            "owner_user_id": "owner_user_id",
+            "old_start_date": "old_start_date",
+            "new_start_date": "new_start_date",
+            "shift_days": "shift_days",
+            "open_tasks_recalculated": "open_tasks_recalculated",
+            "completed_tasks_preserved": "completed_tasks_preserved",
+            "visible_open_tasks_recalculated": "visible_open_tasks_recalculated",
+            "visible_completed_tasks_preserved": "visible_completed_tasks_preserved",
+            "reason": "reason",
+            "changed_by": "changed_by",
+            "actor_role": "actor_role",
+            "is_internal": "is_internal",
+            "changed_at": "changed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-235 · New Starter Desk & Access Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Start Date Changes",
+          "description": "Read-only reporting view bound to SQLite table \"start_date_changes\" in FL-235 · New Starter Desk & Access Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "change_code",
+          "type": "short_text",
+          "label": "Change Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "starter_id",
+          "type": "linked_record",
+          "label": "Starter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:starters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "old_start_date",
+          "type": "date",
+          "label": "Old Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "new_start_date",
+          "type": "date",
+          "label": "New Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_days",
+          "type": "number",
+          "label": "Shift Days",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "open_tasks_recalculated",
+          "type": "number",
+          "label": "Open Tasks Recalculated",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_tasks_preserved",
+          "type": "number",
+          "label": "Completed Tasks Preserved",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visible_open_tasks_recalculated",
+          "type": "number",
+          "label": "Visible Open Tasks Recalculated",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visible_completed_tasks_preserved",
+          "type": "number",
+          "label": "Visible Completed Tasks Preserved",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "changed_by",
+          "type": "short_text",
+          "label": "Changed By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actor_role",
+          "type": "short_text",
+          "label": "Actor Role",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "changed_at",
+          "type": "short_text",
+          "label": "Changed At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Start Date Changes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:start-date-changes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Start Date Changes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:start-date-changes",
+                "titleField": "change_code",
+                "limit": 10,
+                "subtitleField": "old_start_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "equipment-charges",
+      "title": "Equipment Charges",
+      "icon": "UserPlus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"equipment_charges\" in FL-235 · New Starter Desk & Access Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Equipment Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-235-new-starter-desk-access-app",
+          "table": "equipment_charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "charge_code": "charge_code",
+            "starter_id": "starter_id",
+            "owner_user_id": "owner_user_id",
+            "department_queue": "department_queue",
+            "description": "description",
+            "amount_cents": "amount_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "paid_cents": "paid_cents",
+            "status": "status",
+            "due_date": "due_date",
+            "payment_method": "payment_method",
+            "paid_date": "paid_date",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-235 · New Starter Desk & Access Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Equipment Charges",
+          "description": "Read-only reporting view bound to SQLite table \"equipment_charges\" in FL-235 · New Starter Desk & Access Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_code",
+          "type": "short_text",
+          "label": "Charge Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "starter_id",
+          "type": "linked_record",
+          "label": "Starter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:starters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "department_queue",
+          "type": "short_text",
+          "label": "Department Queue",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Equipment Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:equipment-charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Equipment Charges by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:equipment-charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Equipment Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:equipment-charges",
+                "titleField": "charge_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-235-new-starter-desk-access-app",
+      "name": "FL-235 · New Starter Desk & Access Coordination",
+      "description": "Workplace onboarding coordination console for hiring managers, facilities, IT operations, HR, and team leads featuring role-based desk/equipment/access checklist templates, start-date countdown & readiness matrix, atomic start-date shifts that recalculate open deadlines while strictly preserving completed tasks, immutable task confirmations (without storing credentials), equipment cost ledger, and formula-safe pure-PHP CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-235-new-starter-desk-access-forms",
+      "name": "FL-235 · New Starter Desk & Access Coordination Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-235 · New Starter Desk & Access Coordination's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-235-new-starter-desk-access-app",
+        "linkedSoftnAppId": "@packApp:fl-235-new-starter-desk-access-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "roles",
+          "displayName": "Roles",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "templates",
+          "displayName": "Templates",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "starters",
+          "displayName": "Starters",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tasks",
+          "displayName": "Tasks",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "assignments",
+          "displayName": "Assignments",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "confirmations",
+          "displayName": "Confirmations",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "start-date-changes",
+          "displayName": "Start Date Changes",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "equipment-charges",
+          "displayName": "Equipment Charges",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_roles",
+          "kind": "chart",
+          "name": "Total Roles",
+          "spec": {
+            "formId": "@pack:roles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_roles",
+          "kind": "chart",
+          "name": "Roles by Status",
+          "spec": {
+            "formId": "@pack:roles",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_templates",
+          "kind": "chart",
+          "name": "Total Templates",
+          "spec": {
+            "formId": "@pack:templates",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_templates",
+          "kind": "chart",
+          "name": "Templates by Category",
+          "spec": {
+            "formId": "@pack:templates",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_starters",
+          "kind": "chart",
+          "name": "Total Starters",
+          "spec": {
+            "formId": "@pack:starters",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_tasks",
+          "kind": "chart",
+          "name": "Total Tasks",
+          "spec": {
+            "formId": "@pack:tasks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Roles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:roles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Roles by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:roles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Templates",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:templates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Templates by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:templates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Starters",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:starters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Tasks",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:tasks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "roles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "roles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "starters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "starters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "confirmations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "confirmations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "start-date-changes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "start-date-changes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "equipment-charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "equipment-charges",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "roles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "roles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "templates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "starters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "starters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "confirmations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "confirmations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "start-date-changes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "start-date-changes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "equipment-charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "equipment-charges",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

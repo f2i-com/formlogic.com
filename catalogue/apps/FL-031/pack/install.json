@@ -1,0 +1,2222 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-031-removalist-quotes",
+        "name": "FL-031 · Removalist Quotes & Moving Inventories (SoftN + Reports)",
+        "description": "Room-by-room household moving inventory with illustrated furniture presets, live cubic-metre truck capacity gauge, synchronised numbered loading checklist, quote revisions, handover exception reports, and manual payment tracking. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-031",
+            "FL-031",
+            "moving company",
+            "furniture removals",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "vehicles",
+            "title": "Vehicles",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-031 · Removalist Quotes & Moving Inventories.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vehicles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-031-removalist-quotes-app",
+                    "table": "vehicles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "vehicle_code": "vehicle_code",
+                        "vehicle_name": "vehicle_name",
+                        "capacity_m3_x100": "capacity_m3_x100",
+                        "crew_size": "crew_size",
+                        "base_truck_fee_cents": "base_truck_fee_cents",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "status": "status",
+                        "sort_order": "sort_order"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-031 · Removalist Quotes & Moving Inventories application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vehicles",
+                    "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-031 · Removalist Quotes & Moving Inventories. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_code",
+                    "type": "short_text",
+                    "label": "Vehicle Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_name",
+                    "type": "short_text",
+                    "label": "Vehicle Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_m3_x100",
+                    "type": "number",
+                    "label": "Capacity M3 X100",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_size",
+                    "type": "number",
+                    "label": "Crew Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_truck_fee_cents",
+                    "type": "number",
+                    "label": "Base Truck Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "number",
+                    "label": "Hourly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vehicles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vehicles",
+                                "titleField": "vehicle_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "moves",
+            "title": "Moves",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"moves\" in FL-031 · Removalist Quotes & Moving Inventories.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Moves",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-031-removalist-quotes-app",
+                    "table": "moves",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "move_code": "move_code",
+                        "external_ref_id": "external_ref_id",
+                        "customer_name": "customer_name",
+                        "contact_phone": "contact_phone",
+                        "owner_user_id": "owner_user_id",
+                        "pickup_address": "pickup_address",
+                        "dropoff_address": "dropoff_address",
+                        "move_date": "move_date",
+                        "pickup_stairs_flights": "pickup_stairs_flights",
+                        "dropoff_stairs_flights": "dropoff_stairs_flights",
+                        "lift_available": "lift_available",
+                        "long_carry_metres": "long_carry_metres",
+                        "access_notes": "access_notes",
+                        "access_photo_url": "access_photo_url",
+                        "crew_lead": "crew_lead",
+                        "recommended_vehicle_id": "recommended_vehicle_id",
+                        "estimated_volume_m3_x100": "estimated_volume_m3_x100",
+                        "total_item_count": "total_item_count",
+                        "estimated_hours_x10": "estimated_hours_x10",
+                        "estimated_total_inc_gst_cents": "estimated_total_inc_gst_cents",
+                        "accepted_quote_id": "accepted_quote_id",
+                        "accepted_total_inc_gst_cents": "accepted_total_inc_gst_cents",
+                        "status": "status",
+                        "billing_email": "billing_email",
+                        "invoice_reference": "invoice_reference"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-031 · Removalist Quotes & Moving Inventories application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Moves",
+                    "description": "Read-only reporting view bound to SQLite table \"moves\" in FL-031 · Removalist Quotes & Moving Inventories. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_code",
+                    "type": "short_text",
+                    "label": "Move Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_address",
+                    "type": "long_text",
+                    "label": "Pickup Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dropoff_address",
+                    "type": "long_text",
+                    "label": "Dropoff Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "move_date",
+                    "type": "date",
+                    "label": "Move Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_stairs_flights",
+                    "type": "number",
+                    "label": "Pickup Stairs Flights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dropoff_stairs_flights",
+                    "type": "number",
+                    "label": "Dropoff Stairs Flights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lift_available",
+                    "type": "number",
+                    "label": "Lift Available",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "long_carry_metres",
+                    "type": "number",
+                    "label": "Long Carry Metres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_photo_url",
+                    "type": "url",
+                    "label": "Access Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_lead",
+                    "type": "short_text",
+                    "label": "Crew Lead",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommended_vehicle_id",
+                    "type": "short_text",
+                    "label": "Recommended Vehicle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_volume_m3_x100",
+                    "type": "number",
+                    "label": "Estimated Volume M3 X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_item_count",
+                    "type": "number",
+                    "label": "Total Item Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_hours_x10",
+                    "type": "number",
+                    "label": "Estimated Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_total_inc_gst_cents",
+                    "type": "number",
+                    "label": "Estimated Total Inc GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_quote_id",
+                    "type": "short_text",
+                    "label": "Accepted Quote",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_total_inc_gst_cents",
+                    "type": "number",
+                    "label": "Accepted Total Inc GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_email",
+                    "type": "email",
+                    "label": "Billing Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_reference",
+                    "type": "short_text",
+                    "label": "Invoice Reference",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Moves",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:moves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Moves by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:moves",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Moves",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:moves",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-031 · Removalist Quotes & Moving Inventories.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-031-removalist-quotes-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "move_id": "move_id",
+                        "room_name": "room_name",
+                        "floor_level": "floor_level",
+                        "sort_order": "sort_order",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-031 · Removalist Quotes & Moving Inventories application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-031 · Removalist Quotes & Moving Inventories. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_id",
+                    "type": "linked_record",
+                    "label": "Move",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:moves",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_level",
+                    "type": "number",
+                    "label": "Floor Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "room_name",
+                                "limit": 10,
+                                "subtitleField": "floor_level"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "items",
+            "title": "Items",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"items\" in FL-031 · Removalist Quotes & Moving Inventories.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-031-removalist-quotes-app",
+                    "table": "items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "move_id": "move_id",
+                        "room_id": "room_id",
+                        "preset_key": "preset_key",
+                        "item_name": "item_name",
+                        "quantity": "quantity",
+                        "unit_volume_m3_x100": "unit_volume_m3_x100",
+                        "is_heavy": "is_heavy",
+                        "requires_two_person": "requires_two_person",
+                        "requires_disassembly": "requires_disassembly",
+                        "is_fragile": "is_fragile",
+                        "sort_order": "sort_order",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-031 · Removalist Quotes & Moving Inventories application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Items",
+                    "description": "Read-only reporting view bound to SQLite table \"items\" in FL-031 · Removalist Quotes & Moving Inventories. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_id",
+                    "type": "linked_record",
+                    "label": "Move",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:moves",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "room_name",
+                            "floor_level"
+                        ]
+                    }
+                },
+                {
+                    "id": "preset_key",
+                    "type": "short_text",
+                    "label": "Preset Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_volume_m3_x100",
+                    "type": "number",
+                    "label": "Unit Volume M3 X100",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_heavy",
+                    "type": "number",
+                    "label": "Is Heavy",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_two_person",
+                    "type": "number",
+                    "label": "Requires Two Person",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_disassembly",
+                    "type": "number",
+                    "label": "Requires Disassembly",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_fragile",
+                    "type": "number",
+                    "label": "Is Fragile",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:items",
+                                "titleField": "preset_key",
+                                "limit": 10,
+                                "subtitleField": "item_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "quotes",
+            "title": "Quotes",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in FL-031 · Removalist Quotes & Moving Inventories.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quotes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-031-removalist-quotes-app",
+                    "table": "quotes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "quote_number": "quote_number",
+                        "move_id": "move_id",
+                        "quote_date": "quote_date",
+                        "valid_until": "valid_until",
+                        "vehicle_id": "vehicle_id",
+                        "vehicle_name": "vehicle_name",
+                        "vehicle_capacity_m3_x100": "vehicle_capacity_m3_x100",
+                        "crew_size": "crew_size",
+                        "estimated_volume_m3_x100": "estimated_volume_m3_x100",
+                        "total_item_count": "total_item_count",
+                        "estimated_hours_x10": "estimated_hours_x10",
+                        "truck_base_cents": "truck_base_cents",
+                        "labour_cents": "labour_cents",
+                        "stairs_surcharge_cents": "stairs_surcharge_cents",
+                        "heavy_surcharge_cents": "heavy_surcharge_cents",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "total_inc_gst_cents": "total_inc_gst_cents",
+                        "inventory_snapshot_json": "inventory_snapshot_json",
+                        "loading_list_snapshot_json": "loading_list_snapshot_json",
+                        "status": "status",
+                        "accepted_date": "accepted_date",
+                        "accepted_by_name": "accepted_by_name",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-031 · Removalist Quotes & Moving Inventories application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quotes",
+                    "description": "Read-only reporting view bound to SQLite table \"quotes\" in FL-031 · Removalist Quotes & Moving Inventories. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_number",
+                    "type": "short_text",
+                    "label": "Quote Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "move_id",
+                    "type": "linked_record",
+                    "label": "Move",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:moves",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "quote_date",
+                    "type": "date",
+                    "label": "Quote Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_until",
+                    "type": "short_text",
+                    "label": "Valid Until",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "vehicle_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vehicle_name",
+                    "type": "short_text",
+                    "label": "Vehicle Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_capacity_m3_x100",
+                    "type": "number",
+                    "label": "Vehicle Capacity M3 X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_size",
+                    "type": "number",
+                    "label": "Crew Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_volume_m3_x100",
+                    "type": "number",
+                    "label": "Estimated Volume M3 X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_item_count",
+                    "type": "number",
+                    "label": "Total Item Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_hours_x10",
+                    "type": "number",
+                    "label": "Estimated Hours X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_base_cents",
+                    "type": "number",
+                    "label": "Truck Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_cents",
+                    "type": "number",
+                    "label": "Labour (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stairs_surcharge_cents",
+                    "type": "number",
+                    "label": "Stairs Surcharge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "heavy_surcharge_cents",
+                    "type": "number",
+                    "label": "Heavy Surcharge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_inc_gst_cents",
+                    "type": "number",
+                    "label": "Total Inc GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inventory_snapshot_json",
+                    "type": "long_text",
+                    "label": "Inventory Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loading_list_snapshot_json",
+                    "type": "long_text",
+                    "label": "Loading List Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_date",
+                    "type": "date",
+                    "label": "Accepted Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_by_name",
+                    "type": "short_text",
+                    "label": "Accepted By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quotes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quotes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Quotes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quotes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quotes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quotes",
+                                "titleField": "quote_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handovers",
+            "title": "Handovers",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in FL-031 · Removalist Quotes & Moving Inventories.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handovers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-031-removalist-quotes-app",
+                    "table": "handovers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "handover_code": "handover_code",
+                        "move_id": "move_id",
+                        "handover_date": "handover_date",
+                        "signed_by_name": "signed_by_name",
+                        "crew_lead": "crew_lead",
+                        "total_checklist_items": "total_checklist_items",
+                        "delivered_items_count": "delivered_items_count",
+                        "missing_items_count": "missing_items_count",
+                        "damaged_items_count": "damaged_items_count",
+                        "exception_summary": "exception_summary",
+                        "exceptions_json": "exceptions_json",
+                        "exception_photo_url": "exception_photo_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-031 · Removalist Quotes & Moving Inventories application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handovers",
+                    "description": "Read-only reporting view bound to SQLite table \"handovers\" in FL-031 · Removalist Quotes & Moving Inventories. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_code",
+                    "type": "short_text",
+                    "label": "Handover Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "move_id",
+                    "type": "linked_record",
+                    "label": "Move",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:moves",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "handover_date",
+                    "type": "date",
+                    "label": "Handover Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_name",
+                    "type": "short_text",
+                    "label": "Signed By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_lead",
+                    "type": "short_text",
+                    "label": "Crew Lead",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_checklist_items",
+                    "type": "number",
+                    "label": "Total Checklist Items",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_items_count",
+                    "type": "number",
+                    "label": "Delivered Items Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_items_count",
+                    "type": "number",
+                    "label": "Missing Items Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damaged_items_count",
+                    "type": "number",
+                    "label": "Damaged Items Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_summary",
+                    "type": "long_text",
+                    "label": "Exception Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exceptions_json",
+                    "type": "long_text",
+                    "label": "Exceptions Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_photo_url",
+                    "type": "url",
+                    "label": "Exception Photo URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handovers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handovers",
+                                "titleField": "handover_code",
+                                "limit": 10,
+                                "subtitleField": "handover_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loading-checklist",
+            "title": "Loading Checklist",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loading_checklist\" in FL-031 · Removalist Quotes & Moving Inventories.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loading Checklist",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-031-removalist-quotes-app",
+                    "table": "loading_checklist",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "move_id": "move_id",
+                        "item_id": "item_id",
+                        "load_seq": "load_seq",
+                        "room_name": "room_name",
+                        "item_name": "item_name",
+                        "preset_key": "preset_key",
+                        "qty": "qty",
+                        "unit_volume_m3_x100": "unit_volume_m3_x100",
+                        "line_volume_m3_x100": "line_volume_m3_x100",
+                        "handling_flags": "handling_flags",
+                        "loaded_qty": "loaded_qty",
+                        "delivered_qty": "delivered_qty",
+                        "status": "status",
+                        "exception_notes": "exception_notes"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-031 · Removalist Quotes & Moving Inventories application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loading Checklist",
+                    "description": "Read-only reporting view bound to SQLite table \"loading_checklist\" in FL-031 · Removalist Quotes & Moving Inventories. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_id",
+                    "type": "linked_record",
+                    "label": "Move",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:moves",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "preset_key",
+                            "item_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "load_seq",
+                    "type": "number",
+                    "label": "Load Seq",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "preset_key",
+                    "type": "short_text",
+                    "label": "Preset Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty",
+                    "type": "number",
+                    "label": "Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_volume_m3_x100",
+                    "type": "number",
+                    "label": "Unit Volume M3 X100",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_volume_m3_x100",
+                    "type": "number",
+                    "label": "Line Volume M3 X100",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handling_flags",
+                    "type": "short_text",
+                    "label": "Handling Flags",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loaded_qty",
+                    "type": "number",
+                    "label": "Loaded Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_qty",
+                    "type": "number",
+                    "label": "Delivered Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_notes",
+                    "type": "long_text",
+                    "label": "Exception Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loading Checklist",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loading-checklist",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loading Checklist by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loading-checklist",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loading Checklist",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loading-checklist",
+                                "titleField": "item_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-031 · Removalist Quotes & Moving Inventories.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-031-removalist-quotes-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "move_id": "move_id",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "voided": "voided",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-031 · Removalist Quotes & Moving Inventories application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-031 · Removalist Quotes & Moving Inventories. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_id",
+                    "type": "linked_record",
+                    "label": "Move",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:moves",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided",
+                    "type": "number",
+                    "label": "Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-031-removalist-quotes-app",
+            "name": "FL-031 · Removalist Quotes & Moving Inventories",
+            "description": "Room-by-room household moving inventory with illustrated furniture presets, live cubic-metre truck capacity gauge, synchronised numbered loading checklist, quote revisions, handover exception reports, and manual payment tracking.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-031-removalist-quotes-forms",
+            "name": "FL-031 · Removalist Quotes & Moving Inventories Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-031 · Removalist Quotes & Moving Inventories's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-031-removalist-quotes-app",
+                "linkedSoftnAppId": "@packApp:fl-031-removalist-quotes-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "vehicles",
+                    "displayName": "Vehicles",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "moves",
+                    "displayName": "Moves",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "items",
+                    "displayName": "Items",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "quotes",
+                    "displayName": "Quotes",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handovers",
+                    "displayName": "Handovers",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loading-checklist",
+                    "displayName": "Loading Checklist",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_vehicles",
+                    "kind": "chart",
+                    "name": "Total Vehicles",
+                    "spec": {
+                        "formId": "@pack:vehicles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_vehicles",
+                    "kind": "chart",
+                    "name": "Vehicles by Status",
+                    "spec": {
+                        "formId": "@pack:vehicles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_moves",
+                    "kind": "chart",
+                    "name": "Total Moves",
+                    "spec": {
+                        "formId": "@pack:moves",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_moves",
+                    "kind": "chart",
+                    "name": "Moves by Status",
+                    "spec": {
+                        "formId": "@pack:moves",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_items",
+                    "kind": "chart",
+                    "name": "Total Items",
+                    "spec": {
+                        "formId": "@pack:items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Vehicles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Moves",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:moves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Moves by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:moves",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "moves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "moves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loading-checklist",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loading-checklist",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "moves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "moves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loading-checklist",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loading-checklist",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

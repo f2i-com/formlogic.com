@@ -1,0 +1,2229 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-026-flooring-roll-allocation",
+        "name": "FL-026 · Flooring Measurement & Roll Allocation (SoftN + Reports)",
+        "description": "Flooring shop room measurement, seam-direction planning, scaled 2D roll layout diagrams, strict roll-width cut validation, usable remnant shelf tracking, dye-lot consistency alerts, and printable installer cut plans. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-026",
+            "FL-026",
+            "carpet fitting",
+            "flooring estimator",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "materials",
+            "title": "Materials",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"materials\" in FL-026 · Flooring Measurement & Roll Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Materials",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-026-flooring-roll-allocation-app",
+                    "table": "materials",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "material_code": "material_code",
+                        "name": "name",
+                        "brand": "brand",
+                        "category": "category",
+                        "default_roll_width_mm": "default_roll_width_mm",
+                        "pattern_repeat_mm": "pattern_repeat_mm",
+                        "has_pile_direction": "has_pile_direction",
+                        "cost_per_lm_cents": "cost_per_lm_cents",
+                        "sell_per_sqm_cents": "sell_per_sqm_cents",
+                        "swatch_hex": "swatch_hex",
+                        "photo_url": "photo_url",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-026 · Flooring Measurement & Roll Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Materials",
+                    "description": "Read-only reporting view bound to SQLite table \"materials\" in FL-026 · Flooring Measurement & Roll Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_code",
+                    "type": "short_text",
+                    "label": "Material Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand",
+                    "type": "short_text",
+                    "label": "Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_roll_width_mm",
+                    "type": "number",
+                    "label": "Default Roll Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_repeat_mm",
+                    "type": "number",
+                    "label": "Pattern Repeat Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_pile_direction",
+                    "type": "number",
+                    "label": "Has Pile Direction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_per_lm_cents",
+                    "type": "number",
+                    "label": "Cost Per Lm (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sell_per_sqm_cents",
+                    "type": "number",
+                    "label": "Sell Per Sqm (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swatch_hex",
+                    "type": "short_text",
+                    "label": "Swatch Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Materials",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:materials",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Materials by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:materials",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Materials",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:materials",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "jobs",
+            "title": "Jobs",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"jobs\" in FL-026 · Flooring Measurement & Roll Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Jobs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-026-flooring-roll-allocation-app",
+                    "table": "jobs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_code": "job_code",
+                        "external_ref_id": "external_ref_id",
+                        "job_name": "job_name",
+                        "customer_name": "customer_name",
+                        "customer_contact": "customer_contact",
+                        "customer_user_id": "customer_user_id",
+                        "site_address": "site_address",
+                        "installer_name": "installer_name",
+                        "scheduled_install_on": "scheduled_install_on",
+                        "status": "status",
+                        "supply_fee_cents": "supply_fee_cents",
+                        "install_fee_cents": "install_fee_cents",
+                        "payment_status": "payment_status",
+                        "notes": "notes",
+                        "dye_lot_warning_ack": "dye_lot_warning_ack"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-026 · Flooring Measurement & Roll Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Jobs",
+                    "description": "Read-only reporting view bound to SQLite table \"jobs\" in FL-026 · Flooring Measurement & Roll Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_code",
+                    "type": "short_text",
+                    "label": "Job Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_name",
+                    "type": "short_text",
+                    "label": "Job Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_contact",
+                    "type": "short_text",
+                    "label": "Customer Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_user_id",
+                    "type": "short_text",
+                    "label": "Customer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installer_name",
+                    "type": "short_text",
+                    "label": "Installer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_install_on",
+                    "type": "short_text",
+                    "label": "Scheduled Install On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supply_fee_cents",
+                    "type": "number",
+                    "label": "Supply Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "install_fee_cents",
+                    "type": "number",
+                    "label": "Install Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dye_lot_warning_ack",
+                    "type": "number",
+                    "label": "Dye Lot Warning Ack",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Jobs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:jobs",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-026 · Flooring Measurement & Roll Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-026-flooring-roll-allocation-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "room_code": "room_code",
+                        "room_name": "room_name",
+                        "level_label": "level_label",
+                        "width_mm": "width_mm",
+                        "length_mm": "length_mm",
+                        "preferred_seam_direction": "preferred_seam_direction",
+                        "pile_direction": "pile_direction",
+                        "trim_allowance_mm": "trim_allowance_mm",
+                        "install_sequence": "install_sequence",
+                        "material_id": "material_id",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-026 · Flooring Measurement & Roll Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-026 · Flooring Measurement & Roll Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_code",
+                    "type": "short_text",
+                    "label": "Room Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "level_label",
+                    "type": "short_text",
+                    "label": "Level Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "length_mm",
+                    "type": "number",
+                    "label": "Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_seam_direction",
+                    "type": "short_text",
+                    "label": "Preferred Seam Direction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pile_direction",
+                    "type": "short_text",
+                    "label": "Pile Direction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trim_allowance_mm",
+                    "type": "number",
+                    "label": "Trim Allowance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "install_sequence",
+                    "type": "number",
+                    "label": "Install Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_id",
+                    "type": "linked_record",
+                    "label": "Material",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:materials",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rooms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "room_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rolls",
+            "title": "Rolls",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rolls\" in FL-026 · Flooring Measurement & Roll Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rolls",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-026-flooring-roll-allocation-app",
+                    "table": "rolls",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "roll_code": "roll_code",
+                        "material_id": "material_id",
+                        "supplier_name": "supplier_name",
+                        "supplier_roll_ref": "supplier_roll_ref",
+                        "dye_lot": "dye_lot",
+                        "warehouse_bay": "warehouse_bay",
+                        "width_mm": "width_mm",
+                        "total_length_mm": "total_length_mm",
+                        "status": "status",
+                        "received_on": "received_on",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-026 · Flooring Measurement & Roll Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rolls",
+                    "description": "Read-only reporting view bound to SQLite table \"rolls\" in FL-026 · Flooring Measurement & Roll Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roll_code",
+                    "type": "short_text",
+                    "label": "Roll Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "material_id",
+                    "type": "linked_record",
+                    "label": "Material",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:materials",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_roll_ref",
+                    "type": "short_text",
+                    "label": "Supplier Roll Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dye_lot",
+                    "type": "short_text",
+                    "label": "Dye Lot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_bay",
+                    "type": "short_text",
+                    "label": "Warehouse Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_length_mm",
+                    "type": "number",
+                    "label": "Total Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_on",
+                    "type": "short_text",
+                    "label": "Received On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rolls",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rolls",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rolls by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rolls",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rolls",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rolls",
+                                "titleField": "roll_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cuts",
+            "title": "Cuts",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cuts\" in FL-026 · Flooring Measurement & Roll Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cuts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-026-flooring-roll-allocation-app",
+                    "table": "cuts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "cut_code": "cut_code",
+                        "job_id": "job_id",
+                        "room_id": "room_id",
+                        "material_id": "material_id",
+                        "cut_label": "cut_label",
+                        "piece_role": "piece_role",
+                        "required_width_mm": "required_width_mm",
+                        "required_length_mm": "required_length_mm",
+                        "seam_allowance_mm": "seam_allowance_mm",
+                        "orientation": "orientation",
+                        "pile_arrow": "pile_arrow",
+                        "install_sequence": "install_sequence",
+                        "status": "status",
+                        "notes": "notes",
+                        "effective_width_mm": "effective_width_mm"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-026 · Flooring Measurement & Roll Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cuts",
+                    "description": "Read-only reporting view bound to SQLite table \"cuts\" in FL-026 · Flooring Measurement & Roll Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_code",
+                    "type": "short_text",
+                    "label": "Cut Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "room_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "material_id",
+                    "type": "linked_record",
+                    "label": "Material",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:materials",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cut_label",
+                    "type": "short_text",
+                    "label": "Cut Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "piece_role",
+                    "type": "short_text",
+                    "label": "Piece Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_width_mm",
+                    "type": "number",
+                    "label": "Required Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "required_length_mm",
+                    "type": "number",
+                    "label": "Required Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seam_allowance_mm",
+                    "type": "number",
+                    "label": "Seam Allowance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "orientation",
+                    "type": "short_text",
+                    "label": "Orientation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pile_arrow",
+                    "type": "short_text",
+                    "label": "Pile Arrow",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "install_sequence",
+                    "type": "number",
+                    "label": "Install Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_width_mm",
+                    "type": "number",
+                    "label": "Effective Width Mm",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cuts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cuts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cuts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cuts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cuts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cuts",
+                                "titleField": "cut_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "remnants",
+            "title": "Remnants",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"remnants\" in FL-026 · Flooring Measurement & Roll Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Remnants",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-026-flooring-roll-allocation-app",
+                    "table": "remnants",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "remnant_code": "remnant_code",
+                        "source_roll_id": "source_roll_id",
+                        "source_allocation_id": "source_allocation_id",
+                        "material_id": "material_id",
+                        "dye_lot": "dye_lot",
+                        "shelf_bay": "shelf_bay",
+                        "width_mm": "width_mm",
+                        "length_mm": "length_mm",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-026 · Flooring Measurement & Roll Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Remnants",
+                    "description": "Read-only reporting view bound to SQLite table \"remnants\" in FL-026 · Flooring Measurement & Roll Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remnant_code",
+                    "type": "short_text",
+                    "label": "Remnant Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_roll_id",
+                    "type": "number",
+                    "label": "Source Roll",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_allocation_id",
+                    "type": "number",
+                    "label": "Source Allocation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_id",
+                    "type": "linked_record",
+                    "label": "Material",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:materials",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dye_lot",
+                    "type": "short_text",
+                    "label": "Dye Lot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_bay",
+                    "type": "short_text",
+                    "label": "Shelf Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "length_mm",
+                    "type": "number",
+                    "label": "Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Remnants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:remnants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Remnants by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:remnants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Remnants",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:remnants",
+                                "titleField": "remnant_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-026 · Flooring Measurement & Roll Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-026-flooring-roll-allocation-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "allocation_code": "allocation_code",
+                        "cut_id": "cut_id",
+                        "source_type": "source_type",
+                        "roll_id": "roll_id",
+                        "remnant_id": "remnant_id",
+                        "allocated_width_mm": "allocated_width_mm",
+                        "allocated_length_mm": "allocated_length_mm",
+                        "start_offset_mm": "start_offset_mm",
+                        "offcut_width_mm": "offcut_width_mm",
+                        "offcut_length_mm": "offcut_length_mm",
+                        "status": "status",
+                        "allocated_by": "allocated_by",
+                        "cut_by": "cut_by",
+                        "cut_on": "cut_on",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-026 · Flooring Measurement & Roll Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-026 · Flooring Measurement & Roll Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_code",
+                    "type": "short_text",
+                    "label": "Allocation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_id",
+                    "type": "linked_record",
+                    "label": "Cut",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cuts",
+                        "displayFieldIds": [
+                            "cut_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_type",
+                    "type": "short_text",
+                    "label": "Source Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "roll_id",
+                    "type": "linked_record",
+                    "label": "Roll",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:rolls",
+                        "displayFieldIds": [
+                            "roll_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "remnant_id",
+                    "type": "linked_record",
+                    "label": "Remnant",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:remnants",
+                        "displayFieldIds": [
+                            "remnant_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocated_width_mm",
+                    "type": "number",
+                    "label": "Allocated Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_length_mm",
+                    "type": "number",
+                    "label": "Allocated Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_offset_mm",
+                    "type": "number",
+                    "label": "Start Offset Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offcut_width_mm",
+                    "type": "number",
+                    "label": "Offcut Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offcut_length_mm",
+                    "type": "number",
+                    "label": "Offcut Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_by",
+                    "type": "short_text",
+                    "label": "Allocated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_by",
+                    "type": "short_text",
+                    "label": "Cut By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_on",
+                    "type": "short_text",
+                    "label": "Cut On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "allocation_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "job-payments",
+            "title": "Job Payments",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"job_payments\" in FL-026 · Flooring Measurement & Roll Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Job Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-026-flooring-roll-allocation-app",
+                    "table": "job_payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "amount_cents": "amount_cents",
+                        "payment_method": "payment_method",
+                        "reference": "reference",
+                        "paid_on": "paid_on",
+                        "recorded_by": "recorded_by",
+                        "voided": "voided",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-026 · Flooring Measurement & Roll Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Job Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"job_payments\" in FL-026 · Flooring Measurement & Roll Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_on",
+                    "type": "short_text",
+                    "label": "Paid On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided",
+                    "type": "number",
+                    "label": "Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Job Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:job-payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Job Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:job-payments",
+                                "titleField": "reference",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-026-flooring-roll-allocation-app",
+            "name": "FL-026 · Flooring Measurement & Roll Allocation",
+            "description": "Flooring shop room measurement, seam-direction planning, scaled 2D roll layout diagrams, strict roll-width cut validation, usable remnant shelf tracking, dye-lot consistency alerts, and printable installer cut plans.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-026-flooring-roll-allocation-forms",
+            "name": "FL-026 · Flooring Measurement & Roll Allocation Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-026 · Flooring Measurement & Roll Allocation's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-026-flooring-roll-allocation-app",
+                "linkedSoftnAppId": "@packApp:fl-026-flooring-roll-allocation-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "materials",
+                    "displayName": "Materials",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "jobs",
+                    "displayName": "Jobs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rolls",
+                    "displayName": "Rolls",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cuts",
+                    "displayName": "Cuts",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "remnants",
+                    "displayName": "Remnants",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "job-payments",
+                    "displayName": "Job Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_materials",
+                    "kind": "chart",
+                    "name": "Total Materials",
+                    "spec": {
+                        "formId": "@pack:materials",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_materials",
+                    "kind": "chart",
+                    "name": "Materials by Category",
+                    "spec": {
+                        "formId": "@pack:materials",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_jobs",
+                    "kind": "chart",
+                    "name": "Total Jobs",
+                    "spec": {
+                        "formId": "@pack:jobs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_jobs",
+                    "kind": "chart",
+                    "name": "Jobs by Status",
+                    "spec": {
+                        "formId": "@pack:jobs",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_rolls",
+                    "kind": "chart",
+                    "name": "Total Rolls",
+                    "spec": {
+                        "formId": "@pack:rolls",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Materials",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:materials",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Materials by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:materials",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Jobs by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Rolls",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rolls",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "materials",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "materials",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rolls",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rolls",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cuts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cuts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "remnants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "remnants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "job-payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "job-payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "materials",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "materials",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rolls",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rolls",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cuts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cuts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "remnants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "remnants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "job-payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "job-payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,1876 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-156-personal-styling-wardrobe",
+        "name": "FL-156 · Personal Styling & Wardrobe Planning (SoftN + Reports)",
+        "description": "Personal styling, lookbook canvas, and wardrobe gap planner managing client wardrobes, normalised reusable outfit links where a jacket used in three outfits is counted strictly once in the wardrobe, client favourites, seasonal spending limits, and budget-capped shopping lists. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-156",
+            "FL-156",
+            "image consultant",
+            "closet organiser",
+            "personal styling",
+            "wardrobe planning",
+            "lookbook",
+            "capsule wardrobe",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "clients",
+            "title": "Clients",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-156 · Personal Styling & Wardrobe Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Clients",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-156-personal-styling-wardrobe-app",
+                    "table": "clients",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "client_code": "client_code",
+                        "full_name": "full_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "preferred_colours": "preferred_colours",
+                        "size_profile": "size_profile",
+                        "style_brief": "style_brief",
+                        "consultation_date": "consultation_date",
+                        "photo_consent": "photo_consent",
+                        "status": "status",
+                        "private_body_notes": "private_body_notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "seasonal_palette": "seasonal_palette"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-156 · Personal Styling & Wardrobe Planning application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Clients",
+                    "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-156 · Personal Styling & Wardrobe Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_code",
+                    "type": "short_text",
+                    "label": "Client Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_colours",
+                    "type": "short_text",
+                    "label": "Preferred Colours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_profile",
+                    "type": "short_text",
+                    "label": "Size Profile",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "style_brief",
+                    "type": "short_text",
+                    "label": "Style Brief",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consultation_date",
+                    "type": "date",
+                    "label": "Consultation Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_consent",
+                    "type": "number",
+                    "label": "Photo Consent",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_body_notes",
+                    "type": "long_text",
+                    "label": "Private Body Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seasonal_palette",
+                    "type": "short_text",
+                    "label": "Seasonal Palette",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Clients",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Clients by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Clients",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:clients",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "garments",
+            "title": "Garments",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"garments\" in FL-156 · Personal Styling & Wardrobe Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Garments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-156-personal-styling-wardrobe-app",
+                    "table": "garments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "garment_code": "garment_code",
+                        "client_id": "client_id",
+                        "name": "name",
+                        "category": "category",
+                        "colour": "colour",
+                        "brand": "brand",
+                        "size_label": "size_label",
+                        "season": "season",
+                        "occasion_tags": "occasion_tags",
+                        "garment_photo_url": "garment_photo_url",
+                        "acquired_date": "acquired_date",
+                        "purchase_value_cents": "purchase_value_cents",
+                        "condition_status": "condition_status",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "fabric_care_note": "fabric_care_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-156 · Personal Styling & Wardrobe Planning application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Garments",
+                    "description": "Read-only reporting view bound to SQLite table \"garments\" in FL-156 · Personal Styling & Wardrobe Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_code",
+                    "type": "short_text",
+                    "label": "Garment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour",
+                    "type": "short_text",
+                    "label": "Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "brand",
+                    "type": "short_text",
+                    "label": "Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_label",
+                    "type": "short_text",
+                    "label": "Size Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "season",
+                    "type": "short_text",
+                    "label": "Season",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occasion_tags",
+                    "type": "short_text",
+                    "label": "Occasion Tags",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_photo_url",
+                    "type": "url",
+                    "label": "Garment Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acquired_date",
+                    "type": "date",
+                    "label": "Acquired Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_value_cents",
+                    "type": "number",
+                    "label": "Purchase Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_status",
+                    "type": "short_text",
+                    "label": "Condition Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_care_note",
+                    "type": "short_text",
+                    "label": "Fabric Care Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Garments by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:garments",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "budgets",
+            "title": "Budgets",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"budgets\" in FL-156 · Personal Styling & Wardrobe Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Budgets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-156-personal-styling-wardrobe-app",
+                    "table": "budgets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "budget_code": "budget_code",
+                        "client_id": "client_id",
+                        "season_label": "season_label",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "spending_limit_cents": "spending_limit_cents",
+                        "styling_fee_cents": "styling_fee_cents",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "approved_by_client_date": "approved_by_client_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-156 · Personal Styling & Wardrobe Planning application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Budgets",
+                    "description": "Read-only reporting view bound to SQLite table \"budgets\" in FL-156 · Personal Styling & Wardrobe Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_code",
+                    "type": "short_text",
+                    "label": "Budget Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "season_label",
+                    "type": "short_text",
+                    "label": "Season Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "spending_limit_cents",
+                    "type": "number",
+                    "label": "Spending Limit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "styling_fee_cents",
+                    "type": "number",
+                    "label": "Styling Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_client_date",
+                    "type": "date",
+                    "label": "Approved By Client Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Budgets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:budgets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Budgets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:budgets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Budgets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:budgets",
+                                "titleField": "budget_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "looks",
+            "title": "Looks",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"looks\" in FL-156 · Personal Styling & Wardrobe Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Looks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-156-personal-styling-wardrobe-app",
+                    "table": "looks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "look_code": "look_code",
+                        "client_id": "client_id",
+                        "budget_id": "budget_id",
+                        "title": "title",
+                        "occasion": "occasion",
+                        "season": "season",
+                        "styled_date": "styled_date",
+                        "is_favourite": "is_favourite",
+                        "client_rating_note": "client_rating_note",
+                        "styling_notes": "styling_notes",
+                        "status": "status",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "dress_code_label": "dress_code_label"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-156 · Personal Styling & Wardrobe Planning application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Looks",
+                    "description": "Read-only reporting view bound to SQLite table \"looks\" in FL-156 · Personal Styling & Wardrobe Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "look_code",
+                    "type": "short_text",
+                    "label": "Look Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "budget_id",
+                    "type": "linked_record",
+                    "label": "Budget",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:budgets",
+                        "displayFieldIds": [
+                            "budget_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "occasion",
+                    "type": "short_text",
+                    "label": "Occasion",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "season",
+                    "type": "short_text",
+                    "label": "Season",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "styled_date",
+                    "type": "date",
+                    "label": "Styled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_favourite",
+                    "type": "number",
+                    "label": "Is Favourite",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_rating_note",
+                    "type": "short_text",
+                    "label": "Client Rating Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "styling_notes",
+                    "type": "long_text",
+                    "label": "Styling Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dress_code_label",
+                    "type": "short_text",
+                    "label": "Dress Code Label",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Looks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:looks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Looks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:looks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Looks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:looks",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "look-items",
+            "title": "Look Items",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"look_items\" in FL-156 · Personal Styling & Wardrobe Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Look Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-156-personal-styling-wardrobe-app",
+                    "table": "look_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "look_id": "look_id",
+                        "garment_id": "garment_id",
+                        "client_id": "client_id",
+                        "layer_slot": "layer_slot",
+                        "styling_tip": "styling_tip",
+                        "owner_user_id": "owner_user_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-156 · Personal Styling & Wardrobe Planning application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Look Items",
+                    "description": "Read-only reporting view bound to SQLite table \"look_items\" in FL-156 · Personal Styling & Wardrobe Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "look_id",
+                    "type": "linked_record",
+                    "label": "Look",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:looks",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "layer_slot",
+                    "type": "short_text",
+                    "label": "Layer Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "styling_tip",
+                    "type": "short_text",
+                    "label": "Styling Tip",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Look Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:look-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Look Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:look-items",
+                                "titleField": "layer_slot",
+                                "limit": 10,
+                                "subtitleField": "styling_tip"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requests",
+            "title": "Requests",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-156 · Personal Styling & Wardrobe Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-156-personal-styling-wardrobe-app",
+                    "table": "requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_code": "request_code",
+                        "client_id": "client_id",
+                        "budget_id": "budget_id",
+                        "look_id": "look_id",
+                        "item_name": "item_name",
+                        "category": "category",
+                        "target_colour": "target_colour",
+                        "size_label": "size_label",
+                        "priority": "priority",
+                        "retailer_name": "retailer_name",
+                        "product_url": "product_url",
+                        "requested_date": "requested_date",
+                        "approved_date": "approved_date",
+                        "purchased_date": "purchased_date",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "cancel_reason": "cancel_reason",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "converted_garment_id": "converted_garment_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-156 · Personal Styling & Wardrobe Planning application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-156 · Personal Styling & Wardrobe Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "budget_id",
+                    "type": "linked_record",
+                    "label": "Budget",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:budgets",
+                        "displayFieldIds": [
+                            "budget_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "look_id",
+                    "type": "linked_record",
+                    "label": "Look",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:looks",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_colour",
+                    "type": "short_text",
+                    "label": "Target Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_label",
+                    "type": "short_text",
+                    "label": "Size Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retailer_name",
+                    "type": "short_text",
+                    "label": "Retailer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_url",
+                    "type": "url",
+                    "label": "Product URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchased_date",
+                    "type": "date",
+                    "label": "Purchased Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "converted_garment_id",
+                    "type": "short_text",
+                    "label": "Converted Garment",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requests by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requests",
+                                "titleField": "request_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-156-personal-styling-wardrobe-app",
+            "name": "FL-156 · Personal Styling & Wardrobe Planning",
+            "description": "Personal styling, lookbook canvas, and wardrobe gap planner managing client wardrobes, normalised reusable outfit links where a jacket used in three outfits is counted strictly once in the wardrobe, client favourites, seasonal spending limits, and budget-capped shopping lists.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-156-personal-styling-wardrobe-forms",
+            "name": "FL-156 · Personal Styling & Wardrobe Planning Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-156 · Personal Styling & Wardrobe Planning's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-156-personal-styling-wardrobe-app",
+                "linkedSoftnAppId": "@packApp:fl-156-personal-styling-wardrobe-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "clients",
+                    "displayName": "Clients",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "garments",
+                    "displayName": "Garments",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "budgets",
+                    "displayName": "Budgets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "looks",
+                    "displayName": "Looks",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "look-items",
+                    "displayName": "Look Items",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requests",
+                    "displayName": "Requests",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_clients",
+                    "kind": "chart",
+                    "name": "Total Clients",
+                    "spec": {
+                        "formId": "@pack:clients",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_clients",
+                    "kind": "chart",
+                    "name": "Clients by Status",
+                    "spec": {
+                        "formId": "@pack:clients",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_garments",
+                    "kind": "chart",
+                    "name": "Total Garments",
+                    "spec": {
+                        "formId": "@pack:garments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_garments",
+                    "kind": "chart",
+                    "name": "Garments by Category",
+                    "spec": {
+                        "formId": "@pack:garments",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_budgets",
+                    "kind": "chart",
+                    "name": "Total Budgets",
+                    "spec": {
+                        "formId": "@pack:budgets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_looks",
+                    "kind": "chart",
+                    "name": "Total Looks",
+                    "spec": {
+                        "formId": "@pack:looks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Clients",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Clients by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Garments",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Garments by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Budgets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:budgets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Looks",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:looks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "budgets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "budgets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "looks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "looks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "look-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "look-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "budgets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "budgets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "looks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "looks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "look-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "look-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

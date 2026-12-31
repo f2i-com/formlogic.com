@@ -1,0 +1,41 @@
+{
+  "id": "fl-188-community-hall-bookings",
+  "slug": "fl-188-community-hall-bookings",
+  "catalogueId": "FL-188",
+  "name": "Community Hall Recurring User Administration",
+  "shortName": "Community Hall Recurring User Administration",
+  "description": "Manage regular weekly community hall user groups, term recurring bookings, single-date exceptions, whole-hall closures, replacement proposals, and session credits so a single cancelled Tuesday leaves all other weekly bookings intact.",
+  "icon": "Building2",
+  "category": "Community organisations & membership",
+  "tags": [
+    "community centre",
+    "regular hirers",
+    "community hall",
+    "recurring bookings",
+    "closure calendar",
+    "session credits"
+  ],
+  "version": "1.1.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-188-community-hall-bookings.softn",
+  "softnArchiveSha256": "74c6135426fe5b39c7073e16c28fbe427d7a5d3a8d888fe7b0251df6e857228a",
+  "softnPackAppId": "fl-188-community-hall-bookings-app",
+  "formsPackAppId": "fl-188-community-hall-bookings-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "spaces",
+    "groups",
+    "series",
+    "closures",
+    "sessions",
+    "credits"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,67 @@
+{
+    "id": "fl-373-community-noticeboard-moderation",
+    "slug": "fl-373-community-noticeboard-moderation",
+    "catalogueId": "FL-373",
+    "name": "Community Noticeboard Moderation",
+    "shortName": "Community Noticeboard Moderation",
+    "description": "Collect community notices, assign moderation review by venue, reserve scarce physical noticeboard space by size and date range, queue overflow notices until a placement ends, print expired or withdrawn removal lists, and seal privacy-safe board digests without exposing paid ads or private submitter details.",
+    "icon": "ClipboardCheck",
+    "category": "Community and civic administration",
+    "tags": [
+        "fl-373",
+        "community-noticeboard",
+        "moderation",
+        "venue-boards",
+        "space-allocation",
+        "removal-lists"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-373-community-noticeboard-moderation.softn",
+    "softnArchiveSha256": "3c14f3ace150fed1983aafae045a18e8554779d215a25a1d5f9b212d7fb506dd",
+    "softnPackAppId": "fl-373-community-noticeboard-moderation-app",
+    "formsPackAppId": "fl-373-community-noticeboard-moderation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "notice_boards": 2,
+            "applicants": 4,
+            "notice_sizes": 3,
+            "notices": 8,
+            "board_placements": 7,
+            "moderation_logs": 9,
+            "board_digests": 1
+        }
+    },
+    "tables": [
+        "notice_boards",
+        "applicants",
+        "notice_sizes",
+        "notices",
+        "board_placements",
+        "moderation_logs",
+        "board_digests"
+    ],
+    "writableTables": [
+        "notice_boards"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,2165 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-238-staff-suggestions-trials",
+        "name": "FL-238 · Staff Suggestions & Improvement Trials (SoftN + Reports)",
+        "description": "Operational staff suggestion board with lossless suggestion merging preserving all contributors and original text, improvement themes, baseline-vs-outcome trial comparisons, and adopt/drop decision tracking. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-238",
+            "FL-238",
+            "idea register",
+            "continuous improvement",
+            "staff suggestions",
+            "improvement trials",
+            "baseline comparison",
+            "kaizen",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "themes",
+            "title": "Themes",
+            "icon": "Lightbulb",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"themes\" in FL-238 · Staff Suggestions & Improvement Trials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Themes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-238-staff-suggestions-trials-app",
+                    "table": "themes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "theme_code": "theme_code",
+                        "title": "title",
+                        "area": "area",
+                        "description": "description",
+                        "sponsor_name": "sponsor_name",
+                        "budget_cap_cents": "budget_cap_cents",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "archived_from_status": "archived_from_status",
+                        "status": "status",
+                        "strategic_pillar": "strategic_pillar"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-238 · Staff Suggestions & Improvement Trials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Themes",
+                    "description": "Read-only reporting view bound to SQLite table \"themes\" in FL-238 · Staff Suggestions & Improvement Trials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "theme_code",
+                    "type": "short_text",
+                    "label": "Theme Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "area",
+                    "type": "short_text",
+                    "label": "Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_name",
+                    "type": "short_text",
+                    "label": "Sponsor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_cap_cents",
+                    "type": "number",
+                    "label": "Budget Cap (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "strategic_pillar",
+                    "type": "short_text",
+                    "label": "Strategic Pillar",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Themes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:themes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Themes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:themes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Themes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:themes",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "suggestions",
+            "title": "Suggestions",
+            "icon": "Lightbulb",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"suggestions\" in FL-238 · Staff Suggestions & Improvement Trials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Suggestions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-238-staff-suggestions-trials-app",
+                    "table": "suggestions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "suggestion_code": "suggestion_code",
+                        "theme_id": "theme_id",
+                        "merged_into_id": "merged_into_id",
+                        "contributor_name": "contributor_name",
+                        "contributor_user_id": "contributor_user_id",
+                        "contributor_team": "contributor_team",
+                        "area": "area",
+                        "title": "title",
+                        "problem_statement": "problem_statement",
+                        "proposed_change": "proposed_change",
+                        "reference_url": "reference_url",
+                        "estimated_saving_cents": "estimated_saving_cents",
+                        "reward_cents": "reward_cents",
+                        "reward_status": "reward_status",
+                        "reward_paid_date": "reward_paid_date",
+                        "reward_method": "reward_method",
+                        "reward_ref": "reward_ref",
+                        "is_mandatory": "is_mandatory",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "archived_from_status": "archived_from_status",
+                        "status": "status",
+                        "impact_tag": "impact_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-238 · Staff Suggestions & Improvement Trials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Suggestions",
+                    "description": "Read-only reporting view bound to SQLite table \"suggestions\" in FL-238 · Staff Suggestions & Improvement Trials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suggestion_code",
+                    "type": "short_text",
+                    "label": "Suggestion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "theme_id",
+                    "type": "linked_record",
+                    "label": "Theme",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:themes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "merged_into_id",
+                    "type": "short_text",
+                    "label": "Merged Into",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_name",
+                    "type": "short_text",
+                    "label": "Contributor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_user_id",
+                    "type": "short_text",
+                    "label": "Contributor User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_team",
+                    "type": "short_text",
+                    "label": "Contributor Team",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area",
+                    "type": "short_text",
+                    "label": "Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "problem_statement",
+                    "type": "short_text",
+                    "label": "Problem Statement",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_change",
+                    "type": "short_text",
+                    "label": "Proposed Change",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_saving_cents",
+                    "type": "number",
+                    "label": "Estimated Saving (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reward_cents",
+                    "type": "number",
+                    "label": "Reward (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reward_status",
+                    "type": "short_text",
+                    "label": "Reward Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reward_paid_date",
+                    "type": "date",
+                    "label": "Reward Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reward_method",
+                    "type": "short_text",
+                    "label": "Reward Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reward_ref",
+                    "type": "short_text",
+                    "label": "Reward Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "impact_tag",
+                    "type": "short_text",
+                    "label": "Impact Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Suggestions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suggestions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Suggestions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suggestions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Suggestions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:suggestions",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "suggestion-contributors",
+            "title": "Suggestion Contributors",
+            "icon": "Lightbulb",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"suggestion_contributors\" in FL-238 · Staff Suggestions & Improvement Trials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Suggestion Contributors",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-238-staff-suggestions-trials-app",
+                    "table": "suggestion_contributors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "suggestion_id": "suggestion_id",
+                        "source_suggestion_id": "source_suggestion_id",
+                        "source_suggestion_code": "source_suggestion_code",
+                        "contribution_role": "contribution_role",
+                        "contributor_name": "contributor_name",
+                        "contributor_user_id": "contributor_user_id",
+                        "contributor_team": "contributor_team",
+                        "original_title": "original_title",
+                        "original_problem_statement": "original_problem_statement",
+                        "original_proposed_change": "original_proposed_change",
+                        "submitted_at": "submitted_at",
+                        "merged_at": "merged_at",
+                        "merged_by": "merged_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-238 · Staff Suggestions & Improvement Trials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Suggestion Contributors",
+                    "description": "Read-only reporting view bound to SQLite table \"suggestion_contributors\" in FL-238 · Staff Suggestions & Improvement Trials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suggestion_id",
+                    "type": "linked_record",
+                    "label": "Suggestion",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suggestions",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_suggestion_id",
+                    "type": "short_text",
+                    "label": "Source Suggestion",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_suggestion_code",
+                    "type": "short_text",
+                    "label": "Source Suggestion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contribution_role",
+                    "type": "short_text",
+                    "label": "Contribution Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_name",
+                    "type": "short_text",
+                    "label": "Contributor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_user_id",
+                    "type": "short_text",
+                    "label": "Contributor User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_team",
+                    "type": "short_text",
+                    "label": "Contributor Team",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_title",
+                    "type": "short_text",
+                    "label": "Original Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_problem_statement",
+                    "type": "short_text",
+                    "label": "Original Problem Statement",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_proposed_change",
+                    "type": "short_text",
+                    "label": "Original Proposed Change",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_at",
+                    "type": "short_text",
+                    "label": "Submitted At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "merged_at",
+                    "type": "short_text",
+                    "label": "Merged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "merged_by",
+                    "type": "short_text",
+                    "label": "Merged By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Suggestion Contributors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suggestion-contributors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Suggestion Contributors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:suggestion-contributors",
+                                "titleField": "source_suggestion_code",
+                                "limit": 10,
+                                "subtitleField": "contribution_role"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trials",
+            "title": "Trials",
+            "icon": "Lightbulb",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trials\" in FL-238 · Staff Suggestions & Improvement Trials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trials",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-238-staff-suggestions-trials-app",
+                    "table": "trials",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "trial_code": "trial_code",
+                        "suggestion_id": "suggestion_id",
+                        "theme_id": "theme_id",
+                        "title": "title",
+                        "trial_owner_name": "trial_owner_name",
+                        "trial_owner_user_id": "trial_owner_user_id",
+                        "site_or_team": "site_or_team",
+                        "hypothesis": "hypothesis",
+                        "start_date": "start_date",
+                        "review_date": "review_date",
+                        "budget_cents": "budget_cents",
+                        "actual_cost_cents": "actual_cost_cents",
+                        "projected_annual_saving_cents": "projected_annual_saving_cents",
+                        "budget_status": "budget_status",
+                        "budget_paid_date": "budget_paid_date",
+                        "budget_method": "budget_method",
+                        "budget_ref": "budget_ref",
+                        "protocol_url": "protocol_url",
+                        "is_mandatory": "is_mandatory",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "archived_from_status": "archived_from_status",
+                        "status": "status",
+                        "rollout_scope": "rollout_scope"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-238 · Staff Suggestions & Improvement Trials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trials",
+                    "description": "Read-only reporting view bound to SQLite table \"trials\" in FL-238 · Staff Suggestions & Improvement Trials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trial_code",
+                    "type": "short_text",
+                    "label": "Trial Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suggestion_id",
+                    "type": "linked_record",
+                    "label": "Suggestion",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suggestions",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "theme_id",
+                    "type": "linked_record",
+                    "label": "Theme",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:themes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trial_owner_name",
+                    "type": "short_text",
+                    "label": "Trial Owner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trial_owner_user_id",
+                    "type": "short_text",
+                    "label": "Trial Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_or_team",
+                    "type": "short_text",
+                    "label": "Site Or Team",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hypothesis",
+                    "type": "short_text",
+                    "label": "Hypothesis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_date",
+                    "type": "date",
+                    "label": "Review Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_cents",
+                    "type": "number",
+                    "label": "Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_cost_cents",
+                    "type": "number",
+                    "label": "Actual Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_annual_saving_cents",
+                    "type": "number",
+                    "label": "Projected Annual Saving (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_status",
+                    "type": "short_text",
+                    "label": "Budget Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_paid_date",
+                    "type": "date",
+                    "label": "Budget Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_method",
+                    "type": "short_text",
+                    "label": "Budget Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_ref",
+                    "type": "short_text",
+                    "label": "Budget Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "protocol_url",
+                    "type": "url",
+                    "label": "Protocol URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rollout_scope",
+                    "type": "short_text",
+                    "label": "Rollout Scope",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trials",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trials",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Trials by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trials",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trials",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trials",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "measures",
+            "title": "Measures",
+            "icon": "Lightbulb",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"measures\" in FL-238 · Staff Suggestions & Improvement Trials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Measures",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-238-staff-suggestions-trials-app",
+                    "table": "measures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "measure_code": "measure_code",
+                        "trial_id": "trial_id",
+                        "metric_name": "metric_name",
+                        "unit": "unit",
+                        "direction": "direction",
+                        "baseline_value": "baseline_value",
+                        "target_value": "target_value",
+                        "baseline_captured_date": "baseline_captured_date",
+                        "measurement_method": "measurement_method",
+                        "is_mandatory": "is_mandatory",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "data_source_ref": "data_source_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-238 · Staff Suggestions & Improvement Trials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Measures",
+                    "description": "Read-only reporting view bound to SQLite table \"measures\" in FL-238 · Staff Suggestions & Improvement Trials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measure_code",
+                    "type": "short_text",
+                    "label": "Measure Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trial_id",
+                    "type": "linked_record",
+                    "label": "Trial",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trials",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "metric_name",
+                    "type": "short_text",
+                    "label": "Metric Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "direction",
+                    "type": "short_text",
+                    "label": "Direction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_value",
+                    "type": "short_text",
+                    "label": "Baseline Value",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_value",
+                    "type": "short_text",
+                    "label": "Target Value",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_captured_date",
+                    "type": "date",
+                    "label": "Baseline Captured Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_method",
+                    "type": "short_text",
+                    "label": "Measurement Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "data_source_ref",
+                    "type": "short_text",
+                    "label": "Data Source Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Measures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:measures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Measures by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:measures",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Measures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:measures",
+                                "titleField": "measure_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "results",
+            "title": "Results",
+            "icon": "Lightbulb",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"results\" in FL-238 · Staff Suggestions & Improvement Trials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Results",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-238-staff-suggestions-trials-app",
+                    "table": "results",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "result_code": "result_code",
+                        "trial_id": "trial_id",
+                        "measure_id": "measure_id",
+                        "observed_value": "observed_value",
+                        "delta_text": "delta_text",
+                        "target_met": "target_met",
+                        "sample_size": "sample_size",
+                        "observed_date": "observed_date",
+                        "observation_notes": "observation_notes",
+                        "evidence_url": "evidence_url",
+                        "recorded_by": "recorded_by",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "confidence_level": "confidence_level"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-238 · Staff Suggestions & Improvement Trials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Results",
+                    "description": "Read-only reporting view bound to SQLite table \"results\" in FL-238 · Staff Suggestions & Improvement Trials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "result_code",
+                    "type": "short_text",
+                    "label": "Result Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trial_id",
+                    "type": "linked_record",
+                    "label": "Trial",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trials",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "measure_id",
+                    "type": "linked_record",
+                    "label": "Measure",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:measures",
+                        "displayFieldIds": [
+                            "measure_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "observed_value",
+                    "type": "short_text",
+                    "label": "Observed Value",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_text",
+                    "type": "short_text",
+                    "label": "Delta Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_met",
+                    "type": "number",
+                    "label": "Target Met",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_size",
+                    "type": "number",
+                    "label": "Sample Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_date",
+                    "type": "date",
+                    "label": "Observed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "observation_notes",
+                    "type": "long_text",
+                    "label": "Observation Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_url",
+                    "type": "url",
+                    "label": "Evidence URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confidence_level",
+                    "type": "short_text",
+                    "label": "Confidence Level",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Results",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:results",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Results by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:results",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Results",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:results",
+                                "titleField": "result_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "decisions",
+            "title": "Decisions",
+            "icon": "Lightbulb",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-238 · Staff Suggestions & Improvement Trials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-238-staff-suggestions-trials-app",
+                    "table": "decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "decision_code": "decision_code",
+                        "trial_id": "trial_id",
+                        "suggestion_id": "suggestion_id",
+                        "outcome": "outcome",
+                        "decided_by_name": "decided_by_name",
+                        "decided_date": "decided_date",
+                        "rationale": "rationale",
+                        "next_steps": "next_steps",
+                        "rollout_date": "rollout_date",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "standard_sop_ref": "standard_sop_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-238 · Staff Suggestions & Improvement Trials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-238 · Staff Suggestions & Improvement Trials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trial_id",
+                    "type": "linked_record",
+                    "label": "Trial",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trials",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "suggestion_id",
+                    "type": "linked_record",
+                    "label": "Suggestion",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suggestions",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_name",
+                    "type": "short_text",
+                    "label": "Decided By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_date",
+                    "type": "date",
+                    "label": "Decided Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rationale",
+                    "type": "short_text",
+                    "label": "Rationale",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "next_steps",
+                    "type": "short_text",
+                    "label": "Next Steps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rollout_date",
+                    "type": "date",
+                    "label": "Rollout Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standard_sop_ref",
+                    "type": "short_text",
+                    "label": "Standard Sop Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:decisions",
+                                "titleField": "decision_code",
+                                "limit": 10,
+                                "subtitleField": "outcome"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-238-staff-suggestions-trials-app",
+            "name": "FL-238 · Staff Suggestions & Improvement Trials",
+            "description": "Operational staff suggestion board with lossless suggestion merging preserving all contributors and original text, improvement themes, baseline-vs-outcome trial comparisons, and adopt/drop decision tracking.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-238-staff-suggestions-trials-forms",
+            "name": "FL-238 · Staff Suggestions & Improvement Trials Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-238 · Staff Suggestions & Improvement Trials's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-238-staff-suggestions-trials-app",
+                "linkedSoftnAppId": "@packApp:fl-238-staff-suggestions-trials-app"
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "themes",
+                    "displayName": "Themes",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "suggestions",
+                    "displayName": "Suggestions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "suggestion-contributors",
+                    "displayName": "Suggestion Contributors",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trials",
+                    "displayName": "Trials",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "measures",
+                    "displayName": "Measures",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "results",
+                    "displayName": "Results",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "decisions",
+                    "displayName": "Decisions",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_themes",
+                    "kind": "chart",
+                    "name": "Total Themes",
+                    "spec": {
+                        "formId": "@pack:themes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_themes",
+                    "kind": "chart",
+                    "name": "Themes by Status",
+                    "spec": {
+                        "formId": "@pack:themes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_suggestions",
+                    "kind": "chart",
+                    "name": "Total Suggestions",
+                    "spec": {
+                        "formId": "@pack:suggestions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_suggestions",
+                    "kind": "chart",
+                    "name": "Suggestions by Status",
+                    "spec": {
+                        "formId": "@pack:suggestions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_suggestion_contributors",
+                    "kind": "chart",
+                    "name": "Total Suggestion Contributors",
+                    "spec": {
+                        "formId": "@pack:suggestion-contributors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_trials",
+                    "kind": "chart",
+                    "name": "Total Trials",
+                    "spec": {
+                        "formId": "@pack:trials",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Themes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:themes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Themes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:themes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Suggestions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:suggestions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Suggestions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:suggestions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Suggestion Contributors",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:suggestion-contributors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Trials",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trials",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "themes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "themes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "suggestions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suggestions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "suggestion-contributors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suggestion-contributors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trials",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trials",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "measures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "measures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "results",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "results",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "themes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "themes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "suggestions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suggestions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "suggestion-contributors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suggestion-contributors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trials",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trials",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "measures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "measures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "results",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "results",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

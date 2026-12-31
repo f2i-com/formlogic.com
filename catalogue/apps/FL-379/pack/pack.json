@@ -1,0 +1,68 @@
+{
+    "id": "fl-379-pet-show-ring-calls-class-conflicts",
+    "slug": "fl-379-pet-show-ring-calls-class-conflicts",
+    "catalogueId": "FL-379",
+    "name": "Pet Show Ring Calls & Class Conflicts",
+    "shortName": "Pet Show Ring Calls & Class Conflicts",
+    "description": "Plot ring calls for animals and handlers entered in multiple classes, flag handler and animal overlaps plus walking-gap clashes across rings, apply steward clash holds that prevent accidental scratches, adjust ring schedules and order, and publish immutable revised order sheets with private contact details removed.",
+    "icon": "CalendarClock",
+    "category": "Animal care and equestrian services",
+    "tags": [
+        "fl-379",
+        "pet-show",
+        "dog-show",
+        "ring-calls",
+        "class-conflicts",
+        "steward-board",
+        "handler-clashes"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-379-pet-show-ring-calls-class-conflicts.softn",
+    "softnArchiveSha256": "a55b113c9df73cb912c03befacc5bcd8053cb831aeb1bff7c838e724b3900db2",
+    "softnPackAppId": "fl-379-pet-show-ring-calls-class-conflicts-app",
+    "formsPackAppId": "fl-379-pet-show-ring-calls-class-conflicts-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "shows": 2,
+            "rings": 4,
+            "handlers": 4,
+            "show_classes": 6,
+            "entries": 8,
+            "ring_calls": 8,
+            "order_sheets": 1
+        }
+    },
+    "tables": [
+        "shows",
+        "rings",
+        "handlers",
+        "show_classes",
+        "entries",
+        "ring_calls",
+        "order_sheets"
+    ],
+    "writableTables": [
+        "shows"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

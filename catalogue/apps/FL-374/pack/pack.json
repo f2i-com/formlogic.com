@@ -1,0 +1,67 @@
+{
+    "id": "fl-374-mutual-aid-request-supply-matching",
+    "slug": "fl-374-mutual-aid-request-supply-matching",
+    "catalogueId": "FL-374",
+    "name": "Mutual Aid Request & Supply Matching",
+    "shortName": "Mutual Aid Request & Supply Matching",
+    "description": "Combine community offers of goods and practical help with anonymised household requests, reserve partial quantities, and arrange human-approved collections while protecting personal locations.",
+    "icon": "HeartHandshake",
+    "category": "Community services and volunteer coordination",
+    "tags": [
+        "fl-374",
+        "mutual-aid",
+        "community-relief",
+        "donations",
+        "matching",
+        "partial-allocation",
+        "privacy"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-374-mutual-aid-request-supply-matching.softn",
+    "softnArchiveSha256": "c3f403b6d321becd44a048205eb10470827a2447df1ddd90fd8799feb54f630a",
+    "softnPackAppId": "fl-374-mutual-aid-request-supply-matching-app",
+    "formsPackAppId": "fl-374-mutual-aid-request-supply-matching-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "supply_items": 4,
+            "coordinators": 2,
+            "aid_requests": 4,
+            "supply_offers": 3,
+            "match_holds": 3,
+            "handovers": 1
+        }
+    },
+    "tables": [
+        "supply_items",
+        "coordinators",
+        "aid_requests",
+        "supply_offers",
+        "match_holds",
+        "handovers",
+        "fulfilment_snapshots"
+    ],
+    "writableTables": [
+        "supply_items"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

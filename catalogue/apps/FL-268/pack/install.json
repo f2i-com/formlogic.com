@@ -1,0 +1,1863 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-268-shipping-container-free-days-returns",
+        "name": "Shipping Container Free Days & Returns (SoftN + Forms)",
+        "description": "Track ocean container availability, pickup, unpack, and empty return against separately configured port demurrage and equipment detention clocks with exact Last Free Dates, tiered rate bands, and disputed charge tracking.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-268",
+            "shipping-containers",
+            "demurrage",
+            "detention",
+            "drayage",
+            "free-days"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "calendars",
+            "title": "Calendars",
+            "icon": "Container",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"calendars\" in Shipping Container Free Days & Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Calendars",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-268-shipping-container-free-days-returns-app",
+                    "table": "calendars",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "calendar_code": "calendar_code",
+                        "name": "name",
+                        "port_code": "port_code",
+                        "day_mode": "day_mode",
+                        "exclude_saturdays": "exclude_saturdays",
+                        "exclude_sundays": "exclude_sundays",
+                        "exclude_holidays": "exclude_holidays",
+                        "holidays_json": "holidays_json",
+                        "status": "status",
+                        "notes": "notes",
+                        "timezone": "timezone"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shipping Container Free Days & Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Calendars",
+                    "description": "Read-only reporting view bound to SQLite table \"calendars\" in Shipping Container Free Days & Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_code",
+                    "type": "short_text",
+                    "label": "Calendar Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "port_code",
+                    "type": "short_text",
+                    "label": "Port Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "day_mode",
+                    "type": "short_text",
+                    "label": "Day Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclude_saturdays",
+                    "type": "number",
+                    "label": "Exclude Saturdays",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclude_sundays",
+                    "type": "number",
+                    "label": "Exclude Sundays",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclude_holidays",
+                    "type": "number",
+                    "label": "Exclude Holidays",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "holidays_json",
+                    "type": "long_text",
+                    "label": "Holidays Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timezone",
+                    "type": "short_text",
+                    "label": "Timezone",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Calendars",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:calendars",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Calendars by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:calendars",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Calendars",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:calendars",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rate-bands",
+            "title": "Rate Bands",
+            "icon": "Container",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rate_bands\" in Shipping Container Free Days & Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rate Bands",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-268-shipping-container-free-days-returns-app",
+                    "table": "rate_bands",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "band_code": "band_code",
+                        "clock_type": "clock_type",
+                        "carrier_code": "carrier_code",
+                        "container_size": "container_size",
+                        "day_from": "day_from",
+                        "day_to": "day_to",
+                        "daily_rate_cents": "daily_rate_cents",
+                        "effective_from": "effective_from",
+                        "status": "status",
+                        "notes": "notes",
+                        "tariff_ref": "tariff_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shipping Container Free Days & Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rate Bands",
+                    "description": "Read-only reporting view bound to SQLite table \"rate_bands\" in Shipping Container Free Days & Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "band_code",
+                    "type": "short_text",
+                    "label": "Band Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "clock_type",
+                    "type": "short_text",
+                    "label": "Clock Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_code",
+                    "type": "short_text",
+                    "label": "Carrier Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_size",
+                    "type": "short_text",
+                    "label": "Container Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "day_from",
+                    "type": "number",
+                    "label": "Day From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "day_to",
+                    "type": "number",
+                    "label": "Day To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_rate_cents",
+                    "type": "number",
+                    "label": "Daily Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tariff_ref",
+                    "type": "short_text",
+                    "label": "Tariff Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rate Bands",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rate-bands",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rate Bands by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rate-bands",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rate Bands",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rate-bands",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "containers",
+            "title": "Containers",
+            "icon": "Container",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"containers\" in Shipping Container Free Days & Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Containers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-268-shipping-container-free-days-returns-app",
+                    "table": "containers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "container_number": "container_number",
+                        "bill_of_lading": "bill_of_lading",
+                        "vessel_name": "vessel_name",
+                        "voyage_number": "voyage_number",
+                        "carrier_code": "carrier_code",
+                        "terminal_name": "terminal_name",
+                        "container_size": "container_size",
+                        "importer_ref": "importer_ref",
+                        "drayage_carrier": "drayage_carrier",
+                        "notes": "notes",
+                        "empty_depot_name": "empty_depot_name",
+                        "customs_cleared_date": "customs_cleared_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Containers",
+                    "description": "Synced live to SQLite table \"containers\" in Shipping Container Free Days & Returns. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_number",
+                    "type": "short_text",
+                    "label": "Container Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bill_of_lading",
+                    "type": "short_text",
+                    "label": "Bill Of Lading",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_name",
+                    "type": "short_text",
+                    "label": "Vessel Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voyage_number",
+                    "type": "short_text",
+                    "label": "Voyage Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_code",
+                    "type": "short_text",
+                    "label": "Carrier Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "terminal_name",
+                    "type": "short_text",
+                    "label": "Terminal Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_size",
+                    "type": "short_text",
+                    "label": "Container Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "importer_ref",
+                    "type": "short_text",
+                    "label": "Importer Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drayage_carrier",
+                    "type": "short_text",
+                    "label": "Drayage Carrier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "empty_depot_name",
+                    "type": "short_text",
+                    "label": "Empty Depot Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customs_cleared_date",
+                    "type": "date",
+                    "label": "Customs Cleared Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Containers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:containers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Containers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:containers",
+                                "titleField": "workspace_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "clocks",
+            "title": "Clocks",
+            "icon": "Container",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"clocks\" in Shipping Container Free Days & Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Clocks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-268-shipping-container-free-days-returns-app",
+                    "table": "clocks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "container_id": "container_id",
+                        "clock_type": "clock_type",
+                        "calendar_id": "calendar_id",
+                        "start_trigger": "start_trigger",
+                        "stop_trigger": "stop_trigger",
+                        "free_days": "free_days",
+                        "counting_rule": "counting_rule",
+                        "charge_weekends_after_lfd": "charge_weekends_after_lfd",
+                        "start_date": "start_date",
+                        "last_free_date": "last_free_date",
+                        "stop_date": "stop_date",
+                        "as_of_date": "as_of_date",
+                        "chargeable_days": "chargeable_days",
+                        "estimated_charge_cents": "estimated_charge_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "contract_ref": "contract_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shipping Container Free Days & Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Clocks",
+                    "description": "Read-only reporting view bound to SQLite table \"clocks\" in Shipping Container Free Days & Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:containers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "clock_type",
+                    "type": "short_text",
+                    "label": "Clock Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_id",
+                    "type": "linked_record",
+                    "label": "Calendar",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:calendars",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "start_trigger",
+                    "type": "short_text",
+                    "label": "Start Trigger",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stop_trigger",
+                    "type": "short_text",
+                    "label": "Stop Trigger",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "free_days",
+                    "type": "number",
+                    "label": "Free Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counting_rule",
+                    "type": "short_text",
+                    "label": "Counting Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_weekends_after_lfd",
+                    "type": "number",
+                    "label": "Charge Weekends After Lfd",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_free_date",
+                    "type": "date",
+                    "label": "Last Free Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stop_date",
+                    "type": "date",
+                    "label": "Stop Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "as_of_date",
+                    "type": "date",
+                    "label": "As Of Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chargeable_days",
+                    "type": "number",
+                    "label": "Chargeable Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_charge_cents",
+                    "type": "number",
+                    "label": "Estimated Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_ref",
+                    "type": "short_text",
+                    "label": "Contract Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Clocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clocks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Clocks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clocks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Clocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:clocks",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "movements",
+            "title": "Movements",
+            "icon": "Container",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"movements\" in Shipping Container Free Days & Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Movements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-268-shipping-container-free-days-returns-app",
+                    "table": "movements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "container_id": "container_id",
+                        "movement_ref": "movement_ref",
+                        "movement_type": "movement_type",
+                        "event_date": "event_date",
+                        "event_time": "event_time",
+                        "location_name": "location_name",
+                        "drayage_ref": "drayage_ref",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref",
+                        "gate_pin_ref": "gate_pin_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shipping Container Free Days & Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Movements",
+                    "description": "Read-only reporting view bound to SQLite table \"movements\" in Shipping Container Free Days & Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:containers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "movement_ref",
+                    "type": "short_text",
+                    "label": "Movement Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "movement_type",
+                    "type": "short_text",
+                    "label": "Movement Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_time",
+                    "type": "time",
+                    "label": "Event Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_name",
+                    "type": "short_text",
+                    "label": "Location Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drayage_ref",
+                    "type": "short_text",
+                    "label": "Drayage Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_pin_ref",
+                    "type": "short_text",
+                    "label": "Gate Pin Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Movements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:movements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "charges",
+            "title": "Charges",
+            "icon": "Container",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in Shipping Container Free Days & Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-268-shipping-container-free-days-returns-app",
+                    "table": "charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "container_id": "container_id",
+                        "clock_id": "clock_id",
+                        "charge_ref": "charge_ref",
+                        "clock_type": "clock_type",
+                        "assessment_date": "assessment_date",
+                        "chargeable_days": "chargeable_days",
+                        "calculated_cents": "calculated_cents",
+                        "billed_cents": "billed_cents",
+                        "disputed_cents": "disputed_cents",
+                        "agreed_cents": "agreed_cents",
+                        "rate_snapshot_json": "rate_snapshot_json",
+                        "carrier_invoice_ref": "carrier_invoice_ref",
+                        "status": "status",
+                        "dispute_reason": "dispute_reason",
+                        "disputed_by": "disputed_by",
+                        "disputed_at": "disputed_at",
+                        "resolution_note": "resolution_note",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "credit_note_ref": "credit_note_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shipping Container Free Days & Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"charges\" in Shipping Container Free Days & Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:containers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "clock_id",
+                    "type": "linked_record",
+                    "label": "Clock",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clocks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "charge_ref",
+                    "type": "short_text",
+                    "label": "Charge Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "clock_type",
+                    "type": "short_text",
+                    "label": "Clock Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assessment_date",
+                    "type": "date",
+                    "label": "Assessment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chargeable_days",
+                    "type": "number",
+                    "label": "Chargeable Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_cents",
+                    "type": "number",
+                    "label": "Calculated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_cents",
+                    "type": "number",
+                    "label": "Billed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_cents",
+                    "type": "number",
+                    "label": "Disputed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_cents",
+                    "type": "number",
+                    "label": "Agreed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_snapshot_json",
+                    "type": "long_text",
+                    "label": "Rate Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_invoice_ref",
+                    "type": "short_text",
+                    "label": "Carrier Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_reason",
+                    "type": "long_text",
+                    "label": "Dispute Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_by",
+                    "type": "short_text",
+                    "label": "Disputed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_at",
+                    "type": "short_text",
+                    "label": "Disputed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_note_ref",
+                    "type": "short_text",
+                    "label": "Credit Note Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Charges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:charges",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-268-shipping-container-free-days-returns-app",
+            "name": "Shipping Container Free Days & Returns",
+            "description": "Track ocean container availability, pickup, unpack, and empty return against separately configured port demurrage and equipment detention clocks with exact Last Free Dates, tiered rate bands, and disputed charge tracking.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-268-shipping-container-free-days-returns-forms",
+            "name": "Shipping Container Free Days & Returns Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Shipping Container Free Days & Returns's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-268-shipping-container-free-days-returns-app",
+                "linkedSoftnAppId": "@packApp:fl-268-shipping-container-free-days-returns-app"
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "calendars",
+                    "displayName": "Calendars",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rate-bands",
+                    "displayName": "Rate Bands",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "containers",
+                    "displayName": "Containers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "clocks",
+                    "displayName": "Clocks",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "movements",
+                    "displayName": "Movements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "charges",
+                    "displayName": "Charges",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_calendars",
+                    "kind": "chart",
+                    "name": "Total Calendars",
+                    "spec": {
+                        "formId": "@pack:calendars",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_calendars",
+                    "kind": "chart",
+                    "name": "Calendars by Status",
+                    "spec": {
+                        "formId": "@pack:calendars",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rate_bands",
+                    "kind": "chart",
+                    "name": "Total Rate Bands",
+                    "spec": {
+                        "formId": "@pack:rate-bands",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_rate_bands",
+                    "kind": "chart",
+                    "name": "Rate Bands by Status",
+                    "spec": {
+                        "formId": "@pack:rate-bands",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_containers",
+                    "kind": "chart",
+                    "name": "Total Containers",
+                    "spec": {
+                        "formId": "@pack:containers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_clocks",
+                    "kind": "chart",
+                    "name": "Total Clocks",
+                    "spec": {
+                        "formId": "@pack:clocks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Calendars",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:calendars",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Calendars by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:calendars",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Rate Bands",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rate-bands",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Rate Bands by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:rate-bands",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Containers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:containers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Clocks",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:clocks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "calendars",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "calendars",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rate-bands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rate-bands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "clocks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clocks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "calendars",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "calendars",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rate-bands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rate-bands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clocks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clocks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

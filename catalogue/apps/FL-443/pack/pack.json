@@ -1,0 +1,67 @@
+{
+    "id": "fl-443-caption-timing-reading-speed-review",
+    "slug": "fl-443-caption-timing-reading-speed-review",
+    "catalogueId": "FL-443",
+    "name": "Caption Timing & Reading Speed Review",
+    "shortName": "Caption Timing & Reading Speed Review",
+    "description": "Import supplied SRT, WebVTT, or CSV subtitle files, flag overlapping cues and excessive reading speed under editor-set CPS limits with exact integer millisecond arithmetic, preserve original cue IDs across revisions, preview corrected timing on a local timeline, and seal delivery sign-offs.",
+    "icon": "Subtitles",
+    "category": "Voice, language and broadcast",
+    "tags": [
+        "fl-443",
+        "captions",
+        "subtitles",
+        "reading-speed",
+        "cps",
+        "timecode",
+        "broadcast-qc",
+        "srt-vtt"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-443-caption-timing-reading-speed-review.softn",
+    "softnArchiveSha256": "4e81120cea6deaf1ad67e363bff1bcca9da27fa46f141a468b9aae12b770165a",
+    "softnPackAppId": "fl-443-caption-timing-reading-speed-review-app",
+    "formsPackAppId": "fl-443-caption-timing-reading-speed-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "review_projects": 2,
+            "subtitle_tracks": 3,
+            "caption_cues": 9,
+            "qc_findings": 4,
+            "cue_revisions": 10,
+            "review_signoffs": 2
+        }
+    },
+    "tables": [
+        "review_projects",
+        "subtitle_tracks",
+        "caption_cues",
+        "qc_findings",
+        "cue_revisions",
+        "review_signoffs"
+    ],
+    "writableTables": [
+        "review_projects"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,66 @@
+{
+    "id": "fl-442-pronunciation-dictionary-for-business-voice-apps",
+    "slug": "fl-442-pronunciation-dictionary-for-business-voice-apps",
+    "catalogueId": "FL-442",
+    "name": "Pronunciation Dictionary",
+    "shortName": "Pronunciation Dictionary",
+    "description": "Store preferred pronunciations for product names, towns and abbreviations by language and voice, compare example sentences with manual ratings, and export reviewed dictionaries for supported speech adapters.",
+    "icon": "Volume2",
+    "category": "Media, Audio & Publishing",
+    "tags": [
+        "fl-442",
+        "pronunciation",
+        "voice-apps",
+        "lexicon",
+        "ipa",
+        "localisation",
+        "narration"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-442-pronunciation-dictionary-for-business-voice-apps.softn",
+    "softnArchiveSha256": "af0da085367e4742dc47415d251f0ea20b37ff03cec0f635ea35f33b9132a29b",
+    "softnPackAppId": "fl-442-pronunciation-dictionary-for-business-voice-apps-app",
+    "formsPackAppId": "fl-442-pronunciation-dictionary-for-business-voice-apps-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "lexicon_terms": 3,
+            "speech_locales": 2,
+            "voice_profiles": 2,
+            "pronunciation_readings": 4,
+            "example_sentences": 4,
+            "lexicon_approvals": 3
+        }
+    },
+    "tables": [
+        "lexicon_terms",
+        "speech_locales",
+        "voice_profiles",
+        "pronunciation_readings",
+        "example_sentences",
+        "lexicon_approvals"
+    ],
+    "writableTables": [
+        "lexicon_terms"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

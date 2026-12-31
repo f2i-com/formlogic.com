@@ -1,0 +1,40 @@
+{
+  "id": "fl-011-pool-service-rounds",
+  "slug": "fl-011-pool-service-rounds",
+  "catalogueId": "FL-011",
+  "name": "Pool Service Rounds & Customer Reports",
+  "shortName": "Pool Service Rounds & Customer Reports",
+  "description": "Pool cleaning and water test log management with suburb-grouped weekly run sheets, mobile stop cards, water chemistry readings, actual chemical dosing and charges, before-and-after photo evidence, skip-with-reason follow-up tracking (zero product charges on skipped stops), printable customer visit reports, separate equipment quote requests, and CSV exports.",
+  "icon": "Waves",
+  "category": "Trades & home services",
+  "tags": [
+    "pool cleaning",
+    "water test log"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-011-pool-service-rounds.softn",
+  "softnArchiveSha256": "f685f5dc23a17e3e9dcf910e4301c9c390be27236507ec5971c560ecd2c0be5f",
+  "softnPackAppId": "fl-011-pool-service-rounds-app",
+  "formsPackAppId": "fl-011-pool-service-rounds-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "pools",
+    "rounds",
+    "supplies",
+    "visits",
+    "readings",
+    "visit_supplies",
+    "charges",
+    "payments",
+    "equipment_quotes"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

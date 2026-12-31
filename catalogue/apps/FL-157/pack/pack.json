@@ -1,0 +1,37 @@
+{
+  "id": "fl-157-spa-packages-vouchers",
+  "slug": "fl-157-spa-packages-vouchers",
+  "catalogueId": "FL-157",
+  "name": "Spa Treatment Packages & Gift Vouchers",
+  "shortName": "Spa Treatment Packages & Gift Vouchers",
+  "description": "Sell spa treatment packages with service entitlements or stored monetary value, verify gift vouchers at reception, reserve treatments, redeem only the used portion without double-deducting an appointment, and track remaining visits, corrections, and recipient transfers.",
+  "icon": "Gift",
+  "category": "Beauty, fashion & personal care",
+  "tags": [
+    "day spa",
+    "gift cards"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-157-spa-packages-vouchers.softn",
+  "softnArchiveSha256": "9b264ada84728d811e5dcd5889d02eee6605bd35d17ef48c0359ac3992e8bd6e",
+  "softnPackAppId": "fl-157-spa-packages-vouchers-app",
+  "formsPackAppId": "fl-157-spa-packages-vouchers-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "packages",
+    "vouchers",
+    "entitlements",
+    "bookings",
+    "redemptions",
+    "transfers"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

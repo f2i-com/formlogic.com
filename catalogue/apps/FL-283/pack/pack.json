@@ -1,0 +1,67 @@
+{
+    "id": "fl-283-piano-tuning-instrument-service-rounds",
+    "slug": "fl-283-piano-tuning-instrument-service-rounds",
+    "catalogueId": "FL-283",
+    "name": "Piano Tuning & Instrument Service Rounds",
+    "shortName": "Piano Tuning & Instrument Service Rounds",
+    "description": "Give every piano and keyboard instrument a serial-bound service history that survives campus and venue moves. Group tuning visits by site, record per-serial pitch and condition findings, and forecast the next tuning window with reminders.",
+    "icon": "Music",
+    "category": "Independent businesses",
+    "tags": [
+        "fl-283",
+        "piano-tuning",
+        "instrument-service",
+        "service-rounds",
+        "school-music",
+        "tuning-forecast"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-283-piano-tuning-instrument-service-rounds.softn",
+    "softnArchiveSha256": "6881f5fc81aad12a121a4a996e14933280d02b7463bc72f23ae25b7873e42b7f",
+    "softnPackAppId": "fl-283-piano-tuning-instrument-service-rounds-app",
+    "formsPackAppId": "fl-283-piano-tuning-instrument-service-rounds-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "sites": 3,
+            "instruments": 6,
+            "site_history": 7,
+            "intervals": 6,
+            "visits": 3,
+            "services": 6,
+            "reminders": 6
+        }
+    },
+    "tables": [
+        "sites",
+        "instruments",
+        "site_history",
+        "intervals",
+        "visits",
+        "services",
+        "reminders"
+    ],
+    "writableTables": [
+        "sites"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

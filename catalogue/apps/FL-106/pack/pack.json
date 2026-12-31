@@ -1,0 +1,41 @@
+{
+  "id": "fl-106-cut-flower-farm-orders",
+  "slug": "fl-106-cut-flower-farm-orders",
+  "catalogueId": "FL-106",
+  "name": "Cut Flower Farm Harvest & Florist Orders",
+  "shortName": "Cut Flower Farm Harvest & Florist Orders",
+  "description": "Flower growers forecast stems by bed, variety and cutting week. Florists reserve bunches against expected availability. Pickers record marketable stems, and the packing desk allocates shortages explicitly before issuing customer order sheets.",
+  "icon": "Flower2",
+  "category": "Agriculture & horticulture",
+  "tags": [
+    "flower grower",
+    "stem sales",
+    "cut flower farm",
+    "florist orders"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-106-cut-flower-farm-orders.softn",
+  "softnArchiveSha256": "523f4765efc0046c7ee6fb4454c5902397762c7d2b25de95dca05a26f5aa65da",
+  "softnPackAppId": "fl-106-cut-flower-farm-orders-app",
+  "formsPackAppId": "fl-106-cut-flower-farm-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "beds",
+    "varieties",
+    "florists",
+    "forecasts",
+    "harvests",
+    "orders",
+    "allocations",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "fl-215-computer-deployment-handover",
+  "slug": "fl-215-computer-deployment-handover",
+  "catalogueId": "FL-215",
+  "name": "Computer Deployment & Employee Handover",
+  "shortName": "Computer Deployment & Employee Handover",
+  "description": "IT workstation rollout and employee handover console featuring deployment pipeline stages, mandatory pre-issue preparation checklists, atomic replacement handovers that keep prior devices explicitly outstanding until returned, bundled accessory tracking, employee self-service receipt acknowledgement portal, manual damaged/missing equipment charges, and pure-PHP formula-safe CSV exports.",
+  "icon": "Laptop",
+  "category": "IT & digital services",
+  "tags": [
+    "device rollout",
+    "workstation provisioning",
+    "computer deployment",
+    "employee handover",
+    "it assets"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-215-computer-deployment-handover.softn",
+  "softnArchiveSha256": "58ecb42c8cb196c2a375f5b957bc557f175ebb2f587768e086ba667f9be510bd",
+  "softnPackAppId": "fl-215-computer-deployment-handover-app",
+  "formsPackAppId": "fl-215-computer-deployment-handover-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "batches",
+    "workers",
+    "devices",
+    "checks",
+    "handovers",
+    "accessories",
+    "return_charges"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

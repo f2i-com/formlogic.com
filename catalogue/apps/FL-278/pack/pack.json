@@ -1,0 +1,65 @@
+{
+    "id": "fl-278-powder-coating-batch-colour-scheduling",
+    "slug": "fl-278-powder-coating-batch-colour-scheduling",
+    "catalogueId": "FL-278",
+    "name": "Powder Coating Batch & Colour Scheduling",
+    "shortName": "Powder Coating Batch & Colour Scheduling",
+    "description": "Group customer parts by powder colour finish, minimise colour changes on a shift board, track rack allocations and pass/rework unpacking outcomes, and issue strictly isolated per-customer release sheets.",
+    "icon": "Layers",
+    "category": "Manufacturing and workshops",
+    "tags": [
+        "fl-278",
+        "powder-coating",
+        "batch-scheduling",
+        "colour-changeover",
+        "racks",
+        "release-sheets"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-278-powder-coating-batch-colour-scheduling.softn",
+    "softnArchiveSha256": "f60c9c0e4f1a6a949c53620db5504e35354d3667f5a0357724e92254e7a7be49",
+    "softnPackAppId": "fl-278-powder-coating-batch-colour-scheduling-app",
+    "formsPackAppId": "fl-278-powder-coating-batch-colour-scheduling-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "orders": 4,
+            "parts": 6,
+            "colours": 4,
+            "racks": 4,
+            "batches": 3,
+            "outcomes": 6
+        }
+    },
+    "tables": [
+        "orders",
+        "colours",
+        "parts",
+        "racks",
+        "batches",
+        "outcomes"
+    ],
+    "writableTables": [
+        "orders"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

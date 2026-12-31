@@ -1,0 +1,64 @@
+{
+    "id": "fl-290-theatre-wardrobe-quick-changes",
+    "slug": "fl-290-theatre-wardrobe-quick-changes",
+    "catalogueId": "FL-290",
+    "name": "Theatre Wardrobe & Quick Changes",
+    "shortName": "Theatre Wardrobe & Quick Changes",
+    "description": "Lay costume quick changes against scene times by performer, plot dresser availability, resolve overlapping backstage schedules, and track which garment pieces must be moved before the next entrance.",
+    "icon": "Scissors",
+    "category": "Creative work and venues",
+    "tags": [
+        "fl-290",
+        "theatre-wardrobe",
+        "quick-changes",
+        "backstage-plot",
+        "stage-management"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-290-theatre-wardrobe-quick-changes.softn",
+    "softnArchiveSha256": "f6500a662c2658f89936787e0589c6498e620a049200c1baba24066f62b96d84",
+    "softnPackAppId": "fl-290-theatre-wardrobe-quick-changes-app",
+    "formsPackAppId": "fl-290-theatre-wardrobe-quick-changes-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "shows": 2,
+            "scenes": 6,
+            "performers": 4,
+            "garments": 5,
+            "dressers": 3,
+            "changes": 5
+        }
+    },
+    "tables": [
+        "shows",
+        "scenes",
+        "performers",
+        "garments",
+        "dressers",
+        "changes"
+    ],
+    "writableTables": [
+        "shows"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

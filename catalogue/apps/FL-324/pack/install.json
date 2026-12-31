@@ -1,0 +1,1943 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-324-customer-special-order-substitution-offers",
+        "name": "Customer Special Order Substitution Offers (SoftN + Forms)",
+        "description": "Match supplier shortfalls and discontinued lines to affected customer special orders. Compare approved substitutes by size, delivery date, and integer-cent price difference, capture per-customer consent, and atomically reserve scarce replacement units.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-324",
+            "independent-retail",
+            "special-orders",
+            "substitution-offers",
+            "supplier-shortfalls",
+            "customer-consent",
+            "replacement-reservations"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "shortfalls",
+            "title": "Shortfalls",
+            "icon": "Repeat",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"shortfalls\" in Customer Special Order Substitution Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shortfalls",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-324-customer-special-order-substitution-offers-app",
+                    "table": "shortfalls",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "shortfall_code": "shortfall_code",
+                        "supplier_name": "supplier_name",
+                        "supplier_ref": "supplier_ref",
+                        "original_sku": "original_sku",
+                        "original_title": "original_title",
+                        "original_size": "original_size",
+                        "shortfall_reason": "shortfall_reason",
+                        "short_units": "short_units",
+                        "original_unit_price_cents": "original_unit_price_cents",
+                        "original_delivery_date": "original_delivery_date",
+                        "supplier_notice_url": "supplier_notice_url",
+                        "notes": "notes",
+                        "supplier_notice_ref": "supplier_notice_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shortfalls",
+                    "description": "Synced live to SQLite table \"shortfalls\" in Customer Special Order Substitution Offers. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_code",
+                    "type": "short_text",
+                    "label": "Shortfall Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_ref",
+                    "type": "short_text",
+                    "label": "Supplier Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_sku",
+                    "type": "short_text",
+                    "label": "Original SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_title",
+                    "type": "short_text",
+                    "label": "Original Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_size",
+                    "type": "short_text",
+                    "label": "Original Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_reason",
+                    "type": "long_text",
+                    "label": "Shortfall Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "short_units",
+                    "type": "number",
+                    "label": "Short Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_unit_price_cents",
+                    "type": "number",
+                    "label": "Original Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_delivery_date",
+                    "type": "date",
+                    "label": "Original Delivery Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_notice_url",
+                    "type": "url",
+                    "label": "Supplier Notice URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_notice_ref",
+                    "type": "short_text",
+                    "label": "Supplier Notice Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shortfalls",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shortfalls",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shortfalls",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shortfalls",
+                                "titleField": "supplier_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "original-lines",
+            "title": "Original Lines",
+            "icon": "Repeat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"original_lines\" in Customer Special Order Substitution Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Original Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-324-customer-special-order-substitution-offers-app",
+                    "table": "original_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "line_code": "line_code",
+                        "shortfall_id": "shortfall_id",
+                        "order_ref": "order_ref",
+                        "customer_name": "customer_name",
+                        "customer_email": "customer_email",
+                        "customer_phone": "customer_phone",
+                        "customer_user_id": "customer_user_id",
+                        "original_sku": "original_sku",
+                        "original_title": "original_title",
+                        "original_size": "original_size",
+                        "quantity_ordered": "quantity_ordered",
+                        "original_unit_price_cents": "original_unit_price_cents",
+                        "original_line_total_cents": "original_line_total_cents",
+                        "original_delivery_date": "original_delivery_date",
+                        "status": "status",
+                        "accepted_alternative_id": "accepted_alternative_id",
+                        "accepted_offer_id": "accepted_offer_id",
+                        "accepted_price_diff_cents": "accepted_price_diff_cents",
+                        "consent_recorded_at": "consent_recorded_at",
+                        "notes": "notes",
+                        "loyalty_ref": "loyalty_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Special Order Substitution Offers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Original Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"original_lines\" in Customer Special Order Substitution Offers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_id",
+                    "type": "linked_record",
+                    "label": "Shortfall",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shortfalls",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_ref",
+                    "type": "short_text",
+                    "label": "Order Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_phone",
+                    "type": "phone",
+                    "label": "Customer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_user_id",
+                    "type": "short_text",
+                    "label": "Customer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_sku",
+                    "type": "short_text",
+                    "label": "Original SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_title",
+                    "type": "short_text",
+                    "label": "Original Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_size",
+                    "type": "short_text",
+                    "label": "Original Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_ordered",
+                    "type": "number",
+                    "label": "Quantity Ordered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_unit_price_cents",
+                    "type": "number",
+                    "label": "Original Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_line_total_cents",
+                    "type": "number",
+                    "label": "Original Line Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_delivery_date",
+                    "type": "date",
+                    "label": "Original Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_alternative_id",
+                    "type": "number",
+                    "label": "Accepted Alternative",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_offer_id",
+                    "type": "number",
+                    "label": "Accepted Offer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_price_diff_cents",
+                    "type": "number",
+                    "label": "Accepted Price Diff (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_recorded_at",
+                    "type": "short_text",
+                    "label": "Consent Recorded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loyalty_ref",
+                    "type": "short_text",
+                    "label": "Loyalty Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Original Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:original-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Original Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:original-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Original Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:original-lines",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "alternatives",
+            "title": "Alternatives",
+            "icon": "Repeat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"alternatives\" in Customer Special Order Substitution Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Alternatives",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-324-customer-special-order-substitution-offers-app",
+                    "table": "alternatives",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "alternative_code": "alternative_code",
+                        "shortfall_id": "shortfall_id",
+                        "substitute_sku": "substitute_sku",
+                        "substitute_title": "substitute_title",
+                        "substitute_size": "substitute_size",
+                        "size_comparison": "size_comparison",
+                        "unit_price_cents": "unit_price_cents",
+                        "unit_price_diff_cents": "unit_price_diff_cents",
+                        "estimated_delivery_date": "estimated_delivery_date",
+                        "delivery_delta_days": "delivery_delta_days",
+                        "available_units": "available_units",
+                        "reserved_units": "reserved_units",
+                        "remaining_units": "remaining_units",
+                        "approval_status": "approval_status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "notes": "notes",
+                        "supplier_eta_ref": "supplier_eta_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Customer Special Order Substitution Offers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Alternatives",
+                    "description": "Read-only reporting view bound to SQLite table \"alternatives\" in Customer Special Order Substitution Offers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "alternative_code",
+                    "type": "short_text",
+                    "label": "Alternative Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_id",
+                    "type": "linked_record",
+                    "label": "Shortfall",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shortfalls",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "substitute_sku",
+                    "type": "short_text",
+                    "label": "Substitute SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "substitute_title",
+                    "type": "short_text",
+                    "label": "Substitute Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "substitute_size",
+                    "type": "short_text",
+                    "label": "Substitute Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_comparison",
+                    "type": "short_text",
+                    "label": "Size Comparison",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_diff_cents",
+                    "type": "number",
+                    "label": "Unit Price Diff (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_delivery_date",
+                    "type": "date",
+                    "label": "Estimated Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_delta_days",
+                    "type": "number",
+                    "label": "Delivery Delta Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_units",
+                    "type": "number",
+                    "label": "Available Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_units",
+                    "type": "number",
+                    "label": "Reserved Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_units",
+                    "type": "number",
+                    "label": "Remaining Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_status",
+                    "type": "short_text",
+                    "label": "Approval Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_eta_ref",
+                    "type": "short_text",
+                    "label": "Supplier Eta Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Alternatives",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:alternatives",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Alternatives",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:alternatives",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "alternative_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "offers",
+            "title": "Offers",
+            "icon": "Repeat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in Customer Special Order Substitution Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Offers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-324-customer-special-order-substitution-offers-app",
+                    "table": "offers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "offer_code": "offer_code",
+                        "shortfall_id": "shortfall_id",
+                        "original_line_id": "original_line_id",
+                        "alternative_id": "alternative_id",
+                        "supersedes_offer_id": "supersedes_offer_id",
+                        "revision_no": "revision_no",
+                        "quantity_offered": "quantity_offered",
+                        "unit_price_diff_cents": "unit_price_diff_cents",
+                        "line_price_diff_cents": "line_price_diff_cents",
+                        "delivery_delta_days": "delivery_delta_days",
+                        "offer_date": "offer_date",
+                        "expires_on": "expires_on",
+                        "sent_at": "sent_at",
+                        "status": "status",
+                        "status_reason": "status_reason",
+                        "customer_message": "customer_message",
+                        "dispatch_channel": "dispatch_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Special Order Substitution Offers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Offers",
+                    "description": "Read-only reporting view bound to SQLite table \"offers\" in Customer Special Order Substitution Offers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_code",
+                    "type": "short_text",
+                    "label": "Offer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_id",
+                    "type": "linked_record",
+                    "label": "Shortfall",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shortfalls",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_line_id",
+                    "type": "linked_record",
+                    "label": "Original Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:original-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "alternative_id",
+                    "type": "linked_record",
+                    "label": "Alternative",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:alternatives",
+                        "displayFieldIds": [
+                            "business_code",
+                            "alternative_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "supersedes_offer_id",
+                    "type": "number",
+                    "label": "Supersedes Offer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_offered",
+                    "type": "number",
+                    "label": "Quantity Offered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_diff_cents",
+                    "type": "number",
+                    "label": "Unit Price Diff (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_price_diff_cents",
+                    "type": "number",
+                    "label": "Line Price Diff (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_delta_days",
+                    "type": "number",
+                    "label": "Delivery Delta Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_date",
+                    "type": "date",
+                    "label": "Offer Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_on",
+                    "type": "short_text",
+                    "label": "Expires On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_at",
+                    "type": "short_text",
+                    "label": "Sent At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status_reason",
+                    "type": "long_text",
+                    "label": "Status Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_message",
+                    "type": "short_text",
+                    "label": "Customer Message",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_channel",
+                    "type": "short_text",
+                    "label": "Dispatch Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Offers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:offers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "responses",
+            "title": "Responses",
+            "icon": "Repeat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"responses\" in Customer Special Order Substitution Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Responses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-324-customer-special-order-substitution-offers-app",
+                    "table": "responses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "response_code": "response_code",
+                        "shortfall_id": "shortfall_id",
+                        "original_line_id": "original_line_id",
+                        "offer_id": "offer_id",
+                        "alternative_id": "alternative_id",
+                        "decision": "decision",
+                        "consent_confirmed": "consent_confirmed",
+                        "price_diff_acknowledged_cents": "price_diff_acknowledged_cents",
+                        "consent_channel": "consent_channel",
+                        "responded_by_name": "responded_by_name",
+                        "response_note": "response_note",
+                        "responded_at": "responded_at",
+                        "consent_ref": "consent_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Customer Special Order Substitution Offers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Responses",
+                    "description": "Read-only reporting view bound to SQLite table \"responses\" in Customer Special Order Substitution Offers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_code",
+                    "type": "short_text",
+                    "label": "Response Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_id",
+                    "type": "linked_record",
+                    "label": "Shortfall",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shortfalls",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_line_id",
+                    "type": "linked_record",
+                    "label": "Original Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:original-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "offer_id",
+                    "type": "linked_record",
+                    "label": "Offer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:offers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "alternative_id",
+                    "type": "linked_record",
+                    "label": "Alternative",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:alternatives",
+                        "displayFieldIds": [
+                            "business_code",
+                            "alternative_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_confirmed",
+                    "type": "number",
+                    "label": "Consent Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_diff_acknowledged_cents",
+                    "type": "number",
+                    "label": "Price Diff Acknowledged (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_channel",
+                    "type": "short_text",
+                    "label": "Consent Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responded_by_name",
+                    "type": "short_text",
+                    "label": "Responded By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_note",
+                    "type": "short_text",
+                    "label": "Response Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responded_at",
+                    "type": "short_text",
+                    "label": "Responded At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_ref",
+                    "type": "short_text",
+                    "label": "Consent Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Responses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:responses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Responses by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:responses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Responses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:responses",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "response_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reservations",
+            "title": "Reservations",
+            "icon": "Repeat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in Customer Special Order Substitution Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-324-customer-special-order-substitution-offers-app",
+                    "table": "reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reservation_code": "reservation_code",
+                        "shortfall_id": "shortfall_id",
+                        "original_line_id": "original_line_id",
+                        "alternative_id": "alternative_id",
+                        "offer_id": "offer_id",
+                        "response_id": "response_id",
+                        "units_reserved": "units_reserved",
+                        "agreed_unit_price_cents": "agreed_unit_price_cents",
+                        "agreed_price_diff_cents": "agreed_price_diff_cents",
+                        "status": "status",
+                        "release_reason": "release_reason",
+                        "reserved_at": "reserved_at",
+                        "fulfilled_at": "fulfilled_at",
+                        "released_at": "released_at",
+                        "notes": "notes",
+                        "shelf_bin_ref": "shelf_bin_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Special Order Substitution Offers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in Customer Special Order Substitution Offers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_code",
+                    "type": "short_text",
+                    "label": "Reservation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_id",
+                    "type": "linked_record",
+                    "label": "Shortfall",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shortfalls",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_line_id",
+                    "type": "linked_record",
+                    "label": "Original Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:original-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "alternative_id",
+                    "type": "linked_record",
+                    "label": "Alternative",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:alternatives",
+                        "displayFieldIds": [
+                            "business_code",
+                            "alternative_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "offer_id",
+                    "type": "linked_record",
+                    "label": "Offer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:offers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "response_id",
+                    "type": "linked_record",
+                    "label": "Response",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:responses",
+                        "displayFieldIds": [
+                            "business_code",
+                            "response_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "units_reserved",
+                    "type": "number",
+                    "label": "Units Reserved",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_unit_price_cents",
+                    "type": "number",
+                    "label": "Agreed Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_price_diff_cents",
+                    "type": "number",
+                    "label": "Agreed Price Diff (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_reason",
+                    "type": "long_text",
+                    "label": "Release Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_at",
+                    "type": "short_text",
+                    "label": "Reserved At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fulfilled_at",
+                    "type": "short_text",
+                    "label": "Fulfilled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_bin_ref",
+                    "type": "short_text",
+                    "label": "Shelf Bin Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reservations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reservations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-324-customer-special-order-substitution-offers-app",
+            "name": "Customer Special Order Substitution Offers",
+            "description": "Match supplier shortfalls and discontinued lines to affected customer special orders. Compare approved substitutes by size, delivery date, and integer-cent price difference, capture per-customer consent, and atomically reserve scarce replacement units.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-324-customer-special-order-substitution-offers-forms",
+            "name": "Customer Special Order Substitution Offers Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Customer Special Order Substitution Offers's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-324-customer-special-order-substitution-offers-app",
+                "linkedSoftnAppId": "@packApp:fl-324-customer-special-order-substitution-offers-app"
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "shortfalls",
+                    "displayName": "Shortfalls",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "original-lines",
+                    "displayName": "Original Lines",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "alternatives",
+                    "displayName": "Alternatives",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "offers",
+                    "displayName": "Offers",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "responses",
+                    "displayName": "Responses",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reservations",
+                    "displayName": "Reservations",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_shortfalls",
+                    "kind": "chart",
+                    "name": "Total Shortfalls",
+                    "spec": {
+                        "formId": "@pack:shortfalls",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_original_lines",
+                    "kind": "chart",
+                    "name": "Total Original Lines",
+                    "spec": {
+                        "formId": "@pack:original-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_original_lines",
+                    "kind": "chart",
+                    "name": "Original Lines by Status",
+                    "spec": {
+                        "formId": "@pack:original-lines",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_alternatives",
+                    "kind": "chart",
+                    "name": "Total Alternatives",
+                    "spec": {
+                        "formId": "@pack:alternatives",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_offers",
+                    "kind": "chart",
+                    "name": "Total Offers",
+                    "spec": {
+                        "formId": "@pack:offers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Shortfalls",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shortfalls",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Original Lines",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:original-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Original Lines by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:original-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Alternatives",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:alternatives",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Offers",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shortfalls",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shortfalls",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shortfalls",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "shortfalls",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "original-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "original-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "alternatives",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "alternatives",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shortfalls",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shortfalls",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "original-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "original-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "alternatives",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "alternatives",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

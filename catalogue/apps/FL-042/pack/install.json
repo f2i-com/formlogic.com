@@ -1,0 +1,2289 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-042-tyre-storage-changeovers",
+        "name": "FL-042 · Tyre Storage & Seasonal Changeovers (SoftN + Reports)",
+        "description": "Tyre hotel and seasonal changeover workbench with visual rack bay map, atomic rack relocations, 4-wheel tread depth and mismatch diagnostics, fitting-order retrieval queue, customer collection sign-off, and storage/changeover billing. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-042",
+            "FL-042",
+            "tyre hotel",
+            "tire storage",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "racks",
+            "title": "Racks",
+            "icon": "Disc",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"racks\" in FL-042 · Tyre Storage & Seasonal Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Racks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-042-tyre-storage-changeovers-app",
+                    "table": "racks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rack_code": "rack_code",
+                        "bay_code": "bay_code",
+                        "tier_level": "tier_level",
+                        "slot_number": "slot_number",
+                        "size_class": "size_class",
+                        "max_rim_inches": "max_rim_inches",
+                        "status": "status",
+                        "occupied_by_set_id": "occupied_by_set_id",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-042 · Tyre Storage & Seasonal Changeovers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Racks",
+                    "description": "Read-only reporting view bound to SQLite table \"racks\" in FL-042 · Tyre Storage & Seasonal Changeovers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rack_code",
+                    "type": "short_text",
+                    "label": "Rack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_code",
+                    "type": "short_text",
+                    "label": "Bay Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tier_level",
+                    "type": "short_text",
+                    "label": "Tier Level",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_number",
+                    "type": "number",
+                    "label": "Slot Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_class",
+                    "type": "short_text",
+                    "label": "Size Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_rim_inches",
+                    "type": "number",
+                    "label": "Max Rim Inches",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occupied_by_set_id",
+                    "type": "short_text",
+                    "label": "Occupied By Set",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Racks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:racks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Racks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:racks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Racks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:racks",
+                                "titleField": "rack_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "vehicles",
+            "title": "Vehicles",
+            "icon": "Disc",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-042 · Tyre Storage & Seasonal Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vehicles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-042-tyre-storage-changeovers-app",
+                    "table": "vehicles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rego": "rego",
+                        "state_code": "state_code",
+                        "make": "make",
+                        "model": "model",
+                        "year": "year",
+                        "customer_name": "customer_name",
+                        "contact_phone": "contact_phone",
+                        "owner_user_id": "owner_user_id",
+                        "external_ref_id": "external_ref_id",
+                        "notes": "notes",
+                        "status": "status",
+                        "billing_email": "billing_email"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-042 · Tyre Storage & Seasonal Changeovers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vehicles",
+                    "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-042 · Tyre Storage & Seasonal Changeovers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rego",
+                    "type": "short_text",
+                    "label": "Rego",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "state_code",
+                    "type": "short_text",
+                    "label": "State Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "make",
+                    "type": "short_text",
+                    "label": "Make",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model",
+                    "type": "short_text",
+                    "label": "Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "year",
+                    "type": "number",
+                    "label": "Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_email",
+                    "type": "email",
+                    "label": "Billing Email",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vehicles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vehicles",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sets",
+            "title": "Sets",
+            "icon": "Disc",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sets\" in FL-042 · Tyre Storage & Seasonal Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-042-tyre-storage-changeovers-app",
+                    "table": "sets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "set_tag": "set_tag",
+                        "external_ref_id": "external_ref_id",
+                        "vehicle_id": "vehicle_id",
+                        "owner_user_id": "owner_user_id",
+                        "season_type": "season_type",
+                        "mount_type": "mount_type",
+                        "rim_material": "rim_material",
+                        "set_size_class": "set_size_class",
+                        "tyre_size": "tyre_size",
+                        "rim_inches": "rim_inches",
+                        "wheel_count": "wheel_count",
+                        "brand_model": "brand_model",
+                        "rack_id": "rack_id",
+                        "status": "status",
+                        "storage_season_label": "storage_season_label",
+                        "storage_fee_cents": "storage_fee_cents",
+                        "internal_cost_cents": "internal_cost_cents",
+                        "is_mismatched": "is_mismatched",
+                        "mismatch_summary": "mismatch_summary",
+                        "min_tread_mm_x10": "min_tread_mm_x10",
+                        "tread_alert_level": "tread_alert_level",
+                        "tag_photo_url": "tag_photo_url",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-042 · Tyre Storage & Seasonal Changeovers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sets",
+                    "description": "Read-only reporting view bound to SQLite table \"sets\" in FL-042 · Tyre Storage & Seasonal Changeovers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "set_tag",
+                    "type": "short_text",
+                    "label": "Set Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "season_type",
+                    "type": "short_text",
+                    "label": "Season Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "mount_type",
+                    "type": "short_text",
+                    "label": "Mount Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rim_material",
+                    "type": "short_text",
+                    "label": "Rim Material",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "set_size_class",
+                    "type": "short_text",
+                    "label": "Set Size Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tyre_size",
+                    "type": "short_text",
+                    "label": "Tyre Size",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rim_inches",
+                    "type": "number",
+                    "label": "Rim Inches",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wheel_count",
+                    "type": "number",
+                    "label": "Wheel Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "brand_model",
+                    "type": "short_text",
+                    "label": "Brand Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rack_id",
+                    "type": "linked_record",
+                    "label": "Rack",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:racks",
+                        "displayFieldIds": [
+                            "rack_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_season_label",
+                    "type": "short_text",
+                    "label": "Storage Season Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_fee_cents",
+                    "type": "number",
+                    "label": "Storage Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_cost_cents",
+                    "type": "number",
+                    "label": "Internal Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mismatched",
+                    "type": "number",
+                    "label": "Is Mismatched",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mismatch_summary",
+                    "type": "long_text",
+                    "label": "Mismatch Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_tread_mm_x10",
+                    "type": "number",
+                    "label": "Min Tread Mm X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tread_alert_level",
+                    "type": "short_text",
+                    "label": "Tread Alert Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_photo_url",
+                    "type": "url",
+                    "label": "Tag Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sets",
+                                "titleField": "storage_season_label",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "wheels",
+            "title": "Wheels",
+            "icon": "Disc",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"wheels\" in FL-042 · Tyre Storage & Seasonal Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Wheels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-042-tyre-storage-changeovers-app",
+                    "table": "wheels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "set_id": "set_id",
+                        "position": "position",
+                        "brand": "brand",
+                        "model": "model",
+                        "tyre_size": "tyre_size",
+                        "tread_mm_x10": "tread_mm_x10",
+                        "dot_code": "dot_code",
+                        "rim_condition": "rim_condition",
+                        "damage_notes": "damage_notes"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-042 · Tyre Storage & Seasonal Changeovers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Wheels",
+                    "description": "Read-only reporting view bound to SQLite table \"wheels\" in FL-042 · Tyre Storage & Seasonal Changeovers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "set_id",
+                    "type": "linked_record",
+                    "label": "Set",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sets",
+                        "displayFieldIds": [
+                            "storage_season_label",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "position",
+                    "type": "short_text",
+                    "label": "Position",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand",
+                    "type": "short_text",
+                    "label": "Brand",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model",
+                    "type": "short_text",
+                    "label": "Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tyre_size",
+                    "type": "short_text",
+                    "label": "Tyre Size",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tread_mm_x10",
+                    "type": "number",
+                    "label": "Tread Mm X10",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dot_code",
+                    "type": "short_text",
+                    "label": "Dot Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rim_condition",
+                    "type": "short_text",
+                    "label": "Rim Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damage_notes",
+                    "type": "long_text",
+                    "label": "Damage Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Wheels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:wheels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Wheels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:wheels",
+                                "titleField": "position",
+                                "limit": 10,
+                                "subtitleField": "brand"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bookings",
+            "title": "Bookings",
+            "icon": "Disc",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-042 · Tyre Storage & Seasonal Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-042-tyre-storage-changeovers-app",
+                    "table": "bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_code": "booking_code",
+                        "vehicle_id": "vehicle_id",
+                        "owner_user_id": "owner_user_id",
+                        "stored_set_id": "stored_set_id",
+                        "removed_set_id": "removed_set_id",
+                        "booking_type": "booking_type",
+                        "appointment_date": "appointment_date",
+                        "appointment_time": "appointment_time",
+                        "fitting_bay": "fitting_bay",
+                        "fitter_name": "fitter_name",
+                        "target_rack_id": "target_rack_id",
+                        "changeover_fee_cents": "changeover_fee_cents",
+                        "storage_renewal_cents": "storage_renewal_cents",
+                        "internal_labour_cost_cents": "internal_labour_cost_cents",
+                        "status": "status",
+                        "retrieved_at": "retrieved_at",
+                        "retrieved_from_rack_code": "retrieved_from_rack_code",
+                        "completed_at": "completed_at",
+                        "collected_by_name": "collected_by_name",
+                        "collected_by_id_ref": "collected_by_id_ref",
+                        "collection_notes": "collection_notes",
+                        "notes": "notes",
+                        "invoice_reference": "invoice_reference",
+                        "collection_photo_url": "collection_photo_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-042 · Tyre Storage & Seasonal Changeovers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-042 · Tyre Storage & Seasonal Changeovers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stored_set_id",
+                    "type": "short_text",
+                    "label": "Stored Set",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_set_id",
+                    "type": "short_text",
+                    "label": "Removed Set",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_type",
+                    "type": "short_text",
+                    "label": "Booking Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "appointment_date",
+                    "type": "date",
+                    "label": "Appointment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "appointment_time",
+                    "type": "time",
+                    "label": "Appointment Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fitting_bay",
+                    "type": "short_text",
+                    "label": "Fitting Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitter_name",
+                    "type": "short_text",
+                    "label": "Fitter Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_rack_id",
+                    "type": "short_text",
+                    "label": "Target Rack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "changeover_fee_cents",
+                    "type": "number",
+                    "label": "Changeover Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_renewal_cents",
+                    "type": "number",
+                    "label": "Storage Renewal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_labour_cost_cents",
+                    "type": "number",
+                    "label": "Internal Labour Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retrieved_at",
+                    "type": "short_text",
+                    "label": "Retrieved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retrieved_from_rack_code",
+                    "type": "short_text",
+                    "label": "Retrieved From Rack Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by_id_ref",
+                    "type": "short_text",
+                    "label": "Collected By Id Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_notes",
+                    "type": "long_text",
+                    "label": "Collection Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_reference",
+                    "type": "short_text",
+                    "label": "Invoice Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_photo_url",
+                    "type": "url",
+                    "label": "Collection Photo URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bookings",
+                                "titleField": "booking_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "movements",
+            "title": "Movements",
+            "icon": "Disc",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"movements\" in FL-042 · Tyre Storage & Seasonal Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Movements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-042-tyre-storage-changeovers-app",
+                    "table": "movements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "set_id": "set_id",
+                        "vehicle_id": "vehicle_id",
+                        "movement_type": "movement_type",
+                        "from_rack_id": "from_rack_id",
+                        "from_rack_code": "from_rack_code",
+                        "to_rack_id": "to_rack_id",
+                        "to_rack_code": "to_rack_code",
+                        "booking_id": "booking_id",
+                        "collected_by_name": "collected_by_name",
+                        "collected_by_id_ref": "collected_by_id_ref",
+                        "handled_by": "handled_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-042 · Tyre Storage & Seasonal Changeovers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Movements",
+                    "description": "Read-only reporting view bound to SQLite table \"movements\" in FL-042 · Tyre Storage & Seasonal Changeovers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "set_id",
+                    "type": "linked_record",
+                    "label": "Set",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sets",
+                        "displayFieldIds": [
+                            "storage_season_label",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "movement_type",
+                    "type": "short_text",
+                    "label": "Movement Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_rack_id",
+                    "type": "short_text",
+                    "label": "From Rack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "from_rack_code",
+                    "type": "short_text",
+                    "label": "From Rack Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_rack_id",
+                    "type": "short_text",
+                    "label": "To Rack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_rack_code",
+                    "type": "short_text",
+                    "label": "To Rack Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "booking_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by_id_ref",
+                    "type": "short_text",
+                    "label": "Collected By Id Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handled_by",
+                    "type": "short_text",
+                    "label": "Handled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:movements",
+                                "titleField": "movement_type",
+                                "limit": 10,
+                                "subtitleField": "from_rack_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "charges",
+            "title": "Charges",
+            "icon": "Disc",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-042 · Tyre Storage & Seasonal Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-042-tyre-storage-changeovers-app",
+                    "table": "charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "vehicle_id": "vehicle_id",
+                        "booking_id": "booking_id",
+                        "set_id": "set_id",
+                        "charge_type": "charge_type",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "internal_cost_cents": "internal_cost_cents",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-042 · Tyre Storage & Seasonal Changeovers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-042 · Tyre Storage & Seasonal Changeovers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "booking_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "set_id",
+                    "type": "linked_record",
+                    "label": "Set",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:sets",
+                        "displayFieldIds": [
+                            "storage_season_label",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "charge_type",
+                    "type": "short_text",
+                    "label": "Charge Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_cost_cents",
+                    "type": "number",
+                    "label": "Internal Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Charges by Charge Type",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "charge_type",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:charges",
+                                "titleField": "charge_type",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Disc",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-042 · Tyre Storage & Seasonal Changeovers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-042-tyre-storage-changeovers-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "vehicle_id": "vehicle_id",
+                        "booking_id": "booking_id",
+                        "set_id": "set_id",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-042 · Tyre Storage & Seasonal Changeovers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-042 · Tyre Storage & Seasonal Changeovers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "booking_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "set_id",
+                    "type": "linked_record",
+                    "label": "Set",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:sets",
+                        "displayFieldIds": [
+                            "storage_season_label",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-042-tyre-storage-changeovers-app",
+            "name": "FL-042 · Tyre Storage & Seasonal Changeovers",
+            "description": "Tyre hotel and seasonal changeover workbench with visual rack bay map, atomic rack relocations, 4-wheel tread depth and mismatch diagnostics, fitting-order retrieval queue, customer collection sign-off, and storage/changeover billing.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-042-tyre-storage-changeovers-forms",
+            "name": "FL-042 · Tyre Storage & Seasonal Changeovers Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-042 · Tyre Storage & Seasonal Changeovers's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-042-tyre-storage-changeovers-app",
+                "linkedSoftnAppId": "@packApp:fl-042-tyre-storage-changeovers-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "racks",
+                    "displayName": "Racks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "vehicles",
+                    "displayName": "Vehicles",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sets",
+                    "displayName": "Sets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "wheels",
+                    "displayName": "Wheels",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bookings",
+                    "displayName": "Bookings",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "movements",
+                    "displayName": "Movements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "charges",
+                    "displayName": "Charges",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_racks",
+                    "kind": "chart",
+                    "name": "Total Racks",
+                    "spec": {
+                        "formId": "@pack:racks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_racks",
+                    "kind": "chart",
+                    "name": "Racks by Status",
+                    "spec": {
+                        "formId": "@pack:racks",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_vehicles",
+                    "kind": "chart",
+                    "name": "Total Vehicles",
+                    "spec": {
+                        "formId": "@pack:vehicles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_vehicles",
+                    "kind": "chart",
+                    "name": "Vehicles by Status",
+                    "spec": {
+                        "formId": "@pack:vehicles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_sets",
+                    "kind": "chart",
+                    "name": "Total Sets",
+                    "spec": {
+                        "formId": "@pack:sets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_wheels",
+                    "kind": "chart",
+                    "name": "Total Wheels",
+                    "spec": {
+                        "formId": "@pack:wheels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Racks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:racks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Racks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:racks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Vehicles by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Sets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Wheels",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:wheels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "racks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "racks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "wheels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wheels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "racks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "racks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "wheels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wheels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

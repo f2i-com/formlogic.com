@@ -1,0 +1,3072 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-039-newspaper-delivery-rounds",
+        "name": "FL-039 · Newspaper & Subscription Delivery Rounds (SoftN + Reports)",
+        "description": "Australian newsagency home delivery round manager with weekday title subscriptions, holiday pause auto-resume, tomorrow's bundle tally, walking-order carrier run sheets, substitute driver missed-delivery reconciliation, and manual account billing. Includes the standalone SoftN v2 application plus 11 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-039",
+            "FL-039",
+            "home delivery",
+            "paper routes",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "rounds",
+            "title": "Rounds",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rounds\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rounds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "rounds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "round_code": "round_code",
+                        "round_name": "round_name",
+                        "carrier_name": "carrier_name",
+                        "carrier_phone": "carrier_phone",
+                        "carrier_rate_per_drop_cents": "carrier_rate_per_drop_cents",
+                        "transport_mode": "transport_mode",
+                        "sort_order": "sort_order",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rounds",
+                    "description": "Read-only reporting view bound to SQLite table \"rounds\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "round_code",
+                    "type": "short_text",
+                    "label": "Round Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "round_name",
+                    "type": "short_text",
+                    "label": "Round Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_name",
+                    "type": "short_text",
+                    "label": "Carrier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_phone",
+                    "type": "phone",
+                    "label": "Carrier Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_rate_per_drop_cents",
+                    "type": "number",
+                    "label": "Carrier Rate Per Drop (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transport_mode",
+                    "type": "short_text",
+                    "label": "Transport Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rounds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rounds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rounds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rounds",
+                                "titleField": "round_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "titles",
+            "title": "Titles",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"titles\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Titles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "titles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "title_code": "title_code",
+                        "name": "name",
+                        "publisher": "publisher",
+                        "category": "category",
+                        "pub_days_mask": "pub_days_mask",
+                        "weekday_price_cents": "weekday_price_cents",
+                        "saturday_price_cents": "saturday_price_cents",
+                        "sunday_price_cents": "sunday_price_cents",
+                        "wholesale_weekday_cents": "wholesale_weekday_cents",
+                        "wholesale_saturday_cents": "wholesale_saturday_cents",
+                        "wholesale_sunday_cents": "wholesale_sunday_cents",
+                        "bundle_size": "bundle_size",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Titles",
+                    "description": "Read-only reporting view bound to SQLite table \"titles\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title_code",
+                    "type": "short_text",
+                    "label": "Title Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "publisher",
+                    "type": "short_text",
+                    "label": "Publisher",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pub_days_mask",
+                    "type": "number",
+                    "label": "Pub Days Mask",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weekday_price_cents",
+                    "type": "number",
+                    "label": "Weekday Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "saturday_price_cents",
+                    "type": "number",
+                    "label": "Saturday Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sunday_price_cents",
+                    "type": "number",
+                    "label": "Sunday Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_weekday_cents",
+                    "type": "number",
+                    "label": "Wholesale Weekday (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_saturday_cents",
+                    "type": "number",
+                    "label": "Wholesale Saturday (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_sunday_cents",
+                    "type": "number",
+                    "label": "Wholesale Sunday (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bundle_size",
+                    "type": "number",
+                    "label": "Bundle Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Titles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:titles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Titles by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:titles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Titles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:titles",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "households",
+            "title": "Households",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Households",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "households",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "account_code": "account_code",
+                        "external_account_ref": "external_account_ref",
+                        "owner_user_id": "owner_user_id",
+                        "round_id": "round_id",
+                        "walk_sequence": "walk_sequence",
+                        "subscriber_name": "subscriber_name",
+                        "street_address": "street_address",
+                        "suburb": "suburb",
+                        "postcode": "postcode",
+                        "contact_phone": "contact_phone",
+                        "drop_location": "drop_location",
+                        "throw_instructions": "throw_instructions",
+                        "status": "status",
+                        "billing_email": "billing_email",
+                        "delivery_photo_url": "delivery_photo_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Households",
+                    "description": "Read-only reporting view bound to SQLite table \"households\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_code",
+                    "type": "short_text",
+                    "label": "Account Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_account_ref",
+                    "type": "short_text",
+                    "label": "External Account Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "round_id",
+                    "type": "linked_record",
+                    "label": "Round",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rounds",
+                        "displayFieldIds": [
+                            "round_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "walk_sequence",
+                    "type": "number",
+                    "label": "Walk Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subscriber_name",
+                    "type": "short_text",
+                    "label": "Subscriber Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drop_location",
+                    "type": "short_text",
+                    "label": "Drop Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "throw_instructions",
+                    "type": "short_text",
+                    "label": "Throw Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_email",
+                    "type": "email",
+                    "label": "Billing Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_photo_url",
+                    "type": "url",
+                    "label": "Delivery Photo URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Households by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:households",
+                                "titleField": "account_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "subscriptions",
+            "title": "Subscriptions",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"subscriptions\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Subscriptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "subscriptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "household_id": "household_id",
+                        "title_id": "title_id",
+                        "owner_user_id": "owner_user_id",
+                        "days_mask": "days_mask",
+                        "quantity": "quantity",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "delivery_fee_cents": "delivery_fee_cents",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Subscriptions",
+                    "description": "Read-only reporting view bound to SQLite table \"subscriptions\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:titles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "days_mask",
+                    "type": "number",
+                    "label": "Days Mask",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Subscriptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:subscriptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Subscriptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:subscriptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Subscriptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:subscriptions",
+                                "titleField": "start_date",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pauses",
+            "title": "Pauses",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pauses\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pauses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "pauses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "household_id": "household_id",
+                        "subscription_id": "subscription_id",
+                        "owner_user_id": "owner_user_id",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "reason": "reason",
+                        "credit_mode": "credit_mode",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pauses",
+                    "description": "Read-only reporting view bound to SQLite table \"pauses\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "subscription_id",
+                    "type": "linked_record",
+                    "label": "Subscription",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:subscriptions",
+                        "displayFieldIds": [
+                            "start_date",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_mode",
+                    "type": "short_text",
+                    "label": "Credit Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pauses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pauses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pauses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pauses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pauses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pauses",
+                                "titleField": "start_date",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "runs",
+            "title": "Runs",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"runs\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Runs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "runs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "run_code": "run_code",
+                        "run_date": "run_date",
+                        "day_of_week": "day_of_week",
+                        "round_id": "round_id",
+                        "driver_name": "driver_name",
+                        "is_substitute_driver": "is_substitute_driver",
+                        "status": "status",
+                        "total_stops": "total_stops",
+                        "total_copies": "total_copies",
+                        "paused_copies": "paused_copies",
+                        "delivered_copies": "delivered_copies",
+                        "missed_copies": "missed_copies",
+                        "gross_charge_cents": "gross_charge_cents",
+                        "holiday_credit_cents": "holiday_credit_cents",
+                        "missed_credit_cents": "missed_credit_cents",
+                        "net_billable_cents": "net_billable_cents",
+                        "bundle_summary_json": "bundle_summary_json",
+                        "notes": "notes",
+                        "completed_at": "completed_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Runs",
+                    "description": "Read-only reporting view bound to SQLite table \"runs\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_code",
+                    "type": "short_text",
+                    "label": "Run Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "run_date",
+                    "type": "date",
+                    "label": "Run Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "day_of_week",
+                    "type": "number",
+                    "label": "Day Of Week",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "round_id",
+                    "type": "linked_record",
+                    "label": "Round",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rounds",
+                        "displayFieldIds": [
+                            "round_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_substitute_driver",
+                    "type": "number",
+                    "label": "Is Substitute Driver",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_stops",
+                    "type": "number",
+                    "label": "Total Stops",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_copies",
+                    "type": "number",
+                    "label": "Total Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paused_copies",
+                    "type": "number",
+                    "label": "Paused Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_copies",
+                    "type": "number",
+                    "label": "Delivered Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_copies",
+                    "type": "number",
+                    "label": "Missed Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_charge_cents",
+                    "type": "number",
+                    "label": "Gross Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "holiday_credit_cents",
+                    "type": "number",
+                    "label": "Holiday Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_credit_cents",
+                    "type": "number",
+                    "label": "Missed Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_billable_cents",
+                    "type": "number",
+                    "label": "Net Billable (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bundle_summary_json",
+                    "type": "long_text",
+                    "label": "Bundle Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Runs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:runs",
+                                "titleField": "run_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "run-drops",
+            "title": "Run Drops",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"run_drops\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Run Drops",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "run_drops",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "run_id": "run_id",
+                        "household_id": "household_id",
+                        "subscription_id": "subscription_id",
+                        "title_id": "title_id",
+                        "owner_user_id": "owner_user_id",
+                        "walk_sequence": "walk_sequence",
+                        "title_code": "title_code",
+                        "title_name": "title_name",
+                        "subscriber_name": "subscriber_name",
+                        "street_address": "street_address",
+                        "drop_location": "drop_location",
+                        "throw_instructions": "throw_instructions",
+                        "quantity": "quantity",
+                        "unit_price_cents": "unit_price_cents",
+                        "delivery_fee_cents": "delivery_fee_cents",
+                        "line_charge_cents": "line_charge_cents",
+                        "drop_status": "drop_status",
+                        "delivered_at": "delivered_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Run Drops",
+                    "description": "Read-only reporting view bound to SQLite table \"run_drops\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "run_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "subscription_id",
+                    "type": "linked_record",
+                    "label": "Subscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscriptions",
+                        "displayFieldIds": [
+                            "start_date",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:titles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "walk_sequence",
+                    "type": "number",
+                    "label": "Walk Sequence",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_code",
+                    "type": "short_text",
+                    "label": "Title Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_name",
+                    "type": "short_text",
+                    "label": "Title Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subscriber_name",
+                    "type": "short_text",
+                    "label": "Subscriber Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "drop_location",
+                    "type": "short_text",
+                    "label": "Drop Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "throw_instructions",
+                    "type": "short_text",
+                    "label": "Throw Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_charge_cents",
+                    "type": "number",
+                    "label": "Line Charge (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "drop_status",
+                    "type": "short_text",
+                    "label": "Drop Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_at",
+                    "type": "short_text",
+                    "label": "Delivered At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Run Drops",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:run-drops",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Run Drops",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:run-drops",
+                                "titleField": "walk_sequence",
+                                "limit": 10,
+                                "subtitleField": "title_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "run-pauses",
+            "title": "Run Pauses",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"run_pauses\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Run Pauses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "run_pauses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "run_id": "run_id",
+                        "pause_id": "pause_id",
+                        "household_id": "household_id",
+                        "subscription_id": "subscription_id",
+                        "title_id": "title_id",
+                        "owner_user_id": "owner_user_id",
+                        "walk_sequence": "walk_sequence",
+                        "title_code": "title_code",
+                        "title_name": "title_name",
+                        "subscriber_name": "subscriber_name",
+                        "street_address": "street_address",
+                        "quantity": "quantity",
+                        "unit_price_cents": "unit_price_cents",
+                        "delivery_fee_cents": "delivery_fee_cents",
+                        "holiday_credit_cents": "holiday_credit_cents",
+                        "credit_mode": "credit_mode",
+                        "pause_start_date": "pause_start_date",
+                        "pause_end_date": "pause_end_date",
+                        "next_resume_date": "next_resume_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Run Pauses",
+                    "description": "Read-only reporting view bound to SQLite table \"run_pauses\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "run_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pause_id",
+                    "type": "linked_record",
+                    "label": "Pause",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pauses",
+                        "displayFieldIds": [
+                            "start_date",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "subscription_id",
+                    "type": "linked_record",
+                    "label": "Subscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscriptions",
+                        "displayFieldIds": [
+                            "start_date",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:titles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "walk_sequence",
+                    "type": "number",
+                    "label": "Walk Sequence",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_code",
+                    "type": "short_text",
+                    "label": "Title Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_name",
+                    "type": "short_text",
+                    "label": "Title Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subscriber_name",
+                    "type": "short_text",
+                    "label": "Subscriber Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "holiday_credit_cents",
+                    "type": "number",
+                    "label": "Holiday Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_mode",
+                    "type": "short_text",
+                    "label": "Credit Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pause_start_date",
+                    "type": "date",
+                    "label": "Pause Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pause_end_date",
+                    "type": "date",
+                    "label": "Pause End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "next_resume_date",
+                    "type": "date",
+                    "label": "Next Resume Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Run Pauses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:run-pauses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Run Pauses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:run-pauses",
+                                "titleField": "walk_sequence",
+                                "limit": 10,
+                                "subtitleField": "title_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "misses",
+            "title": "Misses",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"misses\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Misses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "misses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "run_id": "run_id",
+                        "run_drop_id": "run_drop_id",
+                        "household_id": "household_id",
+                        "subscription_id": "subscription_id",
+                        "title_id": "title_id",
+                        "owner_user_id": "owner_user_id",
+                        "miss_date": "miss_date",
+                        "reason": "reason",
+                        "reported_by": "reported_by",
+                        "resolution": "resolution",
+                        "credit_cents": "credit_cents",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "notes": "notes",
+                        "evidence_photo_url": "evidence_photo_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Misses",
+                    "description": "Read-only reporting view bound to SQLite table \"misses\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "run_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_drop_id",
+                    "type": "linked_record",
+                    "label": "Run Drop",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:run-drops",
+                        "displayFieldIds": [
+                            "walk_sequence",
+                            "title_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "subscription_id",
+                    "type": "linked_record",
+                    "label": "Subscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscriptions",
+                        "displayFieldIds": [
+                            "start_date",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:titles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "miss_date",
+                    "type": "date",
+                    "label": "Miss Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_by",
+                    "type": "short_text",
+                    "label": "Reported By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution",
+                    "type": "short_text",
+                    "label": "Resolution",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_cents",
+                    "type": "number",
+                    "label": "Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_photo_url",
+                    "type": "url",
+                    "label": "Evidence Photo URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Misses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:misses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Misses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:misses",
+                                "titleField": "miss_date",
+                                "limit": 10,
+                                "subtitleField": "reason"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "account-ledger",
+            "title": "Account Ledger",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"account_ledger\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Account Ledger",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "account_ledger",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "household_id": "household_id",
+                        "owner_user_id": "owner_user_id",
+                        "run_id": "run_id",
+                        "run_drop_id": "run_drop_id",
+                        "miss_id": "miss_id",
+                        "entry_date": "entry_date",
+                        "entry_type": "entry_type",
+                        "amount_cents": "amount_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "description": "description"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Account Ledger",
+                    "description": "Read-only reporting view bound to SQLite table \"account_ledger\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "run_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_drop_id",
+                    "type": "linked_record",
+                    "label": "Run Drop",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:run-drops",
+                        "displayFieldIds": [
+                            "walk_sequence",
+                            "title_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "miss_id",
+                    "type": "linked_record",
+                    "label": "Miss",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:misses",
+                        "displayFieldIds": [
+                            "miss_date",
+                            "reason"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_date",
+                    "type": "date",
+                    "label": "Entry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_type",
+                    "type": "short_text",
+                    "label": "Entry Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Account Ledger",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:account-ledger",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Account Ledger by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:account-ledger",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Account Ledger",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:account-ledger",
+                                "titleField": "entry_date",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-039 · Newspaper & Subscription Delivery Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "household_id": "household_id",
+                        "owner_user_id": "owner_user_id",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "external_receipt_ref": "external_receipt_ref",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-039 · Newspaper & Subscription Delivery Rounds application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-039 · Newspaper & Subscription Delivery Rounds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_receipt_ref",
+                    "type": "short_text",
+                    "label": "External Receipt Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-039-newspaper-delivery-rounds-app",
+            "name": "FL-039 · Newspaper & Subscription Delivery Rounds",
+            "description": "Australian newsagency home delivery round manager with weekday title subscriptions, holiday pause auto-resume, tomorrow's bundle tally, walking-order carrier run sheets, substitute driver missed-delivery reconciliation, and manual account billing.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-039-newspaper-delivery-rounds-forms",
+            "name": "FL-039 · Newspaper & Subscription Delivery Rounds Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-039 · Newspaper & Subscription Delivery Rounds's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-039-newspaper-delivery-rounds-app",
+                "linkedSoftnAppId": "@packApp:fl-039-newspaper-delivery-rounds-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "rounds",
+                    "displayName": "Rounds",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "titles",
+                    "displayName": "Titles",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "households",
+                    "displayName": "Households",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "subscriptions",
+                    "displayName": "Subscriptions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pauses",
+                    "displayName": "Pauses",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "runs",
+                    "displayName": "Runs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "run-drops",
+                    "displayName": "Run Drops",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "run-pauses",
+                    "displayName": "Run Pauses",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "misses",
+                    "displayName": "Misses",
+                    "sortOrder": 8,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "account-ledger",
+                    "displayName": "Account Ledger",
+                    "sortOrder": 9,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 10,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_rounds",
+                    "kind": "chart",
+                    "name": "Total Rounds",
+                    "spec": {
+                        "formId": "@pack:rounds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_rounds",
+                    "kind": "chart",
+                    "name": "Rounds by Status",
+                    "spec": {
+                        "formId": "@pack:rounds",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_titles",
+                    "kind": "chart",
+                    "name": "Total Titles",
+                    "spec": {
+                        "formId": "@pack:titles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_titles",
+                    "kind": "chart",
+                    "name": "Titles by Category",
+                    "spec": {
+                        "formId": "@pack:titles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_households",
+                    "kind": "chart",
+                    "name": "Total Households",
+                    "spec": {
+                        "formId": "@pack:households",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_subscriptions",
+                    "kind": "chart",
+                    "name": "Total Subscriptions",
+                    "spec": {
+                        "formId": "@pack:subscriptions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Rounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rounds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Rounds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:rounds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Titles",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:titles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Titles by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:titles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Households",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Subscriptions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:subscriptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rounds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rounds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "titles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "titles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "subscriptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subscriptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pauses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pauses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "run-drops",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "run-drops",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "run-pauses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "run-pauses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "misses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "misses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "account-ledger",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "account-ledger",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rounds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rounds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "titles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "titles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "subscriptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subscriptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pauses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pauses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "run-drops",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "run-drops",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "run-pauses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "run-pauses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "misses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "misses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "account-ledger",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "account-ledger",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

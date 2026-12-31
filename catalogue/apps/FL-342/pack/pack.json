@@ -1,0 +1,64 @@
+{
+    "id": "fl-342-embroidery-orders-garment-personalisation",
+    "slug": "fl-342-embroidery-orders-garment-personalisation",
+    "catalogueId": "FL-342",
+    "name": "Embroidery Orders & Garment Personalisation",
+    "shortName": "Embroidery Orders & Garment Personalisation",
+    "description": "Assign names, logo revisions, colourways and thread choices to individual garments. Freeze customer-approved spelling and produce a sequence for the operator grouped by setup.",
+    "icon": "Scissors",
+    "category": "Custom production",
+    "tags": [
+        "fl-342"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-342-embroidery-orders-garment-personalisation.softn",
+    "softnArchiveSha256": "02e28c83bd93f45870b3c4765c9063775a301b481b4dd8dd7b07428fc7ed7b51",
+    "softnPackAppId": "fl-342-embroidery-orders-garment-personalisation-app",
+    "formsPackAppId": "fl-342-embroidery-orders-garment-personalisation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "expectedRows": {
+            "designs": 3,
+            "embroidery_orders": 2,
+            "wearer_references": 6,
+            "garments": 18,
+            "spelling_proofs": 3,
+            "embroidery_setups": 3,
+            "completions": 8
+        }
+    },
+    "tables": [
+        "designs",
+        "embroidery_orders",
+        "wearer_references",
+        "embroidery_setups",
+        "garments",
+        "spelling_proofs",
+        "completions"
+    ],
+    "writableTables": [
+        "wearer_references"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

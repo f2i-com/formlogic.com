@@ -1,0 +1,40 @@
+{
+  "id": "fl-054-physical-key-register",
+  "slug": "fl-054-physical-key-register",
+  "catalogueId": "FL-054",
+  "name": "Physical Key Register & Borrowing",
+  "shortName": "Physical Key Register & Borrowing",
+  "description": "Australian property and strata physical key cabinet register: manage neutral cabinet hook codes, enforce single-custodian key sign-out rules, track due times, overdue loans and reversible returns, run shift-change empty-hook handover audits, and record key deposits and rekey charges manually.",
+  "icon": "Layers",
+  "category": "Property, strata & storage",
+  "tags": [
+    "key cabinet",
+    "key sign-out"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-054-physical-key-register.softn",
+  "softnArchiveSha256": "47acf3365d9200a810d92b515c0a13f83ca0edba4be5ec3a3c9e49b1b530217b",
+  "softnPackAppId": "fl-054-physical-key-register-app",
+  "formsPackAppId": "fl-054-physical-key-register-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "hooks",
+    "borrowers",
+    "keys",
+    "loans",
+    "returns",
+    "key_holds",
+    "shift_audits",
+    "charges",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

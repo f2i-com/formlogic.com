@@ -1,0 +1,61 @@
+{
+    "id": "fl-294-client-data-handover-export-verification",
+    "slug": "fl-294-client-data-handover-export-verification",
+    "catalogueId": "FL-294",
+    "name": "Client Data Handover & Export Verification",
+    "shortName": "Client Data Handover & Export Verification",
+    "description": "Prepare versioned delivery manifests by dataset, compare source and recipient counts, flag missing groups, and record exact per-version client handover sign-offs.",
+    "icon": "Layers",
+    "category": "Technology and agencies",
+    "tags": [
+        "fl-294",
+        "data-handover",
+        "export-verification",
+        "agencies",
+        "client-offboarding",
+        "manifests",
+        "sign-off"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-294-client-data-handover-export-verification.softn",
+    "softnArchiveSha256": "d2187c92e79ebf02b4f30c1a4dcc6d77b7700a9e225eaf6e3d2049fbf59a7dde",
+    "softnPackAppId": "fl-294-client-data-handover-export-verification-app",
+    "formsPackAppId": "fl-294-client-data-handover-export-verification-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "expectedRows": {
+            "projects": 2,
+            "datasets": 4,
+            "export_versions": 5,
+            "receipts": 4,
+            "discrepancies": 2,
+            "sign_offs": 3
+        }
+    },
+    "tables": [
+        "projects",
+        "datasets",
+        "export_versions",
+        "receipts",
+        "discrepancies",
+        "sign_offs"
+    ],
+    "writableTables": [
+        "projects"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

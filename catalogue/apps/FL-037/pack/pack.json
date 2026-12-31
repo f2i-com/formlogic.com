@@ -1,0 +1,38 @@
+{
+  "id": "fl-037-pallet-crate-exchange",
+  "slug": "fl-037-pallet-crate-exchange",
+  "catalogueId": "FL-037",
+  "name": "Reusable Pallet & Crate Exchange",
+  "shortName": "Reusable Pallet & Crate Exchange",
+  "description": "Track reusable CHEP/LOSCAM pallets, collapsible produce crates, bread trays and IBCs issued and returned at each customer stop with live balance ledgers, driver exchange dockets, count discrepancy disputes, damaged/write-off fee billing, and printable reconciliation statements.",
+  "icon": "Package",
+  "category": "Removals, freight & delivery",
+  "tags": [
+    "returnable packaging",
+    "pallet control"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-037-pallet-crate-exchange.softn",
+  "softnArchiveSha256": "d927ef9c588999d1668717666e6e7a8a110aecc53e1658f1c9dc2127150ea88d",
+  "softnPackAppId": "fl-037-pallet-crate-exchange-app",
+  "formsPackAppId": "fl-037-pallet-crate-exchange-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "containers",
+    "accounts",
+    "dockets",
+    "movements",
+    "disputes",
+    "charges",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

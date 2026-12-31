@@ -1,0 +1,1673 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-298-community-workshop-machine-bookings",
+        "name": "Workshop Machine Bookings (SoftN + Forms)",
+        "description": "Combine makerspace machine availability with member induction approvals, supervision windows, and per-machine maintenance blocks. Automatically flag bookings affected by later approval expiry, supervision gaps, or maintenance blocks for staff review.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-298",
+            "makerspace",
+            "tool-club",
+            "machine-bookings",
+            "inductions",
+            "supervision",
+            "maintenance-blocks"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "members",
+            "title": "Members",
+            "icon": "Wrench",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"members\" in Workshop Machine Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Members",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-298-community-workshop-machine-bookings-app",
+                    "table": "members",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "member_code": "member_code",
+                        "full_name": "full_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "membership_tier": "membership_tier",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Members",
+                    "description": "Synced live to SQLite table \"members\" in Workshop Machine Bookings. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "member_code",
+                    "type": "short_text",
+                    "label": "Member Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "membership_tier",
+                    "type": "short_text",
+                    "label": "Membership Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Members",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:members",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Members",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:members",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "email"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "machines",
+            "title": "Machines",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"machines\" in Workshop Machine Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Machines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-298-community-workshop-machine-bookings-app",
+                    "table": "machines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "machine_code": "machine_code",
+                        "name": "name",
+                        "machine_category": "machine_category",
+                        "bay_location": "bay_location",
+                        "requires_induction": "requires_induction",
+                        "requires_supervision": "requires_supervision",
+                        "hourly_fee_cents": "hourly_fee_cents",
+                        "manual_url": "manual_url",
+                        "status": "status",
+                        "upcoming_reservations_count": "upcoming_reservations_count",
+                        "flagged_reservations_count": "flagged_reservations_count",
+                        "active_blocks_count": "active_blocks_count",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Workshop Machine Bookings application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Machines",
+                    "description": "Read-only reporting view bound to SQLite table \"machines\" in Workshop Machine Bookings. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_code",
+                    "type": "short_text",
+                    "label": "Machine Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_category",
+                    "type": "short_text",
+                    "label": "Machine Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_location",
+                    "type": "short_text",
+                    "label": "Bay Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_induction",
+                    "type": "number",
+                    "label": "Requires Induction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_supervision",
+                    "type": "number",
+                    "label": "Requires Supervision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_fee_cents",
+                    "type": "url",
+                    "label": "Hourly Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manual_url",
+                    "type": "url",
+                    "label": "Manual URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "upcoming_reservations_count",
+                    "type": "number",
+                    "label": "Upcoming Reservations Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_reservations_count",
+                    "type": "number",
+                    "label": "Flagged Reservations Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_blocks_count",
+                    "type": "number",
+                    "label": "Active Blocks Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Machines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:machines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Machines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:machines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Machines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:machines",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inductions",
+            "title": "Inductions",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inductions\" in Workshop Machine Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inductions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-298-community-workshop-machine-bookings-app",
+                    "table": "inductions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "induction_code": "induction_code",
+                        "member_id": "member_id",
+                        "machine_category": "machine_category",
+                        "machine_id": "machine_id",
+                        "recorded_by_name": "recorded_by_name",
+                        "approved_on": "approved_on",
+                        "expires_on": "expires_on",
+                        "status": "status",
+                        "notes": "notes",
+                        "syllabus_ref": "syllabus_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Workshop Machine Bookings application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inductions",
+                    "description": "Read-only reporting view bound to SQLite table \"inductions\" in Workshop Machine Bookings. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "induction_code",
+                    "type": "short_text",
+                    "label": "Induction Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "member_id",
+                    "type": "linked_record",
+                    "label": "Member",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:members",
+                        "displayFieldIds": [
+                            "full_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "machine_category",
+                    "type": "short_text",
+                    "label": "Machine Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "recorded_by_name",
+                    "type": "short_text",
+                    "label": "Recorded By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_on",
+                    "type": "short_text",
+                    "label": "Approved On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_on",
+                    "type": "short_text",
+                    "label": "Expires On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "syllabus_ref",
+                    "type": "short_text",
+                    "label": "Syllabus Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inductions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inductions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Inductions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inductions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inductions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inductions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "supervisors",
+            "title": "Supervisors",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"supervisors\" in Workshop Machine Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supervisors",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-298-community-workshop-machine-bookings-app",
+                    "table": "supervisors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "supervisor_code": "supervisor_code",
+                        "supervisor_name": "supervisor_name",
+                        "member_id": "member_id",
+                        "machine_category": "machine_category",
+                        "window_date": "window_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Workshop Machine Bookings application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supervisors",
+                    "description": "Read-only reporting view bound to SQLite table \"supervisors\" in Workshop Machine Bookings. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_code",
+                    "type": "short_text",
+                    "label": "Supervisor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_name",
+                    "type": "short_text",
+                    "label": "Supervisor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "member_id",
+                    "type": "linked_record",
+                    "label": "Member",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:members",
+                        "displayFieldIds": [
+                            "full_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "machine_category",
+                    "type": "short_text",
+                    "label": "Machine Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_date",
+                    "type": "date",
+                    "label": "Window Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supervisors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supervisors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supervisors by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supervisors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supervisors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supervisors",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reservations",
+            "title": "Reservations",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in Workshop Machine Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-298-community-workshop-machine-bookings-app",
+                    "table": "reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reservation_code": "reservation_code",
+                        "member_id": "member_id",
+                        "machine_id": "machine_id",
+                        "session_date": "session_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "duration_minutes": "duration_minutes",
+                        "estimated_fee_cents": "estimated_fee_cents",
+                        "project_summary": "project_summary",
+                        "status": "status",
+                        "review_reasons_json": "review_reasons_json",
+                        "review_summary": "review_summary",
+                        "staff_resolution_note": "staff_resolution_note",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "notes": "notes",
+                        "bench_ticket_ref": "bench_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Workshop Machine Bookings application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in Workshop Machine Bookings. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_code",
+                    "type": "short_text",
+                    "label": "Reservation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "member_id",
+                    "type": "linked_record",
+                    "label": "Member",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:members",
+                        "displayFieldIds": [
+                            "full_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "session_date",
+                    "type": "date",
+                    "label": "Session Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_fee_cents",
+                    "type": "number",
+                    "label": "Estimated Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_summary",
+                    "type": "long_text",
+                    "label": "Project Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_reasons_json",
+                    "type": "long_text",
+                    "label": "Review Reasons Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_summary",
+                    "type": "long_text",
+                    "label": "Review Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_resolution_note",
+                    "type": "short_text",
+                    "label": "Staff Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_ticket_ref",
+                    "type": "short_text",
+                    "label": "Bench Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reservations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reservations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "blocks",
+            "title": "Blocks",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"blocks\" in Workshop Machine Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Blocks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-298-community-workshop-machine-bookings-app",
+                    "table": "blocks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "block_code": "block_code",
+                        "machine_id": "machine_id",
+                        "block_type": "block_type",
+                        "block_date": "block_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "reason": "reason",
+                        "status": "status",
+                        "resolution_note": "resolution_note",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "work_order_ref": "work_order_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Workshop Machine Bookings application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Blocks",
+                    "description": "Read-only reporting view bound to SQLite table \"blocks\" in Workshop Machine Bookings. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "block_code",
+                    "type": "short_text",
+                    "label": "Block Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "block_type",
+                    "type": "short_text",
+                    "label": "Block Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "block_date",
+                    "type": "date",
+                    "label": "Block Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Blocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:blocks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Blocks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:blocks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Blocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:blocks",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-298-community-workshop-machine-bookings-app",
+            "name": "Workshop Machine Bookings",
+            "description": "Combine makerspace machine availability with member induction approvals, supervision windows, and per-machine maintenance blocks. Automatically flag bookings affected by later approval expiry, supervision gaps, or maintenance blocks for staff review.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-298-community-workshop-machine-bookings-forms",
+            "name": "Workshop Machine Bookings Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Workshop Machine Bookings's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-298-community-workshop-machine-bookings-app",
+                "linkedSoftnAppId": "@packApp:fl-298-community-workshop-machine-bookings-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "members",
+                    "displayName": "Members",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "machines",
+                    "displayName": "Machines",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inductions",
+                    "displayName": "Inductions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "supervisors",
+                    "displayName": "Supervisors",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reservations",
+                    "displayName": "Reservations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "blocks",
+                    "displayName": "Blocks",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_members",
+                    "kind": "chart",
+                    "name": "Total Members",
+                    "spec": {
+                        "formId": "@pack:members",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_machines",
+                    "kind": "chart",
+                    "name": "Total Machines",
+                    "spec": {
+                        "formId": "@pack:machines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_machines",
+                    "kind": "chart",
+                    "name": "Machines by Status",
+                    "spec": {
+                        "formId": "@pack:machines",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_inductions",
+                    "kind": "chart",
+                    "name": "Total Inductions",
+                    "spec": {
+                        "formId": "@pack:inductions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_supervisors",
+                    "kind": "chart",
+                    "name": "Total Supervisors",
+                    "spec": {
+                        "formId": "@pack:supervisors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Members",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:members",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Machines",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:machines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Machines by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:machines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Inductions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:inductions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Supervisors",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:supervisors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "members",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "members",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "members",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "members",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inductions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inductions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supervisors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supervisors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "blocks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "blocks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "members",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "members",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inductions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inductions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supervisors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supervisors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "blocks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "blocks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

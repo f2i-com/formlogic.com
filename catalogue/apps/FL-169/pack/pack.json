@@ -1,0 +1,41 @@
+{
+  "id": "fl-169-short-course-waitlists",
+  "slug": "fl-169-short-course-waitlists",
+  "catalogueId": "FL-169",
+  "name": "Short Course Waitlists & Attendance Certificates",
+  "shortName": "Short Course Waitlists & Attendance Certificates",
+  "description": "Short course & workshop cohort waitlists, timed seat offers, session attendance rolls with threshold tracking, human review queue for below-threshold participants, and numbered participation certificates.",
+  "icon": "GraduationCap",
+  "category": "Education & training",
+  "tags": [
+    "workshops",
+    "adult education",
+    "short courses",
+    "waitlists",
+    "attendance certificates"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-169-short-course-waitlists.softn",
+  "softnArchiveSha256": "123f6a04d21ac281602a67811ebbf4c553ceea372cc75560da57630cdff5282f",
+  "softnPackAppId": "fl-169-short-course-waitlists-app",
+  "formsPackAppId": "fl-169-short-course-waitlists-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "participants",
+    "courses",
+    "sessions",
+    "registrations",
+    "offers",
+    "attendance",
+    "certificates"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,2185 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-469-business-app-finder-suite-planner",
+        "name": "Business App Finder (SoftN + Forms)",
+        "description": "Guide business owners and consultants across the 500-entry FormLogic catalogue (281 verified marketplace listings and 219 proposed concepts) before installation. Retain installed apps without duplication, require reviewed capability matches and listing rechecks, separate proposal-only gaps from available apps, preview the exact tasks uncovered when removing a suggestion, and export an adoption rollout checklist with zero automatic provisioning.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-469",
+            "app-finder",
+            "suite-planner",
+            "rollout-checklist",
+            "catalogue",
+            "software-selection",
+            "gap-analysis"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "suite-plans",
+            "title": "Suite Plans",
+            "icon": "Compass",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"suite_plans\" in Business App Finder.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Suite Plans",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-469-business-app-finder-suite-planner-app",
+                    "table": "suite_plans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_code": "plan_code",
+                        "client_name": "client_name",
+                        "business_sector": "business_sector",
+                        "lead_contact_email": "lead_contact_email",
+                        "reference_brief_url": "reference_brief_url",
+                        "target_go_live_date": "target_go_live_date",
+                        "estimated_budget_cents": "estimated_budget_cents",
+                        "notes": "notes",
+                        "integration_constraints_note": "integration_constraints_note",
+                        "rollout_phase_target": "rollout_phase_target"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Suite Plans",
+                    "description": "Synced live to SQLite table \"suite_plans\" in Business App Finder. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_code",
+                    "type": "short_text",
+                    "label": "Plan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "business_sector",
+                    "type": "short_text",
+                    "label": "Business Sector",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_contact_email",
+                    "type": "email",
+                    "label": "Lead Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_brief_url",
+                    "type": "url",
+                    "label": "Reference Brief URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_go_live_date",
+                    "type": "date",
+                    "label": "Target Go Live Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_budget_cents",
+                    "type": "number",
+                    "label": "Estimated Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "integration_constraints_note",
+                    "type": "short_text",
+                    "label": "Integration Constraints Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rollout_phase_target",
+                    "type": "short_text",
+                    "label": "Rollout Phase Target",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Suite Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suite-plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Suite Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:suite-plans",
+                                "titleField": "plan_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "catalogue-entries",
+            "title": "Catalogue Entries",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"catalogue_entries\" in Business App Finder.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Catalogue Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-469-business-app-finder-suite-planner-app",
+                    "table": "catalogue_entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "entry_key": "entry_key",
+                        "position": "position",
+                        "entry_status": "entry_status",
+                        "title": "title",
+                        "category": "category",
+                        "listing_url": "listing_url",
+                        "proposed_slug": "proposed_slug",
+                        "batch_number": "batch_number",
+                        "brief_path": "brief_path",
+                        "workflow_summary": "workflow_summary",
+                        "capabilities_json": "capabilities_json",
+                        "snapshot_as_of": "snapshot_as_of",
+                        "recheck_status": "recheck_status",
+                        "rechecked_at": "rechecked_at",
+                        "rechecked_by": "rechecked_by",
+                        "recheck_notes": "recheck_notes",
+                        "source_origin": "source_origin",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "verification_checklist_note": "verification_checklist_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Business App Finder application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Catalogue Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"catalogue_entries\" in Business App Finder. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_key",
+                    "type": "short_text",
+                    "label": "Entry Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "position",
+                    "type": "number",
+                    "label": "Position",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_status",
+                    "type": "short_text",
+                    "label": "Entry Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_url",
+                    "type": "url",
+                    "label": "Listing URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_slug",
+                    "type": "short_text",
+                    "label": "Proposed Slug",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_number",
+                    "type": "number",
+                    "label": "Batch Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "brief_path",
+                    "type": "short_text",
+                    "label": "Brief Path",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workflow_summary",
+                    "type": "long_text",
+                    "label": "Workflow Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capabilities_json",
+                    "type": "long_text",
+                    "label": "Capabilities Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_as_of",
+                    "type": "short_text",
+                    "label": "Snapshot As Of",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recheck_status",
+                    "type": "short_text",
+                    "label": "Recheck Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rechecked_at",
+                    "type": "short_text",
+                    "label": "Rechecked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rechecked_by",
+                    "type": "short_text",
+                    "label": "Rechecked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recheck_notes",
+                    "type": "long_text",
+                    "label": "Recheck Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_origin",
+                    "type": "short_text",
+                    "label": "Source Origin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_checklist_note",
+                    "type": "long_text",
+                    "label": "Verification Checklist Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Catalogue Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:catalogue-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Catalogue Entries by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:catalogue-entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Catalogue Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:catalogue-entries",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "business-tasks",
+            "title": "Business Tasks",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"business_tasks\" in Business App Finder.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Business Tasks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-469-business-app-finder-suite-planner-app",
+                    "table": "business_tasks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_id": "plan_id",
+                        "task_code": "task_code",
+                        "task_name": "task_name",
+                        "required_capability": "required_capability",
+                        "priority": "priority",
+                        "coverage_state": "coverage_state",
+                        "current_workaround": "current_workaround",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "acceptance_criterion": "acceptance_criterion"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Business App Finder application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Business Tasks",
+                    "description": "Read-only reporting view bound to SQLite table \"business_tasks\" in Business App Finder. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suite-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "task_code",
+                    "type": "short_text",
+                    "label": "Task Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "task_name",
+                    "type": "short_text",
+                    "label": "Task Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "required_capability",
+                    "type": "short_text",
+                    "label": "Required Capability",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_state",
+                    "type": "short_text",
+                    "label": "Coverage State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_workaround",
+                    "type": "short_text",
+                    "label": "Current Workaround",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acceptance_criterion",
+                    "type": "short_text",
+                    "label": "Acceptance Criterion",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Business Tasks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:business-tasks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Business Tasks by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:business-tasks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Business Tasks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:business-tasks",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "priority"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "installed-references",
+            "title": "Installed References",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"installed_references\" in Business App Finder.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Installed References",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-469-business-app-finder-suite-planner-app",
+                    "table": "installed_references",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_id": "plan_id",
+                        "catalogue_entry_id": "catalogue_entry_id",
+                        "entry_key": "entry_key",
+                        "reference_code": "reference_code",
+                        "installed_since_date": "installed_since_date",
+                        "workspace_label": "workspace_label",
+                        "retention_decision": "retention_decision",
+                        "duplicate_overlap_note": "duplicate_overlap_note",
+                        "notes": "notes",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "manual_verification_ref": "manual_verification_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Business App Finder application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Installed References",
+                    "description": "Read-only reporting view bound to SQLite table \"installed_references\" in Business App Finder. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suite-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "catalogue_entry_id",
+                    "type": "linked_record",
+                    "label": "Catalogue Entry",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:catalogue-entries",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_key",
+                    "type": "short_text",
+                    "label": "Entry Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_code",
+                    "type": "short_text",
+                    "label": "Reference Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_since_date",
+                    "type": "date",
+                    "label": "Installed Since Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_label",
+                    "type": "short_text",
+                    "label": "Workspace Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retention_decision",
+                    "type": "short_text",
+                    "label": "Retention Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_overlap_note",
+                    "type": "short_text",
+                    "label": "Duplicate Overlap Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manual_verification_ref",
+                    "type": "short_text",
+                    "label": "Manual Verification Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Installed References",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:installed-references",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Installed References by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:installed-references",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Installed References",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:installed-references",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "capability-matches",
+            "title": "Capability Matches",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"capability_matches\" in Business App Finder.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Capability Matches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-469-business-app-finder-suite-planner-app",
+                    "table": "capability_matches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_id": "plan_id",
+                        "task_id": "task_id",
+                        "catalogue_entry_id": "catalogue_entry_id",
+                        "entry_key": "entry_key",
+                        "match_code": "match_code",
+                        "capability_matched": "capability_matched",
+                        "match_rationale": "match_rationale",
+                        "match_source": "match_source",
+                        "review_status": "review_status",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "suggestion_removed": "suggestion_removed",
+                        "removed_reason": "removed_reason",
+                        "removed_at": "removed_at",
+                        "removed_by": "removed_by",
+                        "resolved_bucket": "resolved_bucket",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "reviewer_evidence_note": "reviewer_evidence_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Business App Finder application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Capability Matches",
+                    "description": "Read-only reporting view bound to SQLite table \"capability_matches\" in Business App Finder. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suite-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "task_id",
+                    "type": "linked_record",
+                    "label": "Task",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:business-tasks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "catalogue_entry_id",
+                    "type": "linked_record",
+                    "label": "Catalogue Entry",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:catalogue-entries",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_key",
+                    "type": "short_text",
+                    "label": "Entry Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "match_code",
+                    "type": "short_text",
+                    "label": "Match Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "capability_matched",
+                    "type": "short_text",
+                    "label": "Capability Matched",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "match_rationale",
+                    "type": "short_text",
+                    "label": "Match Rationale",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "match_source",
+                    "type": "short_text",
+                    "label": "Match Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_status",
+                    "type": "short_text",
+                    "label": "Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suggestion_removed",
+                    "type": "number",
+                    "label": "Suggestion Removed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_reason",
+                    "type": "long_text",
+                    "label": "Removed Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_at",
+                    "type": "short_text",
+                    "label": "Removed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_by",
+                    "type": "short_text",
+                    "label": "Removed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_bucket",
+                    "type": "short_text",
+                    "label": "Resolved Bucket",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_evidence_note",
+                    "type": "long_text",
+                    "label": "Reviewer Evidence Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Capability Matches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:capability-matches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Capability Matches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:capability-matches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Capability Matches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:capability-matches",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "coverage-gaps",
+            "title": "Coverage Gaps",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"coverage_gaps\" in Business App Finder.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Coverage Gaps",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-469-business-app-finder-suite-planner-app",
+                    "table": "coverage_gaps",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_id": "plan_id",
+                        "task_id": "task_id",
+                        "catalogue_entry_id": "catalogue_entry_id",
+                        "gap_code": "gap_code",
+                        "gap_type": "gap_type",
+                        "proposed_entry_key": "proposed_entry_key",
+                        "impact_summary": "impact_summary",
+                        "workaround_plan": "workaround_plan",
+                        "present_day_covered": "present_day_covered",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "interim_owner_note": "interim_owner_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Business App Finder application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Coverage Gaps",
+                    "description": "Read-only reporting view bound to SQLite table \"coverage_gaps\" in Business App Finder. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suite-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "task_id",
+                    "type": "linked_record",
+                    "label": "Task",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:business-tasks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "catalogue_entry_id",
+                    "type": "linked_record",
+                    "label": "Catalogue Entry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:catalogue-entries",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gap_code",
+                    "type": "short_text",
+                    "label": "Gap Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gap_type",
+                    "type": "short_text",
+                    "label": "Gap Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_entry_key",
+                    "type": "short_text",
+                    "label": "Proposed Entry Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "impact_summary",
+                    "type": "long_text",
+                    "label": "Impact Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workaround_plan",
+                    "type": "short_text",
+                    "label": "Workaround Plan",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "present_day_covered",
+                    "type": "number",
+                    "label": "Present Day Covered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "interim_owner_note",
+                    "type": "short_text",
+                    "label": "Interim Owner Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Coverage Gaps",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:coverage-gaps",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Coverage Gaps by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:coverage-gaps",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Coverage Gaps",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:coverage-gaps",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rollout-checklists",
+            "title": "Rollout Checklists",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rollout_checklists\" in Business App Finder.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rollout Checklists",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-469-business-app-finder-suite-planner-app",
+                    "table": "rollout_checklists",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_id": "plan_id",
+                        "checklist_code": "checklist_code",
+                        "checklist_title": "checklist_title",
+                        "pass_number": "pass_number",
+                        "retained_count": "retained_count",
+                        "suggested_count": "suggested_count",
+                        "proposal_gap_count": "proposal_gap_count",
+                        "unknown_count": "unknown_count",
+                        "rechecked_suggestions_verified": "rechecked_suggestions_verified",
+                        "no_auto_install_attestation": "no_auto_install_attestation",
+                        "snapshot_json": "snapshot_json",
+                        "sealed_by": "sealed_by",
+                        "sealed_at": "sealed_at",
+                        "checklist_status": "checklist_status",
+                        "superseded_by_id": "superseded_by_id",
+                        "supersede_reason": "supersede_reason",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "client_signoff_note": "client_signoff_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Business App Finder application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rollout Checklists",
+                    "description": "Read-only reporting view bound to SQLite table \"rollout_checklists\" in Business App Finder. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suite-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "checklist_code",
+                    "type": "long_text",
+                    "label": "Checklist Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_title",
+                    "type": "long_text",
+                    "label": "Checklist Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pass_number",
+                    "type": "number",
+                    "label": "Pass Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retained_count",
+                    "type": "number",
+                    "label": "Retained Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suggested_count",
+                    "type": "number",
+                    "label": "Suggested Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposal_gap_count",
+                    "type": "number",
+                    "label": "Proposal Gap Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unknown_count",
+                    "type": "number",
+                    "label": "Unknown Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rechecked_suggestions_verified",
+                    "type": "number",
+                    "label": "Rechecked Suggestions Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "no_auto_install_attestation",
+                    "type": "short_text",
+                    "label": "No Auto Install Attestation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_status",
+                    "type": "long_text",
+                    "label": "Checklist Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_id",
+                    "type": "number",
+                    "label": "Superseded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersede_reason",
+                    "type": "long_text",
+                    "label": "Supersede Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_signoff_note",
+                    "type": "short_text",
+                    "label": "Client Signoff Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rollout Checklists",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rollout-checklists",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rollout Checklists by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rollout-checklists",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rollout Checklists",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rollout-checklists",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-469-business-app-finder-suite-planner-app",
+            "name": "Business App Finder",
+            "description": "Guide business owners and consultants across the 500-entry FormLogic catalogue (281 verified marketplace listings and 219 proposed concepts) before installation. Retain installed apps without duplication, require reviewed capability matches and listing rechecks, separate proposal-only gaps from available apps, preview the exact tasks uncovered when removing a suggestion, and export an adoption rollout checklist with zero automatic provisioning.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-469-business-app-finder-suite-planner-forms",
+            "name": "Business App Finder Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Business App Finder's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-469-business-app-finder-suite-planner-app",
+                "linkedSoftnAppId": "@packApp:fl-469-business-app-finder-suite-planner-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "suite-plans",
+                    "displayName": "Suite Plans",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "catalogue-entries",
+                    "displayName": "Catalogue Entries",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "business-tasks",
+                    "displayName": "Business Tasks",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "installed-references",
+                    "displayName": "Installed References",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "capability-matches",
+                    "displayName": "Capability Matches",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "coverage-gaps",
+                    "displayName": "Coverage Gaps",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rollout-checklists",
+                    "displayName": "Rollout Checklists",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_suite_plans",
+                    "kind": "chart",
+                    "name": "Total Suite Plans",
+                    "spec": {
+                        "formId": "@pack:suite-plans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_catalogue_entries",
+                    "kind": "chart",
+                    "name": "Total Catalogue Entries",
+                    "spec": {
+                        "formId": "@pack:catalogue-entries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_catalogue_entries",
+                    "kind": "chart",
+                    "name": "Catalogue Entries by Category",
+                    "spec": {
+                        "formId": "@pack:catalogue-entries",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_business_tasks",
+                    "kind": "chart",
+                    "name": "Total Business Tasks",
+                    "spec": {
+                        "formId": "@pack:business-tasks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_installed_references",
+                    "kind": "chart",
+                    "name": "Total Installed References",
+                    "spec": {
+                        "formId": "@pack:installed-references",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Suite Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:suite-plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Catalogue Entries",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:catalogue-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Catalogue Entries by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:catalogue-entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Business Tasks",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:business-tasks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Installed References",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:installed-references",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suite-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suite-plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "suite-plans",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "suite-plans",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "catalogue-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "catalogue-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "business-tasks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "business-tasks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "installed-references",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "installed-references",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "capability-matches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "capability-matches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "coverage-gaps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "coverage-gaps",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rollout-checklists",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rollout-checklists",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suite-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suite-plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "catalogue-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "catalogue-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "business-tasks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "business-tasks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "installed-references",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "installed-references",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "capability-matches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "capability-matches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "coverage-gaps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "coverage-gaps",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rollout-checklists",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rollout-checklists",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

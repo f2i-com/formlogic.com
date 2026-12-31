@@ -1,0 +1,39 @@
+{
+  "id": "fl-073-coffee-roastery-batches",
+  "slug": "fl-073-coffee-roastery-batches",
+  "catalogueId": "FL-073",
+  "name": "Coffee Roastery Batch & Wholesale Orders",
+  "shortName": "Coffee Roastery Batch & Wholesale Orders",
+  "description": "Link incoming green-bean lots to roast batch records, exact integer-gram yields, and packed bag lines. Wholesale café orders reserve packed quantities by roast date, a 9 kg output permits at most 36 full 250 g bags with zero over-packing, and staff compare actual vs expected yield and produce traceable café recipient lists for every batch.",
+  "icon": "Coffee",
+  "category": "Food production & hospitality",
+  "tags": [
+    "green beans",
+    "roast tracking"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-073-coffee-roastery-batches.softn",
+  "softnArchiveSha256": "4e64c438818185a822cb9fad95a4ebcd93bbb8e5600c24ac43740866a3103059",
+  "softnPackAppId": "fl-073-coffee-roastery-batches-app",
+  "formsPackAppId": "fl-073-coffee-roastery-batches-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "lots",
+    "blends",
+    "roasts",
+    "bags",
+    "accounts",
+    "orders",
+    "allocations",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

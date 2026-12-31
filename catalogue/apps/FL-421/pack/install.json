@@ -1,0 +1,2705 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-421-cycle-count-stock-variance-investigations",
+        "name": "Cycle Count & Stock Variance Investigations (SoftN + Forms)",
+        "description": "Schedule blind bin counts, record in-flight stock movements while counts are under way, assign blind recounts without revealing expected stock to staff, and export SHA-256 sealed proposed stock adjustments only after approval.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-421",
+            "cycle-count",
+            "blind-count",
+            "stock-variance",
+            "inventory-reconciliation",
+            "warehouse-supervision",
+            "proposed-adjustments"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "bins",
+            "title": "Bins",
+            "icon": "ClipboardCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"bins\" in Cycle Count & Stock Variance Investigations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bins",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-421-cycle-count-stock-variance-investigations-app",
+                    "table": "bins",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bin_code": "bin_code",
+                        "bin_name": "bin_name",
+                        "zone_name": "zone_name",
+                        "aisle_bay": "aisle_bay",
+                        "storage_type": "storage_type",
+                        "supervisor_name": "supervisor_name",
+                        "supervisor_email": "supervisor_email",
+                        "commissioned_date": "commissioned_date",
+                        "bin_notes": "bin_notes",
+                        "location_map_url": "location_map_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#172554",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bins",
+                    "description": "Synced live to SQLite table \"bins\" in Cycle Count & Stock Variance Investigations. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_code",
+                    "type": "short_text",
+                    "label": "Bin Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_name",
+                    "type": "short_text",
+                    "label": "Bin Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aisle_bay",
+                    "type": "short_text",
+                    "label": "Aisle Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_type",
+                    "type": "short_text",
+                    "label": "Storage Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_name",
+                    "type": "short_text",
+                    "label": "Supervisor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_email",
+                    "type": "email",
+                    "label": "Supervisor Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commissioned_date",
+                    "type": "date",
+                    "label": "Commissioned Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_notes",
+                    "type": "long_text",
+                    "label": "Bin Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_map_url",
+                    "type": "url",
+                    "label": "Location Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bins",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bins",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bins",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bins",
+                                "titleField": "bin_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "skus",
+            "title": "SKUs",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"skus\" in Cycle Count & Stock Variance Investigations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save SKUs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-421-cycle-count-stock-variance-investigations-app",
+                    "table": "skus",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sku_code": "sku_code",
+                        "sku_name": "sku_name",
+                        "category": "category",
+                        "uom": "uom",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "currency": "currency",
+                        "abc_class": "abc_class",
+                        "lot_tracked": "lot_tracked",
+                        "sku_notes": "sku_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cycle Count & Stock Variance Investigations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#172554",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "SKUs",
+                    "description": "Read-only reporting view bound to SQLite table \"skus\" in Cycle Count & Stock Variance Investigations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_name",
+                    "type": "short_text",
+                    "label": "SKU Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uom",
+                    "type": "short_text",
+                    "label": "Uom",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abc_class",
+                    "type": "short_text",
+                    "label": "Abc Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_tracked",
+                    "type": "number",
+                    "label": "Lot Tracked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_notes",
+                    "type": "long_text",
+                    "label": "SKU Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total SKUs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "SKUs by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent SKUs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:skus",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "snapshots",
+            "title": "Snapshots",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"snapshots\" in Cycle Count & Stock Variance Investigations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Snapshots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-421-cycle-count-stock-variance-investigations-app",
+                    "table": "snapshots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "snapshot_code": "snapshot_code",
+                        "bin_id": "bin_id",
+                        "bin_code": "bin_code",
+                        "bin_name": "bin_name",
+                        "sku_id": "sku_id",
+                        "sku_code": "sku_code",
+                        "sku_name": "sku_name",
+                        "uom": "uom",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "currency": "currency",
+                        "snapshot_at": "snapshot_at",
+                        "baseline_qty_milli": "baseline_qty_milli",
+                        "net_movements_milli": "net_movements_milli",
+                        "expected_at_latest_milli": "expected_at_latest_milli",
+                        "movement_count": "movement_count",
+                        "count_count": "count_count",
+                        "recount_count": "recount_count",
+                        "snapshot_notes": "snapshot_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_paused": "was_paused",
+                        "was_cancelled": "was_cancelled",
+                        "pre_archive_status": "pre_archive_status",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "wms_batch_ref": "wms_batch_ref",
+                        "count_sheet_url": "count_sheet_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cycle Count & Stock Variance Investigations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#172554",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Snapshots",
+                    "description": "Read-only reporting view bound to SQLite table \"snapshots\" in Cycle Count & Stock Variance Investigations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_code",
+                    "type": "short_text",
+                    "label": "Bin Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_name",
+                    "type": "short_text",
+                    "label": "Bin Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_name",
+                    "type": "short_text",
+                    "label": "SKU Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "uom",
+                    "type": "short_text",
+                    "label": "Uom",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_at",
+                    "type": "short_text",
+                    "label": "Snapshot At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_qty_milli",
+                    "type": "number",
+                    "label": "Baseline Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_movements_milli",
+                    "type": "number",
+                    "label": "Net Movements Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_at_latest_milli",
+                    "type": "number",
+                    "label": "Expected At Latest Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "movement_count",
+                    "type": "number",
+                    "label": "Movement Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "count_count",
+                    "type": "number",
+                    "label": "Count Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recount_count",
+                    "type": "number",
+                    "label": "Recount Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_notes",
+                    "type": "long_text",
+                    "label": "Snapshot Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wms_batch_ref",
+                    "type": "short_text",
+                    "label": "Wms Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "count_sheet_url",
+                    "type": "url",
+                    "label": "Count Sheet URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Snapshots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:snapshots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:snapshots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "movements",
+            "title": "Movements",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"movements\" in Cycle Count & Stock Variance Investigations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Movements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-421-cycle-count-stock-variance-investigations-app",
+                    "table": "movements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "movement_code": "movement_code",
+                        "snapshot_id": "snapshot_id",
+                        "snapshot_code": "snapshot_code",
+                        "bin_id": "bin_id",
+                        "bin_code": "bin_code",
+                        "sku_id": "sku_id",
+                        "sku_code": "sku_code",
+                        "direction": "direction",
+                        "qty_milli": "qty_milli",
+                        "signed_delta_milli": "signed_delta_milli",
+                        "occurred_at": "occurred_at",
+                        "reference_doc": "reference_doc",
+                        "movement_notes": "movement_notes",
+                        "status": "status",
+                        "was_voided": "was_voided",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cycle Count & Stock Variance Investigations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#172554",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Movements",
+                    "description": "Read-only reporting view bound to SQLite table \"movements\" in Cycle Count & Stock Variance Investigations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "movement_code",
+                    "type": "short_text",
+                    "label": "Movement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_id",
+                    "type": "linked_record",
+                    "label": "Snapshot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:snapshots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_code",
+                    "type": "short_text",
+                    "label": "Bin Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "direction",
+                    "type": "short_text",
+                    "label": "Direction",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_milli",
+                    "type": "number",
+                    "label": "Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_delta_milli",
+                    "type": "number",
+                    "label": "Signed Delta Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "occurred_at",
+                    "type": "short_text",
+                    "label": "Occurred At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_doc",
+                    "type": "short_text",
+                    "label": "Reference Doc",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "movement_notes",
+                    "type": "long_text",
+                    "label": "Movement Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Movements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:movements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "counts",
+            "title": "Counts",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"counts\" in Cycle Count & Stock Variance Investigations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Counts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-421-cycle-count-stock-variance-investigations-app",
+                    "table": "counts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "count_code": "count_code",
+                        "snapshot_id": "snapshot_id",
+                        "snapshot_code": "snapshot_code",
+                        "bin_id": "bin_id",
+                        "bin_code": "bin_code",
+                        "sku_id": "sku_id",
+                        "sku_code": "sku_code",
+                        "sku_name": "sku_name",
+                        "uom": "uom",
+                        "count_sequence": "count_sequence",
+                        "assigned_counter_name": "assigned_counter_name",
+                        "assigned_counter_user_id": "assigned_counter_user_id",
+                        "scheduled_date": "scheduled_date",
+                        "counted_at": "counted_at",
+                        "is_blind": "is_blind",
+                        "counted_qty_milli": "counted_qty_milli",
+                        "baseline_qty_milli": "baseline_qty_milli",
+                        "movements_delta_milli": "movements_delta_milli",
+                        "expected_qty_milli": "expected_qty_milli",
+                        "variance_qty_milli": "variance_qty_milli",
+                        "variance_value_cents": "variance_value_cents",
+                        "applied_movement_ids_json": "applied_movement_ids_json",
+                        "count_notes": "count_notes",
+                        "status": "status",
+                        "was_submitted": "was_submitted",
+                        "was_superseded": "was_superseded",
+                        "was_cancelled": "was_cancelled",
+                        "pre_archive_status": "pre_archive_status",
+                        "sealed_count_json": "sealed_count_json",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cycle Count & Stock Variance Investigations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#172554",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Counts",
+                    "description": "Read-only reporting view bound to SQLite table \"counts\" in Cycle Count & Stock Variance Investigations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "count_code",
+                    "type": "short_text",
+                    "label": "Count Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_id",
+                    "type": "linked_record",
+                    "label": "Snapshot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:snapshots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_code",
+                    "type": "short_text",
+                    "label": "Bin Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_name",
+                    "type": "short_text",
+                    "label": "SKU Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "uom",
+                    "type": "short_text",
+                    "label": "Uom",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "count_sequence",
+                    "type": "number",
+                    "label": "Count Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_counter_name",
+                    "type": "short_text",
+                    "label": "Assigned Counter Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_counter_user_id",
+                    "type": "short_text",
+                    "label": "Assigned Counter User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_at",
+                    "type": "short_text",
+                    "label": "Counted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_blind",
+                    "type": "number",
+                    "label": "Is Blind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_qty_milli",
+                    "type": "number",
+                    "label": "Counted Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_qty_milli",
+                    "type": "number",
+                    "label": "Baseline Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "movements_delta_milli",
+                    "type": "number",
+                    "label": "Movements Delta Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_qty_milli",
+                    "type": "number",
+                    "label": "Expected Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_qty_milli",
+                    "type": "number",
+                    "label": "Variance Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_value_cents",
+                    "type": "number",
+                    "label": "Variance Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_movement_ids_json",
+                    "type": "long_text",
+                    "label": "Applied Movement Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "count_notes",
+                    "type": "long_text",
+                    "label": "Count Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_submitted",
+                    "type": "number",
+                    "label": "Was Submitted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_count_json",
+                    "type": "long_text",
+                    "label": "Sealed Count Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Counts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:counts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Counts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:counts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Counts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:counts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "recounts",
+            "title": "Recounts",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"recounts\" in Cycle Count & Stock Variance Investigations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Recounts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-421-cycle-count-stock-variance-investigations-app",
+                    "table": "recounts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "recount_code": "recount_code",
+                        "snapshot_id": "snapshot_id",
+                        "snapshot_code": "snapshot_code",
+                        "source_count_id": "source_count_id",
+                        "source_count_code": "source_count_code",
+                        "bin_id": "bin_id",
+                        "bin_code": "bin_code",
+                        "sku_id": "sku_id",
+                        "sku_code": "sku_code",
+                        "sku_name": "sku_name",
+                        "uom": "uom",
+                        "recount_reason": "recount_reason",
+                        "assigned_counter_name": "assigned_counter_name",
+                        "assigned_counter_user_id": "assigned_counter_user_id",
+                        "scheduled_date": "scheduled_date",
+                        "recounted_at": "recounted_at",
+                        "is_blind": "is_blind",
+                        "counted_qty_milli": "counted_qty_milli",
+                        "baseline_qty_milli": "baseline_qty_milli",
+                        "movements_delta_milli": "movements_delta_milli",
+                        "expected_qty_milli": "expected_qty_milli",
+                        "variance_qty_milli": "variance_qty_milli",
+                        "variance_value_cents": "variance_value_cents",
+                        "applied_movement_ids_json": "applied_movement_ids_json",
+                        "recount_notes": "recount_notes",
+                        "status": "status",
+                        "was_submitted": "was_submitted",
+                        "was_superseded": "was_superseded",
+                        "was_cancelled": "was_cancelled",
+                        "pre_archive_status": "pre_archive_status",
+                        "sealed_recount_json": "sealed_recount_json",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cycle Count & Stock Variance Investigations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#172554",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Recounts",
+                    "description": "Read-only reporting view bound to SQLite table \"recounts\" in Cycle Count & Stock Variance Investigations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recount_code",
+                    "type": "short_text",
+                    "label": "Recount Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_id",
+                    "type": "linked_record",
+                    "label": "Snapshot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:snapshots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_count_id",
+                    "type": "number",
+                    "label": "Source Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_count_code",
+                    "type": "short_text",
+                    "label": "Source Count Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_code",
+                    "type": "short_text",
+                    "label": "Bin Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_name",
+                    "type": "short_text",
+                    "label": "SKU Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "uom",
+                    "type": "short_text",
+                    "label": "Uom",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recount_reason",
+                    "type": "long_text",
+                    "label": "Recount Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_counter_name",
+                    "type": "short_text",
+                    "label": "Assigned Counter Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_counter_user_id",
+                    "type": "short_text",
+                    "label": "Assigned Counter User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recounted_at",
+                    "type": "short_text",
+                    "label": "Recounted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_blind",
+                    "type": "number",
+                    "label": "Is Blind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_qty_milli",
+                    "type": "number",
+                    "label": "Counted Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_qty_milli",
+                    "type": "number",
+                    "label": "Baseline Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "movements_delta_milli",
+                    "type": "number",
+                    "label": "Movements Delta Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_qty_milli",
+                    "type": "number",
+                    "label": "Expected Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_qty_milli",
+                    "type": "number",
+                    "label": "Variance Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_value_cents",
+                    "type": "number",
+                    "label": "Variance Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_movement_ids_json",
+                    "type": "long_text",
+                    "label": "Applied Movement Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recount_notes",
+                    "type": "long_text",
+                    "label": "Recount Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_submitted",
+                    "type": "number",
+                    "label": "Was Submitted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_recount_json",
+                    "type": "long_text",
+                    "label": "Sealed Recount Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Recounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:recounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Recounts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:recounts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Recounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:recounts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "variances",
+            "title": "Variances",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"variances\" in Cycle Count & Stock Variance Investigations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Variances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-421-cycle-count-stock-variance-investigations-app",
+                    "table": "variances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "variance_code": "variance_code",
+                        "snapshot_id": "snapshot_id",
+                        "snapshot_code": "snapshot_code",
+                        "bin_id": "bin_id",
+                        "bin_code": "bin_code",
+                        "bin_name": "bin_name",
+                        "sku_id": "sku_id",
+                        "sku_code": "sku_code",
+                        "sku_name": "sku_name",
+                        "uom": "uom",
+                        "source_type": "source_type",
+                        "source_count_id": "source_count_id",
+                        "source_recount_id": "source_recount_id",
+                        "baseline_qty_milli": "baseline_qty_milli",
+                        "movements_delta_milli": "movements_delta_milli",
+                        "expected_qty_milli": "expected_qty_milli",
+                        "counted_qty_milli": "counted_qty_milli",
+                        "variance_qty_milli": "variance_qty_milli",
+                        "proposed_adjustment_milli": "proposed_adjustment_milli",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "variance_value_cents": "variance_value_cents",
+                        "currency": "currency",
+                        "applied_movement_ids_json": "applied_movement_ids_json",
+                        "root_cause": "root_cause",
+                        "investigation_notes": "investigation_notes",
+                        "approved_by_name": "approved_by_name",
+                        "approved_at": "approved_at",
+                        "rejected_reason": "rejected_reason",
+                        "status": "status",
+                        "was_approved": "was_approved",
+                        "was_rejected": "was_rejected",
+                        "was_superseded": "was_superseded",
+                        "pre_archive_status": "pre_archive_status",
+                        "sealed_adjustment_json": "sealed_adjustment_json",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "erp_journal_ref": "erp_journal_ref",
+                        "adjustment_memo": "adjustment_memo"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cycle Count & Stock Variance Investigations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#172554",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Variances",
+                    "description": "Read-only reporting view bound to SQLite table \"variances\" in Cycle Count & Stock Variance Investigations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_code",
+                    "type": "short_text",
+                    "label": "Variance Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_id",
+                    "type": "linked_record",
+                    "label": "Snapshot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:snapshots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bins",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_code",
+                    "type": "short_text",
+                    "label": "Bin Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_name",
+                    "type": "short_text",
+                    "label": "Bin Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_name",
+                    "type": "short_text",
+                    "label": "SKU Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "uom",
+                    "type": "short_text",
+                    "label": "Uom",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_type",
+                    "type": "short_text",
+                    "label": "Source Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_count_id",
+                    "type": "number",
+                    "label": "Source Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_recount_id",
+                    "type": "number",
+                    "label": "Source Recount",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_qty_milli",
+                    "type": "number",
+                    "label": "Baseline Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "movements_delta_milli",
+                    "type": "number",
+                    "label": "Movements Delta Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_qty_milli",
+                    "type": "number",
+                    "label": "Expected Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_qty_milli",
+                    "type": "number",
+                    "label": "Counted Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_qty_milli",
+                    "type": "number",
+                    "label": "Variance Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_adjustment_milli",
+                    "type": "number",
+                    "label": "Proposed Adjustment Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_value_cents",
+                    "type": "number",
+                    "label": "Variance Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_movement_ids_json",
+                    "type": "long_text",
+                    "label": "Applied Movement Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "root_cause",
+                    "type": "short_text",
+                    "label": "Root Cause",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "investigation_notes",
+                    "type": "long_text",
+                    "label": "Investigation Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_reason",
+                    "type": "long_text",
+                    "label": "Rejected Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_rejected",
+                    "type": "number",
+                    "label": "Was Rejected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_adjustment_json",
+                    "type": "long_text",
+                    "label": "Sealed Adjustment Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "erp_journal_ref",
+                    "type": "short_text",
+                    "label": "Erp Journal Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_memo",
+                    "type": "short_text",
+                    "label": "Adjustment Memo",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Variances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Variances by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Variances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:variances",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-421-cycle-count-stock-variance-investigations-app",
+            "name": "Cycle Count & Stock Variance Investigations",
+            "description": "Schedule blind bin counts, record in-flight stock movements while counts are under way, assign blind recounts without revealing expected stock to staff, and export SHA-256 sealed proposed stock adjustments only after approval.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#172554",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-421-cycle-count-stock-variance-investigations-forms",
+            "name": "Cycle Count & Stock Variance Investigations Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Cycle Count & Stock Variance Investigations's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-421-cycle-count-stock-variance-investigations-app",
+                "linkedSoftnAppId": "@packApp:fl-421-cycle-count-stock-variance-investigations-app"
+            },
+            "theme": {
+                "primaryColor": "#172554",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "bins",
+                    "displayName": "Bins",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "skus",
+                    "displayName": "SKUs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "snapshots",
+                    "displayName": "Snapshots",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "movements",
+                    "displayName": "Movements",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "counts",
+                    "displayName": "Counts",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "recounts",
+                    "displayName": "Recounts",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "variances",
+                    "displayName": "Variances",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_bins",
+                    "kind": "chart",
+                    "name": "Total Bins",
+                    "spec": {
+                        "formId": "@pack:bins",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_skus",
+                    "kind": "chart",
+                    "name": "Total SKUs",
+                    "spec": {
+                        "formId": "@pack:skus",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_skus",
+                    "kind": "chart",
+                    "name": "SKUs by Category",
+                    "spec": {
+                        "formId": "@pack:skus",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_snapshots",
+                    "kind": "chart",
+                    "name": "Total Snapshots",
+                    "spec": {
+                        "formId": "@pack:snapshots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_movements",
+                    "kind": "chart",
+                    "name": "Total Movements",
+                    "spec": {
+                        "formId": "@pack:movements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Bins",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bins",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total SKUs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "SKUs by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Snapshots",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Movements",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "bins",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bins",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bins",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "bins",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "snapshots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "counts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "counts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "recounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "recounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "bins",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bins",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "snapshots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "counts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "counts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "recounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "recounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

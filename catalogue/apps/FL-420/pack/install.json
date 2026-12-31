@@ -1,0 +1,1971 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-420-online-order-edit-fulfilment-lock",
+        "name": "Online Order Edit & Fulfilment Lock (SoftN + Forms)",
+        "description": "Compare requested post-checkout address, quantity, or item edits against live warehouse pick states, reserve proposed changes, hold revisions racing with active picking for mandatory warehouse acknowledgement, void superseded pick slips on approval, and route post-dispatch requests to exceptions without changing sealed shipments. Excludes product alternatives (FL-324) and payment capture.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-420",
+            "order-edit",
+            "fulfilment-lock",
+            "warehouse-picking",
+            "pick-slips",
+            "ecommerce-dispatch",
+            "order-revisions"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "fulfilment-orders",
+            "title": "Fulfilment Orders",
+            "icon": "PackageCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"fulfilment_orders\" in Online Order Edit & Fulfilment Lock.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fulfilment Orders",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-420-online-order-edit-fulfilment-lock-app",
+                    "table": "fulfilment_orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "order_code": "order_code",
+                        "customer_name": "customer_name",
+                        "customer_email": "customer_email",
+                        "shipping_address": "shipping_address",
+                        "shipping_suburb": "shipping_suburb",
+                        "shipping_postcode": "shipping_postcode",
+                        "order_summary_url": "order_summary_url",
+                        "item_sku": "item_sku",
+                        "item_name": "item_name",
+                        "quantity": "quantity",
+                        "unit_price_cents": "unit_price_cents",
+                        "currency": "currency",
+                        "notes": "notes",
+                        "channel_order_ref": "channel_order_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fulfilment Orders",
+                    "description": "Synced live to SQLite table \"fulfilment_orders\" in Online Order Edit & Fulfilment Lock. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_code",
+                    "type": "short_text",
+                    "label": "Order Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipping_address",
+                    "type": "long_text",
+                    "label": "Shipping Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shipping_suburb",
+                    "type": "short_text",
+                    "label": "Shipping Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipping_postcode",
+                    "type": "short_text",
+                    "label": "Shipping Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_summary_url",
+                    "type": "url",
+                    "label": "Order Summary URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_sku",
+                    "type": "short_text",
+                    "label": "Item SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_order_ref",
+                    "type": "short_text",
+                    "label": "Channel Order Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fulfilment Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fulfilment-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fulfilment Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fulfilment-orders",
+                                "titleField": "customer_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-revisions",
+            "title": "Order Revisions",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_revisions\" in Online Order Edit & Fulfilment Lock.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-420-online-order-edit-fulfilment-lock-app",
+                    "table": "order_revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "revision_code": "revision_code",
+                        "order_id": "order_id",
+                        "revision_no": "revision_no",
+                        "requested_date": "requested_date",
+                        "requested_by_name": "requested_by_name",
+                        "pick_state_at_request": "pick_state_at_request",
+                        "reserved_qty_delta": "reserved_qty_delta",
+                        "reserved_delta_cents": "reserved_delta_cents",
+                        "currency": "currency",
+                        "requires_warehouse_ack": "requires_warehouse_ack",
+                        "exception_code_ref": "exception_code_ref",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "decision_date": "decision_date",
+                        "decision_by_name": "decision_by_name",
+                        "decision_by_user_id": "decision_by_user_id",
+                        "decision_notes": "decision_notes",
+                        "was_approved": "was_approved",
+                        "was_rejected": "was_rejected",
+                        "was_routed_exception": "was_routed_exception",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "sealed_revision_json": "sealed_revision_json",
+                        "sealed_revision_sha256": "sealed_revision_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "warehouse_zone_ref": "warehouse_zone_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Online Order Edit & Fulfilment Lock application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"order_revisions\" in Online Order Edit & Fulfilment Lock. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fulfilment-orders",
+                        "displayFieldIds": [
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_by_name",
+                    "type": "short_text",
+                    "label": "Requested By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pick_state_at_request",
+                    "type": "short_text",
+                    "label": "Pick State At Request",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_qty_delta",
+                    "type": "number",
+                    "label": "Reserved Qty Delta",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_delta_cents",
+                    "type": "number",
+                    "label": "Reserved Delta (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_warehouse_ack",
+                    "type": "number",
+                    "label": "Requires Warehouse Ack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code_ref",
+                    "type": "short_text",
+                    "label": "Exception Code Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_by_name",
+                    "type": "short_text",
+                    "label": "Decision By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_by_user_id",
+                    "type": "short_text",
+                    "label": "Decision By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_rejected",
+                    "type": "number",
+                    "label": "Was Rejected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_routed_exception",
+                    "type": "number",
+                    "label": "Was Routed Exception",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_revision_json",
+                    "type": "long_text",
+                    "label": "Sealed Revision Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_revision_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Revision Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_zone_ref",
+                    "type": "short_text",
+                    "label": "Warehouse Zone Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Order Revisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-revisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-changes",
+            "title": "Order Changes",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_changes\" in Online Order Edit & Fulfilment Lock.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Changes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-420-online-order-edit-fulfilment-lock-app",
+                    "table": "order_changes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "change_code": "change_code",
+                        "revision_id": "revision_id",
+                        "order_id": "order_id",
+                        "change_type": "change_type",
+                        "before_value": "before_value",
+                        "after_value": "after_value",
+                        "before_qty": "before_qty",
+                        "after_qty": "after_qty",
+                        "before_unit_cents": "before_unit_cents",
+                        "after_unit_cents": "after_unit_cents",
+                        "delta_cents": "delta_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Online Order Edit & Fulfilment Lock application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Changes",
+                    "description": "Read-only reporting view bound to SQLite table \"order_changes\" in Online Order Edit & Fulfilment Lock. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_code",
+                    "type": "short_text",
+                    "label": "Change Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-revisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fulfilment-orders",
+                        "displayFieldIds": [
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "change_type",
+                    "type": "short_text",
+                    "label": "Change Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "before_value",
+                    "type": "short_text",
+                    "label": "Before Value",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "after_value",
+                    "type": "short_text",
+                    "label": "After Value",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "before_qty",
+                    "type": "number",
+                    "label": "Before Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "after_qty",
+                    "type": "number",
+                    "label": "After Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "before_unit_cents",
+                    "type": "number",
+                    "label": "Before Unit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "after_unit_cents",
+                    "type": "number",
+                    "label": "After Unit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_cents",
+                    "type": "number",
+                    "label": "Delta (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Changes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-changes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Order Changes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-changes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Changes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-changes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pick-status-events",
+            "title": "Pick Status Events",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pick_status_events\" in Online Order Edit & Fulfilment Lock.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pick Status Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-420-online-order-edit-fulfilment-lock-app",
+                    "table": "pick_status_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "event_code": "event_code",
+                        "order_id": "order_id",
+                        "from_state": "from_state",
+                        "to_state": "to_state",
+                        "picker_name": "picker_name",
+                        "warehouse_station": "warehouse_station",
+                        "event_date": "event_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Online Order Edit & Fulfilment Lock application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pick Status Events",
+                    "description": "Read-only reporting view bound to SQLite table \"pick_status_events\" in Online Order Edit & Fulfilment Lock. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fulfilment-orders",
+                        "displayFieldIds": [
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_state",
+                    "type": "short_text",
+                    "label": "From State",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_state",
+                    "type": "short_text",
+                    "label": "To State",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "picker_name",
+                    "type": "short_text",
+                    "label": "Picker Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_station",
+                    "type": "short_text",
+                    "label": "Warehouse Station",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pick Status Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pick-status-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pick Status Events by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pick-status-events",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pick Status Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pick-status-events",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "warehouse-acknowledgements",
+            "title": "Warehouse Acknowledgements",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"warehouse_acknowledgements\" in Online Order Edit & Fulfilment Lock.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Warehouse Acknowledgements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-420-online-order-edit-fulfilment-lock-app",
+                    "table": "warehouse_acknowledgements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "ack_code": "ack_code",
+                        "revision_id": "revision_id",
+                        "order_id": "order_id",
+                        "responder_name": "responder_name",
+                        "responder_user_id": "responder_user_id",
+                        "warehouse_pick_state": "warehouse_pick_state",
+                        "response_decision": "response_decision",
+                        "response_date": "response_date",
+                        "response_notes": "response_notes",
+                        "status": "status",
+                        "sealed_ack_json": "sealed_ack_json",
+                        "sealed_ack_sha256": "sealed_ack_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Online Order Edit & Fulfilment Lock application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Warehouse Acknowledgements",
+                    "description": "Read-only reporting view bound to SQLite table \"warehouse_acknowledgements\" in Online Order Edit & Fulfilment Lock. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_code",
+                    "type": "short_text",
+                    "label": "Ack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-revisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fulfilment-orders",
+                        "displayFieldIds": [
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "responder_name",
+                    "type": "short_text",
+                    "label": "Responder Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responder_user_id",
+                    "type": "short_text",
+                    "label": "Responder User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_pick_state",
+                    "type": "short_text",
+                    "label": "Warehouse Pick State",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_decision",
+                    "type": "short_text",
+                    "label": "Response Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_date",
+                    "type": "date",
+                    "label": "Response Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_notes",
+                    "type": "long_text",
+                    "label": "Response Notes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_ack_json",
+                    "type": "long_text",
+                    "label": "Sealed Ack Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_ack_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Ack Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Warehouse Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:warehouse-acknowledgements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Warehouse Acknowledgements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:warehouse-acknowledgements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Warehouse Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:warehouse-acknowledgements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pick-slips",
+            "title": "Pick Slips",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pick_slips\" in Online Order Edit & Fulfilment Lock.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pick Slips",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-420-online-order-edit-fulfilment-lock-app",
+                    "table": "pick_slips",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "slip_code": "slip_code",
+                        "order_id": "order_id",
+                        "revision_id": "revision_id",
+                        "revision_no": "revision_no",
+                        "item_sku": "item_sku",
+                        "item_name": "item_name",
+                        "quantity": "quantity",
+                        "shipping_address": "shipping_address",
+                        "issued_date": "issued_date",
+                        "status": "status",
+                        "was_voided": "was_voided",
+                        "was_dispatched_sealed": "was_dispatched_sealed",
+                        "voided_date": "voided_date",
+                        "void_reason": "void_reason",
+                        "sealed_slip_json": "sealed_slip_json",
+                        "sealed_slip_sha256": "sealed_slip_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "carrier_service_ref": "carrier_service_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Online Order Edit & Fulfilment Lock application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pick Slips",
+                    "description": "Read-only reporting view bound to SQLite table \"pick_slips\" in Online Order Edit & Fulfilment Lock. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slip_code",
+                    "type": "short_text",
+                    "label": "Slip Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fulfilment-orders",
+                        "displayFieldIds": [
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:order-revisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_sku",
+                    "type": "short_text",
+                    "label": "Item SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shipping_address",
+                    "type": "long_text",
+                    "label": "Shipping Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_dispatched_sealed",
+                    "type": "number",
+                    "label": "Was Dispatched Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_date",
+                    "type": "date",
+                    "label": "Voided Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_slip_json",
+                    "type": "long_text",
+                    "label": "Sealed Slip Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_slip_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Slip Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_service_ref",
+                    "type": "short_text",
+                    "label": "Carrier Service Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pick Slips",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pick-slips",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pick Slips by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pick-slips",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pick Slips",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pick-slips",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-420-online-order-edit-fulfilment-lock-app",
+            "name": "Online Order Edit & Fulfilment Lock",
+            "description": "Compare requested post-checkout address, quantity, or item edits against live warehouse pick states, reserve proposed changes, hold revisions racing with active picking for mandatory warehouse acknowledgement, void superseded pick slips on approval, and route post-dispatch requests to exceptions without changing sealed shipments. Excludes product alternatives (FL-324) and payment capture.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-420-online-order-edit-fulfilment-lock-forms",
+            "name": "Online Order Edit & Fulfilment Lock Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Online Order Edit & Fulfilment Lock's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-420-online-order-edit-fulfilment-lock-app",
+                "linkedSoftnAppId": "@packApp:fl-420-online-order-edit-fulfilment-lock-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "fulfilment-orders",
+                    "displayName": "Fulfilment Orders",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-revisions",
+                    "displayName": "Order Revisions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-changes",
+                    "displayName": "Order Changes",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pick-status-events",
+                    "displayName": "Pick Status Events",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "warehouse-acknowledgements",
+                    "displayName": "Warehouse Acknowledgements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pick-slips",
+                    "displayName": "Pick Slips",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_fulfilment_orders",
+                    "kind": "chart",
+                    "name": "Total Fulfilment Orders",
+                    "spec": {
+                        "formId": "@pack:fulfilment-orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_order_revisions",
+                    "kind": "chart",
+                    "name": "Total Order Revisions",
+                    "spec": {
+                        "formId": "@pack:order-revisions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_order_revisions",
+                    "kind": "chart",
+                    "name": "Order Revisions by Status",
+                    "spec": {
+                        "formId": "@pack:order-revisions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_order_changes",
+                    "kind": "chart",
+                    "name": "Total Order Changes",
+                    "spec": {
+                        "formId": "@pack:order-changes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_pick_status_events",
+                    "kind": "chart",
+                    "name": "Total Pick Status Events",
+                    "spec": {
+                        "formId": "@pack:pick-status-events",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Fulfilment Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fulfilment-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Order Revisions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:order-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Order Revisions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:order-revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Order Changes",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:order-changes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Pick Status Events",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pick-status-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "fulfilment-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fulfilment-orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fulfilment-orders",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "fulfilment-orders",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "order-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-changes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-changes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pick-status-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pick-status-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "warehouse-acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "warehouse-acknowledgements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pick-slips",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pick-slips",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "fulfilment-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fulfilment-orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-changes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-changes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pick-status-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pick-status-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "warehouse-acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "warehouse-acknowledgements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pick-slips",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pick-slips",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

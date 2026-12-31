@@ -1,0 +1,2457 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-459-mystery-shopping-service-audits",
+        "name": "Service Audits (SoftN + Forms)",
+        "description": "Plan anonymous branch mystery shopping visits against dated questionnaires, attach redacted evidence, compare branch results by service standard, resolve disputed observations, and schedule follow-up rechecks.",
+        "version": "2.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-459",
+            "mystery-shopping",
+            "service-audits",
+            "retail-operations",
+            "branch-scorecards",
+            "quality-assurance"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "branches",
+            "title": "Branches",
+            "icon": "ClipboardCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"branches\" in Service Audits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Branches",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-459-mystery-shopping-service-audits-app",
+                    "table": "branches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "branch_code": "branch_code",
+                        "branch_name": "branch_name",
+                        "region": "region",
+                        "store_format": "store_format",
+                        "suburb_state": "suburb_state",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "manager_title": "manager_title",
+                        "branch_notes": "branch_notes",
+                        "audit_portal_url": "audit_portal_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1B2A4A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Branches",
+                    "description": "Synced live to SQLite table \"branches\" in Service Audits. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_name",
+                    "type": "short_text",
+                    "label": "Branch Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region",
+                    "type": "short_text",
+                    "label": "Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "store_format",
+                    "type": "short_text",
+                    "label": "Store Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_state",
+                    "type": "short_text",
+                    "label": "Suburb State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_title",
+                    "type": "short_text",
+                    "label": "Manager Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_notes",
+                    "type": "long_text",
+                    "label": "Branch Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "audit_portal_url",
+                    "type": "url",
+                    "label": "AUDit Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:branches",
+                                "titleField": "branch_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "questionnaires",
+            "title": "Questionnaires",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"questionnaires\" in Service Audits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Questionnaires",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-459-mystery-shopping-service-audits-app",
+                    "table": "questionnaires",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "questionnaire_code": "questionnaire_code",
+                        "rubric_family_code": "rubric_family_code",
+                        "title": "title",
+                        "revision_number": "revision_number",
+                        "effective_date": "effective_date",
+                        "pass_threshold_bps": "pass_threshold_bps",
+                        "criteria_count": "criteria_count",
+                        "total_weight": "total_weight",
+                        "is_superseded": "is_superseded",
+                        "rubric_notes": "rubric_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rubric_doc_url": "rubric_doc_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Audits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B2A4A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Questionnaires",
+                    "description": "Read-only reporting view bound to SQLite table \"questionnaires\" in Service Audits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "questionnaire_code",
+                    "type": "short_text",
+                    "label": "Questionnaire Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_family_code",
+                    "type": "short_text",
+                    "label": "Rubric Family Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pass_threshold_bps",
+                    "type": "number",
+                    "label": "Pass Threshold Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "criteria_count",
+                    "type": "number",
+                    "label": "Criteria Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_weight",
+                    "type": "number",
+                    "label": "Total Weight",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_superseded",
+                    "type": "number",
+                    "label": "Is Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_notes",
+                    "type": "long_text",
+                    "label": "Rubric Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_doc_url",
+                    "type": "url",
+                    "label": "Rubric Doc URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Questionnaires",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:questionnaires",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Questionnaires by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:questionnaires",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Questionnaires",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:questionnaires",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "questionnaire-criteria",
+            "title": "Questionnaire Criteria",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"questionnaire_criteria\" in Service Audits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Questionnaire Criteria",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-459-mystery-shopping-service-audits-app",
+                    "table": "questionnaire_criteria",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "criterion_code": "criterion_code",
+                        "questionnaire_id": "questionnaire_id",
+                        "questionnaire_code": "questionnaire_code",
+                        "service_standard": "service_standard",
+                        "prompt_text": "prompt_text",
+                        "weight": "weight",
+                        "is_required": "is_required",
+                        "allow_na": "allow_na",
+                        "sort_order": "sort_order",
+                        "guidance_notes": "guidance_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "standard_ref_code": "standard_ref_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Audits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B2A4A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Questionnaire Criteria",
+                    "description": "Read-only reporting view bound to SQLite table \"questionnaire_criteria\" in Service Audits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "criterion_code",
+                    "type": "short_text",
+                    "label": "Criterion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "questionnaire_id",
+                    "type": "linked_record",
+                    "label": "Questionnaire",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:questionnaires",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "questionnaire_code",
+                    "type": "short_text",
+                    "label": "Questionnaire Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_standard",
+                    "type": "short_text",
+                    "label": "Service Standard",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prompt_text",
+                    "type": "short_text",
+                    "label": "Prompt Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weight",
+                    "type": "number",
+                    "label": "Weight",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required",
+                    "type": "number",
+                    "label": "Is Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_na",
+                    "type": "number",
+                    "label": "Allow Na",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guidance_notes",
+                    "type": "long_text",
+                    "label": "Guidance Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "standard_ref_code",
+                    "type": "short_text",
+                    "label": "Standard Ref Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Questionnaire Criteria",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:questionnaire-criteria",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Questionnaire Criteria by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:questionnaire-criteria",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Questionnaire Criteria",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:questionnaire-criteria",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in Service Audits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-459-mystery-shopping-service-audits-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "visit_code": "visit_code",
+                        "branch_id": "branch_id",
+                        "branch_code": "branch_code",
+                        "branch_name": "branch_name",
+                        "questionnaire_id": "questionnaire_id",
+                        "questionnaire_code": "questionnaire_code",
+                        "rubric_family_code": "rubric_family_code",
+                        "rubric_revision_snapshot": "rubric_revision_snapshot",
+                        "pass_threshold_bps_snapshot": "pass_threshold_bps_snapshot",
+                        "scheduled_date": "scheduled_date",
+                        "visit_date": "visit_date",
+                        "daypart": "daypart",
+                        "assessor_alias": "assessor_alias",
+                        "review_status": "review_status",
+                        "total_criteria_count": "total_criteria_count",
+                        "answered_count": "answered_count",
+                        "na_count": "na_count",
+                        "unanswered_required_count": "unanswered_required_count",
+                        "is_complete": "is_complete",
+                        "earned_weight": "earned_weight",
+                        "applicable_weight": "applicable_weight",
+                        "score_bps": "score_bps",
+                        "score_percent": "score_percent",
+                        "passed_threshold": "passed_threshold",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "void_reason": "void_reason",
+                        "was_sealed": "was_sealed",
+                        "sealed_at": "sealed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "visit_notes": "visit_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "report_ref": "report_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Audits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B2A4A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in Service Audits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_code",
+                    "type": "short_text",
+                    "label": "Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_name",
+                    "type": "short_text",
+                    "label": "Branch Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "questionnaire_id",
+                    "type": "linked_record",
+                    "label": "Questionnaire",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:questionnaires",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "questionnaire_code",
+                    "type": "short_text",
+                    "label": "Questionnaire Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_family_code",
+                    "type": "short_text",
+                    "label": "Rubric Family Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_revision_snapshot",
+                    "type": "number",
+                    "label": "Rubric Revision Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pass_threshold_bps_snapshot",
+                    "type": "number",
+                    "label": "Pass Threshold Bps Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daypart",
+                    "type": "short_text",
+                    "label": "Daypart",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessor_alias",
+                    "type": "short_text",
+                    "label": "Assessor Alias",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_status",
+                    "type": "short_text",
+                    "label": "Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_criteria_count",
+                    "type": "number",
+                    "label": "Total Criteria Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "answered_count",
+                    "type": "number",
+                    "label": "Answered Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "na_count",
+                    "type": "number",
+                    "label": "Na Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unanswered_required_count",
+                    "type": "number",
+                    "label": "Unanswered Required Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_complete",
+                    "type": "number",
+                    "label": "Is Complete",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "earned_weight",
+                    "type": "number",
+                    "label": "Earned Weight",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applicable_weight",
+                    "type": "number",
+                    "label": "Applicable Weight",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "score_bps",
+                    "type": "number",
+                    "label": "Score Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "score_percent",
+                    "type": "number",
+                    "label": "Score Percent",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_threshold",
+                    "type": "number",
+                    "label": "Passed Threshold",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_notes",
+                    "type": "long_text",
+                    "label": "Visit Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "report_ref",
+                    "type": "short_text",
+                    "label": "Report Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visit-observations",
+            "title": "Visit Observations",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visit_observations\" in Service Audits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visit Observations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-459-mystery-shopping-service-audits-app",
+                    "table": "visit_observations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "observation_code": "observation_code",
+                        "visit_id": "visit_id",
+                        "visit_code": "visit_code",
+                        "branch_id": "branch_id",
+                        "branch_code": "branch_code",
+                        "criterion_id": "criterion_id",
+                        "criterion_code": "criterion_code",
+                        "service_standard": "service_standard",
+                        "prompt_text": "prompt_text",
+                        "weight_snapshot": "weight_snapshot",
+                        "is_required_snapshot": "is_required_snapshot",
+                        "allow_na_snapshot": "allow_na_snapshot",
+                        "sort_order": "sort_order",
+                        "outcome": "outcome",
+                        "evidence_ref": "evidence_ref",
+                        "redaction_status": "redaction_status",
+                        "redaction_notes": "redaction_notes",
+                        "observation_notes": "observation_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "redacted_evidence_url": "redacted_evidence_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Audits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B2A4A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visit Observations",
+                    "description": "Read-only reporting view bound to SQLite table \"visit_observations\" in Service Audits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "observation_code",
+                    "type": "short_text",
+                    "label": "Observation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_code",
+                    "type": "short_text",
+                    "label": "Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "criterion_id",
+                    "type": "number",
+                    "label": "Criterion",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "criterion_code",
+                    "type": "short_text",
+                    "label": "Criterion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_standard",
+                    "type": "short_text",
+                    "label": "Service Standard",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prompt_text",
+                    "type": "short_text",
+                    "label": "Prompt Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_snapshot",
+                    "type": "number",
+                    "label": "Weight Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required_snapshot",
+                    "type": "number",
+                    "label": "Is Required Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_na_snapshot",
+                    "type": "number",
+                    "label": "Allow Na Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "redaction_status",
+                    "type": "short_text",
+                    "label": "Redaction Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "redaction_notes",
+                    "type": "long_text",
+                    "label": "Redaction Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observation_notes",
+                    "type": "long_text",
+                    "label": "Observation Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "redacted_evidence_url",
+                    "type": "url",
+                    "label": "Redacted Evidence URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visit Observations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visit-observations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visit Observations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visit-observations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visit Observations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visit-observations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "observation-reviews",
+            "title": "Observation Reviews",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"observation_reviews\" in Service Audits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Observation Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-459-mystery-shopping-service-audits-app",
+                    "table": "observation_reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "review_code": "review_code",
+                        "visit_id": "visit_id",
+                        "visit_code": "visit_code",
+                        "branch_id": "branch_id",
+                        "branch_code": "branch_code",
+                        "observation_id": "observation_id",
+                        "observation_code": "observation_code",
+                        "review_type": "review_type",
+                        "review_state": "review_state",
+                        "dispute_reason": "dispute_reason",
+                        "original_outcome": "original_outcome",
+                        "proposed_outcome": "proposed_outcome",
+                        "resolution_notes": "resolution_notes",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "case_ref": "case_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Audits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B2A4A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Observation Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"observation_reviews\" in Service Audits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_code",
+                    "type": "short_text",
+                    "label": "Review Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_code",
+                    "type": "short_text",
+                    "label": "Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "observation_id",
+                    "type": "linked_record",
+                    "label": "Observation",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:visit-observations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "observation_code",
+                    "type": "short_text",
+                    "label": "Observation Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_type",
+                    "type": "short_text",
+                    "label": "Review Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_state",
+                    "type": "short_text",
+                    "label": "Review State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_reason",
+                    "type": "long_text",
+                    "label": "Dispute Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_outcome",
+                    "type": "short_text",
+                    "label": "Original Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_outcome",
+                    "type": "short_text",
+                    "label": "Proposed Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "case_ref",
+                    "type": "short_text",
+                    "label": "Case Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Observation Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:observation-reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Observation Reviews by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:observation-reviews",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Observation Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:observation-reviews",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rechecks",
+            "title": "Rechecks",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rechecks\" in Service Audits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rechecks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-459-mystery-shopping-service-audits-app",
+                    "table": "rechecks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "recheck_code": "recheck_code",
+                        "branch_id": "branch_id",
+                        "branch_code": "branch_code",
+                        "branch_name": "branch_name",
+                        "source_visit_id": "source_visit_id",
+                        "source_visit_code": "source_visit_code",
+                        "source_review_id": "source_review_id",
+                        "source_review_code": "source_review_code",
+                        "focus_standard": "focus_standard",
+                        "target_date": "target_date",
+                        "assigned_alias": "assigned_alias",
+                        "recheck_status": "recheck_status",
+                        "follow_up_visit_id": "follow_up_visit_id",
+                        "follow_up_visit_code": "follow_up_visit_code",
+                        "outcome_notes": "outcome_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "recheck_brief_ref": "recheck_brief_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Audits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B2A4A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rechecks",
+                    "description": "Read-only reporting view bound to SQLite table \"rechecks\" in Service Audits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recheck_code",
+                    "type": "short_text",
+                    "label": "Recheck Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_name",
+                    "type": "short_text",
+                    "label": "Branch Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_visit_id",
+                    "type": "number",
+                    "label": "Source Visit",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_visit_code",
+                    "type": "short_text",
+                    "label": "Source Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_review_id",
+                    "type": "number",
+                    "label": "Source Review",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_review_code",
+                    "type": "short_text",
+                    "label": "Source Review Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "focus_standard",
+                    "type": "short_text",
+                    "label": "Focus Standard",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_date",
+                    "type": "date",
+                    "label": "Target Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_alias",
+                    "type": "short_text",
+                    "label": "Assigned Alias",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recheck_status",
+                    "type": "short_text",
+                    "label": "Recheck Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "follow_up_visit_id",
+                    "type": "number",
+                    "label": "Follow Up Visit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "follow_up_visit_code",
+                    "type": "short_text",
+                    "label": "Follow Up Visit Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome_notes",
+                    "type": "long_text",
+                    "label": "Outcome Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recheck_brief_ref",
+                    "type": "short_text",
+                    "label": "Recheck Brief Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rechecks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rechecks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rechecks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rechecks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rechecks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rechecks",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-459-mystery-shopping-service-audits-app",
+            "name": "Service Audits",
+            "description": "Plan anonymous branch mystery shopping visits against dated questionnaires, attach redacted evidence, compare branch results by service standard, resolve disputed observations, and schedule follow-up rechecks.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1B2A4A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-459-mystery-shopping-service-audits-forms",
+            "name": "Service Audits Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Service Audits's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-459-mystery-shopping-service-audits-app",
+                "linkedSoftnAppId": "@packApp:fl-459-mystery-shopping-service-audits-app"
+            },
+            "theme": {
+                "primaryColor": "#1B2A4A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "branches",
+                    "displayName": "Branches",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "questionnaires",
+                    "displayName": "Questionnaires",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "questionnaire-criteria",
+                    "displayName": "Questionnaire Criteria",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visit-observations",
+                    "displayName": "Visit Observations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "observation-reviews",
+                    "displayName": "Observation Reviews",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rechecks",
+                    "displayName": "Rechecks",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_branches",
+                    "kind": "chart",
+                    "name": "Total Branches",
+                    "spec": {
+                        "formId": "@pack:branches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_questionnaires",
+                    "kind": "chart",
+                    "name": "Total Questionnaires",
+                    "spec": {
+                        "formId": "@pack:questionnaires",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_questionnaires",
+                    "kind": "chart",
+                    "name": "Questionnaires by Status",
+                    "spec": {
+                        "formId": "@pack:questionnaires",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_questionnaire_criteria",
+                    "kind": "chart",
+                    "name": "Total Questionnaire Criteria",
+                    "spec": {
+                        "formId": "@pack:questionnaire-criteria",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_visits",
+                    "kind": "chart",
+                    "name": "Total Visits",
+                    "spec": {
+                        "formId": "@pack:visits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Questionnaires",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:questionnaires",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Questionnaires by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:questionnaires",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Questionnaire Criteria",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:questionnaire-criteria",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "questionnaires",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "questionnaires",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "questionnaire-criteria",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "questionnaire-criteria",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visit-observations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visit-observations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "observation-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "observation-reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rechecks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rechecks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "questionnaires",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "questionnaires",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "questionnaire-criteria",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "questionnaire-criteria",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visit-observations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visit-observations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "observation-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "observation-reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rechecks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rechecks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

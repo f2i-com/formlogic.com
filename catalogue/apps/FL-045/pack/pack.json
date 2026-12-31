@@ -1,0 +1,39 @@
+{
+  "id": "fl-045-windscreen-replacement",
+  "slug": "fl-045-windscreen-replacement",
+  "catalogueId": "FL-045",
+  "name": "Windscreen Replacement & Mobile Fitting",
+  "shortName": "Windscreen Replacement & Mobile Fitting",
+  "description": "Collect vehicle glass variants, damage photos and ADAS options before reserving glass panes for mobile fitting vans, preventing two vans from reserving the same final pane, with area-grouped van pick lists, on-site mismatch reorder requests, urethane safe-drive-away tracking, and insurer excess vs private billing.",
+  "icon": "Shield",
+  "category": "Automotive & marine services",
+  "tags": [
+    "auto glass",
+    "windshield repair"
+  ],
+  "version": "1.0.1",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-045-windscreen-replacement.softn",
+  "softnArchiveSha256": "5011b1169cdd93004489d8efa9baf82aa19cca970072ad66417d63bbd2d2c29a",
+  "softnPackAppId": "fl-045-windscreen-replacement-app",
+  "formsPackAppId": "fl-045-windscreen-replacement-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "variants",
+    "vans",
+    "parts",
+    "vehicles",
+    "jobs",
+    "van_loads",
+    "exceptions",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

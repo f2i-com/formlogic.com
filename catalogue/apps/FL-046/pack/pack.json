@@ -1,0 +1,42 @@
+{
+  "id": "fl-046-caravan-service-accessories",
+  "slug": "fl-046-caravan-service-accessories",
+  "catalogueId": "FL-046",
+  "name": "Caravan Service & Accessory Installations",
+  "shortName": "Caravan Service & Accessory Installations",
+  "description": "Australian caravan service & RV fit-out planner: configure accessory catalogue and workshop bays, record existing caravan equipment and Tare/ATM compliance plates, enforce customer approval on substituted accessories before installation, track pre-trip service checklists and separated service vs accessory billing, and issue a handover folder with model numbers, serials, and warranty documents.",
+  "icon": "Wrench",
+  "category": "Automotive & marine services",
+  "tags": [
+    "rv upgrades",
+    "camper fitout"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-046-caravan-service-accessories.softn",
+  "softnArchiveSha256": "6501543d52a85e7186b39bc15f24d9c006a49529caf6f964ff1199020973b9ae",
+  "softnPackAppId": "fl-046-caravan-service-accessories-app",
+  "formsPackAppId": "fl-046-caravan-service-accessories-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "accessory_catalogue",
+    "workshop_bays",
+    "caravans",
+    "components",
+    "requests",
+    "quotes",
+    "installations",
+    "documents",
+    "service_checks",
+    "charges",
+    "payments"
+  ],
+  "formCount": 11,
+  "appCount": 2,
+  "screenshots": []
+}

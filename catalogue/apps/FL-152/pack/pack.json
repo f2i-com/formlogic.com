@@ -1,0 +1,42 @@
+{
+  "id": "fl-152-nail-art-design-quotes",
+  "slug": "fl-152-nail-art-design-quotes",
+  "catalogueId": "FL-152",
+  "name": "Nail Art Design Quotes & Appointment Timing",
+  "shortName": "Nail Art Design Quotes & Appointment Timing",
+  "description": "Nail artists price removal, shape and design complexity separately using a ten-finger layout. Clients approve the look before the diary reserves time. A saved set can be repeated with individual changes and a revised estimate at the next appointment.",
+  "icon": "Sparkles",
+  "category": "Beauty, fashion & personal care",
+  "tags": [
+    "nail salon",
+    "manicure design",
+    "nail art",
+    "appointment timing",
+    "design quotes"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-152-nail-art-design-quotes.softn",
+  "softnArchiveSha256": "a216b31a9e8334d813a8265fd41ee6aef70778ccc1aeb97fa7766f1639947f2b",
+  "softnPackAppId": "fl-152-nail-art-design-quotes-app",
+  "formsPackAppId": "fl-152-nail-art-design-quotes-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "options",
+    "clients",
+    "sets",
+    "nails",
+    "estimates",
+    "appointments",
+    "technicians",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

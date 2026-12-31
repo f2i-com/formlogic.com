@@ -1,0 +1,38 @@
+{
+  "id": "fl-023-subcontractor-tenders",
+  "slug": "fl-023-subcontractor-tenders",
+  "catalogueId": "FL-023",
+  "name": "Subcontractor Tender Comparison",
+  "shortName": "Subcontractor Tender Comparison",
+  "description": "Subcontractor tender comparison and bid levelling workspace with common trade scope matrices, explicit UNPRICED vs Included ($0.00) handling, provisional allowances, exclusion flags, apples-to-apples levelled totals, and human-reviewed award control.",
+  "icon": "Scale",
+  "category": "Building, design & construction",
+  "tags": [
+    "bid levelling",
+    "trade quotations"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-023-subcontractor-tenders.softn",
+  "softnArchiveSha256": "142fdfdfa3a66427ee8e19285c739f26ddcde786de5c3476de7da68add7cf8e8",
+  "softnPackAppId": "fl-023-subcontractor-tenders-app",
+  "formsPackAppId": "fl-023-subcontractor-tenders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "packages",
+    "bidders",
+    "scope_items",
+    "bids",
+    "prices",
+    "exclusions",
+    "bid_clarifications"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

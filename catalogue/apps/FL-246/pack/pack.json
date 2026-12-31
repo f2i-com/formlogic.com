@@ -1,0 +1,41 @@
+{
+  "id": "fl-246-service-contract-renewals",
+  "slug": "fl-246-service-contract-renewals",
+  "catalogueId": "FL-246",
+  "name": "Recurring Service Contract Renewals",
+  "shortName": "Recurring Service Contract Renewals",
+  "description": "Manage recurring service agreements, inclusions, renewal notice windows, revised renewal quotes with charge comparisons, and client accept/decline decisions while keeping declined renewals intact until contract end date.",
+  "icon": "FileCheck2",
+  "category": "Small business & customer service",
+  "tags": [
+    "service agreements",
+    "contract expiry",
+    "contract renewals",
+    "renewal timeline",
+    "term comparison",
+    "recurring services"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-246-service-contract-renewals.softn",
+  "softnArchiveSha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+  "softnPackAppId": "fl-246-service-contract-renewals-app",
+  "formsPackAppId": "fl-246-service-contract-renewals-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "accounts",
+    "agreements",
+    "terms",
+    "notices",
+    "quotes",
+    "decisions"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

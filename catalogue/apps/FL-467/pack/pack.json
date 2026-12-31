@@ -1,0 +1,68 @@
+{
+    "id": "fl-467-support-response-deadline-calculator",
+    "slug": "fl-467-support-response-deadline-calculator",
+    "catalogueId": "FL-467",
+    "name": "Support Response Deadline Calculator",
+    "shortName": "Support Response Deadline Calculator",
+    "description": "Calculate auditable acknowledgement and resolution deadlines from priority targets, local IANA support hours, entered closures, and ticket pauses. Inspect counted, paused, closure, and outside-hours segments and simulate deadlines without contacting customers.",
+    "icon": "Clock",
+    "category": "IT service desks and support agreements",
+    "tags": [
+        "fl-467",
+        "service-desk",
+        "sla-calculator",
+        "response-deadlines",
+        "business-hours",
+        "holiday-closures",
+        "support-clocks"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-467-support-response-deadline-calculator.softn",
+    "softnArchiveSha256": "4dc322007784c1815ee1a04071b88f18f92d2e04ed7f2335c5113db0b02ba52a",
+    "softnPackAppId": "fl-467-support-response-deadline-calculator-app",
+    "formsPackAppId": "fl-467-support-response-deadline-calculator-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "business_calendars": 2,
+            "calendar_closures": 2,
+            "sla_targets": 4,
+            "support_tickets": 4,
+            "clock_pauses": 2,
+            "ticket_responses": 3,
+            "timeline_segments": 24
+        }
+    },
+    "tables": [
+        "business_calendars",
+        "calendar_closures",
+        "sla_targets",
+        "support_tickets",
+        "clock_pauses",
+        "ticket_responses",
+        "timeline_segments"
+    ],
+    "writableTables": [
+        "business_calendars"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

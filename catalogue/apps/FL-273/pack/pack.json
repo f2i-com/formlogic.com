@@ -1,0 +1,66 @@
+{
+    "id": "fl-273-trade-callback-repeat-fault-analysis",
+    "slug": "fl-273-trade-callback-repeat-fault-analysis",
+    "catalogueId": "FL-273",
+    "name": "Trade Callback & Repeat Fault Analysis",
+    "shortName": "Trade Callback & Repeat Fault Analysis",
+    "description": "Link repeat service visits to the original trade installation, classify workmanship, parts, and unrelated causes, approve unpaid callback labour hours, and report repeat fault costs by job type and failure pattern.",
+    "icon": "Wrench",
+    "category": "Building and property",
+    "tags": [
+        "fl-273",
+        "trade-callbacks",
+        "repeat-faults",
+        "hvac",
+        "plumbing",
+        "electrical",
+        "root-cause"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-273-trade-callback-repeat-fault-analysis.softn",
+    "softnArchiveSha256": "f663e3c69ddb86f40d282093ca44de6a9c93ca7d8a680f352034501f935279f4",
+    "softnPackAppId": "fl-273-trade-callback-repeat-fault-analysis-app",
+    "formsPackAppId": "fl-273-trade-callback-repeat-fault-analysis-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "jobs": 4,
+            "assets": 4,
+            "causes": 6,
+            "visits": 6,
+            "labour": 7,
+            "reviews": 5
+        }
+    },
+    "tables": [
+        "jobs",
+        "assets",
+        "causes",
+        "visits",
+        "labour",
+        "reviews"
+    ],
+    "writableTables": [
+        "jobs"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

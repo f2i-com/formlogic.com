@@ -1,0 +1,2123 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-337-hosting-incident-impact-service-credits",
+        "name": "Hosting Incident Impact & Service Credits (SoftN + Forms)",
+        "description": "Map recorded hosting service interruptions to affected customers and agreed SLA windows, merge overlapping outages, subtract approved maintenance exclusions, and prepare reviewable service credit proposals.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-337",
+            "hosting-sla",
+            "incident-impact",
+            "service-credits",
+            "downtime-reconciliation",
+            "software-and-hosting"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "services",
+            "title": "Services",
+            "icon": "Server",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"services\" in Hosting Incident Impact & Service Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Services",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-337-hosting-incident-impact-service-credits-app",
+                    "table": "services",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "service_code": "service_code",
+                        "service_name": "service_name",
+                        "region_zone": "region_zone",
+                        "service_tier": "service_tier",
+                        "default_sla_bps": "default_sla_bps",
+                        "status_page_url": "status_page_url",
+                        "notes": "notes",
+                        "cmdb_ref": "cmdb_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Services",
+                    "description": "Synced live to SQLite table \"services\" in Hosting Incident Impact & Service Credits. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_code",
+                    "type": "short_text",
+                    "label": "Service Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_name",
+                    "type": "short_text",
+                    "label": "Service Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region_zone",
+                    "type": "short_text",
+                    "label": "Region Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_tier",
+                    "type": "short_text",
+                    "label": "Service Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_sla_bps",
+                    "type": "number",
+                    "label": "Default Sla Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status_page_url",
+                    "type": "url",
+                    "label": "Status Page URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cmdb_ref",
+                    "type": "short_text",
+                    "label": "Cmdb Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:services",
+                                "titleField": "service_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "accounts",
+            "title": "Accounts",
+            "icon": "Server",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in Hosting Incident Impact & Service Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Accounts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-337-hosting-incident-impact-service-credits-app",
+                    "table": "accounts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "account_code": "account_code",
+                        "account_name": "account_name",
+                        "service_id": "service_id",
+                        "plan_tier": "plan_tier",
+                        "monthly_fee_cents": "monthly_fee_cents",
+                        "agreed_sla_bps": "agreed_sla_bps",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "account_user_id": "account_user_id",
+                        "proposals_count": "proposals_count",
+                        "approved_credit_cents": "approved_credit_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "contract_ref": "contract_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hosting Incident Impact & Service Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Accounts",
+                    "description": "Read-only reporting view bound to SQLite table \"accounts\" in Hosting Incident Impact & Service Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_code",
+                    "type": "short_text",
+                    "label": "Account Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_name",
+                    "type": "short_text",
+                    "label": "Account Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plan_tier",
+                    "type": "short_text",
+                    "label": "Plan Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "monthly_fee_cents",
+                    "type": "number",
+                    "label": "Monthly Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_sla_bps",
+                    "type": "number",
+                    "label": "Agreed Sla Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_user_id",
+                    "type": "short_text",
+                    "label": "Account User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposals_count",
+                    "type": "number",
+                    "label": "Proposals Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_credit_cents",
+                    "type": "number",
+                    "label": "Approved Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_ref",
+                    "type": "short_text",
+                    "label": "Contract Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Accounts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:accounts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "service-windows",
+            "title": "Service Windows",
+            "icon": "Server",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_windows\" in Hosting Incident Impact & Service Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Service Windows",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-337-hosting-incident-impact-service-credits-app",
+                    "table": "service_windows",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "window_code": "window_code",
+                        "service_id": "service_id",
+                        "window_label": "window_label",
+                        "start_at": "start_at",
+                        "end_at": "end_at",
+                        "total_minutes": "total_minutes",
+                        "merged_outage_minutes": "merged_outage_minutes",
+                        "excluded_minutes": "excluded_minutes",
+                        "net_downtime_minutes": "net_downtime_minutes",
+                        "achieved_uptime_bps": "achieved_uptime_bps",
+                        "status": "status",
+                        "closed_at": "closed_at",
+                        "notes": "notes",
+                        "period_ref": "period_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hosting Incident Impact & Service Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Service Windows",
+                    "description": "Read-only reporting view bound to SQLite table \"service_windows\" in Hosting Incident Impact & Service Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_code",
+                    "type": "short_text",
+                    "label": "Window Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "window_label",
+                    "type": "short_text",
+                    "label": "Window Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_at",
+                    "type": "short_text",
+                    "label": "Start At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_at",
+                    "type": "short_text",
+                    "label": "End At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_minutes",
+                    "type": "number",
+                    "label": "Total Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "merged_outage_minutes",
+                    "type": "number",
+                    "label": "Merged Outage Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_minutes",
+                    "type": "number",
+                    "label": "Excluded Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_downtime_minutes",
+                    "type": "number",
+                    "label": "Net Downtime Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "achieved_uptime_bps",
+                    "type": "number",
+                    "label": "Achieved Uptime Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_at",
+                    "type": "short_text",
+                    "label": "Closed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_ref",
+                    "type": "short_text",
+                    "label": "Period Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Service Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-windows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Service Windows by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-windows",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Service Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:service-windows",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "incidents",
+            "title": "Incidents",
+            "icon": "Server",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"incidents\" in Hosting Incident Impact & Service Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Incidents",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-337-hosting-incident-impact-service-credits-app",
+                    "table": "incidents",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "incident_code": "incident_code",
+                        "service_id": "service_id",
+                        "account_id": "account_id",
+                        "title": "title",
+                        "severity": "severity",
+                        "start_at": "start_at",
+                        "end_at": "end_at",
+                        "duration_minutes": "duration_minutes",
+                        "root_cause": "root_cause",
+                        "reported_by": "reported_by",
+                        "status": "status",
+                        "notes": "notes",
+                        "ticket_ref": "ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hosting Incident Impact & Service Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Incidents",
+                    "description": "Read-only reporting view bound to SQLite table \"incidents\" in Hosting Incident Impact & Service Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "incident_code",
+                    "type": "short_text",
+                    "label": "Incident Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_at",
+                    "type": "short_text",
+                    "label": "Start At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_at",
+                    "type": "short_text",
+                    "label": "End At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "root_cause",
+                    "type": "short_text",
+                    "label": "Root Cause",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_by",
+                    "type": "short_text",
+                    "label": "Reported By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_ref",
+                    "type": "short_text",
+                    "label": "Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Incidents",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:incidents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Incidents by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:incidents",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Incidents",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:incidents",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exclusions",
+            "title": "Exclusions",
+            "icon": "Server",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exclusions\" in Hosting Incident Impact & Service Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exclusions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-337-hosting-incident-impact-service-credits-app",
+                    "table": "exclusions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exclusion_code": "exclusion_code",
+                        "service_id": "service_id",
+                        "account_id": "account_id",
+                        "title": "title",
+                        "category": "category",
+                        "start_at": "start_at",
+                        "end_at": "end_at",
+                        "duration_minutes": "duration_minutes",
+                        "notice_given_hours": "notice_given_hours",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "status": "status",
+                        "rejection_reason": "rejection_reason",
+                        "notes": "notes",
+                        "change_ref": "change_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hosting Incident Impact & Service Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exclusions",
+                    "description": "Read-only reporting view bound to SQLite table \"exclusions\" in Hosting Incident Impact & Service Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exclusion_code",
+                    "type": "short_text",
+                    "label": "Exclusion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_at",
+                    "type": "short_text",
+                    "label": "Start At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_at",
+                    "type": "short_text",
+                    "label": "End At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_given_hours",
+                    "type": "number",
+                    "label": "Notice Given Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_reason",
+                    "type": "long_text",
+                    "label": "Rejection Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_ref",
+                    "type": "short_text",
+                    "label": "Change Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exclusions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exclusions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exclusions by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exclusions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exclusions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exclusions",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "credit-rules",
+            "title": "Credit Rules",
+            "icon": "Server",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"credit_rules\" in Hosting Incident Impact & Service Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Credit Rules",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-337-hosting-incident-impact-service-credits-app",
+                    "table": "credit_rules",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rule_code": "rule_code",
+                        "service_id": "service_id",
+                        "rule_name": "rule_name",
+                        "plan_tier": "plan_tier",
+                        "threshold_uptime_bps": "threshold_uptime_bps",
+                        "min_net_downtime_minutes": "min_net_downtime_minutes",
+                        "credit_pct_bps": "credit_pct_bps",
+                        "max_credit_cents": "max_credit_cents",
+                        "priority": "priority",
+                        "effective_from": "effective_from",
+                        "status": "status",
+                        "notes": "notes",
+                        "clause_ref": "clause_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hosting Incident Impact & Service Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Credit Rules",
+                    "description": "Read-only reporting view bound to SQLite table \"credit_rules\" in Hosting Incident Impact & Service Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_code",
+                    "type": "short_text",
+                    "label": "Rule Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rule_name",
+                    "type": "short_text",
+                    "label": "Rule Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_tier",
+                    "type": "short_text",
+                    "label": "Plan Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "threshold_uptime_bps",
+                    "type": "number",
+                    "label": "Threshold Uptime Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_net_downtime_minutes",
+                    "type": "number",
+                    "label": "Min Net Downtime Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_pct_bps",
+                    "type": "number",
+                    "label": "Credit Pct Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_credit_cents",
+                    "type": "number",
+                    "label": "Max Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "number",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clause_ref",
+                    "type": "short_text",
+                    "label": "Clause Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Credit Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credit-rules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Credit Rules by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credit-rules",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Credit Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:credit-rules",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "priority"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "credit-proposals",
+            "title": "Credit Proposals",
+            "icon": "Server",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"credit_proposals\" in Hosting Incident Impact & Service Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Credit Proposals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-337-hosting-incident-impact-service-credits-app",
+                    "table": "credit_proposals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "proposal_code": "proposal_code",
+                        "service_id": "service_id",
+                        "account_id": "account_id",
+                        "window_id": "window_id",
+                        "credit_rule_id": "credit_rule_id",
+                        "window_minutes": "window_minutes",
+                        "raw_incident_minutes": "raw_incident_minutes",
+                        "overlap_deduplicated_minutes": "overlap_deduplicated_minutes",
+                        "merged_outage_minutes": "merged_outage_minutes",
+                        "excluded_minutes": "excluded_minutes",
+                        "net_downtime_minutes": "net_downtime_minutes",
+                        "achieved_uptime_bps": "achieved_uptime_bps",
+                        "agreed_sla_bps": "agreed_sla_bps",
+                        "sla_breached": "sla_breached",
+                        "monthly_fee_cents": "monthly_fee_cents",
+                        "credit_pct_bps": "credit_pct_bps",
+                        "proposed_credit_cents": "proposed_credit_cents",
+                        "calculation_snapshot_json": "calculation_snapshot_json",
+                        "prepared_by": "prepared_by",
+                        "prepared_date": "prepared_date",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "review_notes": "review_notes",
+                        "status": "status",
+                        "notes": "notes",
+                        "statement_ref": "statement_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hosting Incident Impact & Service Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Credit Proposals",
+                    "description": "Read-only reporting view bound to SQLite table \"credit_proposals\" in Hosting Incident Impact & Service Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposal_code",
+                    "type": "short_text",
+                    "label": "Proposal Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "window_id",
+                    "type": "linked_record",
+                    "label": "Window",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:service-windows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "credit_rule_id",
+                    "type": "linked_record",
+                    "label": "Credit Rule",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:credit-rules",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "window_minutes",
+                    "type": "number",
+                    "label": "Window Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "raw_incident_minutes",
+                    "type": "number",
+                    "label": "Raw Incident Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_deduplicated_minutes",
+                    "type": "number",
+                    "label": "Overlap Deduplicated Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "merged_outage_minutes",
+                    "type": "number",
+                    "label": "Merged Outage Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_minutes",
+                    "type": "number",
+                    "label": "Excluded Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_downtime_minutes",
+                    "type": "number",
+                    "label": "Net Downtime Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "achieved_uptime_bps",
+                    "type": "number",
+                    "label": "Achieved Uptime Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_sla_bps",
+                    "type": "number",
+                    "label": "Agreed Sla Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sla_breached",
+                    "type": "number",
+                    "label": "Sla Breached",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "monthly_fee_cents",
+                    "type": "number",
+                    "label": "Monthly Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_pct_bps",
+                    "type": "number",
+                    "label": "Credit Pct Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_credit_cents",
+                    "type": "number",
+                    "label": "Proposed Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculation_snapshot_json",
+                    "type": "long_text",
+                    "label": "Calculation Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_by",
+                    "type": "short_text",
+                    "label": "Prepared By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_date",
+                    "type": "date",
+                    "label": "Prepared Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_notes",
+                    "type": "long_text",
+                    "label": "Review Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_ref",
+                    "type": "short_text",
+                    "label": "Statement Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Credit Proposals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credit-proposals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Credit Proposals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credit-proposals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Credit Proposals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:credit-proposals",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-337-hosting-incident-impact-service-credits-app",
+            "name": "Hosting Incident Impact & Service Credits",
+            "description": "Map recorded hosting service interruptions to affected customers and agreed SLA windows, merge overlapping outages, subtract approved maintenance exclusions, and prepare reviewable service credit proposals.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-337-hosting-incident-impact-service-credits-forms",
+            "name": "Hosting Incident Impact & Service Credits Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Hosting Incident Impact & Service Credits's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-337-hosting-incident-impact-service-credits-app",
+                "linkedSoftnAppId": "@packApp:fl-337-hosting-incident-impact-service-credits-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "services",
+                    "displayName": "Services",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "accounts",
+                    "displayName": "Accounts",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "service-windows",
+                    "displayName": "Service Windows",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "incidents",
+                    "displayName": "Incidents",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exclusions",
+                    "displayName": "Exclusions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "credit-rules",
+                    "displayName": "Credit Rules",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "credit-proposals",
+                    "displayName": "Credit Proposals",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_services",
+                    "kind": "chart",
+                    "name": "Total Services",
+                    "spec": {
+                        "formId": "@pack:services",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_accounts",
+                    "kind": "chart",
+                    "name": "Total Accounts",
+                    "spec": {
+                        "formId": "@pack:accounts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_accounts",
+                    "kind": "chart",
+                    "name": "Accounts by Status",
+                    "spec": {
+                        "formId": "@pack:accounts",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_service_windows",
+                    "kind": "chart",
+                    "name": "Total Service Windows",
+                    "spec": {
+                        "formId": "@pack:service-windows",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_incidents",
+                    "kind": "chart",
+                    "name": "Total Incidents",
+                    "spec": {
+                        "formId": "@pack:incidents",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Accounts by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Service Windows",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:service-windows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Incidents",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:incidents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-windows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-windows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "incidents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "incidents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credit-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credit-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credit-proposals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credit-proposals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-windows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-windows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "incidents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "incidents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credit-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credit-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credit-proposals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credit-proposals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

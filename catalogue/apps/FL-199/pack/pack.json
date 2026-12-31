@@ -1,0 +1,40 @@
+{
+  "id": "fl-199-independent-cinema-seats",
+  "slug": "fl-199-independent-cinema-seats",
+  "catalogueId": "FL-199",
+  "name": "Independent Cinema Screenings & Seat Reservations",
+  "shortName": "Independent Cinema Screenings & Seat Reservations",
+  "description": "Independent cinema scheduling with cleaning turnaround buffers, private-hire seat blocks, interactive box-office seat reservations and ticket printing, usher door validation, and screening occupancy comparison.",
+  "icon": "Film",
+  "category": "Events & entertainment",
+  "tags": [
+    "movie theatre",
+    "box office",
+    "cinema",
+    "seat reservations"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-199-independent-cinema-seats.softn",
+  "softnArchiveSha256": "3b492f5daccf5545be4040e745ed2895ecbf574186247cba7e67c535761cbaa8",
+  "softnPackAppId": "fl-199-independent-cinema-seats-app",
+  "formsPackAppId": "fl-199-independent-cinema-seats-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "films",
+    "screens",
+    "seats",
+    "screenings",
+    "holds",
+    "tickets",
+    "scans"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

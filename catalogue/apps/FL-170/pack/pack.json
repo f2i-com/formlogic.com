@@ -1,0 +1,43 @@
+{
+  "id": "fl-170-school-resource-kits",
+  "slug": "fl-170-school-resource-kits",
+  "catalogueId": "FL-170",
+  "name": "School Resource Kit Checkout",
+  "shortName": "School Resource Kit Checkout",
+  "description": "School STEM, robotics, science, and art resource room checkout manager featuring a Period Timetable and Box Checklist screen, per-kit required vs optional component verification ensuring a returned box missing a required controller cannot be issued as complete, smaller available substitute kit recommendations, missing parts and restock queue, manual replacement charge tracking, and formula-safe CSV exports.",
+  "icon": "Box",
+  "category": "Education & training",
+  "tags": [
+    "classroom kits",
+    "teaching supplies",
+    "resource room",
+    "robotics",
+    "stem"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-170-school-resource-kits.softn",
+  "softnArchiveSha256": "67e0fe12d73b5901b37a792f36faa270bb2ab48f5a829c3c4b47efef27416a92",
+  "softnPackAppId": "fl-170-school-resource-kits-app",
+  "formsPackAppId": "fl-170-school-resource-kits-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "periods",
+    "teachers",
+    "kits",
+    "kit_components",
+    "loans",
+    "return_checks",
+    "exceptions",
+    "restock_logs",
+    "replacement_charges"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

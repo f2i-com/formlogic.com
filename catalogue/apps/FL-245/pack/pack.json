@@ -1,0 +1,41 @@
+{
+  "id": "fl-245-appointment-cancellation-waitlist",
+  "slug": "fl-245-appointment-cancellation-waitlist",
+  "catalogueId": "FL-245",
+  "name": "Business Appointment Cancellation Waitlist",
+  "shortName": "Business Appointment Cancellation Waitlist",
+  "description": "Vacancy matching and timed cancellation waitlist console for appointment businesses featuring customer service/practitioner/time-window preferences, automatic shortlist scoring, competing timed offer countdowns with atomic single-winner slot locking (if two offers race for one slot only one booking succeeds), client self-service offer portal, Owner-only deposit & no-show fee ledger, and formula-safe pure-PHP CSV exports.",
+  "icon": "CalendarClock",
+  "category": "Small business & customer service",
+  "tags": [
+    "vacancy filling",
+    "last-minute bookings",
+    "cancellation waitlist",
+    "timed offers"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-245-appointment-cancellation-waitlist.softn",
+  "softnArchiveSha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+  "softnPackAppId": "fl-245-appointment-cancellation-waitlist-app",
+  "formsPackAppId": "fl-245-appointment-cancellation-waitlist-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "services",
+    "customers",
+    "preferences",
+    "openings",
+    "offers",
+    "bookings",
+    "offer_events",
+    "booking_deposits"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

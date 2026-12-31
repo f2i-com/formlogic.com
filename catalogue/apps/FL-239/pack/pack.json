@@ -1,0 +1,38 @@
+{
+  "id": "fl-239-work-vehicle-pool",
+  "slug": "fl-239-work-vehicle-pool",
+  "catalogueId": "FL-239",
+  "name": "Work Vehicle Pool Reservations",
+  "shortName": "Work Vehicle Pool Reservations",
+  "description": "Teams reserve shared work vehicles by depot, capacity and time. Reception records key issue, odometer readings and fuel status, flags late returns and affected bookings, and allocates actual kilometres to projects.",
+  "icon": "Car",
+  "category": "Staffing & workplace operations",
+  "tags": [
+    "pool car",
+    "company vehicle booking"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-239-work-vehicle-pool.softn",
+  "softnArchiveSha256": "9a69c3f9b2609e0267a01942f717cf5238d756861c6b167b6bc2ca629bfe2478",
+  "softnPackAppId": "fl-239-work-vehicle-pool-app",
+  "formsPackAppId": "fl-239-work-vehicle-pool-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "projects",
+    "drivers",
+    "vehicles",
+    "bookings",
+    "handovers",
+    "readings",
+    "incident_charges"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

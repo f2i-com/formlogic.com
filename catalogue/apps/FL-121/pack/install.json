@@ -1,0 +1,1947 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-121-commercial-waste-exceptions",
+        "name": "FL-121 · Commercial Waste Collection Exceptions (SoftN + Reports)",
+        "description": "Drivers record blocked entrances, absent bins, and disputed pickups with photos and timestamps. The office schedules reattempts on missed collections, keeping original missed stops visibly uncompleted until resolved and explaining skipped collections on customer statements. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-121",
+            "FL-121",
+            "missed bins",
+            "waste rounds",
+            "commercial waste",
+            "reattempts",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "customers",
+            "title": "Customers",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"customers\" in FL-121 · Commercial Waste Collection Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Customers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-121-commercial-waste-exceptions-app",
+                    "table": "customers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "customer_code": "customer_code",
+                        "account_name": "account_name",
+                        "site_address": "site_address",
+                        "suburb": "suburb",
+                        "access_instructions": "access_instructions",
+                        "contact_name": "contact_name",
+                        "billing_email": "billing_email",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-121 · Commercial Waste Collection Exceptions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Customers",
+                    "description": "Read-only reporting view bound to SQLite table \"customers\" in FL-121 · Commercial Waste Collection Exceptions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_code",
+                    "type": "short_text",
+                    "label": "Customer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_name",
+                    "type": "short_text",
+                    "label": "Account Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_instructions",
+                    "type": "short_text",
+                    "label": "Access Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_email",
+                    "type": "email",
+                    "label": "Billing Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Customers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:customers",
+                                "titleField": "customer_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "containers",
+            "title": "Containers",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"containers\" in FL-121 · Commercial Waste Collection Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Containers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-121-commercial-waste-exceptions-app",
+                    "table": "containers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "container_code": "container_code",
+                        "container_name": "container_name",
+                        "waste_stream": "waste_stream",
+                        "capacity_litres": "capacity_litres",
+                        "lift_fee_cents": "lift_fee_cents",
+                        "futile_fee_cents": "futile_fee_cents",
+                        "disposal_cost_cents": "disposal_cost_cents",
+                        "spec_url": "spec_url",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-121 · Commercial Waste Collection Exceptions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Containers",
+                    "description": "Read-only reporting view bound to SQLite table \"containers\" in FL-121 · Commercial Waste Collection Exceptions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_code",
+                    "type": "short_text",
+                    "label": "Container Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "container_name",
+                    "type": "short_text",
+                    "label": "Container Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_stream",
+                    "type": "short_text",
+                    "label": "Waste Stream",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_litres",
+                    "type": "number",
+                    "label": "Capacity Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lift_fee_cents",
+                    "type": "number",
+                    "label": "Lift Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "futile_fee_cents",
+                    "type": "number",
+                    "label": "Futile Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposal_cost_cents",
+                    "type": "number",
+                    "label": "Disposal Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Containers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:containers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Containers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:containers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Containers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:containers",
+                                "titleField": "container_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "schedules",
+            "title": "Schedules",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"schedules\" in FL-121 · Commercial Waste Collection Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Schedules",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-121-commercial-waste-exceptions-app",
+                    "table": "schedules",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "schedule_code": "schedule_code",
+                        "customer_id": "customer_id",
+                        "container_id": "container_id",
+                        "owner_user_id": "owner_user_id",
+                        "route_name": "route_name",
+                        "service_day": "service_day",
+                        "frequency": "frequency",
+                        "bin_qty": "bin_qty",
+                        "lift_fee_cents": "lift_fee_cents",
+                        "effective_from": "effective_from",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-121 · Commercial Waste Collection Exceptions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Schedules",
+                    "description": "Read-only reporting view bound to SQLite table \"schedules\" in FL-121 · Commercial Waste Collection Exceptions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "schedule_code",
+                    "type": "short_text",
+                    "label": "Schedule Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "customer_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:containers",
+                        "displayFieldIds": [
+                            "container_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "route_name",
+                    "type": "short_text",
+                    "label": "Route Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_day",
+                    "type": "short_text",
+                    "label": "Service Day",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frequency",
+                    "type": "short_text",
+                    "label": "Frequency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_qty",
+                    "type": "number",
+                    "label": "Bin Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lift_fee_cents",
+                    "type": "number",
+                    "label": "Lift Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Schedules",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:schedules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Schedules by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:schedules",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Schedules",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:schedules",
+                                "titleField": "schedule_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stops",
+            "title": "Stops",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stops\" in FL-121 · Commercial Waste Collection Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stops",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-121-commercial-waste-exceptions-app",
+                    "table": "stops",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "stop_code": "stop_code",
+                        "schedule_id": "schedule_id",
+                        "customer_id": "customer_id",
+                        "container_id": "container_id",
+                        "owner_user_id": "owner_user_id",
+                        "service_date": "service_date",
+                        "route_name": "route_name",
+                        "truck_rego": "truck_rego",
+                        "driver_name": "driver_name",
+                        "bin_qty": "bin_qty",
+                        "completed_bins": "completed_bins",
+                        "weight_grams": "weight_grams",
+                        "lift_fee_cents": "lift_fee_cents",
+                        "disposal_cost_cents": "disposal_cost_cents",
+                        "status": "status",
+                        "completed_at": "completed_at",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "notes": "notes",
+                        "cancel_reason": "cancel_reason",
+                        "fuel_levy_cents": "fuel_levy_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-121 · Commercial Waste Collection Exceptions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stops",
+                    "description": "Read-only reporting view bound to SQLite table \"stops\" in FL-121 · Commercial Waste Collection Exceptions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stop_code",
+                    "type": "short_text",
+                    "label": "Stop Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "schedule_id",
+                    "type": "linked_record",
+                    "label": "Schedule",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:schedules",
+                        "displayFieldIds": [
+                            "schedule_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "customer_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:containers",
+                        "displayFieldIds": [
+                            "container_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "route_name",
+                    "type": "short_text",
+                    "label": "Route Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_rego",
+                    "type": "short_text",
+                    "label": "Truck Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_qty",
+                    "type": "number",
+                    "label": "Bin Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_bins",
+                    "type": "number",
+                    "label": "Completed Bins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lift_fee_cents",
+                    "type": "number",
+                    "label": "Lift Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposal_cost_cents",
+                    "type": "number",
+                    "label": "Disposal Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fuel_levy_cents",
+                    "type": "number",
+                    "label": "Fuel Levy (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stops",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stops",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stops by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stops",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stops",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stops",
+                                "titleField": "stop_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exceptions",
+            "title": "Exceptions",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in FL-121 · Commercial Waste Collection Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-121-commercial-waste-exceptions-app",
+                    "table": "exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "exception_code": "exception_code",
+                        "stop_id": "stop_id",
+                        "customer_id": "customer_id",
+                        "owner_user_id": "owner_user_id",
+                        "exception_reason": "exception_reason",
+                        "recorded_timestamp": "recorded_timestamp",
+                        "photo_url": "photo_url",
+                        "driver_name": "driver_name",
+                        "driver_note": "driver_note",
+                        "statement_explanation": "statement_explanation",
+                        "billing_disposition": "billing_disposition",
+                        "futile_fee_cents": "futile_fee_cents",
+                        "resolution_status": "resolution_status",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "customer_dispute_note": "customer_dispute_note",
+                        "dispute_resolved_at": "dispute_resolved_at",
+                        "epa_docket_ref": "epa_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-121 · Commercial Waste Collection Exceptions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in FL-121 · Commercial Waste Collection Exceptions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stop_id",
+                    "type": "linked_record",
+                    "label": "Stop",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stops",
+                        "displayFieldIds": [
+                            "stop_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "customer_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_reason",
+                    "type": "long_text",
+                    "label": "Exception Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_timestamp",
+                    "type": "short_text",
+                    "label": "Recorded Timestamp",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_note",
+                    "type": "short_text",
+                    "label": "Driver Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_explanation",
+                    "type": "short_text",
+                    "label": "Statement Explanation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_disposition",
+                    "type": "short_text",
+                    "label": "Billing Disposition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "futile_fee_cents",
+                    "type": "number",
+                    "label": "Futile Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_status",
+                    "type": "short_text",
+                    "label": "Resolution Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_dispute_note",
+                    "type": "short_text",
+                    "label": "Customer Dispute Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_resolved_at",
+                    "type": "short_text",
+                    "label": "Dispute Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "epa_docket_ref",
+                    "type": "short_text",
+                    "label": "Epa Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exceptions",
+                                "titleField": "exception_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "retries",
+            "title": "Retries",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"retries\" in FL-121 · Commercial Waste Collection Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Retries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-121-commercial-waste-exceptions-app",
+                    "table": "retries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "retry_code": "retry_code",
+                        "exception_id": "exception_id",
+                        "stop_id": "stop_id",
+                        "customer_id": "customer_id",
+                        "owner_user_id": "owner_user_id",
+                        "reattempt_date": "reattempt_date",
+                        "assigned_route": "assigned_route",
+                        "assigned_truck": "assigned_truck",
+                        "driver_name": "driver_name",
+                        "office_note": "office_note",
+                        "reattempt_fee_cents": "reattempt_fee_cents",
+                        "disposal_cost_cents": "disposal_cost_cents",
+                        "weight_grams": "weight_grams",
+                        "status": "status",
+                        "completed_at": "completed_at",
+                        "completion_photo_url": "completion_photo_url",
+                        "completion_note": "completion_note",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "cancel_reason": "cancel_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-121 · Commercial Waste Collection Exceptions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Retries",
+                    "description": "Read-only reporting view bound to SQLite table \"retries\" in FL-121 · Commercial Waste Collection Exceptions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retry_code",
+                    "type": "short_text",
+                    "label": "Retry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_id",
+                    "type": "linked_record",
+                    "label": "Exception",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:exceptions",
+                        "displayFieldIds": [
+                            "exception_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stop_id",
+                    "type": "linked_record",
+                    "label": "Stop",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stops",
+                        "displayFieldIds": [
+                            "stop_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "customer_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reattempt_date",
+                    "type": "date",
+                    "label": "Reattempt Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_route",
+                    "type": "short_text",
+                    "label": "Assigned Route",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_truck",
+                    "type": "short_text",
+                    "label": "Assigned Truck",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "office_note",
+                    "type": "short_text",
+                    "label": "Office Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reattempt_fee_cents",
+                    "type": "number",
+                    "label": "Reattempt Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposal_cost_cents",
+                    "type": "number",
+                    "label": "Disposal Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completion_photo_url",
+                    "type": "url",
+                    "label": "Completion Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completion_note",
+                    "type": "short_text",
+                    "label": "Completion Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Retries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:retries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Retries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:retries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Retries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:retries",
+                                "titleField": "retry_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-121-commercial-waste-exceptions-app",
+            "name": "FL-121 · Commercial Waste Collection Exceptions",
+            "description": "Drivers record blocked entrances, absent bins, and disputed pickups with photos and timestamps. The office schedules reattempts on missed collections, keeping original missed stops visibly uncompleted until resolved and explaining skipped collections on customer statements.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-121-commercial-waste-exceptions-forms",
+            "name": "FL-121 · Commercial Waste Collection Exceptions Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-121 · Commercial Waste Collection Exceptions's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-121-commercial-waste-exceptions-app",
+                "linkedSoftnAppId": "@packApp:fl-121-commercial-waste-exceptions-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "customers",
+                    "displayName": "Customers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "containers",
+                    "displayName": "Containers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "schedules",
+                    "displayName": "Schedules",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stops",
+                    "displayName": "Stops",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exceptions",
+                    "displayName": "Exceptions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "retries",
+                    "displayName": "Retries",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_customers",
+                    "kind": "chart",
+                    "name": "Total Customers",
+                    "spec": {
+                        "formId": "@pack:customers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_customers",
+                    "kind": "chart",
+                    "name": "Customers by Status",
+                    "spec": {
+                        "formId": "@pack:customers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_containers",
+                    "kind": "chart",
+                    "name": "Total Containers",
+                    "spec": {
+                        "formId": "@pack:containers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_containers",
+                    "kind": "chart",
+                    "name": "Containers by Status",
+                    "spec": {
+                        "formId": "@pack:containers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_schedules",
+                    "kind": "chart",
+                    "name": "Total Schedules",
+                    "spec": {
+                        "formId": "@pack:schedules",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_stops",
+                    "kind": "chart",
+                    "name": "Total Stops",
+                    "spec": {
+                        "formId": "@pack:stops",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Customers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Containers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:containers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Containers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:containers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Schedules",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:schedules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Stops",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stops",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "schedules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "schedules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "retries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "retries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "schedules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "schedules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "retries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "retries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

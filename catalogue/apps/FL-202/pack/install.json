@@ -1,0 +1,2195 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-202-photography-selections",
+    "name": "FL-202 · Photography Session & Image Selection (SoftN + Reports)",
+    "description": "Photography studio proofing & retouching workspace featuring a visual Contact Sheet with live package selection counters, automated extra-image approval requests whenever a client selects beyond their package limit, atomic gallery locking into a retouching queue with manual extra-image invoicing, isolated Client Gallery Portal, and formula-safe Lightroom/Capture One filename CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.1",
+    "author": "FormLogic",
+    "tags": [
+      "fl-202",
+      "FL-202",
+      "photo studio",
+      "client gallery",
+      "photography proofing",
+      "image selection",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "packages",
+      "title": "Packages",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-202 · Photography Session & Image Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Packages",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-202-photography-selections-app",
+          "table": "packages",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "package_code": "package_code",
+            "name": "name",
+            "included_images": "included_images",
+            "extra_image_cents": "extra_image_cents",
+            "base_price_cents": "base_price_cents",
+            "preview_long_edge": "preview_long_edge",
+            "retouch_turnaround_days": "retouch_turnaround_days",
+            "description": "description",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-202 · Photography Session & Image Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Packages",
+          "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-202 · Photography Session & Image Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "package_code",
+          "type": "short_text",
+          "label": "Package Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "included_images",
+          "type": "number",
+          "label": "Included Images",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_image_cents",
+          "type": "number",
+          "label": "Extra Image (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_price_cents",
+          "type": "number",
+          "label": "Base Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preview_long_edge",
+          "type": "number",
+          "label": "Preview Long Edge",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retouch_turnaround_days",
+          "type": "number",
+          "label": "Retouch Turnaround Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Packages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Packages by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Packages",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:packages",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sessions",
+      "title": "Sessions",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-202 · Photography Session & Image Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sessions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-202-photography-selections-app",
+          "table": "sessions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_code": "session_code",
+            "package_id": "package_id",
+            "client_name": "client_name",
+            "session_title": "session_title",
+            "session_type": "session_type",
+            "shoot_date": "shoot_date",
+            "location_name": "location_name",
+            "photographer_name": "photographer_name",
+            "owner_user_id": "owner_user_id",
+            "client_email": "client_email",
+            "client_phone": "client_phone",
+            "included_images_limit": "included_images_limit",
+            "extra_image_cents": "extra_image_cents",
+            "base_price_cents": "base_price_cents",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-202 · Photography Session & Image Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sessions",
+          "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-202 · Photography Session & Image Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_code",
+          "type": "short_text",
+          "label": "Session Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "package_id",
+          "type": "linked_record",
+          "label": "Package",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packages",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_name",
+          "type": "short_text",
+          "label": "Client Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_title",
+          "type": "short_text",
+          "label": "Session Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_type",
+          "type": "short_text",
+          "label": "Session Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shoot_date",
+          "type": "date",
+          "label": "Shoot Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "location_name",
+          "type": "short_text",
+          "label": "Location Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photographer_name",
+          "type": "short_text",
+          "label": "Photographer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_email",
+          "type": "email",
+          "label": "Client Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_phone",
+          "type": "phone",
+          "label": "Client Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "included_images_limit",
+          "type": "number",
+          "label": "Included Images Limit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_image_cents",
+          "type": "number",
+          "label": "Extra Image (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_price_cents",
+          "type": "number",
+          "label": "Base Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sessions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sessions",
+                "titleField": "session_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "galleries",
+      "title": "Galleries",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"galleries\" in FL-202 · Photography Session & Image Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Galleries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-202-photography-selections-app",
+          "table": "galleries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "gallery_code": "gallery_code",
+            "session_id": "session_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "preview_long_edge": "preview_long_edge",
+            "watermark_label": "watermark_label",
+            "selection_deadline": "selection_deadline",
+            "included_images_limit": "included_images_limit",
+            "extra_image_cents": "extra_image_cents",
+            "selected_count": "selected_count",
+            "included_selected_count": "included_selected_count",
+            "extra_pending_count": "extra_pending_count",
+            "extra_approved_count": "extra_approved_count",
+            "extra_total_cents": "extra_total_cents",
+            "locked_at": "locked_at",
+            "locked_by": "locked_by",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "color_profile": "color_profile"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-202 · Photography Session & Image Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Galleries",
+          "description": "Read-only reporting view bound to SQLite table \"galleries\" in FL-202 · Photography Session & Image Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gallery_code",
+          "type": "short_text",
+          "label": "Gallery Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "session_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preview_long_edge",
+          "type": "number",
+          "label": "Preview Long Edge",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "watermark_label",
+          "type": "short_text",
+          "label": "Watermark Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selection_deadline",
+          "type": "short_text",
+          "label": "Selection Deadline",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "included_images_limit",
+          "type": "number",
+          "label": "Included Images Limit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_image_cents",
+          "type": "number",
+          "label": "Extra Image (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selected_count",
+          "type": "number",
+          "label": "Selected Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "included_selected_count",
+          "type": "number",
+          "label": "Included Selected Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_pending_count",
+          "type": "number",
+          "label": "Extra Pending Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_approved_count",
+          "type": "number",
+          "label": "Extra Approved Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_total_cents",
+          "type": "number",
+          "label": "Extra Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_at",
+          "type": "short_text",
+          "label": "Locked At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_by",
+          "type": "short_text",
+          "label": "Locked By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "color_profile",
+          "type": "short_text",
+          "label": "Color Profile",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Galleries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:galleries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Galleries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:galleries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Galleries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:galleries",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "previews",
+      "title": "Previews",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"previews\" in FL-202 · Photography Session & Image Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Previews",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-202-photography-selections-app",
+          "table": "previews",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "preview_code": "preview_code",
+            "gallery_id": "gallery_id",
+            "owner_user_id": "owner_user_id",
+            "original_filename": "original_filename",
+            "sequence_no": "sequence_no",
+            "title": "title",
+            "orientation": "orientation",
+            "width_px": "width_px",
+            "height_px": "height_px",
+            "swatch_tone": "swatch_tone",
+            "preview_url": "preview_url",
+            "camera_exif": "camera_exif",
+            "photographer_pick": "photographer_pick",
+            "notes": "notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-202 · Photography Session & Image Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Previews",
+          "description": "Read-only reporting view bound to SQLite table \"previews\" in FL-202 · Photography Session & Image Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preview_code",
+          "type": "short_text",
+          "label": "Preview Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gallery_id",
+          "type": "linked_record",
+          "label": "Gallery",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:galleries",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "original_filename",
+          "type": "short_text",
+          "label": "Original Filename",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sequence_no",
+          "type": "number",
+          "label": "Sequence No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "orientation",
+          "type": "short_text",
+          "label": "Orientation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "width_px",
+          "type": "number",
+          "label": "Width Px",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "height_px",
+          "type": "number",
+          "label": "Height Px",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swatch_tone",
+          "type": "short_text",
+          "label": "Swatch Tone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preview_url",
+          "type": "url",
+          "label": "Preview URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "camera_exif",
+          "type": "short_text",
+          "label": "Camera Exif",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photographer_pick",
+          "type": "number",
+          "label": "Photographer Pick",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Previews",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:previews",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Previews by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:previews",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Previews",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:previews",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "selections",
+      "title": "Selections",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"selections\" in FL-202 · Photography Session & Image Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Selections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-202-photography-selections-app",
+          "table": "selections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "selection_code": "selection_code",
+            "gallery_id": "gallery_id",
+            "preview_id": "preview_id",
+            "owner_user_id": "owner_user_id",
+            "selection_order": "selection_order",
+            "selection_tier": "selection_tier",
+            "approval_status": "approval_status",
+            "unit_extra_cents": "unit_extra_cents",
+            "client_retouch_note": "client_retouch_note",
+            "approval_reason": "approval_reason",
+            "approved_at": "approved_at",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-202 · Photography Session & Image Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Selections",
+          "description": "Read-only reporting view bound to SQLite table \"selections\" in FL-202 · Photography Session & Image Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selection_code",
+          "type": "short_text",
+          "label": "Selection Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gallery_id",
+          "type": "linked_record",
+          "label": "Gallery",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:galleries",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "preview_id",
+          "type": "linked_record",
+          "label": "Preview",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:previews",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selection_order",
+          "type": "number",
+          "label": "Selection Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "selection_tier",
+          "type": "short_text",
+          "label": "Selection Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approval_status",
+          "type": "short_text",
+          "label": "Approval Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_extra_cents",
+          "type": "number",
+          "label": "Unit Extra (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_retouch_note",
+          "type": "short_text",
+          "label": "Client Retouch Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approval_reason",
+          "type": "long_text",
+          "label": "Approval Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_at",
+          "type": "short_text",
+          "label": "Approved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Selections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:selections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Selections by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:selections",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Selections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:selections",
+                "titleField": "selection_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "edits",
+      "title": "Edits",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"edits\" in FL-202 · Photography Session & Image Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Edits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-202-photography-selections-app",
+          "table": "edits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "edit_code": "edit_code",
+            "gallery_id": "gallery_id",
+            "selection_id": "selection_id",
+            "preview_id": "preview_id",
+            "owner_user_id": "owner_user_id",
+            "original_filename": "original_filename",
+            "retouch_instructions": "retouch_instructions",
+            "retoucher_name": "retoucher_name",
+            "priority": "priority",
+            "delivery_filename": "delivery_filename",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "revision_notes": "revision_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-202 · Photography Session & Image Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Edits",
+          "description": "Read-only reporting view bound to SQLite table \"edits\" in FL-202 · Photography Session & Image Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "edit_code",
+          "type": "short_text",
+          "label": "Edit Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gallery_id",
+          "type": "linked_record",
+          "label": "Gallery",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:galleries",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "selection_id",
+          "type": "linked_record",
+          "label": "Selection",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:selections",
+            "displayFieldIds": [
+              "selection_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "preview_id",
+          "type": "linked_record",
+          "label": "Preview",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:previews",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "original_filename",
+          "type": "short_text",
+          "label": "Original Filename",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "retouch_instructions",
+          "type": "short_text",
+          "label": "Retouch Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retoucher_name",
+          "type": "short_text",
+          "label": "Retoucher Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_filename",
+          "type": "short_text",
+          "label": "Delivery Filename",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revision_notes",
+          "type": "long_text",
+          "label": "Revision Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Edits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:edits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Edits by Priority",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:edits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "priority",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Edits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:edits",
+                "titleField": "edit_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "extra-invoices",
+      "title": "Extra Invoices",
+      "icon": "Camera",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"extra_invoices\" in FL-202 · Photography Session & Image Selection.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Extra Invoices",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-202-photography-selections-app",
+          "table": "extra_invoices",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "invoice_code": "invoice_code",
+            "gallery_id": "gallery_id",
+            "session_id": "session_id",
+            "owner_user_id": "owner_user_id",
+            "extra_count": "extra_count",
+            "unit_extra_cents": "unit_extra_cents",
+            "subtotal_cents": "subtotal_cents",
+            "total_cents": "total_cents",
+            "paid_cents": "paid_cents",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "void_reason": "void_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-202 · Photography Session & Image Selection application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Extra Invoices",
+          "description": "Read-only reporting view bound to SQLite table \"extra_invoices\" in FL-202 · Photography Session & Image Selection. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_code",
+          "type": "short_text",
+          "label": "Invoice Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gallery_id",
+          "type": "linked_record",
+          "label": "Gallery",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:galleries",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "session_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_count",
+          "type": "number",
+          "label": "Extra Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_extra_cents",
+          "type": "number",
+          "label": "Unit Extra (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Extra Invoices",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:extra-invoices",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Extra Invoices by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:extra-invoices",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Extra Invoices",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:extra-invoices",
+                "titleField": "invoice_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-202-photography-selections-app",
+      "name": "FL-202 · Photography Session & Image Selection",
+      "description": "Photography studio proofing & retouching workspace featuring a visual Contact Sheet with live package selection counters, automated extra-image approval requests whenever a client selects beyond their package limit, atomic gallery locking into a retouching queue with manual extra-image invoicing, isolated Client Gallery Portal, and formula-safe Lightroom/Capture One filename CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-202-photography-selections-forms",
+      "name": "FL-202 · Photography Session & Image Selection Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-202 · Photography Session & Image Selection's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-202-photography-selections-app",
+        "linkedSoftnAppId": "@packApp:fl-202-photography-selections-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "packages",
+          "displayName": "Packages",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sessions",
+          "displayName": "Sessions",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "galleries",
+          "displayName": "Galleries",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "previews",
+          "displayName": "Previews",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "selections",
+          "displayName": "Selections",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "edits",
+          "displayName": "Edits",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "extra-invoices",
+          "displayName": "Extra Invoices",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_packages",
+          "kind": "chart",
+          "name": "Total Packages",
+          "spec": {
+            "formId": "@pack:packages",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_packages",
+          "kind": "chart",
+          "name": "Packages by Status",
+          "spec": {
+            "formId": "@pack:packages",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_sessions",
+          "kind": "chart",
+          "name": "Total Sessions",
+          "spec": {
+            "formId": "@pack:sessions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_sessions",
+          "kind": "chart",
+          "name": "Sessions by Status",
+          "spec": {
+            "formId": "@pack:sessions",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_galleries",
+          "kind": "chart",
+          "name": "Total Galleries",
+          "spec": {
+            "formId": "@pack:galleries",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_previews",
+          "kind": "chart",
+          "name": "Total Previews",
+          "spec": {
+            "formId": "@pack:previews",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Packages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Packages by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Sessions by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Galleries",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:galleries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Previews",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:previews",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "galleries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "galleries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "previews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "previews",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "edits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "edits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "extra-invoices",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "extra-invoices",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "galleries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "galleries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "previews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "previews",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "selections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "edits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "edits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "extra-invoices",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "extra-invoices",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

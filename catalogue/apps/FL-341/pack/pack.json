@@ -1,0 +1,68 @@
+{
+    "id": "fl-341-3d-print-farm-queue-filament-allocation",
+    "slug": "fl-341-3d-print-farm-queue-filament-allocation",
+    "catalogueId": "FL-341",
+    "name": "3D Print Farm Queue & Filament Allocation",
+    "shortName": "3D Print Farm Queue & Filament Allocation",
+    "description": "Group ordered 3D-printed parts into build plates, compare printer availability, material colour, and spool balance, block over-allocations, record individual failed parts and actual filament used once, and queue only the missing quantity for reprint.",
+    "icon": "Layers",
+    "category": "Custom production",
+    "tags": [
+        "fl-341",
+        "3d-print-farm",
+        "filament-allocation",
+        "build-plates",
+        "spool-tracking",
+        "reprint-queue",
+        "additive-manufacturing"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-341-3d-print-farm-queue-filament-allocation.softn",
+    "softnArchiveSha256": "d704a6eee70bfed96ea7c8bc008f2699e5701c83bfc6be7ced152af5084b4f20",
+    "softnPackAppId": "fl-341-3d-print-farm-queue-filament-allocation-app",
+    "formsPackAppId": "fl-341-3d-print-farm-queue-filament-allocation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "printers": 3,
+            "spools": 4,
+            "jobs": 3,
+            "plates": 3,
+            "reservations": 2,
+            "results": 1,
+            "reprints": 1
+        }
+    },
+    "tables": [
+        "spools",
+        "printers",
+        "jobs",
+        "plates",
+        "reservations",
+        "results",
+        "reprints"
+    ],
+    "writableTables": [
+        "printers"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

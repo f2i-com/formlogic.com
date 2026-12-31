@@ -1,0 +1,2167 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-317-caf-coffee-machine-placement-agreements",
+        "name": "Café Coffee Machine Placement Agreements (SoftN + Forms)",
+        "description": "Manage loaned espresso machines assigned to wholesale cafés under dated supply agreements, compare actual delivered coffee less returns with minimum monthly volume commitments, preserve historical café results across machine relocations, and flag service and ownership review dates.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-317"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "cafes",
+            "title": "Cafes",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"cafes\" in Café Coffee Machine Placement Agreements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cafes",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-317-caf-coffee-machine-placement-agreements-app",
+                    "table": "cafes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "cafe_code": "cafe_code",
+                        "cafe_name": "cafe_name",
+                        "trading_group": "trading_group",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "street_address": "street_address",
+                        "suburb": "suburb",
+                        "state": "state",
+                        "postcode": "postcode",
+                        "website_url": "website_url",
+                        "notes": "notes",
+                        "account_tier": "account_tier"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "state"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cafes",
+                    "description": "Synced live to SQLite table \"cafes\" in Café Coffee Machine Placement Agreements. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cafe_code",
+                    "type": "short_text",
+                    "label": "Cafe Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cafe_name",
+                    "type": "short_text",
+                    "label": "Cafe Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trading_group",
+                    "type": "short_text",
+                    "label": "Trading Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "state",
+                    "type": "short_text",
+                    "label": "State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_tier",
+                    "type": "short_text",
+                    "label": "Account Tier",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cafes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cafes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cafes by State",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cafes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "state",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cafes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cafes",
+                                "titleField": "cafe_code",
+                                "limit": 10,
+                                "subtitleField": "state"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "machines",
+            "title": "Machines",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"machines\" in Café Coffee Machine Placement Agreements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Machines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-317-caf-coffee-machine-placement-agreements-app",
+                    "table": "machines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "machine_code": "machine_code",
+                        "serial_number": "serial_number",
+                        "make": "make",
+                        "model": "model",
+                        "machine_type": "machine_type",
+                        "group_heads": "group_heads",
+                        "replacement_value_cents": "replacement_value_cents",
+                        "purchase_date": "purchase_date",
+                        "service_interval_days": "service_interval_days",
+                        "last_service_date": "last_service_date",
+                        "next_service_date": "next_service_date",
+                        "status": "status",
+                        "current_placement_id": "current_placement_id",
+                        "current_cafe_id": "current_cafe_id",
+                        "total_placements_count": "total_placements_count",
+                        "lifetime_delivered_grams": "lifetime_delivered_grams",
+                        "lifetime_returned_grams": "lifetime_returned_grams",
+                        "lifetime_net_grams": "lifetime_net_grams",
+                        "notes": "notes",
+                        "water_filter_spec": "water_filter_spec"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Café Coffee Machine Placement Agreements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Machines",
+                    "description": "Read-only reporting view bound to SQLite table \"machines\" in Café Coffee Machine Placement Agreements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_code",
+                    "type": "short_text",
+                    "label": "Machine Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "make",
+                    "type": "short_text",
+                    "label": "Make",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model",
+                    "type": "short_text",
+                    "label": "Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_type",
+                    "type": "short_text",
+                    "label": "Machine Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "group_heads",
+                    "type": "number",
+                    "label": "Group Heads",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_value_cents",
+                    "type": "number",
+                    "label": "Replacement Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_date",
+                    "type": "date",
+                    "label": "Purchase Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_interval_days",
+                    "type": "number",
+                    "label": "Service Interval Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_service_date",
+                    "type": "date",
+                    "label": "Last Service Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_service_date",
+                    "type": "date",
+                    "label": "Next Service Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_placement_id",
+                    "type": "number",
+                    "label": "Current Placement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_cafe_id",
+                    "type": "number",
+                    "label": "Current Cafe",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_placements_count",
+                    "type": "number",
+                    "label": "Total Placements Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lifetime_delivered_grams",
+                    "type": "number",
+                    "label": "Lifetime Delivered Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lifetime_returned_grams",
+                    "type": "number",
+                    "label": "Lifetime Returned Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lifetime_net_grams",
+                    "type": "number",
+                    "label": "Lifetime Net Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "water_filter_spec",
+                    "type": "short_text",
+                    "label": "Water Filter Spec",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Machines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:machines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Machines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:machines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Machines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:machines",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "placements",
+            "title": "Placements",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"placements\" in Café Coffee Machine Placement Agreements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Placements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-317-caf-coffee-machine-placement-agreements-app",
+                    "table": "placements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "placement_code": "placement_code",
+                        "agreement_ref": "agreement_ref",
+                        "agreement_url": "agreement_url",
+                        "machine_id": "machine_id",
+                        "cafe_id": "cafe_id",
+                        "previous_placement_id": "previous_placement_id",
+                        "start_date": "start_date",
+                        "planned_end_date": "planned_end_date",
+                        "end_date": "end_date",
+                        "monthly_min_grams": "monthly_min_grams",
+                        "shortfall_fee_per_kg_cents": "shortfall_fee_per_kg_cents",
+                        "service_review_date": "service_review_date",
+                        "ownership_review_date": "ownership_review_date",
+                        "ownership_option": "ownership_option",
+                        "status": "status",
+                        "relocation_reason": "relocation_reason",
+                        "commitments_count": "commitments_count",
+                        "shortfall_months_count": "shortfall_months_count",
+                        "total_committed_grams": "total_committed_grams",
+                        "total_delivered_grams": "total_delivered_grams",
+                        "total_returned_grams": "total_returned_grams",
+                        "total_net_grams": "total_net_grams",
+                        "total_shortfall_grams": "total_shortfall_grams",
+                        "total_shortfall_fee_cents": "total_shortfall_fee_cents",
+                        "total_net_sales_cents": "total_net_sales_cents",
+                        "notes": "notes",
+                        "roaster_rep_name": "roaster_rep_name"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Café Coffee Machine Placement Agreements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Placements",
+                    "description": "Read-only reporting view bound to SQLite table \"placements\" in Café Coffee Machine Placement Agreements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_code",
+                    "type": "short_text",
+                    "label": "Placement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_ref",
+                    "type": "short_text",
+                    "label": "Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_url",
+                    "type": "url",
+                    "label": "Agreement URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cafe_id",
+                    "type": "linked_record",
+                    "label": "Cafe",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cafes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "previous_placement_id",
+                    "type": "number",
+                    "label": "Previous Placement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_end_date",
+                    "type": "date",
+                    "label": "Planned End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "monthly_min_grams",
+                    "type": "number",
+                    "label": "Monthly Min Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_fee_per_kg_cents",
+                    "type": "number",
+                    "label": "Shortfall Fee Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_review_date",
+                    "type": "date",
+                    "label": "Service Review Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ownership_review_date",
+                    "type": "date",
+                    "label": "Ownership Review Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ownership_option",
+                    "type": "short_text",
+                    "label": "Ownership Option",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "relocation_reason",
+                    "type": "long_text",
+                    "label": "Relocation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commitments_count",
+                    "type": "number",
+                    "label": "Commitments Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_months_count",
+                    "type": "number",
+                    "label": "Shortfall Months Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_committed_grams",
+                    "type": "number",
+                    "label": "Total Committed Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_delivered_grams",
+                    "type": "number",
+                    "label": "Total Delivered Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_returned_grams",
+                    "type": "number",
+                    "label": "Total Returned Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_net_grams",
+                    "type": "number",
+                    "label": "Total Net Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_shortfall_grams",
+                    "type": "number",
+                    "label": "Total Shortfall Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_shortfall_fee_cents",
+                    "type": "number",
+                    "label": "Total Shortfall Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_net_sales_cents",
+                    "type": "number",
+                    "label": "Total Net Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roaster_rep_name",
+                    "type": "short_text",
+                    "label": "Roaster Rep Name",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Placements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:placements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "volume-commitments",
+            "title": "Volume Commitments",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"volume_commitments\" in Café Coffee Machine Placement Agreements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Volume Commitments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-317-caf-coffee-machine-placement-agreements-app",
+                    "table": "volume_commitments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "commitment_code": "commitment_code",
+                        "placement_id": "placement_id",
+                        "machine_id": "machine_id",
+                        "cafe_id": "cafe_id",
+                        "period_month": "period_month",
+                        "period_start_date": "period_start_date",
+                        "period_end_date": "period_end_date",
+                        "committed_grams": "committed_grams",
+                        "delivered_grams": "delivered_grams",
+                        "returned_grams": "returned_grams",
+                        "net_grams": "net_grams",
+                        "shortfall_grams": "shortfall_grams",
+                        "surplus_grams": "surplus_grams",
+                        "delivered_sales_cents": "delivered_sales_cents",
+                        "returned_credit_cents": "returned_credit_cents",
+                        "net_sales_cents": "net_sales_cents",
+                        "estimated_shortfall_fee_cents": "estimated_shortfall_fee_cents",
+                        "compliance_status": "compliance_status",
+                        "review_note": "review_note",
+                        "status": "status",
+                        "notes": "notes",
+                        "blend_profile": "blend_profile"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Café Coffee Machine Placement Agreements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Volume Commitments",
+                    "description": "Read-only reporting view bound to SQLite table \"volume_commitments\" in Café Coffee Machine Placement Agreements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commitment_code",
+                    "type": "short_text",
+                    "label": "Commitment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cafe_id",
+                    "type": "linked_record",
+                    "label": "Cafe",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cafes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_month",
+                    "type": "short_text",
+                    "label": "Period Month",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start_date",
+                    "type": "date",
+                    "label": "Period Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end_date",
+                    "type": "date",
+                    "label": "Period End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "committed_grams",
+                    "type": "number",
+                    "label": "Committed Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_grams",
+                    "type": "number",
+                    "label": "Delivered Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_grams",
+                    "type": "number",
+                    "label": "Returned Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_grams",
+                    "type": "number",
+                    "label": "Net Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_grams",
+                    "type": "number",
+                    "label": "Shortfall Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surplus_grams",
+                    "type": "number",
+                    "label": "Surplus Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_sales_cents",
+                    "type": "number",
+                    "label": "Delivered Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_credit_cents",
+                    "type": "number",
+                    "label": "Returned Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_sales_cents",
+                    "type": "number",
+                    "label": "Net Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_shortfall_fee_cents",
+                    "type": "number",
+                    "label": "Estimated Shortfall Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compliance_status",
+                    "type": "short_text",
+                    "label": "Compliance Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_note",
+                    "type": "short_text",
+                    "label": "Review Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blend_profile",
+                    "type": "short_text",
+                    "label": "Blend Profile",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Volume Commitments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:volume-commitments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Volume Commitments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:volume-commitments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Volume Commitments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:volume-commitments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "deliveries",
+            "title": "Deliveries",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"deliveries\" in Café Coffee Machine Placement Agreements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Deliveries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-317-caf-coffee-machine-placement-agreements-app",
+                    "table": "deliveries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "delivery_code": "delivery_code",
+                        "placement_id": "placement_id",
+                        "commitment_id": "commitment_id",
+                        "machine_id": "machine_id",
+                        "cafe_id": "cafe_id",
+                        "delivery_date": "delivery_date",
+                        "period_month": "period_month",
+                        "invoice_ref": "invoice_ref",
+                        "coffee_sku": "coffee_sku",
+                        "delivered_grams": "delivered_grams",
+                        "returned_grams": "returned_grams",
+                        "net_grams": "net_grams",
+                        "invoice_amount_cents": "invoice_amount_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "dispatch_docket_ref": "dispatch_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Café Coffee Machine Placement Agreements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Deliveries",
+                    "description": "Read-only reporting view bound to SQLite table \"deliveries\" in Café Coffee Machine Placement Agreements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_code",
+                    "type": "short_text",
+                    "label": "Delivery Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "commitment_id",
+                    "type": "linked_record",
+                    "label": "Commitment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:volume-commitments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cafe_id",
+                    "type": "linked_record",
+                    "label": "Cafe",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cafes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_month",
+                    "type": "short_text",
+                    "label": "Period Month",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coffee_sku",
+                    "type": "short_text",
+                    "label": "Coffee SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_grams",
+                    "type": "number",
+                    "label": "Delivered Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_grams",
+                    "type": "number",
+                    "label": "Returned Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_grams",
+                    "type": "number",
+                    "label": "Net Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_amount_cents",
+                    "type": "number",
+                    "label": "Invoice Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_docket_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Deliveries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Deliveries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Deliveries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:deliveries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "returns",
+            "title": "Returns",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in Café Coffee Machine Placement Agreements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Returns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-317-caf-coffee-machine-placement-agreements-app",
+                    "table": "returns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "return_code": "return_code",
+                        "placement_id": "placement_id",
+                        "commitment_id": "commitment_id",
+                        "delivery_id": "delivery_id",
+                        "machine_id": "machine_id",
+                        "cafe_id": "cafe_id",
+                        "return_date": "return_date",
+                        "period_month": "period_month",
+                        "credit_note_ref": "credit_note_ref",
+                        "return_reason": "return_reason",
+                        "returned_grams": "returned_grams",
+                        "credit_amount_cents": "credit_amount_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "qa_inspection_ref": "qa_inspection_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Café Coffee Machine Placement Agreements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Returns",
+                    "description": "Read-only reporting view bound to SQLite table \"returns\" in Café Coffee Machine Placement Agreements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_code",
+                    "type": "short_text",
+                    "label": "Return Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "commitment_id",
+                    "type": "linked_record",
+                    "label": "Commitment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:volume-commitments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "delivery_id",
+                    "type": "linked_record",
+                    "label": "Delivery",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:deliveries",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "machine_id",
+                    "type": "linked_record",
+                    "label": "Machine",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:machines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cafe_id",
+                    "type": "linked_record",
+                    "label": "Cafe",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cafes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "return_date",
+                    "type": "date",
+                    "label": "Return Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_month",
+                    "type": "short_text",
+                    "label": "Period Month",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_note_ref",
+                    "type": "short_text",
+                    "label": "Credit Note Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_reason",
+                    "type": "long_text",
+                    "label": "Return Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_grams",
+                    "type": "number",
+                    "label": "Returned Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_amount_cents",
+                    "type": "number",
+                    "label": "Credit Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qa_inspection_ref",
+                    "type": "short_text",
+                    "label": "Qa Inspection Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Returns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:returns",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-317-caf-coffee-machine-placement-agreements-app",
+            "name": "Café Coffee Machine Placement Agreements",
+            "description": "Manage loaned espresso machines assigned to wholesale cafés under dated supply agreements, compare actual delivered coffee less returns with minimum monthly volume commitments, preserve historical café results across machine relocations, and flag service and ownership review dates.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-317-caf-coffee-machine-placement-agreements-forms",
+            "name": "Café Coffee Machine Placement Agreements Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Café Coffee Machine Placement Agreements's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-317-caf-coffee-machine-placement-agreements-app",
+                "linkedSoftnAppId": "@packApp:fl-317-caf-coffee-machine-placement-agreements-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "cafes",
+                    "displayName": "Cafes",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "machines",
+                    "displayName": "Machines",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "placements",
+                    "displayName": "Placements",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "volume-commitments",
+                    "displayName": "Volume Commitments",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "deliveries",
+                    "displayName": "Deliveries",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "returns",
+                    "displayName": "Returns",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_cafes",
+                    "kind": "chart",
+                    "name": "Total Cafes",
+                    "spec": {
+                        "formId": "@pack:cafes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_cafes",
+                    "kind": "chart",
+                    "name": "Cafes by State",
+                    "spec": {
+                        "formId": "@pack:cafes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "state",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_machines",
+                    "kind": "chart",
+                    "name": "Total Machines",
+                    "spec": {
+                        "formId": "@pack:machines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_machines",
+                    "kind": "chart",
+                    "name": "Machines by Status",
+                    "spec": {
+                        "formId": "@pack:machines",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_placements",
+                    "kind": "chart",
+                    "name": "Total Placements",
+                    "spec": {
+                        "formId": "@pack:placements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_volume_commitments",
+                    "kind": "chart",
+                    "name": "Total Volume Commitments",
+                    "spec": {
+                        "formId": "@pack:volume-commitments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Cafes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:cafes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Cafes by State",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:cafes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "state",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Machines",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:machines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Machines by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:machines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Volume Commitments",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:volume-commitments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "cafes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cafes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cafes",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "cafes",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "volume-commitments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "volume-commitments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "cafes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cafes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "machines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "volume-commitments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "volume-commitments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

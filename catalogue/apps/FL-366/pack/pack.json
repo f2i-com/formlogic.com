@@ -1,0 +1,69 @@
+{
+    "id": "fl-366-school-interview-evening-planner",
+    "slug": "fl-366-school-interview-evening-planner",
+    "catalogueId": "FL-366",
+    "name": "School Interview Evening Planner",
+    "shortName": "School Interview Evening Planner",
+    "description": "Give families a compact itinerary across several teachers. Respect travel gaps between buildings and allow one teacher cancellation without dismantling the family schedule.",
+    "icon": "CalendarClock",
+    "category": "Education and training administration",
+    "tags": [
+        "fl-366",
+        "school",
+        "parent-teacher",
+        "interviews",
+        "itinerary",
+        "scheduling",
+        "campus-walking-gaps"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-366-school-interview-evening-planner.softn",
+    "softnArchiveSha256": "bb38e86dd95d5131b1490228f18616dfd21e054b4266f934496f4197a7ff1838",
+    "softnPackAppId": "fl-366-school-interview-evening-planner-app",
+    "formsPackAppId": "fl-366-school-interview-evening-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "evenings": 1,
+            "rooms": 4,
+            "building_gaps": 2,
+            "teachers": 4,
+            "families": 3,
+            "slots": 16,
+            "interviews": 5
+        }
+    },
+    "tables": [
+        "evenings",
+        "rooms",
+        "building_gaps",
+        "teachers",
+        "families",
+        "slots",
+        "interviews",
+        "published_schedules"
+    ],
+    "writableTables": [
+        "rooms"
+    ],
+    "formCount": 8,
+    "appCount": 2,
+    "screenshots": []
+}

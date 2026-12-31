@@ -1,0 +1,38 @@
+{
+  "id": "fl-024-concrete-pour-bookings",
+  "slug": "fl-024-concrete-pour-bookings",
+  "catalogueId": "FL-024",
+  "name": "Concrete Pour Bookings & Docket Reconciliation",
+  "shortName": "Concrete Pour Bookings & Docket Reconciliation",
+  "description": "Concrete pour booking timeline with AS 1379 mix grades, delivery slot & crew allocation, agitator truck load tracking, duplicate-proof supplier delivery docket entry, concrete returns & slump/cylinder logging, separated concrete supply vs pump/waiting-time billing, and supplier invoice reconciliation.",
+  "icon": "Truck",
+  "category": "Building, design & construction",
+  "tags": [
+    "ready mix",
+    "pour schedule"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-024-concrete-pour-bookings.softn",
+  "softnArchiveSha256": "3dedf1b6b392cc0a13fc2073dc746c988a7a6d06638edf693d9e1cc9a6484f6d",
+  "softnPackAppId": "fl-024-concrete-pour-bookings-app",
+  "formsPackAppId": "fl-024-concrete-pour-bookings-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "pours",
+    "slots",
+    "deliveries",
+    "dockets",
+    "returns",
+    "pour_charges",
+    "pour_payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

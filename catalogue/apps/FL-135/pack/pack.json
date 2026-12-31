@@ -1,0 +1,37 @@
+{
+  "id": "fl-135-mobile-dog-wash-routes",
+  "slug": "fl-135-mobile-dog-wash-routes",
+  "catalogueId": "FL-135",
+  "name": "Mobile Dog Wash Route Scheduling",
+  "shortName": "Mobile Dog Wash Route Scheduling",
+  "description": "Mobile hydrobath dog wash van day planner, suburb-grouped household stops, per-pet wash preferences and pricing, water refill breaks, access delay logs, and printable/CSV run sheets ensuring two dogs at one address create two service lines and one travel stop.",
+  "icon": "Truck",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "mobile grooming",
+    "dog bath van"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-135-mobile-dog-wash-routes.softn",
+  "softnArchiveSha256": "8fc4f0e0682f3b10520685d39aa73f830a124fa3f8c4166942c4f458562c9df2",
+  "softnPackAppId": "fl-135-mobile-dog-wash-routes-app",
+  "formsPackAppId": "fl-135-mobile-dog-wash-routes-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "vans",
+    "households",
+    "pets",
+    "stops",
+    "bookings",
+    "breaks"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

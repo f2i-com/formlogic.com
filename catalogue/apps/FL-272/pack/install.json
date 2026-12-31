@@ -1,0 +1,1816 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-272-building-materials-take-back-restocking-credits",
+        "name": "Building Materials Take-Back & Restocking Credits (SoftN + Forms)",
+        "description": "Request supplier return permission by purchase line, consolidate site pickups, record percentage or fixed restocking deductions in integer cents, and chase supplier credit notes against expected balances.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-272",
+            "building-materials",
+            "take-back",
+            "restocking-credits",
+            "construction-procurement"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "purchase-lines",
+            "title": "Purchase Lines",
+            "icon": "PackageCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"purchase_lines\" in Building Materials Take-Back & Restocking Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Purchase Lines",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-272-building-materials-take-back-restocking-credits-app",
+                    "table": "purchase_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "line_code": "line_code",
+                        "po_number": "po_number",
+                        "site_name": "site_name",
+                        "supplier_name": "supplier_name",
+                        "supplier_code": "supplier_code",
+                        "material_sku": "material_sku",
+                        "material_desc": "material_desc",
+                        "unit_label": "unit_label",
+                        "purchased_qty": "purchased_qty",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "purchase_date": "purchase_date",
+                        "return_window_days": "return_window_days",
+                        "default_restocking_bps": "default_restocking_bps",
+                        "notes": "notes",
+                        "delivery_docket_ref": "delivery_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Purchase Lines",
+                    "description": "Synced live to SQLite table \"purchase_lines\" in Building Materials Take-Back & Restocking Credits. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "po_number",
+                    "type": "short_text",
+                    "label": "PO Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_sku",
+                    "type": "short_text",
+                    "label": "Material SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_desc",
+                    "type": "short_text",
+                    "label": "Material Desc",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchased_qty",
+                    "type": "number",
+                    "label": "Purchased Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_date",
+                    "type": "date",
+                    "label": "Purchase Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_window_days",
+                    "type": "number",
+                    "label": "Return Window Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_restocking_bps",
+                    "type": "number",
+                    "label": "Default Restocking Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_docket_ref",
+                    "type": "short_text",
+                    "label": "Delivery Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Purchase Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:purchase-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Purchase Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:purchase-lines",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "po_number"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pickups",
+            "title": "Pickups",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pickups\" in Building Materials Take-Back & Restocking Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pickups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-272-building-materials-take-back-restocking-credits-app",
+                    "table": "pickups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pickup_ref": "pickup_ref",
+                        "site_name": "site_name",
+                        "supplier_name": "supplier_name",
+                        "scheduled_date": "scheduled_date",
+                        "pickup_window": "pickup_window",
+                        "carrier_name": "carrier_name",
+                        "docket_number": "docket_number",
+                        "status": "status",
+                        "collected_date": "collected_date",
+                        "collected_by": "collected_by",
+                        "notes": "notes",
+                        "carrier_manifest_ref": "carrier_manifest_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Building Materials Take-Back & Restocking Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pickups",
+                    "description": "Read-only reporting view bound to SQLite table \"pickups\" in Building Materials Take-Back & Restocking Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_ref",
+                    "type": "short_text",
+                    "label": "Pickup Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_window",
+                    "type": "short_text",
+                    "label": "Pickup Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_name",
+                    "type": "short_text",
+                    "label": "Carrier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_number",
+                    "type": "short_text",
+                    "label": "Docket Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by",
+                    "type": "short_text",
+                    "label": "Collected By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_manifest_ref",
+                    "type": "short_text",
+                    "label": "Carrier Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pickups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pickups",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "docket_number"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "returns",
+            "title": "Returns",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in Building Materials Take-Back & Restocking Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Returns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-272-building-materials-take-back-restocking-credits-app",
+                    "table": "returns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "return_ref": "return_ref",
+                        "purchase_line_id": "purchase_line_id",
+                        "pickup_id": "pickup_id",
+                        "supplier_name": "supplier_name",
+                        "site_name": "site_name",
+                        "return_qty": "return_qty",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "gross_value_cents": "gross_value_cents",
+                        "material_condition": "material_condition",
+                        "return_reason": "return_reason",
+                        "status": "status",
+                        "requested_date": "requested_date",
+                        "rma_number": "rma_number",
+                        "authorised_date": "authorised_date",
+                        "authorised_by": "authorised_by",
+                        "collected_date": "collected_date",
+                        "rejected_reason": "rejected_reason",
+                        "cancelled_reason": "cancelled_reason",
+                        "notes": "notes",
+                        "supplier_rma_expiry_date": "supplier_rma_expiry_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Building Materials Take-Back & Restocking Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Returns",
+                    "description": "Read-only reporting view bound to SQLite table \"returns\" in Building Materials Take-Back & Restocking Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_ref",
+                    "type": "short_text",
+                    "label": "Return Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_line_id",
+                    "type": "linked_record",
+                    "label": "Purchase Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:purchase-lines",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "po_number"
+                        ]
+                    }
+                },
+                {
+                    "id": "pickup_id",
+                    "type": "linked_record",
+                    "label": "Pickup",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:pickups",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "docket_number"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_qty",
+                    "type": "number",
+                    "label": "Return Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_value_cents",
+                    "type": "number",
+                    "label": "Gross Value (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "material_condition",
+                    "type": "short_text",
+                    "label": "Material Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_reason",
+                    "type": "long_text",
+                    "label": "Return Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rma_number",
+                    "type": "short_text",
+                    "label": "Rma Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_date",
+                    "type": "date",
+                    "label": "Authorised Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_by",
+                    "type": "short_text",
+                    "label": "Authorised By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_reason",
+                    "type": "long_text",
+                    "label": "Rejected Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_reason",
+                    "type": "long_text",
+                    "label": "Cancelled Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_rma_expiry_date",
+                    "type": "date",
+                    "label": "Supplier Rma Expiry Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Returns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:returns",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fees",
+            "title": "Fees",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fees\" in Building Materials Take-Back & Restocking Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fees",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-272-building-materials-take-back-restocking-credits-app",
+                    "table": "fees",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "fee_ref": "fee_ref",
+                        "return_id": "return_id",
+                        "fee_type": "fee_type",
+                        "calc_mode": "calc_mode",
+                        "rate_bps": "rate_bps",
+                        "amount_cents": "amount_cents",
+                        "status": "status",
+                        "applied_date": "applied_date",
+                        "recorded_by": "recorded_by",
+                        "waived_by": "waived_by",
+                        "waived_at": "waived_at",
+                        "waived_reason": "waived_reason",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Building Materials Take-Back & Restocking Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fees",
+                    "description": "Read-only reporting view bound to SQLite table \"fees\" in Building Materials Take-Back & Restocking Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_ref",
+                    "type": "short_text",
+                    "label": "Fee Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_id",
+                    "type": "linked_record",
+                    "label": "Return",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:returns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "fee_type",
+                    "type": "short_text",
+                    "label": "Fee Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calc_mode",
+                    "type": "short_text",
+                    "label": "Calc Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_bps",
+                    "type": "number",
+                    "label": "Rate Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_date",
+                    "type": "date",
+                    "label": "Applied Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_by",
+                    "type": "short_text",
+                    "label": "Waived By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_at",
+                    "type": "short_text",
+                    "label": "Waived At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_reason",
+                    "type": "long_text",
+                    "label": "Waived Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fees",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fees",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fees by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fees",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fees",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fees",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "credits",
+            "title": "Credits",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"credits\" in Building Materials Take-Back & Restocking Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Credits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-272-building-materials-take-back-restocking-credits-app",
+                    "table": "credits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "credit_note_number": "credit_note_number",
+                        "return_id": "return_id",
+                        "supplier_name": "supplier_name",
+                        "received_date": "received_date",
+                        "amount_cents": "amount_cents",
+                        "status": "status",
+                        "recorded_by": "recorded_by",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "tax_invoice_adj_ref": "tax_invoice_adj_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Building Materials Take-Back & Restocking Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Credits",
+                    "description": "Read-only reporting view bound to SQLite table \"credits\" in Building Materials Take-Back & Restocking Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_note_number",
+                    "type": "short_text",
+                    "label": "Credit Note Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_id",
+                    "type": "linked_record",
+                    "label": "Return",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:returns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tax_invoice_adj_ref",
+                    "type": "short_text",
+                    "label": "Tax Invoice Adj Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Credits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Credits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Credits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:credits",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "balances",
+            "title": "Balances",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"balances\" in Building Materials Take-Back & Restocking Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Balances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-272-building-materials-take-back-restocking-credits-app",
+                    "table": "balances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "return_id": "return_id",
+                        "purchase_line_id": "purchase_line_id",
+                        "supplier_name": "supplier_name",
+                        "gross_value_cents": "gross_value_cents",
+                        "total_fees_cents": "total_fees_cents",
+                        "expected_credit_cents": "expected_credit_cents",
+                        "credited_cents": "credited_cents",
+                        "written_off_cents": "written_off_cents",
+                        "outstanding_cents": "outstanding_cents",
+                        "chase_status": "chase_status",
+                        "chase_count": "chase_count",
+                        "last_chased_at": "last_chased_at",
+                        "next_chase_date": "next_chase_date",
+                        "last_chase_note": "last_chase_note",
+                        "escalation_stage": "escalation_stage"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Building Materials Take-Back & Restocking Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Balances",
+                    "description": "Read-only reporting view bound to SQLite table \"balances\" in Building Materials Take-Back & Restocking Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_id",
+                    "type": "linked_record",
+                    "label": "Return",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:returns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purchase_line_id",
+                    "type": "linked_record",
+                    "label": "Purchase Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:purchase-lines",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "po_number"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_value_cents",
+                    "type": "number",
+                    "label": "Gross Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_fees_cents",
+                    "type": "number",
+                    "label": "Total Fees (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_credit_cents",
+                    "type": "number",
+                    "label": "Expected Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credited_cents",
+                    "type": "number",
+                    "label": "Credited (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "written_off_cents",
+                    "type": "number",
+                    "label": "Written Off (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_cents",
+                    "type": "number",
+                    "label": "Outstanding (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chase_status",
+                    "type": "short_text",
+                    "label": "Chase Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chase_count",
+                    "type": "number",
+                    "label": "Chase Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_chased_at",
+                    "type": "short_text",
+                    "label": "Last Chased At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_chase_date",
+                    "type": "date",
+                    "label": "Next Chase Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_chase_note",
+                    "type": "short_text",
+                    "label": "Last Chase Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_stage",
+                    "type": "short_text",
+                    "label": "Escalation Stage",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Balances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:balances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Balances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:balances",
+                                "titleField": "supplier_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-272-building-materials-take-back-restocking-credits-app",
+            "name": "Building Materials Take-Back & Restocking Credits",
+            "description": "Request supplier return permission by purchase line, consolidate site pickups, record percentage or fixed restocking deductions in integer cents, and chase supplier credit notes against expected balances.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-272-building-materials-take-back-restocking-credits-forms",
+            "name": "Building Materials Take-Back & Restocking Credits Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Building Materials Take-Back & Restocking Credits's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-272-building-materials-take-back-restocking-credits-app",
+                "linkedSoftnAppId": "@packApp:fl-272-building-materials-take-back-restocking-credits-app"
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "purchase-lines",
+                    "displayName": "Purchase Lines",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pickups",
+                    "displayName": "Pickups",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "returns",
+                    "displayName": "Returns",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fees",
+                    "displayName": "Fees",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "credits",
+                    "displayName": "Credits",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "balances",
+                    "displayName": "Balances",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_purchase_lines",
+                    "kind": "chart",
+                    "name": "Total Purchase Lines",
+                    "spec": {
+                        "formId": "@pack:purchase-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_pickups",
+                    "kind": "chart",
+                    "name": "Total Pickups",
+                    "spec": {
+                        "formId": "@pack:pickups",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_pickups",
+                    "kind": "chart",
+                    "name": "Pickups by Status",
+                    "spec": {
+                        "formId": "@pack:pickups",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_returns",
+                    "kind": "chart",
+                    "name": "Total Returns",
+                    "spec": {
+                        "formId": "@pack:returns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_fees",
+                    "kind": "chart",
+                    "name": "Total Fees",
+                    "spec": {
+                        "formId": "@pack:fees",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Purchase Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:purchase-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Pickups",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Pickups by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Returns",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Fees",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fees",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "purchase-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "purchase-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "purchase-lines",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "purchase-lines",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fees",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fees",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "balances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "balances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "purchase-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "purchase-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fees",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fees",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "balances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "balances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

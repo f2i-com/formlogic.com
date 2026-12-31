@@ -1,0 +1,65 @@
+{
+    "id": "fl-258-supplier-rebate-volume-tracking",
+    "slug": "fl-258-supplier-rebate-volume-tracking",
+    "catalogueId": "FL-258",
+    "name": "Supplier Rebate & Volume Tracking",
+    "shortName": "Supplier Rebate & Volume Tracking",
+    "description": "Plot eligible purchases against agreed supplier volume tiers, compare earned rebates with supplier credit notes, and show the exact impact and reversal of returns on each period without erasing history.",
+    "icon": "TrendingUp",
+    "category": "Purchasing and sales",
+    "tags": [
+        "fl-258",
+        "supplier-rebates",
+        "volume-tiers",
+        "buying-group",
+        "credit-notes",
+        "returns-reversal"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-258-supplier-rebate-volume-tracking.softn",
+    "softnArchiveSha256": "4fd61ed1bd8de6b00fbe9e1a6c6b5d0f6bff83684f044108d9700ed7a256a540",
+    "softnPackAppId": "fl-258-supplier-rebate-volume-tracking-app",
+    "formsPackAppId": "fl-258-supplier-rebate-volume-tracking-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "agreements": 3,
+            "tiers": 6,
+            "periods": 3,
+            "eligible_lines": 6,
+            "returns": 1,
+            "credits": 2
+        }
+    },
+    "tables": [
+        "agreements",
+        "tiers",
+        "periods",
+        "eligible_lines",
+        "returns",
+        "credits"
+    ],
+    "writableTables": [
+        "agreements"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,66 @@
+{
+    "id": "fl-391-art-commission-slots-milestone-approvals",
+    "slug": "fl-391-art-commission-slots-milestone-approvals",
+    "catalogueId": "FL-391",
+    "name": "Art Commission Slots & Approvals",
+    "shortName": "Art Commission Slots & Approvals",
+    "description": "Offer commission openings by format, assign a patron to a slot with deterministic waitlisting, and keep a visual approval trail from sketch to final artwork release with separately approved changes.",
+    "icon": "Palette",
+    "category": "Art, framing and restoration",
+    "tags": [
+        "fl-391",
+        "illustration",
+        "portrait-art",
+        "commission-slots",
+        "milestone-approvals",
+        "waitlist",
+        "revisions"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-391-art-commission-slots-milestone-approvals.softn",
+    "softnArchiveSha256": "3097471554f42d2e7df27b9382d757df8b79101bad540f0792add552d0f69648",
+    "softnPackAppId": "fl-391-art-commission-slots-milestone-approvals-app",
+    "formsPackAppId": "fl-391-art-commission-slots-milestone-approvals-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "commission_slots": 3,
+            "commissions": 3,
+            "sketches": 3,
+            "proofs": 1,
+            "revisions": 2,
+            "releases": 1
+        }
+    },
+    "tables": [
+        "commission_slots",
+        "commissions",
+        "sketches",
+        "proofs",
+        "revisions",
+        "releases"
+    ],
+    "writableTables": [
+        "commission_slots"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

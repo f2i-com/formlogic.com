@@ -1,0 +1,2206 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-094-product-batch-traceability",
+        "name": "FL-094 · Product Batch & Lot Traceability (SoftN + Reports)",
+        "description": "Small producers record which supplier input lots enter each production run, track finished batches through packing and dispatch, trace forward from any supplier lot to affected shipments, and work backwards from any mixed batch code to every contributing lot and only linked shipments. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-094",
+            "FL-094",
+            "lot tracking",
+            "batch genealogy",
+            "batch traceability",
+            "recall",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "customers",
+            "title": "Customers",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"customers\" in FL-094 · Product Batch & Lot Traceability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Customers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-094-product-batch-traceability-app",
+                    "table": "customers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "customer_code": "customer_code",
+                        "full_name": "full_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "delivery_address": "delivery_address",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-094 · Product Batch & Lot Traceability application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Customers",
+                    "description": "Read-only reporting view bound to SQLite table \"customers\" in FL-094 · Product Batch & Lot Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_code",
+                    "type": "short_text",
+                    "label": "Customer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_address",
+                    "type": "long_text",
+                    "label": "Delivery Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Customers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:customers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lots",
+            "title": "Lots",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lots\" in FL-094 · Product Batch & Lot Traceability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-094-product-batch-traceability-app",
+                    "table": "lots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lot_code": "lot_code",
+                        "material_name": "material_name",
+                        "supplier_name": "supplier_name",
+                        "supplier_lot_ref": "supplier_lot_ref",
+                        "received_date": "received_date",
+                        "expiry_date": "expiry_date",
+                        "qty_received_mu": "qty_received_mu",
+                        "qty_consumed_mu": "qty_consumed_mu",
+                        "unit": "unit",
+                        "coa_url": "coa_url",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "status_reason": "status_reason",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "supplier_invoice_ref": "supplier_invoice_ref",
+                        "supplier_bank_details": "supplier_bank_details"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-094 · Product Batch & Lot Traceability application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lots",
+                    "description": "Read-only reporting view bound to SQLite table \"lots\" in FL-094 · Product Batch & Lot Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_code",
+                    "type": "short_text",
+                    "label": "Lot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "material_name",
+                    "type": "short_text",
+                    "label": "Material Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_lot_ref",
+                    "type": "short_text",
+                    "label": "Supplier Lot Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_received_mu",
+                    "type": "number",
+                    "label": "Qty Received Mu",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_consumed_mu",
+                    "type": "number",
+                    "label": "Qty Consumed Mu",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coa_url",
+                    "type": "url",
+                    "label": "Coa URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status_reason",
+                    "type": "long_text",
+                    "label": "Status Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_invoice_ref",
+                    "type": "short_text",
+                    "label": "Supplier Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_bank_details",
+                    "type": "long_text",
+                    "label": "Supplier Bank Details",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lots",
+                                "titleField": "lot_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "runs",
+            "title": "Runs",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"runs\" in FL-094 · Product Batch & Lot Traceability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Runs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-094-product-batch-traceability-app",
+                    "table": "runs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "run_code": "run_code",
+                        "product_name": "product_name",
+                        "product_sku": "product_sku",
+                        "run_date": "run_date",
+                        "completed_date": "completed_date",
+                        "operator_name": "operator_name",
+                        "spec_url": "spec_url",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-094 · Product Batch & Lot Traceability application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Runs",
+                    "description": "Read-only reporting view bound to SQLite table \"runs\" in FL-094 · Product Batch & Lot Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_code",
+                    "type": "short_text",
+                    "label": "Run Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_sku",
+                    "type": "short_text",
+                    "label": "Product SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_date",
+                    "type": "date",
+                    "label": "Run Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Runs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:runs",
+                                "titleField": "run_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "outputs",
+            "title": "Outputs",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"outputs\" in FL-094 · Product Batch & Lot Traceability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Outputs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-094-product-batch-traceability-app",
+                    "table": "outputs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "run_id": "run_id",
+                        "batch_code": "batch_code",
+                        "product_name": "product_name",
+                        "pack_date": "pack_date",
+                        "best_before_date": "best_before_date",
+                        "qty_produced_mu": "qty_produced_mu",
+                        "qty_dispatched_mu": "qty_dispatched_mu",
+                        "qty_consumed_as_input_mu": "qty_consumed_as_input_mu",
+                        "unit": "unit",
+                        "unit_price_cents": "unit_price_cents",
+                        "gst_applicable": "gst_applicable",
+                        "storage_location": "storage_location",
+                        "notes": "notes",
+                        "status": "status",
+                        "status_reason": "status_reason",
+                        "unit_cost_cents": "unit_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-094 · Product Batch & Lot Traceability application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Outputs",
+                    "description": "Read-only reporting view bound to SQLite table \"outputs\" in FL-094 · Product Batch & Lot Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "run_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "batch_code",
+                    "type": "short_text",
+                    "label": "Batch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_date",
+                    "type": "date",
+                    "label": "Pack Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "best_before_date",
+                    "type": "date",
+                    "label": "Best Before Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_produced_mu",
+                    "type": "number",
+                    "label": "Qty Produced Mu",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_dispatched_mu",
+                    "type": "number",
+                    "label": "Qty Dispatched Mu",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_consumed_as_input_mu",
+                    "type": "number",
+                    "label": "Qty Consumed As Input Mu",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_applicable",
+                    "type": "number",
+                    "label": "GST Applicable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_location",
+                    "type": "short_text",
+                    "label": "Storage Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status_reason",
+                    "type": "long_text",
+                    "label": "Status Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Outputs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outputs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Outputs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outputs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Outputs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:outputs",
+                                "titleField": "batch_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inputs",
+            "title": "Inputs",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inputs\" in FL-094 · Product Batch & Lot Traceability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inputs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-094-product-batch-traceability-app",
+                    "table": "inputs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "run_id": "run_id",
+                        "lot_id": "lot_id",
+                        "source_output_id": "source_output_id",
+                        "qty_used_mu": "qty_used_mu",
+                        "unit": "unit",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-094 · Product Batch & Lot Traceability application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inputs",
+                    "description": "Read-only reporting view bound to SQLite table \"inputs\" in FL-094 · Product Batch & Lot Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "run_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lot_id",
+                    "type": "linked_record",
+                    "label": "Lot",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:lots",
+                        "displayFieldIds": [
+                            "lot_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_output_id",
+                    "type": "short_text",
+                    "label": "Source Output",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_used_mu",
+                    "type": "number",
+                    "label": "Qty Used Mu",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inputs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inputs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inputs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inputs",
+                                "titleField": "qty_used_mu",
+                                "limit": 10,
+                                "subtitleField": "unit"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shipments",
+            "title": "Shipments",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shipments\" in FL-094 · Product Batch & Lot Traceability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shipments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-094-product-batch-traceability-app",
+                    "table": "shipments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "shipment_code": "shipment_code",
+                        "customer_id": "customer_id",
+                        "shipment_date": "shipment_date",
+                        "dispatched_date": "dispatched_date",
+                        "delivered_date": "delivered_date",
+                        "carrier": "carrier",
+                        "tracking_number": "tracking_number",
+                        "tracking_url": "tracking_url",
+                        "currency": "currency",
+                        "gst_rate_bps": "gst_rate_bps",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "effective_total_cents": "effective_total_cents",
+                        "paid_cents": "paid_cents",
+                        "notes": "notes",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "carrier_cost_cents": "carrier_cost_cents",
+                        "dispatch_notes_internal": "dispatch_notes_internal"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-094 · Product Batch & Lot Traceability application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shipments",
+                    "description": "Read-only reporting view bound to SQLite table \"shipments\" in FL-094 · Product Batch & Lot Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipment_code",
+                    "type": "short_text",
+                    "label": "Shipment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shipment_date",
+                    "type": "date",
+                    "label": "Shipment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_date",
+                    "type": "date",
+                    "label": "Dispatched Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_date",
+                    "type": "date",
+                    "label": "Delivered Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier",
+                    "type": "short_text",
+                    "label": "Carrier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tracking_number",
+                    "type": "short_text",
+                    "label": "Tracking Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tracking_url",
+                    "type": "url",
+                    "label": "Tracking URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_rate_bps",
+                    "type": "number",
+                    "label": "GST Rate Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_total_cents",
+                    "type": "number",
+                    "label": "Effective Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_cost_cents",
+                    "type": "number",
+                    "label": "Carrier Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_notes_internal",
+                    "type": "long_text",
+                    "label": "Dispatch Notes Internal",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shipments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shipments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shipments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shipments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shipments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shipments",
+                                "titleField": "shipment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shipment-lines",
+            "title": "Shipment Lines",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shipment_lines\" in FL-094 · Product Batch & Lot Traceability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shipment Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-094-product-batch-traceability-app",
+                    "table": "shipment_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "shipment_id": "shipment_id",
+                        "output_id": "output_id",
+                        "qty_shipped_mu": "qty_shipped_mu",
+                        "unit": "unit",
+                        "unit_price_cents": "unit_price_cents",
+                        "gst_applicable": "gst_applicable",
+                        "line_total_cents": "line_total_cents",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-094 · Product Batch & Lot Traceability application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shipment Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"shipment_lines\" in FL-094 · Product Batch & Lot Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipment_id",
+                    "type": "linked_record",
+                    "label": "Shipment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shipments",
+                        "displayFieldIds": [
+                            "shipment_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "output_id",
+                    "type": "linked_record",
+                    "label": "Output",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:outputs",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "qty_shipped_mu",
+                    "type": "number",
+                    "label": "Qty Shipped Mu",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_applicable",
+                    "type": "number",
+                    "label": "GST Applicable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shipment Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shipment-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shipment Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shipment-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shipment Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shipment-lines",
+                                "titleField": "shipment_id",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-094 · Product Batch & Lot Traceability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-094-product-batch-traceability-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_code": "payment_code",
+                        "shipment_id": "shipment_id",
+                        "customer_id": "customer_id",
+                        "entry_type": "entry_type",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "paid_date": "paid_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-094 · Product Batch & Lot Traceability application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-094 · Product Batch & Lot Traceability. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_code",
+                    "type": "short_text",
+                    "label": "Payment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shipment_id",
+                    "type": "linked_record",
+                    "label": "Shipment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shipments",
+                        "displayFieldIds": [
+                            "shipment_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_type",
+                    "type": "short_text",
+                    "label": "Entry Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-094-product-batch-traceability-app",
+            "name": "FL-094 · Product Batch & Lot Traceability",
+            "description": "Small producers record which supplier input lots enter each production run, track finished batches through packing and dispatch, trace forward from any supplier lot to affected shipments, and work backwards from any mixed batch code to every contributing lot and only linked shipments.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-094-product-batch-traceability-forms",
+            "name": "FL-094 · Product Batch & Lot Traceability Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-094 · Product Batch & Lot Traceability's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-094-product-batch-traceability-app",
+                "linkedSoftnAppId": "@packApp:fl-094-product-batch-traceability-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "customers",
+                    "displayName": "Customers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lots",
+                    "displayName": "Lots",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "runs",
+                    "displayName": "Runs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "outputs",
+                    "displayName": "Outputs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inputs",
+                    "displayName": "Inputs",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shipments",
+                    "displayName": "Shipments",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shipment-lines",
+                    "displayName": "Shipment Lines",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_customers",
+                    "kind": "chart",
+                    "name": "Total Customers",
+                    "spec": {
+                        "formId": "@pack:customers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_customers",
+                    "kind": "chart",
+                    "name": "Customers by Status",
+                    "spec": {
+                        "formId": "@pack:customers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_lots",
+                    "kind": "chart",
+                    "name": "Total Lots",
+                    "spec": {
+                        "formId": "@pack:lots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_lots",
+                    "kind": "chart",
+                    "name": "Lots by Status",
+                    "spec": {
+                        "formId": "@pack:lots",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_runs",
+                    "kind": "chart",
+                    "name": "Total Runs",
+                    "spec": {
+                        "formId": "@pack:runs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_outputs",
+                    "kind": "chart",
+                    "name": "Total Outputs",
+                    "spec": {
+                        "formId": "@pack:outputs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Customers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Lots",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Lots by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Outputs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:outputs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outputs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outputs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inputs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inputs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shipment-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shipment-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outputs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outputs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inputs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inputs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shipment-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shipment-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

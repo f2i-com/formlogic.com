@@ -1,0 +1,38 @@
+{
+  "id": "fl-048-boat-yard-haul-out",
+  "slug": "fl-048-boat-yard-haul-out",
+  "catalogueId": "FL-048",
+  "name": "Boat Yard Haul-Out & Hardstand Bookings",
+  "shortName": "Boat Yard Haul-Out & Hardstand Bookings",
+  "description": "Australian boat yard haul-out, Travel Lift calendar, and hardstand cradle allocation with weather/curing relaunch deferral conflict flagging, contractor work windows, lay-day billing, and manual payment tracking.",
+  "icon": "Anchor",
+  "category": "Automotive & marine services",
+  "tags": [
+    "boat storage",
+    "slipway booking"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-048-boat-yard-haul-out.softn",
+  "softnArchiveSha256": "972f6c8c0ecc00d892939ba231eb2647322f1fc65b78e7d98bd4e7edcdec99c3",
+  "softnPackAppId": "fl-048-boat-yard-haul-out-app",
+  "formsPackAppId": "fl-048-boat-yard-haul-out-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "spaces",
+    "vessels",
+    "occupancies",
+    "lifts",
+    "work_windows",
+    "charges",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

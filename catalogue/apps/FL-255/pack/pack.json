@@ -1,0 +1,66 @@
+{
+    "id": "fl-255-equipment-off-hire-collection-disputes",
+    "slug": "fl-255-equipment-off-hire-collection-disputes",
+    "catalogueId": "FL-255",
+    "name": "Equipment Off-Hire & Collection Disputes",
+    "shortName": "Equipment Off-Hire & Collection Disputes",
+    "description": "Put requested stop, acknowledged stop, agreed billable cutoff, actual pickup, and return inspection on one timeline. Separate commercial cutoff decisions from physical custody and export disputed hire days with evidence.",
+    "icon": "CalendarClock",
+    "category": "Five to try first",
+    "tags": [
+        "fl-255",
+        "equipment-hire",
+        "off-hire",
+        "collection-disputes",
+        "civil-construction"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-255-equipment-off-hire-collection-disputes.softn",
+    "softnArchiveSha256": "bdea918e244fcc2eb8390afd9cb71bcd223d8545071aae6d24a183197ec13567",
+    "softnPackAppId": "fl-255-equipment-off-hire-collection-disputes-app",
+    "formsPackAppId": "fl-255-equipment-off-hire-collection-disputes-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "hire_contracts": 3,
+            "hire_lines": 6,
+            "stop_requests": 5,
+            "acknowledgements": 4,
+            "pickups": 3,
+            "cutoffs": 3,
+            "disputes": 3
+        }
+    },
+    "tables": [
+        "hire_contracts",
+        "hire_lines",
+        "stop_requests",
+        "acknowledgements",
+        "pickups",
+        "cutoffs",
+        "disputes"
+    ],
+    "writableTables": [
+        "hire_contracts"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

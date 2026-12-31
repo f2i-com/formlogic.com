@@ -1,0 +1,39 @@
+{
+  "id": "fl-010-musical-instrument-rental",
+  "slug": "fl-010-musical-instrument-rental",
+  "catalogueId": "FL-010",
+  "name": "Musical Instrument Rental & Repairs",
+  "shortName": "Musical Instrument Rental & Repairs",
+  "description": "School band and family musical instrument rental management with serialised instrument tracking, size-upgrade swaps preserving contract history, workshop repairs with zero-second-fee repair loaners, separate repair/damage billing, manual counter payments, and printable/CSV term-end school collection lists.",
+  "icon": "Music",
+  "category": "Equipment hire & lending",
+  "tags": [
+    "school band",
+    "instrument lease"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-010-musical-instrument-rental.softn",
+  "softnArchiveSha256": "293715b17b6953aeb529d72012900e24c940623b2a275b9dc6f056e4de3d9e24",
+  "softnPackAppId": "fl-010-musical-instrument-rental-app",
+  "formsPackAppId": "fl-010-musical-instrument-rental-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "schools",
+    "accounts",
+    "instruments",
+    "rentals",
+    "repairs",
+    "swaps",
+    "charges",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,66 @@
+{
+    "id": "fl-257-marketplace-payout-reconciliation",
+    "slug": "fl-257-marketplace-payout-reconciliation",
+    "catalogueId": "FL-257",
+    "name": "Marketplace Payout Reconciliation",
+    "shortName": "Marketplace Payout Reconciliation",
+    "description": "Import marketplace order and payout files, break down every net bank deposit by gross sales, platform fees, refunds, and adjustments, isolate orders split across payout dates, and route deposit shortfalls for review.",
+    "icon": "Landmark",
+    "category": "Purchasing and sales",
+    "tags": [
+        "fl-257",
+        "marketplace-payouts",
+        "ecommerce-accounting",
+        "settlements",
+        "reconciliation"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-257-marketplace-payout-reconciliation.softn",
+    "softnArchiveSha256": "47b13629720f34f18df331392625b88d121965d840d2fff17f671e64413719d0",
+    "softnPackAppId": "fl-257-marketplace-payout-reconciliation-app",
+    "formsPackAppId": "fl-257-marketplace-payout-reconciliation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "channels": 3,
+            "orders": 5,
+            "settlements": 4,
+            "allocations": 5,
+            "deductions": 7,
+            "payout_exceptions": 1,
+            "settlement_signoffs": 1
+        }
+    },
+    "tables": [
+        "channels",
+        "orders",
+        "settlements",
+        "allocations",
+        "deductions",
+        "payout_exceptions",
+        "settlement_signoffs"
+    ],
+    "writableTables": [
+        "channels"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

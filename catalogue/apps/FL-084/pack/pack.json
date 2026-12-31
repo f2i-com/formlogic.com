@@ -1,0 +1,38 @@
+{
+  "id": "fl-084-consignment-store-payouts",
+  "slug": "fl-084-consignment-store-payouts",
+  "catalogueId": "FL-084",
+  "name": "Consignment Store Sales & Seller Payouts",
+  "shortName": "Consignment Store Sales & Seller Payouts",
+  "description": "Consignment item tagging with locked commission schedules, markdown approvals, point-of-sale and customer returns excluding refunded items from unpaid settlements, consignor statements with goods due for collection, and manual seller payouts.",
+  "icon": "Layers",
+  "category": "Retail & specialist shops",
+  "tags": [
+    "second-hand shop",
+    "resale commission"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-084-consignment-store-payouts.softn",
+  "softnArchiveSha256": "ab598242b1f61d0afb2c28104b9855193ffe6524cf5083a19e63f689f538e57c",
+  "softnPackAppId": "fl-084-consignment-store-payouts-app",
+  "formsPackAppId": "fl-084-consignment-store-payouts-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "agreements",
+    "consignors",
+    "items",
+    "sales",
+    "returns",
+    "payouts",
+    "payout_disbursements"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

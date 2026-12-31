@@ -1,0 +1,66 @@
+{
+    "id": "fl-402-grain-silo-space-delivery-slots",
+    "slug": "fl-402-grain-silo-space-delivery-slots",
+    "catalogueId": "FL-402",
+    "name": "Grain Silo Space & Delivery Slots",
+    "shortName": "Grain Silo Space & Delivery Slots",
+    "description": "Allocate inbound grower bookings against silo capacity and operator-provided grade restrictions, reserve unloading delivery slots, reconcile weighbridge receipts against estimated tonnes, and report remaining bookable space. Excludes plant automation and handling machinery control.",
+    "icon": "Warehouse",
+    "category": "Rural contractors and growers",
+    "tags": [
+        "fl-402",
+        "grain-silo",
+        "delivery-slots",
+        "grower-bookings",
+        "weighbridge-receipts",
+        "storage-capacity",
+        "grade-restrictions"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-402-grain-silo-space-delivery-slots.softn",
+    "softnArchiveSha256": "6fdf317d7774417e63147cfe6f6eaa2c3e1142eb868d0d78aecde2cab93eebee",
+    "softnPackAppId": "fl-402-grain-silo-space-delivery-slots-app",
+    "formsPackAppId": "fl-402-grain-silo-space-delivery-slots-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "silos": 3,
+            "grades": 3,
+            "growers": 3,
+            "delivery_slots": 4,
+            "reservations": 3,
+            "receipts": 2
+        }
+    },
+    "tables": [
+        "grades",
+        "silos",
+        "growers",
+        "delivery_slots",
+        "reservations",
+        "receipts"
+    ],
+    "writableTables": [
+        "silos"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fl-086-jewellery-repairs-valuables",
+  "slug": "fl-086-jewellery-repairs-valuables",
+  "catalogueId": "FL-086",
+  "name": "Jewellery Repairs & Valuables Intake",
+  "shortName": "Jewellery Repairs & Valuables Intake",
+  "description": "Australian fine jeweller valuables intake, numbered security packet tracking, photo & identifying-feature comparison, specialist handover custody timeline with server-enforced release locks, configurable service menu, printable pre-release handover comparison sheet, and manual deposit/balance ledger.",
+  "icon": "Gem",
+  "category": "Retail & specialist shops",
+  "tags": [
+    "jeweller",
+    "ring resizing"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-086-jewellery-repairs-valuables.softn",
+  "softnArchiveSha256": "7e2d1481b47e31ced8924c44345f2d027b82f9bf4a92c86b5f1ed29df68326a0",
+  "softnPackAppId": "fl-086-jewellery-repairs-valuables-app",
+  "formsPackAppId": "fl-086-jewellery-repairs-valuables-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "services",
+    "items",
+    "packets",
+    "photos",
+    "transfers",
+    "repairs",
+    "releases",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

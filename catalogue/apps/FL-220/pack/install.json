@@ -1,0 +1,1665 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-220-shared-inbox-response-review",
+        "name": "FL-220 · Shared Inbox Assignment & Response Review (SoftN + Reports)",
+        "description": "Shared customer enquiry queue with staff claiming, side-by-side draft comparison, colleague review approval, and strictly separate manual send recording. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-220",
+            "FL-220",
+            "customer enquiries",
+            "email triage",
+            "shared inbox",
+            "response review",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "threads",
+            "title": "Threads",
+            "icon": "Inbox",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"threads\" in FL-220 · Shared Inbox Assignment & Response Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Threads",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-220-shared-inbox-response-review-app",
+                    "table": "threads",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "thread_code": "thread_code",
+                        "queue_name": "queue_name",
+                        "subject": "subject",
+                        "customer_name": "customer_name",
+                        "customer_email": "customer_email",
+                        "customer_phone": "customer_phone",
+                        "owner_user_id": "owner_user_id",
+                        "priority": "priority",
+                        "source_channel": "source_channel",
+                        "source_file_name": "source_file_name",
+                        "reference_url": "reference_url",
+                        "assigned_to_user_id": "assigned_to_user_id",
+                        "assigned_to_name": "assigned_to_name",
+                        "requires_review": "requires_review",
+                        "received_date": "received_date",
+                        "due_date": "due_date",
+                        "sla_target_min": "sla_target_min",
+                        "credit_offered_cents": "credit_offered_cents",
+                        "settlement_status": "settlement_status",
+                        "settled_date": "settled_date",
+                        "settlement_ref": "settlement_ref",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "escalation_tag": "escalation_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-220 · Shared Inbox Assignment & Response Review application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Threads",
+                    "description": "Read-only reporting view bound to SQLite table \"threads\" in FL-220 · Shared Inbox Assignment & Response Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_code",
+                    "type": "short_text",
+                    "label": "Thread Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "queue_name",
+                    "type": "short_text",
+                    "label": "Queue Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subject",
+                    "type": "short_text",
+                    "label": "Subject",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_phone",
+                    "type": "phone",
+                    "label": "Customer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_channel",
+                    "type": "short_text",
+                    "label": "Source Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_file_name",
+                    "type": "short_text",
+                    "label": "Source File Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_to_user_id",
+                    "type": "short_text",
+                    "label": "Assigned To User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_to_name",
+                    "type": "short_text",
+                    "label": "Assigned To Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_review",
+                    "type": "number",
+                    "label": "Requires Review",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sla_target_min",
+                    "type": "number",
+                    "label": "Sla Target Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_offered_cents",
+                    "type": "number",
+                    "label": "Credit Offered (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settlement_status",
+                    "type": "short_text",
+                    "label": "Settlement Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settled_date",
+                    "type": "date",
+                    "label": "Settled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settlement_ref",
+                    "type": "short_text",
+                    "label": "Settlement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_tag",
+                    "type": "short_text",
+                    "label": "Escalation Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Threads",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:threads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Threads by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:threads",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Threads",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:threads",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "messages",
+            "title": "Messages",
+            "icon": "Inbox",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"messages\" in FL-220 · Shared Inbox Assignment & Response Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Messages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-220-shared-inbox-response-review-app",
+                    "table": "messages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "message_code": "message_code",
+                        "thread_id": "thread_id",
+                        "direction": "direction",
+                        "is_internal": "is_internal",
+                        "sender_name": "sender_name",
+                        "sender_email": "sender_email",
+                        "owner_user_id": "owner_user_id",
+                        "message_date": "message_date",
+                        "subject_line": "subject_line",
+                        "body_text": "body_text",
+                        "attachment_name": "attachment_name",
+                        "attachment_url": "attachment_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-220 · Shared Inbox Assignment & Response Review application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Messages",
+                    "description": "Read-only reporting view bound to SQLite table \"messages\" in FL-220 · Shared Inbox Assignment & Response Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "message_code",
+                    "type": "short_text",
+                    "label": "Message Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_id",
+                    "type": "linked_record",
+                    "label": "Thread",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:threads",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "direction",
+                    "type": "short_text",
+                    "label": "Direction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sender_name",
+                    "type": "short_text",
+                    "label": "Sender Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sender_email",
+                    "type": "email",
+                    "label": "Sender Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "message_date",
+                    "type": "date",
+                    "label": "Message Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subject_line",
+                    "type": "short_text",
+                    "label": "Subject Line",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "body_text",
+                    "type": "short_text",
+                    "label": "Body Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "attachment_name",
+                    "type": "short_text",
+                    "label": "Attachment Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attachment_url",
+                    "type": "url",
+                    "label": "Attachment URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Messages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:messages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Messages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:messages",
+                                "titleField": "message_code",
+                                "limit": 10,
+                                "subtitleField": "direction"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assignments",
+            "title": "Assignments",
+            "icon": "Inbox",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-220 · Shared Inbox Assignment & Response Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assignments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-220-shared-inbox-response-review-app",
+                    "table": "assignments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "assignment_code": "assignment_code",
+                        "thread_id": "thread_id",
+                        "assignee_user_id": "assignee_user_id",
+                        "assignee_name": "assignee_name",
+                        "assigned_by_name": "assigned_by_name",
+                        "handoff_note": "handoff_note",
+                        "is_active": "is_active",
+                        "assigned_at": "assigned_at",
+                        "released_at": "released_at"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-220 · Shared Inbox Assignment & Response Review application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assignments",
+                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-220 · Shared Inbox Assignment & Response Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assignment_code",
+                    "type": "short_text",
+                    "label": "Assignment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_id",
+                    "type": "linked_record",
+                    "label": "Thread",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:threads",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assignee_user_id",
+                    "type": "short_text",
+                    "label": "Assignee User",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assignee_name",
+                    "type": "short_text",
+                    "label": "Assignee Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_by_name",
+                    "type": "short_text",
+                    "label": "Assigned By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_note",
+                    "type": "short_text",
+                    "label": "Handoff Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_active",
+                    "type": "number",
+                    "label": "Is Active",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_at",
+                    "type": "short_text",
+                    "label": "Assigned At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assignments",
+                                "titleField": "assignment_code",
+                                "limit": 10,
+                                "subtitleField": "assignee_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "drafts",
+            "title": "Drafts",
+            "icon": "Inbox",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"drafts\" in FL-220 · Shared Inbox Assignment & Response Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Drafts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-220-shared-inbox-response-review-app",
+                    "table": "drafts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "draft_code": "draft_code",
+                        "thread_id": "thread_id",
+                        "revision_no": "revision_no",
+                        "author_user_id": "author_user_id",
+                        "author_name": "author_name",
+                        "reply_subject": "reply_subject",
+                        "reply_body": "reply_body",
+                        "change_summary": "change_summary",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "sent_at": "sent_at",
+                        "delivery_id": "delivery_id",
+                        "copied_count": "copied_count",
+                        "status": "status",
+                        "reviewer_checklist_note": "reviewer_checklist_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-220 · Shared Inbox Assignment & Response Review application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Drafts",
+                    "description": "Read-only reporting view bound to SQLite table \"drafts\" in FL-220 · Shared Inbox Assignment & Response Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "draft_code",
+                    "type": "short_text",
+                    "label": "Draft Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_id",
+                    "type": "linked_record",
+                    "label": "Thread",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:threads",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "author_user_id",
+                    "type": "short_text",
+                    "label": "Author User",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "author_name",
+                    "type": "short_text",
+                    "label": "Author Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reply_subject",
+                    "type": "short_text",
+                    "label": "Reply Subject",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reply_body",
+                    "type": "short_text",
+                    "label": "Reply Body",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "change_summary",
+                    "type": "long_text",
+                    "label": "Change Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_at",
+                    "type": "short_text",
+                    "label": "Sent At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_id",
+                    "type": "linked_record",
+                    "label": "Delivery",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:deliveries",
+                        "displayFieldIds": [
+                            "delivery_code",
+                            "sent_channel"
+                        ]
+                    }
+                },
+                {
+                    "id": "copied_count",
+                    "type": "number",
+                    "label": "Copied Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_checklist_note",
+                    "type": "long_text",
+                    "label": "Reviewer Checklist Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Drafts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:drafts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Drafts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:drafts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Drafts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:drafts",
+                                "titleField": "draft_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reviews",
+            "title": "Reviews",
+            "icon": "Inbox",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-220 · Shared Inbox Assignment & Response Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-220-shared-inbox-response-review-app",
+                    "table": "reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "review_code": "review_code",
+                        "thread_id": "thread_id",
+                        "draft_id": "draft_id",
+                        "reviewer_user_id": "reviewer_user_id",
+                        "reviewer_name": "reviewer_name",
+                        "reviewer_role": "reviewer_role",
+                        "decision": "decision",
+                        "feedback_note": "feedback_note",
+                        "internal_note": "internal_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-220 · Shared Inbox Assignment & Response Review application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-220 · Shared Inbox Assignment & Response Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_code",
+                    "type": "short_text",
+                    "label": "Review Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_id",
+                    "type": "linked_record",
+                    "label": "Thread",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:threads",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "draft_id",
+                    "type": "linked_record",
+                    "label": "Draft",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:drafts",
+                        "displayFieldIds": [
+                            "draft_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reviewer_user_id",
+                    "type": "short_text",
+                    "label": "Reviewer User",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_name",
+                    "type": "short_text",
+                    "label": "Reviewer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_role",
+                    "type": "short_text",
+                    "label": "Reviewer Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "feedback_note",
+                    "type": "short_text",
+                    "label": "Feedback Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_note",
+                    "type": "short_text",
+                    "label": "Internal Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reviews",
+                                "titleField": "review_code",
+                                "limit": 10,
+                                "subtitleField": "reviewer_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "deliveries",
+            "title": "Deliveries",
+            "icon": "Inbox",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"deliveries\" in FL-220 · Shared Inbox Assignment & Response Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Deliveries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-220-shared-inbox-response-review-app",
+                    "table": "deliveries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "delivery_code": "delivery_code",
+                        "thread_id": "thread_id",
+                        "draft_id": "draft_id",
+                        "sent_channel": "sent_channel",
+                        "recipient_label": "recipient_label",
+                        "external_message_ref": "external_message_ref",
+                        "sent_by_name": "sent_by_name",
+                        "sent_at": "sent_at",
+                        "delivery_notes": "delivery_notes",
+                        "external_client_app": "external_client_app"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-220 · Shared Inbox Assignment & Response Review application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Deliveries",
+                    "description": "Read-only reporting view bound to SQLite table \"deliveries\" in FL-220 · Shared Inbox Assignment & Response Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_code",
+                    "type": "short_text",
+                    "label": "Delivery Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_id",
+                    "type": "linked_record",
+                    "label": "Thread",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:threads",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "draft_id",
+                    "type": "linked_record",
+                    "label": "Draft",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:drafts",
+                        "displayFieldIds": [
+                            "draft_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sent_channel",
+                    "type": "short_text",
+                    "label": "Sent Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_label",
+                    "type": "short_text",
+                    "label": "Recipient Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_message_ref",
+                    "type": "short_text",
+                    "label": "External Message Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_by_name",
+                    "type": "short_text",
+                    "label": "Sent By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_at",
+                    "type": "short_text",
+                    "label": "Sent At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_notes",
+                    "type": "long_text",
+                    "label": "Delivery Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_client_app",
+                    "type": "short_text",
+                    "label": "External Client App",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Deliveries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Deliveries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:deliveries",
+                                "titleField": "delivery_code",
+                                "limit": 10,
+                                "subtitleField": "sent_channel"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-220-shared-inbox-response-review-app",
+            "name": "FL-220 · Shared Inbox Assignment & Response Review",
+            "description": "Shared customer enquiry queue with staff claiming, side-by-side draft comparison, colleague review approval, and strictly separate manual send recording.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-220-shared-inbox-response-review-forms",
+            "name": "FL-220 · Shared Inbox Assignment & Response Review Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-220 · Shared Inbox Assignment & Response Review's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-220-shared-inbox-response-review-app",
+                "linkedSoftnAppId": "@packApp:fl-220-shared-inbox-response-review-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "threads",
+                    "displayName": "Threads",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "messages",
+                    "displayName": "Messages",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assignments",
+                    "displayName": "Assignments",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "drafts",
+                    "displayName": "Drafts",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reviews",
+                    "displayName": "Reviews",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "deliveries",
+                    "displayName": "Deliveries",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_threads",
+                    "kind": "chart",
+                    "name": "Total Threads",
+                    "spec": {
+                        "formId": "@pack:threads",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_threads",
+                    "kind": "chart",
+                    "name": "Threads by Priority",
+                    "spec": {
+                        "formId": "@pack:threads",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "priority",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_messages",
+                    "kind": "chart",
+                    "name": "Total Messages",
+                    "spec": {
+                        "formId": "@pack:messages",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_assignments",
+                    "kind": "chart",
+                    "name": "Total Assignments",
+                    "spec": {
+                        "formId": "@pack:assignments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_drafts",
+                    "kind": "chart",
+                    "name": "Total Drafts",
+                    "spec": {
+                        "formId": "@pack:drafts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Threads",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:threads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Threads by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:threads",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Messages",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:messages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Assignments",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Drafts",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:drafts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "threads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "threads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "messages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "messages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "drafts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "drafts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "threads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "threads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "messages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "messages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "drafts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "drafts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

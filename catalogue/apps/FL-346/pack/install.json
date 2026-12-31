@@ -1,0 +1,2089 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-346-haul-cycle-time-queue-analysis",
+        "name": "Haul Cycle Time & Queue Analysis (SoftN + Forms)",
+        "description": "Import completed haul truck travel, loading, and queue timestamps, break down cycle phases by route, flag missing or out-of-order events, compare exact median queue durations by shift and loading point, and sign off immutable shift analysis packs.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-346"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "trucks",
+            "title": "Trucks",
+            "icon": "Truck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"trucks\" in Haul Cycle Time & Queue Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trucks",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-346-haul-cycle-time-queue-analysis-app",
+                    "table": "trucks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "truck_code": "truck_code",
+                        "fleet_number": "fleet_number",
+                        "truck_model": "truck_model",
+                        "truck_class": "truck_class",
+                        "nominal_payload_tenths": "nominal_payload_tenths",
+                        "hourly_operating_cost_cents": "hourly_operating_cost_cents",
+                        "telemetry_portal_url": "telemetry_portal_url",
+                        "notes": "notes",
+                        "fleet_telemetry_ref": "fleet_telemetry_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trucks",
+                    "description": "Synced live to SQLite table \"trucks\" in Haul Cycle Time & Queue Analysis. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_code",
+                    "type": "short_text",
+                    "label": "Truck Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_number",
+                    "type": "short_text",
+                    "label": "Fleet Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_model",
+                    "type": "short_text",
+                    "label": "Truck Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_class",
+                    "type": "short_text",
+                    "label": "Truck Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nominal_payload_tenths",
+                    "type": "number",
+                    "label": "Nominal Payload Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_operating_cost_cents",
+                    "type": "url",
+                    "label": "Hourly Operating Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "telemetry_portal_url",
+                    "type": "url",
+                    "label": "Telemetry Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_telemetry_ref",
+                    "type": "short_text",
+                    "label": "Fleet Telemetry Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trucks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trucks",
+                                "titleField": "truck_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loaders",
+            "title": "Loaders",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loaders\" in Haul Cycle Time & Queue Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loaders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-346-haul-cycle-time-queue-analysis-app",
+                    "table": "loaders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "loader_code": "loader_code",
+                        "loader_name": "loader_name",
+                        "loading_point_name": "loading_point_name",
+                        "loader_type": "loader_type",
+                        "bucket_capacity_tenths": "bucket_capacity_tenths",
+                        "target_queue_secs": "target_queue_secs",
+                        "target_load_secs": "target_load_secs",
+                        "status": "status",
+                        "cycles_count": "cycles_count",
+                        "completed_cycles_count": "completed_cycles_count",
+                        "median_queue_secs": "median_queue_secs",
+                        "mean_queue_secs": "mean_queue_secs",
+                        "max_queue_secs": "max_queue_secs",
+                        "median_load_secs": "median_load_secs",
+                        "open_exceptions_count": "open_exceptions_count",
+                        "notes": "notes",
+                        "pit_zone_ref": "pit_zone_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Haul Cycle Time & Queue Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loaders",
+                    "description": "Read-only reporting view bound to SQLite table \"loaders\" in Haul Cycle Time & Queue Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loader_code",
+                    "type": "short_text",
+                    "label": "Loader Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loader_name",
+                    "type": "short_text",
+                    "label": "Loader Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loading_point_name",
+                    "type": "short_text",
+                    "label": "Loading Point Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loader_type",
+                    "type": "short_text",
+                    "label": "Loader Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bucket_capacity_tenths",
+                    "type": "number",
+                    "label": "Bucket Capacity Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_queue_secs",
+                    "type": "number",
+                    "label": "Target Queue Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_load_secs",
+                    "type": "number",
+                    "label": "Target Load Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cycles_count",
+                    "type": "number",
+                    "label": "Cycles Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_cycles_count",
+                    "type": "number",
+                    "label": "Completed Cycles Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "median_queue_secs",
+                    "type": "number",
+                    "label": "Median Queue Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mean_queue_secs",
+                    "type": "number",
+                    "label": "Mean Queue Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_queue_secs",
+                    "type": "number",
+                    "label": "Max Queue Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "median_load_secs",
+                    "type": "number",
+                    "label": "Median Load Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exceptions_count",
+                    "type": "number",
+                    "label": "Open Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pit_zone_ref",
+                    "type": "short_text",
+                    "label": "Pit Zone Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loaders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loaders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loaders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loaders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loaders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loaders",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "routes",
+            "title": "Routes",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"routes\" in Haul Cycle Time & Queue Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Routes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-346-haul-cycle-time-queue-analysis-app",
+                    "table": "routes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "route_code": "route_code",
+                        "route_name": "route_name",
+                        "loader_id": "loader_id",
+                        "origin_pit": "origin_pit",
+                        "dump_destination": "dump_destination",
+                        "one_way_distance_m": "one_way_distance_m",
+                        "elevation_gain_m": "elevation_gain_m",
+                        "target_cycle_secs": "target_cycle_secs",
+                        "target_queue_secs": "target_queue_secs",
+                        "status": "status",
+                        "cycles_count": "cycles_count",
+                        "completed_cycles_count": "completed_cycles_count",
+                        "incomplete_cycles_count": "incomplete_cycles_count",
+                        "median_queue_secs": "median_queue_secs",
+                        "median_cycle_secs": "median_cycle_secs",
+                        "avg_load_secs": "avg_load_secs",
+                        "avg_haul_secs": "avg_haul_secs",
+                        "avg_dump_secs": "avg_dump_secs",
+                        "avg_return_secs": "avg_return_secs",
+                        "notes": "notes",
+                        "haul_road_ref": "haul_road_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Haul Cycle Time & Queue Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Routes",
+                    "description": "Read-only reporting view bound to SQLite table \"routes\" in Haul Cycle Time & Queue Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "route_code",
+                    "type": "short_text",
+                    "label": "Route Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "route_name",
+                    "type": "short_text",
+                    "label": "Route Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loader_id",
+                    "type": "linked_record",
+                    "label": "Loader",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loaders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "origin_pit",
+                    "type": "short_text",
+                    "label": "Origin Pit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dump_destination",
+                    "type": "short_text",
+                    "label": "Dump Destination",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "one_way_distance_m",
+                    "type": "number",
+                    "label": "One Way Distance M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "elevation_gain_m",
+                    "type": "number",
+                    "label": "Elevation Gain M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_cycle_secs",
+                    "type": "number",
+                    "label": "Target Cycle Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_queue_secs",
+                    "type": "number",
+                    "label": "Target Queue Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cycles_count",
+                    "type": "number",
+                    "label": "Cycles Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_cycles_count",
+                    "type": "number",
+                    "label": "Completed Cycles Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incomplete_cycles_count",
+                    "type": "number",
+                    "label": "Incomplete Cycles Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "median_queue_secs",
+                    "type": "number",
+                    "label": "Median Queue Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "median_cycle_secs",
+                    "type": "number",
+                    "label": "Median Cycle Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "avg_load_secs",
+                    "type": "number",
+                    "label": "Avg Load Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "avg_haul_secs",
+                    "type": "number",
+                    "label": "Avg Haul Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "avg_dump_secs",
+                    "type": "number",
+                    "label": "Avg Dump Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "avg_return_secs",
+                    "type": "number",
+                    "label": "Avg Return Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "haul_road_ref",
+                    "type": "short_text",
+                    "label": "Haul Road Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Routes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:routes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Routes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:routes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Routes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:routes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shift-reviews",
+            "title": "Shift Reviews",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shift_reviews\" in Haul Cycle Time & Queue Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shift Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-346-haul-cycle-time-queue-analysis-app",
+                    "table": "shift_reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "review_code": "review_code",
+                        "shift_date": "shift_date",
+                        "shift_code": "shift_code",
+                        "review_status": "review_status",
+                        "completed_cycles_count": "completed_cycles_count",
+                        "incomplete_cycles_count": "incomplete_cycles_count",
+                        "exception_cycles_count": "exception_cycles_count",
+                        "open_exceptions_count": "open_exceptions_count",
+                        "median_queue_secs": "median_queue_secs",
+                        "max_queue_secs": "max_queue_secs",
+                        "median_cycle_secs": "median_cycle_secs",
+                        "estimated_queue_cost_cents": "estimated_queue_cost_cents",
+                        "signed_off_date": "signed_off_date",
+                        "signed_off_by": "signed_off_by",
+                        "void_reason": "void_reason",
+                        "snapshot_json": "snapshot_json",
+                        "notes": "notes",
+                        "superintendent_ref": "superintendent_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Haul Cycle Time & Queue Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shift Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"shift_reviews\" in Haul Cycle Time & Queue Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_code",
+                    "type": "short_text",
+                    "label": "Review Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_code",
+                    "type": "short_text",
+                    "label": "Shift Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_status",
+                    "type": "short_text",
+                    "label": "Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_cycles_count",
+                    "type": "number",
+                    "label": "Completed Cycles Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incomplete_cycles_count",
+                    "type": "number",
+                    "label": "Incomplete Cycles Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_cycles_count",
+                    "type": "number",
+                    "label": "Exception Cycles Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exceptions_count",
+                    "type": "number",
+                    "label": "Open Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "median_queue_secs",
+                    "type": "number",
+                    "label": "Median Queue Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_queue_secs",
+                    "type": "number",
+                    "label": "Max Queue Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "median_cycle_secs",
+                    "type": "number",
+                    "label": "Median Cycle Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_queue_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Queue Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_date",
+                    "type": "date",
+                    "label": "Signed Off Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_by",
+                    "type": "short_text",
+                    "label": "Signed Off By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superintendent_ref",
+                    "type": "short_text",
+                    "label": "Superintendent Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shift Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shift-reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shift Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shift-reviews",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "review_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cycles",
+            "title": "Cycles",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cycles\" in Haul Cycle Time & Queue Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cycles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-346-haul-cycle-time-queue-analysis-app",
+                    "table": "cycles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "cycle_code": "cycle_code",
+                        "external_cycle_ref": "external_cycle_ref",
+                        "shift_date": "shift_date",
+                        "shift_code": "shift_code",
+                        "truck_id": "truck_id",
+                        "loader_id": "loader_id",
+                        "route_id": "route_id",
+                        "shift_review_id": "shift_review_id",
+                        "queue_secs": "queue_secs",
+                        "load_secs": "load_secs",
+                        "loaded_haul_secs": "loaded_haul_secs",
+                        "dump_secs": "dump_secs",
+                        "empty_return_secs": "empty_return_secs",
+                        "delay_secs": "delay_secs",
+                        "total_cycle_secs": "total_cycle_secs",
+                        "estimated_queue_cost_cents": "estimated_queue_cost_cents",
+                        "cycle_status": "cycle_status",
+                        "missing_events_summary": "missing_events_summary",
+                        "anomaly_flags": "anomaly_flags",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "dispatch_batch_ref": "dispatch_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Haul Cycle Time & Queue Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cycles",
+                    "description": "Read-only reporting view bound to SQLite table \"cycles\" in Haul Cycle Time & Queue Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cycle_code",
+                    "type": "short_text",
+                    "label": "Cycle Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_cycle_ref",
+                    "type": "short_text",
+                    "label": "External Cycle Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_code",
+                    "type": "short_text",
+                    "label": "Shift Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trucks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loader_id",
+                    "type": "linked_record",
+                    "label": "Loader",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loaders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "route_id",
+                    "type": "linked_record",
+                    "label": "Route",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:routes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_review_id",
+                    "type": "linked_record",
+                    "label": "Shift Review",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:shift-reviews",
+                        "displayFieldIds": [
+                            "business_code",
+                            "review_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "queue_secs",
+                    "type": "number",
+                    "label": "Queue Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "load_secs",
+                    "type": "number",
+                    "label": "Load Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loaded_haul_secs",
+                    "type": "number",
+                    "label": "Loaded Haul Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dump_secs",
+                    "type": "number",
+                    "label": "Dump Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "empty_return_secs",
+                    "type": "number",
+                    "label": "Empty Return Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delay_secs",
+                    "type": "number",
+                    "label": "Delay Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cycle_secs",
+                    "type": "number",
+                    "label": "Total Cycle Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_queue_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Queue Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cycle_status",
+                    "type": "short_text",
+                    "label": "Cycle Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_events_summary",
+                    "type": "long_text",
+                    "label": "Missing Events Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "anomaly_flags",
+                    "type": "short_text",
+                    "label": "Anomaly Flags",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_batch_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cycles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cycles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cycles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cycles",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "cycle_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "timestamps",
+            "title": "Timestamps",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"timestamps\" in Haul Cycle Time & Queue Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Timestamps",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-346-haul-cycle-time-queue-analysis-app",
+                    "table": "timestamps",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "cycle_id": "cycle_id",
+                        "event_type": "event_type",
+                        "event_at": "event_at",
+                        "epoch_secs": "epoch_secs",
+                        "event_source": "event_source",
+                        "sequence_rank": "sequence_rank",
+                        "notes": "notes",
+                        "beacon_gate_ref": "beacon_gate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Haul Cycle Time & Queue Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Timestamps",
+                    "description": "Read-only reporting view bound to SQLite table \"timestamps\" in Haul Cycle Time & Queue Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cycle_id",
+                    "type": "linked_record",
+                    "label": "Cycle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cycles",
+                        "displayFieldIds": [
+                            "business_code",
+                            "cycle_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_at",
+                    "type": "short_text",
+                    "label": "Event At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "epoch_secs",
+                    "type": "number",
+                    "label": "Epoch Secs",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_source",
+                    "type": "short_text",
+                    "label": "Event Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sequence_rank",
+                    "type": "number",
+                    "label": "Sequence Rank",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "beacon_gate_ref",
+                    "type": "short_text",
+                    "label": "Beacon Gate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Timestamps",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:timestamps",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Timestamps",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:timestamps",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "event_type"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exceptions",
+            "title": "Exceptions",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in Haul Cycle Time & Queue Analysis.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-346-haul-cycle-time-queue-analysis-app",
+                    "table": "exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exception_code": "exception_code",
+                        "cycle_id": "cycle_id",
+                        "truck_id": "truck_id",
+                        "loader_id": "loader_id",
+                        "route_id": "route_id",
+                        "exception_type": "exception_type",
+                        "severity": "severity",
+                        "summary": "summary",
+                        "exception_status": "exception_status",
+                        "detected_date": "detected_date",
+                        "resolved_date": "resolved_date",
+                        "resolved_by": "resolved_by",
+                        "resolution_notes": "resolution_notes",
+                        "auto_generated": "auto_generated",
+                        "notes": "notes",
+                        "action_ticket_ref": "action_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Haul Cycle Time & Queue Analysis application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in Haul Cycle Time & Queue Analysis. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cycle_id",
+                    "type": "linked_record",
+                    "label": "Cycle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cycles",
+                        "displayFieldIds": [
+                            "business_code",
+                            "cycle_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trucks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loader_id",
+                    "type": "linked_record",
+                    "label": "Loader",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loaders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "route_id",
+                    "type": "linked_record",
+                    "label": "Route",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:routes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_status",
+                    "type": "short_text",
+                    "label": "Exception Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "detected_date",
+                    "type": "date",
+                    "label": "Detected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_date",
+                    "type": "date",
+                    "label": "Resolved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "auto_generated",
+                    "type": "number",
+                    "label": "Auto Generated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "action_ticket_ref",
+                    "type": "short_text",
+                    "label": "Action Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exceptions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "exception_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-346-haul-cycle-time-queue-analysis-app",
+            "name": "Haul Cycle Time & Queue Analysis",
+            "description": "Import completed haul truck travel, loading, and queue timestamps, break down cycle phases by route, flag missing or out-of-order events, compare exact median queue durations by shift and loading point, and sign off immutable shift analysis packs.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-346-haul-cycle-time-queue-analysis-forms",
+            "name": "Haul Cycle Time & Queue Analysis Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Haul Cycle Time & Queue Analysis's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-346-haul-cycle-time-queue-analysis-app",
+                "linkedSoftnAppId": "@packApp:fl-346-haul-cycle-time-queue-analysis-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "trucks",
+                    "displayName": "Trucks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loaders",
+                    "displayName": "Loaders",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "routes",
+                    "displayName": "Routes",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shift-reviews",
+                    "displayName": "Shift Reviews",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cycles",
+                    "displayName": "Cycles",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "timestamps",
+                    "displayName": "Timestamps",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exceptions",
+                    "displayName": "Exceptions",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_trucks",
+                    "kind": "chart",
+                    "name": "Total Trucks",
+                    "spec": {
+                        "formId": "@pack:trucks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_loaders",
+                    "kind": "chart",
+                    "name": "Total Loaders",
+                    "spec": {
+                        "formId": "@pack:loaders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_loaders",
+                    "kind": "chart",
+                    "name": "Loaders by Status",
+                    "spec": {
+                        "formId": "@pack:loaders",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_routes",
+                    "kind": "chart",
+                    "name": "Total Routes",
+                    "spec": {
+                        "formId": "@pack:routes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_shift_reviews",
+                    "kind": "chart",
+                    "name": "Total Shift Reviews",
+                    "spec": {
+                        "formId": "@pack:shift-reviews",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trucks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Loaders",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:loaders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Loaders by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:loaders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Routes",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:routes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Shift Reviews",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shift-reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "loaders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loaders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "routes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "routes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shift-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shift-reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cycles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cycles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "timestamps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "timestamps",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loaders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loaders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "routes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "routes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shift-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shift-reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cycles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cycles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "timestamps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "timestamps",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

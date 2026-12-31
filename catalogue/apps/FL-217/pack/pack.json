@@ -1,0 +1,38 @@
+{
+  "id": "fl-217-data-import-reconciliation",
+  "slug": "fl-217-data-import-reconciliation",
+  "catalogueId": "FL-217",
+  "name": "Data Import Mapping & Reconciliation",
+  "shortName": "Data Import Mapping & Reconciliation",
+  "description": "Stage CSV datasets, map source columns to target schemas, review validation & duplicate exceptions with clients, and generate reconciled exports where Input Rows = Exported Rows + Explicitly Excluded Rows.",
+  "icon": "Layers",
+  "category": "IT & digital services",
+  "tags": [
+    "csv migration",
+    "spreadsheet import"
+  ],
+  "version": "2.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-217-data-import-reconciliation.softn",
+  "softnArchiveSha256": "ec08ebe1ddec306f824a8feaac7fb4485a829b0d991b37b2873a99de91573d83",
+  "softnPackAppId": "fl-217-data-import-reconciliation-app",
+  "formsPackAppId": "fl-217-data-import-reconciliation-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "columns",
+    "imports",
+    "mappings",
+    "staged_rows",
+    "issues",
+    "exports",
+    "invoices"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

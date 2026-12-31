@@ -1,0 +1,1746 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-285-picture-film-digitisation-orders",
+        "name": "Picture & Film Digitisation Orders (SoftN + Forms)",
+        "description": "Number boxes, reels, and albums at intake, map each original to scans, file references, and physical exceptions, verify coverage, and release digital copies separately from physical box returns.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-285",
+            "photo-lab",
+            "film-digitisation",
+            "archive-custody",
+            "scan-coverage"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "containers",
+            "title": "Containers",
+            "icon": "Film",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"containers\" in Picture & Film Digitisation Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Containers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-285-picture-film-digitisation-orders-app",
+                    "table": "containers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "container_code": "container_code",
+                        "order_ref": "order_ref",
+                        "customer_name": "customer_name",
+                        "customer_email": "customer_email",
+                        "customer_phone": "customer_phone",
+                        "container_type": "container_type",
+                        "intake_date": "intake_date",
+                        "due_date": "due_date",
+                        "quoted_fee_cents": "quoted_fee_cents",
+                        "notes": "notes",
+                        "storage_shelf_ref": "storage_shelf_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Containers",
+                    "description": "Synced live to SQLite table \"containers\" in Picture & Film Digitisation Orders. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_code",
+                    "type": "short_text",
+                    "label": "Container Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_ref",
+                    "type": "short_text",
+                    "label": "Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_phone",
+                    "type": "phone",
+                    "label": "Customer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_type",
+                    "type": "short_text",
+                    "label": "Container Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_fee_cents",
+                    "type": "number",
+                    "label": "Quoted Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_shelf_ref",
+                    "type": "short_text",
+                    "label": "Storage Shelf Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Containers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:containers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Containers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:containers",
+                                "titleField": "customer_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "originals",
+            "title": "Originals",
+            "icon": "Film",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"originals\" in Picture & Film Digitisation Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Originals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-285-picture-film-digitisation-orders-app",
+                    "table": "originals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "container_id": "container_id",
+                        "original_code": "original_code",
+                        "media_type": "media_type",
+                        "title_label": "title_label",
+                        "item_count_estimate": "item_count_estimate",
+                        "condition_note": "condition_note",
+                        "coverage_status": "coverage_status",
+                        "is_covered": "is_covered",
+                        "active_scans_count": "active_scans_count",
+                        "active_file_refs_count": "active_file_refs_count",
+                        "open_exceptions_count": "open_exceptions_count",
+                        "notes": "notes",
+                        "barcode_tag": "barcode_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Picture & Film Digitisation Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Originals",
+                    "description": "Read-only reporting view bound to SQLite table \"originals\" in Picture & Film Digitisation Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:containers",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_code",
+                    "type": "short_text",
+                    "label": "Original Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "media_type",
+                    "type": "short_text",
+                    "label": "Media Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title_label",
+                    "type": "short_text",
+                    "label": "Title Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_count_estimate",
+                    "type": "number",
+                    "label": "Item Count Estimate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_note",
+                    "type": "short_text",
+                    "label": "Condition Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_status",
+                    "type": "short_text",
+                    "label": "Coverage Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_covered",
+                    "type": "number",
+                    "label": "Is Covered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_scans_count",
+                    "type": "number",
+                    "label": "Active Scans Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_file_refs_count",
+                    "type": "number",
+                    "label": "Active File Refs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exceptions_count",
+                    "type": "number",
+                    "label": "Open Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "barcode_tag",
+                    "type": "short_text",
+                    "label": "Barcode Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Originals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:originals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Originals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:originals",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "original_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scans",
+            "title": "Scans",
+            "icon": "Film",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scans\" in Picture & Film Digitisation Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-285-picture-film-digitisation-orders-app",
+                    "table": "scans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "container_id": "container_id",
+                        "original_id": "original_id",
+                        "scan_code": "scan_code",
+                        "scanner_station": "scanner_station",
+                        "target_resolution": "target_resolution",
+                        "scan_date": "scan_date",
+                        "operator_name": "operator_name",
+                        "status": "status",
+                        "completed_date": "completed_date",
+                        "file_refs_count": "file_refs_count",
+                        "notes": "notes",
+                        "calibration_ref": "calibration_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Picture & Film Digitisation Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scans",
+                    "description": "Read-only reporting view bound to SQLite table \"scans\" in Picture & Film Digitisation Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:containers",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_id",
+                    "type": "linked_record",
+                    "label": "Original",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:originals",
+                        "displayFieldIds": [
+                            "business_code",
+                            "original_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "scan_code",
+                    "type": "short_text",
+                    "label": "Scan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scanner_station",
+                    "type": "short_text",
+                    "label": "Scanner Station",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_resolution",
+                    "type": "short_text",
+                    "label": "Target Resolution",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scan_date",
+                    "type": "date",
+                    "label": "Scan Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_refs_count",
+                    "type": "number",
+                    "label": "File Refs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calibration_ref",
+                    "type": "short_text",
+                    "label": "Calibration Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scans",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "file-references",
+            "title": "File References",
+            "icon": "Film",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"file_references\" in Picture & Film Digitisation Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save File References",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-285-picture-film-digitisation-orders-app",
+                    "table": "file_references",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "container_id": "container_id",
+                        "original_id": "original_id",
+                        "scan_id": "scan_id",
+                        "file_ref_code": "file_ref_code",
+                        "file_name": "file_name",
+                        "storage_uri": "storage_uri",
+                        "file_format": "file_format",
+                        "checksum_sha256": "checksum_sha256",
+                        "file_size_mb": "file_size_mb",
+                        "sequence_index": "sequence_index",
+                        "recorded_date": "recorded_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "delivery_folder_ref": "delivery_folder_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Picture & Film Digitisation Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "File References",
+                    "description": "Read-only reporting view bound to SQLite table \"file_references\" in Picture & Film Digitisation Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:containers",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_id",
+                    "type": "linked_record",
+                    "label": "Original",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:originals",
+                        "displayFieldIds": [
+                            "business_code",
+                            "original_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "scan_id",
+                    "type": "linked_record",
+                    "label": "Scan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "file_ref_code",
+                    "type": "short_text",
+                    "label": "File Ref Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_name",
+                    "type": "short_text",
+                    "label": "File Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_uri",
+                    "type": "short_text",
+                    "label": "Storage Uri",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_format",
+                    "type": "short_text",
+                    "label": "File Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_size_mb",
+                    "type": "number",
+                    "label": "File Size Mb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sequence_index",
+                    "type": "number",
+                    "label": "Sequence Index",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_date",
+                    "type": "date",
+                    "label": "Recorded Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_folder_ref",
+                    "type": "short_text",
+                    "label": "Delivery Folder Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total File References",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:file-references",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "File References by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:file-references",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent File References",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:file-references",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exceptions",
+            "title": "Exceptions",
+            "icon": "Film",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in Picture & Film Digitisation Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-285-picture-film-digitisation-orders-app",
+                    "table": "exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "container_id": "container_id",
+                        "original_id": "original_id",
+                        "scan_id": "scan_id",
+                        "exception_code": "exception_code",
+                        "exception_type": "exception_type",
+                        "severity": "severity",
+                        "description": "description",
+                        "reported_date": "reported_date",
+                        "reported_by": "reported_by",
+                        "status": "status",
+                        "resolution_notes": "resolution_notes",
+                        "resolved_by": "resolved_by",
+                        "resolved_date": "resolved_date",
+                        "notes": "notes",
+                        "customer_notified_ref": "customer_notified_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Picture & Film Digitisation Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in Picture & Film Digitisation Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:containers",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_id",
+                    "type": "linked_record",
+                    "label": "Original",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:originals",
+                        "displayFieldIds": [
+                            "business_code",
+                            "original_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "scan_id",
+                    "type": "linked_record",
+                    "label": "Scan",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:scans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_date",
+                    "type": "date",
+                    "label": "Reported Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_by",
+                    "type": "short_text",
+                    "label": "Reported By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_date",
+                    "type": "date",
+                    "label": "Resolved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_notified_ref",
+                    "type": "short_text",
+                    "label": "Customer Notified Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exceptions",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "custody-returns",
+            "title": "Custody Returns",
+            "icon": "Film",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"custody_returns\" in Picture & Film Digitisation Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Custody Returns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-285-picture-film-digitisation-orders-app",
+                    "table": "custody_returns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "container_id": "container_id",
+                        "handoff_ref": "handoff_ref",
+                        "handoff_type": "handoff_type",
+                        "delivery_method": "delivery_method",
+                        "recipient_name": "recipient_name",
+                        "handoff_date": "handoff_date",
+                        "delivery_link_url": "delivery_link_url",
+                        "covered_originals_at_handoff": "covered_originals_at_handoff",
+                        "total_originals_at_handoff": "total_originals_at_handoff",
+                        "file_refs_at_handoff": "file_refs_at_handoff",
+                        "status": "status",
+                        "reversed_by": "reversed_by",
+                        "reversed_at": "reversed_at",
+                        "reverse_reason": "reverse_reason",
+                        "notes": "notes",
+                        "courier_tracking_ref": "courier_tracking_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Picture & Film Digitisation Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Custody Returns",
+                    "description": "Read-only reporting view bound to SQLite table \"custody_returns\" in Picture & Film Digitisation Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:containers",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "handoff_ref",
+                    "type": "short_text",
+                    "label": "Handoff Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_type",
+                    "type": "short_text",
+                    "label": "Handoff Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_method",
+                    "type": "short_text",
+                    "label": "Delivery Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_name",
+                    "type": "short_text",
+                    "label": "Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_date",
+                    "type": "date",
+                    "label": "Handoff Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_link_url",
+                    "type": "url",
+                    "label": "Delivery Link URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "covered_originals_at_handoff",
+                    "type": "number",
+                    "label": "Covered Originals At Handoff",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_originals_at_handoff",
+                    "type": "number",
+                    "label": "Total Originals At Handoff",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_refs_at_handoff",
+                    "type": "number",
+                    "label": "File Refs At Handoff",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_by",
+                    "type": "short_text",
+                    "label": "Reversed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_at",
+                    "type": "short_text",
+                    "label": "Reversed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reverse_reason",
+                    "type": "long_text",
+                    "label": "Reverse Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "courier_tracking_ref",
+                    "type": "short_text",
+                    "label": "Courier Tracking Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Custody Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:custody-returns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Custody Returns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:custody-returns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Custody Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:custody-returns",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-285-picture-film-digitisation-orders-app",
+            "name": "Picture & Film Digitisation Orders",
+            "description": "Number boxes, reels, and albums at intake, map each original to scans, file references, and physical exceptions, verify coverage, and release digital copies separately from physical box returns.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-285-picture-film-digitisation-orders-forms",
+            "name": "Picture & Film Digitisation Orders Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Picture & Film Digitisation Orders's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-285-picture-film-digitisation-orders-app",
+                "linkedSoftnAppId": "@packApp:fl-285-picture-film-digitisation-orders-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "containers",
+                    "displayName": "Containers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "originals",
+                    "displayName": "Originals",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scans",
+                    "displayName": "Scans",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "file-references",
+                    "displayName": "File References",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exceptions",
+                    "displayName": "Exceptions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "custody-returns",
+                    "displayName": "Custody Returns",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_containers",
+                    "kind": "chart",
+                    "name": "Total Containers",
+                    "spec": {
+                        "formId": "@pack:containers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_originals",
+                    "kind": "chart",
+                    "name": "Total Originals",
+                    "spec": {
+                        "formId": "@pack:originals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_scans",
+                    "kind": "chart",
+                    "name": "Total Scans",
+                    "spec": {
+                        "formId": "@pack:scans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_file_references",
+                    "kind": "chart",
+                    "name": "Total File References",
+                    "spec": {
+                        "formId": "@pack:file-references",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Containers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:containers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Originals",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:originals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Scans",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:scans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total File References",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:file-references",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "originals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "originals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "file-references",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "file-references",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "custody-returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "custody-returns",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "containers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "originals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "originals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "file-references",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "file-references",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "custody-returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "custody-returns",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

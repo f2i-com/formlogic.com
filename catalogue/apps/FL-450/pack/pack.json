@@ -1,0 +1,67 @@
+{
+    "id": "fl-450-quarry-product-downgrade-reclassification",
+    "slug": "fl-450-quarry-product-downgrade-reclassification",
+    "catalogueId": "FL-450",
+    "name": "Quarry Reclassification",
+    "shortName": "Quarry Reclassification",
+    "description": "Record staff-authorised commercial reclassification of quarry stock lots between aggregate product codes without inventing physical movements, calculate exact integer mass balances, commercial downgrade value impacts, and saleable availability for downstream consumption, flag affected customer reservation shortfalls, and seal immutable mass-balance snapshots.",
+    "icon": "Layers",
+    "category": "Mining dispatch and maintenance",
+    "tags": [
+        "fl-450",
+        "quarry",
+        "aggregates",
+        "reclassification",
+        "downgrade",
+        "mass-balance",
+        "stock-lots",
+        "reservations"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-450-quarry-product-downgrade-reclassification.softn",
+    "softnArchiveSha256": "1f9afc9a526a4990990f544d6d5cf722fb6bb14ab99ccb8bb72ea872d9d9156e",
+    "softnPackAppId": "fl-450-quarry-product-downgrade-reclassification-app",
+    "formsPackAppId": "fl-450-quarry-product-downgrade-reclassification-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Perth",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "product_codes": 4,
+            "downgrade_reasons": 4,
+            "stock_lots": 2,
+            "reclassifications": 3,
+            "reclassification_authorisations": 2,
+            "customer_reservations": 3
+        }
+    },
+    "tables": [
+        "product_codes",
+        "downgrade_reasons",
+        "stock_lots",
+        "reclassifications",
+        "reclassification_authorisations",
+        "customer_reservations"
+    ],
+    "writableTables": [
+        "product_codes"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

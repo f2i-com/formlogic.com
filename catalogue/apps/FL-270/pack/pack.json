@@ -1,0 +1,64 @@
+{
+    "id": "fl-270-import-shipment-landed-cost-allocation",
+    "slug": "fl-270-import-shipment-landed-cost-allocation",
+    "catalogueId": "FL-270",
+    "name": "Import Shipment & Landed Cost Allocation",
+    "shortName": "Import Shipment & Landed Cost Allocation",
+    "description": "Combine supplier invoice lines with freight, insurance, and handling charges using weight, units, value, or equal split bases per charge, with a per-SKU landed cost worksheet and immutable cost snapshots.",
+    "icon": "PackageCheck",
+    "category": "Freight and depots",
+    "tags": [
+        "fl-270",
+        "import-shipment",
+        "landed-cost",
+        "freight-allocation",
+        "mixed-consignments"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-270-import-shipment-landed-cost-allocation.softn",
+    "softnArchiveSha256": "d62be035322d6f8f04eaa8e8a0217f1a63f78d4ece6bf5b38f8ef8148358d5fb",
+    "softnPackAppId": "fl-270-import-shipment-landed-cost-allocation-app",
+    "formsPackAppId": "fl-270-import-shipment-landed-cost-allocation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "shipments": 3,
+            "shipment_items": 7,
+            "item_weights": 6,
+            "inbound_charges": 7,
+            "allocations": 15,
+            "cost_snapshots": 2
+        }
+    },
+    "tables": [
+        "shipments",
+        "shipment_items",
+        "item_weights",
+        "inbound_charges",
+        "allocations",
+        "cost_snapshots"
+    ],
+    "writableTables": [
+        "shipments"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,2341 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-024-concrete-pour-bookings",
+        "name": "FL-024 · Concrete Pour Bookings & Docket Reconciliation (SoftN + Reports)",
+        "description": "Concrete pour booking timeline with AS 1379 mix grades, delivery slot & crew allocation, agitator truck load tracking, duplicate-proof supplier delivery docket entry, concrete returns & slump/cylinder logging, separated concrete supply vs pump/waiting-time billing, and supplier invoice reconciliation. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-024",
+            "FL-024",
+            "ready mix",
+            "pour schedule",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "pours",
+            "title": "Pours",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pours\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pours",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-024-concrete-pour-bookings-app",
+                    "table": "pours",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pour_code": "pour_code",
+                        "external_ref_id": "external_ref_id",
+                        "project_name": "project_name",
+                        "pour_location": "pour_location",
+                        "site_address": "site_address",
+                        "suburb": "suburb",
+                        "client_name": "client_name",
+                        "site_contact_name": "site_contact_name",
+                        "site_contact_phone": "site_contact_phone",
+                        "owner_user_id": "owner_user_id",
+                        "pour_date": "pour_date",
+                        "supplier_name": "supplier_name",
+                        "mix_grade": "mix_grade",
+                        "aggregate_mm": "aggregate_mm",
+                        "target_slump_mm": "target_slump_mm",
+                        "admixture_notes": "admixture_notes",
+                        "placement_method": "placement_method",
+                        "pump_supplier": "pump_supplier",
+                        "pump_booking_ref": "pump_booking_ref",
+                        "receiving_crew": "receiving_crew",
+                        "ordered_m3_x100": "ordered_m3_x100",
+                        "received_m3_x100": "received_m3_x100",
+                        "returned_m3_x100": "returned_m3_x100",
+                        "rate_per_m3_cents": "rate_per_m3_cents",
+                        "pump_fee_cents": "pump_fee_cents",
+                        "free_waiting_mins": "free_waiting_mins",
+                        "waiting_rate_per_min_cents": "waiting_rate_per_min_cents",
+                        "photo_url": "photo_url",
+                        "notes": "notes",
+                        "status": "status",
+                        "invoice_reference": "invoice_reference",
+                        "invoice_volume_m3_x100": "invoice_volume_m3_x100",
+                        "invoice_amount_cents": "invoice_amount_cents",
+                        "invoice_status": "invoice_status",
+                        "invoice_reviewed_by": "invoice_reviewed_by",
+                        "invoice_reviewed_at": "invoice_reviewed_at",
+                        "invoice_notes": "invoice_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-024 · Concrete Pour Bookings & Docket Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pours",
+                    "description": "Read-only reporting view bound to SQLite table \"pours\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pour_code",
+                    "type": "short_text",
+                    "label": "Pour Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_name",
+                    "type": "short_text",
+                    "label": "Project Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pour_location",
+                    "type": "short_text",
+                    "label": "Pour Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_contact_name",
+                    "type": "short_text",
+                    "label": "Site Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_contact_phone",
+                    "type": "phone",
+                    "label": "Site Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pour_date",
+                    "type": "date",
+                    "label": "Pour Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "mix_grade",
+                    "type": "short_text",
+                    "label": "Mix Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aggregate_mm",
+                    "type": "number",
+                    "label": "Aggregate Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_slump_mm",
+                    "type": "number",
+                    "label": "Target Slump Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "admixture_notes",
+                    "type": "long_text",
+                    "label": "Admixture Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_method",
+                    "type": "short_text",
+                    "label": "Placement Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pump_supplier",
+                    "type": "short_text",
+                    "label": "Pump Supplier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pump_booking_ref",
+                    "type": "short_text",
+                    "label": "Pump Booking Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receiving_crew",
+                    "type": "short_text",
+                    "label": "Receiving Crew",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ordered_m3_x100",
+                    "type": "number",
+                    "label": "Ordered M3 X100",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_m3_x100",
+                    "type": "number",
+                    "label": "Received M3 X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_m3_x100",
+                    "type": "number",
+                    "label": "Returned M3 X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_per_m3_cents",
+                    "type": "number",
+                    "label": "Rate Per M3 (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pump_fee_cents",
+                    "type": "number",
+                    "label": "Pump Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "free_waiting_mins",
+                    "type": "number",
+                    "label": "Free Waiting Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waiting_rate_per_min_cents",
+                    "type": "number",
+                    "label": "Waiting Rate Per Min (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_reference",
+                    "type": "short_text",
+                    "label": "Invoice Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_volume_m3_x100",
+                    "type": "number",
+                    "label": "Invoice Volume M3 X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_amount_cents",
+                    "type": "number",
+                    "label": "Invoice Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_status",
+                    "type": "short_text",
+                    "label": "Invoice Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_reviewed_by",
+                    "type": "short_text",
+                    "label": "Invoice Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_reviewed_at",
+                    "type": "short_text",
+                    "label": "Invoice Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_notes",
+                    "type": "long_text",
+                    "label": "Invoice Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pours",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pours",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pours by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pours",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pours",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pours",
+                                "titleField": "pour_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "slots",
+            "title": "Slots",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"slots\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Slots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-024-concrete-pour-bookings-app",
+                    "table": "slots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pour_id": "pour_id",
+                        "owner_user_id": "owner_user_id",
+                        "slot_label": "slot_label",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "planned_m3_x100": "planned_m3_x100",
+                        "planned_loads": "planned_loads",
+                        "crew_allocated": "crew_allocated",
+                        "staging_area": "staging_area",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-024 · Concrete Pour Bookings & Docket Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Slots",
+                    "description": "Read-only reporting view bound to SQLite table \"slots\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pour_id",
+                    "type": "linked_record",
+                    "label": "Pour",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pours",
+                        "displayFieldIds": [
+                            "pour_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_label",
+                    "type": "short_text",
+                    "label": "Slot Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_m3_x100",
+                    "type": "number",
+                    "label": "Planned M3 X100",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_loads",
+                    "type": "number",
+                    "label": "Planned Loads",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_allocated",
+                    "type": "short_text",
+                    "label": "Crew Allocated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staging_area",
+                    "type": "short_text",
+                    "label": "Staging Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Slots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:slots",
+                                "titleField": "slot_label",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "deliveries",
+            "title": "Deliveries",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"deliveries\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Deliveries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-024-concrete-pour-bookings-app",
+                    "table": "deliveries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pour_id": "pour_id",
+                        "slot_id": "slot_id",
+                        "owner_user_id": "owner_user_id",
+                        "load_number": "load_number",
+                        "truck_rego": "truck_rego",
+                        "driver_name": "driver_name",
+                        "scheduled_time": "scheduled_time",
+                        "planned_m3_x100": "planned_m3_x100",
+                        "batch_plant": "batch_plant",
+                        "batch_time": "batch_time",
+                        "arrived_time": "arrived_time",
+                        "discharge_start_time": "discharge_start_time",
+                        "discharge_end_time": "discharge_end_time",
+                        "waiting_mins": "waiting_mins",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-024 · Concrete Pour Bookings & Docket Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Deliveries",
+                    "description": "Read-only reporting view bound to SQLite table \"deliveries\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pour_id",
+                    "type": "linked_record",
+                    "label": "Pour",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pours",
+                        "displayFieldIds": [
+                            "pour_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_id",
+                    "type": "linked_record",
+                    "label": "Slot",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:slots",
+                        "displayFieldIds": [
+                            "slot_label",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "load_number",
+                    "type": "number",
+                    "label": "Load Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_rego",
+                    "type": "short_text",
+                    "label": "Truck Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_time",
+                    "type": "time",
+                    "label": "Scheduled Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_m3_x100",
+                    "type": "number",
+                    "label": "Planned M3 X100",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_plant",
+                    "type": "short_text",
+                    "label": "Batch Plant",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_time",
+                    "type": "time",
+                    "label": "Batch Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_time",
+                    "type": "time",
+                    "label": "Arrived Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discharge_start_time",
+                    "type": "time",
+                    "label": "Discharge Start Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discharge_end_time",
+                    "type": "time",
+                    "label": "Discharge End Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waiting_mins",
+                    "type": "number",
+                    "label": "Waiting Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Deliveries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Deliveries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Deliveries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:deliveries",
+                                "titleField": "load_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dockets",
+            "title": "Dockets",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dockets\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dockets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-024-concrete-pour-bookings-app",
+                    "table": "dockets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pour_id": "pour_id",
+                        "delivery_id": "delivery_id",
+                        "owner_user_id": "owner_user_id",
+                        "supplier_name": "supplier_name",
+                        "supplier_norm": "supplier_norm",
+                        "docket_number": "docket_number",
+                        "docket_number_norm": "docket_number_norm",
+                        "truck_rego": "truck_rego",
+                        "mix_grade": "mix_grade",
+                        "delivered_m3_x100": "delivered_m3_x100",
+                        "batch_time": "batch_time",
+                        "arrived_time": "arrived_time",
+                        "discharge_end_time": "discharge_end_time",
+                        "slump_tested_mm": "slump_tested_mm",
+                        "water_added_litres": "water_added_litres",
+                        "waiting_mins": "waiting_mins",
+                        "billable_waiting_mins": "billable_waiting_mins",
+                        "waiting_charge_cents": "waiting_charge_cents",
+                        "short_load_fee_cents": "short_load_fee_cents",
+                        "supply_charge_cents": "supply_charge_cents",
+                        "received_by": "received_by",
+                        "photo_url": "photo_url",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "cylinder_sample_ref": "cylinder_sample_ref",
+                        "air_temp_c": "air_temp_c"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-024 · Concrete Pour Bookings & Docket Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dockets",
+                    "description": "Read-only reporting view bound to SQLite table \"dockets\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pour_id",
+                    "type": "linked_record",
+                    "label": "Pour",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pours",
+                        "displayFieldIds": [
+                            "pour_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "delivery_id",
+                    "type": "linked_record",
+                    "label": "Delivery",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:deliveries",
+                        "displayFieldIds": [
+                            "load_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_norm",
+                    "type": "short_text",
+                    "label": "Supplier Norm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_number",
+                    "type": "short_text",
+                    "label": "Docket Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_number_norm",
+                    "type": "short_text",
+                    "label": "Docket Number Norm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_rego",
+                    "type": "short_text",
+                    "label": "Truck Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mix_grade",
+                    "type": "short_text",
+                    "label": "Mix Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_m3_x100",
+                    "type": "number",
+                    "label": "Delivered M3 X100",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_time",
+                    "type": "time",
+                    "label": "Batch Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_time",
+                    "type": "time",
+                    "label": "Arrived Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discharge_end_time",
+                    "type": "time",
+                    "label": "Discharge End Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slump_tested_mm",
+                    "type": "number",
+                    "label": "Slump Tested Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "water_added_litres",
+                    "type": "number",
+                    "label": "Water Added Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waiting_mins",
+                    "type": "number",
+                    "label": "Waiting Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billable_waiting_mins",
+                    "type": "number",
+                    "label": "Billable Waiting Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waiting_charge_cents",
+                    "type": "number",
+                    "label": "Waiting Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "short_load_fee_cents",
+                    "type": "number",
+                    "label": "Short Load Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supply_charge_cents",
+                    "type": "number",
+                    "label": "Supply Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_by",
+                    "type": "short_text",
+                    "label": "Received By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cylinder_sample_ref",
+                    "type": "short_text",
+                    "label": "Cylinder Sample Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "air_temp_c",
+                    "type": "number",
+                    "label": "Air Temp C",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dockets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dockets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dockets",
+                                "titleField": "docket_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "returns",
+            "title": "Returns",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Returns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-024-concrete-pour-bookings-app",
+                    "table": "returns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pour_id": "pour_id",
+                        "docket_id": "docket_id",
+                        "delivery_id": "delivery_id",
+                        "owner_user_id": "owner_user_id",
+                        "return_type": "return_type",
+                        "returned_m3_x100": "returned_m3_x100",
+                        "reason": "reason",
+                        "disposal_fee_cents": "disposal_fee_cents",
+                        "credit_cents": "credit_cents",
+                        "logged_by": "logged_by",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-024 · Concrete Pour Bookings & Docket Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Returns",
+                    "description": "Read-only reporting view bound to SQLite table \"returns\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pour_id",
+                    "type": "linked_record",
+                    "label": "Pour",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pours",
+                        "displayFieldIds": [
+                            "pour_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "docket_id",
+                    "type": "linked_record",
+                    "label": "Docket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dockets",
+                        "displayFieldIds": [
+                            "docket_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "delivery_id",
+                    "type": "linked_record",
+                    "label": "Delivery",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:deliveries",
+                        "displayFieldIds": [
+                            "load_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_type",
+                    "type": "short_text",
+                    "label": "Return Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_m3_x100",
+                    "type": "number",
+                    "label": "Returned M3 X100",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "disposal_fee_cents",
+                    "type": "number",
+                    "label": "Disposal Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_cents",
+                    "type": "number",
+                    "label": "Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "logged_by",
+                    "type": "short_text",
+                    "label": "Logged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Returns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:returns",
+                                "titleField": "return_type",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pour-charges",
+            "title": "Pour Charges",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pour_charges\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pour Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-024-concrete-pour-bookings-app",
+                    "table": "pour_charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pour_id": "pour_id",
+                        "docket_id": "docket_id",
+                        "return_id": "return_id",
+                        "owner_user_id": "owner_user_id",
+                        "charge_bucket": "charge_bucket",
+                        "charge_type": "charge_type",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-024 · Concrete Pour Bookings & Docket Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pour Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"pour_charges\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pour_id",
+                    "type": "linked_record",
+                    "label": "Pour",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pours",
+                        "displayFieldIds": [
+                            "pour_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "docket_id",
+                    "type": "linked_record",
+                    "label": "Docket",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:dockets",
+                        "displayFieldIds": [
+                            "docket_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "return_id",
+                    "type": "linked_record",
+                    "label": "Return",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:returns",
+                        "displayFieldIds": [
+                            "return_type",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_bucket",
+                    "type": "short_text",
+                    "label": "Charge Bucket",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_type",
+                    "type": "short_text",
+                    "label": "Charge Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pour Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pour-charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pour Charges by Charge Type",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pour-charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "charge_type",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pour Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pour-charges",
+                                "titleField": "charge_bucket",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pour-payments",
+            "title": "Pour Payments",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pour_payments\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pour Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-024-concrete-pour-bookings-app",
+                    "table": "pour_payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pour_id": "pour_id",
+                        "owner_user_id": "owner_user_id",
+                        "bucket": "bucket",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-024 · Concrete Pour Bookings & Docket Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pour Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"pour_payments\" in FL-024 · Concrete Pour Bookings & Docket Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pour_id",
+                    "type": "linked_record",
+                    "label": "Pour",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pours",
+                        "displayFieldIds": [
+                            "pour_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bucket",
+                    "type": "short_text",
+                    "label": "Bucket",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pour Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pour-payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pour Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pour-payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pour Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pour-payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-024-concrete-pour-bookings-app",
+            "name": "FL-024 · Concrete Pour Bookings & Docket Reconciliation",
+            "description": "Concrete pour booking timeline with AS 1379 mix grades, delivery slot & crew allocation, agitator truck load tracking, duplicate-proof supplier delivery docket entry, concrete returns & slump/cylinder logging, separated concrete supply vs pump/waiting-time billing, and supplier invoice reconciliation.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-024-concrete-pour-bookings-forms",
+            "name": "FL-024 · Concrete Pour Bookings & Docket Reconciliation Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-024 · Concrete Pour Bookings & Docket Reconciliation's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-024-concrete-pour-bookings-app",
+                "linkedSoftnAppId": "@packApp:fl-024-concrete-pour-bookings-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "pours",
+                    "displayName": "Pours",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "slots",
+                    "displayName": "Slots",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "deliveries",
+                    "displayName": "Deliveries",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dockets",
+                    "displayName": "Dockets",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "returns",
+                    "displayName": "Returns",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pour-charges",
+                    "displayName": "Pour Charges",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pour-payments",
+                    "displayName": "Pour Payments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_pours",
+                    "kind": "chart",
+                    "name": "Total Pours",
+                    "spec": {
+                        "formId": "@pack:pours",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_pours",
+                    "kind": "chart",
+                    "name": "Pours by Status",
+                    "spec": {
+                        "formId": "@pack:pours",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_slots",
+                    "kind": "chart",
+                    "name": "Total Slots",
+                    "spec": {
+                        "formId": "@pack:slots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_slots",
+                    "kind": "chart",
+                    "name": "Slots by Status",
+                    "spec": {
+                        "formId": "@pack:slots",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_deliveries",
+                    "kind": "chart",
+                    "name": "Total Deliveries",
+                    "spec": {
+                        "formId": "@pack:deliveries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_dockets",
+                    "kind": "chart",
+                    "name": "Total Dockets",
+                    "spec": {
+                        "formId": "@pack:dockets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Pours",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pours",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Pours by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:pours",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Slots",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Slots by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Deliveries",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:deliveries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Dockets",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "pours",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pours",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pour-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pour-charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pour-payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pour-payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "pours",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pours",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliveries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pour-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pour-charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pour-payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pour-payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

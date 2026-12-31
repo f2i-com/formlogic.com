@@ -1,0 +1,41 @@
+{
+  "id": "fl-223-translation-bilingual-delivery",
+  "slug": "fl-223-translation-bilingual-delivery",
+  "catalogueId": "FL-223",
+  "name": "Translation Quotes & Bilingual Delivery",
+  "shortName": "Translation Quotes & Bilingual Delivery",
+  "description": "Translation agency and localisation console featuring language pair word-rate pricing, bilingual glossary agreement, a source-to-target file matrix, atomic source revision tracking that automatically reopens approved translations for language review, immutable paired delivery manifests, manual client invoicing, and formula-safe pure-PHP CSV exports.",
+  "icon": "Languages",
+  "category": "Professional & advisory services",
+  "tags": [
+    "translator",
+    "localisation agency",
+    "bilingual delivery",
+    "translation quotes"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-223-translation-bilingual-delivery.softn",
+  "softnArchiveSha256": "f0d0f2365c4f03984a4bcd1494d422b7c839bf8813c4a761cbe22405cd121460",
+  "softnPackAppId": "fl-223-translation-bilingual-delivery-app",
+  "formsPackAppId": "fl-223-translation-bilingual-delivery-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "languages",
+    "projects",
+    "documents",
+    "assignments",
+    "versions",
+    "reviews",
+    "delivery_manifests",
+    "invoices"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

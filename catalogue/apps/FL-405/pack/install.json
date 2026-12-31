@@ -1,0 +1,2223 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-405-farm-fence-line-gate-maintenance",
+        "name": "Farm Fence Line & Gate Maintenance (SoftN + Forms)",
+        "description": "Plot fence segments shared between paddocks, mark gate repairs, produce one deduplicated repair list per physical segment, and divide agreed repair costs between adjoining properties.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-405",
+            "farm-fencing",
+            "fence-maintenance",
+            "gate-repairs",
+            "boundary-splits",
+            "rural-property",
+            "agriculture"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "paddocks",
+            "title": "Paddocks",
+            "icon": "Fence",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"paddocks\" in Farm Fence Line & Gate Maintenance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Paddocks",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-405-farm-fence-line-gate-maintenance-app",
+                    "table": "paddocks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "paddock_code": "paddock_code",
+                        "paddock_name": "paddock_name",
+                        "sector_name": "sector_name",
+                        "area_tenths_ha": "area_tenths_ha",
+                        "terrain_type": "terrain_type",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "paddock_notes": "paddock_notes",
+                        "map_url": "map_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1B3B2B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Paddocks",
+                    "description": "Synced live to SQLite table \"paddocks\" in Farm Fence Line & Gate Maintenance. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_code",
+                    "type": "short_text",
+                    "label": "Paddock Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_name",
+                    "type": "short_text",
+                    "label": "Paddock Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sector_name",
+                    "type": "short_text",
+                    "label": "Sector Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_tenths_ha",
+                    "type": "number",
+                    "label": "Area Tenths Ha",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "terrain_type",
+                    "type": "short_text",
+                    "label": "Terrain Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_notes",
+                    "type": "long_text",
+                    "label": "Paddock Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "map_url",
+                    "type": "url",
+                    "label": "Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Paddocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:paddocks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Paddocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:paddocks",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "boundaries",
+            "title": "Boundaries",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"boundaries\" in Farm Fence Line & Gate Maintenance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Boundaries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-405-farm-fence-line-gate-maintenance-app",
+                    "table": "boundaries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "boundary_code": "boundary_code",
+                        "boundary_name": "boundary_name",
+                        "paddock_a_id": "paddock_a_id",
+                        "paddock_a_code": "paddock_a_code",
+                        "paddock_a_name": "paddock_a_name",
+                        "paddock_b_id": "paddock_b_id",
+                        "paddock_b_code": "paddock_b_code",
+                        "paddock_b_name": "paddock_b_name",
+                        "is_shared_neighbour": "is_shared_neighbour",
+                        "adjoining_property_name": "adjoining_property_name",
+                        "neighbour_contact_name": "neighbour_contact_name",
+                        "neighbour_contact_email": "neighbour_contact_email",
+                        "neighbour_user_id": "neighbour_user_id",
+                        "length_mm": "length_mm",
+                        "fence_type": "fence_type",
+                        "post_material": "post_material",
+                        "wire_strands": "wire_strands",
+                        "default_owner_share_bps": "default_owner_share_bps",
+                        "default_neighbour_share_bps": "default_neighbour_share_bps",
+                        "established_date": "established_date",
+                        "boundary_notes": "boundary_notes",
+                        "gate_count": "gate_count",
+                        "open_issue_count": "open_issue_count",
+                        "active_repair_count": "active_repair_count",
+                        "status": "status",
+                        "was_decommissioned": "was_decommissioned",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "gps_ref": "gps_ref",
+                        "fence_tag_code": "fence_tag_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farm Fence Line & Gate Maintenance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B3B2B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Boundaries",
+                    "description": "Read-only reporting view bound to SQLite table \"boundaries\" in Farm Fence Line & Gate Maintenance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_code",
+                    "type": "short_text",
+                    "label": "Boundary Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_name",
+                    "type": "short_text",
+                    "label": "Boundary Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_a_id",
+                    "type": "number",
+                    "label": "Paddock A",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_a_code",
+                    "type": "short_text",
+                    "label": "Paddock A Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_a_name",
+                    "type": "short_text",
+                    "label": "Paddock A Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_b_id",
+                    "type": "number",
+                    "label": "Paddock B",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_b_code",
+                    "type": "short_text",
+                    "label": "Paddock B Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_b_name",
+                    "type": "short_text",
+                    "label": "Paddock B Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_shared_neighbour",
+                    "type": "number",
+                    "label": "Is Shared Neighbour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjoining_property_name",
+                    "type": "short_text",
+                    "label": "Adjoining Property Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "neighbour_contact_name",
+                    "type": "short_text",
+                    "label": "Neighbour Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "neighbour_contact_email",
+                    "type": "email",
+                    "label": "Neighbour Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "neighbour_user_id",
+                    "type": "short_text",
+                    "label": "Neighbour User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "length_mm",
+                    "type": "number",
+                    "label": "Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fence_type",
+                    "type": "short_text",
+                    "label": "Fence Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "post_material",
+                    "type": "short_text",
+                    "label": "Post Material",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wire_strands",
+                    "type": "number",
+                    "label": "Wire Strands",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_owner_share_bps",
+                    "type": "number",
+                    "label": "Default Owner Share Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_neighbour_share_bps",
+                    "type": "number",
+                    "label": "Default Neighbour Share Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "established_date",
+                    "type": "date",
+                    "label": "Established Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_notes",
+                    "type": "long_text",
+                    "label": "Boundary Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_count",
+                    "type": "number",
+                    "label": "Gate Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_issue_count",
+                    "type": "number",
+                    "label": "Open Issue Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_repair_count",
+                    "type": "number",
+                    "label": "Active Repair Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_decommissioned",
+                    "type": "number",
+                    "label": "Was Decommissioned",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gps_ref",
+                    "type": "short_text",
+                    "label": "Gps Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fence_tag_code",
+                    "type": "short_text",
+                    "label": "Fence Tag Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Boundaries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:boundaries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Boundaries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:boundaries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Boundaries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:boundaries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "gates",
+            "title": "Gates",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"gates\" in Farm Fence Line & Gate Maintenance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Gates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-405-farm-fence-line-gate-maintenance-app",
+                    "table": "gates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "gate_code": "gate_code",
+                        "boundary_id": "boundary_id",
+                        "gate_name": "gate_name",
+                        "gate_type": "gate_type",
+                        "width_mm": "width_mm",
+                        "chainage_mm": "chainage_mm",
+                        "latch_type": "latch_type",
+                        "hinge_condition": "hinge_condition",
+                        "installed_date": "installed_date",
+                        "gate_notes": "gate_notes",
+                        "status": "status",
+                        "was_out_of_service": "was_out_of_service",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farm Fence Line & Gate Maintenance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B3B2B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Gates",
+                    "description": "Read-only reporting view bound to SQLite table \"gates\" in Farm Fence Line & Gate Maintenance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_code",
+                    "type": "short_text",
+                    "label": "Gate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_id",
+                    "type": "linked_record",
+                    "label": "Boundary",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boundaries",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gate_name",
+                    "type": "short_text",
+                    "label": "Gate Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_type",
+                    "type": "short_text",
+                    "label": "Gate Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chainage_mm",
+                    "type": "number",
+                    "label": "Chainage Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latch_type",
+                    "type": "short_text",
+                    "label": "Latch Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hinge_condition",
+                    "type": "short_text",
+                    "label": "Hinge Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_date",
+                    "type": "date",
+                    "label": "Installed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_notes",
+                    "type": "long_text",
+                    "label": "Gate Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_out_of_service",
+                    "type": "number",
+                    "label": "Was Out Of Service",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Gates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:gates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Gates by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:gates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Gates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:gates",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "issues",
+            "title": "Issues",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in Farm Fence Line & Gate Maintenance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Issues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-405-farm-fence-line-gate-maintenance-app",
+                    "table": "issues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "issue_code": "issue_code",
+                        "boundary_id": "boundary_id",
+                        "gate_id": "gate_id",
+                        "reported_from_paddock_id": "reported_from_paddock_id",
+                        "reported_from_paddock_code": "reported_from_paddock_code",
+                        "reported_from_paddock_name": "reported_from_paddock_name",
+                        "boundary_code_snapshot": "boundary_code_snapshot",
+                        "boundary_name_snapshot": "boundary_name_snapshot",
+                        "boundary_length_mm_snapshot": "boundary_length_mm_snapshot",
+                        "issue_date": "issue_date",
+                        "issue_category": "issue_category",
+                        "severity": "severity",
+                        "affected_length_mm": "affected_length_mm",
+                        "description": "description",
+                        "reporter_name": "reporter_name",
+                        "linked_repair_id": "linked_repair_id",
+                        "status": "status",
+                        "was_resolved": "was_resolved",
+                        "was_dismissed": "was_dismissed",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farm Fence Line & Gate Maintenance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B3B2B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Issues",
+                    "description": "Read-only reporting view bound to SQLite table \"issues\" in Farm Fence Line & Gate Maintenance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_code",
+                    "type": "short_text",
+                    "label": "Issue Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_id",
+                    "type": "linked_record",
+                    "label": "Boundary",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boundaries",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gate_id",
+                    "type": "linked_record",
+                    "label": "Gate",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:gates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reported_from_paddock_id",
+                    "type": "number",
+                    "label": "Reported From Paddock",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_from_paddock_code",
+                    "type": "short_text",
+                    "label": "Reported From Paddock Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_from_paddock_name",
+                    "type": "short_text",
+                    "label": "Reported From Paddock Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_code_snapshot",
+                    "type": "short_text",
+                    "label": "Boundary Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_name_snapshot",
+                    "type": "short_text",
+                    "label": "Boundary Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_length_mm_snapshot",
+                    "type": "number",
+                    "label": "Boundary Length Mm Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_date",
+                    "type": "date",
+                    "label": "Issue Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_category",
+                    "type": "short_text",
+                    "label": "Issue Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_length_mm",
+                    "type": "number",
+                    "label": "Affected Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reporter_name",
+                    "type": "short_text",
+                    "label": "Reporter Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_repair_id",
+                    "type": "url",
+                    "label": "Linked Repair",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_resolved",
+                    "type": "number",
+                    "label": "Was Resolved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_dismissed",
+                    "type": "number",
+                    "label": "Was Dismissed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:issues",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "repairs",
+            "title": "Repairs",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"repairs\" in Farm Fence Line & Gate Maintenance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Repairs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-405-farm-fence-line-gate-maintenance-app",
+                    "table": "repairs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "repair_code": "repair_code",
+                        "boundary_id": "boundary_id",
+                        "gate_id": "gate_id",
+                        "boundary_code_snapshot": "boundary_code_snapshot",
+                        "boundary_name_snapshot": "boundary_name_snapshot",
+                        "boundary_length_mm_snapshot": "boundary_length_mm_snapshot",
+                        "paddock_a_name_snapshot": "paddock_a_name_snapshot",
+                        "paddock_b_name_snapshot": "paddock_b_name_snapshot",
+                        "adjoining_property_snapshot": "adjoining_property_snapshot",
+                        "work_title": "work_title",
+                        "work_scope": "work_scope",
+                        "contractor_or_crew": "contractor_or_crew",
+                        "planned_date": "planned_date",
+                        "completed_date": "completed_date",
+                        "repaired_length_mm": "repaired_length_mm",
+                        "materials_cost_cents": "materials_cost_cents",
+                        "labour_cost_cents": "labour_cost_cents",
+                        "total_cost_cents": "total_cost_cents",
+                        "currency": "currency",
+                        "owner_share_bps": "owner_share_bps",
+                        "neighbour_share_bps": "neighbour_share_bps",
+                        "owner_amount_cents": "owner_amount_cents",
+                        "neighbour_amount_cents": "neighbour_amount_cents",
+                        "agreement_ref": "agreement_ref",
+                        "linked_issue_ids_json": "linked_issue_ids_json",
+                        "linked_issue_codes_json": "linked_issue_codes_json",
+                        "linked_issue_count": "linked_issue_count",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "snapshot_json": "snapshot_json",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "invoice_ref": "invoice_ref",
+                        "materials_batch_ref": "materials_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farm Fence Line & Gate Maintenance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B3B2B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Repairs",
+                    "description": "Read-only reporting view bound to SQLite table \"repairs\" in Farm Fence Line & Gate Maintenance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_code",
+                    "type": "short_text",
+                    "label": "Repair Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_id",
+                    "type": "linked_record",
+                    "label": "Boundary",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boundaries",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gate_id",
+                    "type": "linked_record",
+                    "label": "Gate",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:gates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "boundary_code_snapshot",
+                    "type": "short_text",
+                    "label": "Boundary Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_name_snapshot",
+                    "type": "short_text",
+                    "label": "Boundary Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_length_mm_snapshot",
+                    "type": "number",
+                    "label": "Boundary Length Mm Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_a_name_snapshot",
+                    "type": "short_text",
+                    "label": "Paddock A Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_b_name_snapshot",
+                    "type": "short_text",
+                    "label": "Paddock B Name Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjoining_property_snapshot",
+                    "type": "short_text",
+                    "label": "Adjoining Property Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_title",
+                    "type": "short_text",
+                    "label": "Work Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_scope",
+                    "type": "short_text",
+                    "label": "Work Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_or_crew",
+                    "type": "short_text",
+                    "label": "Contractor Or Crew",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_date",
+                    "type": "date",
+                    "label": "Planned Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repaired_length_mm",
+                    "type": "number",
+                    "label": "Repaired Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "materials_cost_cents",
+                    "type": "number",
+                    "label": "Materials Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_cost_cents",
+                    "type": "number",
+                    "label": "Labour Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_share_bps",
+                    "type": "number",
+                    "label": "Owner Share Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "neighbour_share_bps",
+                    "type": "number",
+                    "label": "Neighbour Share Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_amount_cents",
+                    "type": "number",
+                    "label": "Owner Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "neighbour_amount_cents",
+                    "type": "number",
+                    "label": "Neighbour Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_ref",
+                    "type": "short_text",
+                    "label": "Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_issue_ids_json",
+                    "type": "url",
+                    "label": "Linked Issue Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_issue_codes_json",
+                    "type": "url",
+                    "label": "Linked Issue Codes Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_issue_count",
+                    "type": "url",
+                    "label": "Linked Issue Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "materials_batch_ref",
+                    "type": "short_text",
+                    "label": "Materials Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Repairs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:repairs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cost-splits",
+            "title": "Cost Splits",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cost_splits\" in Farm Fence Line & Gate Maintenance.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cost Splits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-405-farm-fence-line-gate-maintenance-app",
+                    "table": "cost_splits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "split_code": "split_code",
+                        "repair_id": "repair_id",
+                        "boundary_id": "boundary_id",
+                        "repair_code_snapshot": "repair_code_snapshot",
+                        "boundary_code_snapshot": "boundary_code_snapshot",
+                        "boundary_name_snapshot": "boundary_name_snapshot",
+                        "boundary_length_mm_snapshot": "boundary_length_mm_snapshot",
+                        "party_role": "party_role",
+                        "party_name": "party_name",
+                        "share_bps": "share_bps",
+                        "amount_cents": "amount_cents",
+                        "currency": "currency",
+                        "agreement_ref": "agreement_ref",
+                        "linked_issue_ids_json": "linked_issue_ids_json",
+                        "linked_issue_codes_json": "linked_issue_codes_json",
+                        "settled_date": "settled_date",
+                        "settlement_notes": "settlement_notes",
+                        "status": "status",
+                        "was_agreed": "was_agreed",
+                        "was_settled": "was_settled",
+                        "was_voided": "was_voided",
+                        "snapshot_json": "snapshot_json",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farm Fence Line & Gate Maintenance application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1B3B2B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cost Splits",
+                    "description": "Read-only reporting view bound to SQLite table \"cost_splits\" in Farm Fence Line & Gate Maintenance. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "split_code",
+                    "type": "short_text",
+                    "label": "Split Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_id",
+                    "type": "linked_record",
+                    "label": "Repair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:repairs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "boundary_id",
+                    "type": "linked_record",
+                    "label": "Boundary",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boundaries",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "repair_code_snapshot",
+                    "type": "short_text",
+                    "label": "Repair Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_code_snapshot",
+                    "type": "short_text",
+                    "label": "Boundary Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_name_snapshot",
+                    "type": "short_text",
+                    "label": "Boundary Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boundary_length_mm_snapshot",
+                    "type": "number",
+                    "label": "Boundary Length Mm Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "party_role",
+                    "type": "short_text",
+                    "label": "Party Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "party_name",
+                    "type": "short_text",
+                    "label": "Party Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "share_bps",
+                    "type": "number",
+                    "label": "Share Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_ref",
+                    "type": "short_text",
+                    "label": "Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_issue_ids_json",
+                    "type": "url",
+                    "label": "Linked Issue Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_issue_codes_json",
+                    "type": "url",
+                    "label": "Linked Issue Codes Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settled_date",
+                    "type": "date",
+                    "label": "Settled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settlement_notes",
+                    "type": "long_text",
+                    "label": "Settlement Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_agreed",
+                    "type": "number",
+                    "label": "Was Agreed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_settled",
+                    "type": "number",
+                    "label": "Was Settled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cost Splits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cost-splits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cost Splits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cost-splits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cost Splits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cost-splits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-405-farm-fence-line-gate-maintenance-app",
+            "name": "Farm Fence Line & Gate Maintenance",
+            "description": "Plot fence segments shared between paddocks, mark gate repairs, produce one deduplicated repair list per physical segment, and divide agreed repair costs between adjoining properties.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1B3B2B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-405-farm-fence-line-gate-maintenance-forms",
+            "name": "Farm Fence Line & Gate Maintenance Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Farm Fence Line & Gate Maintenance's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-405-farm-fence-line-gate-maintenance-app",
+                "linkedSoftnAppId": "@packApp:fl-405-farm-fence-line-gate-maintenance-app"
+            },
+            "theme": {
+                "primaryColor": "#1B3B2B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "paddocks",
+                    "displayName": "Paddocks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "boundaries",
+                    "displayName": "Boundaries",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "gates",
+                    "displayName": "Gates",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "issues",
+                    "displayName": "Issues",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "repairs",
+                    "displayName": "Repairs",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cost-splits",
+                    "displayName": "Cost Splits",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_paddocks",
+                    "kind": "chart",
+                    "name": "Total Paddocks",
+                    "spec": {
+                        "formId": "@pack:paddocks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_boundaries",
+                    "kind": "chart",
+                    "name": "Total Boundaries",
+                    "spec": {
+                        "formId": "@pack:boundaries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_boundaries",
+                    "kind": "chart",
+                    "name": "Boundaries by Status",
+                    "spec": {
+                        "formId": "@pack:boundaries",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_gates",
+                    "kind": "chart",
+                    "name": "Total Gates",
+                    "spec": {
+                        "formId": "@pack:gates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_issues",
+                    "kind": "chart",
+                    "name": "Total Issues",
+                    "spec": {
+                        "formId": "@pack:issues",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Paddocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:paddocks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Boundaries",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:boundaries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Boundaries by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:boundaries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Gates",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:gates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "paddocks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "paddocks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "paddocks",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "paddocks",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "boundaries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "boundaries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cost-splits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cost-splits",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "paddocks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "paddocks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "boundaries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "boundaries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cost-splits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cost-splits",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

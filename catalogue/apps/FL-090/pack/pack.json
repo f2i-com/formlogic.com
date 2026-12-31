@@ -1,0 +1,37 @@
+{
+  "id": "fl-090-local-shop-layby",
+  "slug": "fl-090-local-shop-layby",
+  "catalogueId": "FL-090",
+  "name": "Local Shop Lay-by & Instalment Tracking",
+  "shortName": "Local Shop Lay-by & Instalment Tracking",
+  "description": "Local retail lay-by and instalment workbench reserving individually identified goods, blocking repeated receipt references from reducing balances twice, printing updated receipts, managing overdue plans and adjustments, and authorising final collection releases.",
+  "icon": "Receipt",
+  "category": "Retail & specialist shops",
+  "tags": [
+    "layaway",
+    "part payments"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-090-local-shop-layby.softn",
+  "softnArchiveSha256": "14b5e754e2264fcb35ce9ca519d785acd84e83d4f34048f298947ad3fed8bc14",
+  "softnPackAppId": "fl-090-local-shop-layby-app",
+  "formsPackAppId": "fl-090-local-shop-layby-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "goods",
+    "plans",
+    "reservations",
+    "payments",
+    "adjustments",
+    "releases"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

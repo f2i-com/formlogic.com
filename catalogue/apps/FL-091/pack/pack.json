@@ -1,0 +1,42 @@
+{
+  "id": "fl-091-factory-work-orders-routing",
+  "slug": "fl-091-factory-work-orders-routing",
+  "catalogueId": "FL-091",
+  "name": "Small Factory Work Orders & Production Routing",
+  "shortName": "Small Factory Work Orders & Production Routing",
+  "description": "Production planners define operation routing sequences and work centres, operators log completed, rejected and rework quantities, and supervisors trace bottlenecks and print job traveller sheets while strictly excluding rejected units from finished stock.",
+  "icon": "Factory",
+  "category": "Manufacturing & supply",
+  "tags": [
+    "job shop",
+    "manufacturing schedule",
+    "work orders",
+    "production routing"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-091-factory-work-orders-routing.softn",
+  "softnArchiveSha256": "42ec2ea38f824089075f82ee8af09164330d6bfc4b149df6784220c3d9df6eaa",
+  "softnPackAppId": "fl-091-factory-work-orders-routing-app",
+  "formsPackAppId": "fl-091-factory-work-orders-routing-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "work_centres",
+    "products",
+    "operations",
+    "customers",
+    "orders",
+    "batches",
+    "work_logs",
+    "rework",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,66 @@
+{
+    "id": "fl-398-dry-stack-boat-launch-retrieval-queue",
+    "slug": "fl-398-dry-stack-boat-launch-retrieval-queue",
+    "catalogueId": "FL-398",
+    "name": "Dry Stack Launch Queue",
+    "shortName": "Dry Stack Launch Queue",
+    "description": "Link dry-stack rack positions to requested launch windows and finite holding berths. Track boats from rack to staging, afloat, returned, and stored with time-stamped immutable yard handovers.",
+    "icon": "Anchor",
+    "category": "Marine operations",
+    "tags": [
+        "fl-398",
+        "dry-stack",
+        "marina",
+        "boat-launch",
+        "staging-berths",
+        "retrieval-queue",
+        "yard-handovers"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-398-dry-stack-boat-launch-retrieval-queue.softn",
+    "softnArchiveSha256": "c7c342d910fc9207a86fa3973613756cc340c8f4e83f2091e5ab69dd645f789a",
+    "softnPackAppId": "fl-398-dry-stack-boat-launch-retrieval-queue-app",
+    "formsPackAppId": "fl-398-dry-stack-boat-launch-retrieval-queue-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "dry_stack_racks": 5,
+            "boats": 4,
+            "staging_berths": 2,
+            "launch_requests": 4,
+            "retrieval_returns": 1,
+            "yard_handovers": 6
+        }
+    },
+    "tables": [
+        "dry_stack_racks",
+        "boats",
+        "staging_berths",
+        "launch_requests",
+        "retrieval_returns",
+        "yard_handovers"
+    ],
+    "writableTables": [
+        "dry_stack_racks"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

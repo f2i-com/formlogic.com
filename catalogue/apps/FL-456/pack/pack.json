@@ -1,0 +1,68 @@
+{
+    "id": "fl-456-franchise-territory-lead-routing",
+    "slug": "fl-456-franchise-territory-lead-routing",
+    "catalogueId": "FL-456",
+    "name": "Franchise Territory & Lead Routing",
+    "shortName": "Franchise Territory & Lead Routing",
+    "description": "Assign incoming franchise enquiries by agreed territory, suburb/postcode, service, and enquiry date on a map-free postcode grid. Surface overlapping territory boundaries, resolve date-bounded temporary covers, track rejected handoffs, prevent duplicate lead delivery, and seal SHA-256 branch ownership acceptances.",
+    "icon": "GitBranch",
+    "category": "Franchise operations and lead distribution",
+    "tags": [
+        "fl-456",
+        "franchise",
+        "territory-routing",
+        "lead-distribution",
+        "postcode-grid",
+        "handoff-audit",
+        "temporary-cover"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-456-franchise-territory-lead-routing.softn",
+    "softnArchiveSha256": "ef8b5196b8e1dceabbc6cd5ce45c45987d94a2c55643c1b4db39841db526a5cc",
+    "softnPackAppId": "fl-456-franchise-territory-lead-routing-app",
+    "formsPackAppId": "fl-456-franchise-territory-lead-routing-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "franchise_branches": 3,
+            "service_offerings": 2,
+            "territory_rules": 5,
+            "temporary_covers": 1,
+            "lead_referrals": 4,
+            "handoff_events": 8,
+            "branch_acceptances": 2
+        }
+    },
+    "tables": [
+        "franchise_branches",
+        "service_offerings",
+        "territory_rules",
+        "temporary_covers",
+        "lead_referrals",
+        "handoff_events",
+        "branch_acceptances"
+    ],
+    "writableTables": [
+        "franchise_branches"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

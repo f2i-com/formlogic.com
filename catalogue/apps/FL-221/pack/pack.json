@@ -1,0 +1,40 @@
+{
+  "id": "fl-221-bookkeeping-client-docs",
+  "slug": "fl-221-bookkeeping-client-docs",
+  "catalogueId": "FL-221",
+  "name": "Bookkeeping Client Document Requests",
+  "shortName": "Bookkeeping Client Document Requests",
+  "description": "Monthly bookkeeping client document checklists, strict period-bound statement uploads, unavailable-item explanations, bookkeeper review clearance, and indexed handover folder exports.",
+  "icon": "FileCheck",
+  "category": "Professional & advisory services",
+  "tags": [
+    "bookkeeper",
+    "monthly close",
+    "bookkeeping",
+    "client documents",
+    "bas"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-221-bookkeeping-client-docs.softn",
+  "softnArchiveSha256": "3d69e7c8bbc651ffbf2e72c5b8554e6349887f86b9a4ab32c3b03b927b7931f8",
+  "softnPackAppId": "fl-221-bookkeeping-client-docs-app",
+  "formsPackAppId": "fl-221-bookkeeping-client-docs-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "clients",
+    "periods",
+    "requirements",
+    "requests",
+    "uploads",
+    "reviews"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

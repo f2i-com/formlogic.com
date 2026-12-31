@@ -1,0 +1,2059 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-301-service-area-call-out-fee-lookup",
+        "name": "Service Area & Call-Out Fee Lookup (SoftN + Forms)",
+        "description": "Check suburb and postcode service coverage, evaluate dated local-time call-out fee rules, route conflicts and unknown locations to human review, and draft caller-safe Aokie responses.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-301",
+            "service-area",
+            "call-out-fee",
+            "trades",
+            "aokie",
+            "receptionist",
+            "pricing-rules"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "service-areas",
+            "title": "Service Areas",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"service_areas\" in Service Area & Call-Out Fee Lookup.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Service Areas",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-301-service-area-call-out-fee-lookup-app",
+                    "table": "service_areas",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "area_code": "area_code",
+                        "area_name": "area_name",
+                        "state_code": "state_code",
+                        "timezone": "timezone",
+                        "coverage_status": "coverage_status",
+                        "default_response_window": "default_response_window",
+                        "dispatch_hub_url": "dispatch_hub_url",
+                        "notes": "notes",
+                        "depot_code": "depot_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Service Areas",
+                    "description": "Synced live to SQLite table \"service_areas\" in Service Area & Call-Out Fee Lookup. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_code",
+                    "type": "short_text",
+                    "label": "Area Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "area_name",
+                    "type": "short_text",
+                    "label": "Area Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "state_code",
+                    "type": "short_text",
+                    "label": "State Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timezone",
+                    "type": "short_text",
+                    "label": "Timezone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_status",
+                    "type": "short_text",
+                    "label": "Coverage Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_response_window",
+                    "type": "short_text",
+                    "label": "Default Response Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_hub_url",
+                    "type": "url",
+                    "label": "Dispatch Hub URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_code",
+                    "type": "short_text",
+                    "label": "Depot Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Service Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-areas",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Service Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:service-areas",
+                                "titleField": "area_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "postcodes",
+            "title": "Postcodes",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"postcodes\" in Service Area & Call-Out Fee Lookup.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Postcodes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-301-service-area-call-out-fee-lookup-app",
+                    "table": "postcodes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "service_area_id": "service_area_id",
+                        "postcode": "postcode",
+                        "state_code": "state_code",
+                        "region_label": "region_label",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Area & Call-Out Fee Lookup application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Postcodes",
+                    "description": "Read-only reporting view bound to SQLite table \"postcodes\" in Service Area & Call-Out Fee Lookup. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_area_id",
+                    "type": "linked_record",
+                    "label": "Service Area",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:service-areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "state_code",
+                    "type": "short_text",
+                    "label": "State Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "region_label",
+                    "type": "short_text",
+                    "label": "Region Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Postcodes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:postcodes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Postcodes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:postcodes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Postcodes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:postcodes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "suburbs",
+            "title": "Suburbs",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"suburbs\" in Service Area & Call-Out Fee Lookup.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Suburbs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-301-service-area-call-out-fee-lookup-app",
+                    "table": "suburbs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "service_area_id": "service_area_id",
+                        "postcode_id": "postcode_id",
+                        "suburb_code": "suburb_code",
+                        "suburb_name": "suburb_name",
+                        "suburb_norm": "suburb_norm",
+                        "postcode": "postcode",
+                        "distance_km_tenths": "distance_km_tenths",
+                        "status": "status",
+                        "notes": "notes",
+                        "travel_zone_ref": "travel_zone_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Area & Call-Out Fee Lookup application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Suburbs",
+                    "description": "Read-only reporting view bound to SQLite table \"suburbs\" in Service Area & Call-Out Fee Lookup. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_area_id",
+                    "type": "linked_record",
+                    "label": "Service Area",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:service-areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "postcode_id",
+                    "type": "linked_record",
+                    "label": "Postcode",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:postcodes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "suburb_code",
+                    "type": "short_text",
+                    "label": "Suburb Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_name",
+                    "type": "short_text",
+                    "label": "Suburb Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_norm",
+                    "type": "short_text",
+                    "label": "Suburb Norm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "distance_km_tenths",
+                    "type": "number",
+                    "label": "Distance Km Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "travel_zone_ref",
+                    "type": "short_text",
+                    "label": "Travel Zone Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Suburbs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suburbs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Suburbs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suburbs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Suburbs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:suburbs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "services",
+            "title": "Services",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in Service Area & Call-Out Fee Lookup.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Services",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-301-service-area-call-out-fee-lookup-app",
+                    "table": "services",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "service_code": "service_code",
+                        "service_name": "service_name",
+                        "category": "category",
+                        "after_hours_eligible": "after_hours_eligible",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Area & Call-Out Fee Lookup application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Services",
+                    "description": "Read-only reporting view bound to SQLite table \"services\" in Service Area & Call-Out Fee Lookup. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_code",
+                    "type": "short_text",
+                    "label": "Service Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_name",
+                    "type": "short_text",
+                    "label": "Service Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "after_hours_eligible",
+                    "type": "number",
+                    "label": "After Hours Eligible",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Services by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:services",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "time-bands",
+            "title": "Time Bands",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"time_bands\" in Service Area & Call-Out Fee Lookup.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Time Bands",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-301-service-area-call-out-fee-lookup-app",
+                    "table": "time_bands",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "band_code": "band_code",
+                        "band_name": "band_name",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "days_of_week": "days_of_week",
+                        "surcharge_cents": "surcharge_cents",
+                        "priority_order": "priority_order",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Area & Call-Out Fee Lookup application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Time Bands",
+                    "description": "Read-only reporting view bound to SQLite table \"time_bands\" in Service Area & Call-Out Fee Lookup. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "band_code",
+                    "type": "short_text",
+                    "label": "Band Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "band_name",
+                    "type": "short_text",
+                    "label": "Band Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "days_of_week",
+                    "type": "short_text",
+                    "label": "Days Of Week",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surcharge_cents",
+                    "type": "number",
+                    "label": "Surcharge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_order",
+                    "type": "number",
+                    "label": "Priority Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Time Bands",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:time-bands",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Time Bands by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:time-bands",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Time Bands",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:time-bands",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fee-rules",
+            "title": "Fee Rules",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fee_rules\" in Service Area & Call-Out Fee Lookup.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fee Rules",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-301-service-area-call-out-fee-lookup-app",
+                    "table": "fee_rules",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "rule_code": "rule_code",
+                        "rule_revision": "rule_revision",
+                        "supersedes_rule_id": "supersedes_rule_id",
+                        "rule_name": "rule_name",
+                        "service_area_id": "service_area_id",
+                        "postcode_id": "postcode_id",
+                        "suburb_id": "suburb_id",
+                        "service_id": "service_id",
+                        "time_band_id": "time_band_id",
+                        "coverage_decision": "coverage_decision",
+                        "base_fee_cents": "base_fee_cents",
+                        "extra_surcharge_cents": "extra_surcharge_cents",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "quote_validity_hours": "quote_validity_hours",
+                        "caller_answer_template": "caller_answer_template",
+                        "status": "status",
+                        "notes": "notes",
+                        "tariff_ref": "tariff_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Service Area & Call-Out Fee Lookup application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fee Rules",
+                    "description": "Read-only reporting view bound to SQLite table \"fee_rules\" in Service Area & Call-Out Fee Lookup. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_code",
+                    "type": "short_text",
+                    "label": "Rule Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_revision",
+                    "type": "number",
+                    "label": "Rule Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_rule_id",
+                    "type": "number",
+                    "label": "Supersedes Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_name",
+                    "type": "short_text",
+                    "label": "Rule Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_area_id",
+                    "type": "linked_record",
+                    "label": "Service Area",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:service-areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "postcode_id",
+                    "type": "linked_record",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:postcodes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "suburb_id",
+                    "type": "linked_record",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:suburbs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "time_band_id",
+                    "type": "linked_record",
+                    "label": "Time Band",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:time-bands",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "coverage_decision",
+                    "type": "short_text",
+                    "label": "Coverage Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_fee_cents",
+                    "type": "number",
+                    "label": "Base Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extra_surcharge_cents",
+                    "type": "number",
+                    "label": "Extra Surcharge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_validity_hours",
+                    "type": "number",
+                    "label": "Quote Validity Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_answer_template",
+                    "type": "short_text",
+                    "label": "Caller Answer Template",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tariff_ref",
+                    "type": "short_text",
+                    "label": "Tariff Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fee Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fee-rules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fee Rules by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fee-rules",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fee Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fee-rules",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "enquiries",
+            "title": "Enquiries",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"enquiries\" in Service Area & Call-Out Fee Lookup.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Enquiries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-301-service-area-call-out-fee-lookup-app",
+                    "table": "enquiries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "enquiry_code": "enquiry_code",
+                        "aokie_request_ref": "aokie_request_ref",
+                        "caller_name": "caller_name",
+                        "caller_ref": "caller_ref",
+                        "suburb_input": "suburb_input",
+                        "postcode_input": "postcode_input",
+                        "service_code_input": "service_code_input",
+                        "requested_at": "requested_at",
+                        "local_timezone": "local_timezone",
+                        "local_date": "local_date",
+                        "local_time": "local_time",
+                        "matched_service_area_id": "matched_service_area_id",
+                        "matched_postcode_id": "matched_postcode_id",
+                        "matched_suburb_id": "matched_suburb_id",
+                        "matched_service_id": "matched_service_id",
+                        "matched_time_band_id": "matched_time_band_id",
+                        "selected_rule_id": "selected_rule_id",
+                        "selected_rule_code": "selected_rule_code",
+                        "selected_rule_revision": "selected_rule_revision",
+                        "conflicting_rule_ids_json": "conflicting_rule_ids_json",
+                        "coverage_outcome": "coverage_outcome",
+                        "review_required": "review_required",
+                        "review_reason": "review_reason",
+                        "base_fee_cents": "base_fee_cents",
+                        "time_band_fee_cents": "time_band_fee_cents",
+                        "total_fee_cents": "total_fee_cents",
+                        "fee_components_json": "fee_components_json",
+                        "currency": "currency",
+                        "expires_at": "expires_at",
+                        "caller_answer_draft": "caller_answer_draft",
+                        "handoff_status": "handoff_status",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "review_notes": "review_notes",
+                        "approved_fee_cents": "approved_fee_cents",
+                        "handoff_channel": "handoff_channel",
+                        "passed_on_by": "passed_on_by",
+                        "passed_on_at": "passed_on_at",
+                        "external_handoff_ref": "external_handoff_ref",
+                        "recorded_by": "recorded_by",
+                        "source_channel": "source_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Service Area & Call-Out Fee Lookup application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Enquiries",
+                    "description": "Read-only reporting view bound to SQLite table \"enquiries\" in Service Area & Call-Out Fee Lookup. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_code",
+                    "type": "short_text",
+                    "label": "Enquiry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "aokie_request_ref",
+                    "type": "short_text",
+                    "label": "Aokie Request Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_name",
+                    "type": "short_text",
+                    "label": "Caller Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_ref",
+                    "type": "short_text",
+                    "label": "Caller Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_input",
+                    "type": "short_text",
+                    "label": "Suburb Input",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode_input",
+                    "type": "short_text",
+                    "label": "Postcode Input",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_code_input",
+                    "type": "short_text",
+                    "label": "Service Code Input",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_at",
+                    "type": "short_text",
+                    "label": "Requested At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "local_timezone",
+                    "type": "short_text",
+                    "label": "Local Timezone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "local_date",
+                    "type": "date",
+                    "label": "Local Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "local_time",
+                    "type": "time",
+                    "label": "Local Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_service_area_id",
+                    "type": "number",
+                    "label": "Matched Service Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_postcode_id",
+                    "type": "number",
+                    "label": "Matched Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_suburb_id",
+                    "type": "number",
+                    "label": "Matched Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_service_id",
+                    "type": "number",
+                    "label": "Matched Service",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_time_band_id",
+                    "type": "number",
+                    "label": "Matched Time Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "selected_rule_id",
+                    "type": "number",
+                    "label": "Selected Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "selected_rule_code",
+                    "type": "short_text",
+                    "label": "Selected Rule Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "selected_rule_revision",
+                    "type": "number",
+                    "label": "Selected Rule Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflicting_rule_ids_json",
+                    "type": "long_text",
+                    "label": "Conflicting Rule Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_outcome",
+                    "type": "short_text",
+                    "label": "Coverage Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_required",
+                    "type": "number",
+                    "label": "Review Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_reason",
+                    "type": "long_text",
+                    "label": "Review Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_fee_cents",
+                    "type": "number",
+                    "label": "Base Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "time_band_fee_cents",
+                    "type": "number",
+                    "label": "Time Band Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_fee_cents",
+                    "type": "number",
+                    "label": "Total Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_components_json",
+                    "type": "long_text",
+                    "label": "Fee Components Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_at",
+                    "type": "short_text",
+                    "label": "Expires At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_answer_draft",
+                    "type": "short_text",
+                    "label": "Caller Answer Draft",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_status",
+                    "type": "short_text",
+                    "label": "Handoff Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_notes",
+                    "type": "long_text",
+                    "label": "Review Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_fee_cents",
+                    "type": "number",
+                    "label": "Approved Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_channel",
+                    "type": "short_text",
+                    "label": "Handoff Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_on_by",
+                    "type": "short_text",
+                    "label": "Passed On By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_on_at",
+                    "type": "short_text",
+                    "label": "Passed On At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_handoff_ref",
+                    "type": "short_text",
+                    "label": "External Handoff Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_channel",
+                    "type": "short_text",
+                    "label": "Source Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Enquiries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enquiries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Enquiries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:enquiries",
+                                "titleField": "workspace_code",
+                                "limit": 10,
+                                "subtitleField": "enquiry_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-301-service-area-call-out-fee-lookup-app",
+            "name": "Service Area & Call-Out Fee Lookup",
+            "description": "Check suburb and postcode service coverage, evaluate dated local-time call-out fee rules, route conflicts and unknown locations to human review, and draft caller-safe Aokie responses.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-301-service-area-call-out-fee-lookup-forms",
+            "name": "Service Area & Call-Out Fee Lookup Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Service Area & Call-Out Fee Lookup's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-301-service-area-call-out-fee-lookup-app",
+                "linkedSoftnAppId": "@packApp:fl-301-service-area-call-out-fee-lookup-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "service-areas",
+                    "displayName": "Service Areas",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "postcodes",
+                    "displayName": "Postcodes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "suburbs",
+                    "displayName": "Suburbs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "services",
+                    "displayName": "Services",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "time-bands",
+                    "displayName": "Time Bands",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fee-rules",
+                    "displayName": "Fee Rules",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "enquiries",
+                    "displayName": "Enquiries",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_service_areas",
+                    "kind": "chart",
+                    "name": "Total Service Areas",
+                    "spec": {
+                        "formId": "@pack:service-areas",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_postcodes",
+                    "kind": "chart",
+                    "name": "Total Postcodes",
+                    "spec": {
+                        "formId": "@pack:postcodes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_postcodes",
+                    "kind": "chart",
+                    "name": "Postcodes by Status",
+                    "spec": {
+                        "formId": "@pack:postcodes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_suburbs",
+                    "kind": "chart",
+                    "name": "Total Suburbs",
+                    "spec": {
+                        "formId": "@pack:suburbs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_services",
+                    "kind": "chart",
+                    "name": "Total Services",
+                    "spec": {
+                        "formId": "@pack:services",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Service Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:service-areas",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Postcodes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:postcodes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Postcodes by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:postcodes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Suburbs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:suburbs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "service-areas",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-areas",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-areas",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "service-areas",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "postcodes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "postcodes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "suburbs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suburbs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "time-bands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "time-bands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fee-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fee-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "service-areas",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-areas",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "postcodes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "postcodes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "suburbs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suburbs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "time-bands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "time-bands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fee-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fee-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,66 @@
+{
+    "id": "fl-386-fabric-roll-faults-dye-lot-matching",
+    "slug": "fl-386-fabric-roll-faults-dye-lot-matching",
+    "catalogueId": "FL-386",
+    "name": "Fabric Roll Faults & Dye Lot Matching",
+    "shortName": "Fabric Roll Faults & Dye Lot Matching",
+    "description": "Mark defects along each fabric roll, reserve continuous uninterrupted lengths from a single dye lot, and show the cuts still possible after every sale.",
+    "icon": "Scissors",
+    "category": "Textiles and apparel",
+    "tags": [
+        "fl-386",
+        "textiles",
+        "fabric-rolls",
+        "dye-lot-matching",
+        "roll-faults",
+        "cutting-room",
+        "continuous-length"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-386-fabric-roll-faults-dye-lot-matching.softn",
+    "softnArchiveSha256": "0df7ad1784c56fc6c9f815e9735802ba46be48202c78475d3b9ac9d4570da7e0",
+    "softnPackAppId": "fl-386-fabric-roll-faults-dye-lot-matching-app",
+    "formsPackAppId": "fl-386-fabric-roll-faults-dye-lot-matching-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "dye_lots": 3,
+            "rolls": 4,
+            "roll_intervals": 11,
+            "defects": 2,
+            "reservations": 2,
+            "cuts": 1
+        }
+    },
+    "tables": [
+        "dye_lots",
+        "rolls",
+        "roll_intervals",
+        "defects",
+        "reservations",
+        "cuts"
+    ],
+    "writableTables": [
+        "dye_lots"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

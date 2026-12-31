@@ -1,0 +1,67 @@
+{
+    "id": "fl-439-theatre-seat-sightline-production-holds",
+    "slug": "fl-439-theatre-seat-sightline-production-holds",
+    "catalogueId": "FL-439",
+    "name": "Theatre Seat Sightline & Production Holds",
+    "shortName": "Theatre Seat Sightline & Production Holds",
+    "description": "Overlay each production's camera positions, control desks, and restricted sightlines on the seating map, compute deduplicated seat holds, and prepare box-office relocation lists while keeping original bookings intact until approved.",
+    "icon": "Layers",
+    "category": "Venues and attractions",
+    "tags": [
+        "fl-439",
+        "theatre-seating",
+        "sightline-restrictions",
+        "production-holds",
+        "box-office",
+        "seat-relocation",
+        "venue-operations"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-439-theatre-seat-sightline-production-holds.softn",
+    "softnArchiveSha256": "cb52ce060dc1f5d9ccab1a95dfdca63c87be8f18e3a4fc786cb554826b0c9b73",
+    "softnPackAppId": "fl-439-theatre-seat-sightline-production-holds-app",
+    "formsPackAppId": "fl-439-theatre-seat-sightline-production-holds-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "venues": 2,
+            "productions": 2,
+            "venue_seats": 60,
+            "seat_restrictions": 3,
+            "ticket_sales": 8,
+            "seat_relocations": 5
+        }
+    },
+    "tables": [
+        "venues",
+        "productions",
+        "venue_seats",
+        "seat_restrictions",
+        "restriction_seats",
+        "ticket_sales",
+        "seat_relocations"
+    ],
+    "writableTables": [
+        "venues"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

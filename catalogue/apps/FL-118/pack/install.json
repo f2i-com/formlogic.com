@@ -1,0 +1,2015 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-118-remote-work-camp-rooms",
+        "name": "FL-118 · Remote Work Camp Rooms & Crew Swings (SoftN + Reports)",
+        "description": "FIFO work camp room allocation grid, crew swing patterns, charter travel arrival manifests showing rooms awaiting release, changeover cleaning scheduling, and extended-stay overlap flagging before reassignment. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-118",
+            "FL-118",
+            "FIFO accommodation",
+            "camp bookings",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "workers",
+            "title": "Workers",
+            "icon": "BedDouble",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"workers\" in FL-118 · Remote Work Camp Rooms & Crew Swings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Workers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-118-remote-work-camp-rooms-app",
+                    "table": "workers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "worker_code": "worker_code",
+                        "full_name": "full_name",
+                        "company_name": "company_name",
+                        "department": "department",
+                        "crew_panel": "crew_panel",
+                        "role_title": "role_title",
+                        "contact_phone": "contact_phone",
+                        "emergency_contact": "emergency_contact",
+                        "dietary_notes": "dietary_notes",
+                        "status": "status",
+                        "daily_charge_rate_cents": "daily_charge_rate_cents",
+                        "cost_centre_code": "cost_centre_code",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "induction_cert_url": "induction_cert_url",
+                        "home_airport": "home_airport"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-118 · Remote Work Camp Rooms & Crew Swings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Workers",
+                    "description": "Read-only reporting view bound to SQLite table \"workers\" in FL-118 · Remote Work Camp Rooms & Crew Swings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "worker_code",
+                    "type": "short_text",
+                    "label": "Worker Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "department",
+                    "type": "short_text",
+                    "label": "Department",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_panel",
+                    "type": "short_text",
+                    "label": "Crew Panel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "role_title",
+                    "type": "short_text",
+                    "label": "Role Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "emergency_contact",
+                    "type": "short_text",
+                    "label": "Emergency Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_notes",
+                    "type": "long_text",
+                    "label": "Dietary Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_charge_rate_cents",
+                    "type": "number",
+                    "label": "Daily Charge Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_code",
+                    "type": "short_text",
+                    "label": "Cost Centre Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "induction_cert_url",
+                    "type": "url",
+                    "label": "Induction Cert URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_airport",
+                    "type": "short_text",
+                    "label": "Home Airport",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Workers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:workers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Workers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:workers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Workers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:workers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "swings",
+            "title": "Swings",
+            "icon": "BedDouble",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"swings\" in FL-118 · Remote Work Camp Rooms & Crew Swings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Swings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-118-remote-work-camp-rooms-app",
+                    "table": "swings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "swing_code": "swing_code",
+                        "swing_name": "swing_name",
+                        "pattern_code": "pattern_code",
+                        "days_on": "days_on",
+                        "days_off": "days_off",
+                        "crew_panel": "crew_panel",
+                        "department": "department",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "expected_headcount": "expected_headcount",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "roster_doc_url": "roster_doc_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-118 · Remote Work Camp Rooms & Crew Swings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Swings",
+                    "description": "Read-only reporting view bound to SQLite table \"swings\" in FL-118 · Remote Work Camp Rooms & Crew Swings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swing_code",
+                    "type": "short_text",
+                    "label": "Swing Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "swing_name",
+                    "type": "short_text",
+                    "label": "Swing Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_code",
+                    "type": "short_text",
+                    "label": "Pattern Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "days_on",
+                    "type": "number",
+                    "label": "Days On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "days_off",
+                    "type": "number",
+                    "label": "Days Off",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_panel",
+                    "type": "short_text",
+                    "label": "Crew Panel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "department",
+                    "type": "short_text",
+                    "label": "Department",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_headcount",
+                    "type": "number",
+                    "label": "Expected Headcount",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roster_doc_url",
+                    "type": "url",
+                    "label": "Roster Doc URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Swings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:swings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Swings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:swings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Swings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:swings",
+                                "titleField": "swing_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "BedDouble",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-118 · Remote Work Camp Rooms & Crew Swings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-118-remote-work-camp-rooms-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "room_code": "room_code",
+                        "camp_block": "camp_block",
+                        "room_type": "room_type",
+                        "bed_capacity": "bed_capacity",
+                        "status": "status",
+                        "clean_status": "clean_status",
+                        "nightly_rate_cents": "nightly_rate_cents",
+                        "maintenance_cost_cents": "maintenance_cost_cents",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "wing_label": "wing_label",
+                        "keycard_ref": "keycard_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-118 · Remote Work Camp Rooms & Crew Swings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-118 · Remote Work Camp Rooms & Crew Swings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_code",
+                    "type": "short_text",
+                    "label": "Room Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "camp_block",
+                    "type": "short_text",
+                    "label": "Camp Block",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_type",
+                    "type": "short_text",
+                    "label": "Room Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bed_capacity",
+                    "type": "number",
+                    "label": "Bed Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clean_status",
+                    "type": "short_text",
+                    "label": "Clean Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nightly_rate_cents",
+                    "type": "number",
+                    "label": "Nightly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "maintenance_cost_cents",
+                    "type": "number",
+                    "label": "Maintenance Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wing_label",
+                    "type": "short_text",
+                    "label": "Wing Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "keycard_ref",
+                    "type": "short_text",
+                    "label": "Keycard Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rooms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "room_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stays",
+            "title": "Stays",
+            "icon": "BedDouble",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stays\" in FL-118 · Remote Work Camp Rooms & Crew Swings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stays",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-118-remote-work-camp-rooms-app",
+                    "table": "stays",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "stay_code": "stay_code",
+                        "worker_id": "worker_id",
+                        "room_id": "room_id",
+                        "swing_id": "swing_id",
+                        "check_in_date": "check_in_date",
+                        "check_out_date": "check_out_date",
+                        "original_check_out_date": "original_check_out_date",
+                        "actual_check_in_date": "actual_check_in_date",
+                        "actual_check_out_date": "actual_check_out_date",
+                        "nights_count": "nights_count",
+                        "is_extended": "is_extended",
+                        "extension_reason": "extension_reason",
+                        "status": "status",
+                        "overlap_with_stay_id": "overlap_with_stay_id",
+                        "overlap_nights": "overlap_nights",
+                        "overlap_detail": "overlap_detail",
+                        "reassigned_from_room_id": "reassigned_from_room_id",
+                        "reassigned_at": "reassigned_at",
+                        "reassignment_reason": "reassignment_reason",
+                        "cancel_reason": "cancel_reason",
+                        "nightly_rate_cents": "nightly_rate_cents",
+                        "total_charge_cents": "total_charge_cents",
+                        "cleaning_cost_cents": "cleaning_cost_cents",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_reference": "payment_reference",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "worker_acknowledgement": "worker_acknowledgement",
+                        "recorded_by": "recorded_by",
+                        "owner_user_id": "owner_user_id",
+                        "keycard_issued": "keycard_issued",
+                        "booking_ref_url": "booking_ref_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-118 · Remote Work Camp Rooms & Crew Swings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stays",
+                    "description": "Read-only reporting view bound to SQLite table \"stays\" in FL-118 · Remote Work Camp Rooms & Crew Swings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stay_code",
+                    "type": "short_text",
+                    "label": "Stay Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "worker_id",
+                    "type": "linked_record",
+                    "label": "Worker",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:workers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "room_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "swing_id",
+                    "type": "linked_record",
+                    "label": "Swing",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:swings",
+                        "displayFieldIds": [
+                            "swing_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "check_in_date",
+                    "type": "date",
+                    "label": "Check In Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "check_out_date",
+                    "type": "date",
+                    "label": "Check Out Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_check_out_date",
+                    "type": "date",
+                    "label": "Original Check Out Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_check_in_date",
+                    "type": "date",
+                    "label": "Actual Check In Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_check_out_date",
+                    "type": "date",
+                    "label": "Actual Check Out Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nights_count",
+                    "type": "number",
+                    "label": "Nights Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_extended",
+                    "type": "number",
+                    "label": "Is Extended",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extension_reason",
+                    "type": "long_text",
+                    "label": "Extension Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_with_stay_id",
+                    "type": "short_text",
+                    "label": "Overlap With Stay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_nights",
+                    "type": "number",
+                    "label": "Overlap Nights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_detail",
+                    "type": "short_text",
+                    "label": "Overlap Detail",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reassigned_from_room_id",
+                    "type": "short_text",
+                    "label": "Reassigned From Room",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reassigned_at",
+                    "type": "short_text",
+                    "label": "Reassigned At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reassignment_reason",
+                    "type": "long_text",
+                    "label": "Reassignment Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nightly_rate_cents",
+                    "type": "number",
+                    "label": "Nightly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_charge_cents",
+                    "type": "number",
+                    "label": "Total Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleaning_cost_cents",
+                    "type": "number",
+                    "label": "Cleaning Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_reference",
+                    "type": "short_text",
+                    "label": "Payment Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "worker_acknowledgement",
+                    "type": "short_text",
+                    "label": "Worker Acknowledgement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "keycard_issued",
+                    "type": "number",
+                    "label": "Keycard Issued",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_ref_url",
+                    "type": "url",
+                    "label": "Booking Ref URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stays",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stays by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stays",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stays",
+                                "titleField": "stay_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "arrivals",
+            "title": "Arrivals",
+            "icon": "BedDouble",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"arrivals\" in FL-118 · Remote Work Camp Rooms & Crew Swings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Arrivals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-118-remote-work-camp-rooms-app",
+                    "table": "arrivals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "manifest_code": "manifest_code",
+                        "worker_id": "worker_id",
+                        "stay_id": "stay_id",
+                        "swing_id": "swing_id",
+                        "travel_service": "travel_service",
+                        "travel_mode": "travel_mode",
+                        "arrival_date": "arrival_date",
+                        "eta_time": "eta_time",
+                        "departure_service": "departure_service",
+                        "departure_date": "departure_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "owner_user_id": "owner_user_id",
+                        "seat_baggage_note": "seat_baggage_note",
+                        "flight_manifest_url": "flight_manifest_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-118 · Remote Work Camp Rooms & Crew Swings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Arrivals",
+                    "description": "Read-only reporting view bound to SQLite table \"arrivals\" in FL-118 · Remote Work Camp Rooms & Crew Swings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_code",
+                    "type": "short_text",
+                    "label": "Manifest Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "worker_id",
+                    "type": "linked_record",
+                    "label": "Worker",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:workers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stay_id",
+                    "type": "linked_record",
+                    "label": "Stay",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:stays",
+                        "displayFieldIds": [
+                            "stay_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "swing_id",
+                    "type": "linked_record",
+                    "label": "Swing",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:swings",
+                        "displayFieldIds": [
+                            "swing_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "travel_service",
+                    "type": "short_text",
+                    "label": "Travel Service",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "travel_mode",
+                    "type": "short_text",
+                    "label": "Travel Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_date",
+                    "type": "date",
+                    "label": "Arrival Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "eta_time",
+                    "type": "time",
+                    "label": "Eta Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_service",
+                    "type": "short_text",
+                    "label": "Departure Service",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_date",
+                    "type": "date",
+                    "label": "Departure Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_baggage_note",
+                    "type": "short_text",
+                    "label": "Seat Baggage Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flight_manifest_url",
+                    "type": "url",
+                    "label": "Flight Manifest URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Arrivals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:arrivals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Arrivals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:arrivals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Arrivals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:arrivals",
+                                "titleField": "manifest_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cleaning",
+            "title": "Cleaning",
+            "icon": "BedDouble",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cleaning\" in FL-118 · Remote Work Camp Rooms & Crew Swings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cleaning",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-118-remote-work-camp-rooms-app",
+                    "table": "cleaning",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "task_code": "task_code",
+                        "room_id": "room_id",
+                        "departing_stay_id": "departing_stay_id",
+                        "incoming_stay_id": "incoming_stay_id",
+                        "scheduled_date": "scheduled_date",
+                        "due_by_time": "due_by_time",
+                        "task_type": "task_type",
+                        "priority": "priority",
+                        "assigned_cleaner": "assigned_cleaner",
+                        "status": "status",
+                        "completed_at": "completed_at",
+                        "cleaning_cost_cents": "cleaning_cost_cents",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "inspection_checklist_note": "inspection_checklist_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-118 · Remote Work Camp Rooms & Crew Swings application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cleaning",
+                    "description": "Read-only reporting view bound to SQLite table \"cleaning\" in FL-118 · Remote Work Camp Rooms & Crew Swings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "task_code",
+                    "type": "short_text",
+                    "label": "Task Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "room_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "departing_stay_id",
+                    "type": "short_text",
+                    "label": "Departing Stay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_stay_id",
+                    "type": "short_text",
+                    "label": "Incoming Stay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_by_time",
+                    "type": "time",
+                    "label": "Due By Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "task_type",
+                    "type": "short_text",
+                    "label": "Task Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_cleaner",
+                    "type": "short_text",
+                    "label": "Assigned Cleaner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleaning_cost_cents",
+                    "type": "number",
+                    "label": "Cleaning Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_checklist_note",
+                    "type": "long_text",
+                    "label": "Inspection Checklist Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cleaning",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cleaning",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cleaning by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cleaning",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cleaning",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cleaning",
+                                "titleField": "task_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-118-remote-work-camp-rooms-app",
+            "name": "FL-118 · Remote Work Camp Rooms & Crew Swings",
+            "description": "FIFO work camp room allocation grid, crew swing patterns, charter travel arrival manifests showing rooms awaiting release, changeover cleaning scheduling, and extended-stay overlap flagging before reassignment.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-118-remote-work-camp-rooms-forms",
+            "name": "FL-118 · Remote Work Camp Rooms & Crew Swings Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-118 · Remote Work Camp Rooms & Crew Swings's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-118-remote-work-camp-rooms-app",
+                "linkedSoftnAppId": "@packApp:fl-118-remote-work-camp-rooms-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "workers",
+                    "displayName": "Workers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "swings",
+                    "displayName": "Swings",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stays",
+                    "displayName": "Stays",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "arrivals",
+                    "displayName": "Arrivals",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cleaning",
+                    "displayName": "Cleaning",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_workers",
+                    "kind": "chart",
+                    "name": "Total Workers",
+                    "spec": {
+                        "formId": "@pack:workers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_workers",
+                    "kind": "chart",
+                    "name": "Workers by Status",
+                    "spec": {
+                        "formId": "@pack:workers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_swings",
+                    "kind": "chart",
+                    "name": "Total Swings",
+                    "spec": {
+                        "formId": "@pack:swings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_swings",
+                    "kind": "chart",
+                    "name": "Swings by Status",
+                    "spec": {
+                        "formId": "@pack:swings",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_stays",
+                    "kind": "chart",
+                    "name": "Total Stays",
+                    "spec": {
+                        "formId": "@pack:stays",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Workers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:workers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Workers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:workers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Swings",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:swings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Swings by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:swings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Stays",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "workers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "workers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "swings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "swings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "arrivals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "arrivals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cleaning",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cleaning",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "workers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "workers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "swings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "swings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "arrivals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "arrivals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cleaning",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cleaning",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

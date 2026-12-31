@@ -1,0 +1,58 @@
+{
+    "id": "fl-346-haul-cycle-time-queue-analysis",
+    "slug": "fl-346-haul-cycle-time-queue-analysis",
+    "catalogueId": "FL-346",
+    "name": "Haul Cycle Time & Queue Analysis",
+    "shortName": "Haul Cycle Time & Queue Analysis",
+    "description": "Import completed haul truck travel, loading, and queue timestamps, break down cycle phases by route, flag missing or out-of-order events, compare exact median queue durations by shift and loading point, and sign off immutable shift analysis packs.",
+    "icon": "Truck",
+    "category": "Mining and resources",
+    "tags": [
+        "fl-346"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-346-haul-cycle-time-queue-analysis.softn",
+    "softnArchiveSha256": "687aa8f3e1ebd02aedc31b7ed01f40416690e8fcd2c70a7b29cac84aafa07695",
+    "softnPackAppId": "fl-346-haul-cycle-time-queue-analysis-app",
+    "formsPackAppId": "fl-346-haul-cycle-time-queue-analysis-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "trucks": 3,
+            "loaders": 2,
+            "routes": 2,
+            "shift_reviews": 2,
+            "cycles": 6,
+            "timestamps": 35,
+            "exceptions": 3
+        }
+    },
+    "tables": [
+        "trucks",
+        "loaders",
+        "routes",
+        "shift_reviews",
+        "cycles",
+        "timestamps",
+        "exceptions"
+    ],
+    "writableTables": [
+        "trucks"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,2017 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-370-training-placement-hours-host-capacity",
+        "name": "Training Placement Hours & Host Capacity (SoftN + Forms)",
+        "description": "Show available host days, assign students to agreed supervision slots and reconcile attended hours across multiple hosts against a training plan with simultaneous-shift protection and coordinator completion review.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-370"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "host-organisations",
+            "title": "Host Organisations",
+            "icon": "GraduationCap",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"host_organisations\" in Training Placement Hours & Host Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Host Organisations",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-370-training-placement-hours-host-capacity-app",
+                    "table": "host_organisations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "host_code": "host_code",
+                        "host_name": "host_name",
+                        "industry_sector": "industry_sector",
+                        "suburb_state": "suburb_state",
+                        "site_address": "site_address",
+                        "website_url": "website_url",
+                        "contact_email": "contact_email",
+                        "default_daily_capacity": "default_daily_capacity",
+                        "stipend_rate_cents_per_hour": "stipend_rate_cents_per_hour",
+                        "workplace_agreement_ref": "workplace_agreement_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Host Organisations",
+                    "description": "Synced live to SQLite table \"host_organisations\" in Training Placement Hours & Host Capacity. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "host_code",
+                    "type": "short_text",
+                    "label": "Host Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "host_name",
+                    "type": "short_text",
+                    "label": "Host Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "industry_sector",
+                    "type": "short_text",
+                    "label": "Industry Sector",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_state",
+                    "type": "short_text",
+                    "label": "Suburb State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_daily_capacity",
+                    "type": "number",
+                    "label": "Default Daily Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stipend_rate_cents_per_hour",
+                    "type": "number",
+                    "label": "Stipend Rate (Cents) Per Hour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workplace_agreement_ref",
+                    "type": "short_text",
+                    "label": "Workplace Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Host Organisations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:host-organisations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Host Organisations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:host-organisations",
+                                "titleField": "host_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "host-supervisors",
+            "title": "Host Supervisors",
+            "icon": "GraduationCap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"host_supervisors\" in Training Placement Hours & Host Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Host Supervisors",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-370-training-placement-hours-host-capacity-app",
+                    "table": "host_supervisors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "supervisor_code": "supervisor_code",
+                        "host_id": "host_id",
+                        "full_name": "full_name",
+                        "qualification_level": "qualification_level",
+                        "email": "email",
+                        "phone": "phone",
+                        "max_concurrent_students": "max_concurrent_students",
+                        "supervisor_user_id": "supervisor_user_id",
+                        "status": "status",
+                        "notes": "notes",
+                        "wwcc_clearance_ref": "wwcc_clearance_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Training Placement Hours & Host Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Host Supervisors",
+                    "description": "Read-only reporting view bound to SQLite table \"host_supervisors\" in Training Placement Hours & Host Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_code",
+                    "type": "short_text",
+                    "label": "Supervisor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "host_id",
+                    "type": "number",
+                    "label": "Host",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qualification_level",
+                    "type": "short_text",
+                    "label": "Qualification Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_concurrent_students",
+                    "type": "number",
+                    "label": "Max Concurrent Students",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_user_id",
+                    "type": "short_text",
+                    "label": "Supervisor User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wwcc_clearance_ref",
+                    "type": "short_text",
+                    "label": "Wwcc Clearance Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Host Supervisors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:host-supervisors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Host Supervisors by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:host-supervisors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Host Supervisors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:host-supervisors",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "host-capacity-slots",
+            "title": "Host Capacity Slots",
+            "icon": "GraduationCap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"host_capacity_slots\" in Training Placement Hours & Host Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Host Capacity Slots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-370-training-placement-hours-host-capacity-app",
+                    "table": "host_capacity_slots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "slot_code": "slot_code",
+                        "host_id": "host_id",
+                        "supervisor_id": "supervisor_id",
+                        "slot_date": "slot_date",
+                        "shift_start_time": "shift_start_time",
+                        "shift_end_time": "shift_end_time",
+                        "max_students": "max_students",
+                        "assigned_students_count": "assigned_students_count",
+                        "status": "status",
+                        "notes": "notes",
+                        "roster_ref": "roster_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Training Placement Hours & Host Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Host Capacity Slots",
+                    "description": "Read-only reporting view bound to SQLite table \"host_capacity_slots\" in Training Placement Hours & Host Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_code",
+                    "type": "short_text",
+                    "label": "Slot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "host_id",
+                    "type": "number",
+                    "label": "Host",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_id",
+                    "type": "linked_record",
+                    "label": "Supervisor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:host-supervisors",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_date",
+                    "type": "date",
+                    "label": "Slot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_start_time",
+                    "type": "time",
+                    "label": "Shift Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_end_time",
+                    "type": "time",
+                    "label": "Shift End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_students",
+                    "type": "number",
+                    "label": "Max Students",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_students_count",
+                    "type": "number",
+                    "label": "Assigned Students Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roster_ref",
+                    "type": "short_text",
+                    "label": "Roster Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Host Capacity Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:host-capacity-slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Host Capacity Slots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:host-capacity-slots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Host Capacity Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:host-capacity-slots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "training-plans",
+            "title": "Training Plans",
+            "icon": "GraduationCap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"training_plans\" in Training Placement Hours & Host Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Training Plans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-370-training-placement-hours-host-capacity-app",
+                    "table": "training_plans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plan_code": "plan_code",
+                        "learner_code": "learner_code",
+                        "learner_name": "learner_name",
+                        "cohort_code": "cohort_code",
+                        "qualification_title": "qualification_title",
+                        "required_minutes": "required_minutes",
+                        "approved_minutes": "approved_minutes",
+                        "pending_minutes": "pending_minutes",
+                        "remaining_minutes": "remaining_minutes",
+                        "start_date": "start_date",
+                        "target_completion_date": "target_completion_date",
+                        "learner_user_id": "learner_user_id",
+                        "status": "status",
+                        "notes": "notes",
+                        "rto_enrolment_ref": "rto_enrolment_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Training Placement Hours & Host Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Training Plans",
+                    "description": "Read-only reporting view bound to SQLite table \"training_plans\" in Training Placement Hours & Host Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_code",
+                    "type": "short_text",
+                    "label": "Plan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_code",
+                    "type": "short_text",
+                    "label": "Learner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_name",
+                    "type": "short_text",
+                    "label": "Learner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cohort_code",
+                    "type": "short_text",
+                    "label": "Cohort Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qualification_title",
+                    "type": "short_text",
+                    "label": "Qualification Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "required_minutes",
+                    "type": "number",
+                    "label": "Required Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_minutes",
+                    "type": "number",
+                    "label": "Approved Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_minutes",
+                    "type": "number",
+                    "label": "Pending Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_minutes",
+                    "type": "number",
+                    "label": "Remaining Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_completion_date",
+                    "type": "date",
+                    "label": "Target Completion Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_user_id",
+                    "type": "short_text",
+                    "label": "Learner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rto_enrolment_ref",
+                    "type": "short_text",
+                    "label": "Rto Enrolment Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Training Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:training-plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Training Plans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:training-plans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Training Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:training-plans",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "student-placements",
+            "title": "Student Placements",
+            "icon": "GraduationCap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"student_placements\" in Training Placement Hours & Host Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Student Placements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-370-training-placement-hours-host-capacity-app",
+                    "table": "student_placements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "placement_code": "placement_code",
+                        "plan_id": "plan_id",
+                        "host_id": "host_id",
+                        "supervisor_id": "supervisor_id",
+                        "slot_id": "slot_id",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "planned_minutes": "planned_minutes",
+                        "agreed_stipend_cents": "agreed_stipend_cents",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "placement_agreement_ref": "placement_agreement_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Training Placement Hours & Host Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Student Placements",
+                    "description": "Read-only reporting view bound to SQLite table \"student_placements\" in Training Placement Hours & Host Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_code",
+                    "type": "short_text",
+                    "label": "Placement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:training-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "host_id",
+                    "type": "number",
+                    "label": "Host",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_id",
+                    "type": "linked_record",
+                    "label": "Supervisor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:host-supervisors",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_id",
+                    "type": "linked_record",
+                    "label": "Slot",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:host-capacity-slots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_minutes",
+                    "type": "number",
+                    "label": "Planned Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_stipend_cents",
+                    "type": "number",
+                    "label": "Agreed Stipend (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_agreement_ref",
+                    "type": "short_text",
+                    "label": "Placement Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Student Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:student-placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Student Placements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:student-placements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Student Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:student-placements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "attendance-logs",
+            "title": "Attendance Logs",
+            "icon": "GraduationCap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"attendance_logs\" in Training Placement Hours & Host Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Attendance Logs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-370-training-placement-hours-host-capacity-app",
+                    "table": "attendance_logs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "log_code": "log_code",
+                        "plan_id": "plan_id",
+                        "placement_id": "placement_id",
+                        "host_id": "host_id",
+                        "supervisor_id": "supervisor_id",
+                        "shift_date": "shift_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "break_minutes": "break_minutes",
+                        "worked_minutes": "worked_minutes",
+                        "stipend_cents": "stipend_cents",
+                        "verification_status": "verification_status",
+                        "verified_by_name": "verified_by_name",
+                        "verified_by_user_id": "verified_by_user_id",
+                        "verified_at": "verified_at",
+                        "rejection_reason": "rejection_reason",
+                        "notes": "notes",
+                        "timesheet_ref": "timesheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Training Placement Hours & Host Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Attendance Logs",
+                    "description": "Read-only reporting view bound to SQLite table \"attendance_logs\" in Training Placement Hours & Host Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "log_code",
+                    "type": "short_text",
+                    "label": "Log Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:training-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:student-placements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "host_id",
+                    "type": "number",
+                    "label": "Host",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_id",
+                    "type": "linked_record",
+                    "label": "Supervisor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:host-supervisors",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "break_minutes",
+                    "type": "number",
+                    "label": "Break Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "worked_minutes",
+                    "type": "number",
+                    "label": "Worked Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stipend_cents",
+                    "type": "number",
+                    "label": "Stipend (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_status",
+                    "type": "short_text",
+                    "label": "Verification Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by_name",
+                    "type": "short_text",
+                    "label": "Verified By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by_user_id",
+                    "type": "short_text",
+                    "label": "Verified By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_at",
+                    "type": "short_text",
+                    "label": "Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_reason",
+                    "type": "long_text",
+                    "label": "Rejection Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timesheet_ref",
+                    "type": "short_text",
+                    "label": "Timesheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Attendance Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:attendance-logs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Attendance Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:attendance-logs",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "log_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "completion-reviews",
+            "title": "Completion Reviews",
+            "icon": "GraduationCap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"completion_reviews\" in Training Placement Hours & Host Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Completion Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-370-training-placement-hours-host-capacity-app",
+                    "table": "completion_reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "review_code": "review_code",
+                        "plan_id": "plan_id",
+                        "decision": "decision",
+                        "coordinator_name": "coordinator_name",
+                        "coordinator_user_id": "coordinator_user_id",
+                        "decision_date": "decision_date",
+                        "required_minutes": "required_minutes",
+                        "verified_minutes": "verified_minutes",
+                        "remaining_minutes": "remaining_minutes",
+                        "hosts_count": "hosts_count",
+                        "total_stipend_cents": "total_stipend_cents",
+                        "currency": "currency",
+                        "snapshot_json": "snapshot_json",
+                        "checksum_sha256": "checksum_sha256",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "certificate_ref": "certificate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Training Placement Hours & Host Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Completion Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"completion_reviews\" in Training Placement Hours & Host Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_code",
+                    "type": "short_text",
+                    "label": "Review Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:training-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coordinator_name",
+                    "type": "short_text",
+                    "label": "Coordinator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coordinator_user_id",
+                    "type": "short_text",
+                    "label": "Coordinator User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_minutes",
+                    "type": "number",
+                    "label": "Required Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_minutes",
+                    "type": "number",
+                    "label": "Verified Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_minutes",
+                    "type": "number",
+                    "label": "Remaining Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hosts_count",
+                    "type": "number",
+                    "label": "Hosts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_stipend_cents",
+                    "type": "number",
+                    "label": "Total Stipend (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "certificate_ref",
+                    "type": "short_text",
+                    "label": "Certificate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Completion Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:completion-reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Completion Reviews by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:completion-reviews",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Completion Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:completion-reviews",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "review_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-370-training-placement-hours-host-capacity-app",
+            "name": "Training Placement Hours & Host Capacity",
+            "description": "Show available host days, assign students to agreed supervision slots and reconcile attended hours across multiple hosts against a training plan with simultaneous-shift protection and coordinator completion review.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-370-training-placement-hours-host-capacity-forms",
+            "name": "Training Placement Hours & Host Capacity Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Training Placement Hours & Host Capacity's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-370-training-placement-hours-host-capacity-app",
+                "linkedSoftnAppId": "@packApp:fl-370-training-placement-hours-host-capacity-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "host-organisations",
+                    "displayName": "Host Organisations",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "host-supervisors",
+                    "displayName": "Host Supervisors",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "host-capacity-slots",
+                    "displayName": "Host Capacity Slots",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "training-plans",
+                    "displayName": "Training Plans",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "student-placements",
+                    "displayName": "Student Placements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "attendance-logs",
+                    "displayName": "Attendance Logs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "completion-reviews",
+                    "displayName": "Completion Reviews",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_host_organisations",
+                    "kind": "chart",
+                    "name": "Total Host Organisations",
+                    "spec": {
+                        "formId": "@pack:host-organisations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_host_supervisors",
+                    "kind": "chart",
+                    "name": "Total Host Supervisors",
+                    "spec": {
+                        "formId": "@pack:host-supervisors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_host_supervisors",
+                    "kind": "chart",
+                    "name": "Host Supervisors by Status",
+                    "spec": {
+                        "formId": "@pack:host-supervisors",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_host_capacity_slots",
+                    "kind": "chart",
+                    "name": "Total Host Capacity Slots",
+                    "spec": {
+                        "formId": "@pack:host-capacity-slots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_training_plans",
+                    "kind": "chart",
+                    "name": "Total Training Plans",
+                    "spec": {
+                        "formId": "@pack:training-plans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Host Organisations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:host-organisations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Host Supervisors",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:host-supervisors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Host Supervisors by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:host-supervisors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Host Capacity Slots",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:host-capacity-slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Training Plans",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:training-plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "host-organisations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "host-organisations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "host-organisations",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "host-organisations",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "host-supervisors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "host-supervisors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "host-capacity-slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "host-capacity-slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "training-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "training-plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "student-placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "student-placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "attendance-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "attendance-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "completion-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "completion-reviews",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "host-organisations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "host-organisations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "host-supervisors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "host-supervisors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "host-capacity-slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "host-capacity-slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "training-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "training-plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "student-placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "student-placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "attendance-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "attendance-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "completion-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "completion-reviews",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

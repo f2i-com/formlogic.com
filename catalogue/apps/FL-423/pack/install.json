@@ -1,0 +1,2106 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-423-cross-dock-inbound-to-outbound-matching",
+        "name": "Cross-Dock Inbound to Outbound Matching (SoftN + Forms)",
+        "description": "Match expected inbound cartons to outbound order lines, stage confirmed arrivals by departure, and flag missed connections for fallback storage without double-counting late arrivals.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-423"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "staging-lanes",
+            "title": "Staging Lanes",
+            "icon": "ArrowLeftRight",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"staging_lanes\" in Cross-Dock Inbound to Outbound Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Staging Lanes",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-423-cross-dock-inbound-to-outbound-matching-app",
+                    "table": "staging_lanes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lane_code": "lane_code",
+                        "lane_name": "lane_name",
+                        "zone_code": "zone_code",
+                        "temperature_band": "temperature_band",
+                        "max_cartons": "max_cartons",
+                        "supervisor_email": "supervisor_email",
+                        "sop_url": "sop_url",
+                        "public_notes": "public_notes",
+                        "floor_barcode_ref": "floor_barcode_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Staging Lanes",
+                    "description": "Synced live to SQLite table \"staging_lanes\" in Cross-Dock Inbound to Outbound Matching. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_code",
+                    "type": "short_text",
+                    "label": "Lane Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_name",
+                    "type": "short_text",
+                    "label": "Lane Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_code",
+                    "type": "short_text",
+                    "label": "Zone Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temperature_band",
+                    "type": "short_text",
+                    "label": "Temperature Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_cartons",
+                    "type": "number",
+                    "label": "Max Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_email",
+                    "type": "email",
+                    "label": "Supervisor Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sop_url",
+                    "type": "url",
+                    "label": "Sop URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_barcode_ref",
+                    "type": "short_text",
+                    "label": "Floor Barcode Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Staging Lanes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:staging-lanes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Staging Lanes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:staging-lanes",
+                                "titleField": "lane_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inbound-manifests",
+            "title": "Inbound Manifests",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inbound_manifests\" in Cross-Dock Inbound to Outbound Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inbound Manifests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-423-cross-dock-inbound-to-outbound-matching-app",
+                    "table": "inbound_manifests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "inbound_code": "inbound_code",
+                        "supplier_name": "supplier_name",
+                        "carrier_name": "carrier_name",
+                        "sku_code": "sku_code",
+                        "sku_name": "sku_name",
+                        "expected_cartons": "expected_cartons",
+                        "matched_cartons": "matched_cartons",
+                        "arrived_on_time_cartons": "arrived_on_time_cartons",
+                        "arrived_late_cartons": "arrived_late_cartons",
+                        "unmatched_cartons": "unmatched_cartons",
+                        "arrival_date": "arrival_date",
+                        "expected_cutoff_time": "expected_cutoff_time",
+                        "actual_arrival_time": "actual_arrival_time",
+                        "unit_freight_cost_cents": "unit_freight_cost_cents",
+                        "public_notes": "public_notes",
+                        "private_carrier_notes": "private_carrier_notes",
+                        "pre_archive_status": "pre_archive_status",
+                        "status": "status",
+                        "was_arrived": "was_arrived",
+                        "was_paused": "was_paused",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "connote_ref": "connote_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Dock Inbound to Outbound Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inbound Manifests",
+                    "description": "Read-only reporting view bound to SQLite table \"inbound_manifests\" in Cross-Dock Inbound to Outbound Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inbound_code",
+                    "type": "short_text",
+                    "label": "Inbound Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_name",
+                    "type": "short_text",
+                    "label": "Carrier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_name",
+                    "type": "short_text",
+                    "label": "SKU Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_cartons",
+                    "type": "number",
+                    "label": "Expected Cartons",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_cartons",
+                    "type": "number",
+                    "label": "Matched Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_on_time_cartons",
+                    "type": "number",
+                    "label": "Arrived On Time Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_late_cartons",
+                    "type": "number",
+                    "label": "Arrived Late Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unmatched_cartons",
+                    "type": "number",
+                    "label": "Unmatched Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_date",
+                    "type": "date",
+                    "label": "Arrival Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_cutoff_time",
+                    "type": "time",
+                    "label": "Expected Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_arrival_time",
+                    "type": "time",
+                    "label": "Actual Arrival Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_freight_cost_cents",
+                    "type": "number",
+                    "label": "Unit Freight Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_carrier_notes",
+                    "type": "long_text",
+                    "label": "Private Carrier Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_arrived",
+                    "type": "number",
+                    "label": "Was Arrived",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "connote_ref",
+                    "type": "short_text",
+                    "label": "Connote Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inbound Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inbound-manifests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Inbound Manifests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inbound-manifests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inbound Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inbound-manifests",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "outbound-loads",
+            "title": "Outbound Loads",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"outbound_loads\" in Cross-Dock Inbound to Outbound Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Outbound Loads",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-423-cross-dock-inbound-to-outbound-matching-app",
+                    "table": "outbound_loads",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "outbound_code": "outbound_code",
+                        "load_name": "load_name",
+                        "destination_hub": "destination_hub",
+                        "carrier_name": "carrier_name",
+                        "carrier_viewer_user_id": "carrier_viewer_user_id",
+                        "departure_date": "departure_date",
+                        "departure_cutoff_time": "departure_cutoff_time",
+                        "staging_lane_id": "staging_lane_id",
+                        "total_required_cartons": "total_required_cartons",
+                        "ready_direct_cartons": "ready_direct_cartons",
+                        "ready_stock_cartons": "ready_stock_cartons",
+                        "total_ready_cartons": "total_ready_cartons",
+                        "unresolved_cartons": "unresolved_cartons",
+                        "late_missed_cartons": "late_missed_cartons",
+                        "fallback_routed_cartons": "fallback_routed_cartons",
+                        "freight_value_cents": "freight_value_cents",
+                        "currency_code": "currency_code",
+                        "public_notes": "public_notes",
+                        "private_dispatch_notes": "private_dispatch_notes",
+                        "sealed_manifest_json": "sealed_manifest_json",
+                        "sealed_manifest_sha256": "sealed_manifest_sha256",
+                        "sealed_by": "sealed_by",
+                        "sealed_at": "sealed_at",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_sealed": "was_sealed",
+                        "was_dispatched": "was_dispatched",
+                        "was_paused": "was_paused",
+                        "was_cancelled": "was_cancelled",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "dispatch_seal_ref": "dispatch_seal_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Dock Inbound to Outbound Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Outbound Loads",
+                    "description": "Read-only reporting view bound to SQLite table \"outbound_loads\" in Cross-Dock Inbound to Outbound Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outbound_code",
+                    "type": "short_text",
+                    "label": "Outbound Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "load_name",
+                    "type": "short_text",
+                    "label": "Load Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_hub",
+                    "type": "short_text",
+                    "label": "Destination Hub",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_name",
+                    "type": "short_text",
+                    "label": "Carrier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_viewer_user_id",
+                    "type": "short_text",
+                    "label": "Carrier Viewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_date",
+                    "type": "date",
+                    "label": "Departure Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_cutoff_time",
+                    "type": "time",
+                    "label": "Departure Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staging_lane_id",
+                    "type": "linked_record",
+                    "label": "Staging Lane",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:staging-lanes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "total_required_cartons",
+                    "type": "number",
+                    "label": "Total Required Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ready_direct_cartons",
+                    "type": "number",
+                    "label": "Ready Direct Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ready_stock_cartons",
+                    "type": "number",
+                    "label": "Ready Stock Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_ready_cartons",
+                    "type": "number",
+                    "label": "Total Ready Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unresolved_cartons",
+                    "type": "number",
+                    "label": "Unresolved Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_missed_cartons",
+                    "type": "number",
+                    "label": "Late Missed Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fallback_routed_cartons",
+                    "type": "number",
+                    "label": "Fallback Routed Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "freight_value_cents",
+                    "type": "number",
+                    "label": "Freight Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_dispatch_notes",
+                    "type": "long_text",
+                    "label": "Private Dispatch Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_manifest_json",
+                    "type": "long_text",
+                    "label": "Sealed Manifest Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_manifest_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Manifest Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_dispatched",
+                    "type": "number",
+                    "label": "Was Dispatched",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_seal_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Seal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Outbound Loads",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outbound-loads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Outbound Loads by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outbound-loads",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Outbound Loads",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:outbound-loads",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "outbound-order-lines",
+            "title": "Outbound Order Lines",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"outbound_order_lines\" in Cross-Dock Inbound to Outbound Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Outbound Order Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-423-cross-dock-inbound-to-outbound-matching-app",
+                    "table": "outbound_order_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "line_code": "line_code",
+                        "outbound_load_id": "outbound_load_id",
+                        "order_ref": "order_ref",
+                        "sku_code": "sku_code",
+                        "sku_name": "sku_name",
+                        "required_cartons": "required_cartons",
+                        "planned_direct_cartons": "planned_direct_cartons",
+                        "planned_stock_cartons": "planned_stock_cartons",
+                        "staged_direct_cartons": "staged_direct_cartons",
+                        "staged_stock_cartons": "staged_stock_cartons",
+                        "late_missed_cartons": "late_missed_cartons",
+                        "unresolved_cartons": "unresolved_cartons",
+                        "pre_archive_status": "pre_archive_status",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "customer_po_ref": "customer_po_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Dock Inbound to Outbound Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Outbound Order Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"outbound_order_lines\" in Cross-Dock Inbound to Outbound Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outbound_load_id",
+                    "type": "linked_record",
+                    "label": "Outbound Load",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:outbound-loads",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_ref",
+                    "type": "short_text",
+                    "label": "Order Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_name",
+                    "type": "short_text",
+                    "label": "SKU Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "required_cartons",
+                    "type": "number",
+                    "label": "Required Cartons",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_direct_cartons",
+                    "type": "number",
+                    "label": "Planned Direct Cartons",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_stock_cartons",
+                    "type": "number",
+                    "label": "Planned Stock Cartons",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "staged_direct_cartons",
+                    "type": "number",
+                    "label": "Staged Direct Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staged_stock_cartons",
+                    "type": "number",
+                    "label": "Staged Stock Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_missed_cartons",
+                    "type": "number",
+                    "label": "Late Missed Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unresolved_cartons",
+                    "type": "number",
+                    "label": "Unresolved Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_po_ref",
+                    "type": "short_text",
+                    "label": "Customer PO Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Outbound Order Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outbound-order-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Outbound Order Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outbound-order-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Outbound Order Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:outbound-order-lines",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cross-dock-matches",
+            "title": "Cross Dock Matches",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cross_dock_matches\" in Cross-Dock Inbound to Outbound Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cross Dock Matches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-423-cross-dock-inbound-to-outbound-matching-app",
+                    "table": "cross_dock_matches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "match_code": "match_code",
+                        "inbound_manifest_id": "inbound_manifest_id",
+                        "outbound_load_id": "outbound_load_id",
+                        "outbound_order_line_id": "outbound_order_line_id",
+                        "staging_lane_id": "staging_lane_id",
+                        "matched_cartons": "matched_cartons",
+                        "staged_on_time_cartons": "staged_on_time_cartons",
+                        "late_missed_cartons": "late_missed_cartons",
+                        "match_date": "match_date",
+                        "staged_at": "staged_at",
+                        "public_notes": "public_notes",
+                        "private_floor_notes": "private_floor_notes",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_staged": "was_staged",
+                        "was_missed": "was_missed",
+                        "was_cancelled": "was_cancelled",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "scan_wave_ref": "scan_wave_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Dock Inbound to Outbound Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cross Dock Matches",
+                    "description": "Read-only reporting view bound to SQLite table \"cross_dock_matches\" in Cross-Dock Inbound to Outbound Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "match_code",
+                    "type": "short_text",
+                    "label": "Match Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inbound_manifest_id",
+                    "type": "linked_record",
+                    "label": "Inbound Manifest",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:inbound-manifests",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outbound_load_id",
+                    "type": "linked_record",
+                    "label": "Outbound Load",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:outbound-loads",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outbound_order_line_id",
+                    "type": "linked_record",
+                    "label": "Outbound Order Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:outbound-order-lines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "staging_lane_id",
+                    "type": "linked_record",
+                    "label": "Staging Lane",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:staging-lanes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "matched_cartons",
+                    "type": "number",
+                    "label": "Matched Cartons",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "staged_on_time_cartons",
+                    "type": "number",
+                    "label": "Staged On Time Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_missed_cartons",
+                    "type": "number",
+                    "label": "Late Missed Cartons",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "match_date",
+                    "type": "date",
+                    "label": "Match Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "staged_at",
+                    "type": "short_text",
+                    "label": "Staged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_floor_notes",
+                    "type": "long_text",
+                    "label": "Private Floor Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_staged",
+                    "type": "number",
+                    "label": "Was Staged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_missed",
+                    "type": "number",
+                    "label": "Was Missed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scan_wave_ref",
+                    "type": "short_text",
+                    "label": "Scan Wave Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cross Dock Matches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cross-dock-matches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cross Dock Matches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cross-dock-matches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cross Dock Matches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cross-dock-matches",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "missed-connection-exceptions",
+            "title": "Missed Connection Exceptions",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"missed_connection_exceptions\" in Cross-Dock Inbound to Outbound Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Missed Connection Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-423-cross-dock-inbound-to-outbound-matching-app",
+                    "table": "missed_connection_exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exception_code": "exception_code",
+                        "cross_dock_match_id": "cross_dock_match_id",
+                        "inbound_manifest_id": "inbound_manifest_id",
+                        "outbound_load_id": "outbound_load_id",
+                        "outbound_order_line_id": "outbound_order_line_id",
+                        "late_cartons": "late_cartons",
+                        "fallback_action": "fallback_action",
+                        "fallback_storage_zone": "fallback_storage_zone",
+                        "flagged_date": "flagged_date",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "resolution_note": "resolution_note",
+                        "private_claim_notes": "private_claim_notes",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_resolved": "was_resolved",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "fallback_ticket_ref": "fallback_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Dock Inbound to Outbound Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Missed Connection Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"missed_connection_exceptions\" in Cross-Dock Inbound to Outbound Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cross_dock_match_id",
+                    "type": "linked_record",
+                    "label": "Cross Dock Match",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cross-dock-matches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "inbound_manifest_id",
+                    "type": "linked_record",
+                    "label": "Inbound Manifest",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:inbound-manifests",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outbound_load_id",
+                    "type": "linked_record",
+                    "label": "Outbound Load",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:outbound-loads",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outbound_order_line_id",
+                    "type": "linked_record",
+                    "label": "Outbound Order Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:outbound-order-lines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "late_cartons",
+                    "type": "number",
+                    "label": "Late Cartons",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fallback_action",
+                    "type": "short_text",
+                    "label": "Fallback Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fallback_storage_zone",
+                    "type": "short_text",
+                    "label": "Fallback Storage Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_date",
+                    "type": "date",
+                    "label": "Flagged Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_claim_notes",
+                    "type": "long_text",
+                    "label": "Private Claim Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_resolved",
+                    "type": "number",
+                    "label": "Was Resolved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fallback_ticket_ref",
+                    "type": "short_text",
+                    "label": "Fallback Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Missed Connection Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:missed-connection-exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Missed Connection Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:missed-connection-exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Missed Connection Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:missed-connection-exceptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-423-cross-dock-inbound-to-outbound-matching-app",
+            "name": "Cross-Dock Inbound to Outbound Matching",
+            "description": "Match expected inbound cartons to outbound order lines, stage confirmed arrivals by departure, and flag missed connections for fallback storage without double-counting late arrivals.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-423-cross-dock-inbound-to-outbound-matching-forms",
+            "name": "Cross-Dock Inbound to Outbound Matching Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Cross-Dock Inbound to Outbound Matching's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-423-cross-dock-inbound-to-outbound-matching-app",
+                "linkedSoftnAppId": "@packApp:fl-423-cross-dock-inbound-to-outbound-matching-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "staging-lanes",
+                    "displayName": "Staging Lanes",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inbound-manifests",
+                    "displayName": "Inbound Manifests",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "outbound-loads",
+                    "displayName": "Outbound Loads",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "outbound-order-lines",
+                    "displayName": "Outbound Order Lines",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cross-dock-matches",
+                    "displayName": "Cross Dock Matches",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "missed-connection-exceptions",
+                    "displayName": "Missed Connection Exceptions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_staging_lanes",
+                    "kind": "chart",
+                    "name": "Total Staging Lanes",
+                    "spec": {
+                        "formId": "@pack:staging-lanes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_inbound_manifests",
+                    "kind": "chart",
+                    "name": "Total Inbound Manifests",
+                    "spec": {
+                        "formId": "@pack:inbound-manifests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_inbound_manifests",
+                    "kind": "chart",
+                    "name": "Inbound Manifests by Status",
+                    "spec": {
+                        "formId": "@pack:inbound-manifests",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_outbound_loads",
+                    "kind": "chart",
+                    "name": "Total Outbound Loads",
+                    "spec": {
+                        "formId": "@pack:outbound-loads",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_outbound_order_lines",
+                    "kind": "chart",
+                    "name": "Total Outbound Order Lines",
+                    "spec": {
+                        "formId": "@pack:outbound-order-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Staging Lanes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:staging-lanes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Inbound Manifests",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:inbound-manifests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Inbound Manifests by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:inbound-manifests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Outbound Loads",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:outbound-loads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Outbound Order Lines",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:outbound-order-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "staging-lanes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "staging-lanes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "staging-lanes",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "staging-lanes",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "inbound-manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inbound-manifests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outbound-loads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outbound-loads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outbound-order-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outbound-order-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cross-dock-matches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cross-dock-matches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "missed-connection-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "missed-connection-exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "staging-lanes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "staging-lanes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inbound-manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inbound-manifests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outbound-loads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outbound-loads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outbound-order-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outbound-order-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cross-dock-matches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cross-dock-matches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "missed-connection-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "missed-connection-exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fl-026-flooring-roll-allocation",
+  "slug": "fl-026-flooring-roll-allocation",
+  "catalogueId": "FL-026",
+  "name": "Flooring Measurement & Roll Allocation",
+  "shortName": "Flooring Measurement & Roll Allocation",
+  "description": "Flooring shop room measurement, seam-direction planning, scaled 2D roll layout diagrams, strict roll-width cut validation, usable remnant shelf tracking, dye-lot consistency alerts, and printable installer cut plans.",
+  "icon": "Layers",
+  "category": "Building, design & construction",
+  "tags": [
+    "carpet fitting",
+    "flooring estimator"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-026-flooring-roll-allocation.softn",
+  "softnArchiveSha256": "50b9ca62ee79cdcc8f126fffd9de0779d6837296ceca53f74c31ace29d38a90c",
+  "softnPackAppId": "fl-026-flooring-roll-allocation-app",
+  "formsPackAppId": "fl-026-flooring-roll-allocation-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "materials",
+    "jobs",
+    "rooms",
+    "rolls",
+    "cuts",
+    "remnants",
+    "allocations",
+    "job_payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

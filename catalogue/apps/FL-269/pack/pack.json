@@ -1,0 +1,65 @@
+{
+    "id": "fl-269-inter-branch-stock-transfers",
+    "slug": "fl-269-inter-branch-stock-transfers",
+    "catalogueId": "FL-269",
+    "name": "Inter-Branch Stock Transfers",
+    "shortName": "Inter-Branch Stock Transfers",
+    "description": "Create two-sided stock transfers between retail branches and parts depots. Dispatch sealed cartons from origin, track live in-transit custody by SKU, block duplicate check-in scans, and isolate damaged stock in quarantine.",
+    "icon": "ArrowLeftRight",
+    "category": "Freight and depots",
+    "tags": [
+        "fl-269",
+        "stock-transfers",
+        "inter-branch",
+        "in-transit-custody",
+        "carton-dispatch",
+        "quarantine"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-269-inter-branch-stock-transfers.softn",
+    "softnArchiveSha256": "c71301aa853e514d7804fdccdcfa01bf715f5d5ac0866090ac8009a270ed6537",
+    "softnPackAppId": "fl-269-inter-branch-stock-transfers-app",
+    "formsPackAppId": "fl-269-inter-branch-stock-transfers-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "branches": 4,
+            "transfers": 4,
+            "cartons": 8,
+            "dispatches": 3,
+            "receipts": 5,
+            "discrepancies": 1
+        }
+    },
+    "tables": [
+        "branches",
+        "transfers",
+        "dispatches",
+        "cartons",
+        "receipts",
+        "discrepancies"
+    ],
+    "writableTables": [
+        "branches"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

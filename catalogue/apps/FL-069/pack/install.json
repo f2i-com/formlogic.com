@@ -1,0 +1,2065 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-069-visitor-centre-referrals",
+        "name": "FL-069 · Visitor Centre Local Booking Referrals (SoftN + Reports)",
+        "description": "Local tourism operator directory searchable by location, opening days, and facilities, numbered referral enquiry vouchers with operator response tracking, strict unconfirmed-to-completed booking enforcement, commission remittance reconciliation, and monthly conversion & visitor info freshness reporting. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-069",
+            "FL-069",
+            "tourist information",
+            "referral vouchers",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "facilities",
+            "title": "Facilities",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"facilities\" in FL-069 · Visitor Centre Local Booking Referrals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Facilities",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-069-visitor-centre-referrals-app",
+                    "table": "facilities",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "code": "code",
+                        "name": "name",
+                        "category": "category",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-069 · Visitor Centre Local Booking Referrals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Facilities",
+                    "description": "Read-only reporting view bound to SQLite table \"facilities\" in FL-069 · Visitor Centre Local Booking Referrals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "code",
+                    "type": "short_text",
+                    "label": "Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Facilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:facilities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Facilities by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:facilities",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Facilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:facilities",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "operators",
+            "title": "Operators",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"operators\" in FL-069 · Visitor Centre Local Booking Referrals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Operators",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-069-visitor-centre-referrals-app",
+                    "table": "operators",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "operator_code": "operator_code",
+                        "owner_user_id": "owner_user_id",
+                        "business_name": "business_name",
+                        "abn": "abn",
+                        "location_town": "location_town",
+                        "suburb_region": "suburb_region",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "website_url": "website_url",
+                        "booking_url": "booking_url",
+                        "commission_tier": "commission_tier",
+                        "commission_rate_bps": "commission_rate_bps",
+                        "commission_cap_cents": "commission_cap_cents",
+                        "internal_centre_notes": "internal_centre_notes",
+                        "internal_cost_notes": "internal_cost_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-069 · Visitor Centre Local Booking Referrals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Operators",
+                    "description": "Read-only reporting view bound to SQLite table \"operators\" in FL-069 · Visitor Centre Local Booking Referrals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_code",
+                    "type": "short_text",
+                    "label": "Operator Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_name",
+                    "type": "short_text",
+                    "label": "Business Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_town",
+                    "type": "short_text",
+                    "label": "Location Town",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_region",
+                    "type": "short_text",
+                    "label": "Suburb Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_url",
+                    "type": "url",
+                    "label": "Booking URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_tier",
+                    "type": "short_text",
+                    "label": "Commission Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_rate_bps",
+                    "type": "number",
+                    "label": "Commission Rate Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_cap_cents",
+                    "type": "number",
+                    "label": "Commission Cap (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_centre_notes",
+                    "type": "long_text",
+                    "label": "Internal Centre Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_cost_notes",
+                    "type": "long_text",
+                    "label": "Internal Cost Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Operators",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:operators",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Operators by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:operators",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Operators",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:operators",
+                                "titleField": "operator_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "listings",
+            "title": "Listings",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"listings\" in FL-069 · Visitor Centre Local Booking Referrals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Listings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-069-visitor-centre-referrals-app",
+                    "table": "listings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "listing_code": "listing_code",
+                        "operator_id": "operator_id",
+                        "owner_user_id": "owner_user_id",
+                        "title": "title",
+                        "category": "category",
+                        "location_town": "location_town",
+                        "distance_from_centre_km": "distance_from_centre_km",
+                        "opening_days_json": "opening_days_json",
+                        "opening_hours_text": "opening_hours_text",
+                        "indicative_price_cents": "indicative_price_cents",
+                        "commission_rate_bps_override": "commission_rate_bps_override",
+                        "visitor_summary": "visitor_summary",
+                        "accessibility_notes": "accessibility_notes",
+                        "info_verified_at": "info_verified_at",
+                        "needs_info_update": "needs_info_update",
+                        "internal_centre_notes": "internal_centre_notes",
+                        "status": "status",
+                        "info_flag_reason": "info_flag_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-069 · Visitor Centre Local Booking Referrals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Listings",
+                    "description": "Read-only reporting view bound to SQLite table \"listings\" in FL-069 · Visitor Centre Local Booking Referrals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_code",
+                    "type": "short_text",
+                    "label": "Listing Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_id",
+                    "type": "linked_record",
+                    "label": "Operator",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:operators",
+                        "displayFieldIds": [
+                            "operator_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_town",
+                    "type": "short_text",
+                    "label": "Location Town",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "distance_from_centre_km",
+                    "type": "number",
+                    "label": "Distance From Centre Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_days_json",
+                    "type": "long_text",
+                    "label": "Opening Days Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_hours_text",
+                    "type": "short_text",
+                    "label": "Opening Hours Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "indicative_price_cents",
+                    "type": "number",
+                    "label": "Indicative Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_rate_bps_override",
+                    "type": "number",
+                    "label": "Commission Rate Bps Override",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visitor_summary",
+                    "type": "long_text",
+                    "label": "Visitor Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accessibility_notes",
+                    "type": "long_text",
+                    "label": "Accessibility Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "info_verified_at",
+                    "type": "short_text",
+                    "label": "Info Verified At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_info_update",
+                    "type": "number",
+                    "label": "Needs Info Update",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_centre_notes",
+                    "type": "long_text",
+                    "label": "Internal Centre Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "info_flag_reason",
+                    "type": "long_text",
+                    "label": "Info Flag Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Listings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:listings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Listings by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:listings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Listings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:listings",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "listing-facilities",
+            "title": "Listing Facilities",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"listing_facilities\" in FL-069 · Visitor Centre Local Booking Referrals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Listing Facilities",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-069-visitor-centre-referrals-app",
+                    "table": "listing_facilities",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "listing_id": "listing_id",
+                        "facility_id": "facility_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-069 · Visitor Centre Local Booking Referrals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Listing Facilities",
+                    "description": "Read-only reporting view bound to SQLite table \"listing_facilities\" in FL-069 · Visitor Centre Local Booking Referrals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:listings",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "facility_id",
+                    "type": "linked_record",
+                    "label": "Facility",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:facilities",
+                        "displayFieldIds": [
+                            "name",
+                            "code"
+                        ]
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Listing Facilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:listing-facilities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Listing Facilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:listing-facilities",
+                                "titleField": "listing_id",
+                                "limit": 10,
+                                "subtitleField": "facility_id"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "vouchers",
+            "title": "Vouchers",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"vouchers\" in FL-069 · Visitor Centre Local Booking Referrals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vouchers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-069-visitor-centre-referrals-app",
+                    "table": "vouchers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "voucher_number": "voucher_number",
+                        "external_booking_system_id": "external_booking_system_id",
+                        "operator_id": "operator_id",
+                        "listing_id": "listing_id",
+                        "owner_user_id": "owner_user_id",
+                        "visitor_name": "visitor_name",
+                        "visitor_contact": "visitor_contact",
+                        "visitor_postcode": "visitor_postcode",
+                        "party_adults": "party_adults",
+                        "party_children": "party_children",
+                        "referred_date": "referred_date",
+                        "preferred_start_date": "preferred_start_date",
+                        "preferred_end_date": "preferred_end_date",
+                        "expiry_date": "expiry_date",
+                        "estimated_value_cents": "estimated_value_cents",
+                        "confirmed_value_cents": "confirmed_value_cents",
+                        "commission_rate_bps_snapshot": "commission_rate_bps_snapshot",
+                        "commission_cap_cents_snapshot": "commission_cap_cents_snapshot",
+                        "commission_due_cents": "commission_due_cents",
+                        "operator_booking_ref": "operator_booking_ref",
+                        "confirmed_at": "confirmed_at",
+                        "confirmed_by": "confirmed_by",
+                        "completed_at": "completed_at",
+                        "completed_by": "completed_by",
+                        "cancelled_at": "cancelled_at",
+                        "cancellation_reason": "cancellation_reason",
+                        "visitor_notes": "visitor_notes",
+                        "internal_centre_notes": "internal_centre_notes",
+                        "issued_by": "issued_by",
+                        "status": "status",
+                        "commission_status": "commission_status",
+                        "commission_waived_cents": "commission_waived_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-069 · Visitor Centre Local Booking Referrals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vouchers",
+                    "description": "Read-only reporting view bound to SQLite table \"vouchers\" in FL-069 · Visitor Centre Local Booking Referrals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voucher_number",
+                    "type": "short_text",
+                    "label": "Voucher Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_booking_system_id",
+                    "type": "short_text",
+                    "label": "External Booking System",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_id",
+                    "type": "linked_record",
+                    "label": "Operator",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:operators",
+                        "displayFieldIds": [
+                            "operator_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "listing_id",
+                    "type": "linked_record",
+                    "label": "Listing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:listings",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visitor_name",
+                    "type": "short_text",
+                    "label": "Visitor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visitor_contact",
+                    "type": "short_text",
+                    "label": "Visitor Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visitor_postcode",
+                    "type": "short_text",
+                    "label": "Visitor Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_adults",
+                    "type": "number",
+                    "label": "Party Adults",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_children",
+                    "type": "number",
+                    "label": "Party Children",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referred_date",
+                    "type": "date",
+                    "label": "Referred Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_start_date",
+                    "type": "date",
+                    "label": "Preferred Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_end_date",
+                    "type": "date",
+                    "label": "Preferred End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_value_cents",
+                    "type": "number",
+                    "label": "Estimated Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_value_cents",
+                    "type": "number",
+                    "label": "Confirmed Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_rate_bps_snapshot",
+                    "type": "number",
+                    "label": "Commission Rate Bps Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_cap_cents_snapshot",
+                    "type": "number",
+                    "label": "Commission Cap (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_due_cents",
+                    "type": "number",
+                    "label": "Commission Due (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_booking_ref",
+                    "type": "short_text",
+                    "label": "Operator Booking Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by",
+                    "type": "short_text",
+                    "label": "Confirmed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visitor_notes",
+                    "type": "long_text",
+                    "label": "Visitor Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_centre_notes",
+                    "type": "long_text",
+                    "label": "Internal Centre Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_status",
+                    "type": "short_text",
+                    "label": "Commission Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_waived_cents",
+                    "type": "number",
+                    "label": "Commission Waived (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vouchers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vouchers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vouchers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vouchers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vouchers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vouchers",
+                                "titleField": "voucher_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "responses",
+            "title": "Responses",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"responses\" in FL-069 · Visitor Centre Local Booking Referrals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Responses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-069-visitor-centre-referrals-app",
+                    "table": "responses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "response_code": "response_code",
+                        "voucher_id": "voucher_id",
+                        "operator_id": "operator_id",
+                        "owner_user_id": "owner_user_id",
+                        "response_type": "response_type",
+                        "operator_booking_ref": "operator_booking_ref",
+                        "confirmed_value_cents": "confirmed_value_cents",
+                        "responded_by": "responded_by",
+                        "channel": "channel",
+                        "notes": "notes",
+                        "internal_centre_notes": "internal_centre_notes",
+                        "responded_at": "responded_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-069 · Visitor Centre Local Booking Referrals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Responses",
+                    "description": "Read-only reporting view bound to SQLite table \"responses\" in FL-069 · Visitor Centre Local Booking Referrals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_code",
+                    "type": "short_text",
+                    "label": "Response Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "voucher_id",
+                    "type": "linked_record",
+                    "label": "Voucher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vouchers",
+                        "displayFieldIds": [
+                            "voucher_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "operator_id",
+                    "type": "linked_record",
+                    "label": "Operator",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:operators",
+                        "displayFieldIds": [
+                            "operator_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_type",
+                    "type": "short_text",
+                    "label": "Response Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_booking_ref",
+                    "type": "short_text",
+                    "label": "Operator Booking Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_value_cents",
+                    "type": "number",
+                    "label": "Confirmed Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responded_by",
+                    "type": "short_text",
+                    "label": "Responded By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_centre_notes",
+                    "type": "long_text",
+                    "label": "Internal Centre Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responded_at",
+                    "type": "short_text",
+                    "label": "Responded At",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Responses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:responses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Responses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:responses",
+                                "titleField": "response_code",
+                                "limit": 10,
+                                "subtitleField": "response_type"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "remittances",
+            "title": "Remittances",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"remittances\" in FL-069 · Visitor Centre Local Booking Referrals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Remittances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-069-visitor-centre-referrals-app",
+                    "table": "remittances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "remittance_ref": "remittance_ref",
+                        "voucher_id": "voucher_id",
+                        "operator_id": "operator_id",
+                        "owner_user_id": "owner_user_id",
+                        "amount_cents": "amount_cents",
+                        "currency": "currency",
+                        "payment_method": "payment_method",
+                        "external_receipt_ref": "external_receipt_ref",
+                        "paid_date": "paid_date",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "internal_centre_notes": "internal_centre_notes",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-069 · Visitor Centre Local Booking Referrals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Remittances",
+                    "description": "Read-only reporting view bound to SQLite table \"remittances\" in FL-069 · Visitor Centre Local Booking Referrals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remittance_ref",
+                    "type": "short_text",
+                    "label": "Remittance Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "voucher_id",
+                    "type": "linked_record",
+                    "label": "Voucher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vouchers",
+                        "displayFieldIds": [
+                            "voucher_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "operator_id",
+                    "type": "linked_record",
+                    "label": "Operator",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:operators",
+                        "displayFieldIds": [
+                            "operator_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_receipt_ref",
+                    "type": "short_text",
+                    "label": "External Receipt Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_centre_notes",
+                    "type": "long_text",
+                    "label": "Internal Centre Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Remittances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:remittances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Remittances by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:remittances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Remittances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:remittances",
+                                "titleField": "remittance_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-069-visitor-centre-referrals-app",
+            "name": "FL-069 · Visitor Centre Local Booking Referrals",
+            "description": "Local tourism operator directory searchable by location, opening days, and facilities, numbered referral enquiry vouchers with operator response tracking, strict unconfirmed-to-completed booking enforcement, commission remittance reconciliation, and monthly conversion & visitor info freshness reporting.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-069-visitor-centre-referrals-forms",
+            "name": "FL-069 · Visitor Centre Local Booking Referrals Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-069 · Visitor Centre Local Booking Referrals's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-069-visitor-centre-referrals-app",
+                "linkedSoftnAppId": "@packApp:fl-069-visitor-centre-referrals-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "facilities",
+                    "displayName": "Facilities",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "operators",
+                    "displayName": "Operators",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "listings",
+                    "displayName": "Listings",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "listing-facilities",
+                    "displayName": "Listing Facilities",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "vouchers",
+                    "displayName": "Vouchers",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "responses",
+                    "displayName": "Responses",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "remittances",
+                    "displayName": "Remittances",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_facilities",
+                    "kind": "chart",
+                    "name": "Total Facilities",
+                    "spec": {
+                        "formId": "@pack:facilities",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_facilities",
+                    "kind": "chart",
+                    "name": "Facilities by Category",
+                    "spec": {
+                        "formId": "@pack:facilities",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_operators",
+                    "kind": "chart",
+                    "name": "Total Operators",
+                    "spec": {
+                        "formId": "@pack:operators",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_operators",
+                    "kind": "chart",
+                    "name": "Operators by Status",
+                    "spec": {
+                        "formId": "@pack:operators",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_listings",
+                    "kind": "chart",
+                    "name": "Total Listings",
+                    "spec": {
+                        "formId": "@pack:listings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_listing_facilities",
+                    "kind": "chart",
+                    "name": "Total Listing Facilities",
+                    "spec": {
+                        "formId": "@pack:listing-facilities",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Facilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:facilities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Facilities by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:facilities",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Operators",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:operators",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Operators by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:operators",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Listings",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:listings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Listing Facilities",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:listing-facilities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "facilities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "facilities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "operators",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "operators",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "listings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "listings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "listing-facilities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "listing-facilities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vouchers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vouchers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "remittances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "remittances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "facilities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "facilities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "operators",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "operators",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "listings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "listings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "listing-facilities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "listing-facilities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vouchers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vouchers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "remittances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "remittances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

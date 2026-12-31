@@ -1,0 +1,2087 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-283-piano-tuning-instrument-service-rounds",
+        "name": "Piano Tuning & Instrument Service Rounds (SoftN + Forms)",
+        "description": "Give every piano and keyboard instrument a serial-bound service history that survives campus and venue moves. Group tuning visits by site, record per-serial pitch and condition findings, and forecast the next tuning window with reminders.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-283",
+            "piano-tuning",
+            "instrument-service",
+            "service-rounds",
+            "school-music",
+            "tuning-forecast"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "sites",
+            "title": "Sites",
+            "icon": "Music",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"sites\" in Piano Tuning & Instrument Service Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sites",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-283-piano-tuning-instrument-service-rounds-app",
+                    "table": "sites",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "site_code": "site_code",
+                        "name": "name",
+                        "site_type": "site_type",
+                        "contact_name": "contact_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "address_line": "address_line",
+                        "suburb": "suburb",
+                        "postcode": "postcode",
+                        "access_notes": "access_notes",
+                        "notes": "notes",
+                        "zone_code": "zone_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sites",
+                    "description": "Synced live to SQLite table \"sites\" in Piano Tuning & Instrument Service Rounds. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_code",
+                    "type": "short_text",
+                    "label": "Site Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_type",
+                    "type": "short_text",
+                    "label": "Site Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "address_line",
+                    "type": "long_text",
+                    "label": "Address Line",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_code",
+                    "type": "short_text",
+                    "label": "Zone Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sites",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "instruments",
+            "title": "Instruments",
+            "icon": "Music",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"instruments\" in Piano Tuning & Instrument Service Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Instruments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-283-piano-tuning-instrument-service-rounds-app",
+                    "table": "instruments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "instrument_ref": "instrument_ref",
+                        "serial_number": "serial_number",
+                        "make": "make",
+                        "model": "model",
+                        "instrument_type": "instrument_type",
+                        "manufacture_year": "manufacture_year",
+                        "finish": "finish",
+                        "current_site_id": "current_site_id",
+                        "current_room": "current_room",
+                        "pitch_standard_tenths_hz": "pitch_standard_tenths_hz",
+                        "status": "status",
+                        "last_service_date": "last_service_date",
+                        "next_due_date": "next_due_date",
+                        "next_window_start": "next_window_start",
+                        "next_window_end": "next_window_end",
+                        "due_status": "due_status",
+                        "service_count": "service_count",
+                        "move_count": "move_count",
+                        "notes": "notes",
+                        "asset_tag": "asset_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Piano Tuning & Instrument Service Rounds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Instruments",
+                    "description": "Read-only reporting view bound to SQLite table \"instruments\" in Piano Tuning & Instrument Service Rounds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "instrument_ref",
+                    "type": "short_text",
+                    "label": "Instrument Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "make",
+                    "type": "short_text",
+                    "label": "Make",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model",
+                    "type": "short_text",
+                    "label": "Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "instrument_type",
+                    "type": "short_text",
+                    "label": "Instrument Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacture_year",
+                    "type": "number",
+                    "label": "Manufacture Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finish",
+                    "type": "short_text",
+                    "label": "Finish",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_site_id",
+                    "type": "number",
+                    "label": "Current Site",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_room",
+                    "type": "short_text",
+                    "label": "Current Room",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pitch_standard_tenths_hz",
+                    "type": "number",
+                    "label": "Pitch Standard Tenths Hz",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_service_date",
+                    "type": "date",
+                    "label": "Last Service Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_due_date",
+                    "type": "date",
+                    "label": "Next Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_window_start",
+                    "type": "short_text",
+                    "label": "Next Window Start",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_window_end",
+                    "type": "short_text",
+                    "label": "Next Window End",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_status",
+                    "type": "short_text",
+                    "label": "Due Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_count",
+                    "type": "number",
+                    "label": "Service Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_count",
+                    "type": "number",
+                    "label": "Move Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_tag",
+                    "type": "short_text",
+                    "label": "Asset Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Instruments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:instruments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Instruments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:instruments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Instruments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:instruments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "site-history",
+            "title": "Site History",
+            "icon": "Music",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"site_history\" in Piano Tuning & Instrument Service Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Site History",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-283-piano-tuning-instrument-service-rounds-app",
+                    "table": "site_history",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "instrument_id": "instrument_id",
+                        "serial_number_snapshot": "serial_number_snapshot",
+                        "site_id": "site_id",
+                        "room_location": "room_location",
+                        "moved_in_on": "moved_in_on",
+                        "moved_out_on": "moved_out_on",
+                        "is_current": "is_current",
+                        "move_reason": "move_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Piano Tuning & Instrument Service Rounds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Site History",
+                    "description": "Read-only reporting view bound to SQLite table \"site_history\" in Piano Tuning & Instrument Service Rounds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "instrument_id",
+                    "type": "linked_record",
+                    "label": "Instrument",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:instruments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "serial_number_snapshot",
+                    "type": "short_text",
+                    "label": "Serial Number Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_location",
+                    "type": "short_text",
+                    "label": "Room Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "moved_in_on",
+                    "type": "short_text",
+                    "label": "Moved In On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "moved_out_on",
+                    "type": "short_text",
+                    "label": "Moved Out On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current",
+                    "type": "number",
+                    "label": "Is Current",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_reason",
+                    "type": "long_text",
+                    "label": "Move Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Site History",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:site-history",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Site History",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:site-history",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "serial_number_snapshot"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "intervals",
+            "title": "Intervals",
+            "icon": "Music",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"intervals\" in Piano Tuning & Instrument Service Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Intervals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-283-piano-tuning-instrument-service-rounds-app",
+                    "table": "intervals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "instrument_id": "instrument_id",
+                        "interval_months": "interval_months",
+                        "window_lead_days": "window_lead_days",
+                        "target_pitch_tenths_hz": "target_pitch_tenths_hz",
+                        "season_preference": "season_preference",
+                        "standard_fee_cents": "standard_fee_cents",
+                        "anchor_date": "anchor_date",
+                        "next_window_start": "next_window_start",
+                        "next_due_date": "next_due_date",
+                        "next_window_end": "next_window_end",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Piano Tuning & Instrument Service Rounds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Intervals",
+                    "description": "Read-only reporting view bound to SQLite table \"intervals\" in Piano Tuning & Instrument Service Rounds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "instrument_id",
+                    "type": "linked_record",
+                    "label": "Instrument",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:instruments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "interval_months",
+                    "type": "number",
+                    "label": "Interval Months",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_lead_days",
+                    "type": "number",
+                    "label": "Window Lead Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_pitch_tenths_hz",
+                    "type": "number",
+                    "label": "Target Pitch Tenths Hz",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "season_preference",
+                    "type": "short_text",
+                    "label": "Season Preference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standard_fee_cents",
+                    "type": "number",
+                    "label": "Standard Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "anchor_date",
+                    "type": "date",
+                    "label": "Anchor Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_window_start",
+                    "type": "short_text",
+                    "label": "Next Window Start",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_due_date",
+                    "type": "date",
+                    "label": "Next Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_window_end",
+                    "type": "short_text",
+                    "label": "Next Window End",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Intervals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:intervals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Intervals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:intervals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Intervals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:intervals",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "Music",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in Piano Tuning & Instrument Service Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-283-piano-tuning-instrument-service-rounds-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "visit_ref": "visit_ref",
+                        "site_id": "site_id",
+                        "scheduled_date": "scheduled_date",
+                        "time_window": "time_window",
+                        "technician_name": "technician_name",
+                        "technician_user_id": "technician_user_id",
+                        "status": "status",
+                        "planned_count": "planned_count",
+                        "completed_count": "completed_count",
+                        "total_fee_cents": "total_fee_cents",
+                        "completed_at": "completed_at",
+                        "notes": "notes",
+                        "route_sequence": "route_sequence"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Piano Tuning & Instrument Service Rounds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in Piano Tuning & Instrument Service Rounds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_ref",
+                    "type": "short_text",
+                    "label": "Visit Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "time_window",
+                    "type": "short_text",
+                    "label": "Time Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "technician_name",
+                    "type": "short_text",
+                    "label": "Technician Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "technician_user_id",
+                    "type": "short_text",
+                    "label": "Technician User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_count",
+                    "type": "number",
+                    "label": "Planned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_count",
+                    "type": "number",
+                    "label": "Completed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_fee_cents",
+                    "type": "number",
+                    "label": "Total Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "route_sequence",
+                    "type": "number",
+                    "label": "Route Sequence",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "services",
+            "title": "Services",
+            "icon": "Music",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in Piano Tuning & Instrument Service Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Services",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-283-piano-tuning-instrument-service-rounds-app",
+                    "table": "services",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "service_ref": "service_ref",
+                        "visit_id": "visit_id",
+                        "instrument_id": "instrument_id",
+                        "site_id": "site_id",
+                        "serial_number_snapshot": "serial_number_snapshot",
+                        "room_snapshot": "room_snapshot",
+                        "service_date": "service_date",
+                        "service_type": "service_type",
+                        "pitch_before_cents": "pitch_before_cents",
+                        "pitch_after_cents": "pitch_after_cents",
+                        "humidity_pct": "humidity_pct",
+                        "condition_rating": "condition_rating",
+                        "findings": "findings",
+                        "actions_taken": "actions_taken",
+                        "recommendations": "recommendations",
+                        "service_fee_cents": "service_fee_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "pin_torque_note": "pin_torque_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Piano Tuning & Instrument Service Rounds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Services",
+                    "description": "Read-only reporting view bound to SQLite table \"services\" in Piano Tuning & Instrument Service Rounds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_ref",
+                    "type": "short_text",
+                    "label": "Service Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "instrument_id",
+                    "type": "linked_record",
+                    "label": "Instrument",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:instruments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "serial_number_snapshot",
+                    "type": "short_text",
+                    "label": "Serial Number Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_snapshot",
+                    "type": "short_text",
+                    "label": "Room Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_type",
+                    "type": "short_text",
+                    "label": "Service Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pitch_before_cents",
+                    "type": "number",
+                    "label": "Pitch Before (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pitch_after_cents",
+                    "type": "number",
+                    "label": "Pitch After (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "humidity_pct",
+                    "type": "number",
+                    "label": "Humidity Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_rating",
+                    "type": "short_text",
+                    "label": "Condition Rating",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "findings",
+                    "type": "short_text",
+                    "label": "Findings",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actions_taken",
+                    "type": "short_text",
+                    "label": "Actions Taken",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommendations",
+                    "type": "short_text",
+                    "label": "Recommendations",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_fee_cents",
+                    "type": "number",
+                    "label": "Service Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pin_torque_note",
+                    "type": "short_text",
+                    "label": "Pin Torque Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Services by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:services",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reminders",
+            "title": "Reminders",
+            "icon": "Music",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reminders\" in Piano Tuning & Instrument Service Rounds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reminders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-283-piano-tuning-instrument-service-rounds-app",
+                    "table": "reminders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reminder_ref": "reminder_ref",
+                        "instrument_id": "instrument_id",
+                        "site_id": "site_id",
+                        "interval_id": "interval_id",
+                        "due_date": "due_date",
+                        "window_start_date": "window_start_date",
+                        "window_end_date": "window_end_date",
+                        "status": "status",
+                        "linked_visit_id": "linked_visit_id",
+                        "resolved_service_id": "resolved_service_id",
+                        "snoozed_until": "snoozed_until",
+                        "sent_at": "sent_at",
+                        "notes": "notes",
+                        "contact_channel": "contact_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Piano Tuning & Instrument Service Rounds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reminders",
+                    "description": "Read-only reporting view bound to SQLite table \"reminders\" in Piano Tuning & Instrument Service Rounds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reminder_ref",
+                    "type": "short_text",
+                    "label": "Reminder Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "instrument_id",
+                    "type": "linked_record",
+                    "label": "Instrument",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:instruments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "interval_id",
+                    "type": "linked_record",
+                    "label": "Interval",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:intervals",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_start_date",
+                    "type": "date",
+                    "label": "Window Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_end_date",
+                    "type": "date",
+                    "label": "Window End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_visit_id",
+                    "type": "url",
+                    "label": "Linked Visit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_service_id",
+                    "type": "number",
+                    "label": "Resolved Service",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snoozed_until",
+                    "type": "short_text",
+                    "label": "Snoozed Until",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_at",
+                    "type": "short_text",
+                    "label": "Sent At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_channel",
+                    "type": "short_text",
+                    "label": "Contact Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reminders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reminders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reminders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reminders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reminders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reminders",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-283-piano-tuning-instrument-service-rounds-app",
+            "name": "Piano Tuning & Instrument Service Rounds",
+            "description": "Give every piano and keyboard instrument a serial-bound service history that survives campus and venue moves. Group tuning visits by site, record per-serial pitch and condition findings, and forecast the next tuning window with reminders.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-283-piano-tuning-instrument-service-rounds-forms",
+            "name": "Piano Tuning & Instrument Service Rounds Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Piano Tuning & Instrument Service Rounds's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-283-piano-tuning-instrument-service-rounds-app",
+                "linkedSoftnAppId": "@packApp:fl-283-piano-tuning-instrument-service-rounds-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "sites",
+                    "displayName": "Sites",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "instruments",
+                    "displayName": "Instruments",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "site-history",
+                    "displayName": "Site History",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "intervals",
+                    "displayName": "Intervals",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "services",
+                    "displayName": "Services",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reminders",
+                    "displayName": "Reminders",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_sites",
+                    "kind": "chart",
+                    "name": "Total Sites",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_instruments",
+                    "kind": "chart",
+                    "name": "Total Instruments",
+                    "spec": {
+                        "formId": "@pack:instruments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_instruments",
+                    "kind": "chart",
+                    "name": "Instruments by Status",
+                    "spec": {
+                        "formId": "@pack:instruments",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_site_history",
+                    "kind": "chart",
+                    "name": "Total Site History",
+                    "spec": {
+                        "formId": "@pack:site-history",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_intervals",
+                    "kind": "chart",
+                    "name": "Total Intervals",
+                    "spec": {
+                        "formId": "@pack:intervals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Instruments",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:instruments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Instruments by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:instruments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Site History",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:site-history",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Intervals",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:intervals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "instruments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "instruments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "site-history",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "site-history",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "intervals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "intervals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reminders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reminders",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "instruments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "instruments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "site-history",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "site-history",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "intervals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "intervals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reminders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reminders",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

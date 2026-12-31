@@ -1,0 +1,40 @@
+{
+  "id": "fl-202-photography-selections",
+  "slug": "fl-202-photography-selections",
+  "catalogueId": "FL-202",
+  "name": "Photography Session & Image Selection",
+  "shortName": "Photography Session & Image Selection",
+  "description": "Photography studio proofing & retouching workspace featuring a visual Contact Sheet with live package selection counters, automated extra-image approval requests whenever a client selects beyond their package limit, atomic gallery locking into a retouching queue with manual extra-image invoicing, isolated Client Gallery Portal, and formula-safe Lightroom/Capture One filename CSV exports.",
+  "icon": "Camera",
+  "category": "Creative production & media",
+  "tags": [
+    "photo studio",
+    "client gallery",
+    "photography proofing",
+    "image selection"
+  ],
+  "version": "1.0.1",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-202-photography-selections.softn",
+  "softnArchiveSha256": "ec31bffea9dd78f662636337188b11ceabac365c91214ea21c53963509c650e3",
+  "softnPackAppId": "fl-202-photography-selections-app",
+  "formsPackAppId": "fl-202-photography-selections-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "packages",
+    "sessions",
+    "galleries",
+    "previews",
+    "selections",
+    "edits",
+    "extra_invoices"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

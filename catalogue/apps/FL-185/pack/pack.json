@@ -1,0 +1,43 @@
+{
+  "id": "fl-185-committee-meetings-minutes",
+  "slug": "fl-185-committee-meetings-minutes",
+  "catalogueId": "FL-185",
+  "name": "Committee Meetings & Action Minutes",
+  "shortName": "Committee Meetings & Action Minutes",
+  "description": "Committee agenda editor, motion and vote recorder, immutable dated approved minutes editions, member submission portal, and live action register with automatic carry-forward.",
+  "icon": "FileText",
+  "category": "Community organisations & membership",
+  "tags": [
+    "board papers",
+    "meeting minutes",
+    "committee",
+    "meetings",
+    "minutes",
+    "agenda",
+    "action register"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-185-committee-meetings-minutes.softn",
+  "softnArchiveSha256": "add36854c2c7cfbc9106da6372956029e28cd0fd7d1413fd9d5cd510c1104100",
+  "softnPackAppId": "fl-185-committee-meetings-minutes-app",
+  "formsPackAppId": "fl-185-committee-meetings-minutes-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "committees",
+    "members",
+    "meetings",
+    "actions",
+    "agenda_items",
+    "motions",
+    "editions"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

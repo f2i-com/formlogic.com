@@ -1,0 +1,2110 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-438-exhibitor-lead-routing-follow-up-consent",
+        "name": "Exhibitor Lead Routing & Follow-Up Consent (SoftN + Forms)",
+        "description": "Capture consent for each trade show exhibitor separately, route requested follow-ups into private exhibitor queues, export eligible referrals, and give organisers aggregate booth interest counts while keeping withdrawals permanently audited.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-438",
+            "trade-show",
+            "exhibitor-leads",
+            "consent-routing",
+            "lead-export",
+            "sponsor-queues",
+            "event-privacy"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "exhibitors",
+            "title": "Exhibitors",
+            "icon": "ShieldCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"exhibitors\" in Exhibitor Lead Routing & Follow-Up Consent.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exhibitors",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-438-exhibitor-lead-routing-follow-up-consent-app",
+                    "table": "exhibitors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "exhibitor_code": "exhibitor_code",
+                        "exhibitor_name": "exhibitor_name",
+                        "booth_number": "booth_number",
+                        "sponsor_tier": "sponsor_tier",
+                        "booth_contact_name": "booth_contact_name",
+                        "booth_contact_email": "booth_contact_email",
+                        "event_start_date": "event_start_date",
+                        "event_end_date": "event_end_date",
+                        "sponsorship_fee_cents": "sponsorship_fee_cents",
+                        "currency": "currency",
+                        "exhibitor_notes": "exhibitor_notes",
+                        "portal_url": "portal_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0B1F2A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exhibitors",
+                    "description": "Synced live to SQLite table \"exhibitors\" in Exhibitor Lead Routing & Follow-Up Consent. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_code",
+                    "type": "short_text",
+                    "label": "Exhibitor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_name",
+                    "type": "short_text",
+                    "label": "Exhibitor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_number",
+                    "type": "short_text",
+                    "label": "Booth Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_tier",
+                    "type": "short_text",
+                    "label": "Sponsor Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_contact_name",
+                    "type": "short_text",
+                    "label": "Booth Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_contact_email",
+                    "type": "email",
+                    "label": "Booth Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_start_date",
+                    "type": "date",
+                    "label": "Event Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_end_date",
+                    "type": "date",
+                    "label": "Event End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsorship_fee_cents",
+                    "type": "number",
+                    "label": "Sponsorship Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_notes",
+                    "type": "long_text",
+                    "label": "Exhibitor Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exhibitors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exhibitors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exhibitors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exhibitors",
+                                "titleField": "exhibitor_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "attendees",
+            "title": "Attendees",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"attendees\" in Exhibitor Lead Routing & Follow-Up Consent.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Attendees",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-438-exhibitor-lead-routing-follow-up-consent-app",
+                    "table": "attendees",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "attendee_code": "attendee_code",
+                        "display_name": "display_name",
+                        "organisation_name": "organisation_name",
+                        "job_title": "job_title",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "badge_category": "badge_category",
+                        "global_opt_out": "global_opt_out",
+                        "global_opt_out_at": "global_opt_out_at",
+                        "global_opt_out_reason": "global_opt_out_reason",
+                        "attendee_notes": "attendee_notes",
+                        "status": "status",
+                        "was_opted_out": "was_opted_out",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Exhibitor Lead Routing & Follow-Up Consent application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0B1F2A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Attendees",
+                    "description": "Read-only reporting view bound to SQLite table \"attendees\" in Exhibitor Lead Routing & Follow-Up Consent. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "attendee_code",
+                    "type": "short_text",
+                    "label": "Attendee Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organisation_name",
+                    "type": "short_text",
+                    "label": "Organisation Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_title",
+                    "type": "short_text",
+                    "label": "Job Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "badge_category",
+                    "type": "short_text",
+                    "label": "Badge Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "global_opt_out",
+                    "type": "number",
+                    "label": "Global Opt Out",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "global_opt_out_at",
+                    "type": "short_text",
+                    "label": "Global Opt Out At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "global_opt_out_reason",
+                    "type": "long_text",
+                    "label": "Global Opt Out Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendee_notes",
+                    "type": "long_text",
+                    "label": "Attendee Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_opted_out",
+                    "type": "number",
+                    "label": "Was Opted Out",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Attendees",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:attendees",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Attendees by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:attendees",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Attendees",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:attendees",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "booth-interactions",
+            "title": "Booth Interactions",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"booth_interactions\" in Exhibitor Lead Routing & Follow-Up Consent.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Booth Interactions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-438-exhibitor-lead-routing-follow-up-consent-app",
+                    "table": "booth_interactions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "interaction_code": "interaction_code",
+                        "attendee_id": "attendee_id",
+                        "attendee_code": "attendee_code",
+                        "exhibitor_id": "exhibitor_id",
+                        "exhibitor_code": "exhibitor_code",
+                        "exhibitor_name": "exhibitor_name",
+                        "interaction_date": "interaction_date",
+                        "interaction_time": "interaction_time",
+                        "interaction_type": "interaction_type",
+                        "interest_topic": "interest_topic",
+                        "contact_requested": "contact_requested",
+                        "interaction_notes": "interaction_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Exhibitor Lead Routing & Follow-Up Consent application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0B1F2A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Booth Interactions",
+                    "description": "Read-only reporting view bound to SQLite table \"booth_interactions\" in Exhibitor Lead Routing & Follow-Up Consent. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interaction_code",
+                    "type": "short_text",
+                    "label": "Interaction Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "attendee_id",
+                    "type": "linked_record",
+                    "label": "Attendee",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:attendees",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "attendee_code",
+                    "type": "short_text",
+                    "label": "Attendee Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_id",
+                    "type": "linked_record",
+                    "label": "Exhibitor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:exhibitors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exhibitor_code",
+                    "type": "short_text",
+                    "label": "Exhibitor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_name",
+                    "type": "short_text",
+                    "label": "Exhibitor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interaction_date",
+                    "type": "date",
+                    "label": "Interaction Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interaction_time",
+                    "type": "time",
+                    "label": "Interaction Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interaction_type",
+                    "type": "short_text",
+                    "label": "Interaction Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "interest_topic",
+                    "type": "short_text",
+                    "label": "Interest Topic",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_requested",
+                    "type": "number",
+                    "label": "Contact Requested",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "interaction_notes",
+                    "type": "long_text",
+                    "label": "Interaction Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Booth Interactions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:booth-interactions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Booth Interactions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:booth-interactions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Booth Interactions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:booth-interactions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "consent-permissions",
+            "title": "Consent Permissions",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"consent_permissions\" in Exhibitor Lead Routing & Follow-Up Consent.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Consent Permissions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-438-exhibitor-lead-routing-follow-up-consent-app",
+                    "table": "consent_permissions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "permission_code": "permission_code",
+                        "attendee_id": "attendee_id",
+                        "attendee_code": "attendee_code",
+                        "exhibitor_id": "exhibitor_id",
+                        "exhibitor_code": "exhibitor_code",
+                        "exhibitor_name": "exhibitor_name",
+                        "interaction_id": "interaction_id",
+                        "interaction_code": "interaction_code",
+                        "consent_scope": "consent_scope",
+                        "consent_channel": "consent_channel",
+                        "granted_date": "granted_date",
+                        "granted_at": "granted_at",
+                        "evidence_ref": "evidence_ref",
+                        "withdrawn_at": "withdrawn_at",
+                        "withdrawal_reason": "withdrawal_reason",
+                        "withdrawn_by": "withdrawn_by",
+                        "permission_notes": "permission_notes",
+                        "status": "status",
+                        "was_withdrawn": "was_withdrawn",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Exhibitor Lead Routing & Follow-Up Consent application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0B1F2A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Consent Permissions",
+                    "description": "Read-only reporting view bound to SQLite table \"consent_permissions\" in Exhibitor Lead Routing & Follow-Up Consent. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "permission_code",
+                    "type": "short_text",
+                    "label": "Permission Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "attendee_id",
+                    "type": "linked_record",
+                    "label": "Attendee",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:attendees",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "attendee_code",
+                    "type": "short_text",
+                    "label": "Attendee Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_id",
+                    "type": "linked_record",
+                    "label": "Exhibitor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:exhibitors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exhibitor_code",
+                    "type": "short_text",
+                    "label": "Exhibitor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_name",
+                    "type": "short_text",
+                    "label": "Exhibitor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interaction_id",
+                    "type": "linked_record",
+                    "label": "Interaction",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:booth-interactions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "interaction_code",
+                    "type": "short_text",
+                    "label": "Interaction Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_scope",
+                    "type": "short_text",
+                    "label": "Consent Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_channel",
+                    "type": "short_text",
+                    "label": "Consent Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "granted_date",
+                    "type": "date",
+                    "label": "Granted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "granted_at",
+                    "type": "short_text",
+                    "label": "Granted At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdrawn_at",
+                    "type": "short_text",
+                    "label": "Withdrawn At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdrawal_reason",
+                    "type": "long_text",
+                    "label": "Withdrawal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdrawn_by",
+                    "type": "short_text",
+                    "label": "Withdrawn By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "permission_notes",
+                    "type": "long_text",
+                    "label": "Permission Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_withdrawn",
+                    "type": "number",
+                    "label": "Was Withdrawn",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Consent Permissions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:consent-permissions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Consent Permissions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:consent-permissions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Consent Permissions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:consent-permissions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lead-exports",
+            "title": "Lead Exports",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lead_exports\" in Exhibitor Lead Routing & Follow-Up Consent.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lead Exports",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-438-exhibitor-lead-routing-follow-up-consent-app",
+                    "table": "lead_exports",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "export_code": "export_code",
+                        "exhibitor_id": "exhibitor_id",
+                        "exhibitor_code": "exhibitor_code",
+                        "exhibitor_name": "exhibitor_name",
+                        "export_title": "export_title",
+                        "period_start_date": "period_start_date",
+                        "period_end_date": "period_end_date",
+                        "eligible_request_count": "eligible_request_count",
+                        "excluded_unconsented_scan_count": "excluded_unconsented_scan_count",
+                        "excluded_withdrawn_count": "excluded_withdrawn_count",
+                        "currency": "currency",
+                        "estimated_lead_value_cents": "estimated_lead_value_cents",
+                        "needs_recalc": "needs_recalc",
+                        "export_notes": "export_notes",
+                        "approved_by_name": "approved_by_name",
+                        "approved_at": "approved_at",
+                        "superseded_reason": "superseded_reason",
+                        "status": "status",
+                        "was_sealed": "was_sealed",
+                        "was_superseded": "was_superseded",
+                        "pre_archive_status": "pre_archive_status",
+                        "sealed_export_json": "sealed_export_json",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "compliance_ref": "compliance_ref",
+                        "handoff_recipient_note": "handoff_recipient_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Exhibitor Lead Routing & Follow-Up Consent application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0B1F2A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lead Exports",
+                    "description": "Read-only reporting view bound to SQLite table \"lead_exports\" in Exhibitor Lead Routing & Follow-Up Consent. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "export_code",
+                    "type": "short_text",
+                    "label": "Export Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_id",
+                    "type": "linked_record",
+                    "label": "Exhibitor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:exhibitors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exhibitor_code",
+                    "type": "short_text",
+                    "label": "Exhibitor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_name",
+                    "type": "short_text",
+                    "label": "Exhibitor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "export_title",
+                    "type": "short_text",
+                    "label": "Export Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start_date",
+                    "type": "date",
+                    "label": "Period Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end_date",
+                    "type": "date",
+                    "label": "Period End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eligible_request_count",
+                    "type": "number",
+                    "label": "Eligible Request Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_unconsented_scan_count",
+                    "type": "number",
+                    "label": "Excluded Unconsented Scan Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_withdrawn_count",
+                    "type": "number",
+                    "label": "Excluded Withdrawn Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_lead_value_cents",
+                    "type": "number",
+                    "label": "Estimated Lead Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_recalc",
+                    "type": "number",
+                    "label": "Needs Recalc",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "export_notes",
+                    "type": "long_text",
+                    "label": "Export Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_reason",
+                    "type": "long_text",
+                    "label": "Superseded Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_export_json",
+                    "type": "long_text",
+                    "label": "Sealed Export Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "compliance_ref",
+                    "type": "short_text",
+                    "label": "Compliance Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_recipient_note",
+                    "type": "short_text",
+                    "label": "Handoff Recipient Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lead Exports",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lead-exports",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lead Exports by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lead-exports",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lead Exports",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lead-exports",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "follow-up-requests",
+            "title": "Follow Up Requests",
+            "icon": "ShieldCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"follow_up_requests\" in Exhibitor Lead Routing & Follow-Up Consent.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Follow Up Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-438-exhibitor-lead-routing-follow-up-consent-app",
+                    "table": "follow_up_requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "request_code": "request_code",
+                        "attendee_id": "attendee_id",
+                        "attendee_code": "attendee_code",
+                        "exhibitor_id": "exhibitor_id",
+                        "exhibitor_code": "exhibitor_code",
+                        "exhibitor_name": "exhibitor_name",
+                        "interaction_id": "interaction_id",
+                        "interaction_code": "interaction_code",
+                        "permission_id": "permission_id",
+                        "permission_code": "permission_code",
+                        "request_date": "request_date",
+                        "requested_topic": "requested_topic",
+                        "priority": "priority",
+                        "preferred_contact_method": "preferred_contact_method",
+                        "exported_batch_id": "exported_batch_id",
+                        "exported_batch_code": "exported_batch_code",
+                        "exported_at": "exported_at",
+                        "removed_from_queue_at": "removed_from_queue_at",
+                        "queue_removal_reason": "queue_removal_reason",
+                        "request_notes": "request_notes",
+                        "status": "status",
+                        "was_withdrawn": "was_withdrawn",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "sla_due_date": "sla_due_date",
+                        "follow_up_summary": "follow_up_summary"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Exhibitor Lead Routing & Follow-Up Consent application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0B1F2A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Follow Up Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"follow_up_requests\" in Exhibitor Lead Routing & Follow-Up Consent. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "attendee_id",
+                    "type": "linked_record",
+                    "label": "Attendee",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:attendees",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "attendee_code",
+                    "type": "short_text",
+                    "label": "Attendee Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_id",
+                    "type": "linked_record",
+                    "label": "Exhibitor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:exhibitors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exhibitor_code",
+                    "type": "short_text",
+                    "label": "Exhibitor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_name",
+                    "type": "short_text",
+                    "label": "Exhibitor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interaction_id",
+                    "type": "linked_record",
+                    "label": "Interaction",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:booth-interactions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "interaction_code",
+                    "type": "short_text",
+                    "label": "Interaction Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "permission_id",
+                    "type": "linked_record",
+                    "label": "Permission",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:consent-permissions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "permission_code",
+                    "type": "short_text",
+                    "label": "Permission Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_date",
+                    "type": "date",
+                    "label": "Request Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_topic",
+                    "type": "short_text",
+                    "label": "Requested Topic",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_contact_method",
+                    "type": "short_text",
+                    "label": "Preferred Contact Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exported_batch_id",
+                    "type": "number",
+                    "label": "Exported Batch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exported_batch_code",
+                    "type": "short_text",
+                    "label": "Exported Batch Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exported_at",
+                    "type": "short_text",
+                    "label": "Exported At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_from_queue_at",
+                    "type": "short_text",
+                    "label": "Removed From Queue At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "queue_removal_reason",
+                    "type": "long_text",
+                    "label": "Queue Removal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_notes",
+                    "type": "long_text",
+                    "label": "Request Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_withdrawn",
+                    "type": "number",
+                    "label": "Was Withdrawn",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sla_due_date",
+                    "type": "date",
+                    "label": "Sla Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "follow_up_summary",
+                    "type": "long_text",
+                    "label": "Follow Up Summary",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Follow Up Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:follow-up-requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Follow Up Requests by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:follow-up-requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Follow Up Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:follow-up-requests",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "priority"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-438-exhibitor-lead-routing-follow-up-consent-app",
+            "name": "Exhibitor Lead Routing & Follow-Up Consent",
+            "description": "Capture consent for each trade show exhibitor separately, route requested follow-ups into private exhibitor queues, export eligible referrals, and give organisers aggregate booth interest counts while keeping withdrawals permanently audited.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0B1F2A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-438-exhibitor-lead-routing-follow-up-consent-forms",
+            "name": "Exhibitor Lead Routing & Follow-Up Consent Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Exhibitor Lead Routing & Follow-Up Consent's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-438-exhibitor-lead-routing-follow-up-consent-app",
+                "linkedSoftnAppId": "@packApp:fl-438-exhibitor-lead-routing-follow-up-consent-app"
+            },
+            "theme": {
+                "primaryColor": "#0B1F2A",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "exhibitors",
+                    "displayName": "Exhibitors",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "attendees",
+                    "displayName": "Attendees",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "booth-interactions",
+                    "displayName": "Booth Interactions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "consent-permissions",
+                    "displayName": "Consent Permissions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lead-exports",
+                    "displayName": "Lead Exports",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "follow-up-requests",
+                    "displayName": "Follow Up Requests",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_exhibitors",
+                    "kind": "chart",
+                    "name": "Total Exhibitors",
+                    "spec": {
+                        "formId": "@pack:exhibitors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_attendees",
+                    "kind": "chart",
+                    "name": "Total Attendees",
+                    "spec": {
+                        "formId": "@pack:attendees",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_attendees",
+                    "kind": "chart",
+                    "name": "Attendees by Status",
+                    "spec": {
+                        "formId": "@pack:attendees",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_booth_interactions",
+                    "kind": "chart",
+                    "name": "Total Booth Interactions",
+                    "spec": {
+                        "formId": "@pack:booth-interactions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_consent_permissions",
+                    "kind": "chart",
+                    "name": "Total Consent Permissions",
+                    "spec": {
+                        "formId": "@pack:consent-permissions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Exhibitors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:exhibitors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Attendees",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:attendees",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Attendees by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:attendees",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Booth Interactions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:booth-interactions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Consent Permissions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:consent-permissions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "exhibitors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exhibitors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exhibitors",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "exhibitors",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "attendees",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "attendees",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "booth-interactions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "booth-interactions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "consent-permissions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "consent-permissions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lead-exports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lead-exports",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "follow-up-requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "follow-up-requests",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "exhibitors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exhibitors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "attendees",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "attendees",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "booth-interactions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "booth-interactions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "consent-permissions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "consent-permissions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lead-exports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lead-exports",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "follow-up-requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "follow-up-requests",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

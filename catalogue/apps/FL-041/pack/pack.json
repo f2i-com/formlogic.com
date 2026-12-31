@@ -1,0 +1,42 @@
+{
+  "id": "fl-041-car-detailing-bookings",
+  "slug": "fl-041-car-detailing-bookings",
+  "catalogueId": "FL-041",
+  "name": "Car Detailing Bookings & Vehicle Inspections",
+  "shortName": "Car Detailing Bookings & Vehicle Inspections",
+  "description": "Australian car detailing studio booking diary and interactive vehicle condition silhouette map with size/condition package pricing, bay slot management, optional treatment approvals/declines, before/after inspection photos, handover certificates, and manual payments.",
+  "icon": "Car",
+  "category": "Automotive & marine services",
+  "tags": [
+    "auto detailing",
+    "car wash"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-041-car-detailing-bookings.softn",
+  "softnArchiveSha256": "71878e126d514765c3c200d1bc89f4e6166cf9ff91c4be69df792c72fe666d62",
+  "softnPackAppId": "fl-041-car-detailing-bookings-app",
+  "formsPackAppId": "fl-041-car-detailing-bookings-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "bays",
+    "vehicle_classes",
+    "packages",
+    "extras",
+    "vehicles",
+    "bookings",
+    "marks",
+    "approvals",
+    "inspection_photos",
+    "handovers",
+    "payments"
+  ],
+  "formCount": 11,
+  "appCount": 2,
+  "screenshots": []
+}

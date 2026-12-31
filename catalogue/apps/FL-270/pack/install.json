@@ -1,0 +1,1828 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-270-import-shipment-landed-cost-allocation",
+        "name": "Import Shipment & Landed Cost Allocation (SoftN + Forms)",
+        "description": "Combine supplier invoice lines with freight, insurance, and handling charges using weight, units, value, or equal split bases per charge, with a per-SKU landed cost worksheet and immutable cost snapshots.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-270",
+            "import-shipment",
+            "landed-cost",
+            "freight-allocation",
+            "mixed-consignments"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "shipments",
+            "title": "Shipments",
+            "icon": "PackageCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"shipments\" in Import Shipment & Landed Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shipments",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-270-import-shipment-landed-cost-allocation-app",
+                    "table": "shipments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "shipment_code": "shipment_code",
+                        "title": "title",
+                        "supplier_name": "supplier_name",
+                        "origin_port": "origin_port",
+                        "destination_depot": "destination_depot",
+                        "vessel_or_reference": "vessel_or_reference",
+                        "dispatch_date": "dispatch_date",
+                        "received_date": "received_date",
+                        "currency": "currency",
+                        "notes": "notes",
+                        "incoterm_ref": "incoterm_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f3d5e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shipments",
+                    "description": "Synced live to SQLite table \"shipments\" in Import Shipment & Landed Cost Allocation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipment_code",
+                    "type": "short_text",
+                    "label": "Shipment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_port",
+                    "type": "short_text",
+                    "label": "Origin Port",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_depot",
+                    "type": "short_text",
+                    "label": "Destination Depot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_or_reference",
+                    "type": "short_text",
+                    "label": "Vessel Or Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoterm_ref",
+                    "type": "short_text",
+                    "label": "Incoterm Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shipments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shipments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shipments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shipments",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "supplier_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shipment-items",
+            "title": "Shipment Items",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shipment_items\" in Import Shipment & Landed Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shipment Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-270-import-shipment-landed-cost-allocation-app",
+                    "table": "shipment_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "shipment_id": "shipment_id",
+                        "sku": "sku",
+                        "description": "description",
+                        "supplier_name": "supplier_name",
+                        "supplier_invoice_ref": "supplier_invoice_ref",
+                        "quantity_units": "quantity_units",
+                        "unit_invoice_cost_cents": "unit_invoice_cost_cents",
+                        "line_value_cents": "line_value_cents",
+                        "current_weight_grams": "current_weight_grams",
+                        "weight_status": "weight_status",
+                        "allocated_charges_cents": "allocated_charges_cents",
+                        "landed_total_cents": "landed_total_cents",
+                        "landed_unit_cost_cents": "landed_unit_cost_cents",
+                        "landed_unit_cost_subcents": "landed_unit_cost_subcents",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Import Shipment & Landed Cost Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f3d5e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shipment Items",
+                    "description": "Read-only reporting view bound to SQLite table \"shipment_items\" in Import Shipment & Landed Cost Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipment_id",
+                    "type": "linked_record",
+                    "label": "Shipment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shipments",
+                        "displayFieldIds": [
+                            "title",
+                            "supplier_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_invoice_ref",
+                    "type": "short_text",
+                    "label": "Supplier Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_units",
+                    "type": "number",
+                    "label": "Quantity Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_invoice_cost_cents",
+                    "type": "number",
+                    "label": "Unit Invoice Cost (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_value_cents",
+                    "type": "number",
+                    "label": "Line Value (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_weight_grams",
+                    "type": "number",
+                    "label": "Current Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_status",
+                    "type": "short_text",
+                    "label": "Weight Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_charges_cents",
+                    "type": "number",
+                    "label": "Allocated Charges (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "landed_total_cents",
+                    "type": "number",
+                    "label": "Landed Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "landed_unit_cost_cents",
+                    "type": "number",
+                    "label": "Landed Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "landed_unit_cost_subcents",
+                    "type": "number",
+                    "label": "Landed Unit Cost Subcents",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shipment Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shipment-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shipment Items by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shipment-items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shipment Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shipment-items",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "sku"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "item-weights",
+            "title": "Item Weights",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"item_weights\" in Import Shipment & Landed Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Item Weights",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-270-import-shipment-landed-cost-allocation-app",
+                    "table": "item_weights",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "shipment_id": "shipment_id",
+                        "item_id": "item_id",
+                        "weight_grams": "weight_grams",
+                        "basis_type": "basis_type",
+                        "source": "source",
+                        "measured_by": "measured_by",
+                        "measured_at": "measured_at",
+                        "reference_note": "reference_note",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Import Shipment & Landed Cost Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f3d5e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Item Weights",
+                    "description": "Read-only reporting view bound to SQLite table \"item_weights\" in Import Shipment & Landed Cost Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipment_id",
+                    "type": "linked_record",
+                    "label": "Shipment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shipments",
+                        "displayFieldIds": [
+                            "title",
+                            "supplier_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shipment-items",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "basis_type",
+                    "type": "short_text",
+                    "label": "Basis Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source",
+                    "type": "short_text",
+                    "label": "Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_by",
+                    "type": "short_text",
+                    "label": "Measured By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_at",
+                    "type": "short_text",
+                    "label": "Measured At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_note",
+                    "type": "short_text",
+                    "label": "Reference Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Item Weights",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:item-weights",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Item Weights by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:item-weights",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Item Weights",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:item-weights",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inbound-charges",
+            "title": "Inbound Charges",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inbound_charges\" in Import Shipment & Landed Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inbound Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-270-import-shipment-landed-cost-allocation-app",
+                    "table": "inbound_charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "shipment_id": "shipment_id",
+                        "charge_code": "charge_code",
+                        "charge_type": "charge_type",
+                        "provider_name": "provider_name",
+                        "invoice_ref": "invoice_ref",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "split_basis": "split_basis",
+                        "allocation_status": "allocation_status",
+                        "blocked_reason": "blocked_reason",
+                        "allocated_total_cents": "allocated_total_cents",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Import Shipment & Landed Cost Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f3d5e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inbound Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"inbound_charges\" in Import Shipment & Landed Cost Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipment_id",
+                    "type": "linked_record",
+                    "label": "Shipment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shipments",
+                        "displayFieldIds": [
+                            "title",
+                            "supplier_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "charge_code",
+                    "type": "short_text",
+                    "label": "Charge Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_type",
+                    "type": "short_text",
+                    "label": "Charge Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "provider_name",
+                    "type": "short_text",
+                    "label": "Provider Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "split_basis",
+                    "type": "short_text",
+                    "label": "Split Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_status",
+                    "type": "short_text",
+                    "label": "Allocation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocked_reason",
+                    "type": "long_text",
+                    "label": "Blocked Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_total_cents",
+                    "type": "number",
+                    "label": "Allocated Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inbound Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inbound-charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Inbound Charges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inbound-charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inbound Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inbound-charges",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in Import Shipment & Landed Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-270-import-shipment-landed-cost-allocation-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "shipment_id": "shipment_id",
+                        "charge_id": "charge_id",
+                        "item_id": "item_id",
+                        "split_basis": "split_basis",
+                        "basis_numerator": "basis_numerator",
+                        "basis_denominator": "basis_denominator",
+                        "share_bps": "share_bps",
+                        "allocated_cents": "allocated_cents",
+                        "rounding_adjustment_cents": "rounding_adjustment_cents",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Import Shipment & Landed Cost Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f3d5e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in Import Shipment & Landed Cost Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipment_id",
+                    "type": "linked_record",
+                    "label": "Shipment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shipments",
+                        "displayFieldIds": [
+                            "title",
+                            "supplier_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "charge_id",
+                    "type": "linked_record",
+                    "label": "Charge",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:inbound-charges",
+                        "displayFieldIds": [
+                            "status",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shipment-items",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "split_basis",
+                    "type": "short_text",
+                    "label": "Split Basis",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "basis_numerator",
+                    "type": "number",
+                    "label": "Basis Numerator",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "basis_denominator",
+                    "type": "number",
+                    "label": "Basis Denominator",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "share_bps",
+                    "type": "number",
+                    "label": "Share Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cents",
+                    "type": "number",
+                    "label": "Allocated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rounding_adjustment_cents",
+                    "type": "number",
+                    "label": "Rounding Adjustment (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cost-snapshots",
+            "title": "Cost Snapshots",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cost_snapshots\" in Import Shipment & Landed Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cost Snapshots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-270-import-shipment-landed-cost-allocation-app",
+                    "table": "cost_snapshots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "shipment_id": "shipment_id",
+                        "snapshot_number": "snapshot_number",
+                        "snapshot_code": "snapshot_code",
+                        "snapshot_type": "snapshot_type",
+                        "currency": "currency",
+                        "item_count": "item_count",
+                        "total_units": "total_units",
+                        "total_weight_grams": "total_weight_grams",
+                        "total_supplier_value_cents": "total_supplier_value_cents",
+                        "total_charges_cents": "total_charges_cents",
+                        "allocated_charges_cents": "allocated_charges_cents",
+                        "blocked_charges_cents": "blocked_charges_cents",
+                        "total_landed_cost_cents": "total_landed_cost_cents",
+                        "worksheet_json": "worksheet_json",
+                        "charges_json": "charges_json",
+                        "note": "note",
+                        "created_by": "created_by",
+                        "created_role": "created_role",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Import Shipment & Landed Cost Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f3d5e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cost Snapshots",
+                    "description": "Read-only reporting view bound to SQLite table \"cost_snapshots\" in Import Shipment & Landed Cost Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipment_id",
+                    "type": "linked_record",
+                    "label": "Shipment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shipments",
+                        "displayFieldIds": [
+                            "title",
+                            "supplier_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "snapshot_number",
+                    "type": "number",
+                    "label": "Snapshot Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_type",
+                    "type": "short_text",
+                    "label": "Snapshot Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_count",
+                    "type": "number",
+                    "label": "Item Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units",
+                    "type": "number",
+                    "label": "Total Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_weight_grams",
+                    "type": "number",
+                    "label": "Total Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_supplier_value_cents",
+                    "type": "number",
+                    "label": "Total Supplier Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_charges_cents",
+                    "type": "number",
+                    "label": "Total Charges (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_charges_cents",
+                    "type": "number",
+                    "label": "Allocated Charges (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocked_charges_cents",
+                    "type": "number",
+                    "label": "Blocked Charges (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_landed_cost_cents",
+                    "type": "number",
+                    "label": "Total Landed Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "worksheet_json",
+                    "type": "long_text",
+                    "label": "Worksheet Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charges_json",
+                    "type": "long_text",
+                    "label": "Charges Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "note",
+                    "type": "short_text",
+                    "label": "Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_role",
+                    "type": "short_text",
+                    "label": "Created Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cost Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cost-snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cost Snapshots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cost-snapshots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cost Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cost-snapshots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-270-import-shipment-landed-cost-allocation-app",
+            "name": "Import Shipment & Landed Cost Allocation",
+            "description": "Combine supplier invoice lines with freight, insurance, and handling charges using weight, units, value, or equal split bases per charge, with a per-SKU landed cost worksheet and immutable cost snapshots.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f3d5e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-270-import-shipment-landed-cost-allocation-forms",
+            "name": "Import Shipment & Landed Cost Allocation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Import Shipment & Landed Cost Allocation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-270-import-shipment-landed-cost-allocation-app",
+                "linkedSoftnAppId": "@packApp:fl-270-import-shipment-landed-cost-allocation-app"
+            },
+            "theme": {
+                "primaryColor": "#0f3d5e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "shipments",
+                    "displayName": "Shipments",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shipment-items",
+                    "displayName": "Shipment Items",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "item-weights",
+                    "displayName": "Item Weights",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inbound-charges",
+                    "displayName": "Inbound Charges",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cost-snapshots",
+                    "displayName": "Cost Snapshots",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_shipments",
+                    "kind": "chart",
+                    "name": "Total Shipments",
+                    "spec": {
+                        "formId": "@pack:shipments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_shipment_items",
+                    "kind": "chart",
+                    "name": "Total Shipment Items",
+                    "spec": {
+                        "formId": "@pack:shipment-items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_shipment_items",
+                    "kind": "chart",
+                    "name": "Shipment Items by Status",
+                    "spec": {
+                        "formId": "@pack:shipment-items",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_item_weights",
+                    "kind": "chart",
+                    "name": "Total Item Weights",
+                    "spec": {
+                        "formId": "@pack:item-weights",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_inbound_charges",
+                    "kind": "chart",
+                    "name": "Total Inbound Charges",
+                    "spec": {
+                        "formId": "@pack:inbound-charges",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Shipments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shipments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Shipment Items",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shipment-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Shipment Items by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:shipment-items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Item Weights",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:item-weights",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Inbound Charges",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:inbound-charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "shipment-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shipment-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "item-weights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "item-weights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inbound-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inbound-charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cost-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cost-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shipments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shipment-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shipment-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "item-weights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "item-weights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inbound-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inbound-charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cost-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cost-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

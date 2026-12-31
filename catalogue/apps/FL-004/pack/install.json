@@ -1,0 +1,2206 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-004-costume-hire",
+        "name": "FL-004 · Costume Hire & Fitting Reservations (SoftN + Reports)",
+        "description": "Theatrical and formal costume hire, wardrobe rental, and fancy dress management with cast fitting calendar, garment rail, temporary alteration notes, separate dress rehearsal bookings, cleaning queue turnaround gate, accessory checklists, bond and repair/stain ledgers, printable tickets, and CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-004",
+            "FL-004",
+            "wardrobe rental",
+            "fancy dress",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "garments",
+            "title": "Garments",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"garments\" in FL-004 · Costume Hire & Fitting Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Garments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-004-costume-hire-app",
+                    "table": "garments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "garment_code": "garment_code",
+                        "external_ref_id": "external_ref_id",
+                        "name": "name",
+                        "category": "category",
+                        "era_or_style": "era_or_style",
+                        "size_label": "size_label",
+                        "chest_cm": "chest_cm",
+                        "waist_cm": "waist_cm",
+                        "hip_cm": "hip_cm",
+                        "height_cm": "height_cm",
+                        "colour": "colour",
+                        "fabric_care": "fabric_care",
+                        "cleaning_method": "cleaning_method",
+                        "cleaning_buffer_days": "cleaning_buffer_days",
+                        "hire_rate_cents": "hire_rate_cents",
+                        "bond_cents": "bond_cents",
+                        "rack_location": "rack_location",
+                        "circulation_status": "circulation_status",
+                        "condition_grade": "condition_grade",
+                        "notes": "notes",
+                        "dry_cleaner_vendor": "dry_cleaner_vendor",
+                        "last_cleaned_at": "last_cleaned_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-004 · Costume Hire & Fitting Reservations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Garments",
+                    "description": "Read-only reporting view bound to SQLite table \"garments\" in FL-004 · Costume Hire & Fitting Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_code",
+                    "type": "short_text",
+                    "label": "Garment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "era_or_style",
+                    "type": "short_text",
+                    "label": "Era Or Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_label",
+                    "type": "short_text",
+                    "label": "Size Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chest_cm",
+                    "type": "number",
+                    "label": "Chest Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waist_cm",
+                    "type": "number",
+                    "label": "Waist Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hip_cm",
+                    "type": "number",
+                    "label": "Hip Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_cm",
+                    "type": "number",
+                    "label": "Height Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour",
+                    "type": "short_text",
+                    "label": "Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_care",
+                    "type": "short_text",
+                    "label": "Fabric Care",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleaning_method",
+                    "type": "short_text",
+                    "label": "Cleaning Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleaning_buffer_days",
+                    "type": "number",
+                    "label": "Cleaning Buffer Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_rate_cents",
+                    "type": "number",
+                    "label": "Hire Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bond_cents",
+                    "type": "number",
+                    "label": "Bond (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rack_location",
+                    "type": "short_text",
+                    "label": "Rack Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "circulation_status",
+                    "type": "short_text",
+                    "label": "Circulation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dry_cleaner_vendor",
+                    "type": "short_text",
+                    "label": "Dry Cleaner Vendor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_cleaned_at",
+                    "type": "short_text",
+                    "label": "Last Cleaned At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Garments by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:garments",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "garment-accessories",
+            "title": "Garment Accessories",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"garment_accessories\" in FL-004 · Costume Hire & Fitting Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Garment Accessories",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-004-costume-hire-app",
+                    "table": "garment_accessories",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "garment_id": "garment_id",
+                        "piece_name": "piece_name",
+                        "piece_type": "piece_type",
+                        "quantity": "quantity",
+                        "size_note": "size_note",
+                        "replacement_cost_cents": "replacement_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-004 · Costume Hire & Fitting Reservations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Garment Accessories",
+                    "description": "Read-only reporting view bound to SQLite table \"garment_accessories\" in FL-004 · Costume Hire & Fitting Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "piece_name",
+                    "type": "short_text",
+                    "label": "Piece Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "piece_type",
+                    "type": "short_text",
+                    "label": "Piece Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_note",
+                    "type": "short_text",
+                    "label": "Size Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Garment Accessories",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garment-accessories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Garment Accessories",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:garment-accessories",
+                                "titleField": "piece_name",
+                                "limit": 10,
+                                "subtitleField": "piece_type"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "performers",
+            "title": "Performers",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"performers\" in FL-004 · Costume Hire & Fitting Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Performers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-004-costume-hire-app",
+                    "table": "performers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "owner_user_id": "owner_user_id",
+                        "full_name": "full_name",
+                        "production_name": "production_name",
+                        "character_role": "character_role",
+                        "preferred_size": "preferred_size",
+                        "chest_cm": "chest_cm",
+                        "waist_cm": "waist_cm",
+                        "hip_cm": "hip_cm",
+                        "height_cm": "height_cm",
+                        "shoe_size": "shoe_size",
+                        "contact_note": "contact_note",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-004 · Costume Hire & Fitting Reservations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Performers",
+                    "description": "Read-only reporting view bound to SQLite table \"performers\" in FL-004 · Costume Hire & Fitting Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "production_name",
+                    "type": "short_text",
+                    "label": "Production Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "character_role",
+                    "type": "short_text",
+                    "label": "Character Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_size",
+                    "type": "short_text",
+                    "label": "Preferred Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chest_cm",
+                    "type": "number",
+                    "label": "Chest Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waist_cm",
+                    "type": "number",
+                    "label": "Waist Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hip_cm",
+                    "type": "number",
+                    "label": "Hip Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_cm",
+                    "type": "number",
+                    "label": "Height Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shoe_size",
+                    "type": "short_text",
+                    "label": "Shoe Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_note",
+                    "type": "short_text",
+                    "label": "Contact Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Performers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:performers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Performers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:performers",
+                                "titleField": "full_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fittings",
+            "title": "Fittings",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fittings\" in FL-004 · Costume Hire & Fitting Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fittings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-004-costume-hire-app",
+                    "table": "fittings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "fitting_ref": "fitting_ref",
+                        "owner_user_id": "owner_user_id",
+                        "performer_id": "performer_id",
+                        "garment_id": "garment_id",
+                        "session_type": "session_type",
+                        "production_name": "production_name",
+                        "fitting_date": "fitting_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "status": "status",
+                        "costumier_name": "costumier_name",
+                        "alteration_status": "alteration_status",
+                        "alteration_notes": "alteration_notes",
+                        "hem_adjust_cm": "hem_adjust_cm",
+                        "waist_adjust_cm": "waist_adjust_cm",
+                        "reversible_tacking": "reversible_tacking",
+                        "pinned_parts_json": "pinned_parts_json"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-004 · Costume Hire & Fitting Reservations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fittings",
+                    "description": "Read-only reporting view bound to SQLite table \"fittings\" in FL-004 · Costume Hire & Fitting Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitting_ref",
+                    "type": "short_text",
+                    "label": "Fitting Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performer_id",
+                    "type": "linked_record",
+                    "label": "Performer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:performers",
+                        "displayFieldIds": [
+                            "full_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "session_type",
+                    "type": "short_text",
+                    "label": "Session Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "production_name",
+                    "type": "short_text",
+                    "label": "Production Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitting_date",
+                    "type": "date",
+                    "label": "Fitting Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "costumier_name",
+                    "type": "short_text",
+                    "label": "Costumier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "alteration_status",
+                    "type": "short_text",
+                    "label": "Alteration Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "alteration_notes",
+                    "type": "long_text",
+                    "label": "Alteration Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hem_adjust_cm",
+                    "type": "number",
+                    "label": "Hem Adjust Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waist_adjust_cm",
+                    "type": "number",
+                    "label": "Waist Adjust Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversible_tacking",
+                    "type": "number",
+                    "label": "Reversible Tacking",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pinned_parts_json",
+                    "type": "long_text",
+                    "label": "Pinned Parts Json",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fittings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fittings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fittings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fittings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fittings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fittings",
+                                "titleField": "fitting_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loans",
+            "title": "Loans",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loans\" in FL-004 · Costume Hire & Fitting Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-004-costume-hire-app",
+                    "table": "loans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "loan_ref": "loan_ref",
+                        "owner_user_id": "owner_user_id",
+                        "performer_id": "performer_id",
+                        "garment_id": "garment_id",
+                        "fitting_id": "fitting_id",
+                        "booking_type": "booking_type",
+                        "production_name": "production_name",
+                        "pickup_date": "pickup_date",
+                        "due_return_date": "due_return_date",
+                        "cleaning_buffer_days": "cleaning_buffer_days",
+                        "status": "status",
+                        "picked_up_at": "picked_up_at",
+                        "returned_at": "returned_at",
+                        "checkout_condition": "checkout_condition",
+                        "return_condition": "return_condition",
+                        "checkout_checklist_json": "checkout_checklist_json",
+                        "return_checklist_json": "return_checklist_json",
+                        "hire_fee_cents": "hire_fee_cents",
+                        "bond_cents": "bond_cents",
+                        "alteration_fee_cents": "alteration_fee_cents",
+                        "notes": "notes",
+                        "docket_notes": "docket_notes",
+                        "return_inspector": "return_inspector"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-004 · Costume Hire & Fitting Reservations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loans",
+                    "description": "Read-only reporting view bound to SQLite table \"loans\" in FL-004 · Costume Hire & Fitting Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_ref",
+                    "type": "short_text",
+                    "label": "Loan Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performer_id",
+                    "type": "linked_record",
+                    "label": "Performer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:performers",
+                        "displayFieldIds": [
+                            "full_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "fitting_id",
+                    "type": "linked_record",
+                    "label": "Fitting",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:fittings",
+                        "displayFieldIds": [
+                            "fitting_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_type",
+                    "type": "short_text",
+                    "label": "Booking Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "production_name",
+                    "type": "short_text",
+                    "label": "Production Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_date",
+                    "type": "date",
+                    "label": "Pickup Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_return_date",
+                    "type": "date",
+                    "label": "Due Return Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cleaning_buffer_days",
+                    "type": "number",
+                    "label": "Cleaning Buffer Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "picked_up_at",
+                    "type": "short_text",
+                    "label": "Picked Up At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_at",
+                    "type": "short_text",
+                    "label": "Returned At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checkout_condition",
+                    "type": "short_text",
+                    "label": "Checkout Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_condition",
+                    "type": "short_text",
+                    "label": "Return Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checkout_checklist_json",
+                    "type": "long_text",
+                    "label": "Checkout Checklist Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_checklist_json",
+                    "type": "long_text",
+                    "label": "Return Checklist Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_fee_cents",
+                    "type": "number",
+                    "label": "Hire Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bond_cents",
+                    "type": "number",
+                    "label": "Bond (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "alteration_fee_cents",
+                    "type": "number",
+                    "label": "Alteration Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_notes",
+                    "type": "long_text",
+                    "label": "Docket Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_inspector",
+                    "type": "short_text",
+                    "label": "Return Inspector",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loans",
+                                "titleField": "loan_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cleaning-runs",
+            "title": "Cleaning Runs",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cleaning_runs\" in FL-004 · Costume Hire & Fitting Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cleaning Runs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-004-costume-hire-app",
+                    "table": "cleaning_runs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "run_ref": "run_ref",
+                        "garment_id": "garment_id",
+                        "source_loan_id": "source_loan_id",
+                        "status": "status",
+                        "cleaning_method": "cleaning_method",
+                        "buffer_days": "buffer_days",
+                        "queued_at": "queued_at",
+                        "due_ready_date": "due_ready_date",
+                        "started_at": "started_at",
+                        "completed_at": "completed_at",
+                        "cleaner_name": "cleaner_name",
+                        "inspection_passed": "inspection_passed",
+                        "press_checked": "press_checked",
+                        "accessories_verified": "accessories_verified",
+                        "stain_or_damage_notes": "stain_or_damage_notes",
+                        "released_by": "released_by",
+                        "batch_ticket_ref": "batch_ticket_ref",
+                        "chemical_or_temp_note": "chemical_or_temp_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-004 · Costume Hire & Fitting Reservations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cleaning Runs",
+                    "description": "Read-only reporting view bound to SQLite table \"cleaning_runs\" in FL-004 · Costume Hire & Fitting Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_ref",
+                    "type": "short_text",
+                    "label": "Run Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_loan_id",
+                    "type": "short_text",
+                    "label": "Source Loan",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleaning_method",
+                    "type": "short_text",
+                    "label": "Cleaning Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buffer_days",
+                    "type": "number",
+                    "label": "Buffer Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "queued_at",
+                    "type": "short_text",
+                    "label": "Queued At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_ready_date",
+                    "type": "date",
+                    "label": "Due Ready Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "started_at",
+                    "type": "short_text",
+                    "label": "Started At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleaner_name",
+                    "type": "short_text",
+                    "label": "Cleaner Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_passed",
+                    "type": "number",
+                    "label": "Inspection Passed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "press_checked",
+                    "type": "number",
+                    "label": "Press Checked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accessories_verified",
+                    "type": "number",
+                    "label": "Accessories Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stain_or_damage_notes",
+                    "type": "long_text",
+                    "label": "Stain Or Damage Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_ticket_ref",
+                    "type": "short_text",
+                    "label": "Batch Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chemical_or_temp_note",
+                    "type": "short_text",
+                    "label": "Chemical Or Temp Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cleaning Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cleaning-runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cleaning Runs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cleaning-runs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cleaning Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cleaning-runs",
+                                "titleField": "run_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "charges",
+            "title": "Charges",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-004 · Costume Hire & Fitting Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-004-costume-hire-app",
+                    "table": "charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "loan_id": "loan_id",
+                        "charge_type": "charge_type",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-004 · Costume Hire & Fitting Reservations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-004 · Costume Hire & Fitting Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_id",
+                    "type": "linked_record",
+                    "label": "Loan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loans",
+                        "displayFieldIds": [
+                            "loan_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "charge_type",
+                    "type": "short_text",
+                    "label": "Charge Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Charges by Charge Type",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "charge_type",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:charges",
+                                "titleField": "charge_type",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-004 · Costume Hire & Fitting Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-004-costume-hire-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "loan_id": "loan_id",
+                        "allocation": "allocation",
+                        "method": "method",
+                        "amount_cents": "amount_cents",
+                        "reference": "reference",
+                        "recorded_by": "recorded_by",
+                        "received_at": "received_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-004 · Costume Hire & Fitting Reservations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-004 · Costume Hire & Fitting Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_id",
+                    "type": "linked_record",
+                    "label": "Loan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loans",
+                        "displayFieldIds": [
+                            "loan_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocation",
+                    "type": "short_text",
+                    "label": "Allocation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_at",
+                    "type": "short_text",
+                    "label": "Received At",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-004-costume-hire-app",
+            "name": "FL-004 · Costume Hire & Fitting Reservations",
+            "description": "Theatrical and formal costume hire, wardrobe rental, and fancy dress management with cast fitting calendar, garment rail, temporary alteration notes, separate dress rehearsal bookings, cleaning queue turnaround gate, accessory checklists, bond and repair/stain ledgers, printable tickets, and CSV exports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-004-costume-hire-forms",
+            "name": "FL-004 · Costume Hire & Fitting Reservations Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-004 · Costume Hire & Fitting Reservations's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-004-costume-hire-app",
+                "linkedSoftnAppId": "@packApp:fl-004-costume-hire-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "garments",
+                    "displayName": "Garments",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "garment-accessories",
+                    "displayName": "Garment Accessories",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "performers",
+                    "displayName": "Performers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fittings",
+                    "displayName": "Fittings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loans",
+                    "displayName": "Loans",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cleaning-runs",
+                    "displayName": "Cleaning Runs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "charges",
+                    "displayName": "Charges",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_garments",
+                    "kind": "chart",
+                    "name": "Total Garments",
+                    "spec": {
+                        "formId": "@pack:garments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_garments",
+                    "kind": "chart",
+                    "name": "Garments by Category",
+                    "spec": {
+                        "formId": "@pack:garments",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_garment_accessories",
+                    "kind": "chart",
+                    "name": "Total Garment Accessories",
+                    "spec": {
+                        "formId": "@pack:garment-accessories",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_performers",
+                    "kind": "chart",
+                    "name": "Total Performers",
+                    "spec": {
+                        "formId": "@pack:performers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_fittings",
+                    "kind": "chart",
+                    "name": "Total Fittings",
+                    "spec": {
+                        "formId": "@pack:fittings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Garments by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Garment Accessories",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:garment-accessories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Performers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:performers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Fittings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fittings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garment-accessories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garment-accessories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fittings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fittings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cleaning-runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cleaning-runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garment-accessories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garment-accessories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fittings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fittings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cleaning-runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cleaning-runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

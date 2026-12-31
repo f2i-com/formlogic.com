@@ -1,0 +1,2053 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-126-tree-inventory-arborist",
+        "name": "FL-126 · Tree Inventory & Arborist Work Requests (SoftN + Reports)",
+        "description": "Property plan tree inventory, dated photographic history, arborist observations, follow-up work requests, and crew site visits where retiring a tree marker preserves all prior observations. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-126",
+            "FL-126",
+            "urban forestry",
+            "tree register",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "sites",
+            "title": "Sites",
+            "icon": "Trees",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-126 · Tree Inventory & Arborist Work Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sites",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-126-tree-inventory-arborist-app",
+                    "table": "sites",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "site_code": "site_code",
+                        "name": "name",
+                        "address": "address",
+                        "zones_csv": "zones_csv",
+                        "plan_label": "plan_label",
+                        "plan_ref_url": "plan_ref_url",
+                        "property_contact": "property_contact",
+                        "owner_user_id": "owner_user_id",
+                        "owner_notes": "owner_notes",
+                        "owner_note_by": "owner_note_by",
+                        "internal_notes": "internal_notes",
+                        "site_contract_rate_cents": "site_contract_rate_cents",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-126 · Tree Inventory & Arborist Work Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sites",
+                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-126 · Tree Inventory & Arborist Work Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_code",
+                    "type": "short_text",
+                    "label": "Site Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "address",
+                    "type": "long_text",
+                    "label": "Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zones_csv",
+                    "type": "short_text",
+                    "label": "Zones CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_label",
+                    "type": "short_text",
+                    "label": "Plan Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_ref_url",
+                    "type": "url",
+                    "label": "Plan Ref URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "property_contact",
+                    "type": "short_text",
+                    "label": "Property Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_notes",
+                    "type": "long_text",
+                    "label": "Owner Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_note_by",
+                    "type": "short_text",
+                    "label": "Owner Note By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_contract_rate_cents",
+                    "type": "number",
+                    "label": "Site Contract Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sites",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trees",
+            "title": "Trees",
+            "icon": "Trees",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trees\" in FL-126 · Tree Inventory & Arborist Work Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trees",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-126-tree-inventory-arborist-app",
+                    "table": "trees",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "tag_code": "tag_code",
+                        "site_id": "site_id",
+                        "owner_user_id": "owner_user_id",
+                        "zone_name": "zone_name",
+                        "species_common": "species_common",
+                        "species_botanical": "species_botanical",
+                        "dbh_mm": "dbh_mm",
+                        "height_dm": "height_dm",
+                        "canopy_spread_dm": "canopy_spread_dm",
+                        "map_x_tenths": "map_x_tenths",
+                        "map_y_tenths": "map_y_tenths",
+                        "health_rating": "health_rating",
+                        "risk_level": "risk_level",
+                        "planted_date": "planted_date",
+                        "heritage_protected": "heritage_protected",
+                        "notes": "notes",
+                        "status": "status",
+                        "retired_date": "retired_date",
+                        "retired_reason": "retired_reason",
+                        "retired_by": "retired_by",
+                        "council_permit_ref": "council_permit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-126 · Tree Inventory & Arborist Work Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trees",
+                    "description": "Read-only reporting view bound to SQLite table \"trees\" in FL-126 · Tree Inventory & Arborist Work Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_code",
+                    "type": "short_text",
+                    "label": "Tag Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "species_common",
+                    "type": "short_text",
+                    "label": "Species Common",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "species_botanical",
+                    "type": "short_text",
+                    "label": "Species Botanical",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dbh_mm",
+                    "type": "number",
+                    "label": "Dbh Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_dm",
+                    "type": "number",
+                    "label": "Height Dm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "canopy_spread_dm",
+                    "type": "number",
+                    "label": "Canopy Spread Dm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "map_x_tenths",
+                    "type": "number",
+                    "label": "Map X Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "map_y_tenths",
+                    "type": "number",
+                    "label": "Map Y Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "health_rating",
+                    "type": "short_text",
+                    "label": "Health Rating",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "risk_level",
+                    "type": "short_text",
+                    "label": "Risk Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planted_date",
+                    "type": "date",
+                    "label": "Planted Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "heritage_protected",
+                    "type": "number",
+                    "label": "Heritage Protected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retired_date",
+                    "type": "date",
+                    "label": "Retired Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retired_reason",
+                    "type": "long_text",
+                    "label": "Retired Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retired_by",
+                    "type": "short_text",
+                    "label": "Retired By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "council_permit_ref",
+                    "type": "short_text",
+                    "label": "Council Permit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trees",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trees",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Trees by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trees",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trees",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trees",
+                                "titleField": "tag_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "observations",
+            "title": "Observations",
+            "icon": "Trees",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"observations\" in FL-126 · Tree Inventory & Arborist Work Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Observations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-126-tree-inventory-arborist-app",
+                    "table": "observations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "observation_number": "observation_number",
+                        "tree_id": "tree_id",
+                        "site_id": "site_id",
+                        "owner_user_id": "owner_user_id",
+                        "observed_date": "observed_date",
+                        "arborist_name": "arborist_name",
+                        "health_rating": "health_rating",
+                        "risk_level": "risk_level",
+                        "dbh_mm": "dbh_mm",
+                        "canopy_condition": "canopy_condition",
+                        "defects_noted": "defects_noted",
+                        "recommended_action": "recommended_action",
+                        "followup_date": "followup_date",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-126 · Tree Inventory & Arborist Work Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Observations",
+                    "description": "Read-only reporting view bound to SQLite table \"observations\" in FL-126 · Tree Inventory & Arborist Work Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observation_number",
+                    "type": "short_text",
+                    "label": "Observation Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tree_id",
+                    "type": "linked_record",
+                    "label": "Tree",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trees",
+                        "displayFieldIds": [
+                            "tag_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_date",
+                    "type": "date",
+                    "label": "Observed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arborist_name",
+                    "type": "short_text",
+                    "label": "Arborist Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "health_rating",
+                    "type": "short_text",
+                    "label": "Health Rating",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "risk_level",
+                    "type": "short_text",
+                    "label": "Risk Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dbh_mm",
+                    "type": "number",
+                    "label": "Dbh Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "canopy_condition",
+                    "type": "short_text",
+                    "label": "Canopy Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "defects_noted",
+                    "type": "short_text",
+                    "label": "Defects Noted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommended_action",
+                    "type": "short_text",
+                    "label": "Recommended Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "followup_date",
+                    "type": "date",
+                    "label": "Followup Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Observations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:observations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Observations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:observations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Observations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:observations",
+                                "titleField": "observation_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "photos",
+            "title": "Photos",
+            "icon": "Trees",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"photos\" in FL-126 · Tree Inventory & Arborist Work Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Photos",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-126-tree-inventory-arborist-app",
+                    "table": "photos",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "photo_number": "photo_number",
+                        "tree_id": "tree_id",
+                        "site_id": "site_id",
+                        "observation_id": "observation_id",
+                        "owner_user_id": "owner_user_id",
+                        "taken_date": "taken_date",
+                        "caption": "caption",
+                        "photo_tag": "photo_tag",
+                        "photo_url": "photo_url",
+                        "camera_ref": "camera_ref",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-126 · Tree Inventory & Arborist Work Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Photos",
+                    "description": "Read-only reporting view bound to SQLite table \"photos\" in FL-126 · Tree Inventory & Arborist Work Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_number",
+                    "type": "short_text",
+                    "label": "Photo Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tree_id",
+                    "type": "linked_record",
+                    "label": "Tree",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trees",
+                        "displayFieldIds": [
+                            "tag_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "observation_id",
+                    "type": "linked_record",
+                    "label": "Observation",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:observations",
+                        "displayFieldIds": [
+                            "observation_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "taken_date",
+                    "type": "date",
+                    "label": "Taken Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "caption",
+                    "type": "short_text",
+                    "label": "Caption",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_tag",
+                    "type": "short_text",
+                    "label": "Photo Tag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "camera_ref",
+                    "type": "short_text",
+                    "label": "Camera Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Photos",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:photos",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Photos by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:photos",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Photos",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:photos",
+                                "titleField": "photo_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requests",
+            "title": "Requests",
+            "icon": "Trees",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-126 · Tree Inventory & Arborist Work Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-126-tree-inventory-arborist-app",
+                    "table": "requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_number": "request_number",
+                        "tree_id": "tree_id",
+                        "site_id": "site_id",
+                        "observation_id": "observation_id",
+                        "owner_user_id": "owner_user_id",
+                        "requested_date": "requested_date",
+                        "work_type": "work_type",
+                        "priority": "priority",
+                        "due_date": "due_date",
+                        "followup_date": "followup_date",
+                        "scope_summary": "scope_summary",
+                        "quoted_cost_cents": "quoted_cost_cents",
+                        "internal_cost_cents": "internal_cost_cents",
+                        "margin_cents": "margin_cents",
+                        "assigned_crew": "assigned_crew",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "approved_date": "approved_date",
+                        "approved_by": "approved_by",
+                        "completed_date": "completed_date",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "cancelled_at": "cancelled_at",
+                        "cancel_reason": "cancel_reason",
+                        "permit_required": "permit_required"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-126 · Tree Inventory & Arborist Work Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-126 · Tree Inventory & Arborist Work Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_number",
+                    "type": "short_text",
+                    "label": "Request Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tree_id",
+                    "type": "linked_record",
+                    "label": "Tree",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trees",
+                        "displayFieldIds": [
+                            "tag_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "observation_id",
+                    "type": "linked_record",
+                    "label": "Observation",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:observations",
+                        "displayFieldIds": [
+                            "observation_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_type",
+                    "type": "short_text",
+                    "label": "Work Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "followup_date",
+                    "type": "date",
+                    "label": "Followup Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scope_summary",
+                    "type": "long_text",
+                    "label": "Scope Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_cost_cents",
+                    "type": "number",
+                    "label": "Quoted Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_cost_cents",
+                    "type": "number",
+                    "label": "Internal Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_cents",
+                    "type": "number",
+                    "label": "Margin (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_crew",
+                    "type": "short_text",
+                    "label": "Assigned Crew",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "permit_required",
+                    "type": "number",
+                    "label": "Permit Required",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requests by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requests",
+                                "titleField": "request_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "Trees",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-126 · Tree Inventory & Arborist Work Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-126-tree-inventory-arborist-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "visit_number": "visit_number",
+                        "request_id": "request_id",
+                        "tree_id": "tree_id",
+                        "site_id": "site_id",
+                        "owner_user_id": "owner_user_id",
+                        "visit_date": "visit_date",
+                        "arborist_name": "arborist_name",
+                        "crew_name": "crew_name",
+                        "hours_tenths": "hours_tenths",
+                        "work_performed": "work_performed",
+                        "followup_date": "followup_date",
+                        "labour_cost_cents": "labour_cost_cents",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "completed_date": "completed_date",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-126 · Tree Inventory & Arborist Work Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-126 · Tree Inventory & Arborist Work Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_number",
+                    "type": "short_text",
+                    "label": "Visit Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tree_id",
+                    "type": "linked_record",
+                    "label": "Tree",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trees",
+                        "displayFieldIds": [
+                            "tag_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arborist_name",
+                    "type": "short_text",
+                    "label": "Arborist Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_name",
+                    "type": "short_text",
+                    "label": "Crew Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hours_tenths",
+                    "type": "number",
+                    "label": "Hours Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_performed",
+                    "type": "short_text",
+                    "label": "Work Performed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "followup_date",
+                    "type": "date",
+                    "label": "Followup Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_cost_cents",
+                    "type": "number",
+                    "label": "Labour Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "visit_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-126-tree-inventory-arborist-app",
+            "name": "FL-126 · Tree Inventory & Arborist Work Requests",
+            "description": "Property plan tree inventory, dated photographic history, arborist observations, follow-up work requests, and crew site visits where retiring a tree marker preserves all prior observations.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-126-tree-inventory-arborist-forms",
+            "name": "FL-126 · Tree Inventory & Arborist Work Requests Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-126 · Tree Inventory & Arborist Work Requests's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-126-tree-inventory-arborist-app",
+                "linkedSoftnAppId": "@packApp:fl-126-tree-inventory-arborist-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "sites",
+                    "displayName": "Sites",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trees",
+                    "displayName": "Trees",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "observations",
+                    "displayName": "Observations",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "photos",
+                    "displayName": "Photos",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requests",
+                    "displayName": "Requests",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_sites",
+                    "kind": "chart",
+                    "name": "Total Sites",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_sites",
+                    "kind": "chart",
+                    "name": "Sites by Status",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_trees",
+                    "kind": "chart",
+                    "name": "Total Trees",
+                    "spec": {
+                        "formId": "@pack:trees",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_trees",
+                    "kind": "chart",
+                    "name": "Trees by Status",
+                    "spec": {
+                        "formId": "@pack:trees",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_observations",
+                    "kind": "chart",
+                    "name": "Total Observations",
+                    "spec": {
+                        "formId": "@pack:observations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_photos",
+                    "kind": "chart",
+                    "name": "Total Photos",
+                    "spec": {
+                        "formId": "@pack:photos",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Trees",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trees",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Trees by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:trees",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Observations",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:observations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Photos",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:photos",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trees",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trees",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "observations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "observations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trees",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trees",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "observations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "observations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

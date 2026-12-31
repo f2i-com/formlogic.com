@@ -1,0 +1,38 @@
+{
+  "id": "fl-211-it-support-retainers",
+  "slug": "fl-211-it-support-retainers",
+  "catalogueId": "FL-211",
+  "name": "IT Support Retainer & Hours Tracking",
+  "shortName": "IT Support Retainer & Hours Tracking",
+  "description": "Sell monthly IT support retainer hours, log included work in configurable billing increments while separating quoted extras, track reversible adjustments, share customer statements without internal technician notes, and manage Owner-only invoicing.",
+  "icon": "Layers",
+  "category": "IT & digital services",
+  "tags": [
+    "managed services",
+    "prepaid support"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-211-it-support-retainers.softn",
+  "softnArchiveSha256": "8cb698052096ce914bb113e01dcd2c1168b7705f4893982b16803cfcb4a514c2",
+  "softnPackAppId": "fl-211-it-support-retainers-app",
+  "formsPackAppId": "fl-211-it-support-retainers-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "clients",
+    "plans",
+    "periods",
+    "tickets",
+    "entries",
+    "adjustments",
+    "invoices"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

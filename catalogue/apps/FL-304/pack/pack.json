@@ -1,0 +1,56 @@
+{
+    "id": "fl-304-service-van-stock-refill-lists",
+    "slug": "fl-304-service-van-stock-refill-lists",
+    "catalogueId": "FL-304",
+    "name": "Service Van Stock & Refill Lists",
+    "shortName": "Service Van Stock & Refill Lists",
+    "description": "Phone-friendly mobile stock control for field service vans and workshop storekeepers: deduct parts fitted at jobs, record unused returns against original job issues, and generate depot refill pick lists with exact partial fulfilment and shortage visibility.",
+    "icon": "Layers",
+    "category": "Field service and call-outs",
+    "tags": [
+        "fl-304"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-304-service-van-stock-refill-lists.softn",
+    "softnArchiveSha256": "579bbc0b7ef6a6cc2c0c0619f02f48248ebda5732a2a10e87d2e6637843f1e46",
+    "softnPackAppId": "fl-304-service-van-stock-refill-lists-app",
+    "formsPackAppId": "fl-304-service-van-stock-refill-lists-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "vans": 2,
+            "parts": 4,
+            "stock_targets": 5,
+            "job_issues": 4,
+            "unused_returns": 1,
+            "refills": 2
+        }
+    },
+    "tables": [
+        "vans",
+        "parts",
+        "stock_targets",
+        "job_issues",
+        "unused_returns",
+        "refills"
+    ],
+    "writableTables": [
+        "vans"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

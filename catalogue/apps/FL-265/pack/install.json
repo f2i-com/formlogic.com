@@ -1,0 +1,2105 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-265-plant-hire-minimum-hours-rate-checks",
+        "name": "Plant Hire Minimum Hours & Rate Checks (SoftN + Forms)",
+        "description": "Rebuild expected wet-hire plant supplier charges per machine-shift from signed daily dockets, call-out minima, unpaid breaks, and contracted inclusions, then compare rate-by-rate against billed invoice lines.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-265",
+            "plant-hire",
+            "minimum-hours",
+            "civil-contractors",
+            "rate-checks"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "plants",
+            "title": "Plants",
+            "icon": "HardHat",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"plants\" in Plant Hire Minimum Hours & Rate Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plants",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-265-plant-hire-minimum-hours-rate-checks-app",
+                    "table": "plants",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plant_code": "plant_code",
+                        "machine_name": "machine_name",
+                        "plant_class": "plant_class",
+                        "supplier_code": "supplier_code",
+                        "supplier_name": "supplier_name",
+                        "registration_or_serial": "registration_or_serial",
+                        "hire_basis": "hire_basis",
+                        "status": "status",
+                        "site_project_code": "site_project_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plants",
+                    "description": "Synced live to SQLite table \"plants\" in Plant Hire Minimum Hours & Rate Checks. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_code",
+                    "type": "short_text",
+                    "label": "Plant Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_name",
+                    "type": "short_text",
+                    "label": "Machine Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_class",
+                    "type": "short_text",
+                    "label": "Plant Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "registration_or_serial",
+                    "type": "short_text",
+                    "label": "Registration Or Serial",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_basis",
+                    "type": "short_text",
+                    "label": "Hire Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_project_code",
+                    "type": "short_text",
+                    "label": "Site Project Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Plants by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plants",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plants",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rate-cards",
+            "title": "Rate Cards",
+            "icon": "HardHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rate_cards\" in Plant Hire Minimum Hours & Rate Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rate Cards",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-265-plant-hire-minimum-hours-rate-checks-app",
+                    "table": "rate_cards",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plant_id": "plant_id",
+                        "card_code": "card_code",
+                        "shift_type": "shift_type",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "min_hours_milli": "min_hours_milli",
+                        "standard_hours_cap_milli": "standard_hours_cap_milli",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "overtime_rate_cents": "overtime_rate_cents",
+                        "standby_rate_cents": "standby_rate_cents",
+                        "default_break_minutes": "default_break_minutes",
+                        "fuel_included": "fuel_included",
+                        "operator_included": "operator_included",
+                        "attachments_included": "attachments_included",
+                        "travel_float_included": "travel_float_included",
+                        "inclusions_summary": "inclusions_summary",
+                        "status": "status",
+                        "contract_ref": "contract_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Plant Hire Minimum Hours & Rate Checks application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rate Cards",
+                    "description": "Read-only reporting view bound to SQLite table \"rate_cards\" in Plant Hire Minimum Hours & Rate Checks. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_id",
+                    "type": "linked_record",
+                    "label": "Plant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plants",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "card_code",
+                    "type": "short_text",
+                    "label": "Card Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_type",
+                    "type": "short_text",
+                    "label": "Shift Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_hours_milli",
+                    "type": "number",
+                    "label": "Min Hours Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standard_hours_cap_milli",
+                    "type": "number",
+                    "label": "Standard Hours Cap Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overtime_rate_cents",
+                    "type": "number",
+                    "label": "Overtime Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "standby_rate_cents",
+                    "type": "number",
+                    "label": "Standby Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_break_minutes",
+                    "type": "number",
+                    "label": "Default Break Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fuel_included",
+                    "type": "number",
+                    "label": "Fuel Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_included",
+                    "type": "number",
+                    "label": "Operator Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attachments_included",
+                    "type": "number",
+                    "label": "Attachments Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "travel_float_included",
+                    "type": "number",
+                    "label": "Travel Float Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inclusions_summary",
+                    "type": "long_text",
+                    "label": "Inclusions Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_ref",
+                    "type": "short_text",
+                    "label": "Contract Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rate Cards",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rate-cards",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rate Cards by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rate-cards",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rate Cards",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rate-cards",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shifts",
+            "title": "Shifts",
+            "icon": "HardHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shifts\" in Plant Hire Minimum Hours & Rate Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shifts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-265-plant-hire-minimum-hours-rate-checks-app",
+                    "table": "shifts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plant_id": "plant_id",
+                        "rate_card_id": "rate_card_id",
+                        "shift_date": "shift_date",
+                        "shift_type": "shift_type",
+                        "site_area": "site_area",
+                        "snap_min_hours_milli": "snap_min_hours_milli",
+                        "snap_standard_cap_milli": "snap_standard_cap_milli",
+                        "snap_hourly_rate_cents": "snap_hourly_rate_cents",
+                        "snap_overtime_rate_cents": "snap_overtime_rate_cents",
+                        "snap_standby_rate_cents": "snap_standby_rate_cents",
+                        "snap_fuel_included": "snap_fuel_included",
+                        "snap_operator_included": "snap_operator_included",
+                        "snap_attachments_included": "snap_attachments_included",
+                        "snap_travel_float_included": "snap_travel_float_included",
+                        "docket_count": "docket_count",
+                        "gross_worked_milli": "gross_worked_milli",
+                        "unpaid_break_milli": "unpaid_break_milli",
+                        "net_worked_milli": "net_worked_milli",
+                        "minimum_topup_milli": "minimum_topup_milli",
+                        "billable_hours_milli": "billable_hours_milli",
+                        "standard_billable_milli": "standard_billable_milli",
+                        "overtime_billable_milli": "overtime_billable_milli",
+                        "standby_milli": "standby_milli",
+                        "expected_standard_cents": "expected_standard_cents",
+                        "expected_overtime_cents": "expected_overtime_cents",
+                        "expected_standby_cents": "expected_standby_cents",
+                        "expected_extras_cents": "expected_extras_cents",
+                        "expected_total_cents": "expected_total_cents",
+                        "billed_total_cents": "billed_total_cents",
+                        "variance_cents": "variance_cents",
+                        "open_variances_count": "open_variances_count",
+                        "status": "status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "approval_note": "approval_note",
+                        "last_approved_summary": "last_approved_summary"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Plant Hire Minimum Hours & Rate Checks application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shifts",
+                    "description": "Read-only reporting view bound to SQLite table \"shifts\" in Plant Hire Minimum Hours & Rate Checks. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_id",
+                    "type": "linked_record",
+                    "label": "Plant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plants",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rate_card_id",
+                    "type": "linked_record",
+                    "label": "Rate Card",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rate-cards",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_type",
+                    "type": "short_text",
+                    "label": "Shift Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_area",
+                    "type": "short_text",
+                    "label": "Site Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snap_min_hours_milli",
+                    "type": "number",
+                    "label": "Snap Min Hours Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snap_standard_cap_milli",
+                    "type": "number",
+                    "label": "Snap Standard Cap Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snap_hourly_rate_cents",
+                    "type": "url",
+                    "label": "Snap Hourly Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snap_overtime_rate_cents",
+                    "type": "number",
+                    "label": "Snap Overtime Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snap_standby_rate_cents",
+                    "type": "number",
+                    "label": "Snap Standby Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snap_fuel_included",
+                    "type": "number",
+                    "label": "Snap Fuel Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snap_operator_included",
+                    "type": "number",
+                    "label": "Snap Operator Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snap_attachments_included",
+                    "type": "number",
+                    "label": "Snap Attachments Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snap_travel_float_included",
+                    "type": "number",
+                    "label": "Snap Travel Float Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_count",
+                    "type": "number",
+                    "label": "Docket Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_worked_milli",
+                    "type": "number",
+                    "label": "Gross Worked Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unpaid_break_milli",
+                    "type": "number",
+                    "label": "Unpaid Break Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_worked_milli",
+                    "type": "number",
+                    "label": "Net Worked Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "minimum_topup_milli",
+                    "type": "number",
+                    "label": "Minimum Topup Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billable_hours_milli",
+                    "type": "number",
+                    "label": "Billable Hours Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standard_billable_milli",
+                    "type": "number",
+                    "label": "Standard Billable Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overtime_billable_milli",
+                    "type": "number",
+                    "label": "Overtime Billable Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standby_milli",
+                    "type": "number",
+                    "label": "Standby Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_standard_cents",
+                    "type": "number",
+                    "label": "Expected Standard (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_overtime_cents",
+                    "type": "number",
+                    "label": "Expected Overtime (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_standby_cents",
+                    "type": "number",
+                    "label": "Expected Standby (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_extras_cents",
+                    "type": "number",
+                    "label": "Expected Extras (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_total_cents",
+                    "type": "number",
+                    "label": "Expected Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_total_cents",
+                    "type": "number",
+                    "label": "Billed Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_variances_count",
+                    "type": "number",
+                    "label": "Open Variances Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_note",
+                    "type": "short_text",
+                    "label": "Approval Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_approved_summary",
+                    "type": "long_text",
+                    "label": "Last Approved Summary",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shifts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shifts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shifts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shifts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shifts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shifts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "signed-dockets",
+            "title": "Signed Dockets",
+            "icon": "HardHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"signed_dockets\" in Plant Hire Minimum Hours & Rate Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Signed Dockets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-265-plant-hire-minimum-hours-rate-checks-app",
+                    "table": "signed_dockets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plant_id": "plant_id",
+                        "shift_id": "shift_id",
+                        "docket_number": "docket_number",
+                        "operator_name": "operator_name",
+                        "signed_by_supervisor": "signed_by_supervisor",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "worked_hours_milli": "worked_hours_milli",
+                        "unpaid_break_minutes": "unpaid_break_minutes",
+                        "standby_hours_milli": "standby_hours_milli",
+                        "approved_extra_cents": "approved_extra_cents",
+                        "extra_description": "extra_description",
+                        "work_summary": "work_summary",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Plant Hire Minimum Hours & Rate Checks application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Signed Dockets",
+                    "description": "Read-only reporting view bound to SQLite table \"signed_dockets\" in Plant Hire Minimum Hours & Rate Checks. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_id",
+                    "type": "linked_record",
+                    "label": "Plant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plants",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "docket_number",
+                    "type": "short_text",
+                    "label": "Docket Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_supervisor",
+                    "type": "short_text",
+                    "label": "Signed By Supervisor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "worked_hours_milli",
+                    "type": "number",
+                    "label": "Worked Hours Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unpaid_break_minutes",
+                    "type": "number",
+                    "label": "Unpaid Break Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standby_hours_milli",
+                    "type": "number",
+                    "label": "Standby Hours Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_extra_cents",
+                    "type": "number",
+                    "label": "Approved Extra (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extra_description",
+                    "type": "long_text",
+                    "label": "Extra Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_summary",
+                    "type": "long_text",
+                    "label": "Work Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Signed Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:signed-dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Signed Dockets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:signed-dockets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Signed Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:signed-dockets",
+                                "titleField": "docket_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "billed-lines",
+            "title": "Billed Lines",
+            "icon": "HardHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"billed_lines\" in Plant Hire Minimum Hours & Rate Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Billed Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-265-plant-hire-minimum-hours-rate-checks-app",
+                    "table": "billed_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plant_id": "plant_id",
+                        "shift_id": "shift_id",
+                        "invoice_number": "invoice_number",
+                        "invoice_line_number": "invoice_line_number",
+                        "charge_category": "charge_category",
+                        "description": "description",
+                        "billed_hours_milli": "billed_hours_milli",
+                        "billed_rate_cents": "billed_rate_cents",
+                        "billed_cents": "billed_cents",
+                        "invoice_date": "invoice_date",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Plant Hire Minimum Hours & Rate Checks application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Billed Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"billed_lines\" in Plant Hire Minimum Hours & Rate Checks. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_id",
+                    "type": "linked_record",
+                    "label": "Plant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plants",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "invoice_number",
+                    "type": "short_text",
+                    "label": "Invoice Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_line_number",
+                    "type": "short_text",
+                    "label": "Invoice Line Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_category",
+                    "type": "short_text",
+                    "label": "Charge Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_hours_milli",
+                    "type": "number",
+                    "label": "Billed Hours Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_rate_cents",
+                    "type": "number",
+                    "label": "Billed Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_cents",
+                    "type": "number",
+                    "label": "Billed (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_date",
+                    "type": "date",
+                    "label": "Invoice Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Billed Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:billed-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Billed Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:billed-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Billed Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:billed-lines",
+                                "titleField": "invoice_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "variances",
+            "title": "Variances",
+            "icon": "HardHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"variances\" in Plant Hire Minimum Hours & Rate Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Variances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-265-plant-hire-minimum-hours-rate-checks-app",
+                    "table": "variances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plant_id": "plant_id",
+                        "shift_id": "shift_id",
+                        "charge_category": "charge_category",
+                        "variance_code": "variance_code",
+                        "explanation": "explanation",
+                        "expected_hours_milli": "expected_hours_milli",
+                        "billed_hours_milli": "billed_hours_milli",
+                        "expected_rate_cents": "expected_rate_cents",
+                        "billed_rate_cents": "billed_rate_cents",
+                        "expected_cents": "expected_cents",
+                        "billed_cents": "billed_cents",
+                        "variance_cents": "variance_cents",
+                        "status": "status",
+                        "resolution_note": "resolution_note",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Plant Hire Minimum Hours & Rate Checks application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Variances",
+                    "description": "Read-only reporting view bound to SQLite table \"variances\" in Plant Hire Minimum Hours & Rate Checks. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_id",
+                    "type": "linked_record",
+                    "label": "Plant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plants",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "charge_category",
+                    "type": "short_text",
+                    "label": "Charge Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_code",
+                    "type": "short_text",
+                    "label": "Variance Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "explanation",
+                    "type": "short_text",
+                    "label": "Explanation",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_hours_milli",
+                    "type": "number",
+                    "label": "Expected Hours Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_hours_milli",
+                    "type": "number",
+                    "label": "Billed Hours Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_rate_cents",
+                    "type": "number",
+                    "label": "Expected Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_rate_cents",
+                    "type": "number",
+                    "label": "Billed Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_cents",
+                    "type": "number",
+                    "label": "Expected (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_cents",
+                    "type": "number",
+                    "label": "Billed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Variances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Variances by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Variances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:variances",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-265-plant-hire-minimum-hours-rate-checks-app",
+            "name": "Plant Hire Minimum Hours & Rate Checks",
+            "description": "Rebuild expected wet-hire plant supplier charges per machine-shift from signed daily dockets, call-out minima, unpaid breaks, and contracted inclusions, then compare rate-by-rate against billed invoice lines.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-265-plant-hire-minimum-hours-rate-checks-forms",
+            "name": "Plant Hire Minimum Hours & Rate Checks Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Plant Hire Minimum Hours & Rate Checks's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-265-plant-hire-minimum-hours-rate-checks-app",
+                "linkedSoftnAppId": "@packApp:fl-265-plant-hire-minimum-hours-rate-checks-app"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "plants",
+                    "displayName": "Plants",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rate-cards",
+                    "displayName": "Rate Cards",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shifts",
+                    "displayName": "Shifts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "signed-dockets",
+                    "displayName": "Signed Dockets",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "billed-lines",
+                    "displayName": "Billed Lines",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "variances",
+                    "displayName": "Variances",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_plants",
+                    "kind": "chart",
+                    "name": "Total Plants",
+                    "spec": {
+                        "formId": "@pack:plants",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_plants",
+                    "kind": "chart",
+                    "name": "Plants by Status",
+                    "spec": {
+                        "formId": "@pack:plants",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rate_cards",
+                    "kind": "chart",
+                    "name": "Total Rate Cards",
+                    "spec": {
+                        "formId": "@pack:rate-cards",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_rate_cards",
+                    "kind": "chart",
+                    "name": "Rate Cards by Status",
+                    "spec": {
+                        "formId": "@pack:rate-cards",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_shifts",
+                    "kind": "chart",
+                    "name": "Total Shifts",
+                    "spec": {
+                        "formId": "@pack:shifts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_signed_dockets",
+                    "kind": "chart",
+                    "name": "Total Signed Dockets",
+                    "spec": {
+                        "formId": "@pack:signed-dockets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Plants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:plants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Plants by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:plants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Rate Cards",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rate-cards",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Rate Cards by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:rate-cards",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Shifts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shifts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Signed Dockets",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:signed-dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "plants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plants",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "plants",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "rate-cards",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rate-cards",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shifts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shifts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "signed-dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "signed-dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "billed-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "billed-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "plants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rate-cards",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rate-cards",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shifts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shifts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "signed-dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "signed-dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "billed-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "billed-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

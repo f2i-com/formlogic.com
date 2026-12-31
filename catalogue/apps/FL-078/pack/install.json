@@ -1,0 +1,2226 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-078-restaurant-set-menu-preorders",
+        "name": "FL-078 · Restaurant Set Menu Preorders (SoftN + Reports)",
+        "description": "Australian restaurant function & group dining set-menu preorder manager featuring a live Service Sitting & Kitchen Dish-Count Board, Table Seat-by-Seat Preorder & Allergy Matrix with atomic per-course dish tallies, special guest requests review, cutoff freeze locks, printable kitchen prep & table running sheets, and manual deposit/balance tracking. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-078",
+            "FL-078",
+            "group dining",
+            "function meals",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "set-menus",
+            "title": "Set Menus",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"set_menus\" in FL-078 · Restaurant Set Menu Preorders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Set Menus",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-078-restaurant-set-menu-preorders-app",
+                    "table": "set_menus",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "menu_code": "menu_code",
+                        "menu_name": "menu_name",
+                        "description": "description",
+                        "price_per_head_cents": "price_per_head_cents",
+                        "required_courses_json": "required_courses_json",
+                        "default_cutoff_hours": "default_cutoff_hours",
+                        "menu_reference_url": "menu_reference_url",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-078 · Restaurant Set Menu Preorders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Set Menus",
+                    "description": "Read-only reporting view bound to SQLite table \"set_menus\" in FL-078 · Restaurant Set Menu Preorders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "menu_code",
+                    "type": "short_text",
+                    "label": "Menu Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "menu_name",
+                    "type": "short_text",
+                    "label": "Menu Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_per_head_cents",
+                    "type": "number",
+                    "label": "Price Per Head (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_courses_json",
+                    "type": "long_text",
+                    "label": "Required Courses Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_cutoff_hours",
+                    "type": "number",
+                    "label": "Default Cutoff Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "menu_reference_url",
+                    "type": "url",
+                    "label": "Menu Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Set Menus",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:set-menus",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Set Menus by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:set-menus",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Set Menus",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:set-menus",
+                                "titleField": "menu_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "courses",
+            "title": "Courses",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"courses\" in FL-078 · Restaurant Set Menu Preorders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Courses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-078-restaurant-set-menu-preorders-app",
+                    "table": "courses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "set_menu_id": "set_menu_id",
+                        "course_type": "course_type",
+                        "dish_code": "dish_code",
+                        "dish_name": "dish_name",
+                        "description": "description",
+                        "prep_station": "prep_station",
+                        "dietary_tags_csv": "dietary_tags_csv",
+                        "allergens_csv": "allergens_csv",
+                        "surcharge_cents": "surcharge_cents",
+                        "internal_food_cost_cents": "internal_food_cost_cents",
+                        "photo_url": "photo_url",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-078 · Restaurant Set Menu Preorders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Courses",
+                    "description": "Read-only reporting view bound to SQLite table \"courses\" in FL-078 · Restaurant Set Menu Preorders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "set_menu_id",
+                    "type": "linked_record",
+                    "label": "Set Menu",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:set-menus",
+                        "displayFieldIds": [
+                            "menu_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "course_type",
+                    "type": "short_text",
+                    "label": "Course Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dish_code",
+                    "type": "short_text",
+                    "label": "Dish Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dish_name",
+                    "type": "short_text",
+                    "label": "Dish Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_station",
+                    "type": "short_text",
+                    "label": "Prep Station",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_tags_csv",
+                    "type": "short_text",
+                    "label": "Dietary Tags CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allergens_csv",
+                    "type": "short_text",
+                    "label": "Allergens CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surcharge_cents",
+                    "type": "number",
+                    "label": "Surcharge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_food_cost_cents",
+                    "type": "number",
+                    "label": "Internal Food Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Courses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:courses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Courses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:courses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Courses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:courses",
+                                "titleField": "dish_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dining-groups",
+            "title": "Dining Groups",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dining_groups\" in FL-078 · Restaurant Set Menu Preorders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dining Groups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-078-restaurant-set-menu-preorders-app",
+                    "table": "dining_groups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_ref": "booking_ref",
+                        "external_ref_id": "external_ref_id",
+                        "group_name": "group_name",
+                        "organiser_name": "organiser_name",
+                        "organiser_email": "organiser_email",
+                        "organiser_phone": "organiser_phone",
+                        "owner_user_id": "owner_user_id",
+                        "service_date": "service_date",
+                        "sitting_time": "sitting_time",
+                        "sitting_label": "sitting_label",
+                        "table_plan_zone": "table_plan_zone",
+                        "table_numbers": "table_numbers",
+                        "party_size": "party_size",
+                        "set_menu_id": "set_menu_id",
+                        "menu_title_snapshot": "menu_title_snapshot",
+                        "required_courses_json": "required_courses_json",
+                        "price_per_head_cents": "price_per_head_cents",
+                        "gst_percent_snapshot": "gst_percent_snapshot",
+                        "deposit_percent_snapshot": "deposit_percent_snapshot",
+                        "choice_deadline_date": "choice_deadline_date",
+                        "choice_deadline_time": "choice_deadline_time",
+                        "menu_reference_url": "menu_reference_url",
+                        "menu_subtotal_cents": "menu_subtotal_cents",
+                        "surcharges_subtotal_cents": "surcharges_subtotal_cents",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "deposit_due_cents": "deposit_due_cents",
+                        "paid_cents": "paid_cents",
+                        "is_frozen": "is_frozen",
+                        "frozen_at": "frozen_at",
+                        "status": "status",
+                        "internal_food_cost_cents": "internal_food_cost_cents",
+                        "internal_vip_notes": "internal_vip_notes",
+                        "kitchen_sheet_signed_by": "kitchen_sheet_signed_by",
+                        "seated_at": "seated_at",
+                        "completed_at": "completed_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-078 · Restaurant Set Menu Preorders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dining Groups",
+                    "description": "Read-only reporting view bound to SQLite table \"dining_groups\" in FL-078 · Restaurant Set Menu Preorders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_ref",
+                    "type": "short_text",
+                    "label": "Booking Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "group_name",
+                    "type": "short_text",
+                    "label": "Group Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_name",
+                    "type": "short_text",
+                    "label": "Organiser Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_email",
+                    "type": "email",
+                    "label": "Organiser Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_phone",
+                    "type": "phone",
+                    "label": "Organiser Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sitting_time",
+                    "type": "time",
+                    "label": "Sitting Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sitting_label",
+                    "type": "short_text",
+                    "label": "Sitting Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "table_plan_zone",
+                    "type": "short_text",
+                    "label": "Table Plan Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "table_numbers",
+                    "type": "short_text",
+                    "label": "Table Numbers",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_size",
+                    "type": "number",
+                    "label": "Party Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "set_menu_id",
+                    "type": "linked_record",
+                    "label": "Set Menu",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:set-menus",
+                        "displayFieldIds": [
+                            "menu_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "menu_title_snapshot",
+                    "type": "short_text",
+                    "label": "Menu Title Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_courses_json",
+                    "type": "long_text",
+                    "label": "Required Courses Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_per_head_cents",
+                    "type": "number",
+                    "label": "Price Per Head (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_percent_snapshot",
+                    "type": "number",
+                    "label": "GST Percent Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_percent_snapshot",
+                    "type": "number",
+                    "label": "Deposit Percent Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "choice_deadline_date",
+                    "type": "date",
+                    "label": "Choice Deadline Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "choice_deadline_time",
+                    "type": "time",
+                    "label": "Choice Deadline Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "menu_reference_url",
+                    "type": "url",
+                    "label": "Menu Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "menu_subtotal_cents",
+                    "type": "number",
+                    "label": "Menu Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surcharges_subtotal_cents",
+                    "type": "number",
+                    "label": "Surcharges Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_due_cents",
+                    "type": "number",
+                    "label": "Deposit Due (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_frozen",
+                    "type": "number",
+                    "label": "Is Frozen",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_at",
+                    "type": "short_text",
+                    "label": "Frozen At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_food_cost_cents",
+                    "type": "number",
+                    "label": "Internal Food Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_vip_notes",
+                    "type": "long_text",
+                    "label": "Internal Vip Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "kitchen_sheet_signed_by",
+                    "type": "short_text",
+                    "label": "Kitchen Sheet Signed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seated_at",
+                    "type": "short_text",
+                    "label": "Seated At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dining Groups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dining-groups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dining Groups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dining-groups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dining Groups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dining-groups",
+                                "titleField": "booking_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "guests",
+            "title": "Guests",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"guests\" in FL-078 · Restaurant Set Menu Preorders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Guests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-078-restaurant-set-menu-preorders-app",
+                    "table": "guests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "dining_group_id": "dining_group_id",
+                        "seat_number": "seat_number",
+                        "table_label": "table_label",
+                        "guest_name": "guest_name",
+                        "seat_role": "seat_role",
+                        "dietary_flags_csv": "dietary_flags_csv",
+                        "allergy_severity": "allergy_severity",
+                        "dietary_notes": "dietary_notes",
+                        "internal_seat_notes": "internal_seat_notes",
+                        "owner_user_id": "owner_user_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-078 · Restaurant Set Menu Preorders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Guests",
+                    "description": "Read-only reporting view bound to SQLite table \"guests\" in FL-078 · Restaurant Set Menu Preorders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dining_group_id",
+                    "type": "linked_record",
+                    "label": "Dining Group",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dining-groups",
+                        "displayFieldIds": [
+                            "booking_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "seat_number",
+                    "type": "number",
+                    "label": "Seat Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "table_label",
+                    "type": "short_text",
+                    "label": "Table Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_name",
+                    "type": "short_text",
+                    "label": "Guest Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_role",
+                    "type": "short_text",
+                    "label": "Seat Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_flags_csv",
+                    "type": "short_text",
+                    "label": "Dietary Flags CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allergy_severity",
+                    "type": "short_text",
+                    "label": "Allergy Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_notes",
+                    "type": "long_text",
+                    "label": "Dietary Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_seat_notes",
+                    "type": "long_text",
+                    "label": "Internal Seat Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Guests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:guests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Guests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:guests",
+                                "titleField": "seat_number",
+                                "limit": 10,
+                                "subtitleField": "table_label"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "choices",
+            "title": "Choices",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"choices\" in FL-078 · Restaurant Set Menu Preorders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Choices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-078-restaurant-set-menu-preorders-app",
+                    "table": "choices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "dining_group_id": "dining_group_id",
+                        "guest_seat_id": "guest_seat_id",
+                        "course_type": "course_type",
+                        "course_id": "course_id",
+                        "dish_name_snapshot": "dish_name_snapshot",
+                        "prep_station_snapshot": "prep_station_snapshot",
+                        "surcharge_cents_snapshot": "surcharge_cents_snapshot",
+                        "internal_food_cost_cents_snapshot": "internal_food_cost_cents_snapshot",
+                        "cooking_temp": "cooking_temp",
+                        "modification_note": "modification_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-078 · Restaurant Set Menu Preorders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Choices",
+                    "description": "Read-only reporting view bound to SQLite table \"choices\" in FL-078 · Restaurant Set Menu Preorders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dining_group_id",
+                    "type": "linked_record",
+                    "label": "Dining Group",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dining-groups",
+                        "displayFieldIds": [
+                            "booking_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "guest_seat_id",
+                    "type": "short_text",
+                    "label": "Guest Seat",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "course_type",
+                    "type": "short_text",
+                    "label": "Course Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "course_id",
+                    "type": "linked_record",
+                    "label": "Course",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:courses",
+                        "displayFieldIds": [
+                            "dish_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dish_name_snapshot",
+                    "type": "short_text",
+                    "label": "Dish Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_station_snapshot",
+                    "type": "short_text",
+                    "label": "Prep Station Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surcharge_cents_snapshot",
+                    "type": "number",
+                    "label": "Surcharge (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_food_cost_cents_snapshot",
+                    "type": "number",
+                    "label": "Internal Food Cost (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cooking_temp",
+                    "type": "short_text",
+                    "label": "Cooking Temp",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "modification_note",
+                    "type": "short_text",
+                    "label": "Modification Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Choices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:choices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Choices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:choices",
+                                "titleField": "course_type",
+                                "limit": 10,
+                                "subtitleField": "dish_name_snapshot"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requests",
+            "title": "Requests",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-078 · Restaurant Set Menu Preorders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-078-restaurant-set-menu-preorders-app",
+                    "table": "requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "dining_group_id": "dining_group_id",
+                        "guest_seat_id": "guest_seat_id",
+                        "request_type": "request_type",
+                        "severity": "severity",
+                        "summary": "summary",
+                        "details": "details",
+                        "status": "status",
+                        "staff_response": "staff_response",
+                        "internal_chef_note": "internal_chef_note",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "owner_user_id": "owner_user_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-078 · Restaurant Set Menu Preorders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-078 · Restaurant Set Menu Preorders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dining_group_id",
+                    "type": "linked_record",
+                    "label": "Dining Group",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dining-groups",
+                        "displayFieldIds": [
+                            "booking_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "guest_seat_id",
+                    "type": "short_text",
+                    "label": "Guest Seat",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_type",
+                    "type": "short_text",
+                    "label": "Request Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "details",
+                    "type": "long_text",
+                    "label": "Details",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_response",
+                    "type": "short_text",
+                    "label": "Staff Response",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_chef_note",
+                    "type": "short_text",
+                    "label": "Internal Chef Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requests",
+                                "titleField": "request_type",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "freezes",
+            "title": "Freezes",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"freezes\" in FL-078 · Restaurant Set Menu Preorders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Freezes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-078-restaurant-set-menu-preorders-app",
+                    "table": "freezes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "dining_group_id": "dining_group_id",
+                        "action_type": "action_type",
+                        "reason": "reason",
+                        "triggered_by": "triggered_by",
+                        "triggered_role": "triggered_role",
+                        "total_guests_snapshot": "total_guests_snapshot",
+                        "resolved_seats_snapshot": "resolved_seats_snapshot",
+                        "unresolved_seats_snapshot": "unresolved_seats_snapshot",
+                        "course_totals_json": "course_totals_json"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-078 · Restaurant Set Menu Preorders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Freezes",
+                    "description": "Read-only reporting view bound to SQLite table \"freezes\" in FL-078 · Restaurant Set Menu Preorders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dining_group_id",
+                    "type": "linked_record",
+                    "label": "Dining Group",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dining-groups",
+                        "displayFieldIds": [
+                            "booking_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "action_type",
+                    "type": "short_text",
+                    "label": "Action Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "triggered_by",
+                    "type": "short_text",
+                    "label": "Triggered By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "triggered_role",
+                    "type": "short_text",
+                    "label": "Triggered Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_guests_snapshot",
+                    "type": "number",
+                    "label": "Total Guests Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_seats_snapshot",
+                    "type": "number",
+                    "label": "Resolved Seats Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unresolved_seats_snapshot",
+                    "type": "number",
+                    "label": "Unresolved Seats Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "course_totals_json",
+                    "type": "long_text",
+                    "label": "Course Totals Json",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Freezes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:freezes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Freezes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:freezes",
+                                "titleField": "action_type",
+                                "limit": 10,
+                                "subtitleField": "reason"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-078 · Restaurant Set Menu Preorders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-078-restaurant-set-menu-preorders-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "dining_group_id": "dining_group_id",
+                        "entry_type": "entry_type",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-078 · Restaurant Set Menu Preorders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-078 · Restaurant Set Menu Preorders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dining_group_id",
+                    "type": "linked_record",
+                    "label": "Dining Group",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dining-groups",
+                        "displayFieldIds": [
+                            "booking_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_type",
+                    "type": "short_text",
+                    "label": "Entry Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "payment_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-078-restaurant-set-menu-preorders-app",
+            "name": "FL-078 · Restaurant Set Menu Preorders",
+            "description": "Australian restaurant function & group dining set-menu preorder manager featuring a live Service Sitting & Kitchen Dish-Count Board, Table Seat-by-Seat Preorder & Allergy Matrix with atomic per-course dish tallies, special guest requests review, cutoff freeze locks, printable kitchen prep & table running sheets, and manual deposit/balance tracking.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-078-restaurant-set-menu-preorders-forms",
+            "name": "FL-078 · Restaurant Set Menu Preorders Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-078 · Restaurant Set Menu Preorders's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-078-restaurant-set-menu-preorders-app",
+                "linkedSoftnAppId": "@packApp:fl-078-restaurant-set-menu-preorders-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "set-menus",
+                    "displayName": "Set Menus",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "courses",
+                    "displayName": "Courses",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dining-groups",
+                    "displayName": "Dining Groups",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "guests",
+                    "displayName": "Guests",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "choices",
+                    "displayName": "Choices",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requests",
+                    "displayName": "Requests",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "freezes",
+                    "displayName": "Freezes",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_set_menus",
+                    "kind": "chart",
+                    "name": "Total Set Menus",
+                    "spec": {
+                        "formId": "@pack:set-menus",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_set_menus",
+                    "kind": "chart",
+                    "name": "Set Menus by Status",
+                    "spec": {
+                        "formId": "@pack:set-menus",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_courses",
+                    "kind": "chart",
+                    "name": "Total Courses",
+                    "spec": {
+                        "formId": "@pack:courses",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_courses",
+                    "kind": "chart",
+                    "name": "Courses by Status",
+                    "spec": {
+                        "formId": "@pack:courses",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_dining_groups",
+                    "kind": "chart",
+                    "name": "Total Dining Groups",
+                    "spec": {
+                        "formId": "@pack:dining-groups",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_guests",
+                    "kind": "chart",
+                    "name": "Total Guests",
+                    "spec": {
+                        "formId": "@pack:guests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Set Menus",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:set-menus",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Set Menus by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:set-menus",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Courses",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:courses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Courses by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:courses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Dining Groups",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:dining-groups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Guests",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:guests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "set-menus",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "set-menus",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "courses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "courses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dining-groups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dining-groups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "guests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "guests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "choices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "choices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "freezes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "freezes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "set-menus",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "set-menus",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "courses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "courses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dining-groups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dining-groups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "guests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "guests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "choices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "choices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "freezes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "freezes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,68 @@
+{
+    "id": "fl-362-washroom-dispenser-refill-planning",
+    "slug": "fl-362-washroom-dispenser-refill-planning",
+    "catalogueId": "FL-362",
+    "name": "Washroom Dispenser Refill Planning",
+    "shortName": "Washroom Dispenser Refill Planning",
+    "description": "Plan commercial washroom replenishment by installed dispenser and packaging unit. Map dispenser models and compatible refill box packs to rooms, compare visit-to-visit measured levels while keeping unknown readings strictly unestimated, compute exact box loads and expected spare cartridges, prepare floor-by-floor trolley lists, and seal immutable visit sign-off snapshots.",
+    "icon": "ClipboardList",
+    "category": "Cleaning and building services",
+    "tags": [
+        "fl-362",
+        "washroom-hygiene",
+        "dispenser-refill",
+        "trolley-pick-list",
+        "consumables-planning",
+        "cleaning-services",
+        "packaging-units"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-362-washroom-dispenser-refill-planning.softn",
+    "softnArchiveSha256": "4d5a589a2247e9b04619ffe695eb51a231fd131d526b688a2d0d36009e6e86b7",
+    "softnPackAppId": "fl-362-washroom-dispenser-refill-planning-app",
+    "formsPackAppId": "fl-362-washroom-dispenser-refill-planning-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "loadEndpoint": "/api/sample/load",
+        "resetEndpoint": "/api/sample/reset",
+        "expectedRows": {
+            "rooms": 4,
+            "compatible_packs": 2,
+            "dispensers": 9,
+            "visits": 2,
+            "readings": 12,
+            "refills": 10
+        }
+    },
+    "tables": [
+        "rooms",
+        "compatible_packs",
+        "dispensers",
+        "visits",
+        "readings",
+        "refills"
+    ],
+    "writableTables": [
+        "rooms"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

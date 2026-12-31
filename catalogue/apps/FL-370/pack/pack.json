@@ -1,0 +1,58 @@
+{
+    "id": "fl-370-training-placement-hours-host-capacity",
+    "slug": "fl-370-training-placement-hours-host-capacity",
+    "catalogueId": "FL-370",
+    "name": "Training Placement Hours & Host Capacity",
+    "shortName": "Training Placement Hours & Host Capacity",
+    "description": "Show available host days, assign students to agreed supervision slots and reconcile attended hours across multiple hosts against a training plan with simultaneous-shift protection and coordinator completion review.",
+    "icon": "GraduationCap",
+    "category": "Education and training",
+    "tags": [
+        "fl-370"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-370-training-placement-hours-host-capacity.softn",
+    "softnArchiveSha256": "9bd473af423732486ab0b169b504a506655ec4af579915ec2cfb58850af9686b",
+    "softnPackAppId": "fl-370-training-placement-hours-host-capacity-app",
+    "formsPackAppId": "fl-370-training-placement-hours-host-capacity-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "host_organisations": 5,
+            "host_supervisors": 5,
+            "host_capacity_slots": 6,
+            "training_plans": 3,
+            "student_placements": 5,
+            "attendance_logs": 11,
+            "completion_reviews": 2
+        }
+    },
+    "tables": [
+        "host_organisations",
+        "host_supervisors",
+        "host_capacity_slots",
+        "training_plans",
+        "student_placements",
+        "attendance_logs",
+        "completion_reviews"
+    ],
+    "writableTables": [
+        "host_organisations"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

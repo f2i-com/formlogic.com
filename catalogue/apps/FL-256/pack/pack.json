@@ -1,0 +1,67 @@
+{
+    "id": "fl-256-supplier-statement-reconciliation",
+    "slug": "fl-256-supplier-statement-reconciliation",
+    "catalogueId": "FL-256",
+    "name": "Supplier Statement Reconciliation",
+    "shortName": "Supplier Statement Reconciliation",
+    "description": "Line up supplier statements against recorded bills, credit notes, and payments. Detect missing entries, transposed references, and unmatched opening balances, build single-use match groups, and export reviewer-approved reconciliation packs.",
+    "icon": "Scale",
+    "category": "Purchasing and sales",
+    "tags": [
+        "fl-256",
+        "supplier-statements",
+        "bookkeeping",
+        "accounts-payable",
+        "reconciliation"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-256-supplier-statement-reconciliation.softn",
+    "softnArchiveSha256": "b3b4de66215363c0ffa988445361ef4c9c78567053356aecfdd11a85bbbfda56",
+    "softnPackAppId": "fl-256-supplier-statement-reconciliation-app",
+    "formsPackAppId": "fl-256-supplier-statement-reconciliation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "suppliers": 3,
+            "statements": 3,
+            "statement_lines": 9,
+            "ledger_entries": 9,
+            "match_groups": 2,
+            "exceptions": 4,
+            "statement_signoffs": 1
+        }
+    },
+    "tables": [
+        "suppliers",
+        "statements",
+        "statement_lines",
+        "ledger_entries",
+        "match_groups",
+        "match_group_items",
+        "exceptions",
+        "statement_signoffs"
+    ],
+    "writableTables": [
+        "suppliers"
+    ],
+    "formCount": 8,
+    "appCount": 2,
+    "screenshots": []
+}

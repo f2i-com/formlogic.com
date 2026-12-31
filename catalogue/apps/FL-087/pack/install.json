@@ -1,0 +1,2540 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-087-bookshop-special-orders",
+        "name": "FL-087 · Independent Bookshop Special Orders (SoftN + Reports)",
+        "description": "Booksellers take title requests by ISBN, combine demand into supplier orders, allocate partial deliveries strictly by request date, print counter hold slips, track uncollected copies, and move expired holds to the next reader in line. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-087",
+            "FL-087",
+            "bookstore",
+            "customer holds",
+            "bookshop",
+            "special orders",
+            "ISBN",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "suppliers",
+            "title": "Suppliers",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"suppliers\" in FL-087 · Independent Bookshop Special Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Suppliers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-087-bookshop-special-orders-app",
+                    "table": "suppliers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "supplier_code": "supplier_code",
+                        "name": "name",
+                        "account_number": "account_number",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "order_portal_url": "order_portal_url",
+                        "lead_time_days": "lead_time_days",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "trade_discount_bps": "trade_discount_bps",
+                        "bank_details": "bank_details"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-087 · Independent Bookshop Special Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Suppliers",
+                    "description": "Read-only reporting view bound to SQLite table \"suppliers\" in FL-087 · Independent Bookshop Special Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_number",
+                    "type": "short_text",
+                    "label": "Account Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_portal_url",
+                    "type": "url",
+                    "label": "Order Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_time_days",
+                    "type": "number",
+                    "label": "Lead Time Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_discount_bps",
+                    "type": "number",
+                    "label": "Trade Discount Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bank_details",
+                    "type": "long_text",
+                    "label": "Bank Details",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Suppliers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:suppliers",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "readers",
+            "title": "Readers",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"readers\" in FL-087 · Independent Bookshop Special Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Readers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-087-bookshop-special-orders-app",
+                    "table": "readers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reader_code": "reader_code",
+                        "full_name": "full_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "contact_preference": "contact_preference",
+                        "member_notes": "member_notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-087 · Independent Bookshop Special Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Readers",
+                    "description": "Read-only reporting view bound to SQLite table \"readers\" in FL-087 · Independent Bookshop Special Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reader_code",
+                    "type": "short_text",
+                    "label": "Reader Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_preference",
+                    "type": "short_text",
+                    "label": "Contact Preference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "member_notes",
+                    "type": "long_text",
+                    "label": "Member Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Readers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:readers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Readers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:readers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Readers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:readers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "titles",
+            "title": "Titles",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"titles\" in FL-087 · Independent Bookshop Special Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Titles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-087-bookshop-special-orders-app",
+                    "table": "titles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "isbn": "isbn",
+                        "isbn_normalized": "isbn_normalized",
+                        "title": "title",
+                        "author": "author",
+                        "publisher": "publisher",
+                        "binding": "binding",
+                        "preferred_supplier_id": "preferred_supplier_id",
+                        "rrp_cents": "rrp_cents",
+                        "gst_applicable": "gst_applicable",
+                        "publisher_url": "publisher_url",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "wholesale_unit_cost_cents": "wholesale_unit_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-087 · Independent Bookshop Special Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Titles",
+                    "description": "Read-only reporting view bound to SQLite table \"titles\" in FL-087 · Independent Bookshop Special Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "isbn",
+                    "type": "short_text",
+                    "label": "Isbn",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "isbn_normalized",
+                    "type": "short_text",
+                    "label": "Isbn Normalized",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "author",
+                    "type": "short_text",
+                    "label": "Author",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publisher",
+                    "type": "short_text",
+                    "label": "Publisher",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "binding",
+                    "type": "short_text",
+                    "label": "Binding",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_supplier_id",
+                    "type": "short_text",
+                    "label": "Preferred Supplier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rrp_cents",
+                    "type": "number",
+                    "label": "Rrp (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_applicable",
+                    "type": "number",
+                    "label": "GST Applicable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publisher_url",
+                    "type": "url",
+                    "label": "Publisher URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_unit_cost_cents",
+                    "type": "number",
+                    "label": "Wholesale Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Titles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:titles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Titles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:titles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Titles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:titles",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "purchase-lines",
+            "title": "Purchase Lines",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"purchase_lines\" in FL-087 · Independent Bookshop Special Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Purchase Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-087-bookshop-special-orders-app",
+                    "table": "purchase_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "po_code": "po_code",
+                        "title_id": "title_id",
+                        "supplier_id": "supplier_id",
+                        "order_date": "order_date",
+                        "expected_date": "expected_date",
+                        "qty_ordered": "qty_ordered",
+                        "qty_received": "qty_received",
+                        "supplier_ref": "supplier_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "unit_wholesale_cost_cents": "unit_wholesale_cost_cents",
+                        "supplier_invoice_ref": "supplier_invoice_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-087 · Independent Bookshop Special Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Purchase Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"purchase_lines\" in FL-087 · Independent Bookshop Special Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "po_code",
+                    "type": "short_text",
+                    "label": "PO Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:titles",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_date",
+                    "type": "date",
+                    "label": "Order Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_date",
+                    "type": "date",
+                    "label": "Expected Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_ordered",
+                    "type": "number",
+                    "label": "Qty Ordered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_received",
+                    "type": "number",
+                    "label": "Qty Received",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_ref",
+                    "type": "short_text",
+                    "label": "Supplier Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_wholesale_cost_cents",
+                    "type": "number",
+                    "label": "Unit Wholesale Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_invoice_ref",
+                    "type": "short_text",
+                    "label": "Supplier Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Purchase Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:purchase-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Purchase Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:purchase-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Purchase Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:purchase-lines",
+                                "titleField": "po_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requests",
+            "title": "Requests",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-087 · Independent Bookshop Special Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-087-bookshop-special-orders-app",
+                    "table": "requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_code": "request_code",
+                        "title_id": "title_id",
+                        "reader_id": "reader_id",
+                        "purchase_line_id": "purchase_line_id",
+                        "request_date": "request_date",
+                        "queue_seq": "queue_seq",
+                        "qty_requested": "qty_requested",
+                        "qty_allocated": "qty_allocated",
+                        "qty_collected": "qty_collected",
+                        "unit_price_cents": "unit_price_cents",
+                        "gst_applicable": "gst_applicable",
+                        "gst_rate_bps": "gst_rate_bps",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "effective_total_cents": "effective_total_cents",
+                        "paid_cents": "paid_cents",
+                        "currency": "currency",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "collected_at": "collected_at",
+                        "cancelled_at": "cancelled_at",
+                        "cancel_reason": "cancel_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-087 · Independent Bookshop Special Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-087 · Independent Bookshop Special Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:titles",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reader_id",
+                    "type": "linked_record",
+                    "label": "Reader",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:readers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purchase_line_id",
+                    "type": "linked_record",
+                    "label": "Purchase Line",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:purchase-lines",
+                        "displayFieldIds": [
+                            "po_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_date",
+                    "type": "date",
+                    "label": "Request Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "queue_seq",
+                    "type": "number",
+                    "label": "Queue Seq",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_requested",
+                    "type": "number",
+                    "label": "Qty Requested",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_allocated",
+                    "type": "number",
+                    "label": "Qty Allocated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_collected",
+                    "type": "number",
+                    "label": "Qty Collected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_applicable",
+                    "type": "number",
+                    "label": "GST Applicable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_rate_bps",
+                    "type": "number",
+                    "label": "GST Rate Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_total_cents",
+                    "type": "number",
+                    "label": "Effective Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_at",
+                    "type": "short_text",
+                    "label": "Collected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requests",
+                                "titleField": "request_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "arrivals",
+            "title": "Arrivals",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"arrivals\" in FL-087 · Independent Bookshop Special Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Arrivals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-087-bookshop-special-orders-app",
+                    "table": "arrivals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "arrival_code": "arrival_code",
+                        "title_id": "title_id",
+                        "purchase_line_id": "purchase_line_id",
+                        "qty_arrived": "qty_arrived",
+                        "qty_allocated": "qty_allocated",
+                        "qty_unallocated": "qty_unallocated",
+                        "received_date": "received_date",
+                        "delivery_docket": "delivery_docket",
+                        "received_by": "received_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-087 · Independent Bookshop Special Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Arrivals",
+                    "description": "Read-only reporting view bound to SQLite table \"arrivals\" in FL-087 · Independent Bookshop Special Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_code",
+                    "type": "short_text",
+                    "label": "Arrival Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:titles",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purchase_line_id",
+                    "type": "linked_record",
+                    "label": "Purchase Line",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:purchase-lines",
+                        "displayFieldIds": [
+                            "po_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "qty_arrived",
+                    "type": "number",
+                    "label": "Qty Arrived",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_allocated",
+                    "type": "number",
+                    "label": "Qty Allocated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_unallocated",
+                    "type": "number",
+                    "label": "Qty Unallocated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_docket",
+                    "type": "short_text",
+                    "label": "Delivery Docket",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_by",
+                    "type": "short_text",
+                    "label": "Received By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Arrivals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:arrivals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Arrivals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:arrivals",
+                                "titleField": "arrival_code",
+                                "limit": 10,
+                                "subtitleField": "qty_arrived"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "holds",
+            "title": "Holds",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in FL-087 · Independent Bookshop Special Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-087-bookshop-special-orders-app",
+                    "table": "holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "hold_code": "hold_code",
+                        "title_id": "title_id",
+                        "request_id": "request_id",
+                        "reader_id": "reader_id",
+                        "arrival_id": "arrival_id",
+                        "reassigned_from_hold_id": "reassigned_from_hold_id",
+                        "qty_held": "qty_held",
+                        "shelf_slot": "shelf_slot",
+                        "allocated_date": "allocated_date",
+                        "expires_date": "expires_date",
+                        "notified_at": "notified_at",
+                        "notified_method": "notified_method",
+                        "slip_printed_at": "slip_printed_at",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-087 · Independent Bookshop Special Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"holds\" in FL-087 · Independent Bookshop Special Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_code",
+                    "type": "short_text",
+                    "label": "Hold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:titles",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reader_id",
+                    "type": "linked_record",
+                    "label": "Reader",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:readers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "arrival_id",
+                    "type": "linked_record",
+                    "label": "Arrival",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:arrivals",
+                        "displayFieldIds": [
+                            "arrival_code",
+                            "qty_arrived"
+                        ]
+                    }
+                },
+                {
+                    "id": "reassigned_from_hold_id",
+                    "type": "short_text",
+                    "label": "Reassigned From Hold",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_held",
+                    "type": "number",
+                    "label": "Qty Held",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_slot",
+                    "type": "short_text",
+                    "label": "Shelf Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_date",
+                    "type": "date",
+                    "label": "Allocated Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_date",
+                    "type": "date",
+                    "label": "Expires Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notified_at",
+                    "type": "short_text",
+                    "label": "Notified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notified_method",
+                    "type": "short_text",
+                    "label": "Notified Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slip_printed_at",
+                    "type": "short_text",
+                    "label": "Slip Printed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Holds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:holds",
+                                "titleField": "hold_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collections",
+            "title": "Collections",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in FL-087 · Independent Bookshop Special Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-087-bookshop-special-orders-app",
+                    "table": "collections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "collection_code": "collection_code",
+                        "hold_id": "hold_id",
+                        "request_id": "request_id",
+                        "reader_id": "reader_id",
+                        "title_id": "title_id",
+                        "qty_collected": "qty_collected",
+                        "collected_by_name": "collected_by_name",
+                        "collected_date": "collected_date",
+                        "shelf_slot_cleared": "shelf_slot_cleared",
+                        "handed_over_by": "handed_over_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-087 · Independent Bookshop Special Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collections",
+                    "description": "Read-only reporting view bound to SQLite table \"collections\" in FL-087 · Independent Bookshop Special Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_code",
+                    "type": "short_text",
+                    "label": "Collection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:holds",
+                        "displayFieldIds": [
+                            "hold_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reader_id",
+                    "type": "linked_record",
+                    "label": "Reader",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:readers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:titles",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "qty_collected",
+                    "type": "number",
+                    "label": "Qty Collected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_slot_cleared",
+                    "type": "short_text",
+                    "label": "Shelf Slot Cleared",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handed_over_by",
+                    "type": "short_text",
+                    "label": "Handed Over By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collections",
+                                "titleField": "collection_code",
+                                "limit": 10,
+                                "subtitleField": "qty_collected"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-087 · Independent Bookshop Special Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-087-bookshop-special-orders-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_code": "payment_code",
+                        "request_id": "request_id",
+                        "reader_id": "reader_id",
+                        "entry_type": "entry_type",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "paid_date": "paid_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-087 · Independent Bookshop Special Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-087 · Independent Bookshop Special Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_code",
+                    "type": "short_text",
+                    "label": "Payment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reader_id",
+                    "type": "linked_record",
+                    "label": "Reader",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:readers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_type",
+                    "type": "short_text",
+                    "label": "Entry Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-087-bookshop-special-orders-app",
+            "name": "FL-087 · Independent Bookshop Special Orders",
+            "description": "Booksellers take title requests by ISBN, combine demand into supplier orders, allocate partial deliveries strictly by request date, print counter hold slips, track uncollected copies, and move expired holds to the next reader in line.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-087-bookshop-special-orders-forms",
+            "name": "FL-087 · Independent Bookshop Special Orders Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-087 · Independent Bookshop Special Orders's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-087-bookshop-special-orders-app",
+                "linkedSoftnAppId": "@packApp:fl-087-bookshop-special-orders-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "suppliers",
+                    "displayName": "Suppliers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "readers",
+                    "displayName": "Readers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "titles",
+                    "displayName": "Titles",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "purchase-lines",
+                    "displayName": "Purchase Lines",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requests",
+                    "displayName": "Requests",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "arrivals",
+                    "displayName": "Arrivals",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "holds",
+                    "displayName": "Holds",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collections",
+                    "displayName": "Collections",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 8,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_suppliers",
+                    "kind": "chart",
+                    "name": "Total Suppliers",
+                    "spec": {
+                        "formId": "@pack:suppliers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_suppliers",
+                    "kind": "chart",
+                    "name": "Suppliers by Status",
+                    "spec": {
+                        "formId": "@pack:suppliers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_readers",
+                    "kind": "chart",
+                    "name": "Total Readers",
+                    "spec": {
+                        "formId": "@pack:readers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_readers",
+                    "kind": "chart",
+                    "name": "Readers by Status",
+                    "spec": {
+                        "formId": "@pack:readers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_titles",
+                    "kind": "chart",
+                    "name": "Total Titles",
+                    "spec": {
+                        "formId": "@pack:titles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_purchase_lines",
+                    "kind": "chart",
+                    "name": "Total Purchase Lines",
+                    "spec": {
+                        "formId": "@pack:purchase-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Suppliers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Readers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:readers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Readers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:readers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Titles",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:titles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Purchase Lines",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:purchase-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "readers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "readers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "titles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "titles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "purchase-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "purchase-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "arrivals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "arrivals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "readers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "readers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "titles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "titles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "purchase-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "purchase-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "arrivals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "arrivals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

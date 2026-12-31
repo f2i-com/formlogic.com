@@ -1,0 +1,39 @@
+{
+  "id": "fl-012-lawn-mowing",
+  "slug": "fl-012-lawn-mowing",
+  "catalogueId": "FL-012",
+  "name": "Lawn Mowing & Garden Maintenance",
+  "shortName": "Lawn Mowing & Garden Maintenance",
+  "description": "Australian lawn mowing, yard care, and gardening rounds management with suburb service zones, repeat mowing intervals, drag-and-drop route week, wet-weather reschedule preserving fortnightly rotation anchors, crew extras recording, separated regular-mow vs extras billing, manual payments, printable run sheets & customer service slips, and CSV exports.",
+  "icon": "Trees",
+  "category": "Trades & home services",
+  "tags": [
+    "yard care",
+    "gardening rounds"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-012-lawn-mowing.softn",
+  "softnArchiveSha256": "db35c2d23f4f99a673619b77aef4e1f29fbb5964aa713a4d82ef7490cbe1f3d7",
+  "softnPackAppId": "fl-012-lawn-mowing-app",
+  "formsPackAppId": "fl-012-lawn-mowing-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "service_zones",
+    "services",
+    "properties",
+    "cycles",
+    "stops",
+    "extras",
+    "charges",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

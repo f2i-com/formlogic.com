@@ -1,0 +1,58 @@
+{
+    "id": "fl-326-book-sales-author-royalty-statements",
+    "slug": "fl-326-book-sales-author-royalty-statements",
+    "catalogueId": "FL-326",
+    "name": "Book Sales & Author Royalty Statements",
+    "shortName": "Book Sales & Author Royalty Statements",
+    "description": "Import edition unit sales and returns by sales channel, apply contributor royalty splits to recorded net bases, preserve immutable statement versions, and show late adjustments in the next statement.",
+    "icon": "BookOpen",
+    "category": "Publishing & Media",
+    "tags": [
+        "fl-326"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-326-book-sales-author-royalty-statements.softn",
+    "softnArchiveSha256": "9be8318d94ff413fab717c8327fb38019dd978c843eec082d093db2d929fed09",
+    "softnPackAppId": "fl-326-book-sales-author-royalty-statements-app",
+    "formsPackAppId": "fl-326-book-sales-author-royalty-statements-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/sample/load",
+        "resetEndpoint": "/api/sample/reset",
+        "expectedRows": {
+            "editions": 2,
+            "contributors": 3,
+            "splits": 3,
+            "periods": 2,
+            "sales_lines": 3,
+            "returns": 2,
+            "statements": 5
+        }
+    },
+    "tables": [
+        "editions",
+        "contributors",
+        "splits",
+        "periods",
+        "sales_lines",
+        "returns",
+        "statements"
+    ],
+    "writableTables": [
+        "editions"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

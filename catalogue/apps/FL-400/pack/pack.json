@@ -1,0 +1,68 @@
+{
+    "id": "fl-400-sail-loft-repair-measurement-history",
+    "slug": "fl-400-sail-loft-repair-measurement-history",
+    "catalogueId": "FL-400",
+    "name": "Sail Loft Repair & Measurement History",
+    "shortName": "Sail Loft Repair & Measurement History",
+    "description": "Identify individual sails across boats, log measured dimensions and marked damage panels, issue repair worksheets, retain panel condition history across replacements, and track successive sail measurements.",
+    "icon": "Compass",
+    "category": "Marine operations",
+    "tags": [
+        "fl-400",
+        "sail-loft",
+        "sailmaking",
+        "racing-club",
+        "sail-measurement",
+        "panel-repair",
+        "marine-operations"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-400-sail-loft-repair-measurement-history.softn",
+    "softnArchiveSha256": "7eef6addceca25a665108c49124ffc17de28175f111d53e560933e86c5639cc1",
+    "softnPackAppId": "fl-400-sail-loft-repair-measurement-history-app",
+    "formsPackAppId": "fl-400-sail-loft-repair-measurement-history-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "vessels": 3,
+            "sails": 2,
+            "sail_transfers": 3,
+            "sail_panels": 6,
+            "panel_inspections": 3,
+            "repair_worksheets": 3,
+            "sail_measurements": 4
+        }
+    },
+    "tables": [
+        "vessels",
+        "sails",
+        "sail_transfers",
+        "sail_panels",
+        "panel_inspections",
+        "repair_worksheets",
+        "sail_measurements"
+    ],
+    "writableTables": [
+        "vessels"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

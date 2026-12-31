@@ -1,0 +1,40 @@
+{
+  "id": "fl-034-furniture-delivery-assembly",
+  "slug": "fl-034-furniture-delivery-assembly",
+  "catalogueId": "FL-034",
+  "name": "Furniture Delivery & Assembly Coordination",
+  "shortName": "Furniture Delivery & Assembly Coordination",
+  "description": "Australian white-glove furniture delivery & assembly coordination: delivery-address order grouping, multi-box supplier arrival tracking, customer access & preferred window confirmation, reserved 2-person/3-person crew manifest, component-gated assembly completion (missing/damaged parts keep assemblies off the completed list), replacement visit exception tracking, manual progress payments, printable crew manifests, and CSV exports.",
+  "icon": "Truck",
+  "category": "Removals, freight & delivery",
+  "tags": [
+    "white glove",
+    "home delivery"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-034-furniture-delivery-assembly.softn",
+  "softnArchiveSha256": "75c6e8ec8597c43cd48eecf80fcfb95716f34f05ddd3deabedb88f4c13b0b5f8",
+  "softnPackAppId": "fl-034-furniture-delivery-assembly-app",
+  "formsPackAppId": "fl-034-furniture-delivery-assembly-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "crews",
+    "orders",
+    "items",
+    "arrivals",
+    "appointments",
+    "assembly_tasks",
+    "exceptions",
+    "order_charges",
+    "order_payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

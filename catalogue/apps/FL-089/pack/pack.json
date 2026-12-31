@@ -1,0 +1,38 @@
+{
+  "id": "fl-089-bridal-boutique-fittings",
+  "slug": "fl-089-bridal-boutique-fittings",
+  "catalogueId": "FL-089",
+  "name": "Bridal Boutique Orders & Dress Fittings",
+  "shortName": "Bridal Boutique Orders & Dress Fittings",
+  "description": "Bridal boutique atelier workbench comparing studio sample gowns with made-to-order gown orders, backward wedding-date timelines, late supplier alerts, dress fittings (moving the wedding date flags impossible fittings without silently rebooking them), and manual payments.",
+  "icon": "Sparkles",
+  "category": "Retail & specialist shops",
+  "tags": [
+    "wedding gowns",
+    "bridal appointments"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-089-bridal-boutique-fittings.softn",
+  "softnArchiveSha256": "b30f030fa06e6b1e1aefd7c95cf2c5c7cde21284060d7a257ec76648417619aa",
+  "softnPackAppId": "fl-089-bridal-boutique-fittings-app",
+  "formsPackAppId": "fl-089-bridal-boutique-fittings-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "gowns",
+    "samples",
+    "clients",
+    "orders",
+    "fittings",
+    "deadlines",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

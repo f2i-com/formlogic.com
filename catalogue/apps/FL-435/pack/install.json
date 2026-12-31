@@ -1,0 +1,2291 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-435-repair-loan-device-pool",
+        "name": "Repair Loan Pool (SoftN + Forms)",
+        "description": "Pair temporary loaner devices with open electronics repairs, track issued chargers and extensions, show overdue loans and post-repair recovery gaps independently of repair stage, and block unit reissue until return clearance is signed off without collecting customer data or credentials.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-435",
+            "electronics-repair",
+            "loan-pool",
+            "loaner-devices",
+            "service-centre",
+            "accessories",
+            "clearance"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "loan-units",
+            "title": "Loan Units",
+            "icon": "Laptop",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"loan_units\" in Repair Loan Pool.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loan Units",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-435-repair-loan-device-pool-app",
+                    "table": "loan_units",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "unit_code": "unit_code",
+                        "device_model": "device_model",
+                        "device_category": "device_category",
+                        "asset_tag": "asset_tag",
+                        "serial_ref": "serial_ref",
+                        "storage_tier": "storage_tier",
+                        "replacement_value_cents": "replacement_value_cents",
+                        "service_desk_email": "service_desk_email",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "public_notes": "public_notes",
+                        "bench_location_note": "bench_location_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loan Units",
+                    "description": "Synced live to SQLite table \"loan_units\" in Repair Loan Pool. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_code",
+                    "type": "short_text",
+                    "label": "Unit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "device_model",
+                    "type": "short_text",
+                    "label": "Device Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "device_category",
+                    "type": "short_text",
+                    "label": "Device Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_tag",
+                    "type": "short_text",
+                    "label": "Asset Tag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_ref",
+                    "type": "short_text",
+                    "label": "Serial Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_tier",
+                    "type": "short_text",
+                    "label": "Storage Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_value_cents",
+                    "type": "number",
+                    "label": "Replacement Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_desk_email",
+                    "type": "email",
+                    "label": "Service Desk Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_location_note",
+                    "type": "short_text",
+                    "label": "Bench Location Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loan Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loan-units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loan Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loan-units",
+                                "titleField": "unit_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "borrower-codes",
+            "title": "Borrower Codes",
+            "icon": "Laptop",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"borrower_codes\" in Repair Loan Pool.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Borrower Codes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-435-repair-loan-device-pool-app",
+                    "table": "borrower_codes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "borrower_code": "borrower_code",
+                        "account_label": "account_label",
+                        "account_tier": "account_tier",
+                        "max_concurrent_loans": "max_concurrent_loans",
+                        "bond_estimate_cents": "bond_estimate_cents",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "desk_note": "desk_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Repair Loan Pool application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Borrower Codes",
+                    "description": "Read-only reporting view bound to SQLite table \"borrower_codes\" in Repair Loan Pool. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "borrower_code",
+                    "type": "short_text",
+                    "label": "Borrower Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_label",
+                    "type": "short_text",
+                    "label": "Account Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_tier",
+                    "type": "short_text",
+                    "label": "Account Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_concurrent_loans",
+                    "type": "number",
+                    "label": "Max Concurrent Loans",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bond_estimate_cents",
+                    "type": "number",
+                    "label": "Bond Estimate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "desk_note",
+                    "type": "short_text",
+                    "label": "Desk Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Borrower Codes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:borrower-codes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Borrower Codes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:borrower-codes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Borrower Codes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:borrower-codes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "repairs",
+            "title": "Repairs",
+            "icon": "Laptop",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"repairs\" in Repair Loan Pool.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Repairs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-435-repair-loan-device-pool-app",
+                    "table": "repairs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "repair_code": "repair_code",
+                        "borrower_code_id": "borrower_code_id",
+                        "device_type": "device_type",
+                        "device_label": "device_label",
+                        "fault_summary": "fault_summary",
+                        "repair_stage": "repair_stage",
+                        "intake_date": "intake_date",
+                        "ready_date": "ready_date",
+                        "collected_date": "collected_date",
+                        "closed_date": "closed_date",
+                        "bench_bay": "bench_bay",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "handover_note": "handover_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Repair Loan Pool application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Repairs",
+                    "description": "Read-only reporting view bound to SQLite table \"repairs\" in Repair Loan Pool. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_code",
+                    "type": "short_text",
+                    "label": "Repair Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "borrower_code_id",
+                    "type": "linked_record",
+                    "label": "Borrower Code",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:borrower-codes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "device_type",
+                    "type": "short_text",
+                    "label": "Device Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "device_label",
+                    "type": "short_text",
+                    "label": "Device Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fault_summary",
+                    "type": "long_text",
+                    "label": "Fault Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_stage",
+                    "type": "short_text",
+                    "label": "Repair Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ready_date",
+                    "type": "date",
+                    "label": "Ready Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_date",
+                    "type": "date",
+                    "label": "Closed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_bay",
+                    "type": "short_text",
+                    "label": "Bench Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_note",
+                    "type": "short_text",
+                    "label": "Handover Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Repairs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:repairs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loan-issues",
+            "title": "Loan Issues",
+            "icon": "Laptop",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loan_issues\" in Repair Loan Pool.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loan Issues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-435-repair-loan-device-pool-app",
+                    "table": "loan_issues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "loan_code": "loan_code",
+                        "repair_id": "repair_id",
+                        "loan_unit_id": "loan_unit_id",
+                        "borrower_code_id": "borrower_code_id",
+                        "issued_date": "issued_date",
+                        "original_due_date": "original_due_date",
+                        "due_date": "due_date",
+                        "extension_count": "extension_count",
+                        "extension_days_total": "extension_days_total",
+                        "last_extension_reason": "last_extension_reason",
+                        "loan_status": "loan_status",
+                        "was_returned": "was_returned",
+                        "was_cleared": "was_cleared",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "extension_policy_note": "extension_policy_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Repair Loan Pool application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loan Issues",
+                    "description": "Read-only reporting view bound to SQLite table \"loan_issues\" in Repair Loan Pool. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_code",
+                    "type": "short_text",
+                    "label": "Loan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_id",
+                    "type": "linked_record",
+                    "label": "Repair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:repairs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loan_unit_id",
+                    "type": "linked_record",
+                    "label": "Loan Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loan-units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "borrower_code_id",
+                    "type": "linked_record",
+                    "label": "Borrower Code",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:borrower-codes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_due_date",
+                    "type": "date",
+                    "label": "Original Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "extension_count",
+                    "type": "number",
+                    "label": "Extension Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extension_days_total",
+                    "type": "number",
+                    "label": "Extension Days Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_extension_reason",
+                    "type": "long_text",
+                    "label": "Last Extension Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_status",
+                    "type": "short_text",
+                    "label": "Loan Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_returned",
+                    "type": "number",
+                    "label": "Was Returned",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cleared",
+                    "type": "number",
+                    "label": "Was Cleared",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extension_policy_note",
+                    "type": "short_text",
+                    "label": "Extension Policy Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loan Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loan-issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loan Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loan-issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loan Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loan-issues",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loan-accessories",
+            "title": "Loan Accessories",
+            "icon": "Laptop",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loan_accessories\" in Repair Loan Pool.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loan Accessories",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-435-repair-loan-device-pool-app",
+                    "table": "loan_accessories",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "accessory_code": "accessory_code",
+                        "loan_issue_id": "loan_issue_id",
+                        "loan_unit_id": "loan_unit_id",
+                        "borrower_code_id": "borrower_code_id",
+                        "accessory_name": "accessory_name",
+                        "accessory_type": "accessory_type",
+                        "issued_qty": "issued_qty",
+                        "returned_qty": "returned_qty",
+                        "replacement_cost_cents": "replacement_cost_cents",
+                        "accessory_status": "accessory_status",
+                        "exception_note": "exception_note",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "asset_sticker_ref": "asset_sticker_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Repair Loan Pool application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loan Accessories",
+                    "description": "Read-only reporting view bound to SQLite table \"loan_accessories\" in Repair Loan Pool. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accessory_code",
+                    "type": "short_text",
+                    "label": "Accessory Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_issue_id",
+                    "type": "linked_record",
+                    "label": "Loan Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loan-issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loan_unit_id",
+                    "type": "linked_record",
+                    "label": "Loan Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loan-units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "borrower_code_id",
+                    "type": "linked_record",
+                    "label": "Borrower Code",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:borrower-codes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "accessory_name",
+                    "type": "short_text",
+                    "label": "Accessory Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "accessory_type",
+                    "type": "short_text",
+                    "label": "Accessory Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_qty",
+                    "type": "number",
+                    "label": "Issued Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_qty",
+                    "type": "number",
+                    "label": "Returned Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accessory_status",
+                    "type": "short_text",
+                    "label": "Accessory Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_note",
+                    "type": "short_text",
+                    "label": "Exception Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_sticker_ref",
+                    "type": "short_text",
+                    "label": "Asset Sticker Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loan Accessories",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loan-accessories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loan Accessories by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loan-accessories",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loan Accessories",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loan-accessories",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loan-returns",
+            "title": "Loan Returns",
+            "icon": "Laptop",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loan_returns\" in Repair Loan Pool.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loan Returns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-435-repair-loan-device-pool-app",
+                    "table": "loan_returns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "return_code": "return_code",
+                        "loan_issue_id": "loan_issue_id",
+                        "loan_unit_id": "loan_unit_id",
+                        "repair_id": "repair_id",
+                        "borrower_code_id": "borrower_code_id",
+                        "return_date": "return_date",
+                        "physical_condition": "physical_condition",
+                        "accessory_exception_count": "accessory_exception_count",
+                        "missing_accessory_value_cents": "missing_accessory_value_cents",
+                        "days_overdue_at_return": "days_overdue_at_return",
+                        "post_repair_gap_days": "post_repair_gap_days",
+                        "return_notes": "return_notes",
+                        "return_status": "return_status",
+                        "was_sealed": "was_sealed",
+                        "frozen_currency": "frozen_currency",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "return_seal_sha256": "return_seal_sha256",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "intake_bay_note": "intake_bay_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Repair Loan Pool application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loan Returns",
+                    "description": "Read-only reporting view bound to SQLite table \"loan_returns\" in Repair Loan Pool. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_code",
+                    "type": "short_text",
+                    "label": "Return Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_issue_id",
+                    "type": "linked_record",
+                    "label": "Loan Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loan-issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loan_unit_id",
+                    "type": "linked_record",
+                    "label": "Loan Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loan-units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "repair_id",
+                    "type": "linked_record",
+                    "label": "Repair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:repairs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "borrower_code_id",
+                    "type": "linked_record",
+                    "label": "Borrower Code",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:borrower-codes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "return_date",
+                    "type": "date",
+                    "label": "Return Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "physical_condition",
+                    "type": "short_text",
+                    "label": "Physical Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accessory_exception_count",
+                    "type": "number",
+                    "label": "Accessory Exception Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_accessory_value_cents",
+                    "type": "number",
+                    "label": "Missing Accessory Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "days_overdue_at_return",
+                    "type": "number",
+                    "label": "Days Overdue At Return",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "post_repair_gap_days",
+                    "type": "number",
+                    "label": "Post Repair Gap Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_notes",
+                    "type": "long_text",
+                    "label": "Return Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_status",
+                    "type": "short_text",
+                    "label": "Return Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_currency",
+                    "type": "short_text",
+                    "label": "Frozen Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_seal_sha256",
+                    "type": "short_text",
+                    "label": "Return Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_bay_note",
+                    "type": "short_text",
+                    "label": "Intake Bay Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loan Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loan-returns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loan Returns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loan-returns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loan Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loan-returns",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "clearance-signoffs",
+            "title": "Clearance Signoffs",
+            "icon": "Laptop",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"clearance_signoffs\" in Repair Loan Pool.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Clearance Signoffs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-435-repair-loan-device-pool-app",
+                    "table": "clearance_signoffs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "clearance_code": "clearance_code",
+                        "return_id": "return_id",
+                        "loan_issue_id": "loan_issue_id",
+                        "loan_unit_id": "loan_unit_id",
+                        "repair_id": "repair_id",
+                        "borrower_code_id": "borrower_code_id",
+                        "clearance_date": "clearance_date",
+                        "cleared_by_actor": "cleared_by_actor",
+                        "cleared_by_name": "cleared_by_name",
+                        "physical_check_passed": "physical_check_passed",
+                        "data_wipe_verified": "data_wipe_verified",
+                        "no_credentials_retained": "no_credentials_retained",
+                        "accessory_check_passed": "accessory_check_passed",
+                        "exception_resolution": "exception_resolution",
+                        "decision": "decision",
+                        "frozen_currency": "frozen_currency",
+                        "frozen_exception_count": "frozen_exception_count",
+                        "frozen_exception_value_cents": "frozen_exception_value_cents",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "seal_sha256": "seal_sha256",
+                        "clearance_notes": "clearance_notes",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "wipe_method_note": "wipe_method_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Repair Loan Pool application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Clearance Signoffs",
+                    "description": "Read-only reporting view bound to SQLite table \"clearance_signoffs\" in Repair Loan Pool. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clearance_code",
+                    "type": "short_text",
+                    "label": "Clearance Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_id",
+                    "type": "linked_record",
+                    "label": "Return",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loan-returns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loan_issue_id",
+                    "type": "linked_record",
+                    "label": "Loan Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loan-issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loan_unit_id",
+                    "type": "linked_record",
+                    "label": "Loan Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loan-units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "repair_id",
+                    "type": "linked_record",
+                    "label": "Repair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:repairs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "borrower_code_id",
+                    "type": "linked_record",
+                    "label": "Borrower Code",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:borrower-codes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "clearance_date",
+                    "type": "date",
+                    "label": "Clearance Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cleared_by_actor",
+                    "type": "short_text",
+                    "label": "Cleared By Actor",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cleared_by_name",
+                    "type": "short_text",
+                    "label": "Cleared By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "physical_check_passed",
+                    "type": "number",
+                    "label": "Physical Check Passed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "data_wipe_verified",
+                    "type": "number",
+                    "label": "Data Wipe Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "no_credentials_retained",
+                    "type": "number",
+                    "label": "No Credentials Retained",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accessory_check_passed",
+                    "type": "number",
+                    "label": "Accessory Check Passed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_resolution",
+                    "type": "short_text",
+                    "label": "Exception Resolution",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_currency",
+                    "type": "short_text",
+                    "label": "Frozen Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_exception_count",
+                    "type": "number",
+                    "label": "Frozen Exception Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_exception_value_cents",
+                    "type": "number",
+                    "label": "Frozen Exception Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_sha256",
+                    "type": "short_text",
+                    "label": "Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clearance_notes",
+                    "type": "long_text",
+                    "label": "Clearance Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wipe_method_note",
+                    "type": "short_text",
+                    "label": "Wipe Method Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Clearance Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clearance-signoffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Clearance Signoffs by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clearance-signoffs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Clearance Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:clearance-signoffs",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-435-repair-loan-device-pool-app",
+            "name": "Repair Loan Pool",
+            "description": "Pair temporary loaner devices with open electronics repairs, track issued chargers and extensions, show overdue loans and post-repair recovery gaps independently of repair stage, and block unit reissue until return clearance is signed off without collecting customer data or credentials.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-435-repair-loan-device-pool-forms",
+            "name": "Repair Loan Pool Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Repair Loan Pool's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-435-repair-loan-device-pool-app",
+                "linkedSoftnAppId": "@packApp:fl-435-repair-loan-device-pool-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "loan-units",
+                    "displayName": "Loan Units",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "borrower-codes",
+                    "displayName": "Borrower Codes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "repairs",
+                    "displayName": "Repairs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loan-issues",
+                    "displayName": "Loan Issues",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loan-accessories",
+                    "displayName": "Loan Accessories",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loan-returns",
+                    "displayName": "Loan Returns",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "clearance-signoffs",
+                    "displayName": "Clearance Signoffs",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_loan_units",
+                    "kind": "chart",
+                    "name": "Total Loan Units",
+                    "spec": {
+                        "formId": "@pack:loan-units",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_borrower_codes",
+                    "kind": "chart",
+                    "name": "Total Borrower Codes",
+                    "spec": {
+                        "formId": "@pack:borrower-codes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_borrower_codes",
+                    "kind": "chart",
+                    "name": "Borrower Codes by Status",
+                    "spec": {
+                        "formId": "@pack:borrower-codes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_repairs",
+                    "kind": "chart",
+                    "name": "Total Repairs",
+                    "spec": {
+                        "formId": "@pack:repairs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_loan_issues",
+                    "kind": "chart",
+                    "name": "Total Loan Issues",
+                    "spec": {
+                        "formId": "@pack:loan-issues",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Loan Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:loan-units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Borrower Codes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:borrower-codes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Borrower Codes by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:borrower-codes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Repairs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Loan Issues",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:loan-issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "loan-units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loan-units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loan-units",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "loan-units",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "borrower-codes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "borrower-codes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loan-issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loan-issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loan-accessories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loan-accessories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loan-returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loan-returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clearance-signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clearance-signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "loan-units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loan-units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "borrower-codes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "borrower-codes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loan-issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loan-issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loan-accessories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loan-accessories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loan-returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loan-returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clearance-signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clearance-signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

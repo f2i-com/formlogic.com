@@ -1,0 +1,1835 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-306-vehicle-dismantling-salvaged-parts-inventory",
+        "name": "Vehicle Dismantling & Salvaged Parts (SoftN + Forms)",
+        "description": "Give every donor vehicle a digital parts tree. Tag removed assemblies and components with condition photos and shelf locations, track parts retained inside assemblies, enforce reclassification before listing stripped assemblies, and record recovered part sales.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-306",
+            "auto-recycler",
+            "motorcycle-wrecker",
+            "vehicle-dismantling",
+            "salvaged-parts",
+            "parts-tree",
+            "wrecking-yard"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "donors",
+            "title": "Donors",
+            "icon": "Car",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"donors\" in Vehicle Dismantling & Salvaged Parts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Donors",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
+                    "table": "donors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "stock_code": "stock_code",
+                        "vin": "vin",
+                        "vehicle_type": "vehicle_type",
+                        "make": "make",
+                        "model": "model",
+                        "build_year": "build_year",
+                        "engine_code": "engine_code",
+                        "transmission_type": "transmission_type",
+                        "colour": "colour",
+                        "odometer_km": "odometer_km",
+                        "acquired_date": "acquired_date",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Donors",
+                    "description": "Synced live to SQLite table \"donors\" in Vehicle Dismantling & Salvaged Parts. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stock_code",
+                    "type": "short_text",
+                    "label": "Stock Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vin",
+                    "type": "short_text",
+                    "label": "Vin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_type",
+                    "type": "short_text",
+                    "label": "Vehicle Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "make",
+                    "type": "short_text",
+                    "label": "Make",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model",
+                    "type": "short_text",
+                    "label": "Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_year",
+                    "type": "number",
+                    "label": "Build Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "engine_code",
+                    "type": "short_text",
+                    "label": "Engine Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transmission_type",
+                    "type": "short_text",
+                    "label": "Transmission Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour",
+                    "type": "short_text",
+                    "label": "Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "odometer_km",
+                    "type": "number",
+                    "label": "Odometer Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acquired_date",
+                    "type": "date",
+                    "label": "Acquired Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Donors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:donors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Donors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:donors",
+                                "titleField": "stock_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shelves",
+            "title": "Shelves",
+            "icon": "Car",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"shelves\" in Vehicle Dismantling & Salvaged Parts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shelves",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
+                    "table": "shelves",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "shelf_code": "shelf_code",
+                        "zone_name": "zone_name",
+                        "aisle": "aisle",
+                        "bay": "bay",
+                        "level_label": "level_label",
+                        "capacity_units": "capacity_units",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shelves",
+                    "description": "Synced live to SQLite table \"shelves\" in Vehicle Dismantling & Salvaged Parts. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_code",
+                    "type": "short_text",
+                    "label": "Shelf Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "aisle",
+                    "type": "short_text",
+                    "label": "Aisle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay",
+                    "type": "short_text",
+                    "label": "Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "level_label",
+                    "type": "short_text",
+                    "label": "Level Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_units",
+                    "type": "number",
+                    "label": "Capacity Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shelves",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shelves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shelves",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shelves",
+                                "titleField": "shelf_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assemblies",
+            "title": "Assemblies",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assemblies\" in Vehicle Dismantling & Salvaged Parts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assemblies",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
+                    "table": "assemblies",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "assembly_code": "assembly_code",
+                        "donor_id": "donor_id",
+                        "shelf_id": "shelf_id",
+                        "name": "name",
+                        "assembly_type": "assembly_type",
+                        "oem_part_number": "oem_part_number",
+                        "completeness_class": "completeness_class",
+                        "status": "status",
+                        "listing_price_cents": "listing_price_cents",
+                        "condition_grade": "condition_grade",
+                        "primary_photo_url": "primary_photo_url",
+                        "removed_date": "removed_date",
+                        "needs_reclassification": "needs_reclassification",
+                        "reclassification_note": "reclassification_note",
+                        "reclassified_by": "reclassified_by",
+                        "reclassified_at": "reclassified_at",
+                        "attached_components_count": "attached_components_count",
+                        "detached_components_count": "detached_components_count",
+                        "sold_components_count": "sold_components_count",
+                        "inspections_count": "inspections_count",
+                        "notes": "notes",
+                        "tag_barcode": "tag_barcode"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Vehicle Dismantling & Salvaged Parts application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assemblies",
+                    "description": "Read-only reporting view bound to SQLite table \"assemblies\" in Vehicle Dismantling & Salvaged Parts. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assembly_code",
+                    "type": "short_text",
+                    "label": "Assembly Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_id",
+                    "type": "linked_record",
+                    "label": "Donor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:donors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shelf_id",
+                    "type": "number",
+                    "label": "Shelf",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assembly_type",
+                    "type": "short_text",
+                    "label": "Assembly Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "oem_part_number",
+                    "type": "short_text",
+                    "label": "Oem Part Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completeness_class",
+                    "type": "short_text",
+                    "label": "Completeness Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_price_cents",
+                    "type": "number",
+                    "label": "Listing Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_photo_url",
+                    "type": "url",
+                    "label": "Primary Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_date",
+                    "type": "date",
+                    "label": "Removed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_reclassification",
+                    "type": "number",
+                    "label": "Needs Reclassification",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reclassification_note",
+                    "type": "short_text",
+                    "label": "Reclassification Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reclassified_by",
+                    "type": "short_text",
+                    "label": "Reclassified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reclassified_at",
+                    "type": "short_text",
+                    "label": "Reclassified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attached_components_count",
+                    "type": "number",
+                    "label": "Attached Components Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "detached_components_count",
+                    "type": "number",
+                    "label": "Detached Components Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sold_components_count",
+                    "type": "number",
+                    "label": "Sold Components Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspections_count",
+                    "type": "number",
+                    "label": "Inspections Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_barcode",
+                    "type": "short_text",
+                    "label": "Tag Barcode",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assemblies",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assemblies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Assemblies by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assemblies",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assemblies",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assemblies",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "components",
+            "title": "Components",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"components\" in Vehicle Dismantling & Salvaged Parts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Components",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
+                    "table": "components",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "component_code": "component_code",
+                        "donor_id": "donor_id",
+                        "assembly_id": "assembly_id",
+                        "shelf_id": "shelf_id",
+                        "name": "name",
+                        "part_category": "part_category",
+                        "oem_part_number": "oem_part_number",
+                        "retention_state": "retention_state",
+                        "status": "status",
+                        "listing_price_cents": "listing_price_cents",
+                        "condition_grade": "condition_grade",
+                        "primary_photo_url": "primary_photo_url",
+                        "removed_date": "removed_date",
+                        "inspections_count": "inspections_count",
+                        "notes": "notes",
+                        "tag_barcode": "tag_barcode"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Vehicle Dismantling & Salvaged Parts application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Components",
+                    "description": "Read-only reporting view bound to SQLite table \"components\" in Vehicle Dismantling & Salvaged Parts. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "component_code",
+                    "type": "short_text",
+                    "label": "Component Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_id",
+                    "type": "linked_record",
+                    "label": "Donor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:donors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assembly_id",
+                    "type": "linked_record",
+                    "label": "Assembly",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:assemblies",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shelf_id",
+                    "type": "number",
+                    "label": "Shelf",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "part_category",
+                    "type": "short_text",
+                    "label": "Part Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "oem_part_number",
+                    "type": "short_text",
+                    "label": "Oem Part Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retention_state",
+                    "type": "short_text",
+                    "label": "Retention State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_price_cents",
+                    "type": "number",
+                    "label": "Listing Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_photo_url",
+                    "type": "url",
+                    "label": "Primary Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_date",
+                    "type": "date",
+                    "label": "Removed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspections_count",
+                    "type": "number",
+                    "label": "Inspections Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_barcode",
+                    "type": "short_text",
+                    "label": "Tag Barcode",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Components by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:components",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inspections",
+            "title": "Inspections",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inspections\" in Vehicle Dismantling & Salvaged Parts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inspections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
+                    "table": "inspections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "inspection_code": "inspection_code",
+                        "donor_id": "donor_id",
+                        "item_type": "item_type",
+                        "assembly_id": "assembly_id",
+                        "component_id": "component_id",
+                        "inspected_by_name": "inspected_by_name",
+                        "inspected_date": "inspected_date",
+                        "condition_grade": "condition_grade",
+                        "functional_test_status": "functional_test_status",
+                        "photo_url": "photo_url",
+                        "photo_caption": "photo_caption",
+                        "defect_summary": "defect_summary",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "notes": "notes",
+                        "checklist_ref": "checklist_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Vehicle Dismantling & Salvaged Parts application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inspections",
+                    "description": "Read-only reporting view bound to SQLite table \"inspections\" in Vehicle Dismantling & Salvaged Parts. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_code",
+                    "type": "short_text",
+                    "label": "Inspection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_id",
+                    "type": "linked_record",
+                    "label": "Donor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:donors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_type",
+                    "type": "short_text",
+                    "label": "Item Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assembly_id",
+                    "type": "linked_record",
+                    "label": "Assembly",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:assemblies",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "component_id",
+                    "type": "linked_record",
+                    "label": "Component",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:components",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "inspected_by_name",
+                    "type": "short_text",
+                    "label": "Inspected By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_date",
+                    "type": "date",
+                    "label": "Inspected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "functional_test_status",
+                    "type": "short_text",
+                    "label": "Functional Test Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_caption",
+                    "type": "short_text",
+                    "label": "Photo Caption",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "defect_summary",
+                    "type": "long_text",
+                    "label": "Defect Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_ref",
+                    "type": "long_text",
+                    "label": "Checklist Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inspections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Inspections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inspections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inspections",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sales",
+            "title": "Sales",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sales\" in Vehicle Dismantling & Salvaged Parts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sales",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
+                    "table": "sales",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sale_code": "sale_code",
+                        "donor_id": "donor_id",
+                        "item_type": "item_type",
+                        "assembly_id": "assembly_id",
+                        "component_id": "component_id",
+                        "sale_scope": "sale_scope",
+                        "buyer_name": "buyer_name",
+                        "buyer_reference": "buyer_reference",
+                        "sale_date": "sale_date",
+                        "sale_price_cents": "sale_price_cents",
+                        "gst_included": "gst_included",
+                        "warranty_days": "warranty_days",
+                        "status": "status",
+                        "sold_by": "sold_by",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "notes": "notes",
+                        "dispatch_ref": "dispatch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Vehicle Dismantling & Salvaged Parts application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sales",
+                    "description": "Read-only reporting view bound to SQLite table \"sales\" in Vehicle Dismantling & Salvaged Parts. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_code",
+                    "type": "short_text",
+                    "label": "Sale Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_id",
+                    "type": "linked_record",
+                    "label": "Donor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:donors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_type",
+                    "type": "short_text",
+                    "label": "Item Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assembly_id",
+                    "type": "linked_record",
+                    "label": "Assembly",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:assemblies",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "component_id",
+                    "type": "linked_record",
+                    "label": "Component",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:components",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sale_scope",
+                    "type": "short_text",
+                    "label": "Sale Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_reference",
+                    "type": "short_text",
+                    "label": "Buyer Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_date",
+                    "type": "date",
+                    "label": "Sale Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_price_cents",
+                    "type": "number",
+                    "label": "Sale Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_included",
+                    "type": "number",
+                    "label": "GST Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warranty_days",
+                    "type": "number",
+                    "label": "Warranty Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sold_by",
+                    "type": "short_text",
+                    "label": "Sold By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sales by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sales",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
+            "name": "Vehicle Dismantling & Salvaged Parts",
+            "description": "Give every donor vehicle a digital parts tree. Tag removed assemblies and components with condition photos and shelf locations, track parts retained inside assemblies, enforce reclassification before listing stripped assemblies, and record recovered part sales.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-306-vehicle-dismantling-salvaged-parts-inventory-forms",
+            "name": "Vehicle Dismantling & Salvaged Parts Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Vehicle Dismantling & Salvaged Parts's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
+                "linkedSoftnAppId": "@packApp:fl-306-vehicle-dismantling-salvaged-parts-inventory-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "donors",
+                    "displayName": "Donors",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shelves",
+                    "displayName": "Shelves",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assemblies",
+                    "displayName": "Assemblies",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "components",
+                    "displayName": "Components",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inspections",
+                    "displayName": "Inspections",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sales",
+                    "displayName": "Sales",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_donors",
+                    "kind": "chart",
+                    "name": "Total Donors",
+                    "spec": {
+                        "formId": "@pack:donors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_shelves",
+                    "kind": "chart",
+                    "name": "Total Shelves",
+                    "spec": {
+                        "formId": "@pack:shelves",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_assemblies",
+                    "kind": "chart",
+                    "name": "Total Assemblies",
+                    "spec": {
+                        "formId": "@pack:assemblies",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_components",
+                    "kind": "chart",
+                    "name": "Total Components",
+                    "spec": {
+                        "formId": "@pack:components",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Donors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:donors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Shelves",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shelves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Assemblies",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:assemblies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Components",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "donors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "donors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "donors",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "donors",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "shelves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shelves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shelves",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "shelves",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "assemblies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assemblies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "donors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "donors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shelves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shelves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assemblies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assemblies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

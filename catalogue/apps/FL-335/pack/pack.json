@@ -1,0 +1,58 @@
+{
+    "id": "fl-335-sailing-club-race-results-handicap-review",
+    "slug": "fl-335-sailing-club-race-results-handicap-review",
+    "catalogueId": "FL-335",
+    "name": "Sailing Club Race Results & Handicap Review",
+    "shortName": "Sailing Club Race Results & Handicap Review",
+    "description": "Import start and finish times, apply the club's recorded time factors and show elapsed and corrected placings together. Preserve the factor version used for each race and flag protested finishes.",
+    "icon": "Compass",
+    "category": "Clubs and recreation",
+    "tags": [
+        "fl-335"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-335-sailing-club-race-results-handicap-review.softn",
+    "softnArchiveSha256": "78cfa127fcc4dedd597dd9c44f142c3f48654c8c2e3eca0e4f127c217c3e664b",
+    "softnPackAppId": "fl-335-sailing-club-race-results-handicap-review-app",
+    "formsPackAppId": "fl-335-sailing-club-race-results-handicap-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "fleets": 2,
+            "boats": 6,
+            "handicap_factors": 8,
+            "races": 2,
+            "elapsed_entries": 6,
+            "race_corrections": 2,
+            "race_results": 2
+        }
+    },
+    "tables": [
+        "fleets",
+        "boats",
+        "handicap_factors",
+        "races",
+        "elapsed_entries",
+        "race_corrections",
+        "race_results"
+    ],
+    "writableTables": [
+        "boats"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

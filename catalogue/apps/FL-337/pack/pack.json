@@ -1,0 +1,67 @@
+{
+    "id": "fl-337-hosting-incident-impact-service-credits",
+    "slug": "fl-337-hosting-incident-impact-service-credits",
+    "catalogueId": "FL-337",
+    "name": "Hosting Incident Impact & Service Credits",
+    "shortName": "Hosting Incident Impact & Service Credits",
+    "description": "Map recorded hosting service interruptions to affected customers and agreed SLA windows, merge overlapping outages, subtract approved maintenance exclusions, and prepare reviewable service credit proposals.",
+    "icon": "Server",
+    "category": "Software and hosting",
+    "tags": [
+        "fl-337",
+        "hosting-sla",
+        "incident-impact",
+        "service-credits",
+        "downtime-reconciliation",
+        "software-and-hosting"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-337-hosting-incident-impact-service-credits.softn",
+    "softnArchiveSha256": "a374def55c28b05e498b2ee369205369fea3facefa431fcc55621a033aeddf2f",
+    "softnPackAppId": "fl-337-hosting-incident-impact-service-credits-app",
+    "formsPackAppId": "fl-337-hosting-incident-impact-service-credits-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "services": 2,
+            "accounts": 3,
+            "service_windows": 2,
+            "incidents": 3,
+            "exclusions": 2,
+            "credit_rules": 3,
+            "credit_proposals": 2
+        }
+    },
+    "tables": [
+        "services",
+        "accounts",
+        "service_windows",
+        "incidents",
+        "exclusions",
+        "credit_rules",
+        "credit_proposals"
+    ],
+    "writableTables": [
+        "services"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

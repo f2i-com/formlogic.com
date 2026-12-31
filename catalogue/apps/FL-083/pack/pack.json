@@ -1,0 +1,38 @@
+{
+  "id": "fl-083-florist-orders-deliveries",
+  "slug": "fl-083-florist-orders-deliveries",
+  "catalogueId": "FL-083",
+  "name": "Florist Orders & Timed Deliveries",
+  "shortName": "Florist Orders & Timed Deliveries",
+  "description": "Florist bouquet bench and timed delivery workspace separating price-free gift enclosure cards and driver run sheets from purchaser tax invoices, with pre-wrapping flower substitution approvals, proof of delivery, and manual payment tracking.",
+  "icon": "Flower2",
+  "category": "Retail & specialist shops",
+  "tags": [
+    "flower shop",
+    "bouquet delivery"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-083-florist-orders-deliveries.softn",
+  "softnArchiveSha256": "ecabfe861c59ffe87d433910489ecf730593ced767a9da1952719c965e8a6a7b",
+  "softnPackAppId": "fl-083-florist-orders-deliveries-app",
+  "formsPackAppId": "fl-083-florist-orders-deliveries-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "zones",
+    "arrangements",
+    "orders",
+    "messages",
+    "substitutions",
+    "deliveries",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

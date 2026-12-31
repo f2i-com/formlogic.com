@@ -1,0 +1,2789 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-378-farrier-yard-visit-planner",
+        "name": "Farrier Yard Visit Planner (SoftN + Forms)",
+        "description": "Group horses by yard and responsible owner, organise farrier visit order, flag unavailable animals, record hoof-care services updating next-due dates, divide shared call-out fees once across attending owners, and issue immutable owner dockets.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-378",
+            "farrier",
+            "equestrian",
+            "yard-visits",
+            "agistment",
+            "owner-dockets",
+            "travel-split"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "yards",
+            "title": "Yards",
+            "icon": "CalendarCheck2",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"yards\" in Farrier Yard Visit Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Yards",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                    "table": "yards",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "yard_code": "yard_code",
+                        "name": "name",
+                        "suburb": "suburb",
+                        "address": "address",
+                        "access_notes": "access_notes",
+                        "default_callout_cents": "default_callout_cents",
+                        "property_map_url": "property_map_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Yards",
+                    "description": "Synced live to SQLite table \"yards\" in Farrier Yard Visit Planner. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "yard_code",
+                    "type": "short_text",
+                    "label": "Yard Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "address",
+                    "type": "long_text",
+                    "label": "Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_callout_cents",
+                    "type": "number",
+                    "label": "Default Callout (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "property_map_url",
+                    "type": "url",
+                    "label": "Property Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Yards",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:yards",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Yards",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:yards",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "horse-owners",
+            "title": "Horse Owners",
+            "icon": "CalendarCheck2",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"horse_owners\" in Farrier Yard Visit Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Horse Owners",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                    "table": "horse_owners",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "owner_code": "owner_code",
+                        "full_name": "full_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "billing_reference": "billing_reference",
+                        "notes": "notes",
+                        "preferred_docket_method": "preferred_docket_method",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Horse Owners",
+                    "description": "Synced live to SQLite table \"horse_owners\" in Farrier Yard Visit Planner. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_code",
+                    "type": "short_text",
+                    "label": "Owner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_reference",
+                    "type": "short_text",
+                    "label": "Billing Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_docket_method",
+                    "type": "short_text",
+                    "label": "Preferred Docket Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Horse Owners",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:horse-owners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Horse Owners",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:horse-owners",
+                                "titleField": "full_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "horses",
+            "title": "Horses",
+            "icon": "CalendarCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"horses\" in Farrier Yard Visit Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Horses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                    "table": "horses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "horse_code": "horse_code",
+                        "name": "name",
+                        "yard_id": "yard_id",
+                        "horse_owner_id": "horse_owner_id",
+                        "breed_or_type": "breed_or_type",
+                        "default_service_type": "default_service_type",
+                        "shoeing_spec": "shoeing_spec",
+                        "handling_notes": "handling_notes",
+                        "cycle_weeks": "cycle_weeks",
+                        "estimated_minutes": "estimated_minutes",
+                        "last_service_date": "last_service_date",
+                        "next_due_date": "next_due_date",
+                        "status": "status",
+                        "stall_or_paddock": "stall_or_paddock",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farrier Yard Visit Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Horses",
+                    "description": "Read-only reporting view bound to SQLite table \"horses\" in Farrier Yard Visit Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "horse_code",
+                    "type": "short_text",
+                    "label": "Horse Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "yard_id",
+                    "type": "linked_record",
+                    "label": "Yard",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:yards",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_owner_id",
+                    "type": "linked_record",
+                    "label": "Horse Owner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:horse-owners",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "breed_or_type",
+                    "type": "short_text",
+                    "label": "Breed Or Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_service_type",
+                    "type": "short_text",
+                    "label": "Default Service Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shoeing_spec",
+                    "type": "short_text",
+                    "label": "Shoeing Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handling_notes",
+                    "type": "long_text",
+                    "label": "Handling Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cycle_weeks",
+                    "type": "number",
+                    "label": "Cycle Weeks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_minutes",
+                    "type": "number",
+                    "label": "Estimated Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_service_date",
+                    "type": "date",
+                    "label": "Last Service Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_due_date",
+                    "type": "date",
+                    "label": "Next Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stall_or_paddock",
+                    "type": "short_text",
+                    "label": "Stall Or Paddock",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Horses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:horses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Horses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:horses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Horses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:horses",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "CalendarCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in Farrier Yard Visit Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "visit_code": "visit_code",
+                        "yard_id": "yard_id",
+                        "visit_date": "visit_date",
+                        "arrival_window": "arrival_window",
+                        "farrier_name": "farrier_name",
+                        "callout_fee_cents": "callout_fee_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "booked_count": "booked_count",
+                        "serviced_count": "serviced_count",
+                        "unavailable_count": "unavailable_count",
+                        "attending_owner_count": "attending_owner_count",
+                        "total_service_cents": "total_service_cents",
+                        "total_travel_allocated_cents": "total_travel_allocated_cents",
+                        "total_visit_cents": "total_visit_cents",
+                        "estimated_total_minutes": "estimated_total_minutes",
+                        "travel_split_status": "travel_split_status",
+                        "notes": "notes",
+                        "cancel_reason": "cancel_reason",
+                        "sealed_at": "sealed_at",
+                        "sealed_by": "sealed_by",
+                        "snapshot_json": "snapshot_json",
+                        "weather_or_ground_note": "weather_or_ground_note",
+                        "external_ref": "external_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farrier Yard Visit Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in Farrier Yard Visit Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_code",
+                    "type": "short_text",
+                    "label": "Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "yard_id",
+                    "type": "linked_record",
+                    "label": "Yard",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:yards",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_window",
+                    "type": "short_text",
+                    "label": "Arrival Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "farrier_name",
+                    "type": "short_text",
+                    "label": "Farrier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "callout_fee_cents",
+                    "type": "number",
+                    "label": "Callout Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booked_count",
+                    "type": "number",
+                    "label": "Booked Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serviced_count",
+                    "type": "number",
+                    "label": "Serviced Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unavailable_count",
+                    "type": "number",
+                    "label": "Unavailable Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attending_owner_count",
+                    "type": "number",
+                    "label": "Attending Owner Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_service_cents",
+                    "type": "number",
+                    "label": "Total Service (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_travel_allocated_cents",
+                    "type": "number",
+                    "label": "Total Travel Allocated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_visit_cents",
+                    "type": "number",
+                    "label": "Total Visit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_total_minutes",
+                    "type": "number",
+                    "label": "Estimated Total Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "travel_split_status",
+                    "type": "short_text",
+                    "label": "Travel Split Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_or_ground_note",
+                    "type": "short_text",
+                    "label": "Weather Or Ground Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visit-horses",
+            "title": "Visit Horses",
+            "icon": "CalendarCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visit_horses\" in Farrier Yard Visit Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visit Horses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                    "table": "visit_horses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "visit_id": "visit_id",
+                        "horse_id": "horse_id",
+                        "horse_owner_id": "horse_owner_id",
+                        "visit_order": "visit_order",
+                        "planned_service_type": "planned_service_type",
+                        "planned_minutes": "planned_minutes",
+                        "availability_status": "availability_status",
+                        "unavailability_reason": "unavailability_reason",
+                        "flagged_at": "flagged_at",
+                        "flagged_by": "flagged_by",
+                        "notes": "notes",
+                        "status": "status",
+                        "tie_up_location": "tie_up_location"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farrier Yard Visit Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visit Horses",
+                    "description": "Read-only reporting view bound to SQLite table \"visit_horses\" in Farrier Yard Visit Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_id",
+                    "type": "linked_record",
+                    "label": "Horse",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:horses",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_owner_id",
+                    "type": "linked_record",
+                    "label": "Horse Owner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:horse-owners",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_order",
+                    "type": "number",
+                    "label": "Visit Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_service_type",
+                    "type": "short_text",
+                    "label": "Planned Service Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_minutes",
+                    "type": "number",
+                    "label": "Planned Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "availability_status",
+                    "type": "short_text",
+                    "label": "Availability Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unavailability_reason",
+                    "type": "long_text",
+                    "label": "Unavailability Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_at",
+                    "type": "short_text",
+                    "label": "Flagged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_by",
+                    "type": "short_text",
+                    "label": "Flagged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tie_up_location",
+                    "type": "short_text",
+                    "label": "Tie Up Location",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visit Horses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visit-horses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visit Horses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visit-horses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visit Horses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visit-horses",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "service-entries",
+            "title": "Service Entries",
+            "icon": "CalendarCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_entries\" in Farrier Yard Visit Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Service Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                    "table": "service_entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "entry_code": "entry_code",
+                        "visit_id": "visit_id",
+                        "visit_horse_id": "visit_horse_id",
+                        "horse_id": "horse_id",
+                        "horse_owner_id": "horse_owner_id",
+                        "service_type": "service_type",
+                        "shoeing_spec_used": "shoeing_spec_used",
+                        "service_date": "service_date",
+                        "duration_minutes": "duration_minutes",
+                        "service_fee_cents": "service_fee_cents",
+                        "extras_cents": "extras_cents",
+                        "line_total_cents": "line_total_cents",
+                        "next_due_cycle_weeks": "next_due_cycle_weeks",
+                        "computed_next_due_date": "computed_next_due_date",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "performed_by": "performed_by",
+                        "notes": "notes",
+                        "extras_description": "extras_description"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farrier Yard Visit Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Service Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"service_entries\" in Farrier Yard Visit Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_code",
+                    "type": "short_text",
+                    "label": "Entry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_horse_id",
+                    "type": "linked_record",
+                    "label": "Visit Horse",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visit-horses",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_id",
+                    "type": "linked_record",
+                    "label": "Horse",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:horses",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_owner_id",
+                    "type": "linked_record",
+                    "label": "Horse Owner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:horse-owners",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_type",
+                    "type": "short_text",
+                    "label": "Service Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shoeing_spec_used",
+                    "type": "short_text",
+                    "label": "Shoeing Spec Used",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_fee_cents",
+                    "type": "number",
+                    "label": "Service Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extras_cents",
+                    "type": "number",
+                    "label": "Extras (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_due_cycle_weeks",
+                    "type": "number",
+                    "label": "Next Due Cycle Weeks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "computed_next_due_date",
+                    "type": "date",
+                    "label": "Computed Next Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performed_by",
+                    "type": "short_text",
+                    "label": "Performed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extras_description",
+                    "type": "long_text",
+                    "label": "Extras Description",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Service Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Service Entries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Service Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:service-entries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "travel-splits",
+            "title": "Travel Splits",
+            "icon": "CalendarCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"travel_splits\" in Farrier Yard Visit Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Travel Splits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                    "table": "travel_splits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "visit_id": "visit_id",
+                        "horse_owner_id": "horse_owner_id",
+                        "attending_horse_count": "attending_horse_count",
+                        "total_attending_owners": "total_attending_owners",
+                        "visit_callout_cents": "visit_callout_cents",
+                        "share_cents": "share_cents",
+                        "split_basis": "split_basis",
+                        "status": "status",
+                        "allocated_by": "allocated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farrier Yard Visit Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Travel Splits",
+                    "description": "Read-only reporting view bound to SQLite table \"travel_splits\" in Farrier Yard Visit Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_owner_id",
+                    "type": "linked_record",
+                    "label": "Horse Owner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:horse-owners",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "attending_horse_count",
+                    "type": "number",
+                    "label": "Attending Horse Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_attending_owners",
+                    "type": "number",
+                    "label": "Total Attending Owners",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_callout_cents",
+                    "type": "number",
+                    "label": "Visit Callout (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "share_cents",
+                    "type": "number",
+                    "label": "Share (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "split_basis",
+                    "type": "short_text",
+                    "label": "Split Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_by",
+                    "type": "short_text",
+                    "label": "Allocated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Travel Splits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:travel-splits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Travel Splits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:travel-splits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Travel Splits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:travel-splits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visit-packs",
+            "title": "Visit Packs",
+            "icon": "CalendarCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visit_packs\" in Farrier Yard Visit Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visit Packs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                    "table": "visit_packs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pack_code": "pack_code",
+                        "visit_id": "visit_id",
+                        "pack_revision": "pack_revision",
+                        "currency": "currency",
+                        "serviced_horse_count": "serviced_horse_count",
+                        "absent_horse_count": "absent_horse_count",
+                        "attending_owner_count": "attending_owner_count",
+                        "service_total_cents": "service_total_cents",
+                        "travel_total_cents": "travel_total_cents",
+                        "grand_total_cents": "grand_total_cents",
+                        "snapshot_json": "snapshot_json",
+                        "status": "status",
+                        "issued_by": "issued_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farrier Yard Visit Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visit Packs",
+                    "description": "Read-only reporting view bound to SQLite table \"visit_packs\" in Farrier Yard Visit Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_code",
+                    "type": "short_text",
+                    "label": "Pack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pack_revision",
+                    "type": "number",
+                    "label": "Pack Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serviced_horse_count",
+                    "type": "number",
+                    "label": "Serviced Horse Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "absent_horse_count",
+                    "type": "number",
+                    "label": "Absent Horse Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attending_owner_count",
+                    "type": "number",
+                    "label": "Attending Owner Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_total_cents",
+                    "type": "number",
+                    "label": "Service Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "travel_total_cents",
+                    "type": "number",
+                    "label": "Travel Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grand_total_cents",
+                    "type": "number",
+                    "label": "Grand Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visit Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visit-packs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visit Packs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visit-packs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visit Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visit-packs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "owner-dockets",
+            "title": "Owner Dockets",
+            "icon": "CalendarCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"owner_dockets\" in Farrier Yard Visit Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Owner Dockets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                    "table": "owner_dockets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "docket_code": "docket_code",
+                        "visit_id": "visit_id",
+                        "visit_pack_id": "visit_pack_id",
+                        "horse_owner_id": "horse_owner_id",
+                        "currency": "currency",
+                        "horse_count": "horse_count",
+                        "absent_horse_count": "absent_horse_count",
+                        "service_subtotal_cents": "service_subtotal_cents",
+                        "travel_share_cents": "travel_share_cents",
+                        "total_due_cents": "total_due_cents",
+                        "snapshot_json": "snapshot_json",
+                        "status": "status",
+                        "issued_by": "issued_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farrier Yard Visit Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Owner Dockets",
+                    "description": "Read-only reporting view bound to SQLite table \"owner_dockets\" in Farrier Yard Visit Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_code",
+                    "type": "short_text",
+                    "label": "Docket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_pack_id",
+                    "type": "linked_record",
+                    "label": "Visit Pack",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visit-packs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_owner_id",
+                    "type": "linked_record",
+                    "label": "Horse Owner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:horse-owners",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "horse_count",
+                    "type": "number",
+                    "label": "Horse Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "absent_horse_count",
+                    "type": "number",
+                    "label": "Absent Horse Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_subtotal_cents",
+                    "type": "number",
+                    "label": "Service Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "travel_share_cents",
+                    "type": "number",
+                    "label": "Travel Share (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_due_cents",
+                    "type": "number",
+                    "label": "Total Due (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Owner Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:owner-dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Owner Dockets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:owner-dockets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Owner Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:owner-dockets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "docket-receipts",
+            "title": "Docket Receipts",
+            "icon": "CalendarCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"docket_receipts\" in Farrier Yard Visit Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Docket Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                    "table": "docket_receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "receipt_code": "receipt_code",
+                        "owner_docket_id": "owner_docket_id",
+                        "visit_id": "visit_id",
+                        "horse_owner_id": "horse_owner_id",
+                        "payment_date": "payment_date",
+                        "payment_method": "payment_method",
+                        "reference_note": "reference_note",
+                        "amount_cents": "amount_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farrier Yard Visit Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Docket Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"docket_receipts\" in Farrier Yard Visit Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_docket_id",
+                    "type": "linked_record",
+                    "label": "Owner Docket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:owner-dockets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_owner_id",
+                    "type": "linked_record",
+                    "label": "Horse Owner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:horse-owners",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_note",
+                    "type": "short_text",
+                    "label": "Reference Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Docket Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:docket-receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Docket Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:docket-receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Docket Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:docket-receipts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-378-farrier-yard-visit-planner-app",
+            "name": "Farrier Yard Visit Planner",
+            "description": "Group horses by yard and responsible owner, organise farrier visit order, flag unavailable animals, record hoof-care services updating next-due dates, divide shared call-out fees once across attending owners, and issue immutable owner dockets.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-378-farrier-yard-visit-planner-forms",
+            "name": "Farrier Yard Visit Planner Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Farrier Yard Visit Planner's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-378-farrier-yard-visit-planner-app",
+                "linkedSoftnAppId": "@packApp:fl-378-farrier-yard-visit-planner-app"
+            },
+            "theme": {
+                "primaryColor": "#1b4332",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "yards",
+                    "displayName": "Yards",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "horse-owners",
+                    "displayName": "Horse Owners",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "horses",
+                    "displayName": "Horses",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visit-horses",
+                    "displayName": "Visit Horses",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "service-entries",
+                    "displayName": "Service Entries",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "travel-splits",
+                    "displayName": "Travel Splits",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visit-packs",
+                    "displayName": "Visit Packs",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "owner-dockets",
+                    "displayName": "Owner Dockets",
+                    "sortOrder": 8,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "docket-receipts",
+                    "displayName": "Docket Receipts",
+                    "sortOrder": 9,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_yards",
+                    "kind": "chart",
+                    "name": "Total Yards",
+                    "spec": {
+                        "formId": "@pack:yards",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_horse_owners",
+                    "kind": "chart",
+                    "name": "Total Horse Owners",
+                    "spec": {
+                        "formId": "@pack:horse-owners",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_horses",
+                    "kind": "chart",
+                    "name": "Total Horses",
+                    "spec": {
+                        "formId": "@pack:horses",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_visits",
+                    "kind": "chart",
+                    "name": "Total Visits",
+                    "spec": {
+                        "formId": "@pack:visits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Yards",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:yards",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Horse Owners",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:horse-owners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Horses",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:horses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "yards",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "yards",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "yards",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "yards",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "horse-owners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "horse-owners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "horse-owners",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "horse-owners",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "horses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "horses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visit-horses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visit-horses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "travel-splits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "travel-splits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visit-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visit-packs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "owner-dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "owner-dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "docket-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "docket-receipts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "yards",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "yards",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "horse-owners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "horse-owners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "horses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "horses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visit-horses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visit-horses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "travel-splits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "travel-splits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visit-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visit-packs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "owner-dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "owner-dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "docket-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "docket-receipts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

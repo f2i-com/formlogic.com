@@ -1,0 +1,64 @@
+{
+    "id": "fl-312-short-stay-double-booking-review",
+    "slug": "fl-312-short-stay-double-booking-review",
+    "catalogueId": "FL-312",
+    "name": "Short-Stay Double-Booking Review",
+    "shortName": "Short-Stay Double-Booking Review",
+    "description": "Import short-stay booking exports from multiple channels, map listing aliases to the same physical holiday home, detect true night overlaps before housekeeping while allowing same-day turnovers, and record manual staff resolution decisions without live calendar writes.",
+    "icon": "Calendar",
+    "category": "Accommodation and travel",
+    "tags": [
+        "fl-312",
+        "short-stay",
+        "double-booking",
+        "holiday-rentals",
+        "channel-reconciliation"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-312-short-stay-double-booking-review.softn",
+    "softnArchiveSha256": "f3a27d2ea83a2f025709defda05cf4f6738ba3307723d203b23c748ee91de129",
+    "softnPackAppId": "fl-312-short-stay-double-booking-review-app",
+    "formsPackAppId": "fl-312-short-stay-double-booking-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "properties": 3,
+            "channels": 3,
+            "listing_aliases": 6,
+            "external_bookings": 6,
+            "booking_revisions": 7,
+            "conflicts": 2
+        }
+    },
+    "tables": [
+        "properties",
+        "channels",
+        "listing_aliases",
+        "external_bookings",
+        "booking_revisions",
+        "conflicts"
+    ],
+    "writableTables": [
+        "properties"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

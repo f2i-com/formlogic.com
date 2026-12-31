@@ -1,0 +1,60 @@
+{
+    "id": "fl-434-refurbished-computer-build-configurations",
+    "slug": "fl-434-refurbished-computer-build-configurations",
+    "catalogueId": "FL-434",
+    "name": "Refurbished Computer Build Configurations",
+    "shortName": "Refurbished Computer Build Configurations",
+    "description": "Assemble refurbished sale units from individually tagged donated hardware parts, retain donor-to-build serial lineage through swaps, prevent double-allocation of parts across builds, reopen only affected checklists on swaps, and issue SHA-256 sealed buyer-facing configuration sheets.",
+    "icon": "Cpu",
+    "category": "Circular electronics and refurbishment",
+    "tags": [
+        "fl-434"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-434-refurbished-computer-build-configurations.softn",
+    "softnArchiveSha256": "6a15067cf2797eb4a178c4edeaef29e400fd9e514af878bf987957db92916673",
+    "softnPackAppId": "fl-434-refurbished-computer-build-configurations-app",
+    "formsPackAppId": "fl-434-refurbished-computer-build-configurations-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "donor_assets": 2,
+            "component_parts": 4,
+            "computer_builds": 2,
+            "part_allocations": 4,
+            "build_test_records": 3,
+            "configuration_sheets": 2
+        }
+    },
+    "tables": [
+        "donor_assets",
+        "computer_builds",
+        "component_parts",
+        "part_allocations",
+        "build_test_records",
+        "configuration_sheets"
+    ],
+    "writableTables": [
+        "donor_assets"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

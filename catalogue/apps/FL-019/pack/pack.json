@@ -1,0 +1,39 @@
+{
+  "id": "fl-019-solar-panel-cleaning",
+  "slug": "fl-019-solar-panel-cleaning",
+  "catalogueId": "FL-019",
+  "name": "Solar Panel Cleaning & Site Portfolio",
+  "shortName": "Solar Panel Cleaning & Site Portfolio",
+  "description": "Australian solar panel cleaning and multi-site portfolio manager with roof-section array registers, per-array cleaning intervals and price bands, array checklists and portfolio due calendars where cleaning one array leaves uncleaned arrays due, access-delay photo evidence, parts and wash charges with manual payments, and printable portfolio due reports and CSV exports.",
+  "icon": "Sun",
+  "category": "Trades & home services",
+  "tags": [
+    "solar washing",
+    "panel maintenance"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-019-solar-panel-cleaning.softn",
+  "softnArchiveSha256": "6499bc2c9896ccd441054feb55c9cc2805ea3ebdb3492a6c5ae5c4558c59f1bf",
+  "softnPackAppId": "fl-019-solar-panel-cleaning-app",
+  "formsPackAppId": "fl-019-solar-panel-cleaning-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "customers",
+    "sites",
+    "arrays",
+    "visits",
+    "sections",
+    "evidence",
+    "charges",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

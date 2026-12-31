@@ -1,0 +1,65 @@
+{
+    "id": "fl-345-custom-foam-insert-case-layout-approval",
+    "slug": "fl-345-custom-foam-insert-case-layout-approval",
+    "catalogueId": "FL-345",
+    "name": "Custom Foam Insert & Case Layout Approval",
+    "shortName": "Custom Foam Insert & Case Layout Approval",
+    "description": "Arrange rectangular equipment footprints on numbered foam layers, keep client-supplied clearance zones visible, flag gap and overlap clashes in exact millimetres, and issue revisioned placement diagrams, packing keys, and CNC cut packs.",
+    "icon": "Grid2x2",
+    "category": "Custom production",
+    "tags": [
+        "fl-345",
+        "custom-foam",
+        "case-layout",
+        "protective-cases",
+        "packing-key",
+        "cnc-cut-pack"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-345-custom-foam-insert-case-layout-approval.softn",
+    "softnArchiveSha256": "9cf50aa37b58966d8fe714810febe590c6d82373652513293c93fce1b7ec8f64",
+    "softnPackAppId": "fl-345-custom-foam-insert-case-layout-approval-app",
+    "formsPackAppId": "fl-345-custom-foam-insert-case-layout-approval-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "footprints": 6,
+            "cases": 3,
+            "foam_layers": 5,
+            "clearance_zones": 3,
+            "placements": 8,
+            "layout_revisions": 2
+        }
+    },
+    "tables": [
+        "footprints",
+        "cases",
+        "foam_layers",
+        "clearance_zones",
+        "placements",
+        "layout_revisions"
+    ],
+    "writableTables": [
+        "footprints"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

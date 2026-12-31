@@ -1,0 +1,1974 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-434-refurbished-computer-build-configurations",
+        "name": "Refurbished Computer Build Configurations (SoftN + Forms)",
+        "description": "Assemble refurbished sale units from individually tagged donated hardware parts, retain donor-to-build serial lineage through swaps, prevent double-allocation of parts across builds, reopen only affected checklists on swaps, and issue SHA-256 sealed buyer-facing configuration sheets.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-434"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "donor-assets",
+            "title": "Donor Assets",
+            "icon": "Cpu",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"donor_assets\" in Refurbished Computer Build Configurations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Donor Assets",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-434-refurbished-computer-build-configurations-app",
+                    "table": "donor_assets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "asset_code": "asset_code",
+                        "donor_label": "donor_label",
+                        "donor_type": "donor_type",
+                        "donor_email": "donor_email",
+                        "asset_model": "asset_model",
+                        "source_serial": "source_serial",
+                        "intake_date": "intake_date",
+                        "valid_until_date": "valid_until_date",
+                        "intake_manifest_url": "intake_manifest_url",
+                        "wipe_attestation_ref": "wipe_attestation_ref",
+                        "public_notes": "public_notes",
+                        "intake_tag_ref": "intake_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Donor Assets",
+                    "description": "Synced live to SQLite table \"donor_assets\" in Refurbished Computer Build Configurations. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_code",
+                    "type": "short_text",
+                    "label": "Asset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_label",
+                    "type": "short_text",
+                    "label": "Donor Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_type",
+                    "type": "short_text",
+                    "label": "Donor Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_email",
+                    "type": "email",
+                    "label": "Donor Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_model",
+                    "type": "short_text",
+                    "label": "Asset Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_serial",
+                    "type": "short_text",
+                    "label": "Source Serial",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_until_date",
+                    "type": "date",
+                    "label": "Valid Until Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_manifest_url",
+                    "type": "url",
+                    "label": "Intake Manifest URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wipe_attestation_ref",
+                    "type": "short_text",
+                    "label": "Wipe Attestation Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_tag_ref",
+                    "type": "short_text",
+                    "label": "Intake Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Donor Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:donor-assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Donor Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:donor-assets",
+                                "titleField": "asset_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "computer-builds",
+            "title": "Computer Builds",
+            "icon": "Cpu",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"computer_builds\" in Refurbished Computer Build Configurations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Computer Builds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-434-refurbished-computer-build-configurations-app",
+                    "table": "computer_builds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "build_code": "build_code",
+                        "build_name": "build_name",
+                        "form_factor": "form_factor",
+                        "target_buyer_name": "target_buyer_name",
+                        "target_os_label": "target_os_label",
+                        "build_date": "build_date",
+                        "sale_price_cents": "sale_price_cents",
+                        "parts_cost_cents": "parts_cost_cents",
+                        "installed_parts_count": "installed_parts_count",
+                        "checklist_status": "checklist_status",
+                        "checklist_reopen_count": "checklist_reopen_count",
+                        "checklist_reopened_reason": "checklist_reopened_reason",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "buyer_viewer_user_id": "buyer_viewer_user_id",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "build_bench_ref": "build_bench_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Refurbished Computer Build Configurations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Computer Builds",
+                    "description": "Read-only reporting view bound to SQLite table \"computer_builds\" in Refurbished Computer Build Configurations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_code",
+                    "type": "short_text",
+                    "label": "Build Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_name",
+                    "type": "short_text",
+                    "label": "Build Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "form_factor",
+                    "type": "short_text",
+                    "label": "Form Factor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_buyer_name",
+                    "type": "short_text",
+                    "label": "Target Buyer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_os_label",
+                    "type": "short_text",
+                    "label": "Target Os Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "build_date",
+                    "type": "date",
+                    "label": "Build Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_price_cents",
+                    "type": "number",
+                    "label": "Sale Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parts_cost_cents",
+                    "type": "number",
+                    "label": "Parts Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_parts_count",
+                    "type": "number",
+                    "label": "Installed Parts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_status",
+                    "type": "long_text",
+                    "label": "Checklist Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_reopen_count",
+                    "type": "number",
+                    "label": "Checklist Reopen Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_reopened_reason",
+                    "type": "long_text",
+                    "label": "Checklist Reopened Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_viewer_user_id",
+                    "type": "short_text",
+                    "label": "Buyer Viewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "build_bench_ref",
+                    "type": "short_text",
+                    "label": "Build Bench Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Computer Builds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:computer-builds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Computer Builds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:computer-builds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Computer Builds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:computer-builds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "component-parts",
+            "title": "Component Parts",
+            "icon": "Cpu",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"component_parts\" in Refurbished Computer Build Configurations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Component Parts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-434-refurbished-computer-build-configurations-app",
+                    "table": "component_parts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "part_code": "part_code",
+                        "donor_asset_id": "donor_asset_id",
+                        "part_category": "part_category",
+                        "part_name": "part_name",
+                        "manufacturer": "manufacturer",
+                        "model_number": "model_number",
+                        "source_serial": "source_serial",
+                        "capacity_spec": "capacity_spec",
+                        "condition_grade": "condition_grade",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "salvaged_date": "salvaged_date",
+                        "current_build_id": "current_build_id",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "part_label_ref": "part_label_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Refurbished Computer Build Configurations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Component Parts",
+                    "description": "Read-only reporting view bound to SQLite table \"component_parts\" in Refurbished Computer Build Configurations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "part_code",
+                    "type": "short_text",
+                    "label": "Part Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_asset_id",
+                    "type": "linked_record",
+                    "label": "Donor Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:donor-assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "part_category",
+                    "type": "short_text",
+                    "label": "Part Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "part_name",
+                    "type": "short_text",
+                    "label": "Part Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer",
+                    "type": "short_text",
+                    "label": "Manufacturer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "model_number",
+                    "type": "short_text",
+                    "label": "Model Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_serial",
+                    "type": "short_text",
+                    "label": "Source Serial",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_spec",
+                    "type": "short_text",
+                    "label": "Capacity Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "salvaged_date",
+                    "type": "date",
+                    "label": "Salvaged Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_build_id",
+                    "type": "number",
+                    "label": "Current Build",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "part_label_ref",
+                    "type": "short_text",
+                    "label": "Part Label Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Component Parts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:component-parts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Component Parts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:component-parts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Component Parts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:component-parts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "part-allocations",
+            "title": "Part Allocations",
+            "icon": "Cpu",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"part_allocations\" in Refurbished Computer Build Configurations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Part Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-434-refurbished-computer-build-configurations-app",
+                    "table": "part_allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "allocation_code": "allocation_code",
+                        "build_id": "build_id",
+                        "component_part_id": "component_part_id",
+                        "slot_label": "slot_label",
+                        "installed_date": "installed_date",
+                        "removed_date": "removed_date",
+                        "replaced_by_allocation_id": "replaced_by_allocation_id",
+                        "swap_reason": "swap_reason",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "allocation_tag_ref": "allocation_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Refurbished Computer Build Configurations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Part Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"part_allocations\" in Refurbished Computer Build Configurations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_code",
+                    "type": "short_text",
+                    "label": "Allocation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_id",
+                    "type": "linked_record",
+                    "label": "Build",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:computer-builds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "component_part_id",
+                    "type": "linked_record",
+                    "label": "Component Part",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:component-parts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_label",
+                    "type": "short_text",
+                    "label": "Slot Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_date",
+                    "type": "date",
+                    "label": "Installed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_date",
+                    "type": "date",
+                    "label": "Removed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replaced_by_allocation_id",
+                    "type": "number",
+                    "label": "Replaced By Allocation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swap_reason",
+                    "type": "long_text",
+                    "label": "Swap Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_tag_ref",
+                    "type": "short_text",
+                    "label": "Allocation Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Part Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:part-allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Part Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:part-allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Part Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:part-allocations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "build-test-records",
+            "title": "Build Test Records",
+            "icon": "Cpu",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"build_test_records\" in Refurbished Computer Build Configurations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Build Test Records",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-434-refurbished-computer-build-configurations-app",
+                    "table": "build_test_records",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "test_code": "test_code",
+                        "build_id": "build_id",
+                        "checklist_epoch": "checklist_epoch",
+                        "test_category": "test_category",
+                        "test_date": "test_date",
+                        "tester_name": "tester_name",
+                        "measured_reading": "measured_reading",
+                        "result": "result",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "bench_jig_ref": "bench_jig_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Refurbished Computer Build Configurations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Build Test Records",
+                    "description": "Read-only reporting view bound to SQLite table \"build_test_records\" in Refurbished Computer Build Configurations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "test_code",
+                    "type": "short_text",
+                    "label": "Test Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_id",
+                    "type": "linked_record",
+                    "label": "Build",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:computer-builds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "checklist_epoch",
+                    "type": "number",
+                    "label": "Checklist Epoch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "test_category",
+                    "type": "short_text",
+                    "label": "Test Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "test_date",
+                    "type": "date",
+                    "label": "Test Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tester_name",
+                    "type": "short_text",
+                    "label": "Tester Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_reading",
+                    "type": "short_text",
+                    "label": "Measured Reading",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "result",
+                    "type": "short_text",
+                    "label": "Result",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_jig_ref",
+                    "type": "short_text",
+                    "label": "Bench Jig Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Build Test Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:build-test-records",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Build Test Records by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:build-test-records",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Build Test Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:build-test-records",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "configuration-sheets",
+            "title": "Configuration Sheets",
+            "icon": "Cpu",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"configuration_sheets\" in Refurbished Computer Build Configurations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Configuration Sheets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-434-refurbished-computer-build-configurations-app",
+                    "table": "configuration_sheets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sheet_code": "sheet_code",
+                        "build_id": "build_id",
+                        "buyer_name": "buyer_name",
+                        "issued_date": "issued_date",
+                        "currency": "currency",
+                        "sale_price_cents": "sale_price_cents",
+                        "parts_count": "parts_count",
+                        "swap_history_count": "swap_history_count",
+                        "passed_tests_count": "passed_tests_count",
+                        "summary_text": "summary_text",
+                        "config_snapshot_json": "config_snapshot_json",
+                        "config_seal_json": "config_seal_json",
+                        "config_seal_sha256": "config_seal_sha256",
+                        "issued_by": "issued_by",
+                        "issued_at": "issued_at",
+                        "void_reason": "void_reason",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_issued": "was_issued",
+                        "was_voided": "was_voided",
+                        "was_superseded": "was_superseded",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "buyer_warranty_ref": "buyer_warranty_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Refurbished Computer Build Configurations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Configuration Sheets",
+                    "description": "Read-only reporting view bound to SQLite table \"configuration_sheets\" in Refurbished Computer Build Configurations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_code",
+                    "type": "short_text",
+                    "label": "Sheet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_id",
+                    "type": "linked_record",
+                    "label": "Build",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:computer-builds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_price_cents",
+                    "type": "number",
+                    "label": "Sale Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parts_count",
+                    "type": "number",
+                    "label": "Parts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swap_history_count",
+                    "type": "number",
+                    "label": "Swap History Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_tests_count",
+                    "type": "number",
+                    "label": "Passed Tests Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_text",
+                    "type": "long_text",
+                    "label": "Summary Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "config_snapshot_json",
+                    "type": "long_text",
+                    "label": "Config Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "config_seal_json",
+                    "type": "long_text",
+                    "label": "Config Seal Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "config_seal_sha256",
+                    "type": "short_text",
+                    "label": "Config Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_issued",
+                    "type": "number",
+                    "label": "Was Issued",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_warranty_ref",
+                    "type": "short_text",
+                    "label": "Buyer Warranty Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Configuration Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:configuration-sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Configuration Sheets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:configuration-sheets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Configuration Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:configuration-sheets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-434-refurbished-computer-build-configurations-app",
+            "name": "Refurbished Computer Build Configurations",
+            "description": "Assemble refurbished sale units from individually tagged donated hardware parts, retain donor-to-build serial lineage through swaps, prevent double-allocation of parts across builds, reopen only affected checklists on swaps, and issue SHA-256 sealed buyer-facing configuration sheets.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-434-refurbished-computer-build-configurations-forms",
+            "name": "Refurbished Computer Build Configurations Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Refurbished Computer Build Configurations's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-434-refurbished-computer-build-configurations-app",
+                "linkedSoftnAppId": "@packApp:fl-434-refurbished-computer-build-configurations-app"
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "donor-assets",
+                    "displayName": "Donor Assets",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "computer-builds",
+                    "displayName": "Computer Builds",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "component-parts",
+                    "displayName": "Component Parts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "part-allocations",
+                    "displayName": "Part Allocations",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "build-test-records",
+                    "displayName": "Build Test Records",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "configuration-sheets",
+                    "displayName": "Configuration Sheets",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_donor_assets",
+                    "kind": "chart",
+                    "name": "Total Donor Assets",
+                    "spec": {
+                        "formId": "@pack:donor-assets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_computer_builds",
+                    "kind": "chart",
+                    "name": "Total Computer Builds",
+                    "spec": {
+                        "formId": "@pack:computer-builds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_computer_builds",
+                    "kind": "chart",
+                    "name": "Computer Builds by Status",
+                    "spec": {
+                        "formId": "@pack:computer-builds",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_component_parts",
+                    "kind": "chart",
+                    "name": "Total Component Parts",
+                    "spec": {
+                        "formId": "@pack:component-parts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_part_allocations",
+                    "kind": "chart",
+                    "name": "Total Part Allocations",
+                    "spec": {
+                        "formId": "@pack:part-allocations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Donor Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:donor-assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Computer Builds",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:computer-builds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Computer Builds by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:computer-builds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Component Parts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:component-parts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Part Allocations",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:part-allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "donor-assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "donor-assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "donor-assets",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "donor-assets",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "computer-builds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "computer-builds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "component-parts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "component-parts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "part-allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "part-allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "build-test-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "build-test-records",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "configuration-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "configuration-sheets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "donor-assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "donor-assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "computer-builds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "computer-builds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "component-parts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "component-parts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "part-allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "part-allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "build-test-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "build-test-records",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "configuration-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "configuration-sheets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

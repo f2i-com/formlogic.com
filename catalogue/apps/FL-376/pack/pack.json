@@ -1,0 +1,64 @@
+{
+    "id": "fl-376-pet-daycare-playgroup-attendance",
+    "slug": "fl-376-pet-daycare-playgroup-attendance",
+    "catalogueId": "FL-376",
+    "name": "Pet Daycare Playgroup Attendance",
+    "shortName": "Pet Daycare Playgroup Attendance",
+    "description": "Manage dog daycare day passes, playgroup room capacities, dog-to-handler supervision ratios, incompatibility safeguards, recorded group movements, care notes, staggered pickups, and immutable daily summary sheets.",
+    "icon": "PawPrint",
+    "category": "Animal care and equestrian services",
+    "tags": [
+        "fl-376"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-376-pet-daycare-playgroup-attendance.softn",
+    "softnArchiveSha256": "a99fb60ffb813bd2d738b55443e284bb524be6ad8855dc440b7560f87841a98a",
+    "softnPackAppId": "fl-376-pet-daycare-playgroup-attendance-app",
+    "formsPackAppId": "fl-376-pet-daycare-playgroup-attendance-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "pets": 10,
+            "pet_incompatibilities": 2,
+            "daycare_rooms": 3,
+            "playgroups": 4,
+            "day_passes": 6,
+            "attendance_checkins": 11,
+            "group_movements": 3,
+            "care_notes": 5,
+            "staggered_pickups": 4,
+            "daily_sheets": 2
+        }
+    },
+    "tables": [
+        "pets",
+        "pet_incompatibilities",
+        "daycare_rooms",
+        "playgroups",
+        "day_passes",
+        "attendance_checkins",
+        "group_movements",
+        "care_notes",
+        "staggered_pickups",
+        "daily_sheets"
+    ],
+    "writableTables": [
+        "pets"
+    ],
+    "formCount": 10,
+    "appCount": 2,
+    "screenshots": []
+}

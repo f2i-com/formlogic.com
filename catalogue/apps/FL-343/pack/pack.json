@@ -1,0 +1,65 @@
+{
+    "id": "fl-343-trophy-engraving-award-presentation-order",
+    "slug": "fl-343-trophy-engraving-award-presentation-order",
+    "catalogueId": "FL-343",
+    "name": "Trophy Engraving & Award Presentation Order",
+    "shortName": "Trophy Engraving & Award Presentation Order",
+    "description": "Link competition winners to engraved plates and award bodies, record sponsor wording, manage joint-winner ties and no-winner categories, and sort completed awards into presentation order without invalidating approved inscriptions.",
+    "icon": "Trophy",
+    "category": "Sports and events",
+    "tags": [
+        "fl-343",
+        "trophy-engraving",
+        "award-presentation",
+        "inscription-proofs",
+        "ceremony-run-sheet",
+        "sports-and-events"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-343-trophy-engraving-award-presentation-order.softn",
+    "softnArchiveSha256": "63ec9ea8bde861c1a1ba1595f3e9a651b2a27864943b07333a3c2bfdc3cc630f",
+    "softnPackAppId": "fl-343-trophy-engraving-award-presentation-order-app",
+    "formsPackAppId": "fl-343-trophy-engraving-award-presentation-order-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "award_bodies": 3,
+            "categories": 10,
+            "winners": 10,
+            "inscriptions": 10,
+            "plates": 10,
+            "presentation_sequences": 10
+        }
+    },
+    "tables": [
+        "award_bodies",
+        "categories",
+        "winners",
+        "inscriptions",
+        "plates",
+        "presentation_sequences"
+    ],
+    "writableTables": [
+        "award_bodies"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

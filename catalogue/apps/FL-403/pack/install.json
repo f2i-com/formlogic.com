@@ -1,0 +1,2048 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-403-farm-gate-pick-your-own-visits",
+        "name": "Farm Gate Pick-Your-Own Visits (SoftN + Forms)",
+        "description": "Allocate visitor parties across orchard and berry picking blocks, reserve containers with certified tare weights, record and reweigh variable-weight harvests, and issue sealed actual-weight checkout summaries.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-403",
+            "farm-gate",
+            "pick-your-own",
+            "orchard",
+            "berry-farm",
+            "tare-weight",
+            "weigh-out"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "picking-blocks",
+            "title": "Picking Blocks",
+            "icon": "Sprout",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"picking_blocks\" in Farm Gate Pick-Your-Own Visits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Picking Blocks",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-403-farm-gate-pick-your-own-visits-app",
+                    "table": "picking_blocks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "block_code": "block_code",
+                        "block_name": "block_name",
+                        "crop_variety": "crop_variety",
+                        "crop_category": "crop_category",
+                        "row_range_label": "row_range_label",
+                        "price_per_kg_cents": "price_per_kg_cents",
+                        "entry_fee_per_visitor_cents": "entry_fee_per_visitor_cents",
+                        "default_visitor_capacity": "default_visitor_capacity",
+                        "contact_email": "contact_email",
+                        "block_map_url": "block_map_url",
+                        "public_notes": "public_notes",
+                        "block_zone_ref": "block_zone_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e4d36",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Picking Blocks",
+                    "description": "Synced live to SQLite table \"picking_blocks\" in Farm Gate Pick-Your-Own Visits. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "block_code",
+                    "type": "short_text",
+                    "label": "Block Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "block_name",
+                    "type": "short_text",
+                    "label": "Block Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crop_variety",
+                    "type": "short_text",
+                    "label": "Crop Variety",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crop_category",
+                    "type": "short_text",
+                    "label": "Crop Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "row_range_label",
+                    "type": "short_text",
+                    "label": "Row Range Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_per_kg_cents",
+                    "type": "number",
+                    "label": "Price Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_fee_per_visitor_cents",
+                    "type": "number",
+                    "label": "Entry Fee Per Visitor (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_visitor_capacity",
+                    "type": "number",
+                    "label": "Default Visitor Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "block_map_url",
+                    "type": "url",
+                    "label": "Block Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "block_zone_ref",
+                    "type": "short_text",
+                    "label": "Block Zone Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Picking Blocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:picking-blocks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Picking Blocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:picking-blocks",
+                                "titleField": "block_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "basket-tares",
+            "title": "Basket Tares",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"basket_tares\" in Farm Gate Pick-Your-Own Visits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Basket Tares",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-403-farm-gate-pick-your-own-visits-app",
+                    "table": "basket_tares",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "basket_code": "basket_code",
+                        "basket_name": "basket_name",
+                        "container_material": "container_material",
+                        "tare_grams": "tare_grams",
+                        "max_gross_grams": "max_gross_grams",
+                        "deposit_per_basket_cents": "deposit_per_basket_cents",
+                        "stock_quantity": "stock_quantity",
+                        "last_calibrated_date": "last_calibrated_date",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "calibration_cert_ref": "calibration_cert_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farm Gate Pick-Your-Own Visits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d36",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Basket Tares",
+                    "description": "Read-only reporting view bound to SQLite table \"basket_tares\" in Farm Gate Pick-Your-Own Visits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "basket_code",
+                    "type": "short_text",
+                    "label": "Basket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "basket_name",
+                    "type": "short_text",
+                    "label": "Basket Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "container_material",
+                    "type": "short_text",
+                    "label": "Container Material",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_grams",
+                    "type": "number",
+                    "label": "Tare Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_gross_grams",
+                    "type": "number",
+                    "label": "Max Gross Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_per_basket_cents",
+                    "type": "number",
+                    "label": "Deposit Per Basket (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stock_quantity",
+                    "type": "number",
+                    "label": "Stock Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_calibrated_date",
+                    "type": "date",
+                    "label": "Last Calibrated Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calibration_cert_ref",
+                    "type": "short_text",
+                    "label": "Calibration Cert Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Basket Tares",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:basket-tares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Basket Tares by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:basket-tares",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Basket Tares",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:basket-tares",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visit-sessions",
+            "title": "Visit Sessions",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visit_sessions\" in Farm Gate Pick-Your-Own Visits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visit Sessions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-403-farm-gate-pick-your-own-visits-app",
+                    "table": "visit_sessions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "block_id": "block_id",
+                        "session_code": "session_code",
+                        "session_date": "session_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "session_title": "session_title",
+                        "visitor_capacity": "visitor_capacity",
+                        "reserved_visitors": "reserved_visitors",
+                        "checked_in_visitors": "checked_in_visitors",
+                        "remaining_places": "remaining_places",
+                        "price_per_kg_cents": "price_per_kg_cents",
+                        "entry_fee_per_visitor_cents": "entry_fee_per_visitor_cents",
+                        "currency": "currency",
+                        "gate_host_name": "gate_host_name",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "weather_gate_note": "weather_gate_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farm Gate Pick-Your-Own Visits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d36",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visit Sessions",
+                    "description": "Read-only reporting view bound to SQLite table \"visit_sessions\" in Farm Gate Pick-Your-Own Visits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "block_id",
+                    "type": "linked_record",
+                    "label": "Block",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:picking-blocks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "session_code",
+                    "type": "short_text",
+                    "label": "Session Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "session_date",
+                    "type": "date",
+                    "label": "Session Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "session_title",
+                    "type": "short_text",
+                    "label": "Session Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visitor_capacity",
+                    "type": "number",
+                    "label": "Visitor Capacity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_visitors",
+                    "type": "number",
+                    "label": "Reserved Visitors",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_in_visitors",
+                    "type": "number",
+                    "label": "Checked In Visitors",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_places",
+                    "type": "number",
+                    "label": "Remaining Places",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_per_kg_cents",
+                    "type": "number",
+                    "label": "Price Per Kg (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_fee_per_visitor_cents",
+                    "type": "number",
+                    "label": "Entry Fee Per Visitor (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_host_name",
+                    "type": "short_text",
+                    "label": "Gate Host Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_gate_note",
+                    "type": "short_text",
+                    "label": "Weather Gate Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visit Sessions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visit-sessions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visit Sessions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visit-sessions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visit Sessions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visit-sessions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visitor-parties",
+            "title": "Visitor Parties",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visitor_parties\" in Farm Gate Pick-Your-Own Visits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visitor Parties",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-403-farm-gate-pick-your-own-visits-app",
+                    "table": "visitor_parties",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "session_id": "session_id",
+                        "block_id": "block_id",
+                        "party_code": "party_code",
+                        "lead_visitor_name": "lead_visitor_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "visitor_user_id": "visitor_user_id",
+                        "party_size": "party_size",
+                        "entry_fee_total_cents": "entry_fee_total_cents",
+                        "checked_in_at": "checked_in_at",
+                        "checked_out_at": "checked_out_at",
+                        "checkout_summary_json": "checkout_summary_json",
+                        "checkout_summary_sha256": "checkout_summary_sha256",
+                        "checkout_total_cents": "checkout_total_cents",
+                        "currency": "currency",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "waiver_ref": "waiver_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farm Gate Pick-Your-Own Visits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d36",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visitor Parties",
+                    "description": "Read-only reporting view bound to SQLite table \"visitor_parties\" in Farm Gate Pick-Your-Own Visits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "session_id",
+                    "type": "linked_record",
+                    "label": "Session",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visit-sessions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "block_id",
+                    "type": "linked_record",
+                    "label": "Block",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:picking-blocks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "party_code",
+                    "type": "short_text",
+                    "label": "Party Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_visitor_name",
+                    "type": "short_text",
+                    "label": "Lead Visitor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visitor_user_id",
+                    "type": "short_text",
+                    "label": "Visitor User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_size",
+                    "type": "number",
+                    "label": "Party Size",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_fee_total_cents",
+                    "type": "number",
+                    "label": "Entry Fee Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_in_at",
+                    "type": "short_text",
+                    "label": "Checked In At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_out_at",
+                    "type": "short_text",
+                    "label": "Checked Out At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checkout_summary_json",
+                    "type": "long_text",
+                    "label": "Checkout Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checkout_summary_sha256",
+                    "type": "long_text",
+                    "label": "Checkout Summary Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checkout_total_cents",
+                    "type": "number",
+                    "label": "Checkout Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waiver_ref",
+                    "type": "short_text",
+                    "label": "Waiver Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visitor Parties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visitor-parties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visitor Parties by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visitor-parties",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visitor Parties",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visitor-parties",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "basket-reservations",
+            "title": "Basket Reservations",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"basket_reservations\" in Farm Gate Pick-Your-Own Visits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Basket Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-403-farm-gate-pick-your-own-visits-app",
+                    "table": "basket_reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "party_id": "party_id",
+                        "session_id": "session_id",
+                        "basket_tare_id": "basket_tare_id",
+                        "reservation_code": "reservation_code",
+                        "quantity_reserved": "quantity_reserved",
+                        "quantity_returned": "quantity_returned",
+                        "tare_grams_snapshot": "tare_grams_snapshot",
+                        "deposit_total_cents": "deposit_total_cents",
+                        "currency": "currency",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_cancelled": "was_cancelled",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "basket_tag_range": "basket_tag_range"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farm Gate Pick-Your-Own Visits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d36",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Basket Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"basket_reservations\" in Farm Gate Pick-Your-Own Visits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_id",
+                    "type": "number",
+                    "label": "Party",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "session_id",
+                    "type": "linked_record",
+                    "label": "Session",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visit-sessions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "basket_tare_id",
+                    "type": "linked_record",
+                    "label": "Basket Tare",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:basket-tares",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reservation_code",
+                    "type": "short_text",
+                    "label": "Reservation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_reserved",
+                    "type": "number",
+                    "label": "Quantity Reserved",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_returned",
+                    "type": "number",
+                    "label": "Quantity Returned",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_grams_snapshot",
+                    "type": "number",
+                    "label": "Tare Grams Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_total_cents",
+                    "type": "number",
+                    "label": "Deposit Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "basket_tag_range",
+                    "type": "short_text",
+                    "label": "Basket Tag Range",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Basket Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:basket-reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Basket Reservations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:basket-reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Basket Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:basket-reservations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "weigh-outs",
+            "title": "Weigh Outs",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"weigh_outs\" in Farm Gate Pick-Your-Own Visits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Weigh Outs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-403-farm-gate-pick-your-own-visits-app",
+                    "table": "weigh_outs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "party_id": "party_id",
+                        "session_id": "session_id",
+                        "block_id": "block_id",
+                        "basket_reservation_id": "basket_reservation_id",
+                        "basket_tare_id": "basket_tare_id",
+                        "weigh_code": "weigh_code",
+                        "scale_station": "scale_station",
+                        "basket_count": "basket_count",
+                        "gross_grams": "gross_grams",
+                        "unit_tare_grams": "unit_tare_grams",
+                        "total_tare_grams": "total_tare_grams",
+                        "net_grams": "net_grams",
+                        "price_per_kg_cents": "price_per_kg_cents",
+                        "produce_subtotal_cents": "produce_subtotal_cents",
+                        "currency": "currency",
+                        "weigh_sequence": "weigh_sequence",
+                        "supersedes_weigh_out_id": "supersedes_weigh_out_id",
+                        "reweigh_reason": "reweigh_reason",
+                        "weighed_by": "weighed_by",
+                        "weighed_at": "weighed_at",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_cancelled": "was_cancelled",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "scale_ticket_ref": "scale_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Farm Gate Pick-Your-Own Visits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d36",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Weigh Outs",
+                    "description": "Read-only reporting view bound to SQLite table \"weigh_outs\" in Farm Gate Pick-Your-Own Visits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_id",
+                    "type": "number",
+                    "label": "Party",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "session_id",
+                    "type": "linked_record",
+                    "label": "Session",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visit-sessions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "block_id",
+                    "type": "linked_record",
+                    "label": "Block",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:picking-blocks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "basket_reservation_id",
+                    "type": "linked_record",
+                    "label": "Basket Reservation",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:basket-reservations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "basket_tare_id",
+                    "type": "linked_record",
+                    "label": "Basket Tare",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:basket-tares",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "weigh_code",
+                    "type": "short_text",
+                    "label": "Weigh Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_station",
+                    "type": "short_text",
+                    "label": "Scale Station",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "basket_count",
+                    "type": "number",
+                    "label": "Basket Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_grams",
+                    "type": "number",
+                    "label": "Gross Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_tare_grams",
+                    "type": "number",
+                    "label": "Unit Tare Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_tare_grams",
+                    "type": "number",
+                    "label": "Total Tare Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_grams",
+                    "type": "number",
+                    "label": "Net Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "price_per_kg_cents",
+                    "type": "number",
+                    "label": "Price Per Kg (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "produce_subtotal_cents",
+                    "type": "number",
+                    "label": "Produce Subtotal (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weigh_sequence",
+                    "type": "number",
+                    "label": "Weigh Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_weigh_out_id",
+                    "type": "number",
+                    "label": "Supersedes Weigh Out",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reweigh_reason",
+                    "type": "long_text",
+                    "label": "Reweigh Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighed_by",
+                    "type": "short_text",
+                    "label": "Weighed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighed_at",
+                    "type": "short_text",
+                    "label": "Weighed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_ticket_ref",
+                    "type": "short_text",
+                    "label": "Scale Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Weigh Outs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:weigh-outs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Weigh Outs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:weigh-outs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Weigh Outs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:weigh-outs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-403-farm-gate-pick-your-own-visits-app",
+            "name": "Farm Gate Pick-Your-Own Visits",
+            "description": "Allocate visitor parties across orchard and berry picking blocks, reserve containers with certified tare weights, record and reweigh variable-weight harvests, and issue sealed actual-weight checkout summaries.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e4d36",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-403-farm-gate-pick-your-own-visits-forms",
+            "name": "Farm Gate Pick-Your-Own Visits Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Farm Gate Pick-Your-Own Visits's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-403-farm-gate-pick-your-own-visits-app",
+                "linkedSoftnAppId": "@packApp:fl-403-farm-gate-pick-your-own-visits-app"
+            },
+            "theme": {
+                "primaryColor": "#1e4d36",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "picking-blocks",
+                    "displayName": "Picking Blocks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "basket-tares",
+                    "displayName": "Basket Tares",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visit-sessions",
+                    "displayName": "Visit Sessions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visitor-parties",
+                    "displayName": "Visitor Parties",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "basket-reservations",
+                    "displayName": "Basket Reservations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "weigh-outs",
+                    "displayName": "Weigh Outs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_picking_blocks",
+                    "kind": "chart",
+                    "name": "Total Picking Blocks",
+                    "spec": {
+                        "formId": "@pack:picking-blocks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_basket_tares",
+                    "kind": "chart",
+                    "name": "Total Basket Tares",
+                    "spec": {
+                        "formId": "@pack:basket-tares",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_basket_tares",
+                    "kind": "chart",
+                    "name": "Basket Tares by Status",
+                    "spec": {
+                        "formId": "@pack:basket-tares",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_visit_sessions",
+                    "kind": "chart",
+                    "name": "Total Visit Sessions",
+                    "spec": {
+                        "formId": "@pack:visit-sessions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_visitor_parties",
+                    "kind": "chart",
+                    "name": "Total Visitor Parties",
+                    "spec": {
+                        "formId": "@pack:visitor-parties",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Picking Blocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:picking-blocks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Basket Tares",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:basket-tares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Basket Tares by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:basket-tares",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Visit Sessions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:visit-sessions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Visitor Parties",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:visitor-parties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "picking-blocks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "picking-blocks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "picking-blocks",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "picking-blocks",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "basket-tares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "basket-tares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visit-sessions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visit-sessions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visitor-parties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visitor-parties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "basket-reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "basket-reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "weigh-outs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "weigh-outs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "picking-blocks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "picking-blocks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "basket-tares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "basket-tares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visit-sessions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visit-sessions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visitor-parties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visitor-parties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "basket-reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "basket-reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "weigh-outs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "weigh-outs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,2701 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-368-class-makeup-lesson-credits",
+        "name": "Class Makeup Lesson Credits (SoftN + Forms)",
+        "description": "Record approved absences as dated makeup entitlements, match students to open level-compatible sessions, prevent double-booking and over-redemption, restore credits once on school cancellations, and seal immutable credit ledger statements.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-368",
+            "makeup-lessons",
+            "music-school",
+            "dance-school",
+            "swim-school",
+            "credit-ledger"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "terms",
+            "title": "Terms",
+            "icon": "CalendarCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"terms\" in Class Makeup Lesson Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Terms",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-368-class-makeup-lesson-credits-app",
+                    "table": "terms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "term_code": "term_code",
+                        "name": "name",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "max_makeups_per_student": "max_makeups_per_student",
+                        "default_credit_expiry_days": "default_credit_expiry_days",
+                        "status": "status",
+                        "notes": "notes",
+                        "campus_label": "campus_label"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Class Makeup Lesson Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Terms",
+                    "description": "Read-only reporting view bound to SQLite table \"terms\" in Class Makeup Lesson Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "term_code",
+                    "type": "short_text",
+                    "label": "Term Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_makeups_per_student",
+                    "type": "number",
+                    "label": "Max Makeups Per Student",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_credit_expiry_days",
+                    "type": "date",
+                    "label": "Default Credit Expiry Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campus_label",
+                    "type": "short_text",
+                    "label": "Campus Label",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Terms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:terms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Terms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:terms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Terms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:terms",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "levels",
+            "title": "Levels",
+            "icon": "CalendarCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"levels\" in Class Makeup Lesson Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Levels",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-368-class-makeup-lesson-credits-app",
+                    "table": "levels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "level_code": "level_code",
+                        "name": "name",
+                        "discipline": "discipline",
+                        "duration_mins": "duration_mins",
+                        "lesson_fee_cents": "lesson_fee_cents",
+                        "age_band": "age_band",
+                        "contact_email": "contact_email",
+                        "syllabus_url": "syllabus_url",
+                        "notes": "notes",
+                        "curriculum_tag": "curriculum_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Levels",
+                    "description": "Synced live to SQLite table \"levels\" in Class Makeup Lesson Credits. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "level_code",
+                    "type": "short_text",
+                    "label": "Level Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discipline",
+                    "type": "short_text",
+                    "label": "Discipline",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_mins",
+                    "type": "number",
+                    "label": "Duration Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lesson_fee_cents",
+                    "type": "number",
+                    "label": "Lesson Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "age_band",
+                    "type": "short_text",
+                    "label": "Age Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "syllabus_url",
+                    "type": "url",
+                    "label": "Syllabus URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "curriculum_tag",
+                    "type": "short_text",
+                    "label": "Curriculum Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Levels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:levels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Levels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:levels",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "enrolments",
+            "title": "Enrolments",
+            "icon": "CalendarCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"enrolments\" in Class Makeup Lesson Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Enrolments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-368-class-makeup-lesson-credits-app",
+                    "table": "enrolments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "enrolment_code": "enrolment_code",
+                        "student_name": "student_name",
+                        "family_reference": "family_reference",
+                        "guardian_name": "guardian_name",
+                        "guardian_email": "guardian_email",
+                        "guardian_phone": "guardian_phone",
+                        "term_id": "term_id",
+                        "level_id": "level_id",
+                        "class_label": "class_label",
+                        "instructor_name": "instructor_name",
+                        "enrolment_date": "enrolment_date",
+                        "status": "status",
+                        "credits_issued_count": "credits_issued_count",
+                        "credits_available_count": "credits_available_count",
+                        "credits_redeemed_count": "credits_redeemed_count",
+                        "credits_forfeited_count": "credits_forfeited_count",
+                        "notes": "notes",
+                        "guardian_notice_channel": "guardian_notice_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Class Makeup Lesson Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Enrolments",
+                    "description": "Read-only reporting view bound to SQLite table \"enrolments\" in Class Makeup Lesson Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enrolment_code",
+                    "type": "short_text",
+                    "label": "Enrolment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "student_name",
+                    "type": "short_text",
+                    "label": "Student Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "family_reference",
+                    "type": "short_text",
+                    "label": "Family Reference",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "guardian_name",
+                    "type": "short_text",
+                    "label": "Guardian Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guardian_email",
+                    "type": "email",
+                    "label": "Guardian Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guardian_phone",
+                    "type": "phone",
+                    "label": "Guardian Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "term_id",
+                    "type": "linked_record",
+                    "label": "Term",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:terms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "level_id",
+                    "type": "linked_record",
+                    "label": "Level",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:levels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "class_label",
+                    "type": "short_text",
+                    "label": "Class Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "instructor_name",
+                    "type": "short_text",
+                    "label": "Instructor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enrolment_date",
+                    "type": "date",
+                    "label": "Enrolment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_issued_count",
+                    "type": "number",
+                    "label": "Credits Issued Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_available_count",
+                    "type": "number",
+                    "label": "Credits Available Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_redeemed_count",
+                    "type": "number",
+                    "label": "Credits Redeemed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_forfeited_count",
+                    "type": "number",
+                    "label": "Credits Forfeited Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guardian_notice_channel",
+                    "type": "short_text",
+                    "label": "Guardian Notice Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Enrolments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enrolments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Enrolments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enrolments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Enrolments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:enrolments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "absences",
+            "title": "Absences",
+            "icon": "CalendarCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"absences\" in Class Makeup Lesson Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Absences",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-368-class-makeup-lesson-credits-app",
+                    "table": "absences",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "absence_code": "absence_code",
+                        "enrolment_id": "enrolment_id",
+                        "term_id": "term_id",
+                        "level_id": "level_id",
+                        "lesson_date": "lesson_date",
+                        "notice_received_date": "notice_received_date",
+                        "reason_category": "reason_category",
+                        "reason_detail": "reason_detail",
+                        "approval_status": "approval_status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "decision_reason": "decision_reason",
+                        "hold_reason": "hold_reason",
+                        "notes": "notes",
+                        "notice_hours_before": "notice_hours_before"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Class Makeup Lesson Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Absences",
+                    "description": "Read-only reporting view bound to SQLite table \"absences\" in Class Makeup Lesson Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "absence_code",
+                    "type": "short_text",
+                    "label": "Absence Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "enrolment_id",
+                    "type": "linked_record",
+                    "label": "Enrolment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:enrolments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "term_id",
+                    "type": "linked_record",
+                    "label": "Term",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:terms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "level_id",
+                    "type": "linked_record",
+                    "label": "Level",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:levels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lesson_date",
+                    "type": "date",
+                    "label": "Lesson Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_received_date",
+                    "type": "date",
+                    "label": "Notice Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_category",
+                    "type": "long_text",
+                    "label": "Reason Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_detail",
+                    "type": "long_text",
+                    "label": "Reason Detail",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_status",
+                    "type": "short_text",
+                    "label": "Approval Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_reason",
+                    "type": "long_text",
+                    "label": "Decision Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_reason",
+                    "type": "long_text",
+                    "label": "Hold Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_hours_before",
+                    "type": "number",
+                    "label": "Notice Hours Before",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Absences",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:absences",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Absences",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:absences",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "absence_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "makeup-slots",
+            "title": "Makeup Slots",
+            "icon": "CalendarCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"makeup_slots\" in Class Makeup Lesson Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Makeup Slots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-368-class-makeup-lesson-credits-app",
+                    "table": "makeup_slots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "slot_code": "slot_code",
+                        "term_id": "term_id",
+                        "level_id": "level_id",
+                        "title": "title",
+                        "session_date": "session_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "duration_mins": "duration_mins",
+                        "instructor_name": "instructor_name",
+                        "room_or_lane": "room_or_lane",
+                        "seat_capacity": "seat_capacity",
+                        "seats_booked": "seats_booked",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "cancelled_by": "cancelled_by",
+                        "cancelled_at": "cancelled_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Class Makeup Lesson Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Makeup Slots",
+                    "description": "Read-only reporting view bound to SQLite table \"makeup_slots\" in Class Makeup Lesson Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_code",
+                    "type": "short_text",
+                    "label": "Slot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "term_id",
+                    "type": "linked_record",
+                    "label": "Term",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:terms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "level_id",
+                    "type": "linked_record",
+                    "label": "Level",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:levels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "session_date",
+                    "type": "date",
+                    "label": "Session Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_mins",
+                    "type": "number",
+                    "label": "Duration Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "instructor_name",
+                    "type": "short_text",
+                    "label": "Instructor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_or_lane",
+                    "type": "short_text",
+                    "label": "Room Or Lane",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_capacity",
+                    "type": "number",
+                    "label": "Seat Capacity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seats_booked",
+                    "type": "number",
+                    "label": "Seats Booked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by",
+                    "type": "short_text",
+                    "label": "Cancelled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Makeup Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:makeup-slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Makeup Slots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:makeup-slots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Makeup Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:makeup-slots",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "makeup-credits",
+            "title": "Makeup Credits",
+            "icon": "CalendarCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"makeup_credits\" in Class Makeup Lesson Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Makeup Credits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-368-class-makeup-lesson-credits-app",
+                    "table": "makeup_credits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "credit_code": "credit_code",
+                        "absence_id": "absence_id",
+                        "enrolment_id": "enrolment_id",
+                        "term_id": "term_id",
+                        "level_id": "level_id",
+                        "issued_date": "issued_date",
+                        "expiry_date": "expiry_date",
+                        "duration_mins": "duration_mins",
+                        "value_cents": "value_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "restoration_count": "restoration_count",
+                        "issued_by": "issued_by",
+                        "forfeit_reason": "forfeit_reason",
+                        "forfeited_by": "forfeited_by",
+                        "forfeited_at": "forfeited_at",
+                        "notes": "notes",
+                        "policy_source": "policy_source"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Class Makeup Lesson Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Makeup Credits",
+                    "description": "Read-only reporting view bound to SQLite table \"makeup_credits\" in Class Makeup Lesson Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_code",
+                    "type": "short_text",
+                    "label": "Credit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "absence_id",
+                    "type": "linked_record",
+                    "label": "Absence",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:absences",
+                        "displayFieldIds": [
+                            "business_code",
+                            "absence_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "enrolment_id",
+                    "type": "linked_record",
+                    "label": "Enrolment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:enrolments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "term_id",
+                    "type": "linked_record",
+                    "label": "Term",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:terms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "level_id",
+                    "type": "linked_record",
+                    "label": "Level",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:levels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_mins",
+                    "type": "number",
+                    "label": "Duration Mins",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "value_cents",
+                    "type": "number",
+                    "label": "Value (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "restoration_count",
+                    "type": "number",
+                    "label": "Restoration Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "forfeit_reason",
+                    "type": "long_text",
+                    "label": "Forfeit Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "forfeited_by",
+                    "type": "short_text",
+                    "label": "Forfeited By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "forfeited_at",
+                    "type": "short_text",
+                    "label": "Forfeited At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "policy_source",
+                    "type": "short_text",
+                    "label": "Policy Source",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Makeup Credits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:makeup-credits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Makeup Credits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:makeup-credits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Makeup Credits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:makeup-credits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "makeup-bookings",
+            "title": "Makeup Bookings",
+            "icon": "CalendarCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"makeup_bookings\" in Class Makeup Lesson Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Makeup Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-368-class-makeup-lesson-credits-app",
+                    "table": "makeup_bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "booking_code": "booking_code",
+                        "credit_id": "credit_id",
+                        "enrolment_id": "enrolment_id",
+                        "slot_id": "slot_id",
+                        "term_id": "term_id",
+                        "level_id": "level_id",
+                        "booked_date": "booked_date",
+                        "status": "status",
+                        "attendance_status": "attendance_status",
+                        "attendance_marked_at": "attendance_marked_at",
+                        "attendance_marked_by": "attendance_marked_by",
+                        "booked_by": "booked_by",
+                        "cancel_reason": "cancel_reason",
+                        "cancelled_at": "cancelled_at",
+                        "cancelled_by": "cancelled_by",
+                        "credit_restored": "credit_restored",
+                        "restored_at": "restored_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Class Makeup Lesson Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Makeup Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"makeup_bookings\" in Class Makeup Lesson Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_id",
+                    "type": "linked_record",
+                    "label": "Credit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:makeup-credits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "enrolment_id",
+                    "type": "linked_record",
+                    "label": "Enrolment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:enrolments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_id",
+                    "type": "linked_record",
+                    "label": "Slot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:makeup-slots",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "term_id",
+                    "type": "linked_record",
+                    "label": "Term",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:terms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "level_id",
+                    "type": "linked_record",
+                    "label": "Level",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:levels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booked_date",
+                    "type": "date",
+                    "label": "Booked Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendance_status",
+                    "type": "short_text",
+                    "label": "Attendance Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendance_marked_at",
+                    "type": "short_text",
+                    "label": "Attendance Marked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendance_marked_by",
+                    "type": "short_text",
+                    "label": "Attendance Marked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booked_by",
+                    "type": "short_text",
+                    "label": "Booked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by",
+                    "type": "short_text",
+                    "label": "Cancelled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_restored",
+                    "type": "number",
+                    "label": "Credit Restored",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "restored_at",
+                    "type": "short_text",
+                    "label": "Restored At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Makeup Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:makeup-bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Makeup Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:makeup-bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Makeup Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:makeup-bookings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "credit-ledger",
+            "title": "Credit Ledger",
+            "icon": "CalendarCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"credit_ledger\" in Class Makeup Lesson Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Credit Ledger",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-368-class-makeup-lesson-credits-app",
+                    "table": "credit_ledger",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "entry_code": "entry_code",
+                        "credit_id": "credit_id",
+                        "enrolment_id": "enrolment_id",
+                        "term_id": "term_id",
+                        "booking_id": "booking_id",
+                        "event_type": "event_type",
+                        "delta_credits": "delta_credits",
+                        "balance_after": "balance_after",
+                        "value_cents": "value_cents",
+                        "currency": "currency",
+                        "event_date": "event_date",
+                        "reason": "reason",
+                        "actor_id": "actor_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Class Makeup Lesson Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Credit Ledger",
+                    "description": "Read-only reporting view bound to SQLite table \"credit_ledger\" in Class Makeup Lesson Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_code",
+                    "type": "short_text",
+                    "label": "Entry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_id",
+                    "type": "linked_record",
+                    "label": "Credit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:makeup-credits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "enrolment_id",
+                    "type": "linked_record",
+                    "label": "Enrolment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:enrolments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "term_id",
+                    "type": "linked_record",
+                    "label": "Term",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:terms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:makeup-bookings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_credits",
+                    "type": "number",
+                    "label": "Delta Credits",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "balance_after",
+                    "type": "number",
+                    "label": "Balance After",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "value_cents",
+                    "type": "number",
+                    "label": "Value (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actor_id",
+                    "type": "short_text",
+                    "label": "Actor",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Credit Ledger",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credit-ledger",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Credit Ledger",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:credit-ledger",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "entry_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "credit-statements",
+            "title": "Credit Statements",
+            "icon": "CalendarCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"credit_statements\" in Class Makeup Lesson Credits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Credit Statements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-368-class-makeup-lesson-credits-app",
+                    "table": "credit_statements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_code": "statement_code",
+                        "term_id": "term_id",
+                        "enrolment_id": "enrolment_id",
+                        "as_of_date": "as_of_date",
+                        "currency": "currency",
+                        "status": "status",
+                        "credits_issued": "credits_issued",
+                        "credits_available": "credits_available",
+                        "credits_reserved": "credits_reserved",
+                        "credits_redeemed": "credits_redeemed",
+                        "credits_restored": "credits_restored",
+                        "credits_forfeited": "credits_forfeited",
+                        "credits_expired": "credits_expired",
+                        "total_value_cents": "total_value_cents",
+                        "total_minutes": "total_minutes",
+                        "snapshot_json": "snapshot_json",
+                        "issued_by": "issued_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Class Makeup Lesson Credits application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Credit Statements",
+                    "description": "Read-only reporting view bound to SQLite table \"credit_statements\" in Class Makeup Lesson Credits. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_code",
+                    "type": "short_text",
+                    "label": "Statement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "term_id",
+                    "type": "linked_record",
+                    "label": "Term",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:terms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "enrolment_id",
+                    "type": "linked_record",
+                    "label": "Enrolment",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:enrolments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "as_of_date",
+                    "type": "date",
+                    "label": "As Of Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_issued",
+                    "type": "number",
+                    "label": "Credits Issued",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_available",
+                    "type": "number",
+                    "label": "Credits Available",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_reserved",
+                    "type": "number",
+                    "label": "Credits Reserved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_redeemed",
+                    "type": "number",
+                    "label": "Credits Redeemed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_restored",
+                    "type": "number",
+                    "label": "Credits Restored",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_forfeited",
+                    "type": "number",
+                    "label": "Credits Forfeited",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credits_expired",
+                    "type": "number",
+                    "label": "Credits Expired",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_value_cents",
+                    "type": "number",
+                    "label": "Total Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_minutes",
+                    "type": "number",
+                    "label": "Total Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Credit Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credit-statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Credit Statements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credit-statements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Credit Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:credit-statements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-368-class-makeup-lesson-credits-app",
+            "name": "Class Makeup Lesson Credits",
+            "description": "Record approved absences as dated makeup entitlements, match students to open level-compatible sessions, prevent double-booking and over-redemption, restore credits once on school cancellations, and seal immutable credit ledger statements.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-368-class-makeup-lesson-credits-forms",
+            "name": "Class Makeup Lesson Credits Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Class Makeup Lesson Credits's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-368-class-makeup-lesson-credits-app",
+                "linkedSoftnAppId": "@packApp:fl-368-class-makeup-lesson-credits-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "terms",
+                    "displayName": "Terms",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "levels",
+                    "displayName": "Levels",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "enrolments",
+                    "displayName": "Enrolments",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "absences",
+                    "displayName": "Absences",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "makeup-slots",
+                    "displayName": "Makeup Slots",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "makeup-credits",
+                    "displayName": "Makeup Credits",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "makeup-bookings",
+                    "displayName": "Makeup Bookings",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "credit-ledger",
+                    "displayName": "Credit Ledger",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "credit-statements",
+                    "displayName": "Credit Statements",
+                    "sortOrder": 8,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_terms",
+                    "kind": "chart",
+                    "name": "Total Terms",
+                    "spec": {
+                        "formId": "@pack:terms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_terms",
+                    "kind": "chart",
+                    "name": "Terms by Status",
+                    "spec": {
+                        "formId": "@pack:terms",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_levels",
+                    "kind": "chart",
+                    "name": "Total Levels",
+                    "spec": {
+                        "formId": "@pack:levels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_enrolments",
+                    "kind": "chart",
+                    "name": "Total Enrolments",
+                    "spec": {
+                        "formId": "@pack:enrolments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_absences",
+                    "kind": "chart",
+                    "name": "Total Absences",
+                    "spec": {
+                        "formId": "@pack:absences",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Terms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:terms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Terms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:terms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Levels",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:levels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Enrolments",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:enrolments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Absences",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:absences",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "terms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "terms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "levels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "levels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "levels",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "levels",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "enrolments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enrolments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "absences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "absences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "makeup-slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "makeup-slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "makeup-credits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "makeup-credits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "makeup-bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "makeup-bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credit-ledger",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credit-ledger",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credit-statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credit-statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "terms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "terms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "levels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "levels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enrolments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enrolments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "absences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "absences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "makeup-slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "makeup-slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "makeup-credits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "makeup-credits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "makeup-bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "makeup-bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credit-ledger",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credit-ledger",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credit-statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credit-statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

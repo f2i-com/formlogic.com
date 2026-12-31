@@ -1,0 +1,1819 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-348-quarry-customer-tonnage-reservations",
+        "name": "Quarry Customer Tonnage Reservations (SoftN + Forms)",
+        "description": "Reserve customer-booked quarry tonnes by aggregate product, quarry site, and dispatch day, deduct weighed weighbridge dockets once, release unused allocations at cutoff, and promote waitlisted customers awaiting capacity.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-348",
+            "quarry-dispatch",
+            "tonnage-reservations",
+            "aggregate-sales",
+            "weighbridge-dockets",
+            "cutoff-release",
+            "capacity-waitlist"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "accounts",
+            "title": "Accounts",
+            "icon": "Truck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"accounts\" in Quarry Customer Tonnage Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Accounts",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-348-quarry-customer-tonnage-reservations-app",
+                    "table": "accounts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "account_code": "account_code",
+                        "company_name": "company_name",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "delivery_region": "delivery_region",
+                        "portal_url": "portal_url",
+                        "notes": "notes",
+                        "abn_ref": "abn_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Accounts",
+                    "description": "Synced live to SQLite table \"accounts\" in Quarry Customer Tonnage Reservations. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_code",
+                    "type": "short_text",
+                    "label": "Account Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_region",
+                    "type": "short_text",
+                    "label": "Delivery Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn_ref",
+                    "type": "short_text",
+                    "label": "ABN Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:accounts",
+                                "titleField": "account_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "products",
+            "title": "Products",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in Quarry Customer Tonnage Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Products",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-348-quarry-customer-tonnage-reservations-app",
+                    "table": "products",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "product_code": "product_code",
+                        "quarry_name": "quarry_name",
+                        "product_name": "product_name",
+                        "grade_spec": "grade_spec",
+                        "unit_price_per_tonne_cents": "unit_price_per_tonne_cents",
+                        "default_cutoff_time": "default_cutoff_time",
+                        "status": "status",
+                        "notes": "notes",
+                        "quarry_licence_ref": "quarry_licence_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quarry Customer Tonnage Reservations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Products",
+                    "description": "Read-only reporting view bound to SQLite table \"products\" in Quarry Customer Tonnage Reservations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_code",
+                    "type": "short_text",
+                    "label": "Product Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quarry_name",
+                    "type": "short_text",
+                    "label": "Quarry Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_spec",
+                    "type": "short_text",
+                    "label": "Grade Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_per_tonne_cents",
+                    "type": "number",
+                    "label": "Unit Price Per Tonne (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_cutoff_time",
+                    "type": "time",
+                    "label": "Default Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quarry_licence_ref",
+                    "type": "short_text",
+                    "label": "Quarry Licence Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Products by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:products",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "daily-capacities",
+            "title": "Daily Capacities",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"daily_capacities\" in Quarry Customer Tonnage Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Daily Capacities",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-348-quarry-customer-tonnage-reservations-app",
+                    "table": "daily_capacities",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "capacity_code": "capacity_code",
+                        "product_id": "product_id",
+                        "quarry_name": "quarry_name",
+                        "capacity_date": "capacity_date",
+                        "cutoff_time": "cutoff_time",
+                        "allocated_kg": "allocated_kg",
+                        "dispatched_kg": "dispatched_kg",
+                        "held_kg": "held_kg",
+                        "free_kg": "free_kg",
+                        "released_kg": "released_kg",
+                        "waitlist_kg": "waitlist_kg",
+                        "status": "status",
+                        "notes": "notes",
+                        "dispatch_window_ref": "dispatch_window_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quarry Customer Tonnage Reservations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Daily Capacities",
+                    "description": "Read-only reporting view bound to SQLite table \"daily_capacities\" in Quarry Customer Tonnage Reservations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_code",
+                    "type": "short_text",
+                    "label": "Capacity Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "quarry_name",
+                    "type": "short_text",
+                    "label": "Quarry Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_date",
+                    "type": "date",
+                    "label": "Capacity Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_time",
+                    "type": "time",
+                    "label": "Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_kg",
+                    "type": "number",
+                    "label": "Allocated Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_kg",
+                    "type": "number",
+                    "label": "Dispatched Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "held_kg",
+                    "type": "number",
+                    "label": "Held Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "free_kg",
+                    "type": "number",
+                    "label": "Free Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "released_kg",
+                    "type": "number",
+                    "label": "Released Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waitlist_kg",
+                    "type": "number",
+                    "label": "Waitlist Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_window_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Window Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Daily Capacities",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:daily-capacities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Daily Capacities by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:daily-capacities",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Daily Capacities",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:daily-capacities",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reservations",
+            "title": "Reservations",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in Quarry Customer Tonnage Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-348-quarry-customer-tonnage-reservations-app",
+                    "table": "reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reservation_code": "reservation_code",
+                        "daily_capacity_id": "daily_capacity_id",
+                        "account_id": "account_id",
+                        "product_id": "product_id",
+                        "reservation_date": "reservation_date",
+                        "dispatch_date": "dispatch_date",
+                        "cutoff_time": "cutoff_time",
+                        "reserved_kg": "reserved_kg",
+                        "dispatched_kg": "dispatched_kg",
+                        "released_kg": "released_kg",
+                        "remaining_held_kg": "remaining_held_kg",
+                        "unit_price_cents_snapshot": "unit_price_cents_snapshot",
+                        "reserved_value_cents": "reserved_value_cents",
+                        "dispatched_value_cents": "dispatched_value_cents",
+                        "priority": "priority",
+                        "site_reference": "site_reference",
+                        "status": "status",
+                        "booked_by": "booked_by",
+                        "statement_sha256": "statement_sha256",
+                        "statement_snapshot_json": "statement_snapshot_json",
+                        "notes": "notes",
+                        "customer_order_ref": "customer_order_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quarry Customer Tonnage Reservations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in Quarry Customer Tonnage Reservations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_code",
+                    "type": "short_text",
+                    "label": "Reservation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_capacity_id",
+                    "type": "linked_record",
+                    "label": "Daily Capacity",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:daily-capacities",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reservation_date",
+                    "type": "date",
+                    "label": "Reservation Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_time",
+                    "type": "time",
+                    "label": "Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_kg",
+                    "type": "number",
+                    "label": "Reserved Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_kg",
+                    "type": "number",
+                    "label": "Dispatched Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_kg",
+                    "type": "number",
+                    "label": "Released Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_held_kg",
+                    "type": "number",
+                    "label": "Remaining Held Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents_snapshot",
+                    "type": "number",
+                    "label": "Unit Price (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_value_cents",
+                    "type": "number",
+                    "label": "Reserved Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_value_cents",
+                    "type": "number",
+                    "label": "Dispatched Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_reference",
+                    "type": "short_text",
+                    "label": "Site Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booked_by",
+                    "type": "short_text",
+                    "label": "Booked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_sha256",
+                    "type": "short_text",
+                    "label": "Statement Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_snapshot_json",
+                    "type": "long_text",
+                    "label": "Statement Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_order_ref",
+                    "type": "short_text",
+                    "label": "Customer Order Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reservations by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reservations",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "priority"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dockets",
+            "title": "Dockets",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dockets\" in Quarry Customer Tonnage Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dockets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-348-quarry-customer-tonnage-reservations-app",
+                    "table": "dockets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "docket_code": "docket_code",
+                        "external_docket_ref": "external_docket_ref",
+                        "reservation_id": "reservation_id",
+                        "daily_capacity_id": "daily_capacity_id",
+                        "account_id": "account_id",
+                        "product_id": "product_id",
+                        "truck_rego": "truck_rego",
+                        "driver_name": "driver_name",
+                        "gross_kg": "gross_kg",
+                        "tare_kg": "tare_kg",
+                        "net_kg": "net_kg",
+                        "docket_value_cents": "docket_value_cents",
+                        "dispatch_date": "dispatch_date",
+                        "weigh_time": "weigh_time",
+                        "status": "status",
+                        "recorded_by": "recorded_by",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "weighbridge_bay_ref": "weighbridge_bay_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quarry Customer Tonnage Reservations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dockets",
+                    "description": "Read-only reporting view bound to SQLite table \"dockets\" in Quarry Customer Tonnage Reservations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_code",
+                    "type": "short_text",
+                    "label": "Docket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_docket_ref",
+                    "type": "short_text",
+                    "label": "External Docket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_id",
+                    "type": "linked_record",
+                    "label": "Reservation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reservations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily_capacity_id",
+                    "type": "linked_record",
+                    "label": "Daily Capacity",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:daily-capacities",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "truck_rego",
+                    "type": "short_text",
+                    "label": "Truck Rego",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_kg",
+                    "type": "number",
+                    "label": "Gross Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_kg",
+                    "type": "number",
+                    "label": "Tare Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_kg",
+                    "type": "number",
+                    "label": "Net Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_value_cents",
+                    "type": "number",
+                    "label": "Docket Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weigh_time",
+                    "type": "time",
+                    "label": "Weigh Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighbridge_bay_ref",
+                    "type": "short_text",
+                    "label": "Weighbridge Bay Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dockets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dockets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dockets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "releases",
+            "title": "Releases",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in Quarry Customer Tonnage Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-348-quarry-customer-tonnage-reservations-app",
+                    "table": "releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "release_code": "release_code",
+                        "reservation_id": "reservation_id",
+                        "daily_capacity_id": "daily_capacity_id",
+                        "account_id": "account_id",
+                        "released_kg": "released_kg",
+                        "release_reason": "release_reason",
+                        "release_date": "release_date",
+                        "release_time": "release_time",
+                        "released_by": "released_by",
+                        "release_sha256": "release_sha256",
+                        "notes": "notes",
+                        "cutoff_notice_ref": "cutoff_notice_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Quarry Customer Tonnage Reservations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"releases\" in Quarry Customer Tonnage Reservations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_code",
+                    "type": "short_text",
+                    "label": "Release Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_id",
+                    "type": "linked_record",
+                    "label": "Reservation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reservations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily_capacity_id",
+                    "type": "linked_record",
+                    "label": "Daily Capacity",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:daily-capacities",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "released_kg",
+                    "type": "number",
+                    "label": "Released Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_reason",
+                    "type": "long_text",
+                    "label": "Release Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_date",
+                    "type": "date",
+                    "label": "Release Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_time",
+                    "type": "time",
+                    "label": "Release Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_sha256",
+                    "type": "short_text",
+                    "label": "Release Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_notice_ref",
+                    "type": "short_text",
+                    "label": "Cutoff Notice Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:releases",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "release_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-348-quarry-customer-tonnage-reservations-app",
+            "name": "Quarry Customer Tonnage Reservations",
+            "description": "Reserve customer-booked quarry tonnes by aggregate product, quarry site, and dispatch day, deduct weighed weighbridge dockets once, release unused allocations at cutoff, and promote waitlisted customers awaiting capacity.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-348-quarry-customer-tonnage-reservations-forms",
+            "name": "Quarry Customer Tonnage Reservations Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Quarry Customer Tonnage Reservations's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-348-quarry-customer-tonnage-reservations-app",
+                "linkedSoftnAppId": "@packApp:fl-348-quarry-customer-tonnage-reservations-app"
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "accounts",
+                    "displayName": "Accounts",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "products",
+                    "displayName": "Products",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "daily-capacities",
+                    "displayName": "Daily Capacities",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reservations",
+                    "displayName": "Reservations",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dockets",
+                    "displayName": "Dockets",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "releases",
+                    "displayName": "Releases",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_accounts",
+                    "kind": "chart",
+                    "name": "Total Accounts",
+                    "spec": {
+                        "formId": "@pack:accounts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_products",
+                    "kind": "chart",
+                    "name": "Total Products",
+                    "spec": {
+                        "formId": "@pack:products",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_products",
+                    "kind": "chart",
+                    "name": "Products by Status",
+                    "spec": {
+                        "formId": "@pack:products",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_daily_capacities",
+                    "kind": "chart",
+                    "name": "Total Daily Capacities",
+                    "spec": {
+                        "formId": "@pack:daily-capacities",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_reservations",
+                    "kind": "chart",
+                    "name": "Total Reservations",
+                    "spec": {
+                        "formId": "@pack:reservations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Products by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Daily Capacities",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:daily-capacities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "daily-capacities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "daily-capacities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "daily-capacities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "daily-capacities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

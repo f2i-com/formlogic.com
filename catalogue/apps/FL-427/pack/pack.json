@@ -1,0 +1,66 @@
+{
+    "id": "fl-427-commercial-energy-peak-demand-review",
+    "slug": "fl-427-commercial-energy-peak-demand-review",
+    "catalogueId": "FL-427",
+    "name": "Commercial Energy Peak Demand Review",
+    "shortName": "Commercial Energy Peak Demand Review",
+    "description": "Import site interval consumption, chart peak demand windows, annotate coinciding operating activities, and simulate load-shift schedule scenarios that lower peak kW while conserving total kWh.",
+    "icon": "Zap",
+    "category": "Energy, water and resource recovery",
+    "tags": [
+        "fl-427",
+        "peak-demand",
+        "interval-consumption",
+        "load-shifting",
+        "commercial-energy",
+        "facility-management",
+        "demand-profile"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-427-commercial-energy-peak-demand-review.softn",
+    "softnArchiveSha256": "1f644e316a2cbb1981d31a9c02c3869242788197e5b2b77647b08dbed968e8c0",
+    "softnPackAppId": "fl-427-commercial-energy-peak-demand-review-app",
+    "formsPackAppId": "fl-427-commercial-energy-peak-demand-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "energy_sites": 2,
+            "demand_intervals": 8,
+            "load_profiles": 4,
+            "operating_activities": 4,
+            "peak_windows": 2,
+            "schedule_scenarios": 2
+        }
+    },
+    "tables": [
+        "energy_sites",
+        "demand_intervals",
+        "load_profiles",
+        "operating_activities",
+        "peak_windows",
+        "schedule_scenarios"
+    ],
+    "writableTables": [
+        "energy_sites"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

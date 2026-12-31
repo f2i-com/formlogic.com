@@ -1,0 +1,67 @@
+{
+    "id": "fl-383-headstone-inscription-plot-work-orders",
+    "slug": "fl-383-headstone-inscription-plot-work-orders",
+    "catalogueId": "FL-383",
+    "name": "Headstone Inscription & Plot Work Orders",
+    "shortName": "Headstone Inscription & Plot Work Orders",
+    "description": "Link headstone inscription proofs to the exact cemetery plot reference, stone layout, and installation booking. Require renewed family sign-off after any text or date edit, automatically invalidate superseded workshop copies, keep previous proofs readable yet un-issuable, and issue clean workshop job sheets.",
+    "icon": "FileCheck2",
+    "category": "Memorial and family services",
+    "tags": [
+        "fl-383",
+        "monumental-masonry",
+        "headstone-inscriptions",
+        "proof-approvals",
+        "plot-work-orders",
+        "workshop-releases"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-383-headstone-inscription-plot-work-orders.softn",
+    "softnArchiveSha256": "6fa3ec5e74eb265c36c0bf75e3d1444953e6605062649efb3199fe41a9060582",
+    "softnPackAppId": "fl-383-headstone-inscription-plot-work-orders-app",
+    "formsPackAppId": "fl-383-headstone-inscription-plot-work-orders-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "plots": 2,
+            "stones": 2,
+            "inscriptions": 2,
+            "inscription_revisions": 3,
+            "sign_offs": 2,
+            "workshop_copies": 2,
+            "install_bookings": 2
+        }
+    },
+    "tables": [
+        "plots",
+        "stones",
+        "inscriptions",
+        "inscription_revisions",
+        "sign_offs",
+        "workshop_copies",
+        "install_bookings"
+    ],
+    "writableTables": [
+        "plots"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,2148 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-233-employee-uniform-entitlements",
+    "name": "FL-233 · Employee Equipment & Uniform Entitlements (SoftN + Reports)",
+    "description": "Role-based uniform and equipment allowances, size variants, store issuances, zero-debit unworn size exchanges, over-allowance manager decisions, and employee kit requests. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-233",
+      "FL-233",
+      "workwear",
+      "employee kit allowance",
+      "uniform entitlements",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "packages",
+      "title": "Packages",
+      "icon": "Shirt",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-233 · Employee Equipment & Uniform Entitlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Packages",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-233-employee-uniform-entitlements-app",
+          "table": "packages",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "package_code": "package_code",
+            "package_name": "package_name",
+            "department": "department",
+            "description": "description",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-233 · Employee Equipment & Uniform Entitlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Packages",
+          "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-233 · Employee Equipment & Uniform Entitlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "package_code",
+          "type": "short_text",
+          "label": "Package Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "package_name",
+          "type": "short_text",
+          "label": "Package Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Packages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Packages by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Packages",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:packages",
+                "titleField": "package_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "allowances",
+      "title": "Allowances",
+      "icon": "Shirt",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"allowances\" in FL-233 · Employee Equipment & Uniform Entitlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Allowances",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-233-employee-uniform-entitlements-app",
+          "table": "allowances",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "allowance_code": "allowance_code",
+            "package_id": "package_id",
+            "item_name": "item_name",
+            "item_category": "item_category",
+            "annual_allowance_qty": "annual_allowance_qty",
+            "unit": "unit",
+            "description": "description",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-233 · Employee Equipment & Uniform Entitlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Allowances",
+          "description": "Read-only reporting view bound to SQLite table \"allowances\" in FL-233 · Employee Equipment & Uniform Entitlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allowance_code",
+          "type": "short_text",
+          "label": "Allowance Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "package_id",
+          "type": "linked_record",
+          "label": "Package",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packages",
+            "displayFieldIds": [
+              "package_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_name",
+          "type": "short_text",
+          "label": "Item Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_category",
+          "type": "short_text",
+          "label": "Item Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "annual_allowance_qty",
+          "type": "number",
+          "label": "Annual Allowance Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Allowances",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:allowances",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Allowances by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:allowances",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Allowances",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:allowances",
+                "titleField": "allowance_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "variants",
+      "title": "Variants",
+      "icon": "Shirt",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"variants\" in FL-233 · Employee Equipment & Uniform Entitlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Variants",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-233-employee-uniform-entitlements-app",
+          "table": "variants",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sku_code": "sku_code",
+            "allowance_id": "allowance_id",
+            "size_label": "size_label",
+            "stock_on_hand": "stock_on_hand",
+            "reorder_level": "reorder_level",
+            "unit_cost_cents": "unit_cost_cents",
+            "supplier_name": "supplier_name",
+            "supplier_sku": "supplier_sku",
+            "spec_url": "spec_url",
+            "status": "status",
+            "bin_location": "bin_location"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-233 · Employee Equipment & Uniform Entitlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Variants",
+          "description": "Read-only reporting view bound to SQLite table \"variants\" in FL-233 · Employee Equipment & Uniform Entitlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku_code",
+          "type": "short_text",
+          "label": "SKU Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "allowance_id",
+          "type": "linked_record",
+          "label": "Allowance",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:allowances",
+            "displayFieldIds": [
+              "allowance_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "size_label",
+          "type": "short_text",
+          "label": "Size Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stock_on_hand",
+          "type": "number",
+          "label": "Stock On Hand",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reorder_level",
+          "type": "number",
+          "label": "Reorder Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_name",
+          "type": "short_text",
+          "label": "Supplier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_sku",
+          "type": "short_text",
+          "label": "Supplier SKU",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "spec_url",
+          "type": "url",
+          "label": "Spec URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bin_location",
+          "type": "short_text",
+          "label": "Bin Location",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Variants",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:variants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Variants by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:variants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Variants",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:variants",
+                "titleField": "sku_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "workers",
+      "title": "Workers",
+      "icon": "Shirt",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"workers\" in FL-233 · Employee Equipment & Uniform Entitlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Workers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-233-employee-uniform-entitlements-app",
+          "table": "workers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "employee_code": "employee_code",
+            "full_name": "full_name",
+            "package_id": "package_id",
+            "department": "department",
+            "site_location": "site_location",
+            "default_shirt_size": "default_shirt_size",
+            "default_boot_size": "default_boot_size",
+            "work_email": "work_email",
+            "phone": "phone",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-233 · Employee Equipment & Uniform Entitlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Workers",
+          "description": "Read-only reporting view bound to SQLite table \"workers\" in FL-233 · Employee Equipment & Uniform Entitlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "employee_code",
+          "type": "short_text",
+          "label": "Employee Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "package_id",
+          "type": "linked_record",
+          "label": "Package",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packages",
+            "displayFieldIds": [
+              "package_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_location",
+          "type": "short_text",
+          "label": "Site Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_shirt_size",
+          "type": "short_text",
+          "label": "Default Shirt Size",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_boot_size",
+          "type": "short_text",
+          "label": "Default Boot Size",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_email",
+          "type": "email",
+          "label": "Work Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Workers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:workers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Workers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:workers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Workers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:workers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "Shirt",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-233 · Employee Equipment & Uniform Entitlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-233-employee-uniform-entitlements-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "request_code": "request_code",
+            "worker_id": "worker_id",
+            "allowance_id": "allowance_id",
+            "variant_id": "variant_id",
+            "original_issue_id": "original_issue_id",
+            "request_kind": "request_kind",
+            "qty": "qty",
+            "exceeds_allowance": "exceeds_allowance",
+            "excess_qty": "excess_qty",
+            "reason_note": "reason_note",
+            "decision_note": "decision_note",
+            "decided_by": "decided_by",
+            "decided_at": "decided_at",
+            "charge_cents": "charge_cents",
+            "fulfilled_issue_id": "fulfilled_issue_id",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-233 · Employee Equipment & Uniform Entitlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-233 · Employee Equipment & Uniform Entitlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_code",
+          "type": "short_text",
+          "label": "Request Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "worker_id",
+          "type": "linked_record",
+          "label": "Worker",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:workers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "allowance_id",
+          "type": "linked_record",
+          "label": "Allowance",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:allowances",
+            "displayFieldIds": [
+              "allowance_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "variant_id",
+          "type": "linked_record",
+          "label": "Variant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:variants",
+            "displayFieldIds": [
+              "sku_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "original_issue_id",
+          "type": "short_text",
+          "label": "Original Issue",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_kind",
+          "type": "short_text",
+          "label": "Request Kind",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty",
+          "type": "number",
+          "label": "Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exceeds_allowance",
+          "type": "number",
+          "label": "Exceeds Allowance",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excess_qty",
+          "type": "number",
+          "label": "Excess Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason_note",
+          "type": "long_text",
+          "label": "Reason Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_note",
+          "type": "short_text",
+          "label": "Decision Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_by",
+          "type": "short_text",
+          "label": "Decided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_cents",
+          "type": "number",
+          "label": "Charge (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fulfilled_issue_id",
+          "type": "short_text",
+          "label": "Fulfilled Issue",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "request_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "issues",
+      "title": "Issues",
+      "icon": "Shirt",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-233 · Employee Equipment & Uniform Entitlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Issues",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-233-employee-uniform-entitlements-app",
+          "table": "issues",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "issue_code": "issue_code",
+            "worker_id": "worker_id",
+            "allowance_id": "allowance_id",
+            "variant_id": "variant_id",
+            "item_category": "item_category",
+            "size_label": "size_label",
+            "qty": "qty",
+            "unit": "unit",
+            "entitlement_delta": "entitlement_delta",
+            "exchanged_qty": "exchanged_qty",
+            "returned_qty": "returned_qty",
+            "issue_kind": "issue_kind",
+            "condition_state": "condition_state",
+            "exchanged_from_issue_id": "exchanged_from_issue_id",
+            "exchanged_for_issue_id": "exchanged_for_issue_id",
+            "request_id": "request_id",
+            "unit_cost_cents": "unit_cost_cents",
+            "charge_amount_cents": "charge_amount_cents",
+            "charge_status": "charge_status",
+            "charge_paid_date": "charge_paid_date",
+            "charge_payment_method": "charge_payment_method",
+            "charge_reference": "charge_reference",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "issued_by": "issued_by",
+            "issued_at": "issued_at",
+            "notes": "notes",
+            "status": "status",
+            "store_reference": "store_reference"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-233 · Employee Equipment & Uniform Entitlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Issues",
+          "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-233 · Employee Equipment & Uniform Entitlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issue_code",
+          "type": "short_text",
+          "label": "Issue Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "worker_id",
+          "type": "linked_record",
+          "label": "Worker",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:workers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "allowance_id",
+          "type": "linked_record",
+          "label": "Allowance",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:allowances",
+            "displayFieldIds": [
+              "allowance_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "variant_id",
+          "type": "linked_record",
+          "label": "Variant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:variants",
+            "displayFieldIds": [
+              "sku_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_category",
+          "type": "short_text",
+          "label": "Item Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "size_label",
+          "type": "short_text",
+          "label": "Size Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty",
+          "type": "number",
+          "label": "Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entitlement_delta",
+          "type": "number",
+          "label": "Entitlement Delta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exchanged_qty",
+          "type": "number",
+          "label": "Exchanged Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_qty",
+          "type": "number",
+          "label": "Returned Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issue_kind",
+          "type": "short_text",
+          "label": "Issue Kind",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_state",
+          "type": "short_text",
+          "label": "Condition State",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exchanged_from_issue_id",
+          "type": "short_text",
+          "label": "Exchanged From Issue",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exchanged_for_issue_id",
+          "type": "short_text",
+          "label": "Exchanged For Issue",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "request_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_amount_cents",
+          "type": "number",
+          "label": "Charge Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_status",
+          "type": "short_text",
+          "label": "Charge Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_paid_date",
+          "type": "date",
+          "label": "Charge Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_payment_method",
+          "type": "short_text",
+          "label": "Charge Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_reference",
+          "type": "short_text",
+          "label": "Charge Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_by",
+          "type": "short_text",
+          "label": "Issued By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_at",
+          "type": "short_text",
+          "label": "Issued At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "store_reference",
+          "type": "short_text",
+          "label": "Store Reference",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Issues",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Issues by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Issues",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:issues",
+                "titleField": "issue_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "returns",
+      "title": "Returns",
+      "icon": "Shirt",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in FL-233 · Employee Equipment & Uniform Entitlements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Returns",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-233-employee-uniform-entitlements-app",
+          "table": "returns",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "return_code": "return_code",
+            "issue_id": "issue_id",
+            "worker_id": "worker_id",
+            "variant_id": "variant_id",
+            "return_type": "return_type",
+            "condition_state": "condition_state",
+            "qty": "qty",
+            "restocked": "restocked",
+            "entitlement_credit_qty": "entitlement_credit_qty",
+            "replacement_issue_id": "replacement_issue_id",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "processed_by": "processed_by",
+            "processed_at": "processed_at",
+            "status": "status",
+            "inspection_notes": "inspection_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-233 · Employee Equipment & Uniform Entitlements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Returns",
+          "description": "Read-only reporting view bound to SQLite table \"returns\" in FL-233 · Employee Equipment & Uniform Entitlements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_code",
+          "type": "short_text",
+          "label": "Return Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issue_id",
+          "type": "linked_record",
+          "label": "Issue",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:issues",
+            "displayFieldIds": [
+              "issue_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "worker_id",
+          "type": "linked_record",
+          "label": "Worker",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:workers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "variant_id",
+          "type": "linked_record",
+          "label": "Variant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:variants",
+            "displayFieldIds": [
+              "sku_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "return_type",
+          "type": "short_text",
+          "label": "Return Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_state",
+          "type": "short_text",
+          "label": "Condition State",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty",
+          "type": "number",
+          "label": "Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "restocked",
+          "type": "number",
+          "label": "Restocked",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entitlement_credit_qty",
+          "type": "number",
+          "label": "Entitlement Credit Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_issue_id",
+          "type": "short_text",
+          "label": "Replacement Issue",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "processed_by",
+          "type": "short_text",
+          "label": "Processed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "processed_at",
+          "type": "short_text",
+          "label": "Processed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_notes",
+          "type": "long_text",
+          "label": "Inspection Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Returns",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:returns",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Returns by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:returns",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Returns",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:returns",
+                "titleField": "return_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-233-employee-uniform-entitlements-app",
+      "name": "FL-233 · Employee Equipment & Uniform Entitlements",
+      "description": "Role-based uniform and equipment allowances, size variants, store issuances, zero-debit unworn size exchanges, over-allowance manager decisions, and employee kit requests.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-233-employee-uniform-entitlements-forms",
+      "name": "FL-233 · Employee Equipment & Uniform Entitlements Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-233 · Employee Equipment & Uniform Entitlements's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-233-employee-uniform-entitlements-app",
+        "linkedSoftnAppId": "@packApp:fl-233-employee-uniform-entitlements-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "packages",
+          "displayName": "Packages",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "allowances",
+          "displayName": "Allowances",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "variants",
+          "displayName": "Variants",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "workers",
+          "displayName": "Workers",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "issues",
+          "displayName": "Issues",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "returns",
+          "displayName": "Returns",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_packages",
+          "kind": "chart",
+          "name": "Total Packages",
+          "spec": {
+            "formId": "@pack:packages",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_packages",
+          "kind": "chart",
+          "name": "Packages by Status",
+          "spec": {
+            "formId": "@pack:packages",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_allowances",
+          "kind": "chart",
+          "name": "Total Allowances",
+          "spec": {
+            "formId": "@pack:allowances",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_allowances",
+          "kind": "chart",
+          "name": "Allowances by Status",
+          "spec": {
+            "formId": "@pack:allowances",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_variants",
+          "kind": "chart",
+          "name": "Total Variants",
+          "spec": {
+            "formId": "@pack:variants",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_workers",
+          "kind": "chart",
+          "name": "Total Workers",
+          "spec": {
+            "formId": "@pack:workers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Packages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Packages by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Allowances",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:allowances",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Allowances by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:allowances",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Variants",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:variants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Workers",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:workers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "allowances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "allowances",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "variants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "variants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "allowances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "allowances",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "variants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "variants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

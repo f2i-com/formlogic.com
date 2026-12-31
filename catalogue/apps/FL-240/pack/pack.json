@@ -1,0 +1,40 @@
+{
+  "id": "fl-240-employee-leave-planning",
+  "slug": "fl-240-employee-leave-planning",
+  "catalogueId": "FL-240",
+  "name": "Employee Availability & Seasonal Leave Planning",
+  "shortName": "Employee Availability & Seasonal Leave Planning",
+  "description": "Seasonal leave planning with team minimum coverage rules, ranked employee time-off preferences, non-destructive trial approval previews, explicit manager publish with coverage gates, and a privacy-limited shared absence calendar.",
+  "icon": "Calendar",
+  "category": "Staffing & workplace operations",
+  "tags": [
+    "holiday rota",
+    "leave coverage",
+    "seasonal leave",
+    "employee availability",
+    "time off"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-240-employee-leave-planning.softn",
+  "softnArchiveSha256": "e3609a68ce9c40c48ca52768e2d7c2366c46fba378d68ccb834b327b05c944ed",
+  "softnPackAppId": "fl-240-employee-leave-planning-app",
+  "formsPackAppId": "fl-240-employee-leave-planning-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "teams",
+    "members",
+    "periods",
+    "minimums",
+    "preferences",
+    "decisions"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,1946 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-426-solar-generation-shortfall-review",
+        "name": "Solar Generation Shortfall Review (SoftN + Forms)",
+        "description": "Compare imported commercial rooftop solar generation totals against owner-supplied monthly baselines, group unexplained shortfalls by array, and separate missing readings from confirmed zero output.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-426",
+            "solar-portfolio",
+            "generation-shortfall",
+            "rooftop-pv",
+            "baseline-variance",
+            "missing-readings",
+            "confirmed-zero"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "solar-sites",
+            "title": "Solar Sites",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"solar_sites\" in Solar Generation Shortfall Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Solar Sites",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-426-solar-generation-shortfall-review-app",
+                    "table": "solar_sites",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "site_code": "site_code",
+                        "site_name": "site_name",
+                        "suburb_state": "suburb_state",
+                        "nmi_reference": "nmi_reference",
+                        "owner_entity": "owner_entity",
+                        "contact_email": "contact_email",
+                        "portal_url": "portal_url",
+                        "reference_tariff_cents": "reference_tariff_cents",
+                        "public_notes": "public_notes",
+                        "portfolio_region_ref": "portfolio_region_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Solar Sites",
+                    "description": "Synced live to SQLite table \"solar_sites\" in Solar Generation Shortfall Review. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_code",
+                    "type": "short_text",
+                    "label": "Site Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_state",
+                    "type": "short_text",
+                    "label": "Suburb State",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "nmi_reference",
+                    "type": "short_text",
+                    "label": "Nmi Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_entity",
+                    "type": "short_text",
+                    "label": "Owner Entity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_tariff_cents",
+                    "type": "number",
+                    "label": "Reference Tariff (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portfolio_region_ref",
+                    "type": "short_text",
+                    "label": "Portfolio Region Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Solar Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:solar-sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Solar Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:solar-sites",
+                                "titleField": "site_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "solar-arrays",
+            "title": "Solar Arrays",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"solar_arrays\" in Solar Generation Shortfall Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Solar Arrays",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-426-solar-generation-shortfall-review-app",
+                    "table": "solar_arrays",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "site_id": "site_id",
+                        "array_code": "array_code",
+                        "array_name": "array_name",
+                        "roof_zone": "roof_zone",
+                        "rated_capacity_w": "rated_capacity_w",
+                        "panel_count": "panel_count",
+                        "commissioned_date": "commissioned_date",
+                        "orientation_label": "orientation_label",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_paused": "was_paused",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "string_group_ref": "string_group_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Solar Generation Shortfall Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Solar Arrays",
+                    "description": "Read-only reporting view bound to SQLite table \"solar_arrays\" in Solar Generation Shortfall Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:solar-sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "array_code",
+                    "type": "short_text",
+                    "label": "Array Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "array_name",
+                    "type": "short_text",
+                    "label": "Array Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "roof_zone",
+                    "type": "short_text",
+                    "label": "Roof Zone",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rated_capacity_w",
+                    "type": "number",
+                    "label": "Rated Capacity W",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_count",
+                    "type": "number",
+                    "label": "Panel Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commissioned_date",
+                    "type": "date",
+                    "label": "Commissioned Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "orientation_label",
+                    "type": "short_text",
+                    "label": "Orientation Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "string_group_ref",
+                    "type": "short_text",
+                    "label": "String Group Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Solar Arrays",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:solar-arrays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Solar Arrays by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:solar-arrays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Solar Arrays",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:solar-arrays",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "monthly-baselines",
+            "title": "Monthly Baselines",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"monthly_baselines\" in Solar Generation Shortfall Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Monthly Baselines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-426-solar-generation-shortfall-review-app",
+                    "table": "monthly_baselines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "baseline_code": "baseline_code",
+                        "site_id": "site_id",
+                        "array_id": "array_id",
+                        "plan_month": "plan_month",
+                        "expected_wh": "expected_wh",
+                        "baseline_source": "baseline_source",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "model_revision_ref": "model_revision_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Solar Generation Shortfall Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Monthly Baselines",
+                    "description": "Read-only reporting view bound to SQLite table \"monthly_baselines\" in Solar Generation Shortfall Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_code",
+                    "type": "short_text",
+                    "label": "Baseline Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:solar-sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "array_id",
+                    "type": "linked_record",
+                    "label": "Array",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:solar-arrays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plan_month",
+                    "type": "short_text",
+                    "label": "Plan Month",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_wh",
+                    "type": "number",
+                    "label": "Expected Wh",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_source",
+                    "type": "short_text",
+                    "label": "Baseline Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "model_revision_ref",
+                    "type": "short_text",
+                    "label": "Model Revision Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Monthly Baselines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:monthly-baselines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Monthly Baselines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:monthly-baselines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Monthly Baselines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:monthly-baselines",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "generation-readings",
+            "title": "Generation Readings",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"generation_readings\" in Solar Generation Shortfall Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Generation Readings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-426-solar-generation-shortfall-review-app",
+                    "table": "generation_readings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reading_code": "reading_code",
+                        "site_id": "site_id",
+                        "array_id": "array_id",
+                        "reading_month": "reading_month",
+                        "reading_date": "reading_date",
+                        "reading_state": "reading_state",
+                        "actual_wh": "actual_wh",
+                        "source_type": "source_type",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "meter_export_ref": "meter_export_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Solar Generation Shortfall Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Generation Readings",
+                    "description": "Read-only reporting view bound to SQLite table \"generation_readings\" in Solar Generation Shortfall Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_code",
+                    "type": "short_text",
+                    "label": "Reading Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:solar-sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "array_id",
+                    "type": "linked_record",
+                    "label": "Array",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:solar-arrays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reading_month",
+                    "type": "short_text",
+                    "label": "Reading Month",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_date",
+                    "type": "date",
+                    "label": "Reading Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_state",
+                    "type": "short_text",
+                    "label": "Reading State",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_wh",
+                    "type": "number",
+                    "label": "Actual Wh",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_type",
+                    "type": "short_text",
+                    "label": "Source Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_export_ref",
+                    "type": "short_text",
+                    "label": "Meter Export Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Generation Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:generation-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Generation Readings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:generation-readings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Generation Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:generation-readings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shortfall-reviews",
+            "title": "Shortfall Reviews",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shortfall_reviews\" in Solar Generation Shortfall Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shortfall Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-426-solar-generation-shortfall-review-app",
+                    "table": "shortfall_reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "review_code": "review_code",
+                        "review_title": "review_title",
+                        "site_id": "site_id",
+                        "review_month": "review_month",
+                        "review_date": "review_date",
+                        "threshold_bps": "threshold_bps",
+                        "public_notes": "public_notes",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "sealed_snapshot_sha256": "sealed_snapshot_sha256",
+                        "sealed_at": "sealed_at",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_paused": "was_paused",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "board_pack_ref": "board_pack_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Solar Generation Shortfall Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shortfall Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"shortfall_reviews\" in Solar Generation Shortfall Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_code",
+                    "type": "short_text",
+                    "label": "Review Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_title",
+                    "type": "short_text",
+                    "label": "Review Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:solar-sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "review_month",
+                    "type": "short_text",
+                    "label": "Review Month",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_date",
+                    "type": "date",
+                    "label": "Review Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "threshold_bps",
+                    "type": "number",
+                    "label": "Threshold Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "board_pack_ref",
+                    "type": "short_text",
+                    "label": "Board Pack Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shortfall Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shortfall-reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shortfall Reviews by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shortfall-reviews",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shortfall Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shortfall-reviews",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shortfall-gaps",
+            "title": "Shortfall Gaps",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shortfall_gaps\" in Solar Generation Shortfall Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shortfall Gaps",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-426-solar-generation-shortfall-review-app",
+                    "table": "shortfall_gaps",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "gap_code": "gap_code",
+                        "site_id": "site_id",
+                        "array_id": "array_id",
+                        "baseline_id": "baseline_id",
+                        "reading_id": "reading_id",
+                        "review_id": "review_id",
+                        "gap_month": "gap_month",
+                        "expected_wh": "expected_wh",
+                        "actual_wh": "actual_wh",
+                        "shortfall_wh": "shortfall_wh",
+                        "shortfall_bps": "shortfall_bps",
+                        "estimated_value_cents": "estimated_value_cents",
+                        "currency": "currency",
+                        "explanation_status": "explanation_status",
+                        "explanation_notes": "explanation_notes",
+                        "assignee_user_id": "assignee_user_id",
+                        "logged_date": "logged_date",
+                        "public_notes": "public_notes",
+                        "closed_at": "closed_at",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "referral_ticket_ref": "referral_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Solar Generation Shortfall Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shortfall Gaps",
+                    "description": "Read-only reporting view bound to SQLite table \"shortfall_gaps\" in Solar Generation Shortfall Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gap_code",
+                    "type": "short_text",
+                    "label": "Gap Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:solar-sites",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "array_id",
+                    "type": "linked_record",
+                    "label": "Array",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:solar-arrays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "baseline_id",
+                    "type": "linked_record",
+                    "label": "Baseline",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:monthly-baselines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reading_id",
+                    "type": "linked_record",
+                    "label": "Reading",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:generation-readings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "review_id",
+                    "type": "linked_record",
+                    "label": "Review",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:shortfall-reviews",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gap_month",
+                    "type": "short_text",
+                    "label": "Gap Month",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_wh",
+                    "type": "number",
+                    "label": "Expected Wh",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_wh",
+                    "type": "number",
+                    "label": "Actual Wh",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_wh",
+                    "type": "number",
+                    "label": "Shortfall Wh",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_bps",
+                    "type": "number",
+                    "label": "Shortfall Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_value_cents",
+                    "type": "number",
+                    "label": "Estimated Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "explanation_status",
+                    "type": "short_text",
+                    "label": "Explanation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "explanation_notes",
+                    "type": "long_text",
+                    "label": "Explanation Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assignee_user_id",
+                    "type": "short_text",
+                    "label": "Assignee User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "logged_date",
+                    "type": "date",
+                    "label": "Logged Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_at",
+                    "type": "short_text",
+                    "label": "Closed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_ticket_ref",
+                    "type": "short_text",
+                    "label": "Referral Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shortfall Gaps",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shortfall-gaps",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shortfall Gaps by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shortfall-gaps",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shortfall Gaps",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shortfall-gaps",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-426-solar-generation-shortfall-review-app",
+            "name": "Solar Generation Shortfall Review",
+            "description": "Compare imported commercial rooftop solar generation totals against owner-supplied monthly baselines, group unexplained shortfalls by array, and separate missing readings from confirmed zero output.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-426-solar-generation-shortfall-review-forms",
+            "name": "Solar Generation Shortfall Review Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Solar Generation Shortfall Review's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-426-solar-generation-shortfall-review-app",
+                "linkedSoftnAppId": "@packApp:fl-426-solar-generation-shortfall-review-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "solar-sites",
+                    "displayName": "Solar Sites",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "solar-arrays",
+                    "displayName": "Solar Arrays",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "monthly-baselines",
+                    "displayName": "Monthly Baselines",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "generation-readings",
+                    "displayName": "Generation Readings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shortfall-reviews",
+                    "displayName": "Shortfall Reviews",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shortfall-gaps",
+                    "displayName": "Shortfall Gaps",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_solar_sites",
+                    "kind": "chart",
+                    "name": "Total Solar Sites",
+                    "spec": {
+                        "formId": "@pack:solar-sites",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_solar_arrays",
+                    "kind": "chart",
+                    "name": "Total Solar Arrays",
+                    "spec": {
+                        "formId": "@pack:solar-arrays",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_solar_arrays",
+                    "kind": "chart",
+                    "name": "Solar Arrays by Status",
+                    "spec": {
+                        "formId": "@pack:solar-arrays",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_monthly_baselines",
+                    "kind": "chart",
+                    "name": "Total Monthly Baselines",
+                    "spec": {
+                        "formId": "@pack:monthly-baselines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_generation_readings",
+                    "kind": "chart",
+                    "name": "Total Generation Readings",
+                    "spec": {
+                        "formId": "@pack:generation-readings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Solar Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:solar-sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Solar Arrays",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:solar-arrays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Solar Arrays by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:solar-arrays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Monthly Baselines",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:monthly-baselines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Generation Readings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:generation-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "solar-sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "solar-sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "solar-sites",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "solar-sites",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "solar-arrays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "solar-arrays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "monthly-baselines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "monthly-baselines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "generation-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "generation-readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-gaps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-gaps",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "solar-sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "solar-sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "solar-arrays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "solar-arrays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "monthly-baselines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "monthly-baselines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "generation-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "generation-readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-gaps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-gaps",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

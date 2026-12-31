@@ -1,0 +1,66 @@
+{
+    "id": "fl-445-audiobook-chapter-retake-delivery-audit",
+    "slug": "fl-445-audiobook-chapter-retake-delivery-audit",
+    "catalogueId": "FL-445",
+    "name": "Audiobook Chapter Retake & Delivery Audit",
+    "shortName": "Audiobook Chapter Retake & Delivery Audit",
+    "description": "Link manuscript chapters to delivered file references and pickups. Track chapter order, version, duration, and outstanding retakes before generating a sealed delivery manifest.",
+    "icon": "Layers",
+    "category": "Media, Audio & Publishing",
+    "tags": [
+        "fl-445",
+        "audiobook-production",
+        "chapter-audit",
+        "retake-pickups",
+        "delivery-manifest",
+        "publishing-qc",
+        "voice-production"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-445-audiobook-chapter-retake-delivery-audit.softn",
+    "softnArchiveSha256": "ceabb5dc5caffb4696bf0ba30a0995fbef5790150d19c6e945d303da54f4e5a2",
+    "softnPackAppId": "fl-445-audiobook-chapter-retake-delivery-audit-app",
+    "formsPackAppId": "fl-445-audiobook-chapter-retake-delivery-audit-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "audiobook_titles": 2,
+            "manuscript_chapters": 16,
+            "chapter_takes": 16,
+            "retake_pickups": 4,
+            "duration_audits": 5,
+            "delivery_releases": 2
+        }
+    },
+    "tables": [
+        "audiobook_titles",
+        "manuscript_chapters",
+        "chapter_takes",
+        "retake_pickups",
+        "duration_audits",
+        "delivery_releases"
+    ],
+    "writableTables": [
+        "audiobook_titles"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,1643 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-284-knife-tool-sharpening-exchange-runs",
+        "name": "Knife & Tool Sharpening Exchange Runs (SoftN + Forms)",
+        "description": "Manage customer knife and tool sets, issue sharp loan substitutes during collection runs, reconcile workshop sharpening batches, and print dual-custody swap receipts showing originals pending and loan stock still out.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-284"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "customer-sets",
+            "title": "Customer Sets",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"customer_sets\" in Knife & Tool Sharpening Exchange Runs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Customer Sets",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-284-knife-tool-sharpening-exchange-runs-app",
+                    "table": "customer_sets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "set_code": "set_code",
+                        "customer_name": "customer_name",
+                        "customer_type": "customer_type",
+                        "site_address": "site_address",
+                        "route_zone": "route_zone",
+                        "contact_name": "contact_name",
+                        "contact_phone": "contact_phone",
+                        "service_cadence": "service_cadence",
+                        "service_fee_cents": "service_fee_cents",
+                        "delivery_notes": "delivery_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Customer Sets",
+                    "description": "Synced live to SQLite table \"customer_sets\" in Knife & Tool Sharpening Exchange Runs. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "set_code",
+                    "type": "short_text",
+                    "label": "Set Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_type",
+                    "type": "short_text",
+                    "label": "Customer Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "route_zone",
+                    "type": "short_text",
+                    "label": "Route Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_cadence",
+                    "type": "short_text",
+                    "label": "Service Cadence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_fee_cents",
+                    "type": "number",
+                    "label": "Service Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_notes",
+                    "type": "long_text",
+                    "label": "Delivery Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Customer Sets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customer-sets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Customer Sets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:customer-sets",
+                                "titleField": "customer_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "tools",
+            "title": "Tools",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"tools\" in Knife & Tool Sharpening Exchange Runs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tools",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-284-knife-tool-sharpening-exchange-runs-app",
+                    "table": "tools",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "customer_set_id": "customer_set_id",
+                        "tool_code": "tool_code",
+                        "tool_name": "tool_name",
+                        "tool_category": "tool_category",
+                        "blade_length_mm": "blade_length_mm",
+                        "serial_or_etch": "serial_or_etch",
+                        "custody_status": "custody_status",
+                        "current_job_id": "current_job_id",
+                        "sharpen_count": "sharpen_count",
+                        "last_sharpened_date": "last_sharpened_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Knife & Tool Sharpening Exchange Runs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tools",
+                    "description": "Read-only reporting view bound to SQLite table \"tools\" in Knife & Tool Sharpening Exchange Runs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_set_id",
+                    "type": "linked_record",
+                    "label": "Customer Set",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customer-sets",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tool_code",
+                    "type": "short_text",
+                    "label": "Tool Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tool_name",
+                    "type": "short_text",
+                    "label": "Tool Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tool_category",
+                    "type": "short_text",
+                    "label": "Tool Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blade_length_mm",
+                    "type": "number",
+                    "label": "Blade Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_or_etch",
+                    "type": "short_text",
+                    "label": "Serial Or Etch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "custody_status",
+                    "type": "short_text",
+                    "label": "Custody Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_job_id",
+                    "type": "number",
+                    "label": "Current Job",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sharpen_count",
+                    "type": "number",
+                    "label": "Sharpen Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_sharpened_date",
+                    "type": "date",
+                    "label": "Last Sharpened Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tools",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tools",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tools",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tools",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "tool_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "substitutes",
+            "title": "Substitutes",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"substitutes\" in Knife & Tool Sharpening Exchange Runs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Substitutes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-284-knife-tool-sharpening-exchange-runs-app",
+                    "table": "substitutes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sub_code": "sub_code",
+                        "sub_name": "sub_name",
+                        "tool_category": "tool_category",
+                        "blade_length_mm": "blade_length_mm",
+                        "condition_grade": "condition_grade",
+                        "custody_status": "custody_status",
+                        "current_customer_set_id": "current_customer_set_id",
+                        "current_job_id": "current_job_id",
+                        "replacement_cost_cents": "replacement_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Knife & Tool Sharpening Exchange Runs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Substitutes",
+                    "description": "Read-only reporting view bound to SQLite table \"substitutes\" in Knife & Tool Sharpening Exchange Runs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_code",
+                    "type": "short_text",
+                    "label": "Sub Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_name",
+                    "type": "short_text",
+                    "label": "Sub Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tool_category",
+                    "type": "short_text",
+                    "label": "Tool Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blade_length_mm",
+                    "type": "number",
+                    "label": "Blade Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "custody_status",
+                    "type": "short_text",
+                    "label": "Custody Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_customer_set_id",
+                    "type": "number",
+                    "label": "Current Customer Set",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_job_id",
+                    "type": "number",
+                    "label": "Current Job",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Substitutes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:substitutes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Substitutes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:substitutes",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "sub_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "runs",
+            "title": "Runs",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"runs\" in Knife & Tool Sharpening Exchange Runs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Runs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-284-knife-tool-sharpening-exchange-runs-app",
+                    "table": "runs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "run_code": "run_code",
+                        "run_date": "run_date",
+                        "route_zone": "route_zone",
+                        "driver_name": "driver_name",
+                        "van_reg": "van_reg",
+                        "status": "status",
+                        "jobs_count": "jobs_count",
+                        "total_collected_count": "total_collected_count",
+                        "total_loaned_count": "total_loaned_count",
+                        "total_originals_returned_count": "total_originals_returned_count",
+                        "total_subs_recovered_count": "total_subs_recovered_count",
+                        "route_notes": "route_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Knife & Tool Sharpening Exchange Runs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Runs",
+                    "description": "Read-only reporting view bound to SQLite table \"runs\" in Knife & Tool Sharpening Exchange Runs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_code",
+                    "type": "short_text",
+                    "label": "Run Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "run_date",
+                    "type": "date",
+                    "label": "Run Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "route_zone",
+                    "type": "short_text",
+                    "label": "Route Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "van_reg",
+                    "type": "short_text",
+                    "label": "Van Reg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "jobs_count",
+                    "type": "number",
+                    "label": "Jobs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_collected_count",
+                    "type": "number",
+                    "label": "Total Collected Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_loaned_count",
+                    "type": "number",
+                    "label": "Total Loaned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_originals_returned_count",
+                    "type": "number",
+                    "label": "Total Originals Returned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_subs_recovered_count",
+                    "type": "number",
+                    "label": "Total Subs Recovered Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "route_notes",
+                    "type": "long_text",
+                    "label": "Route Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Runs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:runs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "jobs",
+            "title": "Jobs",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"jobs\" in Knife & Tool Sharpening Exchange Runs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Jobs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-284-knife-tool-sharpening-exchange-runs-app",
+                    "table": "jobs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_code": "job_code",
+                        "customer_set_id": "customer_set_id",
+                        "collection_run_id": "collection_run_id",
+                        "return_run_id": "return_run_id",
+                        "collected_date": "collected_date",
+                        "target_return_date": "target_return_date",
+                        "completed_date": "completed_date",
+                        "service_fee_cents": "service_fee_cents",
+                        "status": "status",
+                        "originals_collected_count": "originals_collected_count",
+                        "originals_sharpened_count": "originals_sharpened_count",
+                        "originals_returned_count": "originals_returned_count",
+                        "originals_pending_count": "originals_pending_count",
+                        "subs_loaned_count": "subs_loaned_count",
+                        "subs_recovered_count": "subs_recovered_count",
+                        "subs_still_out_count": "subs_still_out_count",
+                        "batch_reconciled_at": "batch_reconciled_at",
+                        "batch_reconciled_by": "batch_reconciled_by",
+                        "workshop_bench_ref": "workshop_bench_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Knife & Tool Sharpening Exchange Runs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Jobs",
+                    "description": "Read-only reporting view bound to SQLite table \"jobs\" in Knife & Tool Sharpening Exchange Runs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_code",
+                    "type": "short_text",
+                    "label": "Job Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_set_id",
+                    "type": "linked_record",
+                    "label": "Customer Set",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customer-sets",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "collection_run_id",
+                    "type": "number",
+                    "label": "Collection Run",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_run_id",
+                    "type": "number",
+                    "label": "Return Run",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_return_date",
+                    "type": "date",
+                    "label": "Target Return Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_fee_cents",
+                    "type": "number",
+                    "label": "Service Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "originals_collected_count",
+                    "type": "number",
+                    "label": "Originals Collected Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "originals_sharpened_count",
+                    "type": "number",
+                    "label": "Originals Sharpened Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "originals_returned_count",
+                    "type": "number",
+                    "label": "Originals Returned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "originals_pending_count",
+                    "type": "number",
+                    "label": "Originals Pending Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subs_loaned_count",
+                    "type": "number",
+                    "label": "Subs Loaned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subs_recovered_count",
+                    "type": "number",
+                    "label": "Subs Recovered Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subs_still_out_count",
+                    "type": "number",
+                    "label": "Subs Still Out Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_reconciled_at",
+                    "type": "short_text",
+                    "label": "Batch Reconciled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_reconciled_by",
+                    "type": "short_text",
+                    "label": "Batch Reconciled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workshop_bench_ref",
+                    "type": "short_text",
+                    "label": "Workshop Bench Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Jobs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:jobs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exchanges",
+            "title": "Exchanges",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exchanges\" in Knife & Tool Sharpening Exchange Runs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exchanges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-284-knife-tool-sharpening-exchange-runs-app",
+                    "table": "exchanges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exchange_code": "exchange_code",
+                        "job_id": "job_id",
+                        "run_id": "run_id",
+                        "customer_set_id": "customer_set_id",
+                        "event_type": "event_type",
+                        "tool_id": "tool_id",
+                        "substitute_id": "substitute_id",
+                        "event_date": "event_date",
+                        "recorded_by_name": "recorded_by_name",
+                        "condition_note": "condition_note",
+                        "sharpened": "sharpened",
+                        "status": "status",
+                        "reversed_at": "reversed_at",
+                        "reversed_reason": "reversed_reason",
+                        "receipt_ref": "receipt_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Knife & Tool Sharpening Exchange Runs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exchanges",
+                    "description": "Read-only reporting view bound to SQLite table \"exchanges\" in Knife & Tool Sharpening Exchange Runs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exchange_code",
+                    "type": "short_text",
+                    "label": "Exchange Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_set_id",
+                    "type": "linked_record",
+                    "label": "Customer Set",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customer-sets",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tool_id",
+                    "type": "linked_record",
+                    "label": "Tool",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:tools",
+                        "displayFieldIds": [
+                            "business_code",
+                            "tool_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "substitute_id",
+                    "type": "linked_record",
+                    "label": "Substitute",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:substitutes",
+                        "displayFieldIds": [
+                            "business_code",
+                            "sub_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_name",
+                    "type": "short_text",
+                    "label": "Recorded By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_note",
+                    "type": "short_text",
+                    "label": "Condition Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sharpened",
+                    "type": "number",
+                    "label": "Sharpened",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_at",
+                    "type": "short_text",
+                    "label": "Reversed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_reason",
+                    "type": "long_text",
+                    "label": "Reversed Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_ref",
+                    "type": "short_text",
+                    "label": "Receipt Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exchanges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exchanges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exchanges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exchanges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exchanges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exchanges",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-284-knife-tool-sharpening-exchange-runs-app",
+            "name": "Knife & Tool Sharpening Exchange Runs",
+            "description": "Manage customer knife and tool sets, issue sharp loan substitutes during collection runs, reconcile workshop sharpening batches, and print dual-custody swap receipts showing originals pending and loan stock still out.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-284-knife-tool-sharpening-exchange-runs-forms",
+            "name": "Knife & Tool Sharpening Exchange Runs Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Knife & Tool Sharpening Exchange Runs's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-284-knife-tool-sharpening-exchange-runs-app",
+                "linkedSoftnAppId": "@packApp:fl-284-knife-tool-sharpening-exchange-runs-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "customer-sets",
+                    "displayName": "Customer Sets",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "tools",
+                    "displayName": "Tools",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "substitutes",
+                    "displayName": "Substitutes",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "runs",
+                    "displayName": "Runs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "jobs",
+                    "displayName": "Jobs",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exchanges",
+                    "displayName": "Exchanges",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_customer_sets",
+                    "kind": "chart",
+                    "name": "Total Customer Sets",
+                    "spec": {
+                        "formId": "@pack:customer-sets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_tools",
+                    "kind": "chart",
+                    "name": "Total Tools",
+                    "spec": {
+                        "formId": "@pack:tools",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_substitutes",
+                    "kind": "chart",
+                    "name": "Total Substitutes",
+                    "spec": {
+                        "formId": "@pack:substitutes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_runs",
+                    "kind": "chart",
+                    "name": "Total Runs",
+                    "spec": {
+                        "formId": "@pack:runs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Customer Sets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:customer-sets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Tools",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tools",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Substitutes",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:substitutes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customer-sets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customer-sets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "customer-sets",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "customer-sets",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "tools",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tools",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "substitutes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "substitutes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customer-sets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customer-sets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tools",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tools",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "substitutes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "substitutes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

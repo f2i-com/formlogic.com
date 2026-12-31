@@ -1,0 +1,1910 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-409-fleet-depot-charging-reservations",
+        "name": "Fleet Depot Charging (SoftN + Forms)",
+        "description": "Allocate parking time at shared EV fleet charging bays using staff-supplied return and departure windows, highlight unserved conflicts, move bookings to compatible spare bays, and log actual occupancy.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-409",
+            "fleet",
+            "ev-charging",
+            "depot",
+            "bay-reservations",
+            "occupancy",
+            "turnaround"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "connector-labels",
+            "title": "Connector Labels",
+            "icon": "Zap",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"connector_labels\" in Fleet Depot Charging.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Connector Labels",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-409-fleet-depot-charging-reservations-app",
+                    "table": "connector_labels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "label_code": "label_code",
+                        "connector_name": "connector_name",
+                        "current_type": "current_type",
+                        "plug_standard": "plug_standard",
+                        "spec_contact_email": "spec_contact_email",
+                        "reference_url": "reference_url",
+                        "public_notes": "public_notes",
+                        "compatibility_notes": "compatibility_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Connector Labels",
+                    "description": "Synced live to SQLite table \"connector_labels\" in Fleet Depot Charging. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label_code",
+                    "type": "short_text",
+                    "label": "Label Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "connector_name",
+                    "type": "short_text",
+                    "label": "Connector Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_type",
+                    "type": "short_text",
+                    "label": "Current Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plug_standard",
+                    "type": "short_text",
+                    "label": "Plug Standard",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_contact_email",
+                    "type": "email",
+                    "label": "Spec Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compatibility_notes",
+                    "type": "long_text",
+                    "label": "Compatibility Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Connector Labels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:connector-labels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Connector Labels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:connector-labels",
+                                "titleField": "label_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "charging-bays",
+            "title": "Charging Bays",
+            "icon": "Zap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"charging_bays\" in Fleet Depot Charging.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Charging Bays",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-409-fleet-depot-charging-reservations-app",
+                    "table": "charging_bays",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bay_code": "bay_code",
+                        "bay_name": "bay_name",
+                        "depot_zone": "depot_zone",
+                        "connector_label_id": "connector_label_id",
+                        "open_min": "open_min",
+                        "close_min": "close_min",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "maintenance_notes": "maintenance_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fleet Depot Charging application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Charging Bays",
+                    "description": "Read-only reporting view bound to SQLite table \"charging_bays\" in Fleet Depot Charging. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_code",
+                    "type": "short_text",
+                    "label": "Bay Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_name",
+                    "type": "short_text",
+                    "label": "Bay Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_zone",
+                    "type": "short_text",
+                    "label": "Depot Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "connector_label_id",
+                    "type": "linked_record",
+                    "label": "Connector Label",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:connector-labels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "open_min",
+                    "type": "number",
+                    "label": "Open Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "close_min",
+                    "type": "number",
+                    "label": "Close Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "maintenance_notes",
+                    "type": "long_text",
+                    "label": "Maintenance Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Charging Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charging-bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Charging Bays by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charging-bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Charging Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:charging-bays",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "vehicles",
+            "title": "Vehicles",
+            "icon": "Zap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in Fleet Depot Charging.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vehicles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-409-fleet-depot-charging-reservations-app",
+                    "table": "vehicles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "vehicle_code": "vehicle_code",
+                        "rego_number": "rego_number",
+                        "vehicle_name": "vehicle_name",
+                        "fleet_group": "fleet_group",
+                        "connector_label_id": "connector_label_id",
+                        "driver_user_id": "driver_user_id",
+                        "driver_name": "driver_name",
+                        "driver_email": "driver_email",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "depot_access_notes": "depot_access_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fleet Depot Charging application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vehicles",
+                    "description": "Read-only reporting view bound to SQLite table \"vehicles\" in Fleet Depot Charging. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_code",
+                    "type": "short_text",
+                    "label": "Vehicle Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rego_number",
+                    "type": "short_text",
+                    "label": "Rego Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_name",
+                    "type": "short_text",
+                    "label": "Vehicle Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_group",
+                    "type": "short_text",
+                    "label": "Fleet Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "connector_label_id",
+                    "type": "linked_record",
+                    "label": "Connector Label",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:connector-labels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "driver_user_id",
+                    "type": "short_text",
+                    "label": "Driver User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_email",
+                    "type": "email",
+                    "label": "Driver Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_access_notes",
+                    "type": "long_text",
+                    "label": "Depot Access Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vehicles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vehicles",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "departures",
+            "title": "Departures",
+            "icon": "Zap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"departures\" in Fleet Depot Charging.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Departures",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-409-fleet-depot-charging-reservations-app",
+                    "table": "departures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "departure_code": "departure_code",
+                        "vehicle_id": "vehicle_id",
+                        "service_date": "service_date",
+                        "planned_return_min": "planned_return_min",
+                        "planned_departure_min": "planned_departure_min",
+                        "required_duration_min": "required_duration_min",
+                        "priority": "priority",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "dispatch_notes": "dispatch_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fleet Depot Charging application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Departures",
+                    "description": "Read-only reporting view bound to SQLite table \"departures\" in Fleet Depot Charging. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_code",
+                    "type": "short_text",
+                    "label": "Departure Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_return_min",
+                    "type": "number",
+                    "label": "Planned Return Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_departure_min",
+                    "type": "number",
+                    "label": "Planned Departure Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "required_duration_min",
+                    "type": "number",
+                    "label": "Required Duration Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_notes",
+                    "type": "long_text",
+                    "label": "Dispatch Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Departures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:departures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Departures by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:departures",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Departures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:departures",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "priority"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reservations",
+            "title": "Reservations",
+            "icon": "Zap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in Fleet Depot Charging.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-409-fleet-depot-charging-reservations-app",
+                    "table": "reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reservation_code": "reservation_code",
+                        "departure_id": "departure_id",
+                        "vehicle_id": "vehicle_id",
+                        "bay_id": "bay_id",
+                        "requested_bay_id": "requested_bay_id",
+                        "service_date": "service_date",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "duration_min": "duration_min",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "conflict_reason": "conflict_reason",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "bay_assignment_note": "bay_assignment_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fleet Depot Charging application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in Fleet Depot Charging. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_code",
+                    "type": "short_text",
+                    "label": "Reservation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_id",
+                    "type": "linked_record",
+                    "label": "Departure",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:departures",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bay_id",
+                    "type": "linked_record",
+                    "label": "Bay",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:charging-bays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requested_bay_id",
+                    "type": "number",
+                    "label": "Requested Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_min",
+                    "type": "number",
+                    "label": "Duration Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_reason",
+                    "type": "long_text",
+                    "label": "Conflict Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_assignment_note",
+                    "type": "short_text",
+                    "label": "Bay Assignment Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reservations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reservations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "charging-sessions",
+            "title": "Charging Sessions",
+            "icon": "Zap",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"charging_sessions\" in Fleet Depot Charging.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Charging Sessions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-409-fleet-depot-charging-reservations-app",
+                    "table": "charging_sessions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "session_code": "session_code",
+                        "reservation_id": "reservation_id",
+                        "departure_id": "departure_id",
+                        "vehicle_id": "vehicle_id",
+                        "bay_id": "bay_id",
+                        "service_date": "service_date",
+                        "actual_arrival_min": "actual_arrival_min",
+                        "actual_departure_min": "actual_departure_min",
+                        "actual_duration_min": "actual_duration_min",
+                        "overstay_min": "overstay_min",
+                        "occupancy_fee_cents": "occupancy_fee_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "checked_in_at": "checked_in_at",
+                        "completed_at": "completed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "handover_notes": "handover_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fleet Depot Charging application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Charging Sessions",
+                    "description": "Read-only reporting view bound to SQLite table \"charging_sessions\" in Fleet Depot Charging. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "session_code",
+                    "type": "short_text",
+                    "label": "Session Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_id",
+                    "type": "linked_record",
+                    "label": "Reservation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reservations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "departure_id",
+                    "type": "linked_record",
+                    "label": "Departure",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:departures",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bay_id",
+                    "type": "linked_record",
+                    "label": "Bay",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:charging-bays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_arrival_min",
+                    "type": "number",
+                    "label": "Actual Arrival Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_departure_min",
+                    "type": "number",
+                    "label": "Actual Departure Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_duration_min",
+                    "type": "number",
+                    "label": "Actual Duration Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overstay_min",
+                    "type": "number",
+                    "label": "Overstay Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occupancy_fee_cents",
+                    "type": "number",
+                    "label": "Occupancy Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_in_at",
+                    "type": "short_text",
+                    "label": "Checked In At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_notes",
+                    "type": "long_text",
+                    "label": "Handover Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Charging Sessions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charging-sessions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Charging Sessions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charging-sessions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Charging Sessions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:charging-sessions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-409-fleet-depot-charging-reservations-app",
+            "name": "Fleet Depot Charging",
+            "description": "Allocate parking time at shared EV fleet charging bays using staff-supplied return and departure windows, highlight unserved conflicts, move bookings to compatible spare bays, and log actual occupancy.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-409-fleet-depot-charging-reservations-forms",
+            "name": "Fleet Depot Charging Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Fleet Depot Charging's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-409-fleet-depot-charging-reservations-app",
+                "linkedSoftnAppId": "@packApp:fl-409-fleet-depot-charging-reservations-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "connector-labels",
+                    "displayName": "Connector Labels",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "charging-bays",
+                    "displayName": "Charging Bays",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "vehicles",
+                    "displayName": "Vehicles",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "departures",
+                    "displayName": "Departures",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reservations",
+                    "displayName": "Reservations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "charging-sessions",
+                    "displayName": "Charging Sessions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_connector_labels",
+                    "kind": "chart",
+                    "name": "Total Connector Labels",
+                    "spec": {
+                        "formId": "@pack:connector-labels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_charging_bays",
+                    "kind": "chart",
+                    "name": "Total Charging Bays",
+                    "spec": {
+                        "formId": "@pack:charging-bays",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_charging_bays",
+                    "kind": "chart",
+                    "name": "Charging Bays by Status",
+                    "spec": {
+                        "formId": "@pack:charging-bays",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_vehicles",
+                    "kind": "chart",
+                    "name": "Total Vehicles",
+                    "spec": {
+                        "formId": "@pack:vehicles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_departures",
+                    "kind": "chart",
+                    "name": "Total Departures",
+                    "spec": {
+                        "formId": "@pack:departures",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Connector Labels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:connector-labels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Charging Bays",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:charging-bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Charging Bays by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:charging-bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Departures",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:departures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "connector-labels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "connector-labels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "connector-labels",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "connector-labels",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "charging-bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charging-bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charging-sessions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charging-sessions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "connector-labels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "connector-labels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charging-bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charging-bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charging-sessions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charging-sessions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

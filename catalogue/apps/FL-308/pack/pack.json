@@ -1,0 +1,56 @@
+{
+    "id": "fl-308-classic-vehicle-restoration-parts-photo-diary",
+    "slug": "fl-308-classic-vehicle-restoration-parts-photo-diary",
+    "catalogueId": "FL-308",
+    "name": "Classic Vehicle Restoration Parts & Photo Diary",
+    "shortName": "Classic Vehicle Restoration Parts & Photo Diary",
+    "description": "Photograph each assembly before dismantling, label bags of fittings, record items sent to specialist workshops, track verified refits, and assemble a client-safe before-and-after portfolio with a missing-parts checklist.",
+    "icon": "Wrench",
+    "category": "Automotive and parts",
+    "tags": [
+        "fl-308"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-308-classic-vehicle-restoration-parts-photo-diary.softn",
+    "softnArchiveSha256": "74ca43d1be3a1073fb1a3b42193b11ef72470e5d1877fdddeee143cbbc1c7904",
+    "softnPackAppId": "fl-308-classic-vehicle-restoration-parts-photo-diary-app",
+    "formsPackAppId": "fl-308-classic-vehicle-restoration-parts-photo-diary-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "restorations": 2,
+            "assemblies": 3,
+            "vendors": 3,
+            "bags": 11,
+            "photos": 6,
+            "refits": 5
+        }
+    },
+    "tables": [
+        "restorations",
+        "assemblies",
+        "vendors",
+        "bags",
+        "photos",
+        "refits"
+    ],
+    "writableTables": [
+        "vendors"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

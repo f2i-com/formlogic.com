@@ -1,0 +1,38 @@
+{
+  "id": "food-orders",
+  "slug": "food-orders",
+  "catalogueId": "FoodOrders",
+  "name": "Food Orders",
+  "shortName": "Food Orders",
+  "description": "Manage a takeaway menu and move pickup orders from acceptance through the kitchen to collection. Approved Aokie phone orders appear automatically in the open kitchen queue.",
+  "icon": "Utensils",
+  "category": "Food production & hospitality",
+  "tags": [
+    "takeaway",
+    "restaurant",
+    "pickup",
+    "aokie",
+    "food orders"
+  ],
+  "version": "1.2.1",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "food-orders.softn",
+  "softnArchiveSha256": "64a7518dd09b0133ae9e2218bc5f3a804d6f468b72ec82d7b0d63f4d994e8a9f",
+  "softnPackAppId": "food-orders-app",
+  "formsPackAppId": "food-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "menu_items",
+    "orders",
+    "order_lines"
+  ],
+  "formCount": 3,
+  "appCount": 2,
+  "screenshots": [],
+  "featured": true
+}

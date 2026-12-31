@@ -1,0 +1,1935 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-321-retail-gift-registry-group-contributions",
+        "name": "Retail Gift Registry & Group Contributions (SoftN + Forms)",
+        "description": "Coordinate gift registries, item reservations, and manual group part-contributions with strict anti-overfunding guards, explicit reduced-amount confirmation, fulfilment tracking, and a privacy-safe shareable shopping list that hides contributor names and contact details.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-321",
+            "gift-registry",
+            "group-contributions",
+            "homeware-retail",
+            "independent-retail"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "registries",
+            "title": "Registries",
+            "icon": "Gift",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"registries\" in Retail Gift Registry & Group Contributions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Registries",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-321-retail-gift-registry-group-contributions-app",
+                    "table": "registries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "registry_code": "registry_code",
+                        "title": "title",
+                        "occasion_type": "occasion_type",
+                        "recipient_name": "recipient_name",
+                        "organiser_name": "organiser_name",
+                        "organiser_email": "organiser_email",
+                        "event_date": "event_date",
+                        "closing_date": "closing_date",
+                        "allow_group_contributions": "allow_group_contributions",
+                        "notes": "notes",
+                        "share_url": "share_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Registries",
+                    "description": "Synced live to SQLite table \"registries\" in Retail Gift Registry & Group Contributions. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registry_code",
+                    "type": "short_text",
+                    "label": "Registry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "occasion_type",
+                    "type": "short_text",
+                    "label": "Occasion Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_name",
+                    "type": "short_text",
+                    "label": "Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_name",
+                    "type": "short_text",
+                    "label": "Organiser Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_email",
+                    "type": "email",
+                    "label": "Organiser Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_date",
+                    "type": "date",
+                    "label": "Closing Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_group_contributions",
+                    "type": "number",
+                    "label": "Allow Group Contributions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "share_url",
+                    "type": "url",
+                    "label": "Share URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Registries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:registries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Registries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:registries",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requested-items",
+            "title": "Requested Items",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requested_items\" in Retail Gift Registry & Group Contributions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requested Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-321-retail-gift-registry-group-contributions-app",
+                    "table": "requested_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "registry_id": "registry_id",
+                        "item_code": "item_code",
+                        "sku": "sku",
+                        "item_name": "item_name",
+                        "category": "category",
+                        "unit_price_cents": "unit_price_cents",
+                        "requested_qty": "requested_qty",
+                        "line_target_cents": "line_target_cents",
+                        "allow_group_funding": "allow_group_funding",
+                        "held_qty": "held_qty",
+                        "held_cents": "held_cents",
+                        "committed_cents": "committed_cents",
+                        "purchased_qty": "purchased_qty",
+                        "purchased_cents": "purchased_cents",
+                        "fulfilled_qty": "fulfilled_qty",
+                        "funding_status": "funding_status",
+                        "status": "status",
+                        "notes": "notes",
+                        "supplier_brand": "supplier_brand",
+                        "product_url": "product_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Retail Gift Registry & Group Contributions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requested Items",
+                    "description": "Read-only reporting view bound to SQLite table \"requested_items\" in Retail Gift Registry & Group Contributions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registry_id",
+                    "type": "linked_record",
+                    "label": "Registry",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:registries",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_code",
+                    "type": "short_text",
+                    "label": "Item Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_qty",
+                    "type": "number",
+                    "label": "Requested Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_target_cents",
+                    "type": "number",
+                    "label": "Line Target (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_group_funding",
+                    "type": "number",
+                    "label": "Allow Group Funding",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "held_qty",
+                    "type": "number",
+                    "label": "Held Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "held_cents",
+                    "type": "number",
+                    "label": "Held (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "committed_cents",
+                    "type": "number",
+                    "label": "Committed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchased_qty",
+                    "type": "number",
+                    "label": "Purchased Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchased_cents",
+                    "type": "number",
+                    "label": "Purchased (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fulfilled_qty",
+                    "type": "number",
+                    "label": "Fulfilled Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "funding_status",
+                    "type": "short_text",
+                    "label": "Funding Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_brand",
+                    "type": "short_text",
+                    "label": "Supplier Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_url",
+                    "type": "url",
+                    "label": "Product URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requested Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requested-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requested Items by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requested-items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requested Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requested-items",
+                                "titleField": "sku",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "holds",
+            "title": "Holds",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in Retail Gift Registry & Group Contributions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-321-retail-gift-registry-group-contributions-app",
+                    "table": "holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "hold_code": "hold_code",
+                        "registry_id": "registry_id",
+                        "requested_item_id": "requested_item_id",
+                        "holder_name": "holder_name",
+                        "holder_email": "holder_email",
+                        "holder_phone": "holder_phone",
+                        "qty": "qty",
+                        "reserved_cents": "reserved_cents",
+                        "expires_date": "expires_date",
+                        "status": "status",
+                        "release_reason": "release_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "hold_channel": "hold_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Retail Gift Registry & Group Contributions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"holds\" in Retail Gift Registry & Group Contributions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_code",
+                    "type": "short_text",
+                    "label": "Hold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "registry_id",
+                    "type": "linked_record",
+                    "label": "Registry",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:registries",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requested_item_id",
+                    "type": "linked_record",
+                    "label": "Requested Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requested-items",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "holder_name",
+                    "type": "short_text",
+                    "label": "Holder Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "holder_email",
+                    "type": "email",
+                    "label": "Holder Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "holder_phone",
+                    "type": "phone",
+                    "label": "Holder Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty",
+                    "type": "number",
+                    "label": "Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_cents",
+                    "type": "number",
+                    "label": "Reserved (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_date",
+                    "type": "date",
+                    "label": "Expires Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_reason",
+                    "type": "long_text",
+                    "label": "Release Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_channel",
+                    "type": "short_text",
+                    "label": "Hold Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Holds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:holds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contributions",
+            "title": "Contributions",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contributions\" in Retail Gift Registry & Group Contributions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contributions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-321-retail-gift-registry-group-contributions-app",
+                    "table": "contributions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "contribution_code": "contribution_code",
+                        "registry_id": "registry_id",
+                        "requested_item_id": "requested_item_id",
+                        "hold_id": "hold_id",
+                        "contributor_name": "contributor_name",
+                        "contributor_email": "contributor_email",
+                        "contributor_phone": "contributor_phone",
+                        "gift_message": "gift_message",
+                        "offered_cents": "offered_cents",
+                        "amount_cents": "amount_cents",
+                        "reduced_confirmed": "reduced_confirmed",
+                        "recorded_method": "recorded_method",
+                        "external_receipt_ref": "external_receipt_ref",
+                        "contribution_date": "contribution_date",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "receipt_reference_note": "receipt_reference_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Retail Gift Registry & Group Contributions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contributions",
+                    "description": "Read-only reporting view bound to SQLite table \"contributions\" in Retail Gift Registry & Group Contributions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contribution_code",
+                    "type": "short_text",
+                    "label": "Contribution Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "registry_id",
+                    "type": "linked_record",
+                    "label": "Registry",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:registries",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requested_item_id",
+                    "type": "linked_record",
+                    "label": "Requested Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requested-items",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contributor_name",
+                    "type": "short_text",
+                    "label": "Contributor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_email",
+                    "type": "email",
+                    "label": "Contributor Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_phone",
+                    "type": "phone",
+                    "label": "Contributor Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gift_message",
+                    "type": "short_text",
+                    "label": "Gift Message",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offered_cents",
+                    "type": "number",
+                    "label": "Offered (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reduced_confirmed",
+                    "type": "number",
+                    "label": "Reduced Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_method",
+                    "type": "short_text",
+                    "label": "Recorded Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_receipt_ref",
+                    "type": "short_text",
+                    "label": "External Receipt Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contribution_date",
+                    "type": "date",
+                    "label": "Contribution Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_reference_note",
+                    "type": "short_text",
+                    "label": "Receipt Reference Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contributions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contributions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Contributions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contributions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contributions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contributions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "purchases",
+            "title": "Purchases",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"purchases\" in Retail Gift Registry & Group Contributions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Purchases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-321-retail-gift-registry-group-contributions-app",
+                    "table": "purchases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "purchase_code": "purchase_code",
+                        "registry_id": "registry_id",
+                        "requested_item_id": "requested_item_id",
+                        "hold_id": "hold_id",
+                        "purchase_source": "purchase_source",
+                        "buyer_name": "buyer_name",
+                        "buyer_email": "buyer_email",
+                        "buyer_phone": "buyer_phone",
+                        "qty": "qty",
+                        "amount_cents": "amount_cents",
+                        "manual_till_ref": "manual_till_ref",
+                        "purchase_date": "purchase_date",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "gift_wrap_note": "gift_wrap_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Retail Gift Registry & Group Contributions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Purchases",
+                    "description": "Read-only reporting view bound to SQLite table \"purchases\" in Retail Gift Registry & Group Contributions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_code",
+                    "type": "short_text",
+                    "label": "Purchase Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "registry_id",
+                    "type": "linked_record",
+                    "label": "Registry",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:registries",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requested_item_id",
+                    "type": "linked_record",
+                    "label": "Requested Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requested-items",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purchase_source",
+                    "type": "short_text",
+                    "label": "Purchase Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_email",
+                    "type": "email",
+                    "label": "Buyer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_phone",
+                    "type": "phone",
+                    "label": "Buyer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty",
+                    "type": "number",
+                    "label": "Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manual_till_ref",
+                    "type": "short_text",
+                    "label": "Manual Till Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_date",
+                    "type": "date",
+                    "label": "Purchase Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gift_wrap_note",
+                    "type": "short_text",
+                    "label": "Gift Wrap Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Purchases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:purchases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Purchases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:purchases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Purchases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:purchases",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fulfilments",
+            "title": "Fulfilments",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fulfilments\" in Retail Gift Registry & Group Contributions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fulfilments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-321-retail-gift-registry-group-contributions-app",
+                    "table": "fulfilments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "fulfilment_code": "fulfilment_code",
+                        "registry_id": "registry_id",
+                        "requested_item_id": "requested_item_id",
+                        "purchase_id": "purchase_id",
+                        "qty": "qty",
+                        "fulfilment_method": "fulfilment_method",
+                        "recipient_handover_name": "recipient_handover_name",
+                        "scheduled_date": "scheduled_date",
+                        "fulfilled_date": "fulfilled_date",
+                        "tracking_ref": "tracking_ref",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "gift_card_enclosed_note": "gift_card_enclosed_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Retail Gift Registry & Group Contributions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fulfilments",
+                    "description": "Read-only reporting view bound to SQLite table \"fulfilments\" in Retail Gift Registry & Group Contributions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fulfilment_code",
+                    "type": "short_text",
+                    "label": "Fulfilment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "registry_id",
+                    "type": "linked_record",
+                    "label": "Registry",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:registries",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requested_item_id",
+                    "type": "linked_record",
+                    "label": "Requested Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requested-items",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purchase_id",
+                    "type": "linked_record",
+                    "label": "Purchase",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:purchases",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "qty",
+                    "type": "number",
+                    "label": "Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fulfilment_method",
+                    "type": "short_text",
+                    "label": "Fulfilment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_handover_name",
+                    "type": "short_text",
+                    "label": "Recipient Handover Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fulfilled_date",
+                    "type": "date",
+                    "label": "Fulfilled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tracking_ref",
+                    "type": "short_text",
+                    "label": "Tracking Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gift_card_enclosed_note",
+                    "type": "short_text",
+                    "label": "Gift Card Enclosed Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fulfilments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fulfilments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fulfilments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fulfilments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fulfilments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fulfilments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-321-retail-gift-registry-group-contributions-app",
+            "name": "Retail Gift Registry & Group Contributions",
+            "description": "Coordinate gift registries, item reservations, and manual group part-contributions with strict anti-overfunding guards, explicit reduced-amount confirmation, fulfilment tracking, and a privacy-safe shareable shopping list that hides contributor names and contact details.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-321-retail-gift-registry-group-contributions-forms",
+            "name": "Retail Gift Registry & Group Contributions Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Retail Gift Registry & Group Contributions's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-321-retail-gift-registry-group-contributions-app",
+                "linkedSoftnAppId": "@packApp:fl-321-retail-gift-registry-group-contributions-app"
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "registries",
+                    "displayName": "Registries",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requested-items",
+                    "displayName": "Requested Items",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "holds",
+                    "displayName": "Holds",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contributions",
+                    "displayName": "Contributions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "purchases",
+                    "displayName": "Purchases",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fulfilments",
+                    "displayName": "Fulfilments",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_registries",
+                    "kind": "chart",
+                    "name": "Total Registries",
+                    "spec": {
+                        "formId": "@pack:registries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_requested_items",
+                    "kind": "chart",
+                    "name": "Total Requested Items",
+                    "spec": {
+                        "formId": "@pack:requested-items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_requested_items",
+                    "kind": "chart",
+                    "name": "Requested Items by Category",
+                    "spec": {
+                        "formId": "@pack:requested-items",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_holds",
+                    "kind": "chart",
+                    "name": "Total Holds",
+                    "spec": {
+                        "formId": "@pack:holds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_contributions",
+                    "kind": "chart",
+                    "name": "Total Contributions",
+                    "spec": {
+                        "formId": "@pack:contributions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Registries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:registries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Requested Items",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:requested-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Requested Items by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:requested-items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Holds",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Contributions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:contributions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "registries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "registries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "registries",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "registries",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "requested-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requested-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contributions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contributions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "purchases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "purchases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fulfilments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fulfilments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "registries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "registries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requested-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requested-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contributions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contributions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "purchases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "purchases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fulfilments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fulfilments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

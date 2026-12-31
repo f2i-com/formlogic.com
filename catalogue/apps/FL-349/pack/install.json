@@ -1,0 +1,2230 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-349-mine-conveyor-belt-roll-splice-history",
+        "name": "Mine Conveyor Belt Roll & Splice History (SoftN + Forms)",
+        "description": "Track belt roll lengths from store to installed positions and record each joint, repair and removed section. Show a dated strip diagram and the original roll behind any segment.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-349"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "conveyors",
+            "title": "Conveyors",
+            "icon": "Workflow",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"conveyors\" in Mine Conveyor Belt Roll & Splice History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Conveyors",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-349-mine-conveyor-belt-roll-splice-history-app",
+                    "table": "conveyors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "conveyor_code": "conveyor_code",
+                        "conveyor_name": "conveyor_name",
+                        "site_area": "site_area",
+                        "belt_width_mm": "belt_width_mm",
+                        "belt_spec": "belt_spec",
+                        "design_length_dm": "design_length_dm",
+                        "asset_register_ref": "asset_register_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Conveyors",
+                    "description": "Synced live to SQLite table \"conveyors\" in Mine Conveyor Belt Roll & Splice History. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conveyor_code",
+                    "type": "short_text",
+                    "label": "Conveyor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "conveyor_name",
+                    "type": "short_text",
+                    "label": "Conveyor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_area",
+                    "type": "short_text",
+                    "label": "Site Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "belt_width_mm",
+                    "type": "number",
+                    "label": "Belt Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "belt_spec",
+                    "type": "short_text",
+                    "label": "Belt Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "design_length_dm",
+                    "type": "number",
+                    "label": "Design Length Dm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_register_ref",
+                    "type": "short_text",
+                    "label": "Asset Register Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Conveyors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:conveyors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Conveyors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:conveyors",
+                                "titleField": "conveyor_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "belt-rolls",
+            "title": "Belt Rolls",
+            "icon": "Workflow",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"belt_rolls\" in Mine Conveyor Belt Roll & Splice History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Belt Rolls",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-349-mine-conveyor-belt-roll-splice-history-app",
+                    "table": "belt_rolls",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "roll_code": "roll_code",
+                        "manufacturer": "manufacturer",
+                        "belt_spec": "belt_spec",
+                        "belt_width_mm": "belt_width_mm",
+                        "top_cover_tenth_mm": "top_cover_tenth_mm",
+                        "bottom_cover_tenth_mm": "bottom_cover_tenth_mm",
+                        "original_length_dm": "original_length_dm",
+                        "cut_length_dm": "cut_length_dm",
+                        "offcut_length_dm": "offcut_length_dm",
+                        "balance_length_dm": "balance_length_dm",
+                        "purchase_cost_cents": "purchase_cost_cents",
+                        "received_date": "received_date",
+                        "store_location": "store_location",
+                        "status": "status",
+                        "segments_count": "segments_count",
+                        "supplier_cert_ref": "supplier_cert_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Conveyor Belt Roll & Splice History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Belt Rolls",
+                    "description": "Read-only reporting view bound to SQLite table \"belt_rolls\" in Mine Conveyor Belt Roll & Splice History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roll_code",
+                    "type": "short_text",
+                    "label": "Roll Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer",
+                    "type": "short_text",
+                    "label": "Manufacturer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "belt_spec",
+                    "type": "short_text",
+                    "label": "Belt Spec",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "belt_width_mm",
+                    "type": "number",
+                    "label": "Belt Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "top_cover_tenth_mm",
+                    "type": "number",
+                    "label": "Top Cover Tenth Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bottom_cover_tenth_mm",
+                    "type": "number",
+                    "label": "Bottom Cover Tenth Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_length_dm",
+                    "type": "number",
+                    "label": "Original Length Dm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_length_dm",
+                    "type": "number",
+                    "label": "Cut Length Dm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offcut_length_dm",
+                    "type": "number",
+                    "label": "Offcut Length Dm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "balance_length_dm",
+                    "type": "number",
+                    "label": "Balance Length Dm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_cost_cents",
+                    "type": "number",
+                    "label": "Purchase Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "store_location",
+                    "type": "short_text",
+                    "label": "Store Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "segments_count",
+                    "type": "number",
+                    "label": "Segments Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_cert_ref",
+                    "type": "short_text",
+                    "label": "Supplier Cert Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Belt Rolls",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:belt-rolls",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Belt Rolls by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:belt-rolls",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Belt Rolls",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:belt-rolls",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "belt-segments",
+            "title": "Belt Segments",
+            "icon": "Workflow",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"belt_segments\" in Mine Conveyor Belt Roll & Splice History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Belt Segments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-349-mine-conveyor-belt-roll-splice-history-app",
+                    "table": "belt_segments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "segment_code": "segment_code",
+                        "roll_id": "roll_id",
+                        "length_dm": "length_dm",
+                        "cut_date": "cut_date",
+                        "cut_by_name": "cut_by_name",
+                        "allocated_cost_cents": "allocated_cost_cents",
+                        "status": "status",
+                        "conveyor_id": "conveyor_id",
+                        "current_installation_id": "current_installation_id",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "cut_ticket_ref": "cut_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Conveyor Belt Roll & Splice History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Belt Segments",
+                    "description": "Read-only reporting view bound to SQLite table \"belt_segments\" in Mine Conveyor Belt Roll & Splice History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "segment_code",
+                    "type": "short_text",
+                    "label": "Segment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "roll_id",
+                    "type": "linked_record",
+                    "label": "Roll",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:belt-rolls",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "length_dm",
+                    "type": "number",
+                    "label": "Length Dm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_date",
+                    "type": "date",
+                    "label": "Cut Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_by_name",
+                    "type": "short_text",
+                    "label": "Cut By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cost_cents",
+                    "type": "number",
+                    "label": "Allocated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conveyor_id",
+                    "type": "linked_record",
+                    "label": "Conveyor",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:conveyors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "current_installation_id",
+                    "type": "number",
+                    "label": "Current Installation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_ticket_ref",
+                    "type": "short_text",
+                    "label": "Cut Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Belt Segments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:belt-segments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Belt Segments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:belt-segments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Belt Segments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:belt-segments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "installations",
+            "title": "Installations",
+            "icon": "Workflow",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"installations\" in Mine Conveyor Belt Roll & Splice History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Installations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-349-mine-conveyor-belt-roll-splice-history-app",
+                    "table": "installations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "installation_code": "installation_code",
+                        "segment_id": "segment_id",
+                        "conveyor_id": "conveyor_id",
+                        "roll_id": "roll_id",
+                        "chainage_start_dm": "chainage_start_dm",
+                        "installed_length_dm": "installed_length_dm",
+                        "installed_date": "installed_date",
+                        "installed_by_name": "installed_by_name",
+                        "measured_top_cover_tenth_mm": "measured_top_cover_tenth_mm",
+                        "status": "status",
+                        "removed_date": "removed_date",
+                        "recorded_by_user_id": "recorded_by_user_id",
+                        "notes": "notes",
+                        "work_order_ref": "work_order_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Conveyor Belt Roll & Splice History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Installations",
+                    "description": "Read-only reporting view bound to SQLite table \"installations\" in Mine Conveyor Belt Roll & Splice History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installation_code",
+                    "type": "short_text",
+                    "label": "Installation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "segment_id",
+                    "type": "linked_record",
+                    "label": "Segment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:belt-segments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "conveyor_id",
+                    "type": "linked_record",
+                    "label": "Conveyor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:conveyors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "roll_id",
+                    "type": "linked_record",
+                    "label": "Roll",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:belt-rolls",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "chainage_start_dm",
+                    "type": "number",
+                    "label": "Chainage Start Dm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_length_dm",
+                    "type": "number",
+                    "label": "Installed Length Dm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_date",
+                    "type": "date",
+                    "label": "Installed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_by_name",
+                    "type": "short_text",
+                    "label": "Installed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_top_cover_tenth_mm",
+                    "type": "number",
+                    "label": "Measured Top Cover Tenth Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_date",
+                    "type": "date",
+                    "label": "Removed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_user_id",
+                    "type": "short_text",
+                    "label": "Recorded By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Installations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:installations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Installations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:installations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Installations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:installations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "joints",
+            "title": "Joints",
+            "icon": "Workflow",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"joints\" in Mine Conveyor Belt Roll & Splice History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Joints",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-349-mine-conveyor-belt-roll-splice-history-app",
+                    "table": "joints",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "joint_code": "joint_code",
+                        "conveyor_id": "conveyor_id",
+                        "chainage_dm": "chainage_dm",
+                        "joint_type": "joint_type",
+                        "left_installation_id": "left_installation_id",
+                        "right_installation_id": "right_installation_id",
+                        "made_date": "made_date",
+                        "technician_name": "technician_name",
+                        "splice_length_mm": "splice_length_mm",
+                        "status": "status",
+                        "removed_date": "removed_date",
+                        "inspections_count": "inspections_count",
+                        "last_inspection_date": "last_inspection_date",
+                        "last_inspection_note": "last_inspection_note",
+                        "recorded_by_user_id": "recorded_by_user_id",
+                        "splice_kit_ref": "splice_kit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Conveyor Belt Roll & Splice History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Joints",
+                    "description": "Read-only reporting view bound to SQLite table \"joints\" in Mine Conveyor Belt Roll & Splice History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "joint_code",
+                    "type": "short_text",
+                    "label": "Joint Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "conveyor_id",
+                    "type": "linked_record",
+                    "label": "Conveyor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:conveyors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "chainage_dm",
+                    "type": "number",
+                    "label": "Chainage Dm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "joint_type",
+                    "type": "short_text",
+                    "label": "Joint Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "left_installation_id",
+                    "type": "number",
+                    "label": "Left Installation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "right_installation_id",
+                    "type": "number",
+                    "label": "Right Installation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "made_date",
+                    "type": "date",
+                    "label": "Made Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "technician_name",
+                    "type": "short_text",
+                    "label": "Technician Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "splice_length_mm",
+                    "type": "number",
+                    "label": "Splice Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_date",
+                    "type": "date",
+                    "label": "Removed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspections_count",
+                    "type": "number",
+                    "label": "Inspections Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_inspection_date",
+                    "type": "date",
+                    "label": "Last Inspection Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_inspection_note",
+                    "type": "short_text",
+                    "label": "Last Inspection Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_user_id",
+                    "type": "short_text",
+                    "label": "Recorded By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "splice_kit_ref",
+                    "type": "short_text",
+                    "label": "Splice Kit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Joints",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:joints",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Joints by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:joints",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Joints",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:joints",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "removals",
+            "title": "Removals",
+            "icon": "Workflow",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"removals\" in Mine Conveyor Belt Roll & Splice History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Removals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-349-mine-conveyor-belt-roll-splice-history-app",
+                    "table": "removals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "removal_code": "removal_code",
+                        "installation_id": "installation_id",
+                        "segment_id": "segment_id",
+                        "conveyor_id": "conveyor_id",
+                        "roll_id": "roll_id",
+                        "removed_date": "removed_date",
+                        "removed_length_dm": "removed_length_dm",
+                        "reason": "reason",
+                        "measured_min_cover_tenth_mm": "measured_min_cover_tenth_mm",
+                        "disposition": "disposition",
+                        "usable_length_dm": "usable_length_dm",
+                        "removed_by_name": "removed_by_name",
+                        "notes": "notes",
+                        "recorded_by_user_id": "recorded_by_user_id",
+                        "incident_ref": "incident_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Mine Conveyor Belt Roll & Splice History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Removals",
+                    "description": "Read-only reporting view bound to SQLite table \"removals\" in Mine Conveyor Belt Roll & Splice History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_code",
+                    "type": "short_text",
+                    "label": "Removal Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "installation_id",
+                    "type": "linked_record",
+                    "label": "Installation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:installations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "segment_id",
+                    "type": "linked_record",
+                    "label": "Segment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:belt-segments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "conveyor_id",
+                    "type": "linked_record",
+                    "label": "Conveyor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:conveyors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "roll_id",
+                    "type": "linked_record",
+                    "label": "Roll",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:belt-rolls",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "removed_date",
+                    "type": "date",
+                    "label": "Removed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_length_dm",
+                    "type": "number",
+                    "label": "Removed Length Dm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_min_cover_tenth_mm",
+                    "type": "number",
+                    "label": "Measured Min Cover Tenth Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposition",
+                    "type": "short_text",
+                    "label": "Disposition",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "usable_length_dm",
+                    "type": "number",
+                    "label": "Usable Length Dm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_by_name",
+                    "type": "short_text",
+                    "label": "Removed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_user_id",
+                    "type": "short_text",
+                    "label": "Recorded By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incident_ref",
+                    "type": "short_text",
+                    "label": "Incident Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Removals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:removals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Removals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:removals",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "removal_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "offcuts",
+            "title": "Offcuts",
+            "icon": "Workflow",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"offcuts\" in Mine Conveyor Belt Roll & Splice History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Offcuts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-349-mine-conveyor-belt-roll-splice-history-app",
+                    "table": "offcuts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "offcut_code": "offcut_code",
+                        "source_type": "source_type",
+                        "roll_id": "roll_id",
+                        "removal_id": "removal_id",
+                        "length_dm": "length_dm",
+                        "recorded_date": "recorded_date",
+                        "disposition_status": "disposition_status",
+                        "notes": "notes",
+                        "bin_location": "bin_location"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Mine Conveyor Belt Roll & Splice History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Offcuts",
+                    "description": "Read-only reporting view bound to SQLite table \"offcuts\" in Mine Conveyor Belt Roll & Splice History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offcut_code",
+                    "type": "short_text",
+                    "label": "Offcut Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_type",
+                    "type": "short_text",
+                    "label": "Source Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "roll_id",
+                    "type": "linked_record",
+                    "label": "Roll",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:belt-rolls",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "removal_id",
+                    "type": "linked_record",
+                    "label": "Removal",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:removals",
+                        "displayFieldIds": [
+                            "business_code",
+                            "removal_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "length_dm",
+                    "type": "number",
+                    "label": "Length Dm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_date",
+                    "type": "date",
+                    "label": "Recorded Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "disposition_status",
+                    "type": "short_text",
+                    "label": "Disposition Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_location",
+                    "type": "short_text",
+                    "label": "Bin Location",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Offcuts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offcuts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Offcuts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:offcuts",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "offcut_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handover-sheets",
+            "title": "Handover Sheets",
+            "icon": "Workflow",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handover_sheets\" in Mine Conveyor Belt Roll & Splice History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handover Sheets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-349-mine-conveyor-belt-roll-splice-history-app",
+                    "table": "handover_sheets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sheet_code": "sheet_code",
+                        "conveyor_id": "conveyor_id",
+                        "title": "title",
+                        "shutdown_date": "shutdown_date",
+                        "status": "status",
+                        "approved_by_name": "approved_by_name",
+                        "approved_date": "approved_date",
+                        "segments_count": "segments_count",
+                        "joints_count": "joints_count",
+                        "installed_length_dm": "installed_length_dm",
+                        "snapshot_json": "snapshot_json",
+                        "checksum_sha256": "checksum_sha256",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "permit_ref": "permit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Conveyor Belt Roll & Splice History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handover Sheets",
+                    "description": "Read-only reporting view bound to SQLite table \"handover_sheets\" in Mine Conveyor Belt Roll & Splice History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_code",
+                    "type": "short_text",
+                    "label": "Sheet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "conveyor_id",
+                    "type": "linked_record",
+                    "label": "Conveyor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:conveyors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shutdown_date",
+                    "type": "date",
+                    "label": "Shutdown Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "segments_count",
+                    "type": "number",
+                    "label": "Segments Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "joints_count",
+                    "type": "number",
+                    "label": "Joints Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_length_dm",
+                    "type": "number",
+                    "label": "Installed Length Dm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "permit_ref",
+                    "type": "short_text",
+                    "label": "Permit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handover Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handover-sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Handover Sheets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handover-sheets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handover Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handover-sheets",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-349-mine-conveyor-belt-roll-splice-history-app",
+            "name": "Mine Conveyor Belt Roll & Splice History",
+            "description": "Track belt roll lengths from store to installed positions and record each joint, repair and removed section. Show a dated strip diagram and the original roll behind any segment.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-349-mine-conveyor-belt-roll-splice-history-forms",
+            "name": "Mine Conveyor Belt Roll & Splice History Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Mine Conveyor Belt Roll & Splice History's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-349-mine-conveyor-belt-roll-splice-history-app",
+                "linkedSoftnAppId": "@packApp:fl-349-mine-conveyor-belt-roll-splice-history-app"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "conveyors",
+                    "displayName": "Conveyors",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "belt-rolls",
+                    "displayName": "Belt Rolls",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "belt-segments",
+                    "displayName": "Belt Segments",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "installations",
+                    "displayName": "Installations",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "joints",
+                    "displayName": "Joints",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "removals",
+                    "displayName": "Removals",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "offcuts",
+                    "displayName": "Offcuts",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handover-sheets",
+                    "displayName": "Handover Sheets",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_conveyors",
+                    "kind": "chart",
+                    "name": "Total Conveyors",
+                    "spec": {
+                        "formId": "@pack:conveyors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_belt_rolls",
+                    "kind": "chart",
+                    "name": "Total Belt Rolls",
+                    "spec": {
+                        "formId": "@pack:belt-rolls",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_belt_rolls",
+                    "kind": "chart",
+                    "name": "Belt Rolls by Status",
+                    "spec": {
+                        "formId": "@pack:belt-rolls",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_belt_segments",
+                    "kind": "chart",
+                    "name": "Total Belt Segments",
+                    "spec": {
+                        "formId": "@pack:belt-segments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_installations",
+                    "kind": "chart",
+                    "name": "Total Installations",
+                    "spec": {
+                        "formId": "@pack:installations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Conveyors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:conveyors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Belt Rolls",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:belt-rolls",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Belt Rolls by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:belt-rolls",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Belt Segments",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:belt-segments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Installations",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:installations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "conveyors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "conveyors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "conveyors",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "conveyors",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "belt-rolls",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "belt-rolls",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "belt-segments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "belt-segments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "installations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "installations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "joints",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "joints",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "removals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "removals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offcuts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offcuts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handover-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handover-sheets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "conveyors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "conveyors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "belt-rolls",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "belt-rolls",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "belt-segments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "belt-segments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "installations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "installations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "joints",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "joints",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "removals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "removals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offcuts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offcuts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handover-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handover-sheets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

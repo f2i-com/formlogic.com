@@ -1,0 +1,2973 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-082-laundry-dry-cleaning",
+        "name": "FL-082 · Laundry & Dry Cleaning Order Tracking (SoftN + Reports)",
+        "description": "Dry cleaners tag garments at intake, record existing marks, route items through cleaning, pressing or external specialists, assign rail positions once bagged, and check contractor returns back in without duplicating original tags. Includes the standalone SoftN v2 application plus 12 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-082",
+            "FL-082",
+            "laundromat",
+            "garment care",
+            "dry cleaning",
+            "contractor bags",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "services",
+            "title": "Services",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Services",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "services",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "service_code": "service_code",
+                        "name": "name",
+                        "category": "category",
+                        "unit_price_cents": "unit_price_cents",
+                        "gst_applicable": "gst_applicable",
+                        "default_route": "default_route",
+                        "turnaround_days": "turnaround_days",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "wholesale_cost_cents": "wholesale_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Services",
+                    "description": "Read-only reporting view bound to SQLite table \"services\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_code",
+                    "type": "short_text",
+                    "label": "Service Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_applicable",
+                    "type": "number",
+                    "label": "GST Applicable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_route",
+                    "type": "short_text",
+                    "label": "Default Route",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "turnaround_days",
+                    "type": "number",
+                    "label": "Turnaround Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_cost_cents",
+                    "type": "number",
+                    "label": "Wholesale Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Services by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:services",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "customers",
+            "title": "Customers",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"customers\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Customers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "customers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "customer_code": "customer_code",
+                        "full_name": "full_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "care_preferences": "care_preferences",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Customers",
+                    "description": "Read-only reporting view bound to SQLite table \"customers\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_code",
+                    "type": "short_text",
+                    "label": "Customer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "care_preferences",
+                    "type": "short_text",
+                    "label": "Care Preferences",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Customers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:customers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rails",
+            "title": "Rails",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rails\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rails",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "rails",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rail_code": "rail_code",
+                        "zone_name": "zone_name",
+                        "capacity": "capacity",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rails",
+                    "description": "Read-only reporting view bound to SQLite table \"rails\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rail_code",
+                    "type": "short_text",
+                    "label": "Rail Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity",
+                    "type": "number",
+                    "label": "Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rails",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rails",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rails by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rails",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rails",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rails",
+                                "titleField": "rail_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_code": "order_code",
+                        "customer_id": "customer_id",
+                        "intake_date": "intake_date",
+                        "promised_date": "promised_date",
+                        "promised_window": "promised_window",
+                        "branch_name": "branch_name",
+                        "customer_notes": "customer_notes",
+                        "internal_notes": "internal_notes",
+                        "reference_url": "reference_url",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_rate_bps": "gst_rate_bps",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "paid_cents": "paid_cents",
+                        "currency": "currency",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_code",
+                    "type": "short_text",
+                    "label": "Order Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_date",
+                    "type": "date",
+                    "label": "Promised Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_window",
+                    "type": "short_text",
+                    "label": "Promised Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_name",
+                    "type": "short_text",
+                    "label": "Branch Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_notes",
+                    "type": "long_text",
+                    "label": "Customer Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_rate_bps",
+                    "type": "number",
+                    "label": "GST Rate Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "order_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "garments",
+            "title": "Garments",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"garments\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Garments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "garments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "service_id": "service_id",
+                        "service_name_snapshot": "service_name_snapshot",
+                        "category_snapshot": "category_snapshot",
+                        "unit_price_cents": "unit_price_cents",
+                        "gst_applicable": "gst_applicable",
+                        "garment_description": "garment_description",
+                        "brand_label": "brand_label",
+                        "colour": "colour",
+                        "existing_marks": "existing_marks",
+                        "special_instructions": "special_instructions",
+                        "stage": "stage",
+                        "location_type": "location_type",
+                        "location_label": "location_label",
+                        "rail_id": "rail_id",
+                        "rail_slot": "rail_slot",
+                        "contractor_id": "contractor_id",
+                        "contractor_bag_id": "contractor_bag_id",
+                        "contractor_discrepancy": "contractor_discrepancy",
+                        "bagged_at": "bagged_at",
+                        "collected_at": "collected_at",
+                        "internal_stain_cost_cents": "internal_stain_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Garments",
+                    "description": "Read-only reporting view bound to SQLite table \"garments\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_name_snapshot",
+                    "type": "short_text",
+                    "label": "Service Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category_snapshot",
+                    "type": "short_text",
+                    "label": "Category Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_applicable",
+                    "type": "number",
+                    "label": "GST Applicable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_description",
+                    "type": "long_text",
+                    "label": "Garment Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand_label",
+                    "type": "short_text",
+                    "label": "Brand Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour",
+                    "type": "short_text",
+                    "label": "Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "existing_marks",
+                    "type": "short_text",
+                    "label": "Existing Marks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "special_instructions",
+                    "type": "short_text",
+                    "label": "Special Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_type",
+                    "type": "short_text",
+                    "label": "Location Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_label",
+                    "type": "short_text",
+                    "label": "Location Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rail_id",
+                    "type": "linked_record",
+                    "label": "Rail",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:rails",
+                        "displayFieldIds": [
+                            "rail_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rail_slot",
+                    "type": "short_text",
+                    "label": "Rail Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_id",
+                    "type": "linked_record",
+                    "label": "Contractor",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:contractors",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contractor_bag_id",
+                    "type": "linked_record",
+                    "label": "Contractor Bag",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:contractor-bags",
+                        "displayFieldIds": [
+                            "bag_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contractor_discrepancy",
+                    "type": "short_text",
+                    "label": "Contractor Discrepancy",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bagged_at",
+                    "type": "short_text",
+                    "label": "Bagged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_at",
+                    "type": "short_text",
+                    "label": "Collected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_stain_cost_cents",
+                    "type": "number",
+                    "label": "Internal Stain Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:garments",
+                                "titleField": "service_name_snapshot",
+                                "limit": 10,
+                                "subtitleField": "category_snapshot"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "tags",
+            "title": "Tags",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"tags\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tags",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "tags",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "tag_number": "tag_number",
+                        "garment_id": "garment_id",
+                        "order_id": "order_id",
+                        "tag_colour": "tag_colour",
+                        "status": "status",
+                        "printed_at": "printed_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tags",
+                    "description": "Read-only reporting view bound to SQLite table \"tags\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_number",
+                    "type": "short_text",
+                    "label": "Tag Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "service_name_snapshot",
+                            "category_snapshot"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tag_colour",
+                    "type": "short_text",
+                    "label": "Tag Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printed_at",
+                    "type": "short_text",
+                    "label": "Printed At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tags",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Tags by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tags",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tags",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tags",
+                                "titleField": "tag_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stages",
+            "title": "Stages",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stages\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "stages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "garment_id": "garment_id",
+                        "order_id": "order_id",
+                        "tag_number_snapshot": "tag_number_snapshot",
+                        "from_stage": "from_stage",
+                        "to_stage": "to_stage",
+                        "location_label": "location_label",
+                        "contractor_bag_id": "contractor_bag_id",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stages",
+                    "description": "Read-only reporting view bound to SQLite table \"stages\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "service_name_snapshot",
+                            "category_snapshot"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tag_number_snapshot",
+                    "type": "short_text",
+                    "label": "Tag Number Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_stage",
+                    "type": "short_text",
+                    "label": "From Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_stage",
+                    "type": "short_text",
+                    "label": "To Stage",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location_label",
+                    "type": "short_text",
+                    "label": "Location Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_bag_id",
+                    "type": "linked_record",
+                    "label": "Contractor Bag",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:contractor-bags",
+                        "displayFieldIds": [
+                            "bag_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stages",
+                                "titleField": "tag_number_snapshot",
+                                "limit": 10,
+                                "subtitleField": "from_stage"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collections",
+            "title": "Collections",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "collections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "collection_code": "collection_code",
+                        "order_id": "order_id",
+                        "customer_id": "customer_id",
+                        "collected_by_name": "collected_by_name",
+                        "collected_date": "collected_date",
+                        "garment_count": "garment_count",
+                        "tag_numbers_summary": "tag_numbers_summary",
+                        "pending_external_count": "pending_external_count",
+                        "notes": "notes",
+                        "handed_over_by": "handed_over_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collections",
+                    "description": "Read-only reporting view bound to SQLite table \"collections\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_code",
+                    "type": "short_text",
+                    "label": "Collection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_count",
+                    "type": "number",
+                    "label": "Garment Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_numbers_summary",
+                    "type": "long_text",
+                    "label": "Tag Numbers Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_external_count",
+                    "type": "number",
+                    "label": "Pending External Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handed_over_by",
+                    "type": "short_text",
+                    "label": "Handed Over By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collections",
+                                "titleField": "collection_code",
+                                "limit": 10,
+                                "subtitleField": "collected_by_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contractors",
+            "title": "Contractors",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contractors\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contractors",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "contractors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "contractor_code": "contractor_code",
+                        "name": "name",
+                        "specialty": "specialty",
+                        "contact_name": "contact_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "default_wholesale_fee_cents": "default_wholesale_fee_cents",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contractors",
+                    "description": "Read-only reporting view bound to SQLite table \"contractors\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_code",
+                    "type": "short_text",
+                    "label": "Contractor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "specialty",
+                    "type": "short_text",
+                    "label": "Specialty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_wholesale_fee_cents",
+                    "type": "number",
+                    "label": "Default Wholesale Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contractors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contractors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Contractors by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contractors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contractors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contractors",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contractor-bags",
+            "title": "Contractor Bags",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contractor_bags\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contractor Bags",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "contractor_bags",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bag_code": "bag_code",
+                        "contractor_id": "contractor_id",
+                        "dispatch_date": "dispatch_date",
+                        "expected_return_date": "expected_return_date",
+                        "received_date": "received_date",
+                        "status": "status",
+                        "dispatched_count": "dispatched_count",
+                        "received_count": "received_count",
+                        "missing_count": "missing_count",
+                        "contractor_fee_cents": "contractor_fee_cents",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contractor Bags",
+                    "description": "Read-only reporting view bound to SQLite table \"contractor_bags\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_code",
+                    "type": "short_text",
+                    "label": "Bag Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_id",
+                    "type": "linked_record",
+                    "label": "Contractor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contractors",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_return_date",
+                    "type": "date",
+                    "label": "Expected Return Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_count",
+                    "type": "number",
+                    "label": "Dispatched Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_count",
+                    "type": "number",
+                    "label": "Received Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_count",
+                    "type": "number",
+                    "label": "Missing Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_fee_cents",
+                    "type": "number",
+                    "label": "Contractor Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contractor Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contractor-bags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Contractor Bags by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contractor-bags",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contractor Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contractor-bags",
+                                "titleField": "bag_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contractor-bag-items",
+            "title": "Contractor Bag Items",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contractor_bag_items\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contractor Bag Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "contractor_bag_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bag_id": "bag_id",
+                        "garment_id": "garment_id",
+                        "tag_id": "tag_id",
+                        "tag_number_snapshot": "tag_number_snapshot",
+                        "item_status": "item_status",
+                        "received_at": "received_at",
+                        "discrepancy_note": "discrepancy_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contractor Bag Items",
+                    "description": "Read-only reporting view bound to SQLite table \"contractor_bag_items\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_id",
+                    "type": "linked_record",
+                    "label": "Bag",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contractor-bags",
+                        "displayFieldIds": [
+                            "bag_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "service_name_snapshot",
+                            "category_snapshot"
+                        ]
+                    }
+                },
+                {
+                    "id": "tag_id",
+                    "type": "linked_record",
+                    "label": "Tag",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tags",
+                        "displayFieldIds": [
+                            "tag_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tag_number_snapshot",
+                    "type": "short_text",
+                    "label": "Tag Number Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_status",
+                    "type": "short_text",
+                    "label": "Item Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_at",
+                    "type": "short_text",
+                    "label": "Received At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discrepancy_note",
+                    "type": "short_text",
+                    "label": "Discrepancy Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contractor Bag Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contractor-bag-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contractor Bag Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contractor-bag-items",
+                                "titleField": "tag_number_snapshot",
+                                "limit": 10,
+                                "subtitleField": "item_status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-082 · Laundry & Dry Cleaning Order Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_code": "payment_code",
+                        "order_id": "order_id",
+                        "customer_id": "customer_id",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "paid_date": "paid_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-082 · Laundry & Dry Cleaning Order Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-082 · Laundry & Dry Cleaning Order Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_code",
+                    "type": "short_text",
+                    "label": "Payment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-082-laundry-dry-cleaning-app",
+            "name": "FL-082 · Laundry & Dry Cleaning Order Tracking",
+            "description": "Dry cleaners tag garments at intake, record existing marks, route items through cleaning, pressing or external specialists, assign rail positions once bagged, and check contractor returns back in without duplicating original tags.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-082-laundry-dry-cleaning-forms",
+            "name": "FL-082 · Laundry & Dry Cleaning Order Tracking Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-082 · Laundry & Dry Cleaning Order Tracking's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-082-laundry-dry-cleaning-app",
+                "linkedSoftnAppId": "@packApp:fl-082-laundry-dry-cleaning-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "services",
+                    "displayName": "Services",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "customers",
+                    "displayName": "Customers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rails",
+                    "displayName": "Rails",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "garments",
+                    "displayName": "Garments",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "tags",
+                    "displayName": "Tags",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stages",
+                    "displayName": "Stages",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collections",
+                    "displayName": "Collections",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contractors",
+                    "displayName": "Contractors",
+                    "sortOrder": 8,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contractor-bags",
+                    "displayName": "Contractor Bags",
+                    "sortOrder": 9,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contractor-bag-items",
+                    "displayName": "Contractor Bag Items",
+                    "sortOrder": 10,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 11,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_services",
+                    "kind": "chart",
+                    "name": "Total Services",
+                    "spec": {
+                        "formId": "@pack:services",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_services",
+                    "kind": "chart",
+                    "name": "Services by Category",
+                    "spec": {
+                        "formId": "@pack:services",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_customers",
+                    "kind": "chart",
+                    "name": "Total Customers",
+                    "spec": {
+                        "formId": "@pack:customers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_customers",
+                    "kind": "chart",
+                    "name": "Customers by Status",
+                    "spec": {
+                        "formId": "@pack:customers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rails",
+                    "kind": "chart",
+                    "name": "Total Rails",
+                    "spec": {
+                        "formId": "@pack:rails",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_orders",
+                    "kind": "chart",
+                    "name": "Total Orders",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Services by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Customers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Customers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Rails",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rails",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rails",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rails",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contractor-bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contractor-bags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contractor-bag-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contractor-bag-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rails",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rails",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contractor-bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contractor-bags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contractor-bag-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contractor-bag-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

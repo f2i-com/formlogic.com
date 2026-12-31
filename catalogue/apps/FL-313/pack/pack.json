@@ -1,0 +1,66 @@
+{
+    "id": "fl-313-hotel-early-arrival-late-checkout-requests",
+    "slug": "fl-313-hotel-early-arrival-late-checkout-requests",
+    "catalogueId": "FL-313",
+    "name": "Hotel Early Arrival & Late Checkout",
+    "shortName": "Hotel Early Arrival & Late Checkout",
+    "description": "Compare paid early arrival and late checkout extension requests against room readiness, required turnaround cleaning buffers, and adjacent stays. Calculate exact conflicts, offer shorter feasible windows without altering original checkout times until accepted, and send only approved changes to a staff worksheet.",
+    "icon": "Clock",
+    "category": "Accommodation and travel",
+    "tags": [
+        "fl-313",
+        "hotel",
+        "reception",
+        "housekeeping",
+        "early-arrival",
+        "late-checkout",
+        "room-turnover"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-313-hotel-early-arrival-late-checkout-requests.softn",
+    "softnArchiveSha256": "5cfc2c6290ca03eaf1562979a5ded03541e2db45a524186c2a230bbd3ff67817",
+    "softnPackAppId": "fl-313-hotel-early-arrival-late-checkout-requests-app",
+    "formsPackAppId": "fl-313-hotel-early-arrival-late-checkout-requests-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "rooms": 4,
+            "cleaning_buffers": 3,
+            "stays": 5,
+            "requests": 3,
+            "decisions": 2,
+            "charges": 1
+        }
+    },
+    "tables": [
+        "rooms",
+        "cleaning_buffers",
+        "stays",
+        "requests",
+        "decisions",
+        "charges"
+    ],
+    "writableTables": [
+        "rooms"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

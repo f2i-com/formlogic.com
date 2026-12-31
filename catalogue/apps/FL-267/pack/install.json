@@ -1,0 +1,1900 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-267-empty-return-trip-matching",
+        "name": "Empty Return Trip Matching (SoftN + Forms)",
+        "description": "Show confirmed return legs with free deck space beside unassigned loads. Match by depot, outbound arrival time window, equipment, and pallet capacity with reversible holds and consolidation handoff.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-267",
+            "backhaul",
+            "empty-return",
+            "transport-dispatch",
+            "capacity-matching"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "trips",
+            "title": "Trips",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trips\" in Empty Return Trip Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trips",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-267-empty-return-trip-matching-app",
+                    "table": "trips",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "trip_code": "trip_code",
+                        "vehicle_rego": "vehicle_rego",
+                        "driver_name": "driver_name",
+                        "trailer_type": "trailer_type",
+                        "origin_depot": "origin_depot",
+                        "destination_depot": "destination_depot",
+                        "outbound_depart_at": "outbound_depart_at",
+                        "outbound_arrive_at": "outbound_arrive_at",
+                        "return_depart_at": "return_depart_at",
+                        "return_arrive_at": "return_arrive_at",
+                        "status": "status",
+                        "external_consolidation_ref": "external_consolidation_ref",
+                        "notes": "notes",
+                        "carrier_account_ref": "carrier_account_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Empty Return Trip Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trips",
+                    "description": "Read-only reporting view bound to SQLite table \"trips\" in Empty Return Trip Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_code",
+                    "type": "short_text",
+                    "label": "Trip Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_rego",
+                    "type": "short_text",
+                    "label": "Vehicle Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trailer_type",
+                    "type": "short_text",
+                    "label": "Trailer Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_depot",
+                    "type": "short_text",
+                    "label": "Origin Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_depot",
+                    "type": "short_text",
+                    "label": "Destination Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outbound_depart_at",
+                    "type": "short_text",
+                    "label": "Outbound Depart At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outbound_arrive_at",
+                    "type": "short_text",
+                    "label": "Outbound Arrive At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_depart_at",
+                    "type": "short_text",
+                    "label": "Return Depart At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_arrive_at",
+                    "type": "short_text",
+                    "label": "Return Arrive At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_consolidation_ref",
+                    "type": "short_text",
+                    "label": "External Consolidation Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_account_ref",
+                    "type": "short_text",
+                    "label": "Carrier Account Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trips",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trips",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Trips by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trips",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trips",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trips",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "legs",
+            "title": "Legs",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"legs\" in Empty Return Trip Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Legs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-267-empty-return-trip-matching-app",
+                    "table": "legs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "trip_id": "trip_id",
+                        "leg_code": "leg_code",
+                        "leg_direction": "leg_direction",
+                        "origin_depot": "origin_depot",
+                        "destination_depot": "destination_depot",
+                        "outbound_arrival_at": "outbound_arrival_at",
+                        "window_start_at": "window_start_at",
+                        "window_end_at": "window_end_at",
+                        "arrival_due_at": "arrival_due_at",
+                        "equipment_type": "equipment_type",
+                        "status": "status",
+                        "confirmed_by": "confirmed_by",
+                        "confirmed_at": "confirmed_at",
+                        "handed_off_by": "handed_off_by",
+                        "handed_off_at": "handed_off_at",
+                        "handoff_ref": "handoff_ref",
+                        "notes": "notes",
+                        "gate_cutoff_note": "gate_cutoff_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Empty Return Trip Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Legs",
+                    "description": "Read-only reporting view bound to SQLite table \"legs\" in Empty Return Trip Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_id",
+                    "type": "linked_record",
+                    "label": "Trip",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trips",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "leg_code",
+                    "type": "short_text",
+                    "label": "Leg Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "leg_direction",
+                    "type": "short_text",
+                    "label": "Leg Direction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_depot",
+                    "type": "short_text",
+                    "label": "Origin Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_depot",
+                    "type": "short_text",
+                    "label": "Destination Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outbound_arrival_at",
+                    "type": "short_text",
+                    "label": "Outbound Arrival At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_start_at",
+                    "type": "short_text",
+                    "label": "Window Start At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_end_at",
+                    "type": "short_text",
+                    "label": "Window End At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_due_at",
+                    "type": "short_text",
+                    "label": "Arrival Due At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_type",
+                    "type": "short_text",
+                    "label": "Equipment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by",
+                    "type": "short_text",
+                    "label": "Confirmed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handed_off_by",
+                    "type": "short_text",
+                    "label": "Handed Off By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handed_off_at",
+                    "type": "short_text",
+                    "label": "Handed Off At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_ref",
+                    "type": "short_text",
+                    "label": "Handoff Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_cutoff_note",
+                    "type": "short_text",
+                    "label": "Gate Cutoff Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Legs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:legs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Legs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:legs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Legs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:legs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "capacities",
+            "title": "Capacities",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"capacities\" in Empty Return Trip Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Capacities",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-267-empty-return-trip-matching-app",
+                    "table": "capacities",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "leg_id": "leg_id",
+                        "total_spaces": "total_spaces",
+                        "held_spaces": "held_spaces",
+                        "assigned_spaces": "assigned_spaces",
+                        "free_spaces": "free_spaces",
+                        "max_weight_kg": "max_weight_kg",
+                        "held_weight_kg": "held_weight_kg",
+                        "assigned_weight_kg": "assigned_weight_kg",
+                        "free_weight_kg": "free_weight_kg",
+                        "deck_length_mm": "deck_length_mm",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Empty Return Trip Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Capacities",
+                    "description": "Read-only reporting view bound to SQLite table \"capacities\" in Empty Return Trip Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "leg_id",
+                    "type": "linked_record",
+                    "label": "Leg",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:legs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "total_spaces",
+                    "type": "number",
+                    "label": "Total Spaces",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "held_spaces",
+                    "type": "number",
+                    "label": "Held Spaces",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_spaces",
+                    "type": "number",
+                    "label": "Assigned Spaces",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "free_spaces",
+                    "type": "number",
+                    "label": "Free Spaces",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_weight_kg",
+                    "type": "number",
+                    "label": "Max Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "held_weight_kg",
+                    "type": "number",
+                    "label": "Held Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_weight_kg",
+                    "type": "number",
+                    "label": "Assigned Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "free_weight_kg",
+                    "type": "number",
+                    "label": "Free Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deck_length_mm",
+                    "type": "number",
+                    "label": "Deck Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Capacities",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:capacities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Capacities",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:capacities",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "total_spaces"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loads",
+            "title": "Loads",
+            "icon": "Truck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"loads\" in Empty Return Trip Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loads",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-267-empty-return-trip-matching-app",
+                    "table": "loads",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "load_code": "load_code",
+                        "customer_name": "customer_name",
+                        "external_order_ref": "external_order_ref",
+                        "pickup_depot": "pickup_depot",
+                        "dropoff_depot": "dropoff_depot",
+                        "pallet_spaces": "pallet_spaces",
+                        "weight_kg": "weight_kg",
+                        "earliest_pickup_at": "earliest_pickup_at",
+                        "latest_pickup_at": "latest_pickup_at",
+                        "delivery_due_at": "delivery_due_at",
+                        "equipment_req": "equipment_req",
+                        "freight_rate_cents": "freight_rate_cents",
+                        "priority": "priority",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loads",
+                    "description": "Synced live to SQLite table \"loads\" in Empty Return Trip Matching. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "load_code",
+                    "type": "short_text",
+                    "label": "Load Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_order_ref",
+                    "type": "short_text",
+                    "label": "External Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_depot",
+                    "type": "short_text",
+                    "label": "Pickup Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dropoff_depot",
+                    "type": "short_text",
+                    "label": "Dropoff Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pallet_spaces",
+                    "type": "number",
+                    "label": "Pallet Spaces",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_kg",
+                    "type": "number",
+                    "label": "Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "earliest_pickup_at",
+                    "type": "short_text",
+                    "label": "Earliest Pickup At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_pickup_at",
+                    "type": "short_text",
+                    "label": "Latest Pickup At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_due_at",
+                    "type": "short_text",
+                    "label": "Delivery Due At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_req",
+                    "type": "short_text",
+                    "label": "Equipment Req",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "freight_rate_cents",
+                    "type": "number",
+                    "label": "Freight Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loads",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loads by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loads",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loads",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loads",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "priority"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "holds",
+            "title": "Holds",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in Empty Return Trip Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-267-empty-return-trip-matching-app",
+                    "table": "holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "trip_id": "trip_id",
+                        "leg_id": "leg_id",
+                        "load_id": "load_id",
+                        "hold_ref": "hold_ref",
+                        "reserved_spaces": "reserved_spaces",
+                        "reserved_weight_kg": "reserved_weight_kg",
+                        "status": "status",
+                        "placed_by": "placed_by",
+                        "placed_at": "placed_at",
+                        "expires_at": "expires_at",
+                        "released_by": "released_by",
+                        "released_at": "released_at",
+                        "release_reason": "release_reason",
+                        "notes": "notes",
+                        "escalation_flag": "escalation_flag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Empty Return Trip Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"holds\" in Empty Return Trip Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_id",
+                    "type": "linked_record",
+                    "label": "Trip",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trips",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "leg_id",
+                    "type": "linked_record",
+                    "label": "Leg",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:legs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "load_id",
+                    "type": "linked_record",
+                    "label": "Load",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loads",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "hold_ref",
+                    "type": "short_text",
+                    "label": "Hold Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_spaces",
+                    "type": "number",
+                    "label": "Reserved Spaces",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_weight_kg",
+                    "type": "number",
+                    "label": "Reserved Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placed_by",
+                    "type": "short_text",
+                    "label": "Placed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placed_at",
+                    "type": "short_text",
+                    "label": "Placed At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_at",
+                    "type": "short_text",
+                    "label": "Expires At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_reason",
+                    "type": "long_text",
+                    "label": "Release Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_flag",
+                    "type": "number",
+                    "label": "Escalation Flag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Holds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:holds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assignments",
+            "title": "Assignments",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in Empty Return Trip Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assignments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-267-empty-return-trip-matching-app",
+                    "table": "assignments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "trip_id": "trip_id",
+                        "leg_id": "leg_id",
+                        "load_id": "load_id",
+                        "hold_id": "hold_id",
+                        "assignment_ref": "assignment_ref",
+                        "assigned_spaces": "assigned_spaces",
+                        "assigned_weight_kg": "assigned_weight_kg",
+                        "freight_rate_cents": "freight_rate_cents",
+                        "status": "status",
+                        "assigned_by": "assigned_by",
+                        "assigned_at": "assigned_at",
+                        "cancelled_by": "cancelled_by",
+                        "cancelled_at": "cancelled_at",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "consolidation_manifest_ref": "consolidation_manifest_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Empty Return Trip Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assignments",
+                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in Empty Return Trip Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_id",
+                    "type": "linked_record",
+                    "label": "Trip",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trips",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "leg_id",
+                    "type": "linked_record",
+                    "label": "Leg",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:legs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "load_id",
+                    "type": "linked_record",
+                    "label": "Load",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loads",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assignment_ref",
+                    "type": "short_text",
+                    "label": "Assignment Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_spaces",
+                    "type": "number",
+                    "label": "Assigned Spaces",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_weight_kg",
+                    "type": "number",
+                    "label": "Assigned Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "freight_rate_cents",
+                    "type": "number",
+                    "label": "Freight Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_by",
+                    "type": "short_text",
+                    "label": "Assigned By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_at",
+                    "type": "short_text",
+                    "label": "Assigned At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by",
+                    "type": "short_text",
+                    "label": "Cancelled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consolidation_manifest_ref",
+                    "type": "short_text",
+                    "label": "Consolidation Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Assignments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assignments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-267-empty-return-trip-matching-app",
+            "name": "Empty Return Trip Matching",
+            "description": "Show confirmed return legs with free deck space beside unassigned loads. Match by depot, outbound arrival time window, equipment, and pallet capacity with reversible holds and consolidation handoff.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-267-empty-return-trip-matching-forms",
+            "name": "Empty Return Trip Matching Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Empty Return Trip Matching's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-267-empty-return-trip-matching-app",
+                "linkedSoftnAppId": "@packApp:fl-267-empty-return-trip-matching-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "trips",
+                    "displayName": "Trips",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "legs",
+                    "displayName": "Legs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "capacities",
+                    "displayName": "Capacities",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loads",
+                    "displayName": "Loads",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "holds",
+                    "displayName": "Holds",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assignments",
+                    "displayName": "Assignments",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_trips",
+                    "kind": "chart",
+                    "name": "Total Trips",
+                    "spec": {
+                        "formId": "@pack:trips",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_trips",
+                    "kind": "chart",
+                    "name": "Trips by Status",
+                    "spec": {
+                        "formId": "@pack:trips",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_legs",
+                    "kind": "chart",
+                    "name": "Total Legs",
+                    "spec": {
+                        "formId": "@pack:legs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_legs",
+                    "kind": "chart",
+                    "name": "Legs by Status",
+                    "spec": {
+                        "formId": "@pack:legs",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_capacities",
+                    "kind": "chart",
+                    "name": "Total Capacities",
+                    "spec": {
+                        "formId": "@pack:capacities",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_loads",
+                    "kind": "chart",
+                    "name": "Total Loads",
+                    "spec": {
+                        "formId": "@pack:loads",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Trips",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trips",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Trips by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:trips",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Legs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:legs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Legs by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:legs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Capacities",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:capacities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Loads",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:loads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "capacities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "capacities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loads",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "loads",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "capacities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "capacities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

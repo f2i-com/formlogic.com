@@ -1,0 +1,1865 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-057-commercial-lease-milestones",
+        "name": "FL-057 · Commercial Lease Milestone Register (SoftN + Reports)",
+        "description": "Commercial property lease diary, rent review and option notice critical-date timeline, isolated draft renewal workspace, responsibility preparation tasks, document references, and printable quarterly obligations. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-057",
+            "FL-057",
+            "rent review",
+            "lease diary",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "premises",
+            "title": "Premises",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"premises\" in FL-057 · Commercial Lease Milestone Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Premises",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-057-commercial-lease-milestones-app",
+                    "table": "premises",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "premises_code": "premises_code",
+                        "property_name": "property_name",
+                        "suite_label": "suite_label",
+                        "street_address": "street_address",
+                        "suburb_state": "suburb_state",
+                        "area_sqm": "area_sqm",
+                        "property_type": "property_type",
+                        "status": "status",
+                        "owner_user_id": "owner_user_id",
+                        "internal_valuation_cents": "internal_valuation_cents",
+                        "landlord_notes": "landlord_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-057 · Commercial Lease Milestone Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Premises",
+                    "description": "Read-only reporting view bound to SQLite table \"premises\" in FL-057 · Commercial Lease Milestone Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "premises_code",
+                    "type": "short_text",
+                    "label": "Premises Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "property_name",
+                    "type": "short_text",
+                    "label": "Property Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suite_label",
+                    "type": "short_text",
+                    "label": "Suite Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_state",
+                    "type": "short_text",
+                    "label": "Suburb State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_sqm",
+                    "type": "number",
+                    "label": "Area Sqm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "property_type",
+                    "type": "short_text",
+                    "label": "Property Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_valuation_cents",
+                    "type": "number",
+                    "label": "Internal Valuation (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "landlord_notes",
+                    "type": "long_text",
+                    "label": "Landlord Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Premises",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:premises",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Premises by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:premises",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Premises",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:premises",
+                                "titleField": "premises_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "responsibilities",
+            "title": "Responsibilities",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"responsibilities\" in FL-057 · Commercial Lease Milestone Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Responsibilities",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-057-commercial-lease-milestones-app",
+                    "table": "responsibilities",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "owner_code": "owner_code",
+                        "full_name": "full_name",
+                        "role_title": "role_title",
+                        "email": "email",
+                        "phone": "phone",
+                        "default_focus": "default_focus",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-057 · Commercial Lease Milestone Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Responsibilities",
+                    "description": "Read-only reporting view bound to SQLite table \"responsibilities\" in FL-057 · Commercial Lease Milestone Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_code",
+                    "type": "short_text",
+                    "label": "Owner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "role_title",
+                    "type": "short_text",
+                    "label": "Role Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_focus",
+                    "type": "short_text",
+                    "label": "Default Focus",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Responsibilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:responsibilities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Responsibilities by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:responsibilities",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Responsibilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:responsibilities",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "leases",
+            "title": "Leases",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"leases\" in FL-057 · Commercial Lease Milestone Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Leases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-057-commercial-lease-milestones-app",
+                    "table": "leases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lease_code": "lease_code",
+                        "premises_id": "premises_id",
+                        "parent_lease_id": "parent_lease_id",
+                        "owner_user_id": "owner_user_id",
+                        "external_ref_id": "external_ref_id",
+                        "tenant_name": "tenant_name",
+                        "tenant_abn": "tenant_abn",
+                        "tenant_contact_name": "tenant_contact_name",
+                        "tenant_contact_email": "tenant_contact_email",
+                        "tenant_contact_phone": "tenant_contact_phone",
+                        "status": "status",
+                        "start_date": "start_date",
+                        "expiry_date": "expiry_date",
+                        "option_notice_date": "option_notice_date",
+                        "rent_review_date": "rent_review_date",
+                        "review_type": "review_type",
+                        "review_rate_bps": "review_rate_bps",
+                        "option_terms": "option_terms",
+                        "base_rent_cents": "base_rent_cents",
+                        "outgoings_cents": "outgoings_cents",
+                        "gst_percent_snapshot": "gst_percent_snapshot",
+                        "bank_guarantee_cents": "bank_guarantee_cents",
+                        "bank_guarantee_ref": "bank_guarantee_ref",
+                        "incentive_notes": "incentive_notes",
+                        "internal_landlord_notes": "internal_landlord_notes",
+                        "document_summary": "document_summary",
+                        "executed_date": "executed_date",
+                        "authorised_by": "authorised_by",
+                        "deed_reference": "deed_reference",
+                        "termination_date": "termination_date",
+                        "termination_reason": "termination_reason",
+                        "outgoings_margin_bps": "outgoings_margin_bps"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-057 · Commercial Lease Milestone Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Leases",
+                    "description": "Read-only reporting view bound to SQLite table \"leases\" in FL-057 · Commercial Lease Milestone Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lease_code",
+                    "type": "short_text",
+                    "label": "Lease Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "premises_id",
+                    "type": "linked_record",
+                    "label": "Premises",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:premises",
+                        "displayFieldIds": [
+                            "premises_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "parent_lease_id",
+                    "type": "short_text",
+                    "label": "Parent Lease",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_name",
+                    "type": "short_text",
+                    "label": "Tenant Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_abn",
+                    "type": "short_text",
+                    "label": "Tenant ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_contact_name",
+                    "type": "short_text",
+                    "label": "Tenant Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_contact_email",
+                    "type": "email",
+                    "label": "Tenant Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_contact_phone",
+                    "type": "phone",
+                    "label": "Tenant Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "option_notice_date",
+                    "type": "date",
+                    "label": "Option Notice Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rent_review_date",
+                    "type": "date",
+                    "label": "Rent Review Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_type",
+                    "type": "short_text",
+                    "label": "Review Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_rate_bps",
+                    "type": "number",
+                    "label": "Review Rate Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "option_terms",
+                    "type": "short_text",
+                    "label": "Option Terms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_rent_cents",
+                    "type": "number",
+                    "label": "Base Rent (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoings_cents",
+                    "type": "number",
+                    "label": "Outgoings (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_percent_snapshot",
+                    "type": "number",
+                    "label": "GST Percent Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bank_guarantee_cents",
+                    "type": "number",
+                    "label": "Bank Guarantee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bank_guarantee_ref",
+                    "type": "short_text",
+                    "label": "Bank Guarantee Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incentive_notes",
+                    "type": "long_text",
+                    "label": "Incentive Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_landlord_notes",
+                    "type": "long_text",
+                    "label": "Internal Landlord Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_summary",
+                    "type": "long_text",
+                    "label": "Document Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "executed_date",
+                    "type": "date",
+                    "label": "Executed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_by",
+                    "type": "short_text",
+                    "label": "Authorised By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deed_reference",
+                    "type": "short_text",
+                    "label": "Deed Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "termination_date",
+                    "type": "date",
+                    "label": "Termination Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "termination_reason",
+                    "type": "long_text",
+                    "label": "Termination Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoings_margin_bps",
+                    "type": "number",
+                    "label": "Outgoings Margin Bps",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Leases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:leases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Leases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:leases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Leases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:leases",
+                                "titleField": "lease_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "milestones",
+            "title": "Milestones",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"milestones\" in FL-057 · Commercial Lease Milestone Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Milestones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-057-commercial-lease-milestones-app",
+                    "table": "milestones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lease_id": "lease_id",
+                        "premises_id": "premises_id",
+                        "owner_user_id": "owner_user_id",
+                        "milestone_type": "milestone_type",
+                        "title": "title",
+                        "due_date": "due_date",
+                        "reminder_days_before": "reminder_days_before",
+                        "responsibility_id": "responsibility_id",
+                        "confirmation_status": "confirmation_status",
+                        "confirmed_by": "confirmed_by",
+                        "confirmed_at": "confirmed_at",
+                        "professional_advisor": "professional_advisor",
+                        "status": "status",
+                        "clause_reference": "clause_reference",
+                        "public_notes": "public_notes",
+                        "internal_notes": "internal_notes",
+                        "completed_at": "completed_at",
+                        "completed_by": "completed_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-057 · Commercial Lease Milestone Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Milestones",
+                    "description": "Read-only reporting view bound to SQLite table \"milestones\" in FL-057 · Commercial Lease Milestone Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lease_id",
+                    "type": "linked_record",
+                    "label": "Lease",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:leases",
+                        "displayFieldIds": [
+                            "lease_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "premises_id",
+                    "type": "linked_record",
+                    "label": "Premises",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:premises",
+                        "displayFieldIds": [
+                            "premises_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "milestone_type",
+                    "type": "short_text",
+                    "label": "Milestone Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reminder_days_before",
+                    "type": "number",
+                    "label": "Reminder Days Before",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responsibility_id",
+                    "type": "linked_record",
+                    "label": "Responsibility",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:responsibilities",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "confirmation_status",
+                    "type": "short_text",
+                    "label": "Confirmation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by",
+                    "type": "short_text",
+                    "label": "Confirmed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "professional_advisor",
+                    "type": "short_text",
+                    "label": "Professional Advisor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clause_reference",
+                    "type": "short_text",
+                    "label": "Clause Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Milestones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Milestones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Milestones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:milestones",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "tasks",
+            "title": "Tasks",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"tasks\" in FL-057 · Commercial Lease Milestone Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tasks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-057-commercial-lease-milestones-app",
+                    "table": "tasks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "milestone_id": "milestone_id",
+                        "lease_id": "lease_id",
+                        "owner_user_id": "owner_user_id",
+                        "title": "title",
+                        "responsibility_id": "responsibility_id",
+                        "due_date": "due_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "completed_at": "completed_at",
+                        "completed_by": "completed_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-057 · Commercial Lease Milestone Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tasks",
+                    "description": "Read-only reporting view bound to SQLite table \"tasks\" in FL-057 · Commercial Lease Milestone Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "milestone_id",
+                    "type": "linked_record",
+                    "label": "Milestone",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:milestones",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lease_id",
+                    "type": "linked_record",
+                    "label": "Lease",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:leases",
+                        "displayFieldIds": [
+                            "lease_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responsibility_id",
+                    "type": "linked_record",
+                    "label": "Responsibility",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:responsibilities",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tasks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tasks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Tasks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tasks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tasks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tasks",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "files",
+            "title": "Files",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"files\" in FL-057 · Commercial Lease Milestone Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Files",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-057-commercial-lease-milestones-app",
+                    "table": "files",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lease_id": "lease_id",
+                        "milestone_id": "milestone_id",
+                        "owner_user_id": "owner_user_id",
+                        "doc_type": "doc_type",
+                        "title": "title",
+                        "doc_ref_number": "doc_ref_number",
+                        "clause_ref": "clause_ref",
+                        "file_url": "file_url",
+                        "is_internal_only": "is_internal_only",
+                        "uploaded_by": "uploaded_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-057 · Commercial Lease Milestone Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Files",
+                    "description": "Read-only reporting view bound to SQLite table \"files\" in FL-057 · Commercial Lease Milestone Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lease_id",
+                    "type": "linked_record",
+                    "label": "Lease",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:leases",
+                        "displayFieldIds": [
+                            "lease_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "milestone_id",
+                    "type": "linked_record",
+                    "label": "Milestone",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:milestones",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "doc_type",
+                    "type": "short_text",
+                    "label": "Doc Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "doc_ref_number",
+                    "type": "short_text",
+                    "label": "Doc Ref Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clause_ref",
+                    "type": "short_text",
+                    "label": "Clause Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_url",
+                    "type": "url",
+                    "label": "File URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal_only",
+                    "type": "number",
+                    "label": "Is Internal Only",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uploaded_by",
+                    "type": "short_text",
+                    "label": "Uploaded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Files",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:files",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Files",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:files",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-057-commercial-lease-milestones-app",
+            "name": "FL-057 · Commercial Lease Milestone Register",
+            "description": "Commercial property lease diary, rent review and option notice critical-date timeline, isolated draft renewal workspace, responsibility preparation tasks, document references, and printable quarterly obligations.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-057-commercial-lease-milestones-forms",
+            "name": "FL-057 · Commercial Lease Milestone Register Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-057 · Commercial Lease Milestone Register's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-057-commercial-lease-milestones-app",
+                "linkedSoftnAppId": "@packApp:fl-057-commercial-lease-milestones-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "premises",
+                    "displayName": "Premises",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "responsibilities",
+                    "displayName": "Responsibilities",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "leases",
+                    "displayName": "Leases",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "milestones",
+                    "displayName": "Milestones",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "tasks",
+                    "displayName": "Tasks",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "files",
+                    "displayName": "Files",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_premises",
+                    "kind": "chart",
+                    "name": "Total Premises",
+                    "spec": {
+                        "formId": "@pack:premises",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_premises",
+                    "kind": "chart",
+                    "name": "Premises by Status",
+                    "spec": {
+                        "formId": "@pack:premises",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_responsibilities",
+                    "kind": "chart",
+                    "name": "Total Responsibilities",
+                    "spec": {
+                        "formId": "@pack:responsibilities",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_responsibilities",
+                    "kind": "chart",
+                    "name": "Responsibilities by Status",
+                    "spec": {
+                        "formId": "@pack:responsibilities",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_leases",
+                    "kind": "chart",
+                    "name": "Total Leases",
+                    "spec": {
+                        "formId": "@pack:leases",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_milestones",
+                    "kind": "chart",
+                    "name": "Total Milestones",
+                    "spec": {
+                        "formId": "@pack:milestones",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Premises",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:premises",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Premises by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:premises",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Responsibilities",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:responsibilities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Responsibilities by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:responsibilities",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Leases",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:leases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Milestones",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "premises",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "premises",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "responsibilities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "responsibilities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "leases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "leases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tasks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tasks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "files",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "files",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "premises",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "premises",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "responsibilities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "responsibilities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "leases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "leases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tasks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tasks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "files",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "files",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

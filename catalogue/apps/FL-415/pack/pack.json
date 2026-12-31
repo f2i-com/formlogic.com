@@ -1,0 +1,66 @@
+{
+    "id": "fl-415-temporary-site-facilities-cost-allocation",
+    "slug": "fl-415-temporary-site-facilities-cost-allocation",
+    "catalogueId": "FL-415",
+    "name": "Temporary Site Facilities Cost Allocation",
+    "shortName": "Temporary Site Facilities Cost Allocation",
+    "description": "Allocate entered supplier costs for sheds, cleaning, and shared construction site amenities across trade contractors using agreed occupation periods and headcounts, highlighting missing periods and holding disputed days out of approved allocations until reviewed. Excludes equipment hire availability and payment collection.",
+    "icon": "Building2",
+    "category": "Construction planning and civil works",
+    "tags": [
+        "fl-415",
+        "site-facilities",
+        "cost-allocation",
+        "construction",
+        "subcontractors",
+        "amenities",
+        "disputed-headcounts"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-415-temporary-site-facilities-cost-allocation.softn",
+    "softnArchiveSha256": "ef9009b87fcfb3238fbeccc6d1ec471f1d7f551cd36ac7804899e36d1135521c",
+    "softnPackAppId": "fl-415-temporary-site-facilities-cost-allocation-app",
+    "formsPackAppId": "fl-415-temporary-site-facilities-cost-allocation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "facilities": 3,
+            "contractors": 3,
+            "billing_periods": 2,
+            "facility_usages": 5,
+            "allocation_charges": 4,
+            "allocation_exceptions": 2
+        }
+    },
+    "tables": [
+        "facilities",
+        "contractors",
+        "billing_periods",
+        "facility_usages",
+        "allocation_charges",
+        "allocation_exceptions"
+    ],
+    "writableTables": [
+        "facilities"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

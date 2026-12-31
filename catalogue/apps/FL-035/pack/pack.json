@@ -1,0 +1,38 @@
+{
+  "id": "fl-035-freight-consolidation",
+  "slug": "fl-035-freight-consolidation",
+  "catalogueId": "FL-035",
+  "name": "Freight Consolidation & Pallet Allocation",
+  "shortName": "Freight Consolidation & Pallet Allocation",
+  "description": "Interstate linehaul freight consolidation and trailer deck pallet allocation with visual bay maps, split-load tracking, gross payload and cold-chain/DG checks, immutable departure manifests, destination receiving, and manual freight payment tracking.",
+  "icon": "Truck",
+  "category": "Removals, freight & delivery",
+  "tags": [
+    "linehaul",
+    "load planning"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-035-freight-consolidation.softn",
+  "softnArchiveSha256": "674f466e3aa7b0b02395f37fdb3300809b41e0d028905952c73e75f3187dadb2",
+  "softnPackAppId": "fl-035-freight-consolidation-app",
+  "formsPackAppId": "fl-035-freight-consolidation-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "routes",
+    "departures",
+    "consignments",
+    "pallets",
+    "allocations",
+    "manifests",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

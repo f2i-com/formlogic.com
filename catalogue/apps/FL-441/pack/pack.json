@@ -1,0 +1,66 @@
+{
+    "id": "fl-441-aokie-reception-scenario-testing",
+    "slug": "fl-441-aokie-reception-scenario-testing",
+    "catalogueId": "FL-441",
+    "name": "Aokie Scenario Testing",
+    "shortName": "Aokie Scenario Testing",
+    "description": "Write fictional caller prompts, required questions, and prohibited commitments, compare saved transcript responses across two receptionist configurations side by side, flag missing details and prohibited promises as separate findings, and seal human-reviewed rollout sign-offs without real calls or automated production changes.",
+    "icon": "PhoneCall",
+    "category": "Voice, language and broadcast",
+    "tags": [
+        "fl-441",
+        "aokie",
+        "reception",
+        "scenario-testing",
+        "voice-qa",
+        "transcript-review",
+        "rollout-signoff"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-441-aokie-reception-scenario-testing.softn",
+    "softnArchiveSha256": "75b0b98974f8c994dff8867ffc7127630318d10b67d033acac0118a4134dfe47",
+    "softnPackAppId": "fl-441-aokie-reception-scenario-testing-app",
+    "formsPackAppId": "fl-441-aokie-reception-scenario-testing-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "configurations": 2,
+            "scenarios": 3,
+            "expected_fields": 8,
+            "responses": 6,
+            "findings": 3,
+            "signoffs": 2
+        }
+    },
+    "tables": [
+        "configurations",
+        "scenarios",
+        "expected_fields",
+        "responses",
+        "findings",
+        "signoffs"
+    ],
+    "writableTables": [
+        "configurations"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

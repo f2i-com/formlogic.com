@@ -1,0 +1,2032 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-447-mine-payload-scale-comparison",
+        "name": "Mine Payload Scale Comparison (SoftN + Forms)",
+        "description": "Pair truck payload readings with independent origin scale records for the same loads, group signed differences by truck and shift, isolate unmatched or ambiguous readings separately, and seal evidence-only comparison reviews without calibration or certification claims.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-447"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "trucks",
+            "title": "Trucks",
+            "icon": "Scale",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"trucks\" in Mine Payload Scale Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trucks",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-447-mine-payload-scale-comparison-app",
+                    "table": "trucks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "truck_code": "truck_code",
+                        "truck_name": "truck_name",
+                        "fleet_class": "fleet_class",
+                        "rated_payload_kg": "rated_payload_kg",
+                        "tare_weight_kg": "tare_weight_kg",
+                        "onboard_meter_model": "onboard_meter_model",
+                        "pit_area": "pit_area",
+                        "operator_email": "operator_email",
+                        "commissioned_date": "commissioned_date",
+                        "last_check_date": "last_check_date",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "public_notes": "public_notes",
+                        "haul_fleet_ref": "haul_fleet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trucks",
+                    "description": "Synced live to SQLite table \"trucks\" in Mine Payload Scale Comparison. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_code",
+                    "type": "short_text",
+                    "label": "Truck Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_name",
+                    "type": "short_text",
+                    "label": "Truck Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_class",
+                    "type": "short_text",
+                    "label": "Fleet Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rated_payload_kg",
+                    "type": "number",
+                    "label": "Rated Payload Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_weight_kg",
+                    "type": "number",
+                    "label": "Tare Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "onboard_meter_model",
+                    "type": "short_text",
+                    "label": "Onboard Meter Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pit_area",
+                    "type": "short_text",
+                    "label": "Pit Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_email",
+                    "type": "email",
+                    "label": "Operator Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commissioned_date",
+                    "type": "date",
+                    "label": "Commissioned Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_check_date",
+                    "type": "date",
+                    "label": "Last Check Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "haul_fleet_ref",
+                    "type": "short_text",
+                    "label": "Haul Fleet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trucks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trucks",
+                                "titleField": "truck_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "load-references",
+            "title": "Load References",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"load_references\" in Mine Payload Scale Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Load References",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-447-mine-payload-scale-comparison-app",
+                    "table": "load_references",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "load_ref_code": "load_ref_code",
+                        "truck_id": "truck_id",
+                        "shift_date": "shift_date",
+                        "shift_name": "shift_name",
+                        "material_type": "material_type",
+                        "origin_pit_bench": "origin_pit_bench",
+                        "weighbridge_bay": "weighbridge_bay",
+                        "target_payload_kg": "target_payload_kg",
+                        "match_status": "match_status",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "dispatch_docket_ref": "dispatch_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Payload Scale Comparison application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Load References",
+                    "description": "Read-only reporting view bound to SQLite table \"load_references\" in Mine Payload Scale Comparison. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "load_ref_code",
+                    "type": "short_text",
+                    "label": "Load Ref Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trucks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_name",
+                    "type": "short_text",
+                    "label": "Shift Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_type",
+                    "type": "short_text",
+                    "label": "Material Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_pit_bench",
+                    "type": "short_text",
+                    "label": "Origin Pit Bench",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighbridge_bay",
+                    "type": "short_text",
+                    "label": "Weighbridge Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_payload_kg",
+                    "type": "number",
+                    "label": "Target Payload Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "match_status",
+                    "type": "short_text",
+                    "label": "Match Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_docket_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Load References",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:load-references",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Load References by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:load-references",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Load References",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:load-references",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "onboard-readings",
+            "title": "Onboard Readings",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"onboard_readings\" in Mine Payload Scale Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Onboard Readings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-447-mine-payload-scale-comparison-app",
+                    "table": "onboard_readings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reading_code": "reading_code",
+                        "truck_id": "truck_id",
+                        "load_ref_id": "load_ref_id",
+                        "shift_date": "shift_date",
+                        "shift_name": "shift_name",
+                        "reading_time": "reading_time",
+                        "payload_kg": "payload_kg",
+                        "bucket_pass_count": "bucket_pass_count",
+                        "meter_source": "meter_source",
+                        "pairing_state": "pairing_state",
+                        "pairing_note": "pairing_note",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "sensor_batch_ref": "sensor_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Payload Scale Comparison application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Onboard Readings",
+                    "description": "Read-only reporting view bound to SQLite table \"onboard_readings\" in Mine Payload Scale Comparison. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_code",
+                    "type": "short_text",
+                    "label": "Reading Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trucks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "load_ref_id",
+                    "type": "number",
+                    "label": "Load Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_name",
+                    "type": "short_text",
+                    "label": "Shift Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_time",
+                    "type": "time",
+                    "label": "Reading Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payload_kg",
+                    "type": "number",
+                    "label": "Payload Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bucket_pass_count",
+                    "type": "number",
+                    "label": "Bucket Pass Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_source",
+                    "type": "short_text",
+                    "label": "Meter Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pairing_state",
+                    "type": "short_text",
+                    "label": "Pairing State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pairing_note",
+                    "type": "short_text",
+                    "label": "Pairing Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sensor_batch_ref",
+                    "type": "short_text",
+                    "label": "Sensor Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Onboard Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:onboard-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Onboard Readings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:onboard-readings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Onboard Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:onboard-readings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reference-readings",
+            "title": "Reference Readings",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reference_readings\" in Mine Payload Scale Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reference Readings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-447-mine-payload-scale-comparison-app",
+                    "table": "reference_readings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "ref_reading_code": "ref_reading_code",
+                        "truck_id": "truck_id",
+                        "load_ref_id": "load_ref_id",
+                        "shift_date": "shift_date",
+                        "shift_name": "shift_name",
+                        "reading_time": "reading_time",
+                        "gross_weight_kg": "gross_weight_kg",
+                        "tare_weight_kg": "tare_weight_kg",
+                        "net_payload_kg": "net_payload_kg",
+                        "scale_station": "scale_station",
+                        "scale_ticket_ref": "scale_ticket_ref",
+                        "pairing_state": "pairing_state",
+                        "pairing_note": "pairing_note",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "weighbridge_log_ref": "weighbridge_log_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Payload Scale Comparison application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reference Readings",
+                    "description": "Read-only reporting view bound to SQLite table \"reference_readings\" in Mine Payload Scale Comparison. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ref_reading_code",
+                    "type": "short_text",
+                    "label": "Ref Reading Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trucks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "load_ref_id",
+                    "type": "number",
+                    "label": "Load Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_name",
+                    "type": "short_text",
+                    "label": "Shift Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_time",
+                    "type": "time",
+                    "label": "Reading Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_weight_kg",
+                    "type": "number",
+                    "label": "Gross Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_weight_kg",
+                    "type": "number",
+                    "label": "Tare Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_payload_kg",
+                    "type": "number",
+                    "label": "Net Payload Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_station",
+                    "type": "short_text",
+                    "label": "Scale Station",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_ticket_ref",
+                    "type": "short_text",
+                    "label": "Scale Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pairing_state",
+                    "type": "short_text",
+                    "label": "Pairing State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pairing_note",
+                    "type": "short_text",
+                    "label": "Pairing Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighbridge_log_ref",
+                    "type": "short_text",
+                    "label": "Weighbridge Log Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reference Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reference-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reference Readings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reference-readings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reference Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reference-readings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scale-differences",
+            "title": "Scale Differences",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scale_differences\" in Mine Payload Scale Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scale Differences",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-447-mine-payload-scale-comparison-app",
+                    "table": "scale_differences",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "diff_code": "diff_code",
+                        "truck_id": "truck_id",
+                        "load_ref_id": "load_ref_id",
+                        "onboard_reading_id": "onboard_reading_id",
+                        "reference_reading_id": "reference_reading_id",
+                        "shift_date": "shift_date",
+                        "shift_name": "shift_name",
+                        "onboard_payload_kg": "onboard_payload_kg",
+                        "reference_payload_kg": "reference_payload_kg",
+                        "signed_diff_kg": "signed_diff_kg",
+                        "abs_diff_kg": "abs_diff_kg",
+                        "variance_bps": "variance_bps",
+                        "drift_band": "drift_band",
+                        "comparison_status": "comparison_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "public_notes": "public_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "reconcile_batch_ref": "reconcile_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Mine Payload Scale Comparison application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scale Differences",
+                    "description": "Read-only reporting view bound to SQLite table \"scale_differences\" in Mine Payload Scale Comparison. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "diff_code",
+                    "type": "short_text",
+                    "label": "Diff Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trucks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "load_ref_id",
+                    "type": "number",
+                    "label": "Load Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "onboard_reading_id",
+                    "type": "linked_record",
+                    "label": "Onboard Reading",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:onboard-readings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reference_reading_id",
+                    "type": "linked_record",
+                    "label": "Reference Reading",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reference-readings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_name",
+                    "type": "short_text",
+                    "label": "Shift Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "onboard_payload_kg",
+                    "type": "number",
+                    "label": "Onboard Payload Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_payload_kg",
+                    "type": "number",
+                    "label": "Reference Payload Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_diff_kg",
+                    "type": "number",
+                    "label": "Signed Diff Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "abs_diff_kg",
+                    "type": "number",
+                    "label": "Abs Diff Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_bps",
+                    "type": "number",
+                    "label": "Variance Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "drift_band",
+                    "type": "short_text",
+                    "label": "Drift Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_status",
+                    "type": "short_text",
+                    "label": "Comparison Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconcile_batch_ref",
+                    "type": "short_text",
+                    "label": "Reconcile Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scale Differences",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scale-differences",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scale Differences",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scale-differences",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "diff_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "comparison-reviews",
+            "title": "Comparison Reviews",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"comparison_reviews\" in Mine Payload Scale Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Comparison Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-447-mine-payload-scale-comparison-app",
+                    "table": "comparison_reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "review_code": "review_code",
+                        "truck_id": "truck_id",
+                        "shift_date_from": "shift_date_from",
+                        "shift_date_to": "shift_date_to",
+                        "shift_name": "shift_name",
+                        "matched_loads_count": "matched_loads_count",
+                        "unmatched_readings_count": "unmatched_readings_count",
+                        "ambiguous_readings_count": "ambiguous_readings_count",
+                        "mean_signed_diff_kg": "mean_signed_diff_kg",
+                        "mean_abs_diff_kg": "mean_abs_diff_kg",
+                        "min_signed_diff_kg": "min_signed_diff_kg",
+                        "max_signed_diff_kg": "max_signed_diff_kg",
+                        "mean_variance_bps": "mean_variance_bps",
+                        "drift_flagged_count": "drift_flagged_count",
+                        "recommendation_band": "recommendation_band",
+                        "analyst_summary": "analyst_summary",
+                        "evidence_only_statement": "evidence_only_statement",
+                        "snapshot_json": "snapshot_json",
+                        "review_seal_sha256": "review_seal_sha256",
+                        "reviewed_by": "reviewed_by",
+                        "sealed_date": "sealed_date",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_sealed": "was_sealed",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "evidence_dossier_ref": "evidence_dossier_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Payload Scale Comparison application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Comparison Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"comparison_reviews\" in Mine Payload Scale Comparison. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_code",
+                    "type": "short_text",
+                    "label": "Review Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:trucks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_date_from",
+                    "type": "short_text",
+                    "label": "Shift Date From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_date_to",
+                    "type": "short_text",
+                    "label": "Shift Date To",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_name",
+                    "type": "short_text",
+                    "label": "Shift Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_loads_count",
+                    "type": "number",
+                    "label": "Matched Loads Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unmatched_readings_count",
+                    "type": "number",
+                    "label": "Unmatched Readings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ambiguous_readings_count",
+                    "type": "number",
+                    "label": "Ambiguous Readings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mean_signed_diff_kg",
+                    "type": "number",
+                    "label": "Mean Signed Diff Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mean_abs_diff_kg",
+                    "type": "number",
+                    "label": "Mean Abs Diff Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_signed_diff_kg",
+                    "type": "number",
+                    "label": "Min Signed Diff Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_signed_diff_kg",
+                    "type": "number",
+                    "label": "Max Signed Diff Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mean_variance_bps",
+                    "type": "number",
+                    "label": "Mean Variance Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drift_flagged_count",
+                    "type": "number",
+                    "label": "Drift Flagged Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommendation_band",
+                    "type": "short_text",
+                    "label": "Recommendation Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "analyst_summary",
+                    "type": "long_text",
+                    "label": "Analyst Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_only_statement",
+                    "type": "long_text",
+                    "label": "Evidence Only Statement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_seal_sha256",
+                    "type": "short_text",
+                    "label": "Review Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_date",
+                    "type": "date",
+                    "label": "Sealed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_dossier_ref",
+                    "type": "long_text",
+                    "label": "Evidence Dossier Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Comparison Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:comparison-reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Comparison Reviews by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:comparison-reviews",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Comparison Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:comparison-reviews",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-447-mine-payload-scale-comparison-app",
+            "name": "Mine Payload Scale Comparison",
+            "description": "Pair truck payload readings with independent origin scale records for the same loads, group signed differences by truck and shift, isolate unmatched or ambiguous readings separately, and seal evidence-only comparison reviews without calibration or certification claims.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-447-mine-payload-scale-comparison-forms",
+            "name": "Mine Payload Scale Comparison Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Mine Payload Scale Comparison's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-447-mine-payload-scale-comparison-app",
+                "linkedSoftnAppId": "@packApp:fl-447-mine-payload-scale-comparison-app"
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "trucks",
+                    "displayName": "Trucks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "load-references",
+                    "displayName": "Load References",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "onboard-readings",
+                    "displayName": "Onboard Readings",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reference-readings",
+                    "displayName": "Reference Readings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scale-differences",
+                    "displayName": "Scale Differences",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "comparison-reviews",
+                    "displayName": "Comparison Reviews",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_trucks",
+                    "kind": "chart",
+                    "name": "Total Trucks",
+                    "spec": {
+                        "formId": "@pack:trucks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_load_references",
+                    "kind": "chart",
+                    "name": "Total Load References",
+                    "spec": {
+                        "formId": "@pack:load-references",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_load_references",
+                    "kind": "chart",
+                    "name": "Load References by Status",
+                    "spec": {
+                        "formId": "@pack:load-references",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_onboard_readings",
+                    "kind": "chart",
+                    "name": "Total Onboard Readings",
+                    "spec": {
+                        "formId": "@pack:onboard-readings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_reference_readings",
+                    "kind": "chart",
+                    "name": "Total Reference Readings",
+                    "spec": {
+                        "formId": "@pack:reference-readings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trucks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Load References",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:load-references",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Load References by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:load-references",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Onboard Readings",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:onboard-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Reference Readings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:reference-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "load-references",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "load-references",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "onboard-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "onboard-readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reference-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reference-readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scale-differences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scale-differences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "comparison-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "comparison-reviews",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "load-references",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "load-references",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "onboard-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "onboard-readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reference-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reference-readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scale-differences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scale-differences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "comparison-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "comparison-reviews",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

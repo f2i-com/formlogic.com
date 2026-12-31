@@ -1,0 +1,37 @@
+{
+  "id": "fl-068-hotel-lost-property",
+  "slug": "fl-068-hotel-lost-property",
+  "catalogueId": "FL-068",
+  "name": "Hotel Lost Property & Guest Claims",
+  "shortName": "Hotel Lost Property & Guest Claims",
+  "description": "Hotel lost property vault, privacy-shielded public guest claim portal, side-by-side reception verification workbench, collection and courier postage handover tracking with manual postage ledger, and manager retention aging radar.",
+  "icon": "Briefcase",
+  "category": "Accommodation, tourism & travel",
+  "tags": [
+    "lost and found",
+    "guest recovery"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-068-hotel-lost-property.softn",
+  "softnArchiveSha256": "f318b4fe60ab6a56376ba46d975eb73594d34429387dc62f6738e9e6e4b61e2c",
+  "softnPackAppId": "fl-068-hotel-lost-property-app",
+  "formsPackAppId": "fl-068-hotel-lost-property-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "locations",
+    "items",
+    "claims",
+    "checks",
+    "handovers",
+    "courier_payments"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

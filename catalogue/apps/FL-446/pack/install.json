@@ -1,0 +1,1894 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-446-mine-dispatch-plan-actual-assignments",
+        "name": "Mine Dispatch Plan (SoftN + Forms)",
+        "description": "Compare planned truck-to-loader shift allocations against time-stamped actual dispatch assignments, calculate exact integer on-plan, reassigned off-plan, and unassigned minutes by work area, flag overlapping actual records, and seal immutable shift reviews without issuing live machine commands.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-446",
+            "mining",
+            "dispatch",
+            "haul-trucks",
+            "loaders",
+            "shift-reconciliation",
+            "variance"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "haul-trucks",
+            "title": "Haul Trucks",
+            "icon": "Truck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"haul_trucks\" in Mine Dispatch Plan.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Haul Trucks",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-446-mine-dispatch-plan-actual-assignments-app",
+                    "table": "haul_trucks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "truck_code": "truck_code",
+                        "truck_name": "truck_name",
+                        "fleet_class": "fleet_class",
+                        "payload_capacity_tonnes": "payload_capacity_tonnes",
+                        "home_work_area": "home_work_area",
+                        "hourly_standby_cost_cents": "hourly_standby_cost_cents",
+                        "dispatch_contact_email": "dispatch_contact_email",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "public_notes": "public_notes",
+                        "fleet_dispatch_note": "fleet_dispatch_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Haul Trucks",
+                    "description": "Synced live to SQLite table \"haul_trucks\" in Mine Dispatch Plan. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_code",
+                    "type": "short_text",
+                    "label": "Truck Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_name",
+                    "type": "short_text",
+                    "label": "Truck Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_class",
+                    "type": "short_text",
+                    "label": "Fleet Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payload_capacity_tonnes",
+                    "type": "number",
+                    "label": "Payload Capacity Tonnes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_work_area",
+                    "type": "short_text",
+                    "label": "Home Work Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_standby_cost_cents",
+                    "type": "url",
+                    "label": "Hourly Standby Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_contact_email",
+                    "type": "email",
+                    "label": "Dispatch Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_dispatch_note",
+                    "type": "short_text",
+                    "label": "Fleet Dispatch Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Haul Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:haul-trucks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Haul Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:haul-trucks",
+                                "titleField": "truck_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pit-loaders",
+            "title": "Pit Loaders",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pit_loaders\" in Mine Dispatch Plan.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pit Loaders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-446-mine-dispatch-plan-actual-assignments-app",
+                    "table": "pit_loaders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "loader_code": "loader_code",
+                        "loader_name": "loader_name",
+                        "loader_type": "loader_type",
+                        "work_area": "work_area",
+                        "material_stream": "material_stream",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "bench_elevation_note": "bench_elevation_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Dispatch Plan application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pit Loaders",
+                    "description": "Read-only reporting view bound to SQLite table \"pit_loaders\" in Mine Dispatch Plan. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loader_code",
+                    "type": "short_text",
+                    "label": "Loader Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loader_name",
+                    "type": "short_text",
+                    "label": "Loader Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loader_type",
+                    "type": "short_text",
+                    "label": "Loader Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_area",
+                    "type": "short_text",
+                    "label": "Work Area",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "material_stream",
+                    "type": "short_text",
+                    "label": "Material Stream",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_elevation_note",
+                    "type": "short_text",
+                    "label": "Bench Elevation Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pit Loaders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pit-loaders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pit Loaders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pit-loaders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pit Loaders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pit-loaders",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reassignment-reasons",
+            "title": "Reassignment Reasons",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reassignment_reasons\" in Mine Dispatch Plan.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reassignment Reasons",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-446-mine-dispatch-plan-actual-assignments-app",
+                    "table": "reassignment_reasons",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reason_code": "reason_code",
+                        "reason_label": "reason_label",
+                        "reason_category": "reason_category",
+                        "is_planned_exception": "is_planned_exception",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "dispatch_sop_ref": "dispatch_sop_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Dispatch Plan application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reassignment Reasons",
+                    "description": "Read-only reporting view bound to SQLite table \"reassignment_reasons\" in Mine Dispatch Plan. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_label",
+                    "type": "long_text",
+                    "label": "Reason Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_category",
+                    "type": "long_text",
+                    "label": "Reason Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_planned_exception",
+                    "type": "number",
+                    "label": "Is Planned Exception",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_sop_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Sop Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reassignment Reasons",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reassignment-reasons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reassignment Reasons by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reassignment-reasons",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reassignment Reasons",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reassignment-reasons",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dispatch-shifts",
+            "title": "Dispatch Shifts",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dispatch_shifts\" in Mine Dispatch Plan.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dispatch Shifts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-446-mine-dispatch-plan-actual-assignments-app",
+                    "table": "dispatch_shifts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "shift_code": "shift_code",
+                        "shift_date": "shift_date",
+                        "shift_type": "shift_type",
+                        "pit_sector": "pit_sector",
+                        "start_clock": "start_clock",
+                        "end_clock": "end_clock",
+                        "duration_minutes": "duration_minutes",
+                        "shift_notes": "shift_notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_sealed": "was_sealed",
+                        "sealed_date": "sealed_date",
+                        "sealed_by_actor": "sealed_by_actor",
+                        "sealed_by_name": "sealed_by_name",
+                        "review_notes": "review_notes",
+                        "frozen_currency": "frozen_currency",
+                        "frozen_planned_minutes": "frozen_planned_minutes",
+                        "frozen_on_plan_minutes": "frozen_on_plan_minutes",
+                        "frozen_off_plan_minutes": "frozen_off_plan_minutes",
+                        "frozen_unassigned_minutes": "frozen_unassigned_minutes",
+                        "frozen_standby_cost_cents": "frozen_standby_cost_cents",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "review_seal_sha256": "review_seal_sha256",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "handover_summary_note": "handover_summary_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Dispatch Plan application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dispatch Shifts",
+                    "description": "Read-only reporting view bound to SQLite table \"dispatch_shifts\" in Mine Dispatch Plan. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_code",
+                    "type": "short_text",
+                    "label": "Shift Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_type",
+                    "type": "short_text",
+                    "label": "Shift Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pit_sector",
+                    "type": "short_text",
+                    "label": "Pit Sector",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_clock",
+                    "type": "short_text",
+                    "label": "Start Clock",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_clock",
+                    "type": "short_text",
+                    "label": "End Clock",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_notes",
+                    "type": "long_text",
+                    "label": "Shift Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_date",
+                    "type": "date",
+                    "label": "Sealed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_actor",
+                    "type": "short_text",
+                    "label": "Sealed By Actor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_name",
+                    "type": "short_text",
+                    "label": "Sealed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_notes",
+                    "type": "long_text",
+                    "label": "Review Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_currency",
+                    "type": "short_text",
+                    "label": "Frozen Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_planned_minutes",
+                    "type": "number",
+                    "label": "Frozen Planned Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_on_plan_minutes",
+                    "type": "number",
+                    "label": "Frozen On Plan Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_off_plan_minutes",
+                    "type": "number",
+                    "label": "Frozen Off Plan Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_unassigned_minutes",
+                    "type": "number",
+                    "label": "Frozen Unassigned Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_standby_cost_cents",
+                    "type": "number",
+                    "label": "Frozen Standby Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_seal_sha256",
+                    "type": "short_text",
+                    "label": "Review Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_summary_note",
+                    "type": "long_text",
+                    "label": "Handover Summary Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dispatch Shifts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispatch-shifts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dispatch Shifts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispatch-shifts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dispatch Shifts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dispatch-shifts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "planned-intervals",
+            "title": "Planned Intervals",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"planned_intervals\" in Mine Dispatch Plan.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Planned Intervals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-446-mine-dispatch-plan-actual-assignments-app",
+                    "table": "planned_intervals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_code": "plan_code",
+                        "shift_id": "shift_id",
+                        "truck_id": "truck_id",
+                        "loader_id": "loader_id",
+                        "work_area": "work_area",
+                        "start_offset_min": "start_offset_min",
+                        "end_offset_min": "end_offset_min",
+                        "duration_minutes": "duration_minutes",
+                        "start_time_label": "start_time_label",
+                        "end_time_label": "end_time_label",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "plan_revision_note": "plan_revision_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Dispatch Plan application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Planned Intervals",
+                    "description": "Read-only reporting view bound to SQLite table \"planned_intervals\" in Mine Dispatch Plan. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_code",
+                    "type": "short_text",
+                    "label": "Plan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dispatch-shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:haul-trucks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loader_id",
+                    "type": "linked_record",
+                    "label": "Loader",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pit-loaders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "work_area",
+                    "type": "short_text",
+                    "label": "Work Area",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_offset_min",
+                    "type": "number",
+                    "label": "Start Offset Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_offset_min",
+                    "type": "number",
+                    "label": "End Offset Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time_label",
+                    "type": "short_text",
+                    "label": "Start Time Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time_label",
+                    "type": "short_text",
+                    "label": "End Time Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_revision_note",
+                    "type": "short_text",
+                    "label": "Plan Revision Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Planned Intervals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:planned-intervals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Planned Intervals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:planned-intervals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Planned Intervals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:planned-intervals",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "actual-intervals",
+            "title": "Actual Intervals",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"actual_intervals\" in Mine Dispatch Plan.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Actual Intervals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-446-mine-dispatch-plan-actual-assignments-app",
+                    "table": "actual_intervals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "actual_code": "actual_code",
+                        "shift_id": "shift_id",
+                        "truck_id": "truck_id",
+                        "loader_id": "loader_id",
+                        "reason_id": "reason_id",
+                        "assignment_kind": "assignment_kind",
+                        "work_area": "work_area",
+                        "start_offset_min": "start_offset_min",
+                        "end_offset_min": "end_offset_min",
+                        "duration_minutes": "duration_minutes",
+                        "start_time_label": "start_time_label",
+                        "end_time_label": "end_time_label",
+                        "source_ref": "source_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "dispatch_import_note": "dispatch_import_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mine Dispatch Plan application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Actual Intervals",
+                    "description": "Read-only reporting view bound to SQLite table \"actual_intervals\" in Mine Dispatch Plan. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_code",
+                    "type": "short_text",
+                    "label": "Actual Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dispatch-shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:haul-trucks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loader_id",
+                    "type": "linked_record",
+                    "label": "Loader",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:pit-loaders",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reason_id",
+                    "type": "linked_record",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:reassignment-reasons",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assignment_kind",
+                    "type": "short_text",
+                    "label": "Assignment Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_area",
+                    "type": "short_text",
+                    "label": "Work Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_offset_min",
+                    "type": "number",
+                    "label": "Start Offset Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_offset_min",
+                    "type": "number",
+                    "label": "End Offset Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time_label",
+                    "type": "short_text",
+                    "label": "Start Time Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time_label",
+                    "type": "short_text",
+                    "label": "End Time Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_ref",
+                    "type": "short_text",
+                    "label": "Source Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_import_note",
+                    "type": "short_text",
+                    "label": "Dispatch Import Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Actual Intervals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:actual-intervals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Actual Intervals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:actual-intervals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Actual Intervals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:actual-intervals",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-446-mine-dispatch-plan-actual-assignments-app",
+            "name": "Mine Dispatch Plan",
+            "description": "Compare planned truck-to-loader shift allocations against time-stamped actual dispatch assignments, calculate exact integer on-plan, reassigned off-plan, and unassigned minutes by work area, flag overlapping actual records, and seal immutable shift reviews without issuing live machine commands.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-446-mine-dispatch-plan-actual-assignments-forms",
+            "name": "Mine Dispatch Plan Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Mine Dispatch Plan's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-446-mine-dispatch-plan-actual-assignments-app",
+                "linkedSoftnAppId": "@packApp:fl-446-mine-dispatch-plan-actual-assignments-app"
+            },
+            "theme": {
+                "primaryColor": "#b45309",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "haul-trucks",
+                    "displayName": "Haul Trucks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pit-loaders",
+                    "displayName": "Pit Loaders",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reassignment-reasons",
+                    "displayName": "Reassignment Reasons",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dispatch-shifts",
+                    "displayName": "Dispatch Shifts",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "planned-intervals",
+                    "displayName": "Planned Intervals",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "actual-intervals",
+                    "displayName": "Actual Intervals",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_haul_trucks",
+                    "kind": "chart",
+                    "name": "Total Haul Trucks",
+                    "spec": {
+                        "formId": "@pack:haul-trucks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_pit_loaders",
+                    "kind": "chart",
+                    "name": "Total Pit Loaders",
+                    "spec": {
+                        "formId": "@pack:pit-loaders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_pit_loaders",
+                    "kind": "chart",
+                    "name": "Pit Loaders by Status",
+                    "spec": {
+                        "formId": "@pack:pit-loaders",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_reassignment_reasons",
+                    "kind": "chart",
+                    "name": "Total Reassignment Reasons",
+                    "spec": {
+                        "formId": "@pack:reassignment-reasons",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_dispatch_shifts",
+                    "kind": "chart",
+                    "name": "Total Dispatch Shifts",
+                    "spec": {
+                        "formId": "@pack:dispatch-shifts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Haul Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:haul-trucks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Pit Loaders",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pit-loaders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Pit Loaders by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:pit-loaders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Reassignment Reasons",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:reassignment-reasons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Dispatch Shifts",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:dispatch-shifts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "haul-trucks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "haul-trucks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "haul-trucks",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "haul-trucks",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "pit-loaders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pit-loaders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reassignment-reasons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reassignment-reasons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispatch-shifts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispatch-shifts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "planned-intervals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "planned-intervals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "actual-intervals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "actual-intervals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "haul-trucks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "haul-trucks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pit-loaders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pit-loaders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reassignment-reasons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reassignment-reasons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispatch-shifts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispatch-shifts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "planned-intervals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "planned-intervals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "actual-intervals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "actual-intervals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

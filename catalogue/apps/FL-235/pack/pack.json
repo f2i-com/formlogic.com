@@ -1,0 +1,41 @@
+{
+  "id": "fl-235-new-starter-desk-access",
+  "slug": "fl-235-new-starter-desk-access",
+  "catalogueId": "FL-235",
+  "name": "New Starter Desk & Access Coordination",
+  "shortName": "New Starter Desk & Access Coordination",
+  "description": "Workplace onboarding coordination console for hiring managers, facilities, IT operations, HR, and team leads featuring role-based desk/equipment/access checklist templates, start-date countdown & readiness matrix, atomic start-date shifts that recalculate open deadlines while strictly preserving completed tasks, immutable task confirmations (without storing credentials), equipment cost ledger, and formula-safe pure-PHP CSV exports.",
+  "icon": "UserPlus",
+  "category": "Staffing & workplace operations",
+  "tags": [
+    "employee onboarding",
+    "first day setup",
+    "desk allocation",
+    "access coordination"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-235-new-starter-desk-access.softn",
+  "softnArchiveSha256": "de9aedfaf4c5c5940cc50c49e90c051ba36138a94d47491bfeeeef557aa327ee",
+  "softnPackAppId": "fl-235-new-starter-desk-access-app",
+  "formsPackAppId": "fl-235-new-starter-desk-access-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "roles",
+    "templates",
+    "starters",
+    "tasks",
+    "assignments",
+    "confirmations",
+    "start_date_changes",
+    "equipment_charges"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

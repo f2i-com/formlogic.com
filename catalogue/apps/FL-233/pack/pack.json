@@ -1,0 +1,39 @@
+{
+  "id": "fl-233-employee-uniform-entitlements",
+  "slug": "fl-233-employee-uniform-entitlements",
+  "catalogueId": "FL-233",
+  "name": "Employee Equipment & Uniform Entitlements",
+  "shortName": "Employee Equipment & Uniform Entitlements",
+  "description": "Role-based uniform and equipment allowances, size variants, store issuances, zero-debit unworn size exchanges, over-allowance manager decisions, and employee kit requests.",
+  "icon": "Shirt",
+  "category": "Staffing & workplace operations",
+  "tags": [
+    "workwear",
+    "employee kit allowance",
+    "uniform entitlements"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-233-employee-uniform-entitlements.softn",
+  "softnArchiveSha256": "4184351d69b095b7ed3ac9b0941095290b6927f8051d553c9ec7165f14c3822b",
+  "softnPackAppId": "fl-233-employee-uniform-entitlements-app",
+  "formsPackAppId": "fl-233-employee-uniform-entitlements-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "packages",
+    "allowances",
+    "variants",
+    "workers",
+    "requests",
+    "issues",
+    "returns"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

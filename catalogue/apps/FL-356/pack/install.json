@@ -1,0 +1,1534 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-356-branch-hours-holiday-answer-directory",
+        "name": "Branch Hours & Holiday Answer Directory (SoftN + Forms)",
+        "description": "Resolve questions about opening hours by branch, service counter, local date and temporary closure. Preview a short caller response with its source and next confirmed opening.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-356"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "branches",
+            "title": "Branches",
+            "icon": "Clock",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"branches\" in Branch Hours & Holiday Answer Directory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Branches",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-356-branch-hours-holiday-answer-directory-app",
+                    "table": "branches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "branch_code": "branch_code",
+                        "branch_name": "branch_name",
+                        "region_code": "region_code",
+                        "timezone": "timezone",
+                        "street_address": "street_address",
+                        "suburb_state": "suburb_state",
+                        "public_phone": "public_phone",
+                        "website_url": "website_url",
+                        "aokie_location_ref": "aokie_location_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Branches",
+                    "description": "Synced live to SQLite table \"branches\" in Branch Hours & Holiday Answer Directory. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_name",
+                    "type": "short_text",
+                    "label": "Branch Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region_code",
+                    "type": "short_text",
+                    "label": "Region Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timezone",
+                    "type": "short_text",
+                    "label": "Timezone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_state",
+                    "type": "short_text",
+                    "label": "Suburb State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_phone",
+                    "type": "phone",
+                    "label": "Public Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aokie_location_ref",
+                    "type": "short_text",
+                    "label": "Aokie Location Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:branches",
+                                "titleField": "branch_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "service-counters",
+            "title": "Service Counters",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_counters\" in Branch Hours & Holiday Answer Directory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Service Counters",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-356-branch-hours-holiday-answer-directory-app",
+                    "table": "service_counters",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "counter_code": "counter_code",
+                        "branch_id": "branch_id",
+                        "counter_name": "counter_name",
+                        "service_type": "service_type",
+                        "inherits_branch_hours": "inherits_branch_hours",
+                        "caller_guidance": "caller_guidance",
+                        "status": "status",
+                        "queue_tag": "queue_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Branch Hours & Holiday Answer Directory application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Service Counters",
+                    "description": "Read-only reporting view bound to SQLite table \"service_counters\" in Branch Hours & Holiday Answer Directory. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counter_code",
+                    "type": "short_text",
+                    "label": "Counter Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "counter_name",
+                    "type": "short_text",
+                    "label": "Counter Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_type",
+                    "type": "short_text",
+                    "label": "Service Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inherits_branch_hours",
+                    "type": "number",
+                    "label": "Inherits Branch Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_guidance",
+                    "type": "short_text",
+                    "label": "Caller Guidance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "queue_tag",
+                    "type": "short_text",
+                    "label": "Queue Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Service Counters",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-counters",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Service Counters by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-counters",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Service Counters",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:service-counters",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "timetables",
+            "title": "Timetables",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"timetables\" in Branch Hours & Holiday Answer Directory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Timetables",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-356-branch-hours-holiday-answer-directory-app",
+                    "table": "timetables",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "timetable_code": "timetable_code",
+                        "branch_id": "branch_id",
+                        "counter_id": "counter_id",
+                        "day_of_week": "day_of_week",
+                        "is_closed": "is_closed",
+                        "open_time": "open_time",
+                        "close_time": "close_time",
+                        "last_service_cutoff": "last_service_cutoff",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "source_label": "source_label",
+                        "status": "status",
+                        "notes": "notes",
+                        "external_schedule_ref": "external_schedule_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Branch Hours & Holiday Answer Directory application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Timetables",
+                    "description": "Read-only reporting view bound to SQLite table \"timetables\" in Branch Hours & Holiday Answer Directory. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timetable_code",
+                    "type": "short_text",
+                    "label": "Timetable Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "counter_id",
+                    "type": "linked_record",
+                    "label": "Counter",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:service-counters",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "day_of_week",
+                    "type": "number",
+                    "label": "Day Of Week",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_closed",
+                    "type": "number",
+                    "label": "Is Closed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_time",
+                    "type": "time",
+                    "label": "Open Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "close_time",
+                    "type": "time",
+                    "label": "Close Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_service_cutoff",
+                    "type": "short_text",
+                    "label": "Last Service Cutoff",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_label",
+                    "type": "short_text",
+                    "label": "Source Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_schedule_ref",
+                    "type": "short_text",
+                    "label": "External Schedule Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Timetables",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:timetables",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Timetables by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:timetables",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Timetables",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:timetables",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "schedule-exceptions",
+            "title": "Schedule Exceptions",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"schedule_exceptions\" in Branch Hours & Holiday Answer Directory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Schedule Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-356-branch-hours-holiday-answer-directory-app",
+                    "table": "schedule_exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exception_code": "exception_code",
+                        "scope_type": "scope_type",
+                        "region_code": "region_code",
+                        "branch_id": "branch_id",
+                        "counter_id": "counter_id",
+                        "title": "title",
+                        "exception_kind": "exception_kind",
+                        "action_type": "action_type",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "open_time": "open_time",
+                        "close_time": "close_time",
+                        "caller_reason": "caller_reason",
+                        "priority": "priority",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "recorded_by_user_id": "recorded_by_user_id",
+                        "advisory_ref": "advisory_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Branch Hours & Holiday Answer Directory application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Schedule Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"schedule_exceptions\" in Branch Hours & Holiday Answer Directory. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scope_type",
+                    "type": "short_text",
+                    "label": "Scope Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region_code",
+                    "type": "short_text",
+                    "label": "Region Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "counter_id",
+                    "type": "linked_record",
+                    "label": "Counter",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:service-counters",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_kind",
+                    "type": "short_text",
+                    "label": "Exception Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "action_type",
+                    "type": "short_text",
+                    "label": "Action Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "open_time",
+                    "type": "time",
+                    "label": "Open Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "close_time",
+                    "type": "time",
+                    "label": "Close Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_reason",
+                    "type": "long_text",
+                    "label": "Caller Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "number",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_user_id",
+                    "type": "short_text",
+                    "label": "Recorded By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "advisory_ref",
+                    "type": "short_text",
+                    "label": "Advisory Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Schedule Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:schedule-exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Schedule Exceptions by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:schedule-exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Schedule Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:schedule-exceptions",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "answer-versions",
+            "title": "Answer Versions",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"answer_versions\" in Branch Hours & Holiday Answer Directory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Answer Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-356-branch-hours-holiday-answer-directory-app",
+                    "table": "answer_versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "version_code": "version_code",
+                        "title": "title",
+                        "branch_id": "branch_id",
+                        "effective_date": "effective_date",
+                        "review_due_date": "review_due_date",
+                        "greeting_template": "greeting_template",
+                        "after_hours_script": "after_hours_script",
+                        "closure_script": "closure_script",
+                        "status": "status",
+                        "published_by_name": "published_by_name",
+                        "published_date": "published_date",
+                        "branches_count": "branches_count",
+                        "counters_count": "counters_count",
+                        "active_exceptions_count": "active_exceptions_count",
+                        "expired_branches_count": "expired_branches_count",
+                        "snapshot_json": "snapshot_json",
+                        "checksum_sha256": "checksum_sha256",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "distribution_ref": "distribution_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Branch Hours & Holiday Answer Directory application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Answer Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"answer_versions\" in Branch Hours & Holiday Answer Directory. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "version_code",
+                    "type": "short_text",
+                    "label": "Version Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_due_date",
+                    "type": "date",
+                    "label": "Review Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "greeting_template",
+                    "type": "short_text",
+                    "label": "Greeting Template",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "after_hours_script",
+                    "type": "short_text",
+                    "label": "After Hours Script",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_script",
+                    "type": "short_text",
+                    "label": "Closure Script",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_by_name",
+                    "type": "short_text",
+                    "label": "Published By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_date",
+                    "type": "date",
+                    "label": "Published Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branches_count",
+                    "type": "number",
+                    "label": "Branches Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counters_count",
+                    "type": "number",
+                    "label": "Counters Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_exceptions_count",
+                    "type": "number",
+                    "label": "Active Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expired_branches_count",
+                    "type": "number",
+                    "label": "Expired Branches Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distribution_ref",
+                    "type": "short_text",
+                    "label": "Distribution Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Answer Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:answer-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Answer Versions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:answer-versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Answer Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:answer-versions",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-356-branch-hours-holiday-answer-directory-app",
+            "name": "Branch Hours & Holiday Answer Directory",
+            "description": "Resolve questions about opening hours by branch, service counter, local date and temporary closure. Preview a short caller response with its source and next confirmed opening.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-356-branch-hours-holiday-answer-directory-forms",
+            "name": "Branch Hours & Holiday Answer Directory Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Branch Hours & Holiday Answer Directory's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-356-branch-hours-holiday-answer-directory-app",
+                "linkedSoftnAppId": "@packApp:fl-356-branch-hours-holiday-answer-directory-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "branches",
+                    "displayName": "Branches",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "service-counters",
+                    "displayName": "Service Counters",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "timetables",
+                    "displayName": "Timetables",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "schedule-exceptions",
+                    "displayName": "Schedule Exceptions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "answer-versions",
+                    "displayName": "Answer Versions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_branches",
+                    "kind": "chart",
+                    "name": "Total Branches",
+                    "spec": {
+                        "formId": "@pack:branches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_service_counters",
+                    "kind": "chart",
+                    "name": "Total Service Counters",
+                    "spec": {
+                        "formId": "@pack:service-counters",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_service_counters",
+                    "kind": "chart",
+                    "name": "Service Counters by Status",
+                    "spec": {
+                        "formId": "@pack:service-counters",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_timetables",
+                    "kind": "chart",
+                    "name": "Total Timetables",
+                    "spec": {
+                        "formId": "@pack:timetables",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_schedule_exceptions",
+                    "kind": "chart",
+                    "name": "Total Schedule Exceptions",
+                    "spec": {
+                        "formId": "@pack:schedule-exceptions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Service Counters",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:service-counters",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Service Counters by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:service-counters",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Timetables",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:timetables",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Schedule Exceptions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:schedule-exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "service-counters",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-counters",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "timetables",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "timetables",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "schedule-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "schedule-exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "answer-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "answer-versions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-counters",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-counters",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "timetables",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "timetables",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "schedule-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "schedule-exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "answer-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "answer-versions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

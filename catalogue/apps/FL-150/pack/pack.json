@@ -1,0 +1,41 @@
+{
+  "id": "fl-150-medical-records-requests",
+  "slug": "fl-150-medical-records-requests",
+  "catalogueId": "FL-150",
+  "name": "Medical Records Request Administration",
+  "shortName": "Medical Records Request Administration",
+  "description": "Practices track requests for medical records from patients, solicitors, insurers or other clinics. Staff record identity checks, review stages, redaction tasks and release dates without storing full clinical records inside the tracker.",
+  "icon": "ShieldCheck",
+  "category": "Health & support service administration",
+  "tags": [
+    "records office",
+    "release tracking",
+    "medical records",
+    "privacy governance"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-150-medical-records-requests.softn",
+  "softnArchiveSha256": "22d2ac2f662ab80c5d0b758c78e5a3cee999c5c1626c82422ecd5e27ee3a3c34",
+  "softnPackAppId": "fl-150-medical-records-requests-app",
+  "formsPackAppId": "fl-150-medical-records-requests-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "parties",
+    "requests",
+    "checks",
+    "reviews",
+    "decisions",
+    "releases",
+    "review_stages",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

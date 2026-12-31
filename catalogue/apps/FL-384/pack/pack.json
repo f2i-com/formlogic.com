@@ -1,0 +1,70 @@
+{
+    "id": "fl-384-grave-care-visit-reports",
+    "slug": "fl-384-grave-care-visit-reports",
+    "catalogueId": "FL-384",
+    "name": "Grave Care Visit Reports",
+    "shortName": "Grave Care Visit Reports",
+    "description": "Group contracted grave care visits by cemetery section, log requested tasks and privacy-attested before-and-after photo references, carry forward inaccessible plots without deducting service credits, and issue immutable family-facing visit summaries.",
+    "icon": "Flower2",
+    "category": "Memorial and family services",
+    "tags": [
+        "fl-384",
+        "memorial",
+        "grave-care",
+        "cemetery-sections",
+        "visit-reports",
+        "family-summaries",
+        "service-credits"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-384-grave-care-visit-reports.softn",
+    "softnArchiveSha256": "47083924e7c09444e42f1a8ee2b509b9aa8177e9a9344067b25660b844becd44",
+    "softnPackAppId": "fl-384-grave-care-visit-reports-app",
+    "formsPackAppId": "fl-384-grave-care-visit-reports-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "sites": 2,
+            "sections": 3,
+            "plots": 5,
+            "care_routes": 2,
+            "visits": 5,
+            "visit_tasks": 14,
+            "evidence_records": 7,
+            "family_summaries": 3
+        }
+    },
+    "tables": [
+        "sites",
+        "sections",
+        "plots",
+        "care_routes",
+        "visits",
+        "visit_tasks",
+        "evidence_records",
+        "family_summaries"
+    ],
+    "writableTables": [
+        "sites"
+    ],
+    "formCount": 8,
+    "appCount": 2,
+    "screenshots": []
+}

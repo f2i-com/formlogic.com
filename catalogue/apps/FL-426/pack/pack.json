@@ -1,0 +1,66 @@
+{
+    "id": "fl-426-solar-generation-shortfall-review",
+    "slug": "fl-426-solar-generation-shortfall-review",
+    "catalogueId": "FL-426",
+    "name": "Solar Generation Shortfall Review",
+    "shortName": "Solar Generation Shortfall Review",
+    "description": "Compare imported commercial rooftop solar generation totals against owner-supplied monthly baselines, group unexplained shortfalls by array, and separate missing readings from confirmed zero output.",
+    "icon": "Layers",
+    "category": "Energy & Sustainability",
+    "tags": [
+        "fl-426",
+        "solar-portfolio",
+        "generation-shortfall",
+        "rooftop-pv",
+        "baseline-variance",
+        "missing-readings",
+        "confirmed-zero"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-426-solar-generation-shortfall-review.softn",
+    "softnArchiveSha256": "f241af2d6e05ed1dd7985c263206db98d502d73fbf08a77bbdf6a7b7f23f32a0",
+    "softnPackAppId": "fl-426-solar-generation-shortfall-review-app",
+    "formsPackAppId": "fl-426-solar-generation-shortfall-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "solar_sites": 2,
+            "solar_arrays": 4,
+            "monthly_baselines": 4,
+            "generation_readings": 4,
+            "shortfall_gaps": 2,
+            "shortfall_reviews": 2
+        }
+    },
+    "tables": [
+        "solar_sites",
+        "solar_arrays",
+        "monthly_baselines",
+        "generation_readings",
+        "shortfall_reviews",
+        "shortfall_gaps"
+    ],
+    "writableTables": [
+        "solar_sites"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

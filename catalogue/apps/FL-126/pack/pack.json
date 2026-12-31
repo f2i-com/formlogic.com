@@ -1,0 +1,37 @@
+{
+  "id": "fl-126-tree-inventory-arborist",
+  "slug": "fl-126-tree-inventory-arborist",
+  "catalogueId": "FL-126",
+  "name": "Tree Inventory & Arborist Work Requests",
+  "shortName": "Tree Inventory & Arborist Work Requests",
+  "description": "Property plan tree inventory, dated photographic history, arborist observations, follow-up work requests, and crew site visits where retiring a tree marker preserves all prior observations.",
+  "icon": "Trees",
+  "category": "Waste, utilities & environment",
+  "tags": [
+    "urban forestry",
+    "tree register"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-126-tree-inventory-arborist.softn",
+  "softnArchiveSha256": "7feed458018359610a62e369d2a94d25af1cdbcdec847970e1ae7cdf2a8d4512",
+  "softnPackAppId": "fl-126-tree-inventory-arborist-app",
+  "formsPackAppId": "fl-126-tree-inventory-arborist-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "trees",
+    "observations",
+    "photos",
+    "requests",
+    "visits"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

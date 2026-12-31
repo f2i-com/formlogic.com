@@ -1,0 +1,2121 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-456-franchise-territory-lead-routing",
+        "name": "Franchise Territory & Lead Routing (SoftN + Forms)",
+        "description": "Assign incoming franchise enquiries by agreed territory, suburb/postcode, service, and enquiry date on a map-free postcode grid. Surface overlapping territory boundaries, resolve date-bounded temporary covers, track rejected handoffs, prevent duplicate lead delivery, and seal SHA-256 branch ownership acceptances.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-456",
+            "franchise",
+            "territory-routing",
+            "lead-distribution",
+            "postcode-grid",
+            "handoff-audit",
+            "temporary-cover"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "franchise-branches",
+            "title": "Franchise Branches",
+            "icon": "GitBranch",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"franchise_branches\" in Franchise Territory & Lead Routing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Franchise Branches",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-456-franchise-territory-lead-routing-app",
+                    "table": "franchise_branches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "branch_code": "branch_code",
+                        "branch_name": "branch_name",
+                        "operator_name": "operator_name",
+                        "service_region": "service_region",
+                        "contact_email": "contact_email",
+                        "dispatch_phone": "dispatch_phone",
+                        "portal_url": "portal_url",
+                        "max_daily_leads": "max_daily_leads",
+                        "referral_fee_cents": "referral_fee_cents",
+                        "currency": "currency",
+                        "onboarded_date": "onboarded_date",
+                        "notes": "notes",
+                        "abn_licence_ref": "abn_licence_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Franchise Branches",
+                    "description": "Synced live to SQLite table \"franchise_branches\" in Franchise Territory & Lead Routing. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_name",
+                    "type": "short_text",
+                    "label": "Branch Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_region",
+                    "type": "short_text",
+                    "label": "Service Region",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_phone",
+                    "type": "phone",
+                    "label": "Dispatch Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_daily_leads",
+                    "type": "number",
+                    "label": "Max Daily Leads",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_fee_cents",
+                    "type": "number",
+                    "label": "Referral Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "onboarded_date",
+                    "type": "date",
+                    "label": "Onboarded Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn_licence_ref",
+                    "type": "short_text",
+                    "label": "ABN Licence Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Franchise Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:franchise-branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Franchise Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:franchise-branches",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "service-offerings",
+            "title": "Service Offerings",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_offerings\" in Franchise Territory & Lead Routing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Service Offerings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-456-franchise-territory-lead-routing-app",
+                    "table": "service_offerings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "service_code": "service_code",
+                        "service_name": "service_name",
+                        "category": "category",
+                        "sla_response_minutes": "sla_response_minutes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "compliance_tier_ref": "compliance_tier_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Territory & Lead Routing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Service Offerings",
+                    "description": "Read-only reporting view bound to SQLite table \"service_offerings\" in Franchise Territory & Lead Routing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_code",
+                    "type": "short_text",
+                    "label": "Service Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_name",
+                    "type": "short_text",
+                    "label": "Service Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sla_response_minutes",
+                    "type": "number",
+                    "label": "Sla Response Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compliance_tier_ref",
+                    "type": "short_text",
+                    "label": "Compliance Tier Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Service Offerings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-offerings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Service Offerings by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-offerings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Service Offerings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:service-offerings",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "territory-rules",
+            "title": "Territory Rules",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"territory_rules\" in Franchise Territory & Lead Routing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Territory Rules",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-456-franchise-territory-lead-routing-app",
+                    "table": "territory_rules",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rule_code": "rule_code",
+                        "territory_name": "territory_name",
+                        "locality_name": "locality_name",
+                        "postcode": "postcode",
+                        "service_id": "service_id",
+                        "branch_id": "branch_id",
+                        "priority_rank": "priority_rank",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "overlap_conflict_count": "overlap_conflict_count",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "agreement_clause_ref": "agreement_clause_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Territory & Lead Routing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Territory Rules",
+                    "description": "Read-only reporting view bound to SQLite table \"territory_rules\" in Franchise Territory & Lead Routing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_code",
+                    "type": "short_text",
+                    "label": "Rule Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "territory_name",
+                    "type": "short_text",
+                    "label": "Territory Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "locality_name",
+                    "type": "short_text",
+                    "label": "Locality Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "number",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "number",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_rank",
+                    "type": "number",
+                    "label": "Priority Rank",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_conflict_count",
+                    "type": "number",
+                    "label": "Overlap Conflict Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_clause_ref",
+                    "type": "short_text",
+                    "label": "Agreement Clause Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Territory Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:territory-rules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Territory Rules by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:territory-rules",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Territory Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:territory-rules",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "temporary-covers",
+            "title": "Temporary Covers",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"temporary_covers\" in Franchise Territory & Lead Routing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Temporary Covers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-456-franchise-territory-lead-routing-app",
+                    "table": "temporary_covers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "cover_code": "cover_code",
+                        "covered_branch_id": "covered_branch_id",
+                        "covering_branch_id": "covering_branch_id",
+                        "territory_name": "territory_name",
+                        "locality_name": "locality_name",
+                        "postcode": "postcode",
+                        "service_id": "service_id",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "reason": "reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "cover_approval_ref": "cover_approval_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Territory & Lead Routing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Temporary Covers",
+                    "description": "Read-only reporting view bound to SQLite table \"temporary_covers\" in Franchise Territory & Lead Routing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cover_code",
+                    "type": "short_text",
+                    "label": "Cover Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "covered_branch_id",
+                    "type": "number",
+                    "label": "Covered Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "covering_branch_id",
+                    "type": "number",
+                    "label": "Covering Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "territory_name",
+                    "type": "short_text",
+                    "label": "Territory Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locality_name",
+                    "type": "short_text",
+                    "label": "Locality Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "number",
+                    "label": "Service",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cover_approval_ref",
+                    "type": "short_text",
+                    "label": "Cover Approval Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Temporary Covers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:temporary-covers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Temporary Covers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:temporary-covers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Temporary Covers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:temporary-covers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lead-referrals",
+            "title": "Lead Referrals",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lead_referrals\" in Franchise Territory & Lead Routing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lead Referrals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-456-franchise-territory-lead-routing-app",
+                    "table": "lead_referrals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "referral_code": "referral_code",
+                        "external_lead_ref": "external_lead_ref",
+                        "customer_name": "customer_name",
+                        "customer_email": "customer_email",
+                        "customer_phone": "customer_phone",
+                        "territory_name": "territory_name",
+                        "locality_name": "locality_name",
+                        "postcode": "postcode",
+                        "service_id": "service_id",
+                        "enquiry_date": "enquiry_date",
+                        "routing_state": "routing_state",
+                        "matched_branch_ids_json": "matched_branch_ids_json",
+                        "matched_rule_ids_json": "matched_rule_ids_json",
+                        "active_cover_id": "active_cover_id",
+                        "pending_branch_id": "pending_branch_id",
+                        "owner_branch_id": "owner_branch_id",
+                        "owner_count": "owner_count",
+                        "delivery_count": "delivery_count",
+                        "currency_snapshot": "currency_snapshot",
+                        "indicative_fee_cents_snapshot": "indicative_fee_cents_snapshot",
+                        "routing_reason": "routing_reason",
+                        "sealed_handoff_json": "sealed_handoff_json",
+                        "sealed_handoff_sha256": "sealed_handoff_sha256",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "intake_channel_ref": "intake_channel_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Territory & Lead Routing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lead Referrals",
+                    "description": "Read-only reporting view bound to SQLite table \"lead_referrals\" in Franchise Territory & Lead Routing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_code",
+                    "type": "short_text",
+                    "label": "Referral Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_lead_ref",
+                    "type": "short_text",
+                    "label": "External Lead Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_phone",
+                    "type": "phone",
+                    "label": "Customer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "territory_name",
+                    "type": "short_text",
+                    "label": "Territory Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locality_name",
+                    "type": "short_text",
+                    "label": "Locality Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_id",
+                    "type": "number",
+                    "label": "Service",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_date",
+                    "type": "date",
+                    "label": "Enquiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "routing_state",
+                    "type": "short_text",
+                    "label": "Routing State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_branch_ids_json",
+                    "type": "long_text",
+                    "label": "Matched Branch Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_rule_ids_json",
+                    "type": "long_text",
+                    "label": "Matched Rule Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_cover_id",
+                    "type": "number",
+                    "label": "Active Cover",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_branch_id",
+                    "type": "number",
+                    "label": "Pending Branch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_branch_id",
+                    "type": "number",
+                    "label": "Owner Branch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_count",
+                    "type": "number",
+                    "label": "Owner Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_count",
+                    "type": "number",
+                    "label": "Delivery Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "indicative_fee_cents_snapshot",
+                    "type": "number",
+                    "label": "Indicative Fee (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "routing_reason",
+                    "type": "long_text",
+                    "label": "Routing Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_handoff_json",
+                    "type": "long_text",
+                    "label": "Sealed Handoff Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_handoff_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Handoff Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_channel_ref",
+                    "type": "short_text",
+                    "label": "Intake Channel Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lead Referrals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lead-referrals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lead Referrals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lead-referrals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lead Referrals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lead-referrals",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handoff-events",
+            "title": "Handoff Events",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handoff_events\" in Franchise Territory & Lead Routing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handoff Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-456-franchise-territory-lead-routing-app",
+                    "table": "handoff_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "event_code": "event_code",
+                        "referral_id": "referral_id",
+                        "event_type": "event_type",
+                        "from_branch_id": "from_branch_id",
+                        "to_branch_id": "to_branch_id",
+                        "actor_name": "actor_name",
+                        "reason": "reason",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "handoff_ticket_ref": "handoff_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Territory & Lead Routing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handoff Events",
+                    "description": "Read-only reporting view bound to SQLite table \"handoff_events\" in Franchise Territory & Lead Routing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_id",
+                    "type": "linked_record",
+                    "label": "Referral",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lead-referrals",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_branch_id",
+                    "type": "number",
+                    "label": "From Branch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_branch_id",
+                    "type": "number",
+                    "label": "To Branch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actor_name",
+                    "type": "short_text",
+                    "label": "Actor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_ticket_ref",
+                    "type": "short_text",
+                    "label": "Handoff Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handoff Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handoff-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Handoff Events by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handoff-events",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handoff Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handoff-events",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "branch-acceptances",
+            "title": "Branch Acceptances",
+            "icon": "GitBranch",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"branch_acceptances\" in Franchise Territory & Lead Routing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Branch Acceptances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-456-franchise-territory-lead-routing-app",
+                    "table": "branch_acceptances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "acceptance_code": "acceptance_code",
+                        "referral_id": "referral_id",
+                        "branch_id": "branch_id",
+                        "decision": "decision",
+                        "decided_by": "decided_by",
+                        "decided_at": "decided_at",
+                        "decision_note": "decision_note",
+                        "receipt_sha256": "receipt_sha256",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "operator_ack_ref": "operator_ack_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Territory & Lead Routing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Branch Acceptances",
+                    "description": "Read-only reporting view bound to SQLite table \"branch_acceptances\" in Franchise Territory & Lead Routing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acceptance_code",
+                    "type": "short_text",
+                    "label": "Acceptance Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_id",
+                    "type": "linked_record",
+                    "label": "Referral",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lead-referrals",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_id",
+                    "type": "number",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by",
+                    "type": "short_text",
+                    "label": "Decided By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_note",
+                    "type": "short_text",
+                    "label": "Decision Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_sha256",
+                    "type": "short_text",
+                    "label": "Receipt Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_ack_ref",
+                    "type": "short_text",
+                    "label": "Operator Ack Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Branch Acceptances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branch-acceptances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Branch Acceptances by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branch-acceptances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Branch Acceptances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:branch-acceptances",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-456-franchise-territory-lead-routing-app",
+            "name": "Franchise Territory & Lead Routing",
+            "description": "Assign incoming franchise enquiries by agreed territory, suburb/postcode, service, and enquiry date on a map-free postcode grid. Surface overlapping territory boundaries, resolve date-bounded temporary covers, track rejected handoffs, prevent duplicate lead delivery, and seal SHA-256 branch ownership acceptances.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-456-franchise-territory-lead-routing-forms",
+            "name": "Franchise Territory & Lead Routing Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Franchise Territory & Lead Routing's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-456-franchise-territory-lead-routing-app",
+                "linkedSoftnAppId": "@packApp:fl-456-franchise-territory-lead-routing-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "franchise-branches",
+                    "displayName": "Franchise Branches",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "service-offerings",
+                    "displayName": "Service Offerings",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "territory-rules",
+                    "displayName": "Territory Rules",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "temporary-covers",
+                    "displayName": "Temporary Covers",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lead-referrals",
+                    "displayName": "Lead Referrals",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handoff-events",
+                    "displayName": "Handoff Events",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "branch-acceptances",
+                    "displayName": "Branch Acceptances",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_franchise_branches",
+                    "kind": "chart",
+                    "name": "Total Franchise Branches",
+                    "spec": {
+                        "formId": "@pack:franchise-branches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_service_offerings",
+                    "kind": "chart",
+                    "name": "Total Service Offerings",
+                    "spec": {
+                        "formId": "@pack:service-offerings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_service_offerings",
+                    "kind": "chart",
+                    "name": "Service Offerings by Category",
+                    "spec": {
+                        "formId": "@pack:service-offerings",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_territory_rules",
+                    "kind": "chart",
+                    "name": "Total Territory Rules",
+                    "spec": {
+                        "formId": "@pack:territory-rules",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_temporary_covers",
+                    "kind": "chart",
+                    "name": "Total Temporary Covers",
+                    "spec": {
+                        "formId": "@pack:temporary-covers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Franchise Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:franchise-branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Service Offerings",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:service-offerings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Service Offerings by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:service-offerings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Territory Rules",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:territory-rules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Temporary Covers",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:temporary-covers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "franchise-branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "franchise-branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "franchise-branches",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "franchise-branches",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "service-offerings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-offerings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "territory-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "territory-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "temporary-covers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "temporary-covers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lead-referrals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lead-referrals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handoff-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handoff-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branch-acceptances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branch-acceptances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "franchise-branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "franchise-branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-offerings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-offerings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "territory-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "territory-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "temporary-covers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "temporary-covers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lead-referrals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lead-referrals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handoff-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handoff-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branch-acceptances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branch-acceptances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

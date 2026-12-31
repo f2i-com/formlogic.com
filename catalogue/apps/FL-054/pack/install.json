@@ -1,0 +1,2518 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-054-physical-key-register",
+    "name": "FL-054 · Physical Key Register & Borrowing (SoftN + Reports)",
+    "description": "Australian property and strata physical key cabinet register: manage neutral cabinet hook codes, enforce single-custodian key sign-out rules, track due times, overdue loans and reversible returns, run shift-change empty-hook handover audits, and record key deposits and rekey charges manually. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-054",
+      "FL-054",
+      "key cabinet",
+      "key sign-out",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "hooks",
+      "title": "Hooks",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"hooks\" in FL-054 · Physical Key Register & Borrowing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Hooks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-054-physical-key-register-app",
+          "table": "hooks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "hook_code": "hook_code",
+            "cabinet_name": "cabinet_name",
+            "row_label": "row_label",
+            "position_no": "position_no",
+            "zone": "zone",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-054 · Physical Key Register & Borrowing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Hooks",
+          "description": "Read-only reporting view bound to SQLite table \"hooks\" in FL-054 · Physical Key Register & Borrowing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hook_code",
+          "type": "short_text",
+          "label": "Hook Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cabinet_name",
+          "type": "short_text",
+          "label": "Cabinet Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "row_label",
+          "type": "short_text",
+          "label": "Row Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "position_no",
+          "type": "number",
+          "label": "Position No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "zone",
+          "type": "short_text",
+          "label": "Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Hooks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:hooks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Hooks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:hooks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Hooks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:hooks",
+                "titleField": "hook_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "borrowers",
+      "title": "Borrowers",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"borrowers\" in FL-054 · Physical Key Register & Borrowing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Borrowers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-054-physical-key-register-app",
+          "table": "borrowers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "borrower_code": "borrower_code",
+            "full_name": "full_name",
+            "borrower_type": "borrower_type",
+            "company_name": "company_name",
+            "phone": "phone",
+            "email": "email",
+            "licence_number": "licence_number",
+            "id_ref_last4": "id_ref_last4",
+            "id_doc_url": "id_doc_url",
+            "loan_limit_override": "loan_limit_override",
+            "status": "status",
+            "notes": "notes",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-054 · Physical Key Register & Borrowing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Borrowers",
+          "description": "Read-only reporting view bound to SQLite table \"borrowers\" in FL-054 · Physical Key Register & Borrowing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "borrower_code",
+          "type": "short_text",
+          "label": "Borrower Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "borrower_type",
+          "type": "short_text",
+          "label": "Borrower Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "company_name",
+          "type": "short_text",
+          "label": "Company Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "licence_number",
+          "type": "short_text",
+          "label": "Licence Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "id_ref_last4",
+          "type": "short_text",
+          "label": "Id Ref Last4",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "id_doc_url",
+          "type": "url",
+          "label": "Id Doc URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "loan_limit_override",
+          "type": "number",
+          "label": "Loan Limit Override",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Borrowers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:borrowers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Borrowers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:borrowers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Borrowers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:borrowers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "keys",
+      "title": "Keys",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"keys\" in FL-054 · Physical Key Register & Borrowing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Keys",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-054-physical-key-register-app",
+          "table": "keys",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "key_code": "key_code",
+            "hook_id": "hook_id",
+            "property_label": "property_label",
+            "key_type": "key_type",
+            "key_count": "key_count",
+            "tag_colour": "tag_colour",
+            "status": "status",
+            "current_loan_id": "current_loan_id",
+            "last_borrower_id": "last_borrower_id",
+            "last_checked_out_at": "last_checked_out_at",
+            "last_returned_at": "last_returned_at",
+            "master_system_ref": "master_system_ref",
+            "locksmith_notes": "locksmith_notes",
+            "replacement_cost_cents": "replacement_cost_cents",
+            "internal_notes": "internal_notes",
+            "security_tier": "security_tier",
+            "photo_url": "photo_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-054 · Physical Key Register & Borrowing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Keys",
+          "description": "Read-only reporting view bound to SQLite table \"keys\" in FL-054 · Physical Key Register & Borrowing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "key_code",
+          "type": "short_text",
+          "label": "Key Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "hook_id",
+          "type": "linked_record",
+          "label": "Hook",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:hooks",
+            "displayFieldIds": [
+              "hook_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_label",
+          "type": "short_text",
+          "label": "Property Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "key_type",
+          "type": "short_text",
+          "label": "Key Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "key_count",
+          "type": "number",
+          "label": "Key Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tag_colour",
+          "type": "short_text",
+          "label": "Tag Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_loan_id",
+          "type": "short_text",
+          "label": "Current Loan",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_borrower_id",
+          "type": "short_text",
+          "label": "Last Borrower",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_checked_out_at",
+          "type": "short_text",
+          "label": "Last Checked Out At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_returned_at",
+          "type": "short_text",
+          "label": "Last Returned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "master_system_ref",
+          "type": "short_text",
+          "label": "Master System Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locksmith_notes",
+          "type": "long_text",
+          "label": "Locksmith Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_cost_cents",
+          "type": "number",
+          "label": "Replacement Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "security_tier",
+          "type": "short_text",
+          "label": "Security Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Keys",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:keys",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Keys by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:keys",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Keys",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:keys",
+                "titleField": "property_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "loans",
+      "title": "Loans",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"loans\" in FL-054 · Physical Key Register & Borrowing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Loans",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-054-physical-key-register-app",
+          "table": "loans",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "loan_number": "loan_number",
+            "key_id": "key_id",
+            "borrower_id": "borrower_id",
+            "hook_id_at_checkout": "hook_id_at_checkout",
+            "purpose": "purpose",
+            "status": "status",
+            "key_code_snapshot": "key_code_snapshot",
+            "hook_code_snapshot": "hook_code_snapshot",
+            "property_label_snapshot": "property_label_snapshot",
+            "borrower_name_snapshot": "borrower_name_snapshot",
+            "borrower_type_snapshot": "borrower_type_snapshot",
+            "key_count_out": "key_count_out",
+            "checked_out_at": "checked_out_at",
+            "due_at": "due_at",
+            "returned_at": "returned_at",
+            "return_id": "return_id",
+            "extension_count": "extension_count",
+            "issued_by_actor_id": "issued_by_actor_id",
+            "notes": "notes",
+            "owner_user_id": "owner_user_id",
+            "handover_note": "handover_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-054 · Physical Key Register & Borrowing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Loans",
+          "description": "Read-only reporting view bound to SQLite table \"loans\" in FL-054 · Physical Key Register & Borrowing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "loan_number",
+          "type": "short_text",
+          "label": "Loan Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "key_id",
+          "type": "linked_record",
+          "label": "Key",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:keys",
+            "displayFieldIds": [
+              "property_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "borrower_id",
+          "type": "linked_record",
+          "label": "Borrower",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:borrowers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "hook_id_at_checkout",
+          "type": "short_text",
+          "label": "Hook Id At Checkout",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purpose",
+          "type": "short_text",
+          "label": "Purpose",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "key_code_snapshot",
+          "type": "short_text",
+          "label": "Key Code Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "hook_code_snapshot",
+          "type": "short_text",
+          "label": "Hook Code Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_label_snapshot",
+          "type": "short_text",
+          "label": "Property Label Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "borrower_name_snapshot",
+          "type": "short_text",
+          "label": "Borrower Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "borrower_type_snapshot",
+          "type": "short_text",
+          "label": "Borrower Type Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "key_count_out",
+          "type": "number",
+          "label": "Key Count Out",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_out_at",
+          "type": "short_text",
+          "label": "Checked Out At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_at",
+          "type": "short_text",
+          "label": "Due At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_id",
+          "type": "linked_record",
+          "label": "Return",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:returns",
+            "displayFieldIds": [
+              "return_number",
+              "returned_hook_code_snapshot"
+            ]
+          }
+        },
+        {
+          "id": "extension_count",
+          "type": "number",
+          "label": "Extension Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_by_actor_id",
+          "type": "short_text",
+          "label": "Issued By Actor",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_note",
+          "type": "short_text",
+          "label": "Handover Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Loans",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:loans",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Loans by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:loans",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Loans",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:loans",
+                "titleField": "loan_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "returns",
+      "title": "Returns",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in FL-054 · Physical Key Register & Borrowing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Returns",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-054-physical-key-register-app",
+          "table": "returns",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "return_number": "return_number",
+            "loan_id": "loan_id",
+            "key_id": "key_id",
+            "borrower_id": "borrower_id",
+            "returned_hook_id": "returned_hook_id",
+            "returned_hook_code_snapshot": "returned_hook_code_snapshot",
+            "key_count_in": "key_count_in",
+            "condition": "condition",
+            "returned_at": "returned_at",
+            "was_overdue": "was_overdue",
+            "overdue_minutes": "overdue_minutes",
+            "returned_by_name": "returned_by_name",
+            "received_by_actor_id": "received_by_actor_id",
+            "notes": "notes",
+            "is_void": "is_void",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-054 · Physical Key Register & Borrowing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Returns",
+          "description": "Read-only reporting view bound to SQLite table \"returns\" in FL-054 · Physical Key Register & Borrowing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_number",
+          "type": "short_text",
+          "label": "Return Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "loan_id",
+          "type": "linked_record",
+          "label": "Loan",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:loans",
+            "displayFieldIds": [
+              "loan_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "key_id",
+          "type": "linked_record",
+          "label": "Key",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:keys",
+            "displayFieldIds": [
+              "property_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "borrower_id",
+          "type": "linked_record",
+          "label": "Borrower",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:borrowers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "returned_hook_id",
+          "type": "short_text",
+          "label": "Returned Hook",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_hook_code_snapshot",
+          "type": "short_text",
+          "label": "Returned Hook Code Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "key_count_in",
+          "type": "number",
+          "label": "Key Count In",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition",
+          "type": "short_text",
+          "label": "Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "was_overdue",
+          "type": "number",
+          "label": "Was Overdue",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overdue_minutes",
+          "type": "number",
+          "label": "Overdue Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_by_name",
+          "type": "short_text",
+          "label": "Returned By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_by_actor_id",
+          "type": "short_text",
+          "label": "Received By Actor",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_void",
+          "type": "number",
+          "label": "Is Void",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Returns",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:returns",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Returns by Condition",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:returns",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "condition",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Returns",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:returns",
+                "titleField": "return_number",
+                "limit": 10,
+                "subtitleField": "returned_hook_code_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "key-holds",
+      "title": "Key Holds",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"key_holds\" in FL-054 · Physical Key Register & Borrowing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Key Holds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-054-physical-key-register-app",
+          "table": "key_holds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "hold_number": "hold_number",
+            "key_id": "key_id",
+            "borrower_id": "borrower_id",
+            "needed_from": "needed_from",
+            "needed_until": "needed_until",
+            "purpose": "purpose",
+            "status": "status",
+            "fulfilled_loan_id": "fulfilled_loan_id",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-054 · Physical Key Register & Borrowing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Key Holds",
+          "description": "Read-only reporting view bound to SQLite table \"key_holds\" in FL-054 · Physical Key Register & Borrowing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_number",
+          "type": "short_text",
+          "label": "Hold Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "key_id",
+          "type": "linked_record",
+          "label": "Key",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:keys",
+            "displayFieldIds": [
+              "property_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "borrower_id",
+          "type": "linked_record",
+          "label": "Borrower",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:borrowers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "needed_from",
+          "type": "short_text",
+          "label": "Needed From",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "needed_until",
+          "type": "short_text",
+          "label": "Needed Until",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "purpose",
+          "type": "short_text",
+          "label": "Purpose",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fulfilled_loan_id",
+          "type": "short_text",
+          "label": "Fulfilled Loan",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Key Holds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:key-holds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Key Holds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:key-holds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Key Holds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:key-holds",
+                "titleField": "hold_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "shift-audits",
+      "title": "Shift AUDits",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"shift_audits\" in FL-054 · Physical Key Register & Borrowing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Shift AUDits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-054-physical-key-register-app",
+          "table": "shift_audits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "audit_number": "audit_number",
+            "shift_label": "shift_label",
+            "checked_by_name": "checked_by_name",
+            "checked_by_actor_id": "checked_by_actor_id",
+            "total_active_keys": "total_active_keys",
+            "in_cabinet_count": "in_cabinet_count",
+            "on_loan_count": "on_loan_count",
+            "overdue_count": "overdue_count",
+            "empty_hook_count": "empty_hook_count",
+            "lost_key_count": "lost_key_count",
+            "discrepancy_notes": "discrepancy_notes",
+            "snapshot_json": "snapshot_json",
+            "handover_signed_by": "handover_signed_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-054 · Physical Key Register & Borrowing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Shift AUDits",
+          "description": "Read-only reporting view bound to SQLite table \"shift_audits\" in FL-054 · Physical Key Register & Borrowing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "audit_number",
+          "type": "short_text",
+          "label": "AUDit Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_label",
+          "type": "short_text",
+          "label": "Shift Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "checked_by_name",
+          "type": "short_text",
+          "label": "Checked By Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "checked_by_actor_id",
+          "type": "short_text",
+          "label": "Checked By Actor",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "total_active_keys",
+          "type": "number",
+          "label": "Total Active Keys",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "in_cabinet_count",
+          "type": "number",
+          "label": "In Cabinet Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "on_loan_count",
+          "type": "number",
+          "label": "On Loan Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overdue_count",
+          "type": "number",
+          "label": "Overdue Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "empty_hook_count",
+          "type": "number",
+          "label": "Empty Hook Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lost_key_count",
+          "type": "number",
+          "label": "Lost Key Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "discrepancy_notes",
+          "type": "long_text",
+          "label": "Discrepancy Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_json",
+          "type": "long_text",
+          "label": "Snapshot Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_signed_by",
+          "type": "short_text",
+          "label": "Handover Signed By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Shift AUDits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shift-audits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Shift AUDits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:shift-audits",
+                "titleField": "audit_number",
+                "limit": 10,
+                "subtitleField": "shift_label"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-054 · Physical Key Register & Borrowing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-054-physical-key-register-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "charge_number": "charge_number",
+            "borrower_id": "borrower_id",
+            "loan_id": "loan_id",
+            "key_id": "key_id",
+            "bucket": "bucket",
+            "description": "description",
+            "amount_cents": "amount_cents",
+            "status": "status",
+            "void_reason": "void_reason",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-054 · Physical Key Register & Borrowing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-054 · Physical Key Register & Borrowing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_number",
+          "type": "short_text",
+          "label": "Charge Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "borrower_id",
+          "type": "linked_record",
+          "label": "Borrower",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:borrowers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "loan_id",
+          "type": "linked_record",
+          "label": "Loan",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:loans",
+            "displayFieldIds": [
+              "loan_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "key_id",
+          "type": "linked_record",
+          "label": "Key",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:keys",
+            "displayFieldIds": [
+              "property_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bucket",
+          "type": "short_text",
+          "label": "Bucket",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-054 · Physical Key Register & Borrowing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-054-physical-key-register-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "receipt_number": "receipt_number",
+            "borrower_id": "borrower_id",
+            "loan_id": "loan_id",
+            "bucket": "bucket",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "paid_at": "paid_at",
+            "recorded_by_actor_id": "recorded_by_actor_id",
+            "notes": "notes",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-054 · Physical Key Register & Borrowing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-054 · Physical Key Register & Borrowing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_number",
+          "type": "short_text",
+          "label": "Receipt Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "borrower_id",
+          "type": "linked_record",
+          "label": "Borrower",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:borrowers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "loan_id",
+          "type": "linked_record",
+          "label": "Loan",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:loans",
+            "displayFieldIds": [
+              "loan_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bucket",
+          "type": "short_text",
+          "label": "Bucket",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_at",
+          "type": "short_text",
+          "label": "Paid At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by_actor_id",
+          "type": "short_text",
+          "label": "Recorded By Actor",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-054-physical-key-register-app",
+      "name": "FL-054 · Physical Key Register & Borrowing",
+      "description": "Australian property and strata physical key cabinet register: manage neutral cabinet hook codes, enforce single-custodian key sign-out rules, track due times, overdue loans and reversible returns, run shift-change empty-hook handover audits, and record key deposits and rekey charges manually.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-054-physical-key-register-forms",
+      "name": "FL-054 · Physical Key Register & Borrowing Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-054 · Physical Key Register & Borrowing's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-054-physical-key-register-app",
+        "linkedSoftnAppId": "@packApp:fl-054-physical-key-register-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "hooks",
+          "displayName": "Hooks",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "borrowers",
+          "displayName": "Borrowers",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "keys",
+          "displayName": "Keys",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "loans",
+          "displayName": "Loans",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "returns",
+          "displayName": "Returns",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "key-holds",
+          "displayName": "Key Holds",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "shift-audits",
+          "displayName": "Shift AUDits",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_hooks",
+          "kind": "chart",
+          "name": "Total Hooks",
+          "spec": {
+            "formId": "@pack:hooks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_hooks",
+          "kind": "chart",
+          "name": "Hooks by Status",
+          "spec": {
+            "formId": "@pack:hooks",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_borrowers",
+          "kind": "chart",
+          "name": "Total Borrowers",
+          "spec": {
+            "formId": "@pack:borrowers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_borrowers",
+          "kind": "chart",
+          "name": "Borrowers by Status",
+          "spec": {
+            "formId": "@pack:borrowers",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_keys",
+          "kind": "chart",
+          "name": "Total Keys",
+          "spec": {
+            "formId": "@pack:keys",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_loans",
+          "kind": "chart",
+          "name": "Total Loans",
+          "spec": {
+            "formId": "@pack:loans",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Hooks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:hooks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Hooks by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:hooks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Borrowers",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:borrowers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Borrowers by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:borrowers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Keys",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:keys",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Loans",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:loans",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "hooks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "hooks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "borrowers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "borrowers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "keys",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "keys",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "loans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "loans",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "key-holds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "key-holds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shift-audits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shift-audits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "hooks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "hooks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "borrowers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "borrowers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "keys",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "keys",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "loans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "loans",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "key-holds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "key-holds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shift-audits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shift-audits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

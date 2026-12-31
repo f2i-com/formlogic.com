@@ -1,0 +1,2167 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-103-livestock-agistment-billing",
+    "name": "FL-103 · Livestock Agistment & Paddock Billing (SoftN + Reports)",
+    "description": "Australian pastoral agistment and grazing lease management workspace tracking livestock owners, herds/mobs, paddocks, arrival/transfer/head-count/departure movements, seasonal rate schedules, head-day agistment statements guaranteeing transfer days are never billed twice, printable statement & movement proof sheets, and manual agistment payment ledgers. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-103",
+      "FL-103",
+      "grazing lease",
+      "pasture rental",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "paddocks",
+      "title": "Paddocks",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"paddocks\" in FL-103 · Livestock Agistment & Paddock Billing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Paddocks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-103-livestock-agistment-billing-app",
+          "table": "paddocks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "paddock_code": "paddock_code",
+            "name": "name",
+            "area_tenths": "area_tenths",
+            "capacity_head": "capacity_head",
+            "daily_rate_cents": "daily_rate_cents",
+            "pasture_cost_per_head_day_cents": "pasture_cost_per_head_day_cents",
+            "water_source": "water_source",
+            "pasture_type": "pasture_type",
+            "internal_paddock_notes": "internal_paddock_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-103 · Livestock Agistment & Paddock Billing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Paddocks",
+          "description": "Read-only reporting view bound to SQLite table \"paddocks\" in FL-103 · Livestock Agistment & Paddock Billing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paddock_code",
+          "type": "short_text",
+          "label": "Paddock Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "area_tenths",
+          "type": "number",
+          "label": "Area Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity_head",
+          "type": "number",
+          "label": "Capacity Head",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pasture_cost_per_head_day_cents",
+          "type": "number",
+          "label": "Pasture Cost Per Head Day (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "water_source",
+          "type": "short_text",
+          "label": "Water Source",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pasture_type",
+          "type": "short_text",
+          "label": "Pasture Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_paddock_notes",
+          "type": "long_text",
+          "label": "Internal Paddock Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Paddocks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:paddocks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Paddocks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:paddocks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Paddocks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:paddocks",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "owners",
+      "title": "Owners",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"owners\" in FL-103 · Livestock Agistment & Paddock Billing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Owners",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-103-livestock-agistment-billing-app",
+          "table": "owners",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "owner_code": "owner_code",
+            "full_name": "full_name",
+            "trading_name": "trading_name",
+            "pic_number": "pic_number",
+            "email": "email",
+            "phone": "phone",
+            "property_address": "property_address",
+            "website_url": "website_url",
+            "owner_user_id": "owner_user_id",
+            "internal_credit_notes": "internal_credit_notes",
+            "bank_reference_notes": "bank_reference_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-103 · Livestock Agistment & Paddock Billing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Owners",
+          "description": "Read-only reporting view bound to SQLite table \"owners\" in FL-103 · Livestock Agistment & Paddock Billing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_code",
+          "type": "short_text",
+          "label": "Owner Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trading_name",
+          "type": "short_text",
+          "label": "Trading Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pic_number",
+          "type": "short_text",
+          "label": "Pic Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_address",
+          "type": "long_text",
+          "label": "Property Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "website_url",
+          "type": "url",
+          "label": "Website URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_credit_notes",
+          "type": "long_text",
+          "label": "Internal Credit Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_reference_notes",
+          "type": "long_text",
+          "label": "Bank Reference Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Owners",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Owners by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Owners",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:owners",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "herds",
+      "title": "Herds",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"herds\" in FL-103 · Livestock Agistment & Paddock Billing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Herds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-103-livestock-agistment-billing-app",
+          "table": "herds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "herd_code": "herd_code",
+            "owner_id": "owner_id",
+            "owner_user_id": "owner_user_id",
+            "herd_name": "herd_name",
+            "species": "species",
+            "pic_nlis_ref": "pic_nlis_ref",
+            "arrival_date": "arrival_date",
+            "departure_date": "departure_date",
+            "current_paddock_id": "current_paddock_id",
+            "current_head_count": "current_head_count",
+            "internal_herd_notes": "internal_herd_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-103 · Livestock Agistment & Paddock Billing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Herds",
+          "description": "Read-only reporting view bound to SQLite table \"herds\" in FL-103 · Livestock Agistment & Paddock Billing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "herd_code",
+          "type": "short_text",
+          "label": "Herd Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_id",
+          "type": "short_text",
+          "label": "Owner",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "herd_name",
+          "type": "short_text",
+          "label": "Herd Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "species",
+          "type": "short_text",
+          "label": "Species",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pic_nlis_ref",
+          "type": "short_text",
+          "label": "Pic Nlis Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "arrival_date",
+          "type": "date",
+          "label": "Arrival Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "departure_date",
+          "type": "date",
+          "label": "Departure Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_paddock_id",
+          "type": "short_text",
+          "label": "Current Paddock",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_head_count",
+          "type": "number",
+          "label": "Current Head Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_herd_notes",
+          "type": "long_text",
+          "label": "Internal Herd Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Herds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:herds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Herds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:herds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Herds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:herds",
+                "titleField": "herd_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "movements",
+      "title": "Movements",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"movements\" in FL-103 · Livestock Agistment & Paddock Billing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Movements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-103-livestock-agistment-billing-app",
+          "table": "movements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "herd_id": "herd_id",
+            "owner_id": "owner_id",
+            "owner_user_id": "owner_user_id",
+            "sequence_no": "sequence_no",
+            "movement_type": "movement_type",
+            "movement_date": "movement_date",
+            "from_paddock_id": "from_paddock_id",
+            "to_paddock_id": "to_paddock_id",
+            "head_delta": "head_delta",
+            "head_count_after": "head_count_after",
+            "fodder_cost_cents": "fodder_cost_cents",
+            "vet_cost_cents": "vet_cost_cents",
+            "notes": "notes",
+            "is_voided": "is_voided",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-103 · Livestock Agistment & Paddock Billing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Movements",
+          "description": "Read-only reporting view bound to SQLite table \"movements\" in FL-103 · Livestock Agistment & Paddock Billing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "herd_id",
+          "type": "linked_record",
+          "label": "Herd",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:herds",
+            "displayFieldIds": [
+              "herd_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_id",
+          "type": "short_text",
+          "label": "Owner",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sequence_no",
+          "type": "number",
+          "label": "Sequence No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "movement_type",
+          "type": "short_text",
+          "label": "Movement Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "movement_date",
+          "type": "date",
+          "label": "Movement Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_paddock_id",
+          "type": "short_text",
+          "label": "From Paddock",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "to_paddock_id",
+          "type": "short_text",
+          "label": "To Paddock",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "head_delta",
+          "type": "number",
+          "label": "Head Delta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "head_count_after",
+          "type": "number",
+          "label": "Head Count After",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fodder_cost_cents",
+          "type": "number",
+          "label": "Fodder Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vet_cost_cents",
+          "type": "number",
+          "label": "Vet Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_voided",
+          "type": "number",
+          "label": "Is Voided",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Movements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:movements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Movements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:movements",
+                "titleField": "sequence_no",
+                "limit": 10,
+                "subtitleField": "movement_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rates",
+      "title": "Rates",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rates\" in FL-103 · Livestock Agistment & Paddock Billing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-103-livestock-agistment-billing-app",
+          "table": "rates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "paddock_id": "paddock_id",
+            "species": "species",
+            "label": "label",
+            "daily_rate_cents": "daily_rate_cents",
+            "effective_from": "effective_from",
+            "effective_to": "effective_to",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-103 · Livestock Agistment & Paddock Billing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rates",
+          "description": "Read-only reporting view bound to SQLite table \"rates\" in FL-103 · Livestock Agistment & Paddock Billing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paddock_id",
+          "type": "linked_record",
+          "label": "Paddock",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:paddocks",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "species",
+          "type": "short_text",
+          "label": "Species",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "effective_from",
+          "type": "short_text",
+          "label": "Effective From",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "effective_to",
+          "type": "short_text",
+          "label": "Effective To",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rates",
+                "titleField": "label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "statements",
+      "title": "Statements",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"statements\" in FL-103 · Livestock Agistment & Paddock Billing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Statements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-103-livestock-agistment-billing-app",
+          "table": "statements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "statement_number": "statement_number",
+            "owner_id": "owner_id",
+            "owner_user_id": "owner_user_id",
+            "period_start": "period_start",
+            "period_end": "period_end",
+            "due_date": "due_date",
+            "total_head_days": "total_head_days",
+            "subtotal_cents": "subtotal_cents",
+            "gst_percent_snapshot": "gst_percent_snapshot",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "waived_cents": "waived_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "gross_margin_cents": "gross_margin_cents",
+            "status": "status",
+            "cancel_reason": "cancel_reason",
+            "reviewed_by": "reviewed_by",
+            "reviewed_at": "reviewed_at",
+            "statement_notes": "statement_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-103 · Livestock Agistment & Paddock Billing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Statements",
+          "description": "Read-only reporting view bound to SQLite table \"statements\" in FL-103 · Livestock Agistment & Paddock Billing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "statement_number",
+          "type": "short_text",
+          "label": "Statement Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_id",
+          "type": "short_text",
+          "label": "Owner",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_start",
+          "type": "short_text",
+          "label": "Period Start",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_end",
+          "type": "short_text",
+          "label": "Period End",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "total_head_days",
+          "type": "number",
+          "label": "Total Head Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_percent_snapshot",
+          "type": "number",
+          "label": "GST Percent Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waived_cents",
+          "type": "number",
+          "label": "Waived (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_margin_cents",
+          "type": "number",
+          "label": "Gross Margin (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewed_by",
+          "type": "short_text",
+          "label": "Reviewed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewed_at",
+          "type": "short_text",
+          "label": "Reviewed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "statement_notes",
+          "type": "long_text",
+          "label": "Statement Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Statements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:statements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Statements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:statements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Statements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:statements",
+                "titleField": "statement_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "statement-lines",
+      "title": "Statement Lines",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"statement_lines\" in FL-103 · Livestock Agistment & Paddock Billing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Statement Lines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-103-livestock-agistment-billing-app",
+          "table": "statement_lines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "statement_id": "statement_id",
+            "herd_id": "herd_id",
+            "paddock_id": "paddock_id",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "days_count": "days_count",
+            "head_count": "head_count",
+            "head_days": "head_days",
+            "daily_rate_cents": "daily_rate_cents",
+            "line_subtotal_cents": "line_subtotal_cents",
+            "pasture_cost_cents": "pasture_cost_cents",
+            "rate_label": "rate_label"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-103 · Livestock Agistment & Paddock Billing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Statement Lines",
+          "description": "Read-only reporting view bound to SQLite table \"statement_lines\" in FL-103 · Livestock Agistment & Paddock Billing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "statement_id",
+          "type": "linked_record",
+          "label": "Statement",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:statements",
+            "displayFieldIds": [
+              "statement_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "herd_id",
+          "type": "linked_record",
+          "label": "Herd",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:herds",
+            "displayFieldIds": [
+              "herd_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "paddock_id",
+          "type": "linked_record",
+          "label": "Paddock",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:paddocks",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "days_count",
+          "type": "number",
+          "label": "Days Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "head_count",
+          "type": "number",
+          "label": "Head Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "head_days",
+          "type": "number",
+          "label": "Head Days",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "line_subtotal_cents",
+          "type": "number",
+          "label": "Line Subtotal (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pasture_cost_cents",
+          "type": "number",
+          "label": "Pasture Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_label",
+          "type": "short_text",
+          "label": "Rate Label",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Statement Lines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:statement-lines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Statement Lines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:statement-lines",
+                "titleField": "start_date",
+                "limit": 10,
+                "subtitleField": "end_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "statement-payments",
+      "title": "Statement Payments",
+      "icon": "Tractor",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"statement_payments\" in FL-103 · Livestock Agistment & Paddock Billing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Statement Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-103-livestock-agistment-billing-app",
+          "table": "statement_payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "statement_id": "statement_id",
+            "payment_type": "payment_type",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "reference": "reference",
+            "recorded_by": "recorded_by",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-103 · Livestock Agistment & Paddock Billing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Statement Payments",
+          "description": "Read-only reporting view bound to SQLite table \"statement_payments\" in FL-103 · Livestock Agistment & Paddock Billing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "statement_id",
+          "type": "linked_record",
+          "label": "Statement",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:statements",
+            "displayFieldIds": [
+              "statement_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "payment_type",
+          "type": "short_text",
+          "label": "Payment Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Statement Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:statement-payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Statement Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:statement-payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Statement Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:statement-payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-103-livestock-agistment-billing-app",
+      "name": "FL-103 · Livestock Agistment & Paddock Billing",
+      "description": "Australian pastoral agistment and grazing lease management workspace tracking livestock owners, herds/mobs, paddocks, arrival/transfer/head-count/departure movements, seasonal rate schedules, head-day agistment statements guaranteeing transfer days are never billed twice, printable statement & movement proof sheets, and manual agistment payment ledgers.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-103-livestock-agistment-billing-forms",
+      "name": "FL-103 · Livestock Agistment & Paddock Billing Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-103 · Livestock Agistment & Paddock Billing's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-103-livestock-agistment-billing-app",
+        "linkedSoftnAppId": "@packApp:fl-103-livestock-agistment-billing-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "paddocks",
+          "displayName": "Paddocks",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "owners",
+          "displayName": "Owners",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "herds",
+          "displayName": "Herds",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "movements",
+          "displayName": "Movements",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rates",
+          "displayName": "Rates",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "statements",
+          "displayName": "Statements",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "statement-lines",
+          "displayName": "Statement Lines",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "statement-payments",
+          "displayName": "Statement Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_paddocks",
+          "kind": "chart",
+          "name": "Total Paddocks",
+          "spec": {
+            "formId": "@pack:paddocks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_paddocks",
+          "kind": "chart",
+          "name": "Paddocks by Status",
+          "spec": {
+            "formId": "@pack:paddocks",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_owners",
+          "kind": "chart",
+          "name": "Total Owners",
+          "spec": {
+            "formId": "@pack:owners",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_owners",
+          "kind": "chart",
+          "name": "Owners by Status",
+          "spec": {
+            "formId": "@pack:owners",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_herds",
+          "kind": "chart",
+          "name": "Total Herds",
+          "spec": {
+            "formId": "@pack:herds",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_movements",
+          "kind": "chart",
+          "name": "Total Movements",
+          "spec": {
+            "formId": "@pack:movements",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Paddocks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:paddocks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Paddocks by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:paddocks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Owners",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Owners by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Herds",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:herds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Movements",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:movements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "paddocks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "paddocks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "herds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "herds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "statements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "statements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "statement-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "statement-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "statement-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "statement-payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "paddocks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "paddocks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "herds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "herds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "statements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "statements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "statement-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "statement-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "statement-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "statement-payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

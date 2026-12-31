@@ -1,0 +1,2085 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-452-retail-loyalty-stamps-rewards",
+        "name": "Loyalty Stamps (SoftN + Forms)",
+        "description": "Issue loyalty stamps from eligible completed receipts under dated earning rules, enforce one entry per business and receipt with atomic cross-branch reward redemptions, flag supervisor exceptions when reversed receipts funded used rewards, seal branch-by-branch reconciliations, and serve private customer statements without staff notes.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-452",
+            "retail",
+            "cafe",
+            "loyalty",
+            "stamps",
+            "rewards",
+            "multi-branch"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "loyalty-members",
+            "title": "Loyalty Members",
+            "icon": "Award",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"loyalty_members\" in Loyalty Stamps.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loyalty Members",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-452-retail-loyalty-stamps-rewards-app",
+                    "table": "loyalty_members",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "member_code": "member_code",
+                        "display_name": "display_name",
+                        "home_branch": "home_branch",
+                        "contact_email": "contact_email",
+                        "card_url": "card_url",
+                        "public_notes": "public_notes",
+                        "card_tier_note": "card_tier_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loyalty Members",
+                    "description": "Synced live to SQLite table \"loyalty_members\" in Loyalty Stamps. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "member_code",
+                    "type": "short_text",
+                    "label": "Member Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "home_branch",
+                    "type": "short_text",
+                    "label": "Home Branch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "card_url",
+                    "type": "url",
+                    "label": "Card URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "card_tier_note",
+                    "type": "short_text",
+                    "label": "Card Tier Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loyalty Members",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loyalty-members",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loyalty Members",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loyalty-members",
+                                "titleField": "member_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rule-versions",
+            "title": "Rule Versions",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rule_versions\" in Loyalty Stamps.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rule Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-452-retail-loyalty-stamps-rewards-app",
+                    "table": "rule_versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rule_code": "rule_code",
+                        "rule_name": "rule_name",
+                        "stamps_per_reward": "stamps_per_reward",
+                        "min_receipt_cents": "min_receipt_cents",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "reward_title": "reward_title",
+                        "reward_value_cents": "reward_value_cents",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rule_policy_ref": "rule_policy_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Loyalty Stamps application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rule Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"rule_versions\" in Loyalty Stamps. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_code",
+                    "type": "short_text",
+                    "label": "Rule Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_name",
+                    "type": "short_text",
+                    "label": "Rule Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stamps_per_reward",
+                    "type": "number",
+                    "label": "Stamps Per Reward",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_receipt_cents",
+                    "type": "number",
+                    "label": "Min Receipt (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reward_title",
+                    "type": "short_text",
+                    "label": "Reward Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reward_value_cents",
+                    "type": "number",
+                    "label": "Reward Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_policy_ref",
+                    "type": "short_text",
+                    "label": "Rule Policy Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rule Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rule-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rule Versions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rule-versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rule Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rule-versions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "eligible-receipts",
+            "title": "Eligible Receipts",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"eligible_receipts\" in Loyalty Stamps.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Eligible Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-452-retail-loyalty-stamps-rewards-app",
+                    "table": "eligible_receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "receipt_code": "receipt_code",
+                        "member_id": "member_id",
+                        "rule_version_id": "rule_version_id",
+                        "branch_code": "branch_code",
+                        "counter_code": "counter_code",
+                        "receipt_date": "receipt_date",
+                        "receipt_total_cents": "receipt_total_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "stamps_issued": "stamps_issued",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "pos_register_ref": "pos_register_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Loyalty Stamps application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Eligible Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"eligible_receipts\" in Loyalty Stamps. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "member_id",
+                    "type": "linked_record",
+                    "label": "Member",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loyalty-members",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rule_version_id",
+                    "type": "linked_record",
+                    "label": "Rule Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rule-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "counter_code",
+                    "type": "short_text",
+                    "label": "Counter Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_date",
+                    "type": "date",
+                    "label": "Receipt Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_total_cents",
+                    "type": "number",
+                    "label": "Receipt Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stamps_issued",
+                    "type": "number",
+                    "label": "Stamps Issued",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pos_register_ref",
+                    "type": "short_text",
+                    "label": "Pos Register Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Eligible Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:eligible-receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Eligible Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:eligible-receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Eligible Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:eligible-receipts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reward-redemptions",
+            "title": "Reward Redemptions",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reward_redemptions\" in Loyalty Stamps.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reward Redemptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-452-retail-loyalty-stamps-rewards-app",
+                    "table": "reward_redemptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reward_code": "reward_code",
+                        "member_id": "member_id",
+                        "rule_version_id": "rule_version_id",
+                        "branch_code": "branch_code",
+                        "counter_code": "counter_code",
+                        "stamps_redeemed": "stamps_redeemed",
+                        "reward_title": "reward_title",
+                        "reward_value_cents": "reward_value_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "redeemed_date": "redeemed_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "redemption_voucher_note": "redemption_voucher_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Loyalty Stamps application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reward Redemptions",
+                    "description": "Read-only reporting view bound to SQLite table \"reward_redemptions\" in Loyalty Stamps. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reward_code",
+                    "type": "short_text",
+                    "label": "Reward Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "member_id",
+                    "type": "linked_record",
+                    "label": "Member",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loyalty-members",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rule_version_id",
+                    "type": "linked_record",
+                    "label": "Rule Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rule-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "counter_code",
+                    "type": "short_text",
+                    "label": "Counter Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stamps_redeemed",
+                    "type": "number",
+                    "label": "Stamps Redeemed",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reward_title",
+                    "type": "short_text",
+                    "label": "Reward Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reward_value_cents",
+                    "type": "number",
+                    "label": "Reward Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "redeemed_date",
+                    "type": "date",
+                    "label": "Redeemed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "redemption_voucher_note",
+                    "type": "short_text",
+                    "label": "Redemption Voucher Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reward Redemptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reward-redemptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reward Redemptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reward-redemptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reward Redemptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reward-redemptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "receipt-reversals",
+            "title": "Receipt Reversals",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipt_reversals\" in Loyalty Stamps.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Receipt Reversals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-452-retail-loyalty-stamps-rewards-app",
+                    "table": "receipt_reversals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reversal_code": "reversal_code",
+                        "receipt_id": "receipt_id",
+                        "member_id": "member_id",
+                        "branch_code": "branch_code",
+                        "stamps_reversed": "stamps_reversed",
+                        "funded_used_reward": "funded_used_reward",
+                        "overdraft_stamps": "overdraft_stamps",
+                        "exception_status": "exception_status",
+                        "reason_text": "reason_text",
+                        "resolution_notes": "resolution_notes",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "reversal_date": "reversal_date",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "supervisor_case_ref": "supervisor_case_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Loyalty Stamps application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Receipt Reversals",
+                    "description": "Read-only reporting view bound to SQLite table \"receipt_reversals\" in Loyalty Stamps. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_code",
+                    "type": "short_text",
+                    "label": "Reversal Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:eligible-receipts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "member_id",
+                    "type": "linked_record",
+                    "label": "Member",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loyalty-members",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stamps_reversed",
+                    "type": "number",
+                    "label": "Stamps Reversed",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "funded_used_reward",
+                    "type": "number",
+                    "label": "Funded Used Reward",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overdraft_stamps",
+                    "type": "number",
+                    "label": "Overdraft Stamps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_status",
+                    "type": "short_text",
+                    "label": "Exception Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_text",
+                    "type": "long_text",
+                    "label": "Reason Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_date",
+                    "type": "date",
+                    "label": "Reversal Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_case_ref",
+                    "type": "short_text",
+                    "label": "Supervisor Case Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Receipt Reversals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipt-reversals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Receipt Reversals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:receipt-reversals",
+                                "titleField": "reversal_code",
+                                "limit": 10,
+                                "subtitleField": "branch_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stamp-entries",
+            "title": "Stamp Entries",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stamp_entries\" in Loyalty Stamps.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stamp Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-452-retail-loyalty-stamps-rewards-app",
+                    "table": "stamp_entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "entry_code": "entry_code",
+                        "member_id": "member_id",
+                        "receipt_id": "receipt_id",
+                        "reward_id": "reward_id",
+                        "reversal_id": "reversal_id",
+                        "rule_version_id": "rule_version_id",
+                        "branch_code": "branch_code",
+                        "counter_code": "counter_code",
+                        "entry_kind": "entry_kind",
+                        "stamps_delta": "stamps_delta",
+                        "balance_after": "balance_after",
+                        "entry_date": "entry_date",
+                        "summary": "summary",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "counter_terminal_note": "counter_terminal_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Loyalty Stamps application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stamp Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"stamp_entries\" in Loyalty Stamps. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_code",
+                    "type": "short_text",
+                    "label": "Entry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "member_id",
+                    "type": "linked_record",
+                    "label": "Member",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loyalty-members",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:eligible-receipts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reward_id",
+                    "type": "number",
+                    "label": "Reward",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_id",
+                    "type": "linked_record",
+                    "label": "Reversal",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:receipt-reversals",
+                        "displayFieldIds": [
+                            "reversal_code",
+                            "branch_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "rule_version_id",
+                    "type": "linked_record",
+                    "label": "Rule Version",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:rule-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "counter_code",
+                    "type": "short_text",
+                    "label": "Counter Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_kind",
+                    "type": "short_text",
+                    "label": "Entry Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stamps_delta",
+                    "type": "number",
+                    "label": "Stamps Delta",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "balance_after",
+                    "type": "number",
+                    "label": "Balance After",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_date",
+                    "type": "date",
+                    "label": "Entry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counter_terminal_note",
+                    "type": "short_text",
+                    "label": "Counter Terminal Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stamp Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stamp-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stamp Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stamp-entries",
+                                "titleField": "entry_code",
+                                "limit": 10,
+                                "subtitleField": "branch_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "branch-reconciliations",
+            "title": "Branch Reconciliations",
+            "icon": "Award",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"branch_reconciliations\" in Loyalty Stamps.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Branch Reconciliations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-452-retail-loyalty-stamps-rewards-app",
+                    "table": "branch_reconciliations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reconciliation_code": "reconciliation_code",
+                        "branch_code": "branch_code",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "status": "status",
+                        "was_sealed": "was_sealed",
+                        "sealed_date": "sealed_date",
+                        "sealed_by_actor": "sealed_by_actor",
+                        "sealed_by_name": "sealed_by_name",
+                        "review_notes": "review_notes",
+                        "frozen_currency": "frozen_currency",
+                        "frozen_earned_stamps": "frozen_earned_stamps",
+                        "frozen_redeemed_stamps": "frozen_redeemed_stamps",
+                        "frozen_reversed_stamps": "frozen_reversed_stamps",
+                        "frozen_net_stamps": "frozen_net_stamps",
+                        "frozen_reward_count": "frozen_reward_count",
+                        "frozen_reward_value_cents": "frozen_reward_value_cents",
+                        "frozen_open_exceptions": "frozen_open_exceptions",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "seal_sha256": "seal_sha256",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "reconciliation_audit_note": "reconciliation_audit_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Loyalty Stamps application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Branch Reconciliations",
+                    "description": "Read-only reporting view bound to SQLite table \"branch_reconciliations\" in Loyalty Stamps. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciliation_code",
+                    "type": "short_text",
+                    "label": "Reconciliation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_date",
+                    "type": "date",
+                    "label": "Sealed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_actor",
+                    "type": "short_text",
+                    "label": "Sealed By Actor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_name",
+                    "type": "short_text",
+                    "label": "Sealed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_notes",
+                    "type": "long_text",
+                    "label": "Review Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_currency",
+                    "type": "short_text",
+                    "label": "Frozen Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_earned_stamps",
+                    "type": "number",
+                    "label": "Frozen Earned Stamps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_redeemed_stamps",
+                    "type": "number",
+                    "label": "Frozen Redeemed Stamps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_reversed_stamps",
+                    "type": "number",
+                    "label": "Frozen Reversed Stamps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_net_stamps",
+                    "type": "number",
+                    "label": "Frozen Net Stamps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_reward_count",
+                    "type": "number",
+                    "label": "Frozen Reward Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_reward_value_cents",
+                    "type": "number",
+                    "label": "Frozen Reward Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_open_exceptions",
+                    "type": "number",
+                    "label": "Frozen Open Exceptions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_sha256",
+                    "type": "short_text",
+                    "label": "Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciliation_audit_note",
+                    "type": "short_text",
+                    "label": "Reconciliation AUDit Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Branch Reconciliations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branch-reconciliations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Branch Reconciliations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branch-reconciliations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Branch Reconciliations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:branch-reconciliations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-452-retail-loyalty-stamps-rewards-app",
+            "name": "Loyalty Stamps",
+            "description": "Issue loyalty stamps from eligible completed receipts under dated earning rules, enforce one entry per business and receipt with atomic cross-branch reward redemptions, flag supervisor exceptions when reversed receipts funded used rewards, seal branch-by-branch reconciliations, and serve private customer statements without staff notes.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-452-retail-loyalty-stamps-rewards-forms",
+            "name": "Loyalty Stamps Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Loyalty Stamps's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-452-retail-loyalty-stamps-rewards-app",
+                "linkedSoftnAppId": "@packApp:fl-452-retail-loyalty-stamps-rewards-app"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "loyalty-members",
+                    "displayName": "Loyalty Members",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rule-versions",
+                    "displayName": "Rule Versions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "eligible-receipts",
+                    "displayName": "Eligible Receipts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reward-redemptions",
+                    "displayName": "Reward Redemptions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "receipt-reversals",
+                    "displayName": "Receipt Reversals",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stamp-entries",
+                    "displayName": "Stamp Entries",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "branch-reconciliations",
+                    "displayName": "Branch Reconciliations",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_loyalty_members",
+                    "kind": "chart",
+                    "name": "Total Loyalty Members",
+                    "spec": {
+                        "formId": "@pack:loyalty-members",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_rule_versions",
+                    "kind": "chart",
+                    "name": "Total Rule Versions",
+                    "spec": {
+                        "formId": "@pack:rule-versions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_rule_versions",
+                    "kind": "chart",
+                    "name": "Rule Versions by Status",
+                    "spec": {
+                        "formId": "@pack:rule-versions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_eligible_receipts",
+                    "kind": "chart",
+                    "name": "Total Eligible Receipts",
+                    "spec": {
+                        "formId": "@pack:eligible-receipts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_reward_redemptions",
+                    "kind": "chart",
+                    "name": "Total Reward Redemptions",
+                    "spec": {
+                        "formId": "@pack:reward-redemptions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Loyalty Members",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:loyalty-members",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Rule Versions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rule-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Rule Versions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:rule-versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Eligible Receipts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:eligible-receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Reward Redemptions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:reward-redemptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "loyalty-members",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loyalty-members",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loyalty-members",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "loyalty-members",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "rule-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rule-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "eligible-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "eligible-receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reward-redemptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reward-redemptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipt-reversals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipt-reversals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stamp-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stamp-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branch-reconciliations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branch-reconciliations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "loyalty-members",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loyalty-members",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rule-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rule-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "eligible-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "eligible-receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reward-redemptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reward-redemptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipt-reversals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipt-reversals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stamp-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stamp-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branch-reconciliations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branch-reconciliations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

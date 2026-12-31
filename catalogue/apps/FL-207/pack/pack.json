@@ -1,0 +1,42 @@
+{
+  "id": "fl-207-voiceover-script-pickups",
+  "slug": "fl-207-voiceover-script-pickups",
+  "catalogueId": "FL-207",
+  "name": "Voice-Over Script & Pickup Management",
+  "shortName": "Voice-Over Script & Pickup Management",
+  "description": "Import numbered voice-over scripts, attach pronunciation and pacing notes, manage recorded take references, and generate targeted line-level pickup scripts when single lines change without reopening approved takes elsewhere.",
+  "icon": "Mic",
+  "category": "Creative production & media",
+  "tags": [
+    "voice actor",
+    "narration revisions",
+    "voice-over script",
+    "pickup script",
+    "pronunciation notes",
+    "take selector"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-207-voiceover-script-pickups.softn",
+  "softnArchiveSha256": "af08015c3cde74961e22320ed2f3549114c8f9cac0638e4f417d574f9bd6ffe6",
+  "softnPackAppId": "fl-207-voiceover-script-pickups-app",
+  "formsPackAppId": "fl-207-voiceover-script-pickups-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "scripts",
+    "versions",
+    "lines",
+    "takes",
+    "notes",
+    "pickups",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

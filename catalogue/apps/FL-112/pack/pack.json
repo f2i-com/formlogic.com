@@ -1,0 +1,43 @@
+{
+    "id": "fl-112-quarry-weighbridge-dockets",
+    "slug": "fl-112-quarry-weighbridge-dockets",
+    "catalogueId": "FL-112",
+    "name": "FL-112 · Quarry Weighbridge & Customer Dockets — SoftN v2 App & Reporting Views",
+    "shortName": "FL-112 · Quarry Weighbridge & Customer Dockets",
+    "description": "Quarry weighbridge ticket entry, exact kilogram order balance tracking, numbered dockets, reversible voids restoring exact tonnes to order balances, and daily tonnage reconciliation by material, account, and truck.",
+    "icon": "Scale",
+    "category": "Mining, quarrying & heavy industry",
+    "tags": [
+        "fl-112",
+        "FL-112",
+        "aggregate sales",
+        "weigh tickets",
+        "softn",
+        "sqlite",
+        "shared-database"
+    ],
+    "version": "1.0.1",
+    "formatVersion": 1,
+    "itemType": "softn_app",
+    "softnArchive": "fl-112-quarry-weighbridge-dockets.softn",
+    "softnArchiveSha256": "03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9",
+    "softnPackAppId": "fl-112-quarry-weighbridge-dockets-app",
+    "formsPackAppId": "fl-112-quarry-weighbridge-dockets-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "tables": [
+        "products",
+        "trucks",
+        "orders",
+        "weighings",
+        "dockets",
+        "reversals",
+        "payments"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

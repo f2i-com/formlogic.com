@@ -1,0 +1,66 @@
+{
+    "id": "fl-448-crusher-wear-liner-cost-per-tonne",
+    "slug": "fl-448-crusher-wear-liner-cost-per-tonne",
+    "catalogueId": "FL-448",
+    "name": "Crusher Wear Liner Cost/t",
+    "shortName": "Crusher Wear Liner Cost/t",
+    "description": "Record installed crusher wear liner sets, replacement dates, cumulative feed readings and recorded parts costs, and compare completed service periods across machines with different throughput.",
+    "icon": "HardHat",
+    "category": "Mining dispatch and maintenance",
+    "tags": [
+        "fl-448",
+        "quarry",
+        "mining",
+        "crusher",
+        "wear-liners",
+        "cost-per-tonne",
+        "maintenance"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-448-crusher-wear-liner-cost-per-tonne.softn",
+    "softnArchiveSha256": "1f3af15e4a814c24f1acc6ce05bb1b0744a1d09ededfdd019852b5cd119d33a9",
+    "softnPackAppId": "fl-448-crusher-wear-liner-cost-per-tonne-app",
+    "formsPackAppId": "fl-448-crusher-wear-liner-cost-per-tonne-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "crushers": 3,
+            "liner_sets": 3,
+            "fitments": 4,
+            "feed_readings": 4,
+            "removals": 4,
+            "liner_costs": 5
+        }
+    },
+    "tables": [
+        "crushers",
+        "liner_sets",
+        "fitments",
+        "feed_readings",
+        "removals",
+        "liner_costs"
+    ],
+    "writableTables": [
+        "crushers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

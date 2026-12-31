@@ -1,0 +1,61 @@
+{
+    "id": "fl-423-cross-dock-inbound-to-outbound-matching",
+    "slug": "fl-423-cross-dock-inbound-to-outbound-matching",
+    "catalogueId": "FL-423",
+    "name": "Cross-Dock Inbound to Outbound Matching",
+    "shortName": "Cross-Dock Inbound to Outbound Matching",
+    "description": "Match expected inbound cartons to outbound order lines, stage confirmed arrivals by departure, and flag missed connections for fallback storage without double-counting late arrivals.",
+    "icon": "ArrowLeftRight",
+    "category": "Warehouse operations",
+    "tags": [
+        "fl-423"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-423-cross-dock-inbound-to-outbound-matching.softn",
+    "softnArchiveSha256": "66982fd79f092f94178a1fa5be0534dbede7d5b21d867fdc6b5b2b7a3a827f7d",
+    "softnPackAppId": "fl-423-cross-dock-inbound-to-outbound-matching-app",
+    "formsPackAppId": "fl-423-cross-dock-inbound-to-outbound-matching-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney"
+        },
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "staging_lanes": 3,
+            "inbound_manifests": 2,
+            "outbound_loads": 2,
+            "outbound_order_lines": 2,
+            "cross_dock_matches": 2,
+            "missed_connection_exceptions": 1
+        }
+    },
+    "tables": [
+        "staging_lanes",
+        "inbound_manifests",
+        "outbound_loads",
+        "outbound_order_lines",
+        "cross_dock_matches",
+        "missed_connection_exceptions"
+    ],
+    "writableTables": [
+        "staging_lanes"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

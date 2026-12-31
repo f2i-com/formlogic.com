@@ -1,0 +1,1852 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-264-crusher-run-yield-downtime-costing",
+        "name": "Crusher Run Yield & Downtime Costing (SoftN + Forms)",
+        "description": "Break each quarry crusher run into feed, saleable output grades, rejects, work in progress, and deduplicated net operating time. Show tonnes per operating hour, unexplained mass, and grade-level process cost beside the shift log.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-264",
+            "quarry-crusher",
+            "mass-balance",
+            "yield-costing",
+            "downtime-intervals",
+            "shift-log"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "runs",
+            "title": "Runs",
+            "icon": "Activity",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"runs\" in Crusher Run Yield & Downtime Costing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Runs",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-264-crusher-run-yield-downtime-costing-app",
+                    "table": "runs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "run_code": "run_code",
+                        "plant_name": "plant_name",
+                        "crusher_circuit": "crusher_circuit",
+                        "shift_date": "shift_date",
+                        "shift_name": "shift_name",
+                        "supervisor_name": "supervisor_name",
+                        "carry_from_run_id": "carry_from_run_id",
+                        "scheduled_start_at": "scheduled_start_at",
+                        "scheduled_end_at": "scheduled_end_at",
+                        "scheduled_minutes": "scheduled_minutes",
+                        "opening_wip_kg": "opening_wip_kg",
+                        "closing_wip_kg": "closing_wip_kg",
+                        "operating_cost_per_hour_cents": "operating_cost_per_hour_cents",
+                        "downtime_cost_per_hour_cents": "downtime_cost_per_hour_cents",
+                        "feed_cost_per_tonne_cents": "feed_cost_per_tonne_cents",
+                        "notes": "notes",
+                        "pit_bench_ref": "pit_bench_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Runs",
+                    "description": "Synced live to SQLite table \"runs\" in Crusher Run Yield & Downtime Costing. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_code",
+                    "type": "short_text",
+                    "label": "Run Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_name",
+                    "type": "short_text",
+                    "label": "Plant Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_circuit",
+                    "type": "short_text",
+                    "label": "Crusher Circuit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_name",
+                    "type": "short_text",
+                    "label": "Shift Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_name",
+                    "type": "short_text",
+                    "label": "Supervisor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carry_from_run_id",
+                    "type": "number",
+                    "label": "Carry From Run",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_start_at",
+                    "type": "short_text",
+                    "label": "Scheduled Start At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_end_at",
+                    "type": "short_text",
+                    "label": "Scheduled End At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_minutes",
+                    "type": "number",
+                    "label": "Scheduled Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_wip_kg",
+                    "type": "number",
+                    "label": "Opening Wip Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_wip_kg",
+                    "type": "number",
+                    "label": "Closing Wip Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operating_cost_per_hour_cents",
+                    "type": "number",
+                    "label": "Operating Cost Per Hour (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "downtime_cost_per_hour_cents",
+                    "type": "number",
+                    "label": "Downtime Cost Per Hour (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feed_cost_per_tonne_cents",
+                    "type": "number",
+                    "label": "Feed Cost Per Tonne (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pit_bench_ref",
+                    "type": "short_text",
+                    "label": "Pit Bench Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:runs",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inputs",
+            "title": "Inputs",
+            "icon": "Activity",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inputs\" in Crusher Run Yield & Downtime Costing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inputs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-264-crusher-run-yield-downtime-costing-app",
+                    "table": "inputs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "run_id": "run_id",
+                        "ticket_ref": "ticket_ref",
+                        "recorded_at": "recorded_at",
+                        "source_stockpile": "source_stockpile",
+                        "material_type": "material_type",
+                        "mass_kg": "mass_kg",
+                        "moisture_bps": "moisture_bps",
+                        "status": "status",
+                        "reversal_reason": "reversal_reason",
+                        "notes": "notes",
+                        "haul_unit_ref": "haul_unit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Crusher Run Yield & Downtime Costing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inputs",
+                    "description": "Read-only reporting view bound to SQLite table \"inputs\" in Crusher Run Yield & Downtime Costing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "ticket_ref",
+                    "type": "short_text",
+                    "label": "Ticket Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_stockpile",
+                    "type": "short_text",
+                    "label": "Source Stockpile",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_type",
+                    "type": "short_text",
+                    "label": "Material Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mass_kg",
+                    "type": "number",
+                    "label": "Mass Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "moisture_bps",
+                    "type": "number",
+                    "label": "Moisture Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "haul_unit_ref",
+                    "type": "short_text",
+                    "label": "Haul Unit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inputs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inputs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Inputs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inputs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inputs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inputs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "products",
+            "title": "Products",
+            "icon": "Activity",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in Crusher Run Yield & Downtime Costing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Products",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-264-crusher-run-yield-downtime-costing-app",
+                    "table": "products",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "run_id": "run_id",
+                        "batch_ref": "batch_ref",
+                        "recorded_at": "recorded_at",
+                        "grade_code": "grade_code",
+                        "grade_name": "grade_name",
+                        "mass_kg": "mass_kg",
+                        "unit_price_cents": "unit_price_cents",
+                        "allocated_cost_cents": "allocated_cost_cents",
+                        "cost_per_tonne_cents": "cost_per_tonne_cents",
+                        "status": "status",
+                        "reversal_reason": "reversal_reason",
+                        "notes": "notes",
+                        "stockpile_bay": "stockpile_bay"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Crusher Run Yield & Downtime Costing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Products",
+                    "description": "Read-only reporting view bound to SQLite table \"products\" in Crusher Run Yield & Downtime Costing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "batch_ref",
+                    "type": "short_text",
+                    "label": "Batch Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_code",
+                    "type": "short_text",
+                    "label": "Grade Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_name",
+                    "type": "short_text",
+                    "label": "Grade Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mass_kg",
+                    "type": "number",
+                    "label": "Mass Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cost_cents",
+                    "type": "number",
+                    "label": "Allocated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_per_tonne_cents",
+                    "type": "number",
+                    "label": "Cost Per Tonne (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stockpile_bay",
+                    "type": "short_text",
+                    "label": "Stockpile Bay",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Products by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:products",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rejects",
+            "title": "Rejects",
+            "icon": "Activity",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rejects\" in Crusher Run Yield & Downtime Costing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rejects",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-264-crusher-run-yield-downtime-costing-app",
+                    "table": "rejects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "run_id": "run_id",
+                        "reject_ref": "reject_ref",
+                        "recorded_at": "recorded_at",
+                        "reject_category": "reject_category",
+                        "disposition": "disposition",
+                        "mass_kg": "mass_kg",
+                        "disposal_cost_cents": "disposal_cost_cents",
+                        "status": "status",
+                        "reversal_reason": "reversal_reason",
+                        "notes": "notes",
+                        "disposal_bay": "disposal_bay"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Crusher Run Yield & Downtime Costing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rejects",
+                    "description": "Read-only reporting view bound to SQLite table \"rejects\" in Crusher Run Yield & Downtime Costing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reject_ref",
+                    "type": "short_text",
+                    "label": "Reject Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reject_category",
+                    "type": "short_text",
+                    "label": "Reject Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposition",
+                    "type": "short_text",
+                    "label": "Disposition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mass_kg",
+                    "type": "number",
+                    "label": "Mass Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposal_cost_cents",
+                    "type": "number",
+                    "label": "Disposal Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposal_bay",
+                    "type": "short_text",
+                    "label": "Disposal Bay",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rejects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rejects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rejects by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rejects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rejects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rejects",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "interruptions",
+            "title": "Interruptions",
+            "icon": "Activity",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"interruptions\" in Crusher Run Yield & Downtime Costing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Interruptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-264-crusher-run-yield-downtime-costing-app",
+                    "table": "interruptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "run_id": "run_id",
+                        "stop_ref": "stop_ref",
+                        "start_at": "start_at",
+                        "end_at": "end_at",
+                        "raw_minutes": "raw_minutes",
+                        "stoppage_type": "stoppage_type",
+                        "reason_category": "reason_category",
+                        "equipment_unit": "equipment_unit",
+                        "description": "description",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "work_order_ref": "work_order_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Crusher Run Yield & Downtime Costing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Interruptions",
+                    "description": "Read-only reporting view bound to SQLite table \"interruptions\" in Crusher Run Yield & Downtime Costing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stop_ref",
+                    "type": "short_text",
+                    "label": "Stop Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_at",
+                    "type": "short_text",
+                    "label": "Start At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_at",
+                    "type": "short_text",
+                    "label": "End At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "raw_minutes",
+                    "type": "number",
+                    "label": "Raw Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stoppage_type",
+                    "type": "short_text",
+                    "label": "Stoppage Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_category",
+                    "type": "long_text",
+                    "label": "Reason Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_unit",
+                    "type": "short_text",
+                    "label": "Equipment Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Interruptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interruptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Interruptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interruptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Interruptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:interruptions",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "balances",
+            "title": "Balances",
+            "icon": "Activity",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"balances\" in Crusher Run Yield & Downtime Costing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Balances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-264-crusher-run-yield-downtime-costing-app",
+                    "table": "balances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "run_id": "run_id",
+                        "opening_wip_kg": "opening_wip_kg",
+                        "feed_kg": "feed_kg",
+                        "saleable_kg": "saleable_kg",
+                        "reject_kg": "reject_kg",
+                        "closing_wip_kg": "closing_wip_kg",
+                        "unexplained_mass_kg": "unexplained_mass_kg",
+                        "yield_bps": "yield_bps",
+                        "reject_bps": "reject_bps",
+                        "unexplained_abs_bps": "unexplained_abs_bps",
+                        "scheduled_minutes": "scheduled_minutes",
+                        "raw_downtime_minutes": "raw_downtime_minutes",
+                        "overlap_minutes": "overlap_minutes",
+                        "effective_downtime_minutes": "effective_downtime_minutes",
+                        "planned_downtime_minutes": "planned_downtime_minutes",
+                        "unplanned_downtime_minutes": "unplanned_downtime_minutes",
+                        "net_operating_minutes": "net_operating_minutes",
+                        "feed_tph_hundredths": "feed_tph_hundredths",
+                        "saleable_tph_hundredths": "saleable_tph_hundredths",
+                        "feed_material_cost_cents": "feed_material_cost_cents",
+                        "operating_run_cost_cents": "operating_run_cost_cents",
+                        "downtime_cost_cents": "downtime_cost_cents",
+                        "reject_disposal_cost_cents": "reject_disposal_cost_cents",
+                        "total_run_cost_cents": "total_run_cost_cents",
+                        "cost_per_saleable_tonne_cents": "cost_per_saleable_tonne_cents",
+                        "balance_status": "balance_status",
+                        "signoff_status": "signoff_status",
+                        "reconciled_at": "reconciled_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Crusher Run Yield & Downtime Costing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Balances",
+                    "description": "Read-only reporting view bound to SQLite table \"balances\" in Crusher Run Yield & Downtime Costing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "opening_wip_kg",
+                    "type": "number",
+                    "label": "Opening Wip Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feed_kg",
+                    "type": "number",
+                    "label": "Feed Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "saleable_kg",
+                    "type": "number",
+                    "label": "Saleable Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reject_kg",
+                    "type": "number",
+                    "label": "Reject Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_wip_kg",
+                    "type": "number",
+                    "label": "Closing Wip Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unexplained_mass_kg",
+                    "type": "number",
+                    "label": "Unexplained Mass Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "yield_bps",
+                    "type": "number",
+                    "label": "Yield Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reject_bps",
+                    "type": "number",
+                    "label": "Reject Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unexplained_abs_bps",
+                    "type": "number",
+                    "label": "Unexplained Abs Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_minutes",
+                    "type": "number",
+                    "label": "Scheduled Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "raw_downtime_minutes",
+                    "type": "number",
+                    "label": "Raw Downtime Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_minutes",
+                    "type": "number",
+                    "label": "Overlap Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_downtime_minutes",
+                    "type": "number",
+                    "label": "Effective Downtime Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_downtime_minutes",
+                    "type": "number",
+                    "label": "Planned Downtime Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unplanned_downtime_minutes",
+                    "type": "number",
+                    "label": "Unplanned Downtime Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_operating_minutes",
+                    "type": "number",
+                    "label": "Net Operating Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feed_tph_hundredths",
+                    "type": "number",
+                    "label": "Feed Tph Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "saleable_tph_hundredths",
+                    "type": "number",
+                    "label": "Saleable Tph Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feed_material_cost_cents",
+                    "type": "number",
+                    "label": "Feed Material Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operating_run_cost_cents",
+                    "type": "number",
+                    "label": "Operating Run Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "downtime_cost_cents",
+                    "type": "number",
+                    "label": "Downtime Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reject_disposal_cost_cents",
+                    "type": "number",
+                    "label": "Reject Disposal Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_run_cost_cents",
+                    "type": "number",
+                    "label": "Total Run Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_per_saleable_tonne_cents",
+                    "type": "number",
+                    "label": "Cost Per Saleable Tonne (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "balance_status",
+                    "type": "short_text",
+                    "label": "Balance Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_status",
+                    "type": "short_text",
+                    "label": "Signoff Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciled_at",
+                    "type": "short_text",
+                    "label": "Reconciled At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Balances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:balances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Balances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:balances",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "opening_wip_kg"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-264-crusher-run-yield-downtime-costing-app",
+            "name": "Crusher Run Yield & Downtime Costing",
+            "description": "Break each quarry crusher run into feed, saleable output grades, rejects, work in progress, and deduplicated net operating time. Show tonnes per operating hour, unexplained mass, and grade-level process cost beside the shift log.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-264-crusher-run-yield-downtime-costing-forms",
+            "name": "Crusher Run Yield & Downtime Costing Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Crusher Run Yield & Downtime Costing's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-264-crusher-run-yield-downtime-costing-app",
+                "linkedSoftnAppId": "@packApp:fl-264-crusher-run-yield-downtime-costing-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "runs",
+                    "displayName": "Runs",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inputs",
+                    "displayName": "Inputs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "products",
+                    "displayName": "Products",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rejects",
+                    "displayName": "Rejects",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "interruptions",
+                    "displayName": "Interruptions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "balances",
+                    "displayName": "Balances",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_runs",
+                    "kind": "chart",
+                    "name": "Total Runs",
+                    "spec": {
+                        "formId": "@pack:runs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_inputs",
+                    "kind": "chart",
+                    "name": "Total Inputs",
+                    "spec": {
+                        "formId": "@pack:inputs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_inputs",
+                    "kind": "chart",
+                    "name": "Inputs by Status",
+                    "spec": {
+                        "formId": "@pack:inputs",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_products",
+                    "kind": "chart",
+                    "name": "Total Products",
+                    "spec": {
+                        "formId": "@pack:products",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_rejects",
+                    "kind": "chart",
+                    "name": "Total Rejects",
+                    "spec": {
+                        "formId": "@pack:rejects",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Inputs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:inputs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Inputs by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:inputs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Rejects",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rejects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "inputs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inputs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rejects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rejects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interruptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interruptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "balances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "balances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inputs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inputs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rejects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rejects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interruptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interruptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "balances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "balances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

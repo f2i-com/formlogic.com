@@ -1,0 +1,65 @@
+{
+    "id": "fl-287-film-location-holds-release-schedule",
+    "slug": "fl-287-film-location-holds-release-schedule",
+    "catalogueId": "FL-287",
+    "name": "Film Location Holds & Releases",
+    "shortName": "Film Location Holds & Releases",
+    "description": "Place provisional holds against individual rooms, compare shoot and access windows, record owner decisions without silently cancelling competing crews, and manage backup location release acknowledgements.",
+    "icon": "Clapperboard",
+    "category": "Creative work and venues",
+    "tags": [
+        "fl-287",
+        "film-production",
+        "location-scouting",
+        "room-holds",
+        "access-windows",
+        "release-schedule"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-287-film-location-holds-release-schedule.softn",
+    "softnArchiveSha256": "bd12825fb247cb44aa48c65b83f464818c4f5855b817f2159cff676bd2fa95a5",
+    "softnPackAppId": "fl-287-film-location-holds-release-schedule-app",
+    "formsPackAppId": "fl-287-film-location-holds-release-schedule-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "locations": 3,
+            "spaces": 5,
+            "holds": 6,
+            "access_windows": 6,
+            "decisions": 3,
+            "releases": 2
+        }
+    },
+    "tables": [
+        "locations",
+        "spaces",
+        "holds",
+        "access_windows",
+        "decisions",
+        "releases"
+    ],
+    "writableTables": [
+        "locations"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

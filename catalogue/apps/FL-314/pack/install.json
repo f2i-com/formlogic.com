@@ -1,0 +1,1789 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-314-tour-departure-break-even-planner",
+        "name": "Tour Departure Break-Even Planner (SoftN + Forms)",
+        "description": "Compare confirmed tour passengers and ticket tiers against fixed hire, per-person variable costs, and operator-set minimums. Calculate the remaining break-even gap, how many additional full-price seats cover it, and what-if scenarios to support run-or-reschedule decisions.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-314",
+            "tour-departures",
+            "break-even",
+            "yield-planning",
+            "travel",
+            "shared-tours"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "departures",
+            "title": "Departures",
+            "icon": "Compass",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"departures\" in Tour Departure Break-Even Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Departures",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-314-tour-departure-break-even-planner-app",
+                    "table": "departures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "departure_code": "departure_code",
+                        "tour_name": "tour_name",
+                        "departure_date": "departure_date",
+                        "departure_time": "departure_time",
+                        "cutoff_date": "cutoff_date",
+                        "vessel_or_vehicle": "vessel_or_vehicle",
+                        "guide_name": "guide_name",
+                        "meeting_point": "meeting_point",
+                        "itinerary_url": "itinerary_url",
+                        "notes": "notes",
+                        "permit_ref": "permit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                }
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Departures",
+                    "description": "Synced live to SQLite table \"departures\" in Tour Departure Break-Even Planner. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_code",
+                    "type": "short_text",
+                    "label": "Departure Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tour_name",
+                    "type": "short_text",
+                    "label": "Tour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_date",
+                    "type": "date",
+                    "label": "Departure Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_time",
+                    "type": "time",
+                    "label": "Departure Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_date",
+                    "type": "date",
+                    "label": "Cutoff Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_or_vehicle",
+                    "type": "short_text",
+                    "label": "Vessel Or Vehicle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guide_name",
+                    "type": "short_text",
+                    "label": "Guide Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meeting_point",
+                    "type": "short_text",
+                    "label": "Meeting Point",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "itinerary_url",
+                    "type": "url",
+                    "label": "Itinerary URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "permit_ref",
+                    "type": "short_text",
+                    "label": "Permit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Departures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:departures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Departures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:departures",
+                                "titleField": "departure_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fares",
+            "title": "Fares",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fares\" in Tour Departure Break-Even Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fares",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-314-tour-departure-break-even-planner-app",
+                    "table": "fares",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "departure_id": "departure_id",
+                        "fare_code": "fare_code",
+                        "fare_name": "fare_name",
+                        "fare_type": "fare_type",
+                        "ticket_price_cents": "ticket_price_cents",
+                        "is_full_price": "is_full_price",
+                        "fare_rules": "fare_rules",
+                        "status": "status",
+                        "notes": "notes",
+                        "sales_channel_tag": "sales_channel_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tour Departure Break-Even Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fares",
+                    "description": "Read-only reporting view bound to SQLite table \"fares\" in Tour Departure Break-Even Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_id",
+                    "type": "linked_record",
+                    "label": "Departure",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:departures",
+                        "displayFieldIds": [
+                            "business_code",
+                            "departure_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "fare_code",
+                    "type": "short_text",
+                    "label": "Fare Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fare_name",
+                    "type": "short_text",
+                    "label": "Fare Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fare_type",
+                    "type": "short_text",
+                    "label": "Fare Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_price_cents",
+                    "type": "number",
+                    "label": "Ticket Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_full_price",
+                    "type": "number",
+                    "label": "Is Full Price",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fare_rules",
+                    "type": "short_text",
+                    "label": "Fare Rules",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sales_channel_tag",
+                    "type": "short_text",
+                    "label": "Sales Channel Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fares",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fares by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fares",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fares",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fares",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "paid-places",
+            "title": "Paid Places",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"paid_places\" in Tour Departure Break-Even Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Paid Places",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-314-tour-departure-break-even-planner-app",
+                    "table": "paid_places",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "departure_id": "departure_id",
+                        "fare_id": "fare_id",
+                        "place_code": "place_code",
+                        "booking_ref": "booking_ref",
+                        "party_label": "party_label",
+                        "seat_count": "seat_count",
+                        "unit_fare_cents": "unit_fare_cents",
+                        "line_revenue_cents": "line_revenue_cents",
+                        "booking_channel": "booking_channel",
+                        "payment_status": "payment_status",
+                        "status": "status",
+                        "booked_date": "booked_date",
+                        "confirmed_at": "confirmed_at",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "agent_ref": "agent_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tour Departure Break-Even Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Paid Places",
+                    "description": "Read-only reporting view bound to SQLite table \"paid_places\" in Tour Departure Break-Even Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_id",
+                    "type": "linked_record",
+                    "label": "Departure",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:departures",
+                        "displayFieldIds": [
+                            "business_code",
+                            "departure_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "fare_id",
+                    "type": "linked_record",
+                    "label": "Fare",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fares",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "place_code",
+                    "type": "short_text",
+                    "label": "Place Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_ref",
+                    "type": "short_text",
+                    "label": "Booking Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_label",
+                    "type": "short_text",
+                    "label": "Party Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_count",
+                    "type": "number",
+                    "label": "Seat Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_fare_cents",
+                    "type": "number",
+                    "label": "Unit Fare (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_revenue_cents",
+                    "type": "number",
+                    "label": "Line Revenue (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_channel",
+                    "type": "short_text",
+                    "label": "Booking Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booked_date",
+                    "type": "date",
+                    "label": "Booked Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agent_ref",
+                    "type": "short_text",
+                    "label": "Agent Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Paid Places",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:paid-places",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Paid Places by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:paid-places",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Paid Places",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:paid-places",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fixed-costs",
+            "title": "Fixed Costs",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fixed_costs\" in Tour Departure Break-Even Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fixed Costs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-314-tour-departure-break-even-planner-app",
+                    "table": "fixed_costs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "departure_id": "departure_id",
+                        "cost_code": "cost_code",
+                        "category": "category",
+                        "title": "title",
+                        "supplier_name": "supplier_name",
+                        "amount_cents": "amount_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "quote_ref": "quote_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tour Departure Break-Even Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fixed Costs",
+                    "description": "Read-only reporting view bound to SQLite table \"fixed_costs\" in Tour Departure Break-Even Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_id",
+                    "type": "linked_record",
+                    "label": "Departure",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:departures",
+                        "displayFieldIds": [
+                            "business_code",
+                            "departure_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "cost_code",
+                    "type": "short_text",
+                    "label": "Cost Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_ref",
+                    "type": "short_text",
+                    "label": "Quote Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fixed Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fixed-costs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fixed Costs by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fixed-costs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fixed Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fixed-costs",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "supplier_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "variable-costs",
+            "title": "Variable Costs",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"variable_costs\" in Tour Departure Break-Even Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Variable Costs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-314-tour-departure-break-even-planner-app",
+                    "table": "variable_costs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "departure_id": "departure_id",
+                        "fare_id": "fare_id",
+                        "cost_code": "cost_code",
+                        "category": "category",
+                        "title": "title",
+                        "supplier_name": "supplier_name",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "supplier_ref": "supplier_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tour Departure Break-Even Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Variable Costs",
+                    "description": "Read-only reporting view bound to SQLite table \"variable_costs\" in Tour Departure Break-Even Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_id",
+                    "type": "linked_record",
+                    "label": "Departure",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:departures",
+                        "displayFieldIds": [
+                            "business_code",
+                            "departure_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "fare_id",
+                    "type": "linked_record",
+                    "label": "Fare",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:fares",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cost_code",
+                    "type": "short_text",
+                    "label": "Cost Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_ref",
+                    "type": "short_text",
+                    "label": "Supplier Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Variable Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variable-costs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Variable Costs by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variable-costs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Variable Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:variable-costs",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "supplier_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scenarios",
+            "title": "Scenarios",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scenarios\" in Tour Departure Break-Even Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scenarios",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-314-tour-departure-break-even-planner-app",
+                    "table": "scenarios",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "departure_id": "departure_id",
+                        "scenario_code": "scenario_code",
+                        "title": "title",
+                        "extra_full_price_seats": "extra_full_price_seats",
+                        "extra_discounted_seats": "extra_discounted_seats",
+                        "discounted_fare_cents": "discounted_fare_cents",
+                        "fixed_cost_override_cents": "fixed_cost_override_cents",
+                        "variable_cost_delta_cents": "variable_cost_delta_cents",
+                        "full_fare_override_cents": "full_fare_override_cents",
+                        "projected_seats": "projected_seats",
+                        "projected_revenue_cents": "projected_revenue_cents",
+                        "projected_variable_cost_cents": "projected_variable_cost_cents",
+                        "projected_fixed_cost_cents": "projected_fixed_cost_cents",
+                        "projected_net_position_cents": "projected_net_position_cents",
+                        "projected_gap_cents": "projected_gap_cents",
+                        "projected_additional_seats_needed": "projected_additional_seats_needed",
+                        "exceeds_capacity": "exceeds_capacity",
+                        "meets_break_even": "meets_break_even",
+                        "meets_min_passengers": "meets_min_passengers",
+                        "recommended_outcome": "recommended_outcome",
+                        "status": "status",
+                        "notes": "notes",
+                        "assumption_tag": "assumption_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tour Departure Break-Even Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scenarios",
+                    "description": "Read-only reporting view bound to SQLite table \"scenarios\" in Tour Departure Break-Even Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_id",
+                    "type": "linked_record",
+                    "label": "Departure",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:departures",
+                        "displayFieldIds": [
+                            "business_code",
+                            "departure_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "scenario_code",
+                    "type": "short_text",
+                    "label": "Scenario Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "extra_full_price_seats",
+                    "type": "number",
+                    "label": "Extra Full Price Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extra_discounted_seats",
+                    "type": "number",
+                    "label": "Extra Discounted Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discounted_fare_cents",
+                    "type": "number",
+                    "label": "Discounted Fare (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fixed_cost_override_cents",
+                    "type": "number",
+                    "label": "Fixed Cost Override (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variable_cost_delta_cents",
+                    "type": "number",
+                    "label": "Variable Cost Delta (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "full_fare_override_cents",
+                    "type": "number",
+                    "label": "Full Fare Override (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_seats",
+                    "type": "number",
+                    "label": "Projected Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_revenue_cents",
+                    "type": "number",
+                    "label": "Projected Revenue (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_variable_cost_cents",
+                    "type": "number",
+                    "label": "Projected Variable Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_fixed_cost_cents",
+                    "type": "number",
+                    "label": "Projected Fixed Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_net_position_cents",
+                    "type": "number",
+                    "label": "Projected Net Position (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_gap_cents",
+                    "type": "number",
+                    "label": "Projected Gap (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_additional_seats_needed",
+                    "type": "number",
+                    "label": "Projected Additional Seats Needed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exceeds_capacity",
+                    "type": "number",
+                    "label": "Exceeds Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meets_break_even",
+                    "type": "number",
+                    "label": "Meets Break Even",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meets_min_passengers",
+                    "type": "number",
+                    "label": "Meets Min Passengers",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommended_outcome",
+                    "type": "short_text",
+                    "label": "Recommended Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assumption_tag",
+                    "type": "short_text",
+                    "label": "Assumption Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scenarios by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scenarios",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-314-tour-departure-break-even-planner-app",
+            "name": "Tour Departure Break-Even Planner",
+            "description": "Compare confirmed tour passengers and ticket tiers against fixed hire, per-person variable costs, and operator-set minimums. Calculate the remaining break-even gap, how many additional full-price seats cover it, and what-if scenarios to support run-or-reschedule decisions.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-314-tour-departure-break-even-planner-forms",
+            "name": "Tour Departure Break-Even Planner Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Tour Departure Break-Even Planner's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-314-tour-departure-break-even-planner-app",
+                "linkedSoftnAppId": "@packApp:fl-314-tour-departure-break-even-planner-app"
+            },
+            "theme": {
+                "primaryColor": "#0369a1",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "departures",
+                    "displayName": "Departures",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fares",
+                    "displayName": "Fares",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "paid-places",
+                    "displayName": "Paid Places",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fixed-costs",
+                    "displayName": "Fixed Costs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "variable-costs",
+                    "displayName": "Variable Costs",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scenarios",
+                    "displayName": "Scenarios",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_departures",
+                    "kind": "chart",
+                    "name": "Total Departures",
+                    "spec": {
+                        "formId": "@pack:departures",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_fares",
+                    "kind": "chart",
+                    "name": "Total Fares",
+                    "spec": {
+                        "formId": "@pack:fares",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_fares",
+                    "kind": "chart",
+                    "name": "Fares by Status",
+                    "spec": {
+                        "formId": "@pack:fares",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_paid_places",
+                    "kind": "chart",
+                    "name": "Total Paid Places",
+                    "spec": {
+                        "formId": "@pack:paid-places",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_fixed_costs",
+                    "kind": "chart",
+                    "name": "Total Fixed Costs",
+                    "spec": {
+                        "formId": "@pack:fixed-costs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Departures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:departures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Fares",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Fares by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:fares",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Paid Places",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:paid-places",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Fixed Costs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fixed-costs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "fares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "paid-places",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "paid-places",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fixed-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fixed-costs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variable-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variable-costs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "paid-places",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "paid-places",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fixed-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fixed-costs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variable-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variable-costs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

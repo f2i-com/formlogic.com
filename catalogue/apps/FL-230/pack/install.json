@@ -1,0 +1,2197 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-230-induction-mentoring-programmes",
+    "name": "FL-230 · Professional Induction & Mentoring Programmes (SoftN + Reports)",
+    "description": "Induction cohorts, mentor capacity & interest matching, mentee goals, acceptance tracking, meeting timelines, shared action items, and author-only private reflections excluded from all coordinator activity exports. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-230",
+      "FL-230",
+      "mentor matching",
+      "graduate programme",
+      "induction",
+      "mentoring",
+      "private reflections",
+      "advisory",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "cohorts",
+      "title": "Cohorts",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"cohorts\" in FL-230 · Professional Induction & Mentoring Programmes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Cohorts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-230-induction-mentoring-programmes-app",
+          "table": "cohorts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "cohort_code": "cohort_code",
+            "title": "title",
+            "stream": "stream",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "midpoint_review_date": "midpoint_review_date",
+            "target_meetings_per_pair": "target_meetings_per_pair",
+            "default_mentor_capacity": "default_mentor_capacity",
+            "stipend_budget_cents": "stipend_budget_cents",
+            "coordinator_name": "coordinator_name",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "archived_from_status": "archived_from_status",
+            "status": "status",
+            "accreditation_ref": "accreditation_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-230 · Professional Induction & Mentoring Programmes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1e3a5f",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Cohorts",
+          "description": "Read-only reporting view bound to SQLite table \"cohorts\" in FL-230 · Professional Induction & Mentoring Programmes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cohort_code",
+          "type": "short_text",
+          "label": "Cohort Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stream",
+          "type": "short_text",
+          "label": "Stream",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "midpoint_review_date",
+          "type": "date",
+          "label": "Midpoint Review Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_meetings_per_pair",
+          "type": "number",
+          "label": "Target Meetings Per Pair",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_mentor_capacity",
+          "type": "number",
+          "label": "Default Mentor Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_budget_cents",
+          "type": "number",
+          "label": "Stipend Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "coordinator_name",
+          "type": "short_text",
+          "label": "Coordinator Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accreditation_ref",
+          "type": "short_text",
+          "label": "Accreditation Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Cohorts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cohorts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Cohorts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cohorts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Cohorts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:cohorts",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "mentors",
+      "title": "Mentors",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"mentors\" in FL-230 · Professional Induction & Mentoring Programmes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Mentors",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-230-induction-mentoring-programmes-app",
+          "table": "mentors",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "mentor_code": "mentor_code",
+            "cohort_id": "cohort_id",
+            "owner_user_id": "owner_user_id",
+            "full_name": "full_name",
+            "role_title": "role_title",
+            "practice_area": "practice_area",
+            "location": "location",
+            "email": "email",
+            "phone": "phone",
+            "interests_csv": "interests_csv",
+            "max_capacity": "max_capacity",
+            "availability_notes": "availability_notes",
+            "stipend_cents": "stipend_cents",
+            "stipend_status": "stipend_status",
+            "stipend_paid_date": "stipend_paid_date",
+            "stipend_method": "stipend_method",
+            "stipend_ref": "stipend_ref",
+            "profile_url": "profile_url",
+            "bio": "bio",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "archived_from_status": "archived_from_status",
+            "status": "status",
+            "cpd_hours_target": "cpd_hours_target"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-230 · Professional Induction & Mentoring Programmes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1e3a5f",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Mentors",
+          "description": "Read-only reporting view bound to SQLite table \"mentors\" in FL-230 · Professional Induction & Mentoring Programmes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mentor_code",
+          "type": "short_text",
+          "label": "Mentor Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cohort_id",
+          "type": "linked_record",
+          "label": "Cohort",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cohorts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "practice_area",
+          "type": "short_text",
+          "label": "Practice Area",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location",
+          "type": "short_text",
+          "label": "Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interests_csv",
+          "type": "short_text",
+          "label": "Interests CSV",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_capacity",
+          "type": "number",
+          "label": "Max Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "availability_notes",
+          "type": "long_text",
+          "label": "Availability Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_cents",
+          "type": "number",
+          "label": "Stipend (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_status",
+          "type": "short_text",
+          "label": "Stipend Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_paid_date",
+          "type": "date",
+          "label": "Stipend Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_method",
+          "type": "short_text",
+          "label": "Stipend Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_ref",
+          "type": "short_text",
+          "label": "Stipend Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bio",
+          "type": "short_text",
+          "label": "Bio",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cpd_hours_target",
+          "type": "number",
+          "label": "Cpd Hours Target",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Mentors",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:mentors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Mentors by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:mentors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Mentors",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:mentors",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "mentees",
+      "title": "Mentees",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"mentees\" in FL-230 · Professional Induction & Mentoring Programmes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Mentees",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-230-induction-mentoring-programmes-app",
+          "table": "mentees",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "mentee_code": "mentee_code",
+            "cohort_id": "cohort_id",
+            "owner_user_id": "owner_user_id",
+            "full_name": "full_name",
+            "role_title": "role_title",
+            "practice_area": "practice_area",
+            "location": "location",
+            "email": "email",
+            "phone": "phone",
+            "goals_csv": "goals_csv",
+            "goal_statement": "goal_statement",
+            "start_date": "start_date",
+            "programme_fee_cents": "programme_fee_cents",
+            "fee_status": "fee_status",
+            "fee_paid_date": "fee_paid_date",
+            "fee_method": "fee_method",
+            "fee_ref": "fee_ref",
+            "portfolio_url": "portfolio_url",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "archived_from_status": "archived_from_status",
+            "status": "status",
+            "induction_track": "induction_track"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-230 · Professional Induction & Mentoring Programmes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1e3a5f",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Mentees",
+          "description": "Read-only reporting view bound to SQLite table \"mentees\" in FL-230 · Professional Induction & Mentoring Programmes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mentee_code",
+          "type": "short_text",
+          "label": "Mentee Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cohort_id",
+          "type": "linked_record",
+          "label": "Cohort",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cohorts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "practice_area",
+          "type": "short_text",
+          "label": "Practice Area",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location",
+          "type": "short_text",
+          "label": "Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "goals_csv",
+          "type": "short_text",
+          "label": "Goals CSV",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "goal_statement",
+          "type": "short_text",
+          "label": "Goal Statement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "programme_fee_cents",
+          "type": "number",
+          "label": "Programme Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_status",
+          "type": "short_text",
+          "label": "Fee Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_paid_date",
+          "type": "date",
+          "label": "Fee Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_method",
+          "type": "short_text",
+          "label": "Fee Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_ref",
+          "type": "short_text",
+          "label": "Fee Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portfolio_url",
+          "type": "url",
+          "label": "Portfolio URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "induction_track",
+          "type": "short_text",
+          "label": "Induction Track",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Mentees",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:mentees",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Mentees by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:mentees",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Mentees",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:mentees",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "matches",
+      "title": "Matches",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"matches\" in FL-230 · Professional Induction & Mentoring Programmes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Matches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-230-induction-mentoring-programmes-app",
+          "table": "matches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "match_code": "match_code",
+            "cohort_id": "cohort_id",
+            "mentor_id": "mentor_id",
+            "mentee_id": "mentee_id",
+            "mentor_user_id": "mentor_user_id",
+            "mentee_user_id": "mentee_user_id",
+            "compatibility_score": "compatibility_score",
+            "shared_topics_csv": "shared_topics_csv",
+            "proposal_rationale": "proposal_rationale",
+            "mentor_accepted_at": "mentor_accepted_at",
+            "mentee_accepted_at": "mentee_accepted_at",
+            "next_review_date": "next_review_date",
+            "midpoint_review_done": "midpoint_review_done",
+            "final_review_done": "final_review_done",
+            "stipend_cents": "stipend_cents",
+            "stipend_status": "stipend_status",
+            "stipend_paid_date": "stipend_paid_date",
+            "stipend_method": "stipend_method",
+            "stipend_ref": "stipend_ref",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "archived_from_status": "archived_from_status",
+            "status": "status",
+            "match_review_note": "match_review_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-230 · Professional Induction & Mentoring Programmes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1e3a5f",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Matches",
+          "description": "Read-only reporting view bound to SQLite table \"matches\" in FL-230 · Professional Induction & Mentoring Programmes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "match_code",
+          "type": "short_text",
+          "label": "Match Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cohort_id",
+          "type": "linked_record",
+          "label": "Cohort",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cohorts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "mentor_id",
+          "type": "linked_record",
+          "label": "Mentor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:mentors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "mentee_id",
+          "type": "linked_record",
+          "label": "Mentee",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:mentees",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "mentor_user_id",
+          "type": "short_text",
+          "label": "Mentor User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mentee_user_id",
+          "type": "short_text",
+          "label": "Mentee User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "compatibility_score",
+          "type": "number",
+          "label": "Compatibility Score",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shared_topics_csv",
+          "type": "short_text",
+          "label": "Shared Topics CSV",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proposal_rationale",
+          "type": "short_text",
+          "label": "Proposal Rationale",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mentor_accepted_at",
+          "type": "short_text",
+          "label": "Mentor Accepted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mentee_accepted_at",
+          "type": "short_text",
+          "label": "Mentee Accepted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_review_date",
+          "type": "date",
+          "label": "Next Review Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "midpoint_review_done",
+          "type": "number",
+          "label": "Midpoint Review Done",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "final_review_done",
+          "type": "number",
+          "label": "Final Review Done",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_cents",
+          "type": "number",
+          "label": "Stipend (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_status",
+          "type": "short_text",
+          "label": "Stipend Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_paid_date",
+          "type": "date",
+          "label": "Stipend Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_method",
+          "type": "short_text",
+          "label": "Stipend Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_ref",
+          "type": "short_text",
+          "label": "Stipend Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "match_review_note",
+          "type": "short_text",
+          "label": "Match Review Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Matches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:matches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Matches by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:matches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Matches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:matches",
+                "titleField": "match_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "meetings",
+      "title": "Meetings",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"meetings\" in FL-230 · Professional Induction & Mentoring Programmes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Meetings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-230-induction-mentoring-programmes-app",
+          "table": "meetings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "meeting_code": "meeting_code",
+            "match_id": "match_id",
+            "cohort_id": "cohort_id",
+            "mentor_user_id": "mentor_user_id",
+            "mentee_user_id": "mentee_user_id",
+            "meeting_type": "meeting_type",
+            "title": "title",
+            "scheduled_date": "scheduled_date",
+            "scheduled_time": "scheduled_time",
+            "duration_mins": "duration_mins",
+            "location_or_link": "location_or_link",
+            "meeting_url": "meeting_url",
+            "agenda": "agenda",
+            "shared_summary": "shared_summary",
+            "attendance_status": "attendance_status",
+            "completed_at": "completed_at",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "review_outcome_code": "review_outcome_code"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-230 · Professional Induction & Mentoring Programmes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1e3a5f",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Meetings",
+          "description": "Read-only reporting view bound to SQLite table \"meetings\" in FL-230 · Professional Induction & Mentoring Programmes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meeting_code",
+          "type": "short_text",
+          "label": "Meeting Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "match_id",
+          "type": "linked_record",
+          "label": "Match",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:matches",
+            "displayFieldIds": [
+              "match_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "cohort_id",
+          "type": "linked_record",
+          "label": "Cohort",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cohorts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "mentor_user_id",
+          "type": "short_text",
+          "label": "Mentor User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mentee_user_id",
+          "type": "short_text",
+          "label": "Mentee User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meeting_type",
+          "type": "short_text",
+          "label": "Meeting Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_time",
+          "type": "time",
+          "label": "Scheduled Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_mins",
+          "type": "number",
+          "label": "Duration Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_or_link",
+          "type": "url",
+          "label": "Location Or Link",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meeting_url",
+          "type": "url",
+          "label": "Meeting URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agenda",
+          "type": "short_text",
+          "label": "Agenda",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shared_summary",
+          "type": "long_text",
+          "label": "Shared Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_status",
+          "type": "short_text",
+          "label": "Attendance Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_outcome_code",
+          "type": "short_text",
+          "label": "Review Outcome Code",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Meetings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:meetings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Meetings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:meetings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Meetings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:meetings",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "actions",
+      "title": "Actions",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"actions\" in FL-230 · Professional Induction & Mentoring Programmes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Actions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-230-induction-mentoring-programmes-app",
+          "table": "actions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "action_code": "action_code",
+            "match_id": "match_id",
+            "cohort_id": "cohort_id",
+            "meeting_id": "meeting_id",
+            "mentor_user_id": "mentor_user_id",
+            "mentee_user_id": "mentee_user_id",
+            "title": "title",
+            "category": "category",
+            "assignee_party": "assignee_party",
+            "due_date": "due_date",
+            "is_required": "is_required",
+            "shared_notes": "shared_notes",
+            "evidence_url": "evidence_url",
+            "completed_at": "completed_at",
+            "completed_by": "completed_by",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "milestone_ref": "milestone_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-230 · Professional Induction & Mentoring Programmes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1e3a5f",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Actions",
+          "description": "Read-only reporting view bound to SQLite table \"actions\" in FL-230 · Professional Induction & Mentoring Programmes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "action_code",
+          "type": "short_text",
+          "label": "Action Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "match_id",
+          "type": "linked_record",
+          "label": "Match",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:matches",
+            "displayFieldIds": [
+              "match_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "cohort_id",
+          "type": "linked_record",
+          "label": "Cohort",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cohorts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "meeting_id",
+          "type": "linked_record",
+          "label": "Meeting",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:meetings",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "mentor_user_id",
+          "type": "short_text",
+          "label": "Mentor User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mentee_user_id",
+          "type": "short_text",
+          "label": "Mentee User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assignee_party",
+          "type": "short_text",
+          "label": "Assignee Party",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_required",
+          "type": "number",
+          "label": "Is Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shared_notes",
+          "type": "long_text",
+          "label": "Shared Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_by",
+          "type": "short_text",
+          "label": "Completed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "milestone_ref",
+          "type": "short_text",
+          "label": "Milestone Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Actions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Actions by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Actions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:actions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-230-induction-mentoring-programmes-app",
+      "name": "FL-230 · Professional Induction & Mentoring Programmes",
+      "description": "Induction cohorts, mentor capacity & interest matching, mentee goals, acceptance tracking, meeting timelines, shared action items, and author-only private reflections excluded from all coordinator activity exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1e3a5f",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-230-induction-mentoring-programmes-forms",
+      "name": "FL-230 · Professional Induction & Mentoring Programmes Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-230 · Professional Induction & Mentoring Programmes's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-230-induction-mentoring-programmes-app",
+        "linkedSoftnAppId": "@packApp:fl-230-induction-mentoring-programmes-app"
+      },
+      "theme": {
+        "primaryColor": "#1e3a5f",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "cohorts",
+          "displayName": "Cohorts",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "mentors",
+          "displayName": "Mentors",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "mentees",
+          "displayName": "Mentees",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "matches",
+          "displayName": "Matches",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "meetings",
+          "displayName": "Meetings",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "actions",
+          "displayName": "Actions",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_cohorts",
+          "kind": "chart",
+          "name": "Total Cohorts",
+          "spec": {
+            "formId": "@pack:cohorts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_cohorts",
+          "kind": "chart",
+          "name": "Cohorts by Status",
+          "spec": {
+            "formId": "@pack:cohorts",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_mentors",
+          "kind": "chart",
+          "name": "Total Mentors",
+          "spec": {
+            "formId": "@pack:mentors",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_mentors",
+          "kind": "chart",
+          "name": "Mentors by Status",
+          "spec": {
+            "formId": "@pack:mentors",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_mentees",
+          "kind": "chart",
+          "name": "Total Mentees",
+          "spec": {
+            "formId": "@pack:mentees",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_matches",
+          "kind": "chart",
+          "name": "Total Matches",
+          "spec": {
+            "formId": "@pack:matches",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Cohorts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:cohorts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Cohorts by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:cohorts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Mentors",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:mentors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Mentors by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:mentors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Mentees",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:mentees",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Matches",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:matches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "cohorts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cohorts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "mentors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "mentors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "mentees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "mentees",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "matches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "matches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "meetings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "meetings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "cohorts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cohorts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "mentors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "mentors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "mentees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "mentees",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "matches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "matches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "meetings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "meetings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

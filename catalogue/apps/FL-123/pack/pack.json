@@ -1,0 +1,38 @@
+{
+  "id": "fl-123-reusable-building-salvage",
+  "slug": "fl-123-reusable-building-salvage",
+  "catalogueId": "FL-123",
+  "name": "Reusable Building Materials Salvage",
+  "shortName": "Reusable Building Materials Salvage",
+  "description": "Australian architectural salvage and deconstruction reclamation yard workspace: catalogue recovered doors, timber, windows and fittings by demolition site, dimensions and condition; search compatible opening sizes with tolerance; enforce single-buyer promises on unique pieces; manage holds, pick tickets, collections and material reused by project.",
+  "icon": "Recycle",
+  "category": "Waste, utilities & environment",
+  "tags": [
+    "deconstruction",
+    "reclaimed materials"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-123-reusable-building-salvage.softn",
+  "softnArchiveSha256": "870a3ebce7b4769f3997961158540f734f1d8d9f4a063b97dbccf6732bf8615e",
+  "softnPackAppId": "fl-123-reusable-building-salvage-app",
+  "formsPackAppId": "fl-123-reusable-building-salvage-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "projects",
+    "items",
+    "measurements",
+    "holds",
+    "collections",
+    "pick_ticket_events"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

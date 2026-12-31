@@ -1,0 +1,43 @@
+{
+  "id": "fl-160-made-to-measure-suits",
+  "slug": "fl-160-made-to-measure-suits",
+  "catalogueId": "FL-160",
+  "name": "Made-to-Measure Suit Orders",
+  "shortName": "Made-to-Measure Suit Orders",
+  "description": "Suit makers record fabric selections, garment measurements and style details for each commission. A cutting sheet freezes the approved version, and subsequent fitting changes are recorded as adjustments. A wedding party view compares progress against a shared collection date.",
+  "icon": "Scissors",
+  "category": "Beauty, fashion & personal care",
+  "tags": [
+    "bespoke tailoring",
+    "suit fitting",
+    "made to measure",
+    "wedding party",
+    "cutting sheet"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-160-made-to-measure-suits.softn",
+  "softnArchiveSha256": "ff0abd1e9e24fda4dc0e36594e0068d25169487dbe88bce1617458ca45921273",
+  "softnPackAppId": "fl-160-made-to-measure-suits-app",
+  "formsPackAppId": "fl-160-made-to-measure-suits-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "fabrics",
+    "parties",
+    "clients",
+    "commissions",
+    "measurements",
+    "fittings",
+    "changes",
+    "templates",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

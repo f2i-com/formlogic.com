@@ -1,0 +1,38 @@
+{
+  "id": "fl-225-insurance-claim-evidence",
+  "slug": "fl-225-insurance-claim-evidence",
+  "catalogueId": "FL-225",
+  "name": "Insurance Claim Evidence Organisation",
+  "shortName": "Insurance Claim Evidence Organisation",
+  "description": "Itemised insurance loss inventories, dated photographs, shared purchase receipts, replacement quotations, client missing-information requests, and deduplicated insurer evidence exports keeping reported values and received amounts separate.",
+  "icon": "FileCheck",
+  "category": "Professional & advisory services",
+  "tags": [
+    "claims administration",
+    "loss inventory",
+    "insurance evidence"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-225-insurance-claim-evidence.softn",
+  "softnArchiveSha256": "9843a05a160ed46c26ed1524e048a254af3d9c6d37ad62a3622e521ecfd81990",
+  "softnPackAppId": "fl-225-insurance-claim-evidence-app",
+  "formsPackAppId": "fl-225-insurance-claim-evidence-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "cases",
+    "items",
+    "documents",
+    "links",
+    "requests",
+    "receipts"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

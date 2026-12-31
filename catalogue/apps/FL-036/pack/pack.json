@@ -1,0 +1,37 @@
+{
+  "id": "fl-036-loading-dock-appointments",
+  "slug": "fl-036-loading-dock-appointments",
+  "catalogueId": "FL-036",
+  "name": "Warehouse Loading Dock Appointments",
+  "shortName": "Warehouse Loading Dock Appointments",
+  "description": "Australian warehouse loading dock scheduler with bay capability and operating-hour windows, purchase-order booking requests, non-displacing delay standby and alternative bay reassignment, gate arrival/bay-on/unloading/departure dwell tracking by carrier and shift, detention billing with manual payments, and printable dock sheets and CSV exports.",
+  "icon": "Truck",
+  "category": "Removals, freight & delivery",
+  "tags": [
+    "dock booking",
+    "delivery slots"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-036-loading-dock-appointments.softn",
+  "softnArchiveSha256": "9f3da7dda5f43baaf54b0ea53e5f18cd1eb5d7b6f4d227d1be41b057cecc2473",
+  "softnPackAppId": "fl-036-loading-dock-appointments-app",
+  "formsPackAppId": "fl-036-loading-dock-appointments-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "bays",
+    "carriers",
+    "bookings",
+    "order_refs",
+    "gate_events",
+    "payments"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

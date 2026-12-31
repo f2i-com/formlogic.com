@@ -1,0 +1,39 @@
+{
+  "id": "fl-008-community-toy-library",
+  "slug": "fl-008-community-toy-library",
+  "catalogueId": "FL-008",
+  "name": "Community Toy & Game Library",
+  "shortName": "Community Toy & Game Library",
+  "description": "Community toy and board-game library system with family memberships, itemised box piece checklists and contents photos, piece-by-piece return check-in, missing-piece quarantine holds requiring volunteer clearance, reservation queues, and manual fee tracking.",
+  "icon": "ToyBrick",
+  "category": "Equipment hire & lending",
+  "tags": [
+    "toy lending",
+    "board game loans"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-008-community-toy-library.softn",
+  "softnArchiveSha256": "7334a0e50c21d2cac40621a64f500dd4f3b9576b450be89eee830883fc938c3a",
+  "softnPackAppId": "fl-008-community-toy-library-app",
+  "formsPackAppId": "fl-008-community-toy-library-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "households",
+    "boxes",
+    "pieces",
+    "loans",
+    "loan_return_items",
+    "holds",
+    "piece_incidents",
+    "fee_ledger"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

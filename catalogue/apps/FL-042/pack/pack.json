@@ -1,0 +1,39 @@
+{
+  "id": "fl-042-tyre-storage-changeovers",
+  "slug": "fl-042-tyre-storage-changeovers",
+  "catalogueId": "FL-042",
+  "name": "Tyre Storage & Seasonal Changeovers",
+  "shortName": "Tyre Storage & Seasonal Changeovers",
+  "description": "Tyre hotel and seasonal changeover workbench with visual rack bay map, atomic rack relocations, 4-wheel tread depth and mismatch diagnostics, fitting-order retrieval queue, customer collection sign-off, and storage/changeover billing.",
+  "icon": "Disc",
+  "category": "Automotive & marine services",
+  "tags": [
+    "tyre hotel",
+    "tire storage"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-042-tyre-storage-changeovers.softn",
+  "softnArchiveSha256": "2e475c0201b8e8d04df45a5bbf89aca51a98ffb1f7dd79e35747ca6d5672a7d8",
+  "softnPackAppId": "fl-042-tyre-storage-changeovers-app",
+  "formsPackAppId": "fl-042-tyre-storage-changeovers-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "racks",
+    "vehicles",
+    "sets",
+    "wheels",
+    "bookings",
+    "movements",
+    "charges",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

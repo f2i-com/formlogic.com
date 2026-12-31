@@ -1,0 +1,2116 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-379-pet-show-ring-calls-class-conflicts",
+        "name": "Pet Show Ring Calls & Class Conflicts (SoftN + Forms)",
+        "description": "Plot ring calls for animals and handlers entered in multiple classes, flag handler and animal overlaps plus walking-gap clashes across rings, apply steward clash holds that prevent accidental scratches, adjust ring schedules and order, and publish immutable revised order sheets with private contact details removed.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-379",
+            "pet-show",
+            "dog-show",
+            "ring-calls",
+            "class-conflicts",
+            "steward-board",
+            "handler-clashes"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "shows",
+            "title": "Shows",
+            "icon": "CalendarClock",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"shows\" in Pet Show Ring Calls & Class Conflicts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shows",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-379-pet-show-ring-calls-class-conflicts-app",
+                    "table": "shows",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "show_code": "show_code",
+                        "show_name": "show_name",
+                        "venue_name": "venue_name",
+                        "show_date": "show_date",
+                        "walking_gap_minutes": "walking_gap_minutes",
+                        "call_lead_minutes": "call_lead_minutes",
+                        "schedule_url": "schedule_url",
+                        "public_notes": "public_notes",
+                        "club_permit_ref": "club_permit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shows",
+                    "description": "Synced live to SQLite table \"shows\" in Pet Show Ring Calls & Class Conflicts. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_code",
+                    "type": "short_text",
+                    "label": "Show Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "show_name",
+                    "type": "short_text",
+                    "label": "Show Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "show_date",
+                    "type": "date",
+                    "label": "Show Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "walking_gap_minutes",
+                    "type": "number",
+                    "label": "Walking Gap Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "call_lead_minutes",
+                    "type": "number",
+                    "label": "Call Lead Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "schedule_url",
+                    "type": "url",
+                    "label": "Schedule URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "club_permit_ref",
+                    "type": "short_text",
+                    "label": "Club Permit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shows",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shows",
+                                "titleField": "show_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rings",
+            "title": "Rings",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rings\" in Pet Show Ring Calls & Class Conflicts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-379-pet-show-ring-calls-class-conflicts-app",
+                    "table": "rings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "show_id": "show_id",
+                        "ring_code": "ring_code",
+                        "ring_name": "ring_name",
+                        "location_area": "location_area",
+                        "judge_name": "judge_name",
+                        "steward_name": "steward_name",
+                        "ring_order": "ring_order",
+                        "walking_zone": "walking_zone",
+                        "public_notes": "public_notes",
+                        "classes_count": "classes_count",
+                        "open_conflicts_count": "open_conflicts_count",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "marshal_station_ref": "marshal_station_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Show Ring Calls & Class Conflicts application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rings",
+                    "description": "Read-only reporting view bound to SQLite table \"rings\" in Pet Show Ring Calls & Class Conflicts. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_id",
+                    "type": "linked_record",
+                    "label": "Show",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "ring_code",
+                    "type": "short_text",
+                    "label": "Ring Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ring_name",
+                    "type": "short_text",
+                    "label": "Ring Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location_area",
+                    "type": "short_text",
+                    "label": "Location Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "judge_name",
+                    "type": "short_text",
+                    "label": "Judge Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "steward_name",
+                    "type": "short_text",
+                    "label": "Steward Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ring_order",
+                    "type": "number",
+                    "label": "Ring Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "walking_zone",
+                    "type": "short_text",
+                    "label": "Walking Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "classes_count",
+                    "type": "number",
+                    "label": "Classes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_conflicts_count",
+                    "type": "number",
+                    "label": "Open Conflicts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "marshal_station_ref",
+                    "type": "short_text",
+                    "label": "Marshal Station Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handlers",
+            "title": "Handlers",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handlers\" in Pet Show Ring Calls & Class Conflicts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handlers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-379-pet-show-ring-calls-class-conflicts-app",
+                    "table": "handlers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "handler_code": "handler_code",
+                        "display_name": "display_name",
+                        "kennel_prefix": "kennel_prefix",
+                        "club_affiliation": "club_affiliation",
+                        "exhibitor_user_id": "exhibitor_user_id",
+                        "private_phone": "private_phone",
+                        "private_email": "private_email",
+                        "private_emergency_contact": "private_emergency_contact",
+                        "active_entries_count": "active_entries_count",
+                        "open_conflicts_count": "open_conflicts_count",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "member_licence_ref": "member_licence_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Show Ring Calls & Class Conflicts application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handlers",
+                    "description": "Read-only reporting view bound to SQLite table \"handlers\" in Pet Show Ring Calls & Class Conflicts. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handler_code",
+                    "type": "short_text",
+                    "label": "Handler Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "kennel_prefix",
+                    "type": "short_text",
+                    "label": "Kennel Prefix",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "club_affiliation",
+                    "type": "short_text",
+                    "label": "Club Affiliation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibitor_user_id",
+                    "type": "short_text",
+                    "label": "Exhibitor User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_phone",
+                    "type": "phone",
+                    "label": "Private Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_email",
+                    "type": "email",
+                    "label": "Private Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_emergency_contact",
+                    "type": "short_text",
+                    "label": "Private Emergency Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_entries_count",
+                    "type": "number",
+                    "label": "Active Entries Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_conflicts_count",
+                    "type": "number",
+                    "label": "Open Conflicts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "member_licence_ref",
+                    "type": "short_text",
+                    "label": "Member Licence Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handlers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handlers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Handlers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handlers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handlers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handlers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "show-classes",
+            "title": "Show Classes",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"show_classes\" in Pet Show Ring Calls & Class Conflicts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Show Classes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-379-pet-show-ring-calls-class-conflicts-app",
+                    "table": "show_classes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "show_id": "show_id",
+                        "ring_id": "ring_id",
+                        "class_code": "class_code",
+                        "class_name": "class_name",
+                        "breed_group": "breed_group",
+                        "sequence_order": "sequence_order",
+                        "start_minutes": "start_minutes",
+                        "end_minutes": "end_minutes",
+                        "original_start_minutes": "original_start_minutes",
+                        "original_end_minutes": "original_end_minutes",
+                        "original_ring_id": "original_ring_id",
+                        "entry_fee_cents": "entry_fee_cents",
+                        "reschedule_reason": "reschedule_reason",
+                        "public_notes": "public_notes",
+                        "entries_count": "entries_count",
+                        "conflicts_count": "conflicts_count",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "catalogue_section_ref": "catalogue_section_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Show Ring Calls & Class Conflicts application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Show Classes",
+                    "description": "Read-only reporting view bound to SQLite table \"show_classes\" in Pet Show Ring Calls & Class Conflicts. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_id",
+                    "type": "linked_record",
+                    "label": "Show",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "ring_id",
+                    "type": "linked_record",
+                    "label": "Ring",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "class_code",
+                    "type": "short_text",
+                    "label": "Class Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_name",
+                    "type": "short_text",
+                    "label": "Class Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "breed_group",
+                    "type": "short_text",
+                    "label": "Breed Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sequence_order",
+                    "type": "number",
+                    "label": "Sequence Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_minutes",
+                    "type": "number",
+                    "label": "Start Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_minutes",
+                    "type": "number",
+                    "label": "End Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_start_minutes",
+                    "type": "number",
+                    "label": "Original Start Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_end_minutes",
+                    "type": "number",
+                    "label": "Original End Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_ring_id",
+                    "type": "number",
+                    "label": "Original Ring",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_fee_cents",
+                    "type": "number",
+                    "label": "Entry Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reschedule_reason",
+                    "type": "long_text",
+                    "label": "Reschedule Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entries_count",
+                    "type": "number",
+                    "label": "Entries Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflicts_count",
+                    "type": "number",
+                    "label": "Conflicts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogue_section_ref",
+                    "type": "short_text",
+                    "label": "Catalogue Section Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Show Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:show-classes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Show Classes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:show-classes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Show Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:show-classes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "entries",
+            "title": "Entries",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"entries\" in Pet Show Ring Calls & Class Conflicts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-379-pet-show-ring-calls-class-conflicts-app",
+                    "table": "entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "show_id": "show_id",
+                        "class_id": "class_id",
+                        "handler_id": "handler_id",
+                        "entry_code": "entry_code",
+                        "exhibit_number": "exhibit_number",
+                        "animal_code": "animal_code",
+                        "animal_name": "animal_name",
+                        "breed_species": "breed_species",
+                        "entry_fee_cents": "entry_fee_cents",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "microchip_reg_ref": "microchip_reg_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pet Show Ring Calls & Class Conflicts application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"entries\" in Pet Show Ring Calls & Class Conflicts. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_id",
+                    "type": "linked_record",
+                    "label": "Show",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "class_id",
+                    "type": "number",
+                    "label": "Class",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handler_id",
+                    "type": "linked_record",
+                    "label": "Handler",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:handlers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_code",
+                    "type": "short_text",
+                    "label": "Entry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exhibit_number",
+                    "type": "short_text",
+                    "label": "Exhibit Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "animal_code",
+                    "type": "short_text",
+                    "label": "Animal Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "animal_name",
+                    "type": "short_text",
+                    "label": "Animal Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "breed_species",
+                    "type": "short_text",
+                    "label": "Breed Species",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_fee_cents",
+                    "type": "number",
+                    "label": "Entry Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "microchip_reg_ref",
+                    "type": "short_text",
+                    "label": "Microchip Reg Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Entries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:entries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "ring-calls",
+            "title": "Ring Calls",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"ring_calls\" in Pet Show Ring Calls & Class Conflicts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Ring Calls",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-379-pet-show-ring-calls-class-conflicts-app",
+                    "table": "ring_calls",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "show_id": "show_id",
+                        "ring_id": "ring_id",
+                        "class_id": "class_id",
+                        "entry_id": "entry_id",
+                        "handler_id": "handler_id",
+                        "call_code": "call_code",
+                        "call_order": "call_order",
+                        "scheduled_call_minutes": "scheduled_call_minutes",
+                        "call_status": "call_status",
+                        "hold_reason": "hold_reason",
+                        "hold_until_minutes": "hold_until_minutes",
+                        "hold_approved_by": "hold_approved_by",
+                        "hold_approved_at": "hold_approved_at",
+                        "clash_flag": "clash_flag",
+                        "clash_summary": "clash_summary",
+                        "public_notes": "public_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "steward_slip_ref": "steward_slip_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Pet Show Ring Calls & Class Conflicts application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Ring Calls",
+                    "description": "Read-only reporting view bound to SQLite table \"ring_calls\" in Pet Show Ring Calls & Class Conflicts. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_id",
+                    "type": "linked_record",
+                    "label": "Show",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "ring_id",
+                    "type": "linked_record",
+                    "label": "Ring",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "class_id",
+                    "type": "number",
+                    "label": "Class",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_id",
+                    "type": "linked_record",
+                    "label": "Entry",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:entries",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "handler_id",
+                    "type": "linked_record",
+                    "label": "Handler",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:handlers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "call_code",
+                    "type": "short_text",
+                    "label": "Call Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "call_order",
+                    "type": "number",
+                    "label": "Call Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_call_minutes",
+                    "type": "number",
+                    "label": "Scheduled Call Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "call_status",
+                    "type": "short_text",
+                    "label": "Call Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_reason",
+                    "type": "long_text",
+                    "label": "Hold Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_until_minutes",
+                    "type": "number",
+                    "label": "Hold Until Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_approved_by",
+                    "type": "short_text",
+                    "label": "Hold Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_approved_at",
+                    "type": "short_text",
+                    "label": "Hold Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clash_flag",
+                    "type": "number",
+                    "label": "Clash Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clash_summary",
+                    "type": "long_text",
+                    "label": "Clash Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "steward_slip_ref",
+                    "type": "short_text",
+                    "label": "Steward Slip Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Ring Calls",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:ring-calls",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Ring Calls",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:ring-calls",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "call_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-sheets",
+            "title": "Order Sheets",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_sheets\" in Pet Show Ring Calls & Class Conflicts.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Sheets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-379-pet-show-ring-calls-class-conflicts-app",
+                    "table": "order_sheets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "show_id": "show_id",
+                        "sheet_code": "sheet_code",
+                        "revision_number": "revision_number",
+                        "sheet_title": "sheet_title",
+                        "currency": "currency",
+                        "walking_gap_minutes": "walking_gap_minutes",
+                        "total_rings": "total_rings",
+                        "total_classes": "total_classes",
+                        "total_active_entries": "total_active_entries",
+                        "total_entry_fees_cents": "total_entry_fees_cents",
+                        "open_conflicts_count": "open_conflicts_count",
+                        "held_calls_count": "held_calls_count",
+                        "revised_classes_count": "revised_classes_count",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "published_by": "published_by",
+                        "published_at": "published_at",
+                        "print_batch_ref": "print_batch_ref"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Pet Show Ring Calls & Class Conflicts application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Sheets",
+                    "description": "Read-only reporting view bound to SQLite table \"order_sheets\" in Pet Show Ring Calls & Class Conflicts. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_id",
+                    "type": "linked_record",
+                    "label": "Show",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sheet_code",
+                    "type": "short_text",
+                    "label": "Sheet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_title",
+                    "type": "short_text",
+                    "label": "Sheet Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "walking_gap_minutes",
+                    "type": "number",
+                    "label": "Walking Gap Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_rings",
+                    "type": "number",
+                    "label": "Total Rings",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_classes",
+                    "type": "number",
+                    "label": "Total Classes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_active_entries",
+                    "type": "number",
+                    "label": "Total Active Entries",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_entry_fees_cents",
+                    "type": "number",
+                    "label": "Total Entry Fees (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_conflicts_count",
+                    "type": "number",
+                    "label": "Open Conflicts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "held_calls_count",
+                    "type": "number",
+                    "label": "Held Calls Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revised_classes_count",
+                    "type": "number",
+                    "label": "Revised Classes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_by",
+                    "type": "short_text",
+                    "label": "Published By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_at",
+                    "type": "short_text",
+                    "label": "Published At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "print_batch_ref",
+                    "type": "short_text",
+                    "label": "Print Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-sheets",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "sheet_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-379-pet-show-ring-calls-class-conflicts-app",
+            "name": "Pet Show Ring Calls & Class Conflicts",
+            "description": "Plot ring calls for animals and handlers entered in multiple classes, flag handler and animal overlaps plus walking-gap clashes across rings, apply steward clash holds that prevent accidental scratches, adjust ring schedules and order, and publish immutable revised order sheets with private contact details removed.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-379-pet-show-ring-calls-class-conflicts-forms",
+            "name": "Pet Show Ring Calls & Class Conflicts Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Pet Show Ring Calls & Class Conflicts's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-379-pet-show-ring-calls-class-conflicts-app",
+                "linkedSoftnAppId": "@packApp:fl-379-pet-show-ring-calls-class-conflicts-app"
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "shows",
+                    "displayName": "Shows",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rings",
+                    "displayName": "Rings",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handlers",
+                    "displayName": "Handlers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "show-classes",
+                    "displayName": "Show Classes",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "entries",
+                    "displayName": "Entries",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "ring-calls",
+                    "displayName": "Ring Calls",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-sheets",
+                    "displayName": "Order Sheets",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_shows",
+                    "kind": "chart",
+                    "name": "Total Shows",
+                    "spec": {
+                        "formId": "@pack:shows",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_rings",
+                    "kind": "chart",
+                    "name": "Total Rings",
+                    "spec": {
+                        "formId": "@pack:rings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_rings",
+                    "kind": "chart",
+                    "name": "Rings by Status",
+                    "spec": {
+                        "formId": "@pack:rings",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_handlers",
+                    "kind": "chart",
+                    "name": "Total Handlers",
+                    "spec": {
+                        "formId": "@pack:handlers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_show_classes",
+                    "kind": "chart",
+                    "name": "Total Show Classes",
+                    "spec": {
+                        "formId": "@pack:show-classes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Shows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Rings",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Rings by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:rings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Handlers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:handlers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Show Classes",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:show-classes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "rings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handlers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handlers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "show-classes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "show-classes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ring-calls",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ring-calls",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-sheets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handlers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handlers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "show-classes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "show-classes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ring-calls",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ring-calls",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-sheets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "fl-055-coworking-desks-credits",
+  "slug": "fl-055-coworking-desks-credits",
+  "catalogueId": "FL-055",
+  "name": "Coworking Desks & Meeting Room Credits",
+  "shortName": "Coworking Desks & Meeting Room Credits",
+  "description": "Manage coworking floors, hot desks, phone booths, and meeting rooms alongside membership plans and monthly credit allowances. Members preview remaining allowance before booking confirmation, reception can move bookings with atomic credit delta adjustments, and cancelling an eligible reservation twice refunds its credits strictly once.",
+  "icon": "Building2",
+  "category": "Property, strata & storage",
+  "tags": [
+    "shared office",
+    "hot desk booking"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-055-coworking-desks-credits.softn",
+  "softnArchiveSha256": "4ce6f5aad0bacfc0e78cc618fadad051d88f3e920cc03ae534cdf4e33f1f1b6a",
+  "softnPackAppId": "fl-055-coworking-desks-credits-app",
+  "formsPackAppId": "fl-055-coworking-desks-credits-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "plans",
+    "spaces",
+    "members",
+    "bookings",
+    "credit_entries",
+    "payments"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

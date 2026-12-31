@@ -1,0 +1,1811 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-313-hotel-early-arrival-late-checkout-requests",
+        "name": "Hotel Early Arrival & Late Checkout (SoftN + Forms)",
+        "description": "Compare paid early arrival and late checkout extension requests against room readiness, required turnaround cleaning buffers, and adjacent stays. Calculate exact conflicts, offer shorter feasible windows without altering original checkout times until accepted, and send only approved changes to a staff worksheet.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-313",
+            "hotel",
+            "reception",
+            "housekeeping",
+            "early-arrival",
+            "late-checkout",
+            "room-turnover"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "Clock",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"rooms\" in Hotel Early Arrival & Late Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-313-hotel-early-arrival-late-checkout-requests-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "room_code": "room_code",
+                        "room_name": "room_name",
+                        "room_type": "room_type",
+                        "floor_label": "floor_label",
+                        "default_cleaning_minutes": "default_cleaning_minutes",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Synced live to SQLite table \"rooms\" in Hotel Early Arrival & Late Checkout. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_code",
+                    "type": "short_text",
+                    "label": "Room Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_type",
+                    "type": "short_text",
+                    "label": "Room Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_label",
+                    "type": "short_text",
+                    "label": "Floor Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_cleaning_minutes",
+                    "type": "number",
+                    "label": "Default Cleaning Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "room_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cleaning-buffers",
+            "title": "Cleaning Buffers",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cleaning_buffers\" in Hotel Early Arrival & Late Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cleaning Buffers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-313-hotel-early-arrival-late-checkout-requests-app",
+                    "table": "cleaning_buffers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "buffer_code": "buffer_code",
+                        "room_type": "room_type",
+                        "room_id": "room_id",
+                        "changeover_type": "changeover_type",
+                        "required_minutes": "required_minutes",
+                        "fee_per_hour_cents": "fee_per_hour_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "sop_ref": "sop_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hotel Early Arrival & Late Checkout application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cleaning Buffers",
+                    "description": "Read-only reporting view bound to SQLite table \"cleaning_buffers\" in Hotel Early Arrival & Late Checkout. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buffer_code",
+                    "type": "short_text",
+                    "label": "Buffer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_type",
+                    "type": "short_text",
+                    "label": "Room Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "changeover_type",
+                    "type": "short_text",
+                    "label": "Changeover Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_minutes",
+                    "type": "number",
+                    "label": "Required Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_per_hour_cents",
+                    "type": "number",
+                    "label": "Fee Per Hour (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sop_ref",
+                    "type": "short_text",
+                    "label": "Sop Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cleaning Buffers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cleaning-buffers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cleaning Buffers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cleaning-buffers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cleaning Buffers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cleaning-buffers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stays",
+            "title": "Stays",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stays\" in Hotel Early Arrival & Late Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stays",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-313-hotel-early-arrival-late-checkout-requests-app",
+                    "table": "stays",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "stay_code": "stay_code",
+                        "room_id": "room_id",
+                        "guest_name": "guest_name",
+                        "booking_ref": "booking_ref",
+                        "arrival_date": "arrival_date",
+                        "scheduled_checkin_time": "scheduled_checkin_time",
+                        "effective_checkin_time": "effective_checkin_time",
+                        "departure_date": "departure_date",
+                        "scheduled_checkout_time": "scheduled_checkout_time",
+                        "effective_checkout_time": "effective_checkout_time",
+                        "status": "status",
+                        "notes": "notes",
+                        "loyalty_tier": "loyalty_tier"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hotel Early Arrival & Late Checkout application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stays",
+                    "description": "Read-only reporting view bound to SQLite table \"stays\" in Hotel Early Arrival & Late Checkout. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stay_code",
+                    "type": "short_text",
+                    "label": "Stay Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "guest_name",
+                    "type": "short_text",
+                    "label": "Guest Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_ref",
+                    "type": "short_text",
+                    "label": "Booking Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_date",
+                    "type": "date",
+                    "label": "Arrival Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_checkin_time",
+                    "type": "time",
+                    "label": "Scheduled Checkin Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_checkin_time",
+                    "type": "time",
+                    "label": "Effective Checkin Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_date",
+                    "type": "date",
+                    "label": "Departure Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_checkout_time",
+                    "type": "time",
+                    "label": "Scheduled Checkout Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_checkout_time",
+                    "type": "time",
+                    "label": "Effective Checkout Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loyalty_tier",
+                    "type": "short_text",
+                    "label": "Loyalty Tier",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stays",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stays by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stays",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stays",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requests",
+            "title": "Requests",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in Hotel Early Arrival & Late Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-313-hotel-early-arrival-late-checkout-requests-app",
+                    "table": "requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "request_code": "request_code",
+                        "stay_id": "stay_id",
+                        "room_id": "room_id",
+                        "cleaning_buffer_id": "cleaning_buffer_id",
+                        "request_type": "request_type",
+                        "target_date": "target_date",
+                        "original_time": "original_time",
+                        "requested_time": "requested_time",
+                        "required_cleaning_minutes": "required_cleaning_minutes",
+                        "adjacent_stay_id": "adjacent_stay_id",
+                        "adjacent_boundary_time": "adjacent_boundary_time",
+                        "room_readiness_snapshot": "room_readiness_snapshot",
+                        "conflict_minutes": "conflict_minutes",
+                        "max_feasible_time": "max_feasible_time",
+                        "suggested_time": "suggested_time",
+                        "offered_time": "offered_time",
+                        "approved_time": "approved_time",
+                        "quoted_fee_cents": "quoted_fee_cents",
+                        "offered_fee_cents": "offered_fee_cents",
+                        "status": "status",
+                        "on_staff_worksheet": "on_staff_worksheet",
+                        "notes": "notes",
+                        "guest_channel": "guest_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hotel Early Arrival & Late Checkout application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"requests\" in Hotel Early Arrival & Late Checkout. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stay_id",
+                    "type": "linked_record",
+                    "label": "Stay",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cleaning_buffer_id",
+                    "type": "linked_record",
+                    "label": "Cleaning Buffer",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:cleaning-buffers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_type",
+                    "type": "short_text",
+                    "label": "Request Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_date",
+                    "type": "date",
+                    "label": "Target Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_time",
+                    "type": "time",
+                    "label": "Original Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_time",
+                    "type": "time",
+                    "label": "Requested Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "required_cleaning_minutes",
+                    "type": "number",
+                    "label": "Required Cleaning Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjacent_stay_id",
+                    "type": "number",
+                    "label": "Adjacent Stay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjacent_boundary_time",
+                    "type": "time",
+                    "label": "Adjacent Boundary Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_readiness_snapshot",
+                    "type": "short_text",
+                    "label": "Room Readiness Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_minutes",
+                    "type": "number",
+                    "label": "Conflict Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_feasible_time",
+                    "type": "time",
+                    "label": "Max Feasible Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suggested_time",
+                    "type": "time",
+                    "label": "Suggested Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offered_time",
+                    "type": "time",
+                    "label": "Offered Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_time",
+                    "type": "time",
+                    "label": "Approved Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_fee_cents",
+                    "type": "number",
+                    "label": "Quoted Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offered_fee_cents",
+                    "type": "number",
+                    "label": "Offered Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "on_staff_worksheet",
+                    "type": "number",
+                    "label": "On Staff Worksheet",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_channel",
+                    "type": "short_text",
+                    "label": "Guest Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requests",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "decisions",
+            "title": "Decisions",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in Hotel Early Arrival & Late Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-313-hotel-early-arrival-late-checkout-requests-app",
+                    "table": "decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "decision_code": "decision_code",
+                        "request_id": "request_id",
+                        "stay_id": "stay_id",
+                        "room_id": "room_id",
+                        "decision_type": "decision_type",
+                        "decided_time": "decided_time",
+                        "conflict_minutes_at_decision": "conflict_minutes_at_decision",
+                        "cleaning_minutes_at_decision": "cleaning_minutes_at_decision",
+                        "decided_by_name": "decided_by_name",
+                        "decided_by_user_id": "decided_by_user_id",
+                        "decided_date": "decided_date",
+                        "reason": "reason",
+                        "status": "status",
+                        "notes": "notes",
+                        "handover_shift": "handover_shift"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hotel Early Arrival & Late Checkout application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"decisions\" in Hotel Early Arrival & Late Checkout. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stay_id",
+                    "type": "linked_record",
+                    "label": "Stay",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision_type",
+                    "type": "short_text",
+                    "label": "Decision Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_time",
+                    "type": "time",
+                    "label": "Decided Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_minutes_at_decision",
+                    "type": "number",
+                    "label": "Conflict Minutes At Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleaning_minutes_at_decision",
+                    "type": "number",
+                    "label": "Cleaning Minutes At Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_name",
+                    "type": "short_text",
+                    "label": "Decided By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_user_id",
+                    "type": "short_text",
+                    "label": "Decided By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_date",
+                    "type": "date",
+                    "label": "Decided Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_shift",
+                    "type": "short_text",
+                    "label": "Handover Shift",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Decisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:decisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "charges",
+            "title": "Charges",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in Hotel Early Arrival & Late Checkout.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-313-hotel-early-arrival-late-checkout-requests-app",
+                    "table": "charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "charge_code": "charge_code",
+                        "request_id": "request_id",
+                        "stay_id": "stay_id",
+                        "room_id": "room_id",
+                        "charge_type": "charge_type",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "gst_included": "gst_included",
+                        "charge_date": "charge_date",
+                        "folio_ref": "folio_ref",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "notes": "notes",
+                        "payment_method": "payment_method"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hotel Early Arrival & Late Checkout application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"charges\" in Hotel Early Arrival & Late Checkout. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_code",
+                    "type": "short_text",
+                    "label": "Charge Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stay_id",
+                    "type": "linked_record",
+                    "label": "Stay",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "charge_type",
+                    "type": "short_text",
+                    "label": "Charge Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_included",
+                    "type": "number",
+                    "label": "GST Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_date",
+                    "type": "date",
+                    "label": "Charge Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "folio_ref",
+                    "type": "short_text",
+                    "label": "Folio Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Charges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:charges",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-313-hotel-early-arrival-late-checkout-requests-app",
+            "name": "Hotel Early Arrival & Late Checkout",
+            "description": "Compare paid early arrival and late checkout extension requests against room readiness, required turnaround cleaning buffers, and adjacent stays. Calculate exact conflicts, offer shorter feasible windows without altering original checkout times until accepted, and send only approved changes to a staff worksheet.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-313-hotel-early-arrival-late-checkout-requests-forms",
+            "name": "Hotel Early Arrival & Late Checkout Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Hotel Early Arrival & Late Checkout's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-313-hotel-early-arrival-late-checkout-requests-app",
+                "linkedSoftnAppId": "@packApp:fl-313-hotel-early-arrival-late-checkout-requests-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cleaning-buffers",
+                    "displayName": "Cleaning Buffers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stays",
+                    "displayName": "Stays",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requests",
+                    "displayName": "Requests",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "decisions",
+                    "displayName": "Decisions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "charges",
+                    "displayName": "Charges",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_cleaning_buffers",
+                    "kind": "chart",
+                    "name": "Total Cleaning Buffers",
+                    "spec": {
+                        "formId": "@pack:cleaning-buffers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_cleaning_buffers",
+                    "kind": "chart",
+                    "name": "Cleaning Buffers by Status",
+                    "spec": {
+                        "formId": "@pack:cleaning-buffers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_stays",
+                    "kind": "chart",
+                    "name": "Total Stays",
+                    "spec": {
+                        "formId": "@pack:stays",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_requests",
+                    "kind": "chart",
+                    "name": "Total Requests",
+                    "spec": {
+                        "formId": "@pack:requests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Cleaning Buffers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:cleaning-buffers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Cleaning Buffers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:cleaning-buffers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Stays",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "cleaning-buffers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cleaning-buffers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cleaning-buffers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cleaning-buffers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

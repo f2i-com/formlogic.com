@@ -1,0 +1,65 @@
+{
+    "id": "fl-252-quarry-dispatch-delivery-reconciliation",
+    "slug": "fl-252-quarry-dispatch-delivery-reconciliation",
+    "catalogueId": "FL-252",
+    "name": "Quarry Dispatch & Delivery Reconciliation",
+    "shortName": "Quarry Dispatch & Delivery Reconciliation",
+    "description": "Pair outbound quarry dockets with destination weighbridge tickets in a split view by truck, route, and docket. Store kilograms, display tonnes, flag weight variances strictly above tolerance, and issue a printable daily exception sheet.",
+    "icon": "Truck",
+    "category": "Five to try first",
+    "tags": [
+        "fl-252",
+        "quarry",
+        "weighbridge",
+        "haulage",
+        "dispatch-reconciliation"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-252-quarry-dispatch-delivery-reconciliation.softn",
+    "softnArchiveSha256": "b1e9fc7457ce85ac55b16ce59c509351e62f55626a2a38aa25806199effbac91",
+    "softnPackAppId": "fl-252-quarry-dispatch-delivery-reconciliation-app",
+    "formsPackAppId": "fl-252-quarry-dispatch-delivery-reconciliation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "units": "t",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "tolerances": 2,
+            "loads": 5,
+            "dispatches": 5,
+            "destination_tickets": 5,
+            "matches": 3,
+            "discrepancies": 2
+        }
+    },
+    "tables": [
+        "tolerances",
+        "dispatches",
+        "loads",
+        "destination_tickets",
+        "matches",
+        "discrepancies"
+    ],
+    "writableTables": [
+        "loads"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

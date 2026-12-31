@@ -1,0 +1,66 @@
+{
+    "id": "fl-414-civil-works-resident-notification-planner",
+    "slug": "fl-414-civil-works-resident-notification-planner",
+    "catalogueId": "FL-414",
+    "name": "Civil Works Resident Notification Planner",
+    "shortName": "Civil Works Resident Notification Planner",
+    "description": "Group street segments into civil work stages, maintain approved draft notice versions, record physical delivery attempts to synthetic affected premises, and create deduplicated follow-up tasks only for premises impacted by a stage date or boundary revision.",
+    "icon": "Layers",
+    "category": "Construction & Civil Works",
+    "tags": [
+        "fl-414",
+        "civil-works",
+        "resident-notification",
+        "community-liaison",
+        "street-segments",
+        "notice-revisions",
+        "delivery-coverage"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-414-civil-works-resident-notification-planner.softn",
+    "softnArchiveSha256": "d27c4fa20d2536de3a6dee0c10ce37bac2af5d313bcf315f880cdc0160919fe9",
+    "softnPackAppId": "fl-414-civil-works-resident-notification-planner-app",
+    "formsPackAppId": "fl-414-civil-works-resident-notification-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "work_stages": 2,
+            "street_segments": 4,
+            "address_references": 46,
+            "notice_versions": 3,
+            "stage_revisions": 3,
+            "delivery_tasks": 56
+        }
+    },
+    "tables": [
+        "work_stages",
+        "street_segments",
+        "address_references",
+        "notice_versions",
+        "stage_revisions",
+        "delivery_tasks"
+    ],
+    "writableTables": [
+        "work_stages"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

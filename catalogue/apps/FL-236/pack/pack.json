@@ -1,0 +1,42 @@
+{
+  "id": "fl-236-employee-departure-returns",
+  "slug": "fl-236-employee-departure-returns",
+  "catalogueId": "FL-236",
+  "name": "Employee Departure & Property Returns",
+  "shortName": "Employee Departure & Property Returns",
+  "description": "Scheduled employee departures, departmental IT and work-handover task sign-offs, independent physical property custody tracking with return receipts, and a post-final-day custody exceptions sheet.",
+  "icon": "KeyRound",
+  "category": "Staffing & workplace operations",
+  "tags": [
+    "offboarding",
+    "leaver checklist",
+    "employee departure",
+    "property returns",
+    "asset custody",
+    "it closure",
+    "exceptions"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-236-employee-departure-returns.softn",
+  "softnArchiveSha256": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06",
+  "softnPackAppId": "fl-236-employee-departure-returns-app",
+  "formsPackAppId": "fl-236-employee-departure-returns-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "workers",
+    "departures",
+    "items",
+    "tasks",
+    "receipts",
+    "exceptions"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

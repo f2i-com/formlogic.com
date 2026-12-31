@@ -1,0 +1,1951 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-450-quarry-product-downgrade-reclassification",
+        "name": "Quarry Reclassification (SoftN + Forms)",
+        "description": "Record staff-authorised commercial reclassification of quarry stock lots between aggregate product codes without inventing physical movements, calculate exact integer mass balances, commercial downgrade value impacts, and saleable availability for downstream consumption, flag affected customer reservation shortfalls, and seal immutable mass-balance snapshots.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-450",
+            "quarry",
+            "aggregates",
+            "reclassification",
+            "downgrade",
+            "mass-balance",
+            "stock-lots",
+            "reservations"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "product-codes",
+            "title": "Product Codes",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"product_codes\" in Quarry Reclassification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Product Codes",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-450-quarry-product-downgrade-reclassification-app",
+                    "table": "product_codes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "product_code": "product_code",
+                        "product_name": "product_name",
+                        "grade_tier": "grade_tier",
+                        "nominal_size_mm": "nominal_size_mm",
+                        "spec_standard": "spec_standard",
+                        "unit_price_cents_per_tonne": "unit_price_cents_per_tonne",
+                        "spec_contact_email": "spec_contact_email",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "public_notes": "public_notes",
+                        "quarry_spec_note": "quarry_spec_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Product Codes",
+                    "description": "Synced live to SQLite table \"product_codes\" in Quarry Reclassification. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_code",
+                    "type": "short_text",
+                    "label": "Product Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_tier",
+                    "type": "short_text",
+                    "label": "Grade Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nominal_size_mm",
+                    "type": "number",
+                    "label": "Nominal Size Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_standard",
+                    "type": "short_text",
+                    "label": "Spec Standard",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents_per_tonne",
+                    "type": "number",
+                    "label": "Unit Price (Cents) Per Tonne",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_contact_email",
+                    "type": "email",
+                    "label": "Spec Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quarry_spec_note",
+                    "type": "short_text",
+                    "label": "Quarry Spec Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Product Codes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:product-codes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Product Codes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:product-codes",
+                                "titleField": "product_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "downgrade-reasons",
+            "title": "Downgrade Reasons",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"downgrade_reasons\" in Quarry Reclassification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Downgrade Reasons",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-450-quarry-product-downgrade-reclassification-app",
+                    "table": "downgrade_reasons",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reason_code": "reason_code",
+                        "reason_label": "reason_label",
+                        "reason_category": "reason_category",
+                        "test_standard_ref": "test_standard_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "lab_sop_ref": "lab_sop_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quarry Reclassification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Downgrade Reasons",
+                    "description": "Read-only reporting view bound to SQLite table \"downgrade_reasons\" in Quarry Reclassification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_label",
+                    "type": "long_text",
+                    "label": "Reason Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_category",
+                    "type": "long_text",
+                    "label": "Reason Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "test_standard_ref",
+                    "type": "short_text",
+                    "label": "Test Standard Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lab_sop_ref",
+                    "type": "short_text",
+                    "label": "Lab Sop Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Downgrade Reasons",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:downgrade-reasons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Downgrade Reasons by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:downgrade-reasons",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Downgrade Reasons",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:downgrade-reasons",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stock-lots",
+            "title": "Stock Lots",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stock_lots\" in Quarry Reclassification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stock Lots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-450-quarry-product-downgrade-reclassification-app",
+                    "table": "stock_lots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lot_code": "lot_code",
+                        "lot_name": "lot_name",
+                        "lot_date": "lot_date",
+                        "stockpile_bay": "stockpile_bay",
+                        "material_source": "material_source",
+                        "opening_product_id": "opening_product_id",
+                        "opening_qty_kg": "opening_qty_kg",
+                        "lot_notes": "lot_notes",
+                        "currency": "currency",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_sealed": "was_sealed",
+                        "sealed_date": "sealed_date",
+                        "sealed_by_actor": "sealed_by_actor",
+                        "sealed_by_name": "sealed_by_name",
+                        "seal_notes": "seal_notes",
+                        "currency_snapshot": "currency_snapshot",
+                        "frozen_opening_kg": "frozen_opening_kg",
+                        "frozen_closing_kg": "frozen_closing_kg",
+                        "frozen_reclassified_kg": "frozen_reclassified_kg",
+                        "frozen_shortfall_kg": "frozen_shortfall_kg",
+                        "frozen_value_loss_cents": "frozen_value_loss_cents",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "mass_balance_seal_sha256": "mass_balance_seal_sha256",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "pad_survey_note": "pad_survey_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quarry Reclassification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stock Lots",
+                    "description": "Read-only reporting view bound to SQLite table \"stock_lots\" in Quarry Reclassification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_code",
+                    "type": "short_text",
+                    "label": "Lot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_name",
+                    "type": "short_text",
+                    "label": "Lot Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_date",
+                    "type": "date",
+                    "label": "Lot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stockpile_bay",
+                    "type": "short_text",
+                    "label": "Stockpile Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_source",
+                    "type": "short_text",
+                    "label": "Material Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_product_id",
+                    "type": "number",
+                    "label": "Opening Product",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_qty_kg",
+                    "type": "number",
+                    "label": "Opening Qty Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_notes",
+                    "type": "long_text",
+                    "label": "Lot Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_date",
+                    "type": "date",
+                    "label": "Sealed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_actor",
+                    "type": "short_text",
+                    "label": "Sealed By Actor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_name",
+                    "type": "short_text",
+                    "label": "Sealed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_notes",
+                    "type": "long_text",
+                    "label": "Seal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_opening_kg",
+                    "type": "number",
+                    "label": "Frozen Opening Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_closing_kg",
+                    "type": "number",
+                    "label": "Frozen Closing Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_reclassified_kg",
+                    "type": "number",
+                    "label": "Frozen Reclassified Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_shortfall_kg",
+                    "type": "number",
+                    "label": "Frozen Shortfall Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_value_loss_cents",
+                    "type": "number",
+                    "label": "Frozen Value Loss (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mass_balance_seal_sha256",
+                    "type": "short_text",
+                    "label": "Mass Balance Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pad_survey_note",
+                    "type": "short_text",
+                    "label": "Pad Survey Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stock Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stock-lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stock Lots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stock-lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stock Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stock-lots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reclassifications",
+            "title": "Reclassifications",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reclassifications\" in Quarry Reclassification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reclassifications",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-450-quarry-product-downgrade-reclassification-app",
+                    "table": "reclassifications",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reclass_code": "reclass_code",
+                        "stock_lot_id": "stock_lot_id",
+                        "original_product_id": "original_product_id",
+                        "destination_product_id": "destination_product_id",
+                        "reason_id": "reason_id",
+                        "reclass_date": "reclass_date",
+                        "reclass_kind": "reclass_kind",
+                        "qty_kg": "qty_kg",
+                        "original_unit_price_cents": "original_unit_price_cents",
+                        "destination_unit_price_cents": "destination_unit_price_cents",
+                        "value_impact_cents": "value_impact_cents",
+                        "currency": "currency",
+                        "lab_report_ref": "lab_report_ref",
+                        "decision_summary": "decision_summary",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "reversal_reason": "reversal_reason",
+                        "reversed_by_actor": "reversed_by_actor",
+                        "reversed_at": "reversed_at",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "sample_cert_note": "sample_cert_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quarry Reclassification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reclassifications",
+                    "description": "Read-only reporting view bound to SQLite table \"reclassifications\" in Quarry Reclassification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reclass_code",
+                    "type": "short_text",
+                    "label": "Reclass Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stock_lot_id",
+                    "type": "linked_record",
+                    "label": "Stock Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stock-lots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_product_id",
+                    "type": "number",
+                    "label": "Original Product",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_product_id",
+                    "type": "number",
+                    "label": "Destination Product",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_id",
+                    "type": "linked_record",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:downgrade-reasons",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reclass_date",
+                    "type": "date",
+                    "label": "Reclass Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reclass_kind",
+                    "type": "short_text",
+                    "label": "Reclass Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_kg",
+                    "type": "number",
+                    "label": "Qty Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_unit_price_cents",
+                    "type": "number",
+                    "label": "Original Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_unit_price_cents",
+                    "type": "number",
+                    "label": "Destination Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "value_impact_cents",
+                    "type": "number",
+                    "label": "Value Impact (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lab_report_ref",
+                    "type": "short_text",
+                    "label": "Lab Report Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_summary",
+                    "type": "long_text",
+                    "label": "Decision Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_by_actor",
+                    "type": "short_text",
+                    "label": "Reversed By Actor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_at",
+                    "type": "short_text",
+                    "label": "Reversed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_cert_note",
+                    "type": "short_text",
+                    "label": "Sample Cert Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reclassifications",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reclassifications",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reclassifications by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reclassifications",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reclassifications",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reclassifications",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reclassification-authorisations",
+            "title": "Reclassification Authorisations",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reclassification_authorisations\" in Quarry Reclassification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reclassification Authorisations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-450-quarry-product-downgrade-reclassification-app",
+                    "table": "reclassification_authorisations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "auth_code": "auth_code",
+                        "reclassification_id": "reclassification_id",
+                        "stock_lot_id": "stock_lot_id",
+                        "decision": "decision",
+                        "decision_date": "decision_date",
+                        "authorised_by_actor": "authorised_by_actor",
+                        "authorised_by_name": "authorised_by_name",
+                        "authorised_by_role": "authorised_by_role",
+                        "decision_rationale": "decision_rationale",
+                        "shortfall_acknowledged": "shortfall_acknowledged",
+                        "shortfall_note": "shortfall_note",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "auth_committee_ref": "auth_committee_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quarry Reclassification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reclassification Authorisations",
+                    "description": "Read-only reporting view bound to SQLite table \"reclassification_authorisations\" in Quarry Reclassification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "auth_code",
+                    "type": "short_text",
+                    "label": "Auth Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reclassification_id",
+                    "type": "linked_record",
+                    "label": "Reclassification",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reclassifications",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stock_lot_id",
+                    "type": "linked_record",
+                    "label": "Stock Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stock-lots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_by_actor",
+                    "type": "short_text",
+                    "label": "Authorised By Actor",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_by_name",
+                    "type": "short_text",
+                    "label": "Authorised By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_by_role",
+                    "type": "short_text",
+                    "label": "Authorised By Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_rationale",
+                    "type": "short_text",
+                    "label": "Decision Rationale",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_acknowledged",
+                    "type": "number",
+                    "label": "Shortfall Acknowledged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_note",
+                    "type": "short_text",
+                    "label": "Shortfall Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "auth_committee_ref",
+                    "type": "short_text",
+                    "label": "Auth Committee Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reclassification Authorisations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reclassification-authorisations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reclassification Authorisations by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reclassification-authorisations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reclassification Authorisations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reclassification-authorisations",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "customer-reservations",
+            "title": "Customer Reservations",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"customer_reservations\" in Quarry Reclassification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Customer Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-450-quarry-product-downgrade-reclassification-app",
+                    "table": "customer_reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reservation_code": "reservation_code",
+                        "stock_lot_id": "stock_lot_id",
+                        "product_id": "product_id",
+                        "customer_name": "customer_name",
+                        "customer_order_ref": "customer_order_ref",
+                        "promised_qty_kg": "promised_qty_kg",
+                        "due_date": "due_date",
+                        "priority": "priority",
+                        "viewer_user_id": "viewer_user_id",
+                        "notes": "notes",
+                        "currency": "currency",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "dispatch_feed_note": "dispatch_feed_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quarry Reclassification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Customer Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"customer_reservations\" in Quarry Reclassification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_code",
+                    "type": "short_text",
+                    "label": "Reservation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stock_lot_id",
+                    "type": "linked_record",
+                    "label": "Stock Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stock-lots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "number",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_order_ref",
+                    "type": "short_text",
+                    "label": "Customer Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_qty_kg",
+                    "type": "number",
+                    "label": "Promised Qty Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "viewer_user_id",
+                    "type": "short_text",
+                    "label": "Viewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_feed_note",
+                    "type": "short_text",
+                    "label": "Dispatch Feed Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Customer Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customer-reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Customer Reservations by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customer-reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Customer Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:customer-reservations",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-450-quarry-product-downgrade-reclassification-app",
+            "name": "Quarry Reclassification",
+            "description": "Record staff-authorised commercial reclassification of quarry stock lots between aggregate product codes without inventing physical movements, calculate exact integer mass balances, commercial downgrade value impacts, and saleable availability for downstream consumption, flag affected customer reservation shortfalls, and seal immutable mass-balance snapshots.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-450-quarry-product-downgrade-reclassification-forms",
+            "name": "Quarry Reclassification Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Quarry Reclassification's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-450-quarry-product-downgrade-reclassification-app",
+                "linkedSoftnAppId": "@packApp:fl-450-quarry-product-downgrade-reclassification-app"
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "product-codes",
+                    "displayName": "Product Codes",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "downgrade-reasons",
+                    "displayName": "Downgrade Reasons",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stock-lots",
+                    "displayName": "Stock Lots",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reclassifications",
+                    "displayName": "Reclassifications",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reclassification-authorisations",
+                    "displayName": "Reclassification Authorisations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "customer-reservations",
+                    "displayName": "Customer Reservations",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_product_codes",
+                    "kind": "chart",
+                    "name": "Total Product Codes",
+                    "spec": {
+                        "formId": "@pack:product-codes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_downgrade_reasons",
+                    "kind": "chart",
+                    "name": "Total Downgrade Reasons",
+                    "spec": {
+                        "formId": "@pack:downgrade-reasons",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_downgrade_reasons",
+                    "kind": "chart",
+                    "name": "Downgrade Reasons by Status",
+                    "spec": {
+                        "formId": "@pack:downgrade-reasons",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_stock_lots",
+                    "kind": "chart",
+                    "name": "Total Stock Lots",
+                    "spec": {
+                        "formId": "@pack:stock-lots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_reclassifications",
+                    "kind": "chart",
+                    "name": "Total Reclassifications",
+                    "spec": {
+                        "formId": "@pack:reclassifications",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Product Codes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:product-codes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Downgrade Reasons",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:downgrade-reasons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Downgrade Reasons by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:downgrade-reasons",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Stock Lots",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stock-lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Reclassifications",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:reclassifications",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "product-codes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "product-codes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "product-codes",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "product-codes",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "downgrade-reasons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "downgrade-reasons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stock-lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stock-lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reclassifications",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reclassifications",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reclassification-authorisations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reclassification-authorisations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "customer-reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customer-reservations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "product-codes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "product-codes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "downgrade-reasons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "downgrade-reasons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stock-lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stock-lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reclassifications",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reclassifications",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reclassification-authorisations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reclassification-authorisations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "customer-reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customer-reservations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

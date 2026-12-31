@@ -1,0 +1,39 @@
+{
+  "id": "fl-080-reusable-cup-deposit",
+  "slug": "fl-080-reusable-cup-deposit",
+  "catalogueId": "FL-080",
+  "name": "Reusable Cup Deposit & Return Management",
+  "shortName": "Reusable Cup Deposit & Return Management",
+  "description": "Festival and café reusable cup deposit pool with numbered cup issuing, single-use cross-stall refund enforcement, wash-cycle sanitisation queues, stock transfers, cross-stall deposit clearing reconciliation, and close-of-day variance adjustments.",
+  "icon": "Coffee",
+  "category": "Food production & hospitality",
+  "tags": [
+    "cup exchange",
+    "container refunds"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-080-reusable-cup-deposit.softn",
+  "softnArchiveSha256": "fa9a9d8c0f555637788c6f7f0d97e8024c99f1db4c73d4ee460e244ee5e9d8ba",
+  "softnPackAppId": "fl-080-reusable-cup-deposit-app",
+  "formsPackAppId": "fl-080-reusable-cup-deposit-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "stations",
+    "cups",
+    "issues",
+    "returns",
+    "transfers",
+    "adjustments",
+    "wash_batches",
+    "settlements"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

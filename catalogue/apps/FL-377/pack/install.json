@@ -1,0 +1,1883 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-377-lost-pet-sightings-reunion-cases",
+        "name": "Lost Pet Sightings & Reunion Cases (SoftN + Forms)",
+        "description": "Consolidate duplicate lost-pet sightings under a case, plot approximate public areas, keep precise contact details private, and record proof reviewed before reunion.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-377"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "areas",
+            "title": "Areas",
+            "icon": "PawPrint",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"areas\" in Lost Pet Sightings & Reunion Cases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Areas",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-377-lost-pet-sightings-reunion-cases-app",
+                    "table": "areas",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "area_code": "area_code",
+                        "area_name": "area_name",
+                        "suburb": "suburb",
+                        "postcode": "postcode",
+                        "grid_ref": "grid_ref",
+                        "approx_lat_e4": "approx_lat_e4",
+                        "approx_lng_e4": "approx_lng_e4",
+                        "radius_metres": "radius_metres",
+                        "public_landmarks": "public_landmarks",
+                        "map_reference_url": "map_reference_url",
+                        "council_zone_code": "council_zone_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Areas",
+                    "description": "Synced live to SQLite table \"areas\" in Lost Pet Sightings & Reunion Cases. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_code",
+                    "type": "short_text",
+                    "label": "Area Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "area_name",
+                    "type": "short_text",
+                    "label": "Area Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grid_ref",
+                    "type": "short_text",
+                    "label": "Grid Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approx_lat_e4",
+                    "type": "number",
+                    "label": "Approx Lat E4",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approx_lng_e4",
+                    "type": "number",
+                    "label": "Approx Lng E4",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "radius_metres",
+                    "type": "number",
+                    "label": "Radius Metres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_landmarks",
+                    "type": "short_text",
+                    "label": "Public Landmarks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "map_reference_url",
+                    "type": "url",
+                    "label": "Map Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "council_zone_code",
+                    "type": "short_text",
+                    "label": "Council Zone Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:areas",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:areas",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pet-cases",
+            "title": "Pet Cases",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pet_cases\" in Lost Pet Sightings & Reunion Cases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pet Cases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-377-lost-pet-sightings-reunion-cases-app",
+                    "table": "pet_cases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "case_code": "case_code",
+                        "case_title": "case_title",
+                        "last_seen_area_id": "last_seen_area_id",
+                        "last_seen_date": "last_seen_date",
+                        "last_seen_time_band": "last_seen_time_band",
+                        "public_location_summary": "public_location_summary",
+                        "public_summary": "public_summary",
+                        "owner_name_private": "owner_name_private",
+                        "owner_phone_private": "owner_phone_private",
+                        "owner_email_private": "owner_email_private",
+                        "owner_address_private": "owner_address_private",
+                        "reporter_user_id": "reporter_user_id",
+                        "public_listing_visible": "public_listing_visible",
+                        "merged_sighting_count": "merged_sighting_count",
+                        "claim_count": "claim_count",
+                        "status": "status",
+                        "reunited_at": "reunited_at",
+                        "closed_reason": "closed_reason",
+                        "created_by": "created_by",
+                        "shelter_intake_ref": "shelter_intake_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Lost Pet Sightings & Reunion Cases application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pet Cases",
+                    "description": "Read-only reporting view bound to SQLite table \"pet_cases\" in Lost Pet Sightings & Reunion Cases. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "case_code",
+                    "type": "short_text",
+                    "label": "Case Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "case_title",
+                    "type": "short_text",
+                    "label": "Case Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "last_seen_area_id",
+                    "type": "number",
+                    "label": "Last Seen Area",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "last_seen_date",
+                    "type": "date",
+                    "label": "Last Seen Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "last_seen_time_band",
+                    "type": "short_text",
+                    "label": "Last Seen Time Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_location_summary",
+                    "type": "long_text",
+                    "label": "Public Location Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_summary",
+                    "type": "long_text",
+                    "label": "Public Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name_private",
+                    "type": "short_text",
+                    "label": "Owner Name Private",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_phone_private",
+                    "type": "phone",
+                    "label": "Owner Phone Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_email_private",
+                    "type": "email",
+                    "label": "Owner Email Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_address_private",
+                    "type": "long_text",
+                    "label": "Owner Address Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reporter_user_id",
+                    "type": "short_text",
+                    "label": "Reporter User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_listing_visible",
+                    "type": "number",
+                    "label": "Public Listing Visible",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "merged_sighting_count",
+                    "type": "number",
+                    "label": "Merged Sighting Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_count",
+                    "type": "number",
+                    "label": "Claim Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reunited_at",
+                    "type": "short_text",
+                    "label": "Reunited At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_reason",
+                    "type": "long_text",
+                    "label": "Closed Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelter_intake_ref",
+                    "type": "short_text",
+                    "label": "Shelter Intake Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pet Cases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pet-cases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pet Cases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pet-cases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pet Cases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pet-cases",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "animal-descriptions",
+            "title": "Animal Descriptions",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"animal_descriptions\" in Lost Pet Sightings & Reunion Cases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Animal Descriptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-377-lost-pet-sightings-reunion-cases-app",
+                    "table": "animal_descriptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "case_id": "case_id",
+                        "species": "species",
+                        "pet_name": "pet_name",
+                        "breed_mix": "breed_mix",
+                        "primary_colour": "primary_colour",
+                        "markings": "markings",
+                        "size_band": "size_band",
+                        "sex": "sex",
+                        "approx_age_text": "approx_age_text",
+                        "collar_description": "collar_description",
+                        "microchip_number": "microchip_number",
+                        "distinctive_features": "distinctive_features",
+                        "photo_ref_url": "photo_ref_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Lost Pet Sightings & Reunion Cases application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Animal Descriptions",
+                    "description": "Read-only reporting view bound to SQLite table \"animal_descriptions\" in Lost Pet Sightings & Reunion Cases. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "case_id",
+                    "type": "linked_record",
+                    "label": "Case",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pet-cases",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "species",
+                    "type": "short_text",
+                    "label": "Species",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_name",
+                    "type": "short_text",
+                    "label": "Pet Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "breed_mix",
+                    "type": "short_text",
+                    "label": "Breed Mix",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_colour",
+                    "type": "short_text",
+                    "label": "Primary Colour",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "markings",
+                    "type": "short_text",
+                    "label": "Markings",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_band",
+                    "type": "short_text",
+                    "label": "Size Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sex",
+                    "type": "short_text",
+                    "label": "Sex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approx_age_text",
+                    "type": "short_text",
+                    "label": "Approx Age Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collar_description",
+                    "type": "long_text",
+                    "label": "Collar Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "microchip_number",
+                    "type": "short_text",
+                    "label": "Microchip Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distinctive_features",
+                    "type": "short_text",
+                    "label": "Distinctive Features",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_ref_url",
+                    "type": "url",
+                    "label": "Photo Ref URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Animal Descriptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:animal-descriptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Animal Descriptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:animal-descriptions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "species"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sightings",
+            "title": "Sightings",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sightings\" in Lost Pet Sightings & Reunion Cases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sightings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-377-lost-pet-sightings-reunion-cases-app",
+                    "table": "sightings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sighting_code": "sighting_code",
+                        "case_id": "case_id",
+                        "area_id": "area_id",
+                        "observed_date": "observed_date",
+                        "observed_time_band": "observed_time_band",
+                        "approx_landmark": "approx_landmark",
+                        "species_seen": "species_seen",
+                        "colour_seen": "colour_seen",
+                        "collar_seen": "collar_seen",
+                        "direction_of_travel": "direction_of_travel",
+                        "animal_condition": "animal_condition",
+                        "observation_notes": "observation_notes",
+                        "reporter_name_private": "reporter_name_private",
+                        "reporter_phone_private": "reporter_phone_private",
+                        "reporter_email_private": "reporter_email_private",
+                        "reporter_user_id": "reporter_user_id",
+                        "triage_status": "triage_status",
+                        "confidence_level": "confidence_level",
+                        "merged_at": "merged_at",
+                        "merged_by": "merged_by",
+                        "merged_note": "merged_note",
+                        "capture_hazard_note": "capture_hazard_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Lost Pet Sightings & Reunion Cases application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sightings",
+                    "description": "Read-only reporting view bound to SQLite table \"sightings\" in Lost Pet Sightings & Reunion Cases. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sighting_code",
+                    "type": "short_text",
+                    "label": "Sighting Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "case_id",
+                    "type": "linked_record",
+                    "label": "Case",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:pet-cases",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "area_id",
+                    "type": "linked_record",
+                    "label": "Area",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "observed_date",
+                    "type": "date",
+                    "label": "Observed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_time_band",
+                    "type": "short_text",
+                    "label": "Observed Time Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approx_landmark",
+                    "type": "short_text",
+                    "label": "Approx Landmark",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "species_seen",
+                    "type": "short_text",
+                    "label": "Species Seen",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_seen",
+                    "type": "short_text",
+                    "label": "Colour Seen",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collar_seen",
+                    "type": "short_text",
+                    "label": "Collar Seen",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "direction_of_travel",
+                    "type": "short_text",
+                    "label": "Direction Of Travel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "animal_condition",
+                    "type": "short_text",
+                    "label": "Animal Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observation_notes",
+                    "type": "long_text",
+                    "label": "Observation Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reporter_name_private",
+                    "type": "short_text",
+                    "label": "Reporter Name Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reporter_phone_private",
+                    "type": "phone",
+                    "label": "Reporter Phone Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reporter_email_private",
+                    "type": "email",
+                    "label": "Reporter Email Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reporter_user_id",
+                    "type": "short_text",
+                    "label": "Reporter User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "triage_status",
+                    "type": "short_text",
+                    "label": "Triage Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confidence_level",
+                    "type": "short_text",
+                    "label": "Confidence Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "merged_at",
+                    "type": "short_text",
+                    "label": "Merged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "merged_by",
+                    "type": "short_text",
+                    "label": "Merged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "merged_note",
+                    "type": "short_text",
+                    "label": "Merged Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capture_hazard_note",
+                    "type": "short_text",
+                    "label": "Capture Hazard Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sightings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sightings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sightings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sightings",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "sighting_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "claims",
+            "title": "Claims",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"claims\" in Lost Pet Sightings & Reunion Cases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Claims",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-377-lost-pet-sightings-reunion-cases-app",
+                    "table": "claims",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "claim_code": "claim_code",
+                        "case_id": "case_id",
+                        "claimant_name_private": "claimant_name_private",
+                        "claimant_phone_private": "claimant_phone_private",
+                        "claimant_email_private": "claimant_email_private",
+                        "claimant_address_private": "claimant_address_private",
+                        "claimant_user_id": "claimant_user_id",
+                        "relationship_type": "relationship_type",
+                        "submitted_date": "submitted_date",
+                        "proof_types_json": "proof_types_json",
+                        "microchip_provided": "microchip_provided",
+                        "proof_summary": "proof_summary",
+                        "proof_reviewed": "proof_reviewed",
+                        "proof_reviewed_by": "proof_reviewed_by",
+                        "proof_reviewed_at": "proof_reviewed_at",
+                        "proof_review_notes": "proof_review_notes",
+                        "status": "status",
+                        "dispute_reason": "dispute_reason",
+                        "disputed_by": "disputed_by",
+                        "disputed_at": "disputed_at",
+                        "proof_reference_code": "proof_reference_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Lost Pet Sightings & Reunion Cases application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Claims",
+                    "description": "Read-only reporting view bound to SQLite table \"claims\" in Lost Pet Sightings & Reunion Cases. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_code",
+                    "type": "short_text",
+                    "label": "Claim Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "case_id",
+                    "type": "linked_record",
+                    "label": "Case",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pet-cases",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "claimant_name_private",
+                    "type": "short_text",
+                    "label": "Claimant Name Private",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claimant_phone_private",
+                    "type": "phone",
+                    "label": "Claimant Phone Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claimant_email_private",
+                    "type": "email",
+                    "label": "Claimant Email Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claimant_address_private",
+                    "type": "long_text",
+                    "label": "Claimant Address Private",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claimant_user_id",
+                    "type": "short_text",
+                    "label": "Claimant User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "relationship_type",
+                    "type": "short_text",
+                    "label": "Relationship Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_date",
+                    "type": "date",
+                    "label": "Submitted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_types_json",
+                    "type": "long_text",
+                    "label": "Proof Types Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "microchip_provided",
+                    "type": "short_text",
+                    "label": "Microchip Provided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_summary",
+                    "type": "long_text",
+                    "label": "Proof Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_reviewed",
+                    "type": "number",
+                    "label": "Proof Reviewed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_reviewed_by",
+                    "type": "short_text",
+                    "label": "Proof Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_reviewed_at",
+                    "type": "short_text",
+                    "label": "Proof Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_review_notes",
+                    "type": "long_text",
+                    "label": "Proof Review Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_reason",
+                    "type": "long_text",
+                    "label": "Dispute Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_by",
+                    "type": "short_text",
+                    "label": "Disputed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_at",
+                    "type": "short_text",
+                    "label": "Disputed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_reference_code",
+                    "type": "short_text",
+                    "label": "Proof Reference Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Claims",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:claims",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Claims by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:claims",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Claims",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:claims",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reunions",
+            "title": "Reunions",
+            "icon": "PawPrint",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reunions\" in Lost Pet Sightings & Reunion Cases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reunions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-377-lost-pet-sightings-reunion-cases-app",
+                    "table": "reunions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reunion_code": "reunion_code",
+                        "case_id": "case_id",
+                        "claim_id": "claim_id",
+                        "reunion_date": "reunion_date",
+                        "handover_area_id": "handover_area_id",
+                        "handover_location_public": "handover_location_public",
+                        "proof_checklist_json": "proof_checklist_json",
+                        "verification_summary": "verification_summary",
+                        "confirmed_by": "confirmed_by",
+                        "status": "status",
+                        "superseded_by_reunion_id": "superseded_by_reunion_id",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Lost Pet Sightings & Reunion Cases application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reunions",
+                    "description": "Read-only reporting view bound to SQLite table \"reunions\" in Lost Pet Sightings & Reunion Cases. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reunion_code",
+                    "type": "short_text",
+                    "label": "Reunion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "case_id",
+                    "type": "linked_record",
+                    "label": "Case",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pet-cases",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "claim_id",
+                    "type": "linked_record",
+                    "label": "Claim",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:claims",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reunion_date",
+                    "type": "date",
+                    "label": "Reunion Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_area_id",
+                    "type": "number",
+                    "label": "Handover Area",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_location_public",
+                    "type": "short_text",
+                    "label": "Handover Location Public",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_checklist_json",
+                    "type": "long_text",
+                    "label": "Proof Checklist Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_summary",
+                    "type": "long_text",
+                    "label": "Verification Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by",
+                    "type": "short_text",
+                    "label": "Confirmed By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_reunion_id",
+                    "type": "number",
+                    "label": "Superseded By Reunion",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reunions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reunions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reunions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reunions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reunions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reunions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-377-lost-pet-sightings-reunion-cases-app",
+            "name": "Lost Pet Sightings & Reunion Cases",
+            "description": "Consolidate duplicate lost-pet sightings under a case, plot approximate public areas, keep precise contact details private, and record proof reviewed before reunion.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-377-lost-pet-sightings-reunion-cases-forms",
+            "name": "Lost Pet Sightings & Reunion Cases Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Lost Pet Sightings & Reunion Cases's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-377-lost-pet-sightings-reunion-cases-app",
+                "linkedSoftnAppId": "@packApp:fl-377-lost-pet-sightings-reunion-cases-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "areas",
+                    "displayName": "Areas",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pet-cases",
+                    "displayName": "Pet Cases",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "animal-descriptions",
+                    "displayName": "Animal Descriptions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sightings",
+                    "displayName": "Sightings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "claims",
+                    "displayName": "Claims",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reunions",
+                    "displayName": "Reunions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_areas",
+                    "kind": "chart",
+                    "name": "Total Areas",
+                    "spec": {
+                        "formId": "@pack:areas",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_pet_cases",
+                    "kind": "chart",
+                    "name": "Total Pet Cases",
+                    "spec": {
+                        "formId": "@pack:pet-cases",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_pet_cases",
+                    "kind": "chart",
+                    "name": "Pet Cases by Status",
+                    "spec": {
+                        "formId": "@pack:pet-cases",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_animal_descriptions",
+                    "kind": "chart",
+                    "name": "Total Animal Descriptions",
+                    "spec": {
+                        "formId": "@pack:animal-descriptions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_sightings",
+                    "kind": "chart",
+                    "name": "Total Sightings",
+                    "spec": {
+                        "formId": "@pack:sightings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:areas",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Pet Cases",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pet-cases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Pet Cases by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:pet-cases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Animal Descriptions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:animal-descriptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Sightings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sightings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "areas",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "areas",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "areas",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "areas",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "pet-cases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pet-cases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "animal-descriptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "animal-descriptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sightings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sightings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reunions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reunions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "areas",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "areas",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pet-cases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pet-cases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "animal-descriptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "animal-descriptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sightings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sightings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reunions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reunions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

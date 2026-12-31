@@ -1,0 +1,64 @@
+{
+    "id": "fl-299-community-garden-seed-library",
+    "slug": "fl-299-community-garden-seed-library",
+    "catalogueId": "FL-299",
+    "name": "Community Garden Seed Library",
+    "shortName": "Community Garden Seed Library",
+    "description": "Catalogue donated seed lots, divide stock into numbered packets, issue seasonal packets to growers, preserve parent-lot lineage on next-generation returns without double-counting, and highlight varieties awaiting replenishment.",
+    "icon": "Sprout",
+    "category": "Agriculture and community",
+    "tags": [
+        "fl-299",
+        "seed-library",
+        "community-garden",
+        "seed-lineage",
+        "heirloom-seeds"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-299-community-garden-seed-library.softn",
+    "softnArchiveSha256": "41b8d2bf2e1b022d132d70faed93d148324cb10505b0431528e1417823929960",
+    "softnPackAppId": "fl-299-community-garden-seed-library-app",
+    "formsPackAppId": "fl-299-community-garden-seed-library-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "varieties": 3,
+            "lots": 4,
+            "packets": 20,
+            "issues": 5,
+            "descendants": 1,
+            "returns": 1
+        }
+    },
+    "tables": [
+        "varieties",
+        "lots",
+        "packets",
+        "issues",
+        "descendants",
+        "returns"
+    ],
+    "writableTables": [
+        "varieties"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

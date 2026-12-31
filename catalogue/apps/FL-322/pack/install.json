@@ -1,0 +1,1765 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-322-preorder-campaigns-minimum-order-quantities",
+        "name": "Preorder Campaigns & MOQ (SoftN + Forms)",
+        "description": "Collect revocable buyer expressions of interest by colour and size without charging buyers, track supplier MOQ thresholds per colour or variant, freeze reviewed order snapshots at cutoff, and issue shortfall lists.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-322"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "campaigns",
+            "title": "Campaigns",
+            "icon": "PackageCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"campaigns\" in Preorder Campaigns & MOQ.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Campaigns",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-322-preorder-campaigns-minimum-order-quantities-app",
+                    "table": "campaigns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "campaign_code": "campaign_code",
+                        "campaign_name": "campaign_name",
+                        "brand_line": "brand_line",
+                        "supplier_name": "supplier_name",
+                        "season_label": "season_label",
+                        "launch_date": "launch_date",
+                        "target_ship_month": "target_ship_month",
+                        "campaign_url": "campaign_url",
+                        "notes": "notes",
+                        "tech_pack_ref": "tech_pack_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Campaigns",
+                    "description": "Synced live to SQLite table \"campaigns\" in Preorder Campaigns & MOQ. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_name",
+                    "type": "short_text",
+                    "label": "Campaign Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand_line",
+                    "type": "short_text",
+                    "label": "Brand Line",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "season_label",
+                    "type": "short_text",
+                    "label": "Season Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "launch_date",
+                    "type": "date",
+                    "label": "Launch Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_ship_month",
+                    "type": "short_text",
+                    "label": "Target Ship Month",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_url",
+                    "type": "url",
+                    "label": "Campaign URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tech_pack_ref",
+                    "type": "short_text",
+                    "label": "Tech Pack Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:campaigns",
+                                "titleField": "supplier_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "variants",
+            "title": "Variants",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"variants\" in Preorder Campaigns & MOQ.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Variants",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-322-preorder-campaigns-minimum-order-quantities-app",
+                    "table": "variants",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "variant_code": "variant_code",
+                        "campaign_id": "campaign_id",
+                        "sku_label": "sku_label",
+                        "colour_name": "colour_name",
+                        "size_label": "size_label",
+                        "unit_price_cents": "unit_price_cents",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "max_cap_units": "max_cap_units",
+                        "status": "status",
+                        "active_pledges_count": "active_pledges_count",
+                        "active_pledged_units": "active_pledged_units",
+                        "colour_group_units": "colour_group_units",
+                        "moq_required_units": "moq_required_units",
+                        "moq_met": "moq_met",
+                        "shortfall_units": "shortfall_units",
+                        "notes": "notes",
+                        "pantone_ref": "pantone_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Preorder Campaigns & MOQ application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Variants",
+                    "description": "Read-only reporting view bound to SQLite table \"variants\" in Preorder Campaigns & MOQ. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variant_code",
+                    "type": "short_text",
+                    "label": "Variant Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku_label",
+                    "type": "short_text",
+                    "label": "SKU Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_label",
+                    "type": "short_text",
+                    "label": "Size Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_cap_units",
+                    "type": "number",
+                    "label": "Max Cap Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_pledges_count",
+                    "type": "number",
+                    "label": "Active Pledges Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_pledged_units",
+                    "type": "number",
+                    "label": "Active Pledged Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_group_units",
+                    "type": "number",
+                    "label": "Colour Group Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "moq_required_units",
+                    "type": "number",
+                    "label": "Moq Required Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "moq_met",
+                    "type": "number",
+                    "label": "Moq Met",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_units",
+                    "type": "number",
+                    "label": "Shortfall Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pantone_ref",
+                    "type": "short_text",
+                    "label": "Pantone Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Variants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Variants by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Variants",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:variants",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "thresholds",
+            "title": "Thresholds",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"thresholds\" in Preorder Campaigns & MOQ.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Thresholds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-322-preorder-campaigns-minimum-order-quantities-app",
+                    "table": "thresholds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "threshold_code": "threshold_code",
+                        "campaign_id": "campaign_id",
+                        "scope_type": "scope_type",
+                        "scope_key": "scope_key",
+                        "min_units": "min_units",
+                        "supplier_tier_label": "supplier_tier_label",
+                        "status": "status",
+                        "notes": "notes",
+                        "supplier_quote_ref": "supplier_quote_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Preorder Campaigns & MOQ application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Thresholds",
+                    "description": "Read-only reporting view bound to SQLite table \"thresholds\" in Preorder Campaigns & MOQ. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "threshold_code",
+                    "type": "short_text",
+                    "label": "Threshold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scope_type",
+                    "type": "short_text",
+                    "label": "Scope Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scope_key",
+                    "type": "short_text",
+                    "label": "Scope Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_units",
+                    "type": "number",
+                    "label": "Min Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_tier_label",
+                    "type": "short_text",
+                    "label": "Supplier Tier Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_quote_ref",
+                    "type": "short_text",
+                    "label": "Supplier Quote Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Thresholds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:thresholds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Thresholds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:thresholds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Thresholds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:thresholds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pledges",
+            "title": "Pledges",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pledges\" in Preorder Campaigns & MOQ.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pledges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-322-preorder-campaigns-minimum-order-quantities-app",
+                    "table": "pledges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pledge_code": "pledge_code",
+                        "campaign_id": "campaign_id",
+                        "variant_id": "variant_id",
+                        "buyer_name": "buyer_name",
+                        "buyer_email": "buyer_email",
+                        "quantity": "quantity",
+                        "pledge_date": "pledge_date",
+                        "channel_source": "channel_source",
+                        "payment_status": "payment_status",
+                        "status": "status",
+                        "revoked_date": "revoked_date",
+                        "revoke_reason": "revoke_reason",
+                        "notes": "notes",
+                        "buyer_handle_ref": "buyer_handle_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Preorder Campaigns & MOQ application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pledges",
+                    "description": "Read-only reporting view bound to SQLite table \"pledges\" in Preorder Campaigns & MOQ. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pledge_code",
+                    "type": "short_text",
+                    "label": "Pledge Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "variant_id",
+                    "type": "linked_record",
+                    "label": "Variant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:variants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_email",
+                    "type": "email",
+                    "label": "Buyer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pledge_date",
+                    "type": "date",
+                    "label": "Pledge Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_source",
+                    "type": "short_text",
+                    "label": "Channel Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoked_date",
+                    "type": "date",
+                    "label": "Revoked Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoke_reason",
+                    "type": "long_text",
+                    "label": "Revoke Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_handle_ref",
+                    "type": "short_text",
+                    "label": "Buyer Handle Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pledges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pledges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pledges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pledges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pledges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pledges",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cutoffs",
+            "title": "Cutoffs",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cutoffs\" in Preorder Campaigns & MOQ.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cutoffs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-322-preorder-campaigns-minimum-order-quantities-app",
+                    "table": "cutoffs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "cutoff_code": "cutoff_code",
+                        "campaign_id": "campaign_id",
+                        "cutoff_date": "cutoff_date",
+                        "cutoff_time": "cutoff_time",
+                        "status": "status",
+                        "extension_reason": "extension_reason",
+                        "reviewed_by_id": "reviewed_by_id",
+                        "reviewed_date": "reviewed_date",
+                        "notes": "notes",
+                        "supplier_deadline_ref": "supplier_deadline_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Preorder Campaigns & MOQ application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cutoffs",
+                    "description": "Read-only reporting view bound to SQLite table \"cutoffs\" in Preorder Campaigns & MOQ. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_code",
+                    "type": "short_text",
+                    "label": "Cutoff Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cutoff_date",
+                    "type": "date",
+                    "label": "Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_time",
+                    "type": "time",
+                    "label": "Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extension_reason",
+                    "type": "long_text",
+                    "label": "Extension Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by_id",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_date",
+                    "type": "date",
+                    "label": "Reviewed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_deadline_ref",
+                    "type": "short_text",
+                    "label": "Supplier Deadline Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cutoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cutoffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cutoffs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cutoffs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cutoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cutoffs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-snapshots",
+            "title": "Order Snapshots",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_snapshots\" in Preorder Campaigns & MOQ.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Snapshots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-322-preorder-campaigns-minimum-order-quantities-app",
+                    "table": "order_snapshots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "snapshot_code": "snapshot_code",
+                        "campaign_id": "campaign_id",
+                        "cutoff_id": "cutoff_id",
+                        "snapshot_date": "snapshot_date",
+                        "approved_by_id": "approved_by_id",
+                        "approved_by_name": "approved_by_name",
+                        "total_active_pledges": "total_active_pledges",
+                        "total_pledged_units": "total_pledged_units",
+                        "qualified_units": "qualified_units",
+                        "shortfall_lines_count": "shortfall_lines_count",
+                        "shortfall_total_units": "shortfall_total_units",
+                        "estimated_retail_value_cents": "estimated_retail_value_cents",
+                        "estimated_supplier_cost_cents": "estimated_supplier_cost_cents",
+                        "qualified_summary_json": "qualified_summary_json",
+                        "shortfall_summary_json": "shortfall_summary_json",
+                        "status": "status",
+                        "supersede_reason": "supersede_reason",
+                        "notes": "notes",
+                        "po_draft_ref": "po_draft_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Preorder Campaigns & MOQ application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Snapshots",
+                    "description": "Read-only reporting view bound to SQLite table \"order_snapshots\" in Preorder Campaigns & MOQ. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cutoff_id",
+                    "type": "linked_record",
+                    "label": "Cutoff",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:cutoffs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "snapshot_date",
+                    "type": "date",
+                    "label": "Snapshot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_id",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_active_pledges",
+                    "type": "number",
+                    "label": "Total Active Pledges",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_pledged_units",
+                    "type": "number",
+                    "label": "Total Pledged Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qualified_units",
+                    "type": "number",
+                    "label": "Qualified Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_lines_count",
+                    "type": "number",
+                    "label": "Shortfall Lines Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_total_units",
+                    "type": "number",
+                    "label": "Shortfall Total Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_retail_value_cents",
+                    "type": "number",
+                    "label": "Estimated Retail Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_supplier_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Supplier Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qualified_summary_json",
+                    "type": "long_text",
+                    "label": "Qualified Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_summary_json",
+                    "type": "long_text",
+                    "label": "Shortfall Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersede_reason",
+                    "type": "long_text",
+                    "label": "Supersede Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "po_draft_ref",
+                    "type": "short_text",
+                    "label": "PO Draft Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Order Snapshots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-snapshots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-snapshots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-322-preorder-campaigns-minimum-order-quantities-app",
+            "name": "Preorder Campaigns & MOQ",
+            "description": "Collect revocable buyer expressions of interest by colour and size without charging buyers, track supplier MOQ thresholds per colour or variant, freeze reviewed order snapshots at cutoff, and issue shortfall lists.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-322-preorder-campaigns-minimum-order-quantities-forms",
+            "name": "Preorder Campaigns & MOQ Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Preorder Campaigns & MOQ's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-322-preorder-campaigns-minimum-order-quantities-app",
+                "linkedSoftnAppId": "@packApp:fl-322-preorder-campaigns-minimum-order-quantities-app"
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "campaigns",
+                    "displayName": "Campaigns",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "variants",
+                    "displayName": "Variants",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "thresholds",
+                    "displayName": "Thresholds",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pledges",
+                    "displayName": "Pledges",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cutoffs",
+                    "displayName": "Cutoffs",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-snapshots",
+                    "displayName": "Order Snapshots",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_campaigns",
+                    "kind": "chart",
+                    "name": "Total Campaigns",
+                    "spec": {
+                        "formId": "@pack:campaigns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_variants",
+                    "kind": "chart",
+                    "name": "Total Variants",
+                    "spec": {
+                        "formId": "@pack:variants",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_variants",
+                    "kind": "chart",
+                    "name": "Variants by Status",
+                    "spec": {
+                        "formId": "@pack:variants",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_thresholds",
+                    "kind": "chart",
+                    "name": "Total Thresholds",
+                    "spec": {
+                        "formId": "@pack:thresholds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_pledges",
+                    "kind": "chart",
+                    "name": "Total Pledges",
+                    "spec": {
+                        "formId": "@pack:pledges",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Variants",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Variants by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Thresholds",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:thresholds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Pledges",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pledges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "thresholds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "thresholds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pledges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pledges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cutoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cutoffs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "thresholds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "thresholds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pledges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pledges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cutoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cutoffs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

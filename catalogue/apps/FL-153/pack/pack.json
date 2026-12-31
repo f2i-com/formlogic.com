@@ -1,0 +1,38 @@
+{
+  "id": "fl-153-mobile-wedding-beauty",
+  "slug": "fl-153-mobile-wedding-beauty",
+  "catalogueId": "FL-153",
+  "name": "Mobile Wedding Hair & Makeup Scheduling",
+  "shortName": "Mobile Wedding Hair & Makeup Scheduling",
+  "description": "Stylists work backwards from the time the wedding party must leave. They split services across artists, allow for travel and trial sessions, and publish an individual call sheet. A late addition immediately shows whether the current team can finish on time.",
+  "icon": "Layers",
+  "category": "Beauty, fashion & personal care",
+  "tags": [
+    "bridal makeup",
+    "wedding stylist"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-153-mobile-wedding-beauty.softn",
+  "softnArchiveSha256": "0eeff9b5b77cd8e55175a032ea36325d06b85053034edd791da3e8574dd03711",
+  "softnPackAppId": "fl-153-mobile-wedding-beauty-app",
+  "formsPackAppId": "fl-153-mobile-wedding-beauty-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "artists",
+    "services",
+    "events",
+    "people",
+    "sessions",
+    "travel",
+    "trials"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

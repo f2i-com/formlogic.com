@@ -1,0 +1,64 @@
+{
+    "id": "fl-387-fashion-range-size-curve-planning",
+    "slug": "fl-387-fashion-range-size-curve-planning",
+    "catalogueId": "FL-387",
+    "name": "Fashion Range & Size Curve Planning",
+    "shortName": "Fashion Range & Size Curve Planning",
+    "description": "Arrange proposed styles by colour and size, distribute planned runs using store-specific size ratios, show supplier pack-multiple adjustments without silently increasing range budgets, and keep supplier commitments in structured review.",
+    "icon": "Scissors",
+    "category": "Textiles and apparel",
+    "tags": [
+        "fl-387"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-387-fashion-range-size-curve-planning.softn",
+    "softnArchiveSha256": "4826c26b383a1320ee692f5d965dfd5a47b0b2fcf62b0b14f1601490f5cc34ca",
+    "softnPackAppId": "fl-387-fashion-range-size-curve-planning-app",
+    "formsPackAppId": "fl-387-fashion-range-size-curve-planning-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "ranges": 1,
+            "styles": 3,
+            "colours": 4,
+            "size_curves": 3,
+            "pack_sizes": 2,
+            "order_plans": 2,
+            "order_plan_lines": 5,
+            "commitment_snapshots": 1
+        }
+    },
+    "tables": [
+        "ranges",
+        "styles",
+        "colours",
+        "size_curves",
+        "pack_sizes",
+        "order_plans",
+        "order_plan_lines",
+        "commitment_snapshots"
+    ],
+    "writableTables": [
+        "ranges"
+    ],
+    "formCount": 8,
+    "appCount": 2,
+    "screenshots": []
+}

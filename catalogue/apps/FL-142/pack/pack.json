@@ -1,0 +1,39 @@
+{
+  "id": "fl-142-mobility-equipment-loans",
+  "slug": "fl-142-mobility-equipment-loans",
+  "catalogueId": "FL-142",
+  "name": "Mobility Equipment Loan & Return Service",
+  "shortName": "Mobility Equipment Loan & Return Service",
+  "description": "Community and clinical mobility equipment loan pool managing serialised wheelchairs, walkers, hoists and ramps, paired accessory checklists, approved client requests, active loan agreements, and a mandatory return preparation and staff safety review queue where a returned device awaiting staff review stays unavailable.",
+  "icon": "Accessibility",
+  "category": "Health & support service administration",
+  "tags": [
+    "wheelchair loans",
+    "assistive devices",
+    "mobility equipment",
+    "quarantine review"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-142-mobility-equipment-loans.softn",
+  "softnArchiveSha256": "bc97a6b1eb5316e7401d58d68c789827aebcf44db423bfeaa1679bcb441fbc6c",
+  "softnPackAppId": "fl-142-mobility-equipment-loans-app",
+  "formsPackAppId": "fl-142-mobility-equipment-loans-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "devices",
+    "accessories",
+    "requests",
+    "loans",
+    "returns",
+    "reviews"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

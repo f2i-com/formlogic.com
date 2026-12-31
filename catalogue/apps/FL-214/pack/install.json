@@ -1,0 +1,1869 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-214-software-licence-seats",
+        "name": "FL-214 · Software Licence & Seat Allocation (SoftN + Reports)",
+        "description": "IT software licence register, fixed-seat pool caps, named seat allocations, contract renewal ledger, department requests, and actual team cost breakdowns without storing user passwords. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-214",
+            "FL-214",
+            "SaaS management",
+            "software licenses",
+            "saas management",
+            "licence seats",
+            "it renewals",
+            "seat allocation",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "publishers",
+            "title": "Publishers",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"publishers\" in FL-214 · Software Licence & Seat Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Publishers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-214-software-licence-seats-app",
+                    "table": "publishers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "publisher_code": "publisher_code",
+                        "name": "name",
+                        "vendor_portal_url": "vendor_portal_url",
+                        "account_manager": "account_manager",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "abn": "abn",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-214 · Software Licence & Seat Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Publishers",
+                    "description": "Read-only reporting view bound to SQLite table \"publishers\" in FL-214 · Software Licence & Seat Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publisher_code",
+                    "type": "short_text",
+                    "label": "Publisher Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_portal_url",
+                    "type": "url",
+                    "label": "Vendor Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_manager",
+                    "type": "short_text",
+                    "label": "Account Manager",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Publishers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:publishers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Publishers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:publishers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Publishers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:publishers",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "products",
+            "title": "Products",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in FL-214 · Software Licence & Seat Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Products",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-214-software-licence-seats-app",
+                    "table": "products",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "product_code": "product_code",
+                        "publisher_id": "publisher_id",
+                        "name": "name",
+                        "category": "category",
+                        "licence_type": "licence_type",
+                        "product_url": "product_url",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-214 · Software Licence & Seat Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Products",
+                    "description": "Read-only reporting view bound to SQLite table \"products\" in FL-214 · Software Licence & Seat Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_code",
+                    "type": "short_text",
+                    "label": "Product Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "publisher_id",
+                    "type": "linked_record",
+                    "label": "Publisher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:publishers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "licence_type",
+                    "type": "short_text",
+                    "label": "Licence Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_url",
+                    "type": "url",
+                    "label": "Product URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Products by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:products",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contracts",
+            "title": "Contracts",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contracts\" in FL-214 · Software Licence & Seat Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contracts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-214-software-licence-seats-app",
+                    "table": "contracts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "contract_code": "contract_code",
+                        "publisher_id": "publisher_id",
+                        "title": "title",
+                        "billing_cycle": "billing_cycle",
+                        "start_date": "start_date",
+                        "renewal_date": "renewal_date",
+                        "notice_days": "notice_days",
+                        "auto_renew": "auto_renew",
+                        "total_contract_cents": "total_contract_cents",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "invoice_no": "invoice_no",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "renewal_action_note": "renewal_action_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-214 · Software Licence & Seat Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contracts",
+                    "description": "Read-only reporting view bound to SQLite table \"contracts\" in FL-214 · Software Licence & Seat Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_code",
+                    "type": "short_text",
+                    "label": "Contract Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "publisher_id",
+                    "type": "linked_record",
+                    "label": "Publisher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:publishers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_cycle",
+                    "type": "short_text",
+                    "label": "Billing Cycle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "renewal_date",
+                    "type": "date",
+                    "label": "Renewal Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_days",
+                    "type": "number",
+                    "label": "Notice Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "auto_renew",
+                    "type": "number",
+                    "label": "Auto Renew",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_contract_cents",
+                    "type": "number",
+                    "label": "Total Contract (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_no",
+                    "type": "short_text",
+                    "label": "Invoice No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "renewal_action_note",
+                    "type": "short_text",
+                    "label": "Renewal Action Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contracts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contracts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Contracts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contracts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contracts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contracts",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pools",
+            "title": "Pools",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pools\" in FL-214 · Software Licence & Seat Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pools",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-214-software-licence-seats-app",
+                    "table": "pools",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pool_code": "pool_code",
+                        "contract_id": "contract_id",
+                        "product_id": "product_id",
+                        "publisher_id": "publisher_id",
+                        "pool_name": "pool_name",
+                        "licence_type": "licence_type",
+                        "total_seats": "total_seats",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "cost_period": "cost_period",
+                        "cost_centre": "cost_centre",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "spare_seat_alert_threshold": "spare_seat_alert_threshold"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-214 · Software Licence & Seat Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pools",
+                    "description": "Read-only reporting view bound to SQLite table \"pools\" in FL-214 · Software Licence & Seat Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_code",
+                    "type": "short_text",
+                    "label": "Pool Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_id",
+                    "type": "linked_record",
+                    "label": "Contract",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contracts",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "publisher_id",
+                    "type": "linked_record",
+                    "label": "Publisher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:publishers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pool_name",
+                    "type": "short_text",
+                    "label": "Pool Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "licence_type",
+                    "type": "short_text",
+                    "label": "Licence Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_seats",
+                    "type": "number",
+                    "label": "Total Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_period",
+                    "type": "short_text",
+                    "label": "Cost Period",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre",
+                    "type": "short_text",
+                    "label": "Cost Centre",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spare_seat_alert_threshold",
+                    "type": "number",
+                    "label": "Spare Seat Alert Threshold",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pools",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pools",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pools by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pools",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pools",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pools",
+                                "titleField": "pool_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assignments",
+            "title": "Assignments",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-214 · Software Licence & Seat Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assignments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-214-software-licence-seats-app",
+                    "table": "assignments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "assignment_code": "assignment_code",
+                        "pool_id": "pool_id",
+                        "product_id": "product_id",
+                        "contract_id": "contract_id",
+                        "assignee_name": "assignee_name",
+                        "assignee_email": "assignee_email",
+                        "department": "department",
+                        "owner_user_id": "owner_user_id",
+                        "assigned_date": "assigned_date",
+                        "reclaimed_date": "reclaimed_date",
+                        "reclaim_reason": "reclaim_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "is_internal": "is_internal",
+                        "status": "status",
+                        "offboarding_ticket_ref": "offboarding_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-214 · Software Licence & Seat Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assignments",
+                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-214 · Software Licence & Seat Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assignment_code",
+                    "type": "short_text",
+                    "label": "Assignment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_id",
+                    "type": "linked_record",
+                    "label": "Pool",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pools",
+                        "displayFieldIds": [
+                            "pool_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contract_id",
+                    "type": "linked_record",
+                    "label": "Contract",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contracts",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assignee_name",
+                    "type": "short_text",
+                    "label": "Assignee Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assignee_email",
+                    "type": "email",
+                    "label": "Assignee Email",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "department",
+                    "type": "short_text",
+                    "label": "Department",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_date",
+                    "type": "date",
+                    "label": "Assigned Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reclaimed_date",
+                    "type": "date",
+                    "label": "Reclaimed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reclaim_reason",
+                    "type": "long_text",
+                    "label": "Reclaim Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offboarding_ticket_ref",
+                    "type": "short_text",
+                    "label": "Offboarding Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Assignments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assignments",
+                                "titleField": "assignment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requests",
+            "title": "Requests",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-214 · Software Licence & Seat Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-214-software-licence-seats-app",
+                    "table": "requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_code": "request_code",
+                        "pool_id": "pool_id",
+                        "product_id": "product_id",
+                        "request_type": "request_type",
+                        "requester_name": "requester_name",
+                        "requester_email": "requester_email",
+                        "department": "department",
+                        "owner_user_id": "owner_user_id",
+                        "target_assignment_id": "target_assignment_id",
+                        "justification": "justification",
+                        "decision_note": "decision_note",
+                        "decided_by": "decided_by",
+                        "decided_at": "decided_at",
+                        "fulfilled_assignment_id": "fulfilled_assignment_id",
+                        "internal_notes": "internal_notes",
+                        "is_internal": "is_internal",
+                        "status": "status",
+                        "manager_approval_ref": "manager_approval_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-214 · Software Licence & Seat Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-214 · Software Licence & Seat Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_id",
+                    "type": "linked_record",
+                    "label": "Pool",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pools",
+                        "displayFieldIds": [
+                            "pool_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_type",
+                    "type": "short_text",
+                    "label": "Request Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requester_name",
+                    "type": "short_text",
+                    "label": "Requester Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requester_email",
+                    "type": "email",
+                    "label": "Requester Email",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "department",
+                    "type": "short_text",
+                    "label": "Department",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_assignment_id",
+                    "type": "short_text",
+                    "label": "Target Assignment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "justification",
+                    "type": "short_text",
+                    "label": "Justification",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_note",
+                    "type": "short_text",
+                    "label": "Decision Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by",
+                    "type": "short_text",
+                    "label": "Decided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fulfilled_assignment_id",
+                    "type": "short_text",
+                    "label": "Fulfilled Assignment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_approval_ref",
+                    "type": "short_text",
+                    "label": "Manager Approval Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requests",
+                                "titleField": "request_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-214-software-licence-seats-app",
+            "name": "FL-214 · Software Licence & Seat Allocation",
+            "description": "IT software licence register, fixed-seat pool caps, named seat allocations, contract renewal ledger, department requests, and actual team cost breakdowns without storing user passwords.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-214-software-licence-seats-forms",
+            "name": "FL-214 · Software Licence & Seat Allocation Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-214 · Software Licence & Seat Allocation's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-214-software-licence-seats-app",
+                "linkedSoftnAppId": "@packApp:fl-214-software-licence-seats-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "publishers",
+                    "displayName": "Publishers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "products",
+                    "displayName": "Products",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contracts",
+                    "displayName": "Contracts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pools",
+                    "displayName": "Pools",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assignments",
+                    "displayName": "Assignments",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requests",
+                    "displayName": "Requests",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_publishers",
+                    "kind": "chart",
+                    "name": "Total Publishers",
+                    "spec": {
+                        "formId": "@pack:publishers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_publishers",
+                    "kind": "chart",
+                    "name": "Publishers by Status",
+                    "spec": {
+                        "formId": "@pack:publishers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_products",
+                    "kind": "chart",
+                    "name": "Total Products",
+                    "spec": {
+                        "formId": "@pack:products",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_products",
+                    "kind": "chart",
+                    "name": "Products by Category",
+                    "spec": {
+                        "formId": "@pack:products",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_contracts",
+                    "kind": "chart",
+                    "name": "Total Contracts",
+                    "spec": {
+                        "formId": "@pack:contracts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_pools",
+                    "kind": "chart",
+                    "name": "Total Pools",
+                    "spec": {
+                        "formId": "@pack:pools",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Publishers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:publishers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Publishers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:publishers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Products by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Contracts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:contracts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Pools",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pools",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "publishers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "publishers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contracts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contracts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "publishers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "publishers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contracts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contracts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

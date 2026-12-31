@@ -1,0 +1,1959 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-398-dry-stack-boat-launch-retrieval-queue",
+        "name": "Dry Stack Launch Queue (SoftN + Forms)",
+        "description": "Link dry-stack rack positions to requested launch windows and finite holding berths. Track boats from rack to staging, afloat, returned, and stored with time-stamped immutable yard handovers.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-398",
+            "dry-stack",
+            "marina",
+            "boat-launch",
+            "staging-berths",
+            "retrieval-queue",
+            "yard-handovers"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "dry-stack-racks",
+            "title": "Dry Stack Racks",
+            "icon": "Anchor",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"dry_stack_racks\" in Dry Stack Launch Queue.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dry Stack Racks",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-398-dry-stack-boat-launch-retrieval-queue-app",
+                    "table": "dry_stack_racks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rack_code": "rack_code",
+                        "shed_name": "shed_name",
+                        "bay_label": "bay_label",
+                        "tier_level": "tier_level",
+                        "access_type": "access_type",
+                        "max_length_m": "max_length_m",
+                        "max_weight_kg": "max_weight_kg",
+                        "contact_email": "contact_email",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "public_notes": "public_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dry Stack Racks",
+                    "description": "Synced live to SQLite table \"dry_stack_racks\" in Dry Stack Launch Queue. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rack_code",
+                    "type": "short_text",
+                    "label": "Rack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shed_name",
+                    "type": "short_text",
+                    "label": "Shed Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_label",
+                    "type": "short_text",
+                    "label": "Bay Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tier_level",
+                    "type": "number",
+                    "label": "Tier Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_type",
+                    "type": "short_text",
+                    "label": "Access Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_length_m",
+                    "type": "number",
+                    "label": "Max Length M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_weight_kg",
+                    "type": "number",
+                    "label": "Max Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dry Stack Racks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dry-stack-racks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dry Stack Racks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dry-stack-racks",
+                                "titleField": "rack_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "boats",
+            "title": "Boats",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"boats\" in Dry Stack Launch Queue.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Boats",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-398-dry-stack-boat-launch-retrieval-queue-app",
+                    "table": "boats",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "boat_code": "boat_code",
+                        "rack_id": "rack_id",
+                        "boat_name": "boat_name",
+                        "hull_registration": "hull_registration",
+                        "make_model": "make_model",
+                        "length_m": "length_m",
+                        "weight_kg": "weight_kg",
+                        "owner_name": "owner_name",
+                        "owner_email": "owner_email",
+                        "location_state": "location_state",
+                        "status": "status",
+                        "launch_fee_cents": "launch_fee_cents",
+                        "currency": "currency",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "hull_lift_notes": "hull_lift_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Dry Stack Launch Queue application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Boats",
+                    "description": "Read-only reporting view bound to SQLite table \"boats\" in Dry Stack Launch Queue. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "boat_code",
+                    "type": "short_text",
+                    "label": "Boat Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rack_id",
+                    "type": "linked_record",
+                    "label": "Rack",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dry-stack-racks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "boat_name",
+                    "type": "short_text",
+                    "label": "Boat Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hull_registration",
+                    "type": "short_text",
+                    "label": "Hull Registration",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "make_model",
+                    "type": "short_text",
+                    "label": "Make Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "length_m",
+                    "type": "number",
+                    "label": "Length M",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_kg",
+                    "type": "number",
+                    "label": "Weight Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_email",
+                    "type": "email",
+                    "label": "Owner Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_state",
+                    "type": "short_text",
+                    "label": "Location State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "launch_fee_cents",
+                    "type": "number",
+                    "label": "Launch Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hull_lift_notes",
+                    "type": "long_text",
+                    "label": "Hull Lift Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Boats",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:boats",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Boats by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:boats",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Boats",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:boats",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "staging-berths",
+            "title": "Staging Berths",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"staging_berths\" in Dry Stack Launch Queue.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Staging Berths",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-398-dry-stack-boat-launch-retrieval-queue-app",
+                    "table": "staging_berths",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "berth_code": "berth_code",
+                        "pontoon_section": "pontoon_section",
+                        "berth_label": "berth_label",
+                        "max_length_m": "max_length_m",
+                        "has_shore_power": "has_shore_power",
+                        "has_freshwater": "has_freshwater",
+                        "status": "status",
+                        "current_boat_id": "current_boat_id",
+                        "current_launch_id": "current_launch_id",
+                        "current_return_id": "current_return_id",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Dry Stack Launch Queue application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Staging Berths",
+                    "description": "Read-only reporting view bound to SQLite table \"staging_berths\" in Dry Stack Launch Queue. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "berth_code",
+                    "type": "short_text",
+                    "label": "Berth Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pontoon_section",
+                    "type": "short_text",
+                    "label": "Pontoon Section",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "berth_label",
+                    "type": "short_text",
+                    "label": "Berth Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_length_m",
+                    "type": "number",
+                    "label": "Max Length M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_shore_power",
+                    "type": "number",
+                    "label": "Has Shore Power",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_freshwater",
+                    "type": "number",
+                    "label": "Has Freshwater",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_boat_id",
+                    "type": "number",
+                    "label": "Current Boat",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_launch_id",
+                    "type": "number",
+                    "label": "Current Launch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_return_id",
+                    "type": "number",
+                    "label": "Current Return",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Staging Berths",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:staging-berths",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Staging Berths by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:staging-berths",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Staging Berths",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:staging-berths",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "launch-requests",
+            "title": "Launch Requests",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"launch_requests\" in Dry Stack Launch Queue.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Launch Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-398-dry-stack-boat-launch-retrieval-queue-app",
+                    "table": "launch_requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "launch_code": "launch_code",
+                        "boat_id": "boat_id",
+                        "rack_id": "rack_id",
+                        "staging_berth_id": "staging_berth_id",
+                        "requested_date": "requested_date",
+                        "window_start": "window_start",
+                        "window_end": "window_end",
+                        "queue_position": "queue_position",
+                        "priority_note": "priority_note",
+                        "service_fee_cents": "service_fee_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "staged_at": "staged_at",
+                        "departed_at": "departed_at",
+                        "berth_released_at": "berth_released_at",
+                        "was_departed": "was_departed",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "fuel_wash_request": "fuel_wash_request"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Dry Stack Launch Queue application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Launch Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"launch_requests\" in Dry Stack Launch Queue. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "launch_code",
+                    "type": "short_text",
+                    "label": "Launch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boat_id",
+                    "type": "linked_record",
+                    "label": "Boat",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boats",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rack_id",
+                    "type": "linked_record",
+                    "label": "Rack",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dry-stack-racks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "staging_berth_id",
+                    "type": "linked_record",
+                    "label": "Staging Berth",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:staging-berths",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_start",
+                    "type": "short_text",
+                    "label": "Window Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_end",
+                    "type": "short_text",
+                    "label": "Window End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "queue_position",
+                    "type": "number",
+                    "label": "Queue Position",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_note",
+                    "type": "short_text",
+                    "label": "Priority Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_fee_cents",
+                    "type": "number",
+                    "label": "Service Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staged_at",
+                    "type": "short_text",
+                    "label": "Staged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departed_at",
+                    "type": "short_text",
+                    "label": "Departed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "berth_released_at",
+                    "type": "short_text",
+                    "label": "Berth Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_departed",
+                    "type": "number",
+                    "label": "Was Departed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fuel_wash_request",
+                    "type": "short_text",
+                    "label": "Fuel Wash Request",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Launch Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:launch-requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Launch Requests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:launch-requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Launch Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:launch-requests",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "retrieval-returns",
+            "title": "Retrieval Returns",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"retrieval_returns\" in Dry Stack Launch Queue.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Retrieval Returns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-398-dry-stack-boat-launch-retrieval-queue-app",
+                    "table": "retrieval_returns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "return_code": "return_code",
+                        "launch_request_id": "launch_request_id",
+                        "boat_id": "boat_id",
+                        "rack_id": "rack_id",
+                        "holding_berth_id": "holding_berth_id",
+                        "returned_date": "returned_date",
+                        "arrived_at": "arrived_at",
+                        "washdown_required": "washdown_required",
+                        "washed_at": "washed_at",
+                        "stored_at": "stored_at",
+                        "berth_released_at": "berth_released_at",
+                        "extra_charge_cents": "extra_charge_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "engine_flush_note": "engine_flush_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Dry Stack Launch Queue application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Retrieval Returns",
+                    "description": "Read-only reporting view bound to SQLite table \"retrieval_returns\" in Dry Stack Launch Queue. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_code",
+                    "type": "short_text",
+                    "label": "Return Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "launch_request_id",
+                    "type": "linked_record",
+                    "label": "Launch Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:launch-requests",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "boat_id",
+                    "type": "linked_record",
+                    "label": "Boat",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boats",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rack_id",
+                    "type": "linked_record",
+                    "label": "Rack",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dry-stack-racks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "holding_berth_id",
+                    "type": "number",
+                    "label": "Holding Berth",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_date",
+                    "type": "date",
+                    "label": "Returned Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_at",
+                    "type": "short_text",
+                    "label": "Arrived At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "washdown_required",
+                    "type": "number",
+                    "label": "Washdown Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "washed_at",
+                    "type": "short_text",
+                    "label": "Washed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stored_at",
+                    "type": "short_text",
+                    "label": "Stored At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "berth_released_at",
+                    "type": "short_text",
+                    "label": "Berth Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extra_charge_cents",
+                    "type": "number",
+                    "label": "Extra Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "engine_flush_note",
+                    "type": "short_text",
+                    "label": "Engine Flush Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Retrieval Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:retrieval-returns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Retrieval Returns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:retrieval-returns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Retrieval Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:retrieval-returns",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "yard-handovers",
+            "title": "Yard Handovers",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"yard_handovers\" in Dry Stack Launch Queue.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Yard Handovers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-398-dry-stack-boat-launch-retrieval-queue-app",
+                    "table": "yard_handovers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "handover_code": "handover_code",
+                        "boat_id": "boat_id",
+                        "rack_id": "rack_id",
+                        "launch_request_id": "launch_request_id",
+                        "retrieval_return_id": "retrieval_return_id",
+                        "staging_berth_id": "staging_berth_id",
+                        "handover_type": "handover_type",
+                        "stage_from": "stage_from",
+                        "stage_to": "stage_to",
+                        "handover_at": "handover_at",
+                        "recorded_by": "recorded_by",
+                        "operator_name": "operator_name",
+                        "hull_check_note": "hull_check_note",
+                        "status": "status",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Dry Stack Launch Queue application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Yard Handovers",
+                    "description": "Read-only reporting view bound to SQLite table \"yard_handovers\" in Dry Stack Launch Queue. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_code",
+                    "type": "short_text",
+                    "label": "Handover Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "boat_id",
+                    "type": "linked_record",
+                    "label": "Boat",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boats",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rack_id",
+                    "type": "linked_record",
+                    "label": "Rack",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dry-stack-racks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "launch_request_id",
+                    "type": "linked_record",
+                    "label": "Launch Request",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:launch-requests",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "retrieval_return_id",
+                    "type": "linked_record",
+                    "label": "Retrieval Return",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:retrieval-returns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "staging_berth_id",
+                    "type": "linked_record",
+                    "label": "Staging Berth",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:staging-berths",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "handover_type",
+                    "type": "short_text",
+                    "label": "Handover Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_from",
+                    "type": "short_text",
+                    "label": "Stage From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_to",
+                    "type": "short_text",
+                    "label": "Stage To",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_at",
+                    "type": "short_text",
+                    "label": "Handover At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hull_check_note",
+                    "type": "short_text",
+                    "label": "Hull Check Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Yard Handovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:yard-handovers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Yard Handovers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:yard-handovers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Yard Handovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:yard-handovers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-398-dry-stack-boat-launch-retrieval-queue-app",
+            "name": "Dry Stack Launch Queue",
+            "description": "Link dry-stack rack positions to requested launch windows and finite holding berths. Track boats from rack to staging, afloat, returned, and stored with time-stamped immutable yard handovers.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-398-dry-stack-boat-launch-retrieval-queue-forms",
+            "name": "Dry Stack Launch Queue Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Dry Stack Launch Queue's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-398-dry-stack-boat-launch-retrieval-queue-app",
+                "linkedSoftnAppId": "@packApp:fl-398-dry-stack-boat-launch-retrieval-queue-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "dry-stack-racks",
+                    "displayName": "Dry Stack Racks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "boats",
+                    "displayName": "Boats",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "staging-berths",
+                    "displayName": "Staging Berths",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "launch-requests",
+                    "displayName": "Launch Requests",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "retrieval-returns",
+                    "displayName": "Retrieval Returns",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "yard-handovers",
+                    "displayName": "Yard Handovers",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_dry_stack_racks",
+                    "kind": "chart",
+                    "name": "Total Dry Stack Racks",
+                    "spec": {
+                        "formId": "@pack:dry-stack-racks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_boats",
+                    "kind": "chart",
+                    "name": "Total Boats",
+                    "spec": {
+                        "formId": "@pack:boats",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_boats",
+                    "kind": "chart",
+                    "name": "Boats by Status",
+                    "spec": {
+                        "formId": "@pack:boats",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_staging_berths",
+                    "kind": "chart",
+                    "name": "Total Staging Berths",
+                    "spec": {
+                        "formId": "@pack:staging-berths",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_launch_requests",
+                    "kind": "chart",
+                    "name": "Total Launch Requests",
+                    "spec": {
+                        "formId": "@pack:launch-requests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Dry Stack Racks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:dry-stack-racks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Boats",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:boats",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Boats by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:boats",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Staging Berths",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:staging-berths",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Launch Requests",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:launch-requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "dry-stack-racks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dry-stack-racks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dry-stack-racks",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "dry-stack-racks",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "boats",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "boats",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "staging-berths",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "staging-berths",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "launch-requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "launch-requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "retrieval-returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "retrieval-returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "yard-handovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "yard-handovers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "dry-stack-racks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dry-stack-racks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "boats",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "boats",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "staging-berths",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "staging-berths",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "launch-requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "launch-requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "retrieval-returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "retrieval-returns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "yard-handovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "yard-handovers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

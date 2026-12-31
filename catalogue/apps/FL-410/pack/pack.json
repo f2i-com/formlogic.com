@@ -1,0 +1,66 @@
+{
+    "id": "fl-410-parcel-locker-occupancy-exceptions",
+    "slug": "fl-410-parcel-locker-occupancy-exceptions",
+    "catalogueId": "FL-410",
+    "name": "Parcel Locker Occupancy & Exceptions",
+    "shortName": "Parcel Locker Occupancy & Exceptions",
+    "description": "Assign deliveries to the smallest suitable parcel locker compartment, track overdue collections without auto-freeing occupied bays, and require a physical empty confirmation check before compartment reuse. Excludes access code generation, credential handling, and remote hardware unlocking.",
+    "icon": "Package",
+    "category": "Passenger transport and depots",
+    "tags": [
+        "fl-410",
+        "parcel-lockers",
+        "mailroom",
+        "click-and-collect",
+        "compartment-occupancy",
+        "overdue-parcels",
+        "empty-checks"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-410-parcel-locker-occupancy-exceptions.softn",
+    "softnArchiveSha256": "799117c42d6672c276555665752c4ca75e03109a3d056f97a022aed972f59b3b",
+    "softnPackAppId": "fl-410-parcel-locker-occupancy-exceptions-app",
+    "formsPackAppId": "fl-410-parcel-locker-occupancy-exceptions-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "size_tiers": 4,
+            "lockers": 3,
+            "compartments": 7,
+            "parcels": 4,
+            "collections": 2,
+            "empty_checks": 2
+        }
+    },
+    "tables": [
+        "size_tiers",
+        "lockers",
+        "compartments",
+        "parcels",
+        "collections",
+        "empty_checks"
+    ],
+    "writableTables": [
+        "lockers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

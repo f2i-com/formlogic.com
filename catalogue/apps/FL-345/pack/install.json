@@ -1,0 +1,2091 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-345-custom-foam-insert-case-layout-approval",
+        "name": "Custom Foam Insert & Case Layout Approval (SoftN + Forms)",
+        "description": "Arrange rectangular equipment footprints on numbered foam layers, keep client-supplied clearance zones visible, flag gap and overlap clashes in exact millimetres, and issue revisioned placement diagrams, packing keys, and CNC cut packs.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-345",
+            "custom-foam",
+            "case-layout",
+            "protective-cases",
+            "packing-key",
+            "cnc-cut-pack"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "footprints",
+            "title": "Footprints",
+            "icon": "Grid2x2",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"footprints\" in Custom Foam Insert & Case Layout Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Footprints",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-345-custom-foam-insert-case-layout-approval-app",
+                    "table": "footprints",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "footprint_code": "footprint_code",
+                        "name": "name",
+                        "category": "category",
+                        "length_mm": "length_mm",
+                        "width_mm": "width_mm",
+                        "depth_mm": "depth_mm",
+                        "min_clearance_mm": "min_clearance_mm",
+                        "finger_notch_mm": "finger_notch_mm",
+                        "allow_rotation": "allow_rotation",
+                        "weight_grams": "weight_grams",
+                        "packing_ref": "packing_ref",
+                        "client_supplied_spec": "client_supplied_spec",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Footprints",
+                    "description": "Synced live to SQLite table \"footprints\" in Custom Foam Insert & Case Layout Approval. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "footprint_code",
+                    "type": "short_text",
+                    "label": "Footprint Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "length_mm",
+                    "type": "number",
+                    "label": "Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "depth_mm",
+                    "type": "number",
+                    "label": "Depth Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "min_clearance_mm",
+                    "type": "number",
+                    "label": "Min Clearance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finger_notch_mm",
+                    "type": "number",
+                    "label": "Finger Notch Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_rotation",
+                    "type": "number",
+                    "label": "Allow Rotation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packing_ref",
+                    "type": "short_text",
+                    "label": "Packing Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_supplied_spec",
+                    "type": "short_text",
+                    "label": "Client Supplied Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Footprints",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:footprints",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Footprints by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:footprints",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Footprints",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:footprints",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cases",
+            "title": "Cases",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cases\" in Custom Foam Insert & Case Layout Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-345-custom-foam-insert-case-layout-approval-app",
+                    "table": "cases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "case_code": "case_code",
+                        "title": "title",
+                        "customer_name": "customer_name",
+                        "customer_ref": "customer_ref",
+                        "shell_model": "shell_model",
+                        "interior_length_mm": "interior_length_mm",
+                        "interior_width_mm": "interior_width_mm",
+                        "interior_depth_mm": "interior_depth_mm",
+                        "lid_foam_mm": "lid_foam_mm",
+                        "perimeter_clearance_mm": "perimeter_clearance_mm",
+                        "min_gap_mm": "min_gap_mm",
+                        "corner_radius_mm": "corner_radius_mm",
+                        "target_delivery_date": "target_delivery_date",
+                        "status": "status",
+                        "current_rev_no": "current_rev_no",
+                        "approved_revision_id": "approved_revision_id",
+                        "invalidation_reason": "invalidation_reason",
+                        "clash_count": "clash_count",
+                        "notes": "notes",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id",
+                        "foam_grade": "foam_grade",
+                        "quoted_price_cents": "quoted_price_cents",
+                        "requested_date": "requested_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Custom Foam Insert & Case Layout Approval application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cases",
+                    "description": "Read-only reporting view bound to SQLite table \"cases\" in Custom Foam Insert & Case Layout Approval. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "case_code",
+                    "type": "short_text",
+                    "label": "Case Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_ref",
+                    "type": "short_text",
+                    "label": "Customer Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shell_model",
+                    "type": "short_text",
+                    "label": "Shell Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interior_length_mm",
+                    "type": "number",
+                    "label": "Interior Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interior_width_mm",
+                    "type": "number",
+                    "label": "Interior Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interior_depth_mm",
+                    "type": "number",
+                    "label": "Interior Depth Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lid_foam_mm",
+                    "type": "number",
+                    "label": "Lid Foam Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "perimeter_clearance_mm",
+                    "type": "number",
+                    "label": "Perimeter Clearance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_gap_mm",
+                    "type": "number",
+                    "label": "Min Gap Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "corner_radius_mm",
+                    "type": "number",
+                    "label": "Corner Radius Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_delivery_date",
+                    "type": "date",
+                    "label": "Target Delivery Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_rev_no",
+                    "type": "number",
+                    "label": "Current Rev No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_revision_id",
+                    "type": "number",
+                    "label": "Approved Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidation_reason",
+                    "type": "long_text",
+                    "label": "Invalidation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clash_count",
+                    "type": "number",
+                    "label": "Clash Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "foam_grade",
+                    "type": "short_text",
+                    "label": "Foam Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_price_cents",
+                    "type": "number",
+                    "label": "Quoted Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cases",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "customer_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "foam-layers",
+            "title": "Foam Layers",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"foam_layers\" in Custom Foam Insert & Case Layout Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Foam Layers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-345-custom-foam-insert-case-layout-approval-app",
+                    "table": "foam_layers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "case_id": "case_id",
+                        "layer_code": "layer_code",
+                        "layer_no": "layer_no",
+                        "name": "name",
+                        "foam_material": "foam_material",
+                        "foam_colour": "foam_colour",
+                        "thickness_mm": "thickness_mm",
+                        "max_cut_depth_mm": "max_cut_depth_mm",
+                        "perimeter_clearance_mm": "perimeter_clearance_mm",
+                        "min_gap_mm": "min_gap_mm",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Custom Foam Insert & Case Layout Approval application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Foam Layers",
+                    "description": "Read-only reporting view bound to SQLite table \"foam_layers\" in Custom Foam Insert & Case Layout Approval. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "case_id",
+                    "type": "linked_record",
+                    "label": "Case",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cases",
+                        "displayFieldIds": [
+                            "title",
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "layer_code",
+                    "type": "short_text",
+                    "label": "Layer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "layer_no",
+                    "type": "number",
+                    "label": "Layer No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "foam_material",
+                    "type": "short_text",
+                    "label": "Foam Material",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "foam_colour",
+                    "type": "short_text",
+                    "label": "Foam Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "thickness_mm",
+                    "type": "number",
+                    "label": "Thickness Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_cut_depth_mm",
+                    "type": "number",
+                    "label": "Max Cut Depth Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "perimeter_clearance_mm",
+                    "type": "number",
+                    "label": "Perimeter Clearance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_gap_mm",
+                    "type": "number",
+                    "label": "Min Gap Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Foam Layers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:foam-layers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Foam Layers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:foam-layers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Foam Layers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:foam-layers",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "clearance-zones",
+            "title": "Clearance Zones",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"clearance_zones\" in Custom Foam Insert & Case Layout Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Clearance Zones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-345-custom-foam-insert-case-layout-approval-app",
+                    "table": "clearance_zones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "case_id": "case_id",
+                        "layer_id": "layer_id",
+                        "zone_code": "zone_code",
+                        "name": "name",
+                        "zone_type": "zone_type",
+                        "x_mm": "x_mm",
+                        "y_mm": "y_mm",
+                        "length_mm": "length_mm",
+                        "width_mm": "width_mm",
+                        "min_gap_mm": "min_gap_mm",
+                        "client_supplied": "client_supplied",
+                        "visible_on_diagram": "visible_on_diagram",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Custom Foam Insert & Case Layout Approval application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Clearance Zones",
+                    "description": "Read-only reporting view bound to SQLite table \"clearance_zones\" in Custom Foam Insert & Case Layout Approval. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "case_id",
+                    "type": "linked_record",
+                    "label": "Case",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cases",
+                        "displayFieldIds": [
+                            "title",
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "layer_id",
+                    "type": "linked_record",
+                    "label": "Layer",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:foam-layers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "zone_code",
+                    "type": "short_text",
+                    "label": "Zone Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_type",
+                    "type": "short_text",
+                    "label": "Zone Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "x_mm",
+                    "type": "number",
+                    "label": "X Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "y_mm",
+                    "type": "number",
+                    "label": "Y Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "length_mm",
+                    "type": "number",
+                    "label": "Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "min_gap_mm",
+                    "type": "number",
+                    "label": "Min Gap Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_supplied",
+                    "type": "number",
+                    "label": "Client Supplied",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visible_on_diagram",
+                    "type": "number",
+                    "label": "Visible On Diagram",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Clearance Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clearance-zones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Clearance Zones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clearance-zones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Clearance Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:clearance-zones",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "placements",
+            "title": "Placements",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"placements\" in Custom Foam Insert & Case Layout Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Placements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-345-custom-foam-insert-case-layout-approval-app",
+                    "table": "placements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "case_id": "case_id",
+                        "layer_id": "layer_id",
+                        "footprint_id": "footprint_id",
+                        "footprint_rev_applied": "footprint_rev_applied",
+                        "packing_key": "packing_key",
+                        "label_override": "label_override",
+                        "x_mm": "x_mm",
+                        "y_mm": "y_mm",
+                        "rotation_deg": "rotation_deg",
+                        "placed_length_mm": "placed_length_mm",
+                        "placed_width_mm": "placed_width_mm",
+                        "cut_depth_mm": "cut_depth_mm",
+                        "finger_notch_side": "finger_notch_side",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id",
+                        "cut_allowance_mm": "cut_allowance_mm"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Custom Foam Insert & Case Layout Approval application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Placements",
+                    "description": "Read-only reporting view bound to SQLite table \"placements\" in Custom Foam Insert & Case Layout Approval. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "case_id",
+                    "type": "linked_record",
+                    "label": "Case",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cases",
+                        "displayFieldIds": [
+                            "title",
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "layer_id",
+                    "type": "linked_record",
+                    "label": "Layer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:foam-layers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "footprint_id",
+                    "type": "linked_record",
+                    "label": "Footprint",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:footprints",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "footprint_rev_applied",
+                    "type": "number",
+                    "label": "Footprint Rev Applied",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packing_key",
+                    "type": "short_text",
+                    "label": "Packing Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label_override",
+                    "type": "short_text",
+                    "label": "Label Override",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "x_mm",
+                    "type": "number",
+                    "label": "X Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "y_mm",
+                    "type": "number",
+                    "label": "Y Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rotation_deg",
+                    "type": "number",
+                    "label": "Rotation Deg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placed_length_mm",
+                    "type": "number",
+                    "label": "Placed Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placed_width_mm",
+                    "type": "number",
+                    "label": "Placed Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_depth_mm",
+                    "type": "number",
+                    "label": "Cut Depth Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "finger_notch_side",
+                    "type": "short_text",
+                    "label": "Finger Notch Side",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_allowance_mm",
+                    "type": "number",
+                    "label": "Cut Allowance Mm",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Placements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:placements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "layout-revisions",
+            "title": "Layout Revisions",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"layout_revisions\" in Custom Foam Insert & Case Layout Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Layout Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-345-custom-foam-insert-case-layout-approval-app",
+                    "table": "layout_revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "case_id": "case_id",
+                        "rev_no": "rev_no",
+                        "revision_code": "revision_code",
+                        "status": "status",
+                        "issued_by_name": "issued_by_name",
+                        "issued_by_id": "issued_by_id",
+                        "issued_at": "issued_at",
+                        "change_summary": "change_summary",
+                        "placement_count": "placement_count",
+                        "layer_count": "layer_count",
+                        "clearance_count": "clearance_count",
+                        "approved_by_name": "approved_by_name",
+                        "approved_by_id": "approved_by_id",
+                        "approved_at": "approved_at",
+                        "rejected_by_name": "rejected_by_name",
+                        "rejected_by_id": "rejected_by_id",
+                        "rejected_at": "rejected_at",
+                        "rejection_reason": "rejection_reason",
+                        "invalidated_at": "invalidated_at",
+                        "invalidation_reason": "invalidation_reason",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "approval_reference": "approval_reference",
+                        "customer_signoff_note": "customer_signoff_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Custom Foam Insert & Case Layout Approval application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Layout Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"layout_revisions\" in Custom Foam Insert & Case Layout Approval. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "case_id",
+                    "type": "linked_record",
+                    "label": "Case",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cases",
+                        "displayFieldIds": [
+                            "title",
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "rev_no",
+                    "type": "number",
+                    "label": "Rev No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_name",
+                    "type": "short_text",
+                    "label": "Issued By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_id",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "change_summary",
+                    "type": "long_text",
+                    "label": "Change Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_count",
+                    "type": "number",
+                    "label": "Placement Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "layer_count",
+                    "type": "number",
+                    "label": "Layer Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clearance_count",
+                    "type": "number",
+                    "label": "Clearance Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_id",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_by_name",
+                    "type": "short_text",
+                    "label": "Rejected By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_by_id",
+                    "type": "short_text",
+                    "label": "Rejected By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_at",
+                    "type": "short_text",
+                    "label": "Rejected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_reason",
+                    "type": "long_text",
+                    "label": "Rejection Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidated_at",
+                    "type": "short_text",
+                    "label": "Invalidated At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidation_reason",
+                    "type": "long_text",
+                    "label": "Invalidation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_reference",
+                    "type": "short_text",
+                    "label": "Approval Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_signoff_note",
+                    "type": "short_text",
+                    "label": "Customer Signoff Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Layout Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:layout-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Layout Revisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:layout-revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Layout Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:layout-revisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-345-custom-foam-insert-case-layout-approval-app",
+            "name": "Custom Foam Insert & Case Layout Approval",
+            "description": "Arrange rectangular equipment footprints on numbered foam layers, keep client-supplied clearance zones visible, flag gap and overlap clashes in exact millimetres, and issue revisioned placement diagrams, packing keys, and CNC cut packs.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-345-custom-foam-insert-case-layout-approval-forms",
+            "name": "Custom Foam Insert & Case Layout Approval Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Custom Foam Insert & Case Layout Approval's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-345-custom-foam-insert-case-layout-approval-app",
+                "linkedSoftnAppId": "@packApp:fl-345-custom-foam-insert-case-layout-approval-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "footprints",
+                    "displayName": "Footprints",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cases",
+                    "displayName": "Cases",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "foam-layers",
+                    "displayName": "Foam Layers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "clearance-zones",
+                    "displayName": "Clearance Zones",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "placements",
+                    "displayName": "Placements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "layout-revisions",
+                    "displayName": "Layout Revisions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_footprints",
+                    "kind": "chart",
+                    "name": "Total Footprints",
+                    "spec": {
+                        "formId": "@pack:footprints",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_footprints",
+                    "kind": "chart",
+                    "name": "Footprints by Category",
+                    "spec": {
+                        "formId": "@pack:footprints",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_cases",
+                    "kind": "chart",
+                    "name": "Total Cases",
+                    "spec": {
+                        "formId": "@pack:cases",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_cases",
+                    "kind": "chart",
+                    "name": "Cases by Status",
+                    "spec": {
+                        "formId": "@pack:cases",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_foam_layers",
+                    "kind": "chart",
+                    "name": "Total Foam Layers",
+                    "spec": {
+                        "formId": "@pack:foam-layers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_clearance_zones",
+                    "kind": "chart",
+                    "name": "Total Clearance Zones",
+                    "spec": {
+                        "formId": "@pack:clearance-zones",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Footprints",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:footprints",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Footprints by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:footprints",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Cases",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:cases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Cases by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:cases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Foam Layers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:foam-layers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Clearance Zones",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:clearance-zones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "footprints",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "footprints",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "footprints",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "footprints",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "cases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "foam-layers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "foam-layers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clearance-zones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clearance-zones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "layout-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "layout-revisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "footprints",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "footprints",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "foam-layers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "foam-layers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clearance-zones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clearance-zones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "layout-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "layout-revisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fl-016-air-conditioning-service",
+  "slug": "fl-016-air-conditioning-service",
+  "catalogueId": "FL-016",
+  "name": "Air Conditioning Service & Warranty Register",
+  "shortName": "Air Conditioning Service & Warranty Register",
+  "description": "HVAC maintenance and air conditioning warranty register with site equipment trees linking outdoor condensers to indoor units, indoor replacement preserving outdoor history, site-grouped due-service scheduling, fault logs, ARCtick refrigerant logs, and printable single-unit warranty dossiers.",
+  "icon": "Layers",
+  "category": "Trades & home services",
+  "tags": [
+    "hvac maintenance",
+    "aircon servicing"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-016-air-conditioning-service.softn",
+  "softnArchiveSha256": "30b556efd4c65ffd1fe93803e371488b51fd7934ac6727dcccaf1f5ea66de46f",
+  "softnPackAppId": "fl-016-air-conditioning-service-app",
+  "formsPackAppId": "fl-016-air-conditioning-service-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "units",
+    "unit_links",
+    "warranties",
+    "services",
+    "faults",
+    "service_payments",
+    "refrigerant_logs"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

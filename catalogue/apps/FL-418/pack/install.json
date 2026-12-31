@@ -1,0 +1,1950 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-418-online-promotion-stacking-preview",
+        "name": "Online Promotion Stacking Preview (SoftN + Forms)",
+        "description": "Test discount codes against synthetic sample baskets, preview exclusion and priority stacking rules, verify exact sequential discount order, and flag offers that cut deeper than intended without touching live checkout or pricing.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-418"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "campaigns",
+            "title": "Campaigns",
+            "icon": "Percent",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"campaigns\" in Online Promotion Stacking Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Campaigns",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-418-online-promotion-stacking-preview-app",
+                    "table": "campaigns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "campaign_code": "campaign_code",
+                        "campaign_name": "campaign_name",
+                        "storefront_channel": "storefront_channel",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "max_intended_discount_bps": "max_intended_discount_bps",
+                        "max_discount_cents": "max_discount_cents",
+                        "campaign_owner_email": "campaign_owner_email",
+                        "brief_url": "brief_url",
+                        "public_notes": "public_notes",
+                        "campaign_governance_ref": "campaign_governance_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Campaigns",
+                    "description": "Synced live to SQLite table \"campaigns\" in Online Promotion Stacking Preview. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_name",
+                    "type": "short_text",
+                    "label": "Campaign Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "storefront_channel",
+                    "type": "short_text",
+                    "label": "Storefront Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_intended_discount_bps",
+                    "type": "number",
+                    "label": "Max Intended Discount Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_discount_cents",
+                    "type": "number",
+                    "label": "Max Discount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_owner_email",
+                    "type": "email",
+                    "label": "Campaign Owner Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "brief_url",
+                    "type": "url",
+                    "label": "Brief URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_governance_ref",
+                    "type": "short_text",
+                    "label": "Campaign Governance Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:campaigns",
+                                "titleField": "campaign_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "promotion-rules",
+            "title": "Promotion Rules",
+            "icon": "Percent",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"promotion_rules\" in Online Promotion Stacking Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Promotion Rules",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-418-online-promotion-stacking-preview-app",
+                    "table": "promotion_rules",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rule_code": "rule_code",
+                        "campaign_id": "campaign_id",
+                        "rule_name": "rule_name",
+                        "discount_type": "discount_type",
+                        "discount_bps": "discount_bps",
+                        "discount_cents": "discount_cents",
+                        "priority_rank": "priority_rank",
+                        "stacking_behavior": "stacking_behavior",
+                        "max_rule_discount_cents": "max_rule_discount_cents",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_paused": "was_paused",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rule_revision_ref": "rule_revision_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Online Promotion Stacking Preview application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Promotion Rules",
+                    "description": "Read-only reporting view bound to SQLite table \"promotion_rules\" in Online Promotion Stacking Preview. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_code",
+                    "type": "short_text",
+                    "label": "Rule Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rule_name",
+                    "type": "short_text",
+                    "label": "Rule Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discount_type",
+                    "type": "short_text",
+                    "label": "Discount Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discount_bps",
+                    "type": "number",
+                    "label": "Discount Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discount_cents",
+                    "type": "number",
+                    "label": "Discount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_rank",
+                    "type": "number",
+                    "label": "Priority Rank",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stacking_behavior",
+                    "type": "short_text",
+                    "label": "Stacking Behavior",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_rule_discount_cents",
+                    "type": "number",
+                    "label": "Max Rule Discount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_revision_ref",
+                    "type": "short_text",
+                    "label": "Rule Revision Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Promotion Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:promotion-rules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Promotion Rules by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:promotion-rules",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Promotion Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:promotion-rules",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "eligibility-criteria",
+            "title": "Eligibility Criteria",
+            "icon": "Percent",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"eligibility_criteria\" in Online Promotion Stacking Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Eligibility Criteria",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-418-online-promotion-stacking-preview-app",
+                    "table": "eligibility_criteria",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "eligibility_code": "eligibility_code",
+                        "rule_id": "rule_id",
+                        "min_basket_cents": "min_basket_cents",
+                        "min_item_qty": "min_item_qty",
+                        "allowed_customer_segment": "allowed_customer_segment",
+                        "allowed_category": "allowed_category",
+                        "exclude_clearance": "exclude_clearance",
+                        "required_channel": "required_channel",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_paused": "was_paused",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "eligibility_audit_ref": "eligibility_audit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Online Promotion Stacking Preview application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Eligibility Criteria",
+                    "description": "Read-only reporting view bound to SQLite table \"eligibility_criteria\" in Online Promotion Stacking Preview. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "eligibility_code",
+                    "type": "short_text",
+                    "label": "Eligibility Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_id",
+                    "type": "linked_record",
+                    "label": "Rule",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:promotion-rules",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "min_basket_cents",
+                    "type": "number",
+                    "label": "Min Basket (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_item_qty",
+                    "type": "number",
+                    "label": "Min Item Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allowed_customer_segment",
+                    "type": "short_text",
+                    "label": "Allowed Customer Segment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allowed_category",
+                    "type": "short_text",
+                    "label": "Allowed Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclude_clearance",
+                    "type": "number",
+                    "label": "Exclude Clearance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_channel",
+                    "type": "short_text",
+                    "label": "Required Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eligibility_audit_ref",
+                    "type": "short_text",
+                    "label": "Eligibility AUDit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Eligibility Criteria",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:eligibility-criteria",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Eligibility Criteria by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:eligibility-criteria",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Eligibility Criteria",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:eligibility-criteria",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "coupons",
+            "title": "Coupons",
+            "icon": "Percent",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"coupons\" in Online Promotion Stacking Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Coupons",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-418-online-promotion-stacking-preview-app",
+                    "table": "coupons",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "coupon_code": "coupon_code",
+                        "rule_id": "rule_id",
+                        "display_label": "display_label",
+                        "valid_from_date": "valid_from_date",
+                        "valid_to_date": "valid_to_date",
+                        "single_use_preview_flag": "single_use_preview_flag",
+                        "partner_user_id": "partner_user_id",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_paused": "was_paused",
+                        "was_expired": "was_expired",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "coupon_batch_ref": "coupon_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Online Promotion Stacking Preview application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Coupons",
+                    "description": "Read-only reporting view bound to SQLite table \"coupons\" in Online Promotion Stacking Preview. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "coupon_code",
+                    "type": "short_text",
+                    "label": "Coupon Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_id",
+                    "type": "linked_record",
+                    "label": "Rule",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:promotion-rules",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "display_label",
+                    "type": "short_text",
+                    "label": "Display Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_from_date",
+                    "type": "date",
+                    "label": "Valid From Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_to_date",
+                    "type": "date",
+                    "label": "Valid To Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "single_use_preview_flag",
+                    "type": "number",
+                    "label": "Single Use Preview Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "partner_user_id",
+                    "type": "short_text",
+                    "label": "Partner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_expired",
+                    "type": "number",
+                    "label": "Was Expired",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coupon_batch_ref",
+                    "type": "short_text",
+                    "label": "Coupon Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Coupons",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:coupons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Coupons by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:coupons",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Coupons",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:coupons",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sample-baskets",
+            "title": "Sample Baskets",
+            "icon": "Percent",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sample_baskets\" in Online Promotion Stacking Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sample Baskets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-418-online-promotion-stacking-preview-app",
+                    "table": "sample_baskets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "basket_code": "basket_code",
+                        "basket_name": "basket_name",
+                        "customer_segment": "customer_segment",
+                        "storefront_channel": "storefront_channel",
+                        "primary_category": "primary_category",
+                        "contains_clearance": "contains_clearance",
+                        "item_qty": "item_qty",
+                        "subtotal_cents": "subtotal_cents",
+                        "items_json": "items_json",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "basket_fixture_ref": "basket_fixture_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Online Promotion Stacking Preview application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sample Baskets",
+                    "description": "Read-only reporting view bound to SQLite table \"sample_baskets\" in Online Promotion Stacking Preview. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "basket_code",
+                    "type": "short_text",
+                    "label": "Basket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "basket_name",
+                    "type": "short_text",
+                    "label": "Basket Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_segment",
+                    "type": "short_text",
+                    "label": "Customer Segment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storefront_channel",
+                    "type": "short_text",
+                    "label": "Storefront Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_category",
+                    "type": "short_text",
+                    "label": "Primary Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contains_clearance",
+                    "type": "number",
+                    "label": "Contains Clearance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_qty",
+                    "type": "number",
+                    "label": "Item Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "items_json",
+                    "type": "long_text",
+                    "label": "Items Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "basket_fixture_ref",
+                    "type": "short_text",
+                    "label": "Basket Fixture Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sample Baskets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sample-baskets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sample Baskets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sample-baskets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sample Baskets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sample-baskets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "preview-results",
+            "title": "Preview Results",
+            "icon": "Percent",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"preview_results\" in Online Promotion Stacking Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Preview Results",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-418-online-promotion-stacking-preview-app",
+                    "table": "preview_results",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "result_code": "result_code",
+                        "campaign_id": "campaign_id",
+                        "basket_id": "basket_id",
+                        "preview_date": "preview_date",
+                        "stacking_mode": "stacking_mode",
+                        "execution_order_mode": "execution_order_mode",
+                        "selected_coupon_code": "selected_coupon_code",
+                        "requested_coupons_json": "requested_coupons_json",
+                        "starting_subtotal_cents": "starting_subtotal_cents",
+                        "total_discount_cents": "total_discount_cents",
+                        "final_total_cents": "final_total_cents",
+                        "effective_discount_bps": "effective_discount_bps",
+                        "max_intended_discount_bps_snapshot": "max_intended_discount_bps_snapshot",
+                        "cuts_deeper_than_intended": "cuts_deeper_than_intended",
+                        "over_discount_cents": "over_discount_cents",
+                        "over_discount_bps": "over_discount_bps",
+                        "guardrail_status": "guardrail_status",
+                        "guardrail_reason": "guardrail_reason",
+                        "applied_count": "applied_count",
+                        "excluded_count": "excluded_count",
+                        "steps_json": "steps_json",
+                        "excluded_json": "excluded_json",
+                        "result_seal_json": "result_seal_json",
+                        "result_seal_sha256": "result_seal_sha256",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_approved": "was_approved",
+                        "was_voided": "was_voided",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "simulation_ticket_ref": "simulation_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Online Promotion Stacking Preview application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Preview Results",
+                    "description": "Read-only reporting view bound to SQLite table \"preview_results\" in Online Promotion Stacking Preview. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "result_code",
+                    "type": "short_text",
+                    "label": "Result Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "basket_id",
+                    "type": "linked_record",
+                    "label": "Basket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sample-baskets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "preview_date",
+                    "type": "date",
+                    "label": "Preview Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stacking_mode",
+                    "type": "short_text",
+                    "label": "Stacking Mode",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "execution_order_mode",
+                    "type": "short_text",
+                    "label": "Execution Order Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "selected_coupon_code",
+                    "type": "short_text",
+                    "label": "Selected Coupon Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_coupons_json",
+                    "type": "long_text",
+                    "label": "Requested Coupons Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "starting_subtotal_cents",
+                    "type": "number",
+                    "label": "Starting Subtotal (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_discount_cents",
+                    "type": "number",
+                    "label": "Total Discount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "final_total_cents",
+                    "type": "number",
+                    "label": "Final Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_discount_bps",
+                    "type": "number",
+                    "label": "Effective Discount Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_intended_discount_bps_snapshot",
+                    "type": "number",
+                    "label": "Max Intended Discount Bps Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cuts_deeper_than_intended",
+                    "type": "number",
+                    "label": "Cuts Deeper Than Intended",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "over_discount_cents",
+                    "type": "number",
+                    "label": "Over Discount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "over_discount_bps",
+                    "type": "number",
+                    "label": "Over Discount Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guardrail_status",
+                    "type": "short_text",
+                    "label": "Guardrail Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guardrail_reason",
+                    "type": "long_text",
+                    "label": "Guardrail Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_count",
+                    "type": "number",
+                    "label": "Applied Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_count",
+                    "type": "number",
+                    "label": "Excluded Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "steps_json",
+                    "type": "long_text",
+                    "label": "Steps Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_json",
+                    "type": "long_text",
+                    "label": "Excluded Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "result_seal_json",
+                    "type": "long_text",
+                    "label": "Result Seal Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "result_seal_sha256",
+                    "type": "short_text",
+                    "label": "Result Seal Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "simulation_ticket_ref",
+                    "type": "short_text",
+                    "label": "Simulation Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Preview Results",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preview-results",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Preview Results by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preview-results",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Preview Results",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:preview-results",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-418-online-promotion-stacking-preview-app",
+            "name": "Online Promotion Stacking Preview",
+            "description": "Test discount codes against synthetic sample baskets, preview exclusion and priority stacking rules, verify exact sequential discount order, and flag offers that cut deeper than intended without touching live checkout or pricing.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-418-online-promotion-stacking-preview-forms",
+            "name": "Online Promotion Stacking Preview Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Online Promotion Stacking Preview's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-418-online-promotion-stacking-preview-app",
+                "linkedSoftnAppId": "@packApp:fl-418-online-promotion-stacking-preview-app"
+            },
+            "theme": {
+                "primaryColor": "#1e293b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "campaigns",
+                    "displayName": "Campaigns",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "promotion-rules",
+                    "displayName": "Promotion Rules",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "eligibility-criteria",
+                    "displayName": "Eligibility Criteria",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "coupons",
+                    "displayName": "Coupons",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sample-baskets",
+                    "displayName": "Sample Baskets",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "preview-results",
+                    "displayName": "Preview Results",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_campaigns",
+                    "kind": "chart",
+                    "name": "Total Campaigns",
+                    "spec": {
+                        "formId": "@pack:campaigns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_promotion_rules",
+                    "kind": "chart",
+                    "name": "Total Promotion Rules",
+                    "spec": {
+                        "formId": "@pack:promotion-rules",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_promotion_rules",
+                    "kind": "chart",
+                    "name": "Promotion Rules by Status",
+                    "spec": {
+                        "formId": "@pack:promotion-rules",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_eligibility_criteria",
+                    "kind": "chart",
+                    "name": "Total Eligibility Criteria",
+                    "spec": {
+                        "formId": "@pack:eligibility-criteria",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_coupons",
+                    "kind": "chart",
+                    "name": "Total Coupons",
+                    "spec": {
+                        "formId": "@pack:coupons",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Promotion Rules",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:promotion-rules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Promotion Rules by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:promotion-rules",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Eligibility Criteria",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:eligibility-criteria",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Coupons",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:coupons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "promotion-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "promotion-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "eligibility-criteria",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "eligibility-criteria",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "coupons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "coupons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sample-baskets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sample-baskets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preview-results",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preview-results",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "promotion-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "promotion-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "eligibility-criteria",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "eligibility-criteria",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "coupons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "coupons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sample-baskets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sample-baskets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preview-results",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preview-results",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

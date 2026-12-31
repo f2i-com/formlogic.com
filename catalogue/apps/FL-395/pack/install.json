@@ -1,0 +1,2145 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-395-art-fair-application-booth-portfolio",
+        "name": "Art Fair Application & Booth Portfolio (SoftN + Forms)",
+        "description": "Track application windows, curated jury image-set requirements, immutable decisions, and overlapping exhibition holds across organisers — checking artwork commitments before confirming a second show.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-395"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "fairs",
+            "title": "Fairs",
+            "icon": "Palette",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"fairs\" in Art Fair Application & Booth Portfolio.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fairs",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-395-art-fair-application-booth-portfolio-app",
+                    "table": "fairs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "fair_code": "fair_code",
+                        "fair_name": "fair_name",
+                        "organiser_name": "organiser_name",
+                        "venue_city": "venue_city",
+                        "application_open_date": "application_open_date",
+                        "application_close_date": "application_close_date",
+                        "notification_date": "notification_date",
+                        "fair_start_date": "fair_start_date",
+                        "fair_end_date": "fair_end_date",
+                        "image_spec_notes": "image_spec_notes",
+                        "booth_size_label": "booth_size_label",
+                        "organiser_contact_email": "organiser_contact_email",
+                        "prospectus_url": "prospectus_url",
+                        "public_notes": "public_notes",
+                        "shipping_crate_ref": "shipping_crate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fairs",
+                    "description": "Synced live to SQLite table \"fairs\" in Art Fair Application & Booth Portfolio. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fair_code",
+                    "type": "short_text",
+                    "label": "Fair Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fair_name",
+                    "type": "short_text",
+                    "label": "Fair Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_name",
+                    "type": "short_text",
+                    "label": "Organiser Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_city",
+                    "type": "short_text",
+                    "label": "Venue City",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "application_open_date",
+                    "type": "date",
+                    "label": "Application Open Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "application_close_date",
+                    "type": "date",
+                    "label": "Application Close Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notification_date",
+                    "type": "date",
+                    "label": "Notification Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fair_start_date",
+                    "type": "date",
+                    "label": "Fair Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fair_end_date",
+                    "type": "date",
+                    "label": "Fair End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "image_spec_notes",
+                    "type": "long_text",
+                    "label": "Image Spec Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_size_label",
+                    "type": "short_text",
+                    "label": "Booth Size Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_contact_email",
+                    "type": "email",
+                    "label": "Organiser Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prospectus_url",
+                    "type": "url",
+                    "label": "Prospectus URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipping_crate_ref",
+                    "type": "short_text",
+                    "label": "Shipping Crate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fairs",
+                                "titleField": "fair_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "artworks",
+            "title": "Artworks",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"artworks\" in Art Fair Application & Booth Portfolio.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Artworks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-395-art-fair-application-booth-portfolio-app",
+                    "table": "artworks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "artwork_code": "artwork_code",
+                        "title": "title",
+                        "medium": "medium",
+                        "dimensions_cm": "dimensions_cm",
+                        "year_created": "year_created",
+                        "edition_type": "edition_type",
+                        "available_copies": "available_copies",
+                        "insured_value_cents": "insured_value_cents",
+                        "list_price_cents": "list_price_cents",
+                        "swatch_hex": "swatch_hex",
+                        "image_ref": "image_ref",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "framing_spec_code": "framing_spec_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Art Fair Application & Booth Portfolio application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Artworks",
+                    "description": "Read-only reporting view bound to SQLite table \"artworks\" in Art Fair Application & Booth Portfolio. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_code",
+                    "type": "short_text",
+                    "label": "Artwork Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "medium",
+                    "type": "short_text",
+                    "label": "Medium",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dimensions_cm",
+                    "type": "short_text",
+                    "label": "Dimensions Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "year_created",
+                    "type": "number",
+                    "label": "Year Created",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_type",
+                    "type": "short_text",
+                    "label": "Edition Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "available_copies",
+                    "type": "number",
+                    "label": "Available Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "insured_value_cents",
+                    "type": "number",
+                    "label": "Insured Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "list_price_cents",
+                    "type": "number",
+                    "label": "List Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swatch_hex",
+                    "type": "short_text",
+                    "label": "Swatch Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "image_ref",
+                    "type": "short_text",
+                    "label": "Image Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "framing_spec_code",
+                    "type": "short_text",
+                    "label": "Framing Spec Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Artworks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:artworks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Artworks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:artworks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Artworks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:artworks",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "portfolio-versions",
+            "title": "Portfolio Versions",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"portfolio_versions\" in Art Fair Application & Booth Portfolio.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Portfolio Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-395-art-fair-application-booth-portfolio-app",
+                    "table": "portfolio_versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "portfolio_code": "portfolio_code",
+                        "title": "title",
+                        "season_label": "season_label",
+                        "artist_statement": "artist_statement",
+                        "image_set_json": "image_set_json",
+                        "image_count": "image_count",
+                        "booth_mockup_included": "booth_mockup_included",
+                        "status": "status",
+                        "was_sealed": "was_sealed",
+                        "sealed_sha256": "sealed_sha256",
+                        "sealed_json": "sealed_json",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "curatorial_theme_ref": "curatorial_theme_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Art Fair Application & Booth Portfolio application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Portfolio Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"portfolio_versions\" in Art Fair Application & Booth Portfolio. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portfolio_code",
+                    "type": "short_text",
+                    "label": "Portfolio Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_label",
+                    "type": "short_text",
+                    "label": "Season Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artist_statement",
+                    "type": "short_text",
+                    "label": "Artist Statement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "image_set_json",
+                    "type": "long_text",
+                    "label": "Image Set Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "image_count",
+                    "type": "number",
+                    "label": "Image Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_mockup_included",
+                    "type": "number",
+                    "label": "Booth Mockup Included",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_json",
+                    "type": "long_text",
+                    "label": "Sealed Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "curatorial_theme_ref",
+                    "type": "short_text",
+                    "label": "Curatorial Theme Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Portfolio Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:portfolio-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Portfolio Versions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:portfolio-versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Portfolio Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:portfolio-versions",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "submissions",
+            "title": "Submissions",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"submissions\" in Art Fair Application & Booth Portfolio.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Submissions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-395-art-fair-application-booth-portfolio-app",
+                    "table": "submissions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "submission_code": "submission_code",
+                        "fair_id": "fair_id",
+                        "portfolio_version_id": "portfolio_version_id",
+                        "submission_date": "submission_date",
+                        "booth_preference": "booth_preference",
+                        "image_count_snapshot": "image_count_snapshot",
+                        "image_requirement_met": "image_requirement_met",
+                        "application_fee_cents": "application_fee_cents",
+                        "booth_fee_cents": "booth_fee_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "confirmed_at": "confirmed_at",
+                        "confirmed_by": "confirmed_by",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "frozen_snapshot_sha256": "frozen_snapshot_sha256",
+                        "curator_viewer_user_id": "curator_viewer_user_id",
+                        "public_notes": "public_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "jury_portal_ref": "jury_portal_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Art Fair Application & Booth Portfolio application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Submissions",
+                    "description": "Read-only reporting view bound to SQLite table \"submissions\" in Art Fair Application & Booth Portfolio. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submission_code",
+                    "type": "short_text",
+                    "label": "Submission Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fair_id",
+                    "type": "linked_record",
+                    "label": "Fair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fairs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "portfolio_version_id",
+                    "type": "linked_record",
+                    "label": "Portfolio Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:portfolio-versions",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "submission_date",
+                    "type": "date",
+                    "label": "Submission Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_preference",
+                    "type": "short_text",
+                    "label": "Booth Preference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "image_count_snapshot",
+                    "type": "number",
+                    "label": "Image Count Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "image_requirement_met",
+                    "type": "number",
+                    "label": "Image Requirement Met",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "application_fee_cents",
+                    "type": "number",
+                    "label": "Application Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_fee_cents",
+                    "type": "number",
+                    "label": "Booth Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by",
+                    "type": "short_text",
+                    "label": "Confirmed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Frozen Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "curator_viewer_user_id",
+                    "type": "short_text",
+                    "label": "Curator Viewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "jury_portal_ref",
+                    "type": "short_text",
+                    "label": "Jury Portal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Submissions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:submissions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Submissions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:submissions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Submissions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:submissions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "decisions",
+            "title": "Decisions",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in Art Fair Application & Booth Portfolio.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-395-art-fair-application-booth-portfolio-app",
+                    "table": "decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "decision_code": "decision_code",
+                        "submission_id": "submission_id",
+                        "fair_id": "fair_id",
+                        "revision_no": "revision_no",
+                        "decision_date": "decision_date",
+                        "outcome": "outcome",
+                        "jury_notes": "jury_notes",
+                        "offer_expiry_date": "offer_expiry_date",
+                        "booth_fee_due_date": "booth_fee_due_date",
+                        "status": "status",
+                        "superseded_by_decision_id": "superseded_by_decision_id",
+                        "decision_sha256": "decision_sha256",
+                        "decision_snapshot_json": "decision_snapshot_json",
+                        "recorded_by": "recorded_by",
+                        "juror_panel_ref": "juror_panel_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Art Fair Application & Booth Portfolio application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"decisions\" in Art Fair Application & Booth Portfolio. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submission_id",
+                    "type": "linked_record",
+                    "label": "Submission",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:submissions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "fair_id",
+                    "type": "linked_record",
+                    "label": "Fair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fairs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "jury_notes",
+                    "type": "long_text",
+                    "label": "Jury Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_expiry_date",
+                    "type": "date",
+                    "label": "Offer Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_fee_due_date",
+                    "type": "date",
+                    "label": "Booth Fee Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_decision_id",
+                    "type": "number",
+                    "label": "Superseded By Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_sha256",
+                    "type": "short_text",
+                    "label": "Decision Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_snapshot_json",
+                    "type": "long_text",
+                    "label": "Decision Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "juror_panel_ref",
+                    "type": "short_text",
+                    "label": "Juror Panel Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Decisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:decisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "artwork-holds",
+            "title": "Artwork Holds",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"artwork_holds\" in Art Fair Application & Booth Portfolio.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Artwork Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-395-art-fair-application-booth-portfolio-app",
+                    "table": "artwork_holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "hold_code": "hold_code",
+                        "submission_id": "submission_id",
+                        "fair_id": "fair_id",
+                        "artwork_id": "artwork_id",
+                        "copies_reserved": "copies_reserved",
+                        "hold_start_date": "hold_start_date",
+                        "hold_end_date": "hold_end_date",
+                        "hold_status": "hold_status",
+                        "wall_position_note": "wall_position_note",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "crate_slot_ref": "crate_slot_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Art Fair Application & Booth Portfolio application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Artwork Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"artwork_holds\" in Art Fair Application & Booth Portfolio. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_code",
+                    "type": "short_text",
+                    "label": "Hold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submission_id",
+                    "type": "linked_record",
+                    "label": "Submission",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:submissions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "fair_id",
+                    "type": "linked_record",
+                    "label": "Fair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fairs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "artwork_id",
+                    "type": "linked_record",
+                    "label": "Artwork",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artworks",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "copies_reserved",
+                    "type": "number",
+                    "label": "Copies Reserved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_start_date",
+                    "type": "date",
+                    "label": "Hold Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_end_date",
+                    "type": "date",
+                    "label": "Hold End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_status",
+                    "type": "short_text",
+                    "label": "Hold Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wall_position_note",
+                    "type": "short_text",
+                    "label": "Wall Position Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crate_slot_ref",
+                    "type": "short_text",
+                    "label": "Crate Slot Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Artwork Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:artwork-holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Artwork Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:artwork-holds",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "hold_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "conflicts",
+            "title": "Conflicts",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"conflicts\" in Art Fair Application & Booth Portfolio.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Conflicts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-395-art-fair-application-booth-portfolio-app",
+                    "table": "conflicts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "conflict_code": "conflict_code",
+                        "artwork_id": "artwork_id",
+                        "hold_a_id": "hold_a_id",
+                        "hold_b_id": "hold_b_id",
+                        "submission_a_id": "submission_a_id",
+                        "submission_b_id": "submission_b_id",
+                        "fair_a_id": "fair_a_id",
+                        "fair_b_id": "fair_b_id",
+                        "overlap_start_date": "overlap_start_date",
+                        "overlap_end_date": "overlap_end_date",
+                        "available_copies_snapshot": "available_copies_snapshot",
+                        "peak_committed_copies": "peak_committed_copies",
+                        "shortfall_copies": "shortfall_copies",
+                        "status": "status",
+                        "resolution_note": "resolution_note",
+                        "resolved_at": "resolved_at",
+                        "resolved_by": "resolved_by",
+                        "conflict_severity_code": "conflict_severity_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Art Fair Application & Booth Portfolio application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Conflicts",
+                    "description": "Read-only reporting view bound to SQLite table \"conflicts\" in Art Fair Application & Booth Portfolio. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_code",
+                    "type": "short_text",
+                    "label": "Conflict Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_id",
+                    "type": "linked_record",
+                    "label": "Artwork",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artworks",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "hold_a_id",
+                    "type": "number",
+                    "label": "Hold A",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_b_id",
+                    "type": "number",
+                    "label": "Hold B",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submission_a_id",
+                    "type": "number",
+                    "label": "Submission A",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submission_b_id",
+                    "type": "number",
+                    "label": "Submission B",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fair_a_id",
+                    "type": "number",
+                    "label": "Fair A",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fair_b_id",
+                    "type": "number",
+                    "label": "Fair B",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_start_date",
+                    "type": "date",
+                    "label": "Overlap Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_end_date",
+                    "type": "date",
+                    "label": "Overlap End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "available_copies_snapshot",
+                    "type": "number",
+                    "label": "Available Copies Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "peak_committed_copies",
+                    "type": "number",
+                    "label": "Peak Committed Copies",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_copies",
+                    "type": "number",
+                    "label": "Shortfall Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_severity_code",
+                    "type": "short_text",
+                    "label": "Conflict Severity Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Conflicts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:conflicts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Conflicts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:conflicts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Conflicts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:conflicts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-395-art-fair-application-booth-portfolio-app",
+            "name": "Art Fair Application & Booth Portfolio",
+            "description": "Track application windows, curated jury image-set requirements, immutable decisions, and overlapping exhibition holds across organisers — checking artwork commitments before confirming a second show.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-395-art-fair-application-booth-portfolio-forms",
+            "name": "Art Fair Application & Booth Portfolio Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Art Fair Application & Booth Portfolio's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-395-art-fair-application-booth-portfolio-app",
+                "linkedSoftnAppId": "@packApp:fl-395-art-fair-application-booth-portfolio-app"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "fairs",
+                    "displayName": "Fairs",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "artworks",
+                    "displayName": "Artworks",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "portfolio-versions",
+                    "displayName": "Portfolio Versions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "submissions",
+                    "displayName": "Submissions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "decisions",
+                    "displayName": "Decisions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "artwork-holds",
+                    "displayName": "Artwork Holds",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "conflicts",
+                    "displayName": "Conflicts",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_fairs",
+                    "kind": "chart",
+                    "name": "Total Fairs",
+                    "spec": {
+                        "formId": "@pack:fairs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_artworks",
+                    "kind": "chart",
+                    "name": "Total Artworks",
+                    "spec": {
+                        "formId": "@pack:artworks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_artworks",
+                    "kind": "chart",
+                    "name": "Artworks by Status",
+                    "spec": {
+                        "formId": "@pack:artworks",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_portfolio_versions",
+                    "kind": "chart",
+                    "name": "Total Portfolio Versions",
+                    "spec": {
+                        "formId": "@pack:portfolio-versions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_submissions",
+                    "kind": "chart",
+                    "name": "Total Submissions",
+                    "spec": {
+                        "formId": "@pack:submissions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Fairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Artworks",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:artworks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Artworks by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:artworks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Portfolio Versions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:portfolio-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Submissions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:submissions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "fairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fairs",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "fairs",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "artworks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "artworks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "portfolio-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "portfolio-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "submissions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "submissions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "artwork-holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "artwork-holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "conflicts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "conflicts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "fairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "artworks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "artworks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "portfolio-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "portfolio-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "submissions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "submissions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "artwork-holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "artwork-holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "conflicts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "conflicts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,2171 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-129-habitat-restoration-monitoring",
+        "name": "FL-129 · Habitat Restoration Project Monitoring (SoftN + Reports)",
+        "description": "Restoration crews map planting plots, record species and counts, and schedule repeat photo visits from the same marked points. Coordinators compare observed survival with original plantings and separate replacements from the initial cohort in partner reports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-129",
+            "FL-129",
+            "revegetation",
+            "landcare",
+            "bushcare",
+            "habitat restoration",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "plots",
+            "title": "Plots",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"plots\" in FL-129 · Habitat Restoration Project Monitoring.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-129-habitat-restoration-monitoring-app",
+                    "table": "plots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plot_code": "plot_code",
+                        "name": "name",
+                        "catchment_zone": "catchment_zone",
+                        "area_sqm": "area_sqm",
+                        "established_date": "established_date",
+                        "photo_point_code": "photo_point_code",
+                        "photo_bearing_deg": "photo_bearing_deg",
+                        "gps_ref": "gps_ref",
+                        "partner_org": "partner_org",
+                        "grant_ref": "grant_ref",
+                        "map_url": "map_url",
+                        "owner_user_id": "owner_user_id",
+                        "partner_note": "partner_note",
+                        "partner_note_at": "partner_note_at",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "grant_budget_cents": "grant_budget_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-129 · Habitat Restoration Project Monitoring application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plots",
+                    "description": "Read-only reporting view bound to SQLite table \"plots\" in FL-129 · Habitat Restoration Project Monitoring. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_code",
+                    "type": "short_text",
+                    "label": "Plot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "catchment_zone",
+                    "type": "short_text",
+                    "label": "Catchment Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_sqm",
+                    "type": "number",
+                    "label": "Area Sqm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "established_date",
+                    "type": "date",
+                    "label": "Established Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_point_code",
+                    "type": "short_text",
+                    "label": "Photo Point Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_bearing_deg",
+                    "type": "number",
+                    "label": "Photo Bearing Deg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gps_ref",
+                    "type": "short_text",
+                    "label": "Gps Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "partner_org",
+                    "type": "short_text",
+                    "label": "Partner Org",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grant_ref",
+                    "type": "short_text",
+                    "label": "Grant Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "map_url",
+                    "type": "url",
+                    "label": "Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "partner_note",
+                    "type": "short_text",
+                    "label": "Partner Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "partner_note_at",
+                    "type": "short_text",
+                    "label": "Partner Note At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grant_budget_cents",
+                    "type": "number",
+                    "label": "Grant Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Plots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plots",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "species",
+            "title": "Species",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"species\" in FL-129 · Habitat Restoration Project Monitoring.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Species",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-129-habitat-restoration-monitoring-app",
+                    "table": "species",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "species_code": "species_code",
+                        "common_name": "common_name",
+                        "botanical_name": "botanical_name",
+                        "growth_form": "growth_form",
+                        "provenance": "provenance",
+                        "reference_url": "reference_url",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "unit_seedling_cost_cents": "unit_seedling_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-129 · Habitat Restoration Project Monitoring application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Species",
+                    "description": "Read-only reporting view bound to SQLite table \"species\" in FL-129 · Habitat Restoration Project Monitoring. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "species_code",
+                    "type": "short_text",
+                    "label": "Species Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "common_name",
+                    "type": "short_text",
+                    "label": "Common Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "botanical_name",
+                    "type": "short_text",
+                    "label": "Botanical Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "growth_form",
+                    "type": "short_text",
+                    "label": "Growth Form",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "provenance",
+                    "type": "short_text",
+                    "label": "Provenance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_seedling_cost_cents",
+                    "type": "number",
+                    "label": "Unit Seedling Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Species",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:species",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Species by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:species",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Species",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:species",
+                                "titleField": "species_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cohorts",
+            "title": "Cohorts",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cohorts\" in FL-129 · Habitat Restoration Project Monitoring.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cohorts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-129-habitat-restoration-monitoring-app",
+                    "table": "cohorts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "cohort_code": "cohort_code",
+                        "plot_id": "plot_id",
+                        "species_id": "species_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "planted_date": "planted_date",
+                        "original_planted_count": "original_planted_count",
+                        "target_survival_pct": "target_survival_pct",
+                        "planting_method": "planting_method",
+                        "guard_type": "guard_type",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-129 · Habitat Restoration Project Monitoring application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cohorts",
+                    "description": "Read-only reporting view bound to SQLite table \"cohorts\" in FL-129 · Habitat Restoration Project Monitoring. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cohort_code",
+                    "type": "short_text",
+                    "label": "Cohort Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "species_id",
+                    "type": "linked_record",
+                    "label": "Species",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:species",
+                        "displayFieldIds": [
+                            "species_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planted_date",
+                    "type": "date",
+                    "label": "Planted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_planted_count",
+                    "type": "number",
+                    "label": "Original Planted Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_survival_pct",
+                    "type": "number",
+                    "label": "Target Survival Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planting_method",
+                    "type": "short_text",
+                    "label": "Planting Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guard_type",
+                    "type": "short_text",
+                    "label": "Guard Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cohorts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cohorts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cohorts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cohorts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cohorts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cohorts",
+                                "titleField": "cohort_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "plantings",
+            "title": "Plantings",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"plantings\" in FL-129 · Habitat Restoration Project Monitoring.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plantings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-129-habitat-restoration-monitoring-app",
+                    "table": "plantings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "planting_code": "planting_code",
+                        "cohort_id": "cohort_id",
+                        "plot_id": "plot_id",
+                        "species_id": "species_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "planting_type": "planting_type",
+                        "planting_date": "planting_date",
+                        "stem_count": "stem_count",
+                        "planting_method": "planting_method",
+                        "guard_type": "guard_type",
+                        "planting_cost_cents": "planting_cost_cents",
+                        "contractor_name": "contractor_name",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-129 · Habitat Restoration Project Monitoring application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plantings",
+                    "description": "Read-only reporting view bound to SQLite table \"plantings\" in FL-129 · Habitat Restoration Project Monitoring. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planting_code",
+                    "type": "short_text",
+                    "label": "Planting Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cohort_id",
+                    "type": "linked_record",
+                    "label": "Cohort",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cohorts",
+                        "displayFieldIds": [
+                            "cohort_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "species_id",
+                    "type": "linked_record",
+                    "label": "Species",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:species",
+                        "displayFieldIds": [
+                            "species_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planting_type",
+                    "type": "short_text",
+                    "label": "Planting Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planting_date",
+                    "type": "date",
+                    "label": "Planting Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stem_count",
+                    "type": "number",
+                    "label": "Stem Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planting_method",
+                    "type": "short_text",
+                    "label": "Planting Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guard_type",
+                    "type": "short_text",
+                    "label": "Guard Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planting_cost_cents",
+                    "type": "number",
+                    "label": "Planting Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_name",
+                    "type": "short_text",
+                    "label": "Contractor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plantings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plantings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Plantings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plantings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plantings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plantings",
+                                "titleField": "planting_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-129 · Habitat Restoration Project Monitoring.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-129-habitat-restoration-monitoring-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "visit_code": "visit_code",
+                        "plot_id": "plot_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "visit_date": "visit_date",
+                        "photo_point_code": "photo_point_code",
+                        "photo_bearing_deg": "photo_bearing_deg",
+                        "season_label": "season_label",
+                        "photo_stage": "photo_stage",
+                        "canopy_cover_pct": "canopy_cover_pct",
+                        "weed_cover_pct": "weed_cover_pct",
+                        "avg_height_cm": "avg_height_cm",
+                        "weather_notes": "weather_notes",
+                        "photo_caption": "photo_caption",
+                        "photo_url": "photo_url",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-129 · Habitat Restoration Project Monitoring application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-129 · Habitat Restoration Project Monitoring. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_code",
+                    "type": "short_text",
+                    "label": "Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_point_code",
+                    "type": "short_text",
+                    "label": "Photo Point Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_bearing_deg",
+                    "type": "number",
+                    "label": "Photo Bearing Deg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "season_label",
+                    "type": "short_text",
+                    "label": "Season Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_stage",
+                    "type": "short_text",
+                    "label": "Photo Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "canopy_cover_pct",
+                    "type": "number",
+                    "label": "Canopy Cover Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weed_cover_pct",
+                    "type": "number",
+                    "label": "Weed Cover Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "avg_height_cm",
+                    "type": "number",
+                    "label": "Avg Height Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_notes",
+                    "type": "long_text",
+                    "label": "Weather Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_caption",
+                    "type": "short_text",
+                    "label": "Photo Caption",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "visit_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "observations",
+            "title": "Observations",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"observations\" in FL-129 · Habitat Restoration Project Monitoring.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Observations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-129-habitat-restoration-monitoring-app",
+                    "table": "observations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "visit_id": "visit_id",
+                        "cohort_id": "cohort_id",
+                        "plot_id": "plot_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "original_planted_snapshot": "original_planted_snapshot",
+                        "original_surviving_count": "original_surviving_count",
+                        "original_survival_bps": "original_survival_bps",
+                        "replacement_planted_snapshot": "replacement_planted_snapshot",
+                        "replacement_surviving_count": "replacement_surviving_count",
+                        "vigour_rating": "vigour_rating",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-129 · Habitat Restoration Project Monitoring application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Observations",
+                    "description": "Read-only reporting view bound to SQLite table \"observations\" in FL-129 · Habitat Restoration Project Monitoring. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "visit_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cohort_id",
+                    "type": "linked_record",
+                    "label": "Cohort",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cohorts",
+                        "displayFieldIds": [
+                            "cohort_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_planted_snapshot",
+                    "type": "number",
+                    "label": "Original Planted Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_surviving_count",
+                    "type": "number",
+                    "label": "Original Surviving Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_survival_bps",
+                    "type": "number",
+                    "label": "Original Survival Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_planted_snapshot",
+                    "type": "number",
+                    "label": "Replacement Planted Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_surviving_count",
+                    "type": "number",
+                    "label": "Replacement Surviving Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vigour_rating",
+                    "type": "short_text",
+                    "label": "Vigour Rating",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Observations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:observations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Observations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:observations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Observations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:observations",
+                                "titleField": "visit_id",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "milestones",
+            "title": "Milestones",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"milestones\" in FL-129 · Habitat Restoration Project Monitoring.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Milestones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-129-habitat-restoration-monitoring-app",
+                    "table": "milestones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "milestone_code": "milestone_code",
+                        "plot_id": "plot_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "title": "title",
+                        "milestone_type": "milestone_type",
+                        "due_date": "due_date",
+                        "completed_date": "completed_date",
+                        "target_survival_pct": "target_survival_pct",
+                        "cost_cents": "cost_cents",
+                        "invoice_ref": "invoice_ref",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-129 · Habitat Restoration Project Monitoring application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Milestones",
+                    "description": "Read-only reporting view bound to SQLite table \"milestones\" in FL-129 · Habitat Restoration Project Monitoring. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "milestone_code",
+                    "type": "short_text",
+                    "label": "Milestone Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "milestone_type",
+                    "type": "short_text",
+                    "label": "Milestone Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_survival_pct",
+                    "type": "number",
+                    "label": "Target Survival Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_cents",
+                    "type": "number",
+                    "label": "Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Milestones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Milestones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Milestones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:milestones",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-129-habitat-restoration-monitoring-app",
+            "name": "FL-129 · Habitat Restoration Project Monitoring",
+            "description": "Restoration crews map planting plots, record species and counts, and schedule repeat photo visits from the same marked points. Coordinators compare observed survival with original plantings and separate replacements from the initial cohort in partner reports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-129-habitat-restoration-monitoring-forms",
+            "name": "FL-129 · Habitat Restoration Project Monitoring Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-129 · Habitat Restoration Project Monitoring's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-129-habitat-restoration-monitoring-app",
+                "linkedSoftnAppId": "@packApp:fl-129-habitat-restoration-monitoring-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "plots",
+                    "displayName": "Plots",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "species",
+                    "displayName": "Species",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cohorts",
+                    "displayName": "Cohorts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "plantings",
+                    "displayName": "Plantings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "observations",
+                    "displayName": "Observations",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "milestones",
+                    "displayName": "Milestones",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_plots",
+                    "kind": "chart",
+                    "name": "Total Plots",
+                    "spec": {
+                        "formId": "@pack:plots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_plots",
+                    "kind": "chart",
+                    "name": "Plots by Status",
+                    "spec": {
+                        "formId": "@pack:plots",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_species",
+                    "kind": "chart",
+                    "name": "Total Species",
+                    "spec": {
+                        "formId": "@pack:species",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_species",
+                    "kind": "chart",
+                    "name": "Species by Status",
+                    "spec": {
+                        "formId": "@pack:species",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_cohorts",
+                    "kind": "chart",
+                    "name": "Total Cohorts",
+                    "spec": {
+                        "formId": "@pack:cohorts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_plantings",
+                    "kind": "chart",
+                    "name": "Total Plantings",
+                    "spec": {
+                        "formId": "@pack:plantings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Plots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:plots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Plots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:plots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Species",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:species",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Species by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:species",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Cohorts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:cohorts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Plantings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:plantings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "species",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "species",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cohorts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cohorts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plantings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plantings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "observations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "observations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "species",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "species",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cohorts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cohorts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plantings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plantings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "observations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "observations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

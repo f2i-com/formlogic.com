@@ -1,0 +1,68 @@
+{
+    "id": "fl-350-rail-consist-wagon-load-reconciliation",
+    "slug": "fl-350-rail-consist-wagon-load-reconciliation",
+    "catalogueId": "FL-350",
+    "name": "Rail Consist & Wagon Load Reconciliation",
+    "shortName": "Rail Consist & Wagon Load Reconciliation",
+    "description": "Reconcile bulk mine rail consists as ordered groups of individual wagons across origin weighbridge departure weights and destination terminal receipts. Retain every consist revision, separate missing wagons, added wagons, matched shortfalls/overages, and overload exceptions, and freeze immutable release sign-off snapshots.",
+    "icon": "Truck",
+    "category": "Mine and quarry operations",
+    "tags": [
+        "fl-350",
+        "rail-consist",
+        "wagon-reconciliation",
+        "mine-dispatch",
+        "bulk-terminal",
+        "weighbridge",
+        "freight-reconciliation"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-350-rail-consist-wagon-load-reconciliation.softn",
+    "softnArchiveSha256": "bd28757b3ef55d8f05353b7fb1f51987c0950c45cf1830a4f5a93eb2c2e85ca2",
+    "softnPackAppId": "fl-350-rail-consist-wagon-load-reconciliation-app",
+    "formsPackAppId": "fl-350-rail-consist-wagon-load-reconciliation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Perth",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "loadEndpoint": "/api/sample/load",
+        "resetEndpoint": "/api/sample/reset",
+        "expectedRows": {
+            "wagons": 5,
+            "consists": 2,
+            "positions": 7,
+            "dispatch_weights": 4,
+            "arrival_weights": 4,
+            "exceptions": 3
+        }
+    },
+    "tables": [
+        "wagons",
+        "consists",
+        "positions",
+        "dispatch_weights",
+        "arrival_weights",
+        "exceptions"
+    ],
+    "writableTables": [
+        "wagons"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,2234 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-458-franchise-sales-royalty-statements",
+        "name": "Franchise Royalties (SoftN + Forms)",
+        "description": "Import branch period sales files, reconcile refunds and agreed exclusions, apply dated staff-entered royalty and marketing fund rates, record traceable adjustments, and issue sealed B2B statements while keeping each operator's sales strictly private.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-458",
+            "franchise",
+            "royalty",
+            "marketing-fund",
+            "statements",
+            "branch-sales",
+            "reconciliation"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "branches",
+            "title": "Branches",
+            "icon": "Receipt",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"branches\" in Franchise Royalties.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Branches",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-458-franchise-sales-royalty-statements-app",
+                    "table": "branches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "branch_code": "branch_code",
+                        "branch_name": "branch_name",
+                        "operator_entity": "operator_entity",
+                        "region": "region",
+                        "contact_email": "contact_email",
+                        "portal_url": "portal_url",
+                        "public_notes": "public_notes",
+                        "territory_group_note": "territory_group_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Branches",
+                    "description": "Synced live to SQLite table \"branches\" in Franchise Royalties. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_name",
+                    "type": "short_text",
+                    "label": "Branch Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_entity",
+                    "type": "short_text",
+                    "label": "Operator Entity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region",
+                    "type": "short_text",
+                    "label": "Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "territory_group_note",
+                    "type": "short_text",
+                    "label": "Territory Group Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:branches",
+                                "titleField": "branch_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reporting-periods",
+            "title": "Reporting Periods",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reporting_periods\" in Franchise Royalties.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reporting Periods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-458-franchise-sales-royalty-statements-app",
+                    "table": "reporting_periods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "period_code": "period_code",
+                        "period_name": "period_name",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "statement_due_date": "statement_due_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "period_close_note": "period_close_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Royalties application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reporting Periods",
+                    "description": "Read-only reporting view bound to SQLite table \"reporting_periods\" in Franchise Royalties. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_name",
+                    "type": "short_text",
+                    "label": "Period Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_due_date",
+                    "type": "date",
+                    "label": "Statement Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_close_note",
+                    "type": "short_text",
+                    "label": "Period Close Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reporting Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reporting-periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reporting Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reporting-periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reporting Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reporting-periods",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rate-versions",
+            "title": "Rate Versions",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rate_versions\" in Franchise Royalties.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rate Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-458-franchise-sales-royalty-statements-app",
+                    "table": "rate_versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rate_code": "rate_code",
+                        "rate_name": "rate_name",
+                        "branch_id": "branch_id",
+                        "royalty_bps": "royalty_bps",
+                        "marketing_fund_bps": "marketing_fund_bps",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "agreement_summary": "agreement_summary",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "agreement_clause_ref": "agreement_clause_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Royalties application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rate Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"rate_versions\" in Franchise Royalties. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_code",
+                    "type": "short_text",
+                    "label": "Rate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_name",
+                    "type": "short_text",
+                    "label": "Rate Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "royalty_bps",
+                    "type": "number",
+                    "label": "Royalty Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "marketing_fund_bps",
+                    "type": "number",
+                    "label": "Marketing Fund Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_summary",
+                    "type": "long_text",
+                    "label": "Agreement Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_clause_ref",
+                    "type": "short_text",
+                    "label": "Agreement Clause Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rate Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rate-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rate Versions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rate-versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rate Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rate-versions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sales-files",
+            "title": "Sales Files",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sales_files\" in Franchise Royalties.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sales Files",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-458-franchise-sales-royalty-statements-app",
+                    "table": "sales_files",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "file_code": "file_code",
+                        "branch_id": "branch_id",
+                        "period_id": "period_id",
+                        "source_filename": "source_filename",
+                        "import_date": "import_date",
+                        "gross_sales_cents": "gross_sales_cents",
+                        "refunds_cents": "refunds_cents",
+                        "agreed_exclusions_cents": "agreed_exclusions_cents",
+                        "net_sales_cents": "net_sales_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "pos_batch_ref": "pos_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Royalties application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sales Files",
+                    "description": "Read-only reporting view bound to SQLite table \"sales_files\" in Franchise Royalties. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_code",
+                    "type": "short_text",
+                    "label": "File Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reporting-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_filename",
+                    "type": "short_text",
+                    "label": "Source Filename",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_date",
+                    "type": "date",
+                    "label": "Import Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_sales_cents",
+                    "type": "number",
+                    "label": "Gross Sales (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "refunds_cents",
+                    "type": "number",
+                    "label": "Refunds (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_exclusions_cents",
+                    "type": "number",
+                    "label": "Agreed Exclusions (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_sales_cents",
+                    "type": "number",
+                    "label": "Net Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pos_batch_ref",
+                    "type": "short_text",
+                    "label": "Pos Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sales Files",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales-files",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sales Files by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales-files",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sales Files",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sales-files",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "agreed-exclusions",
+            "title": "Agreed Exclusions",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"agreed_exclusions\" in Franchise Royalties.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Agreed Exclusions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-458-franchise-sales-royalty-statements-app",
+                    "table": "agreed_exclusions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "exclusion_code": "exclusion_code",
+                        "branch_id": "branch_id",
+                        "period_id": "period_id",
+                        "sales_file_id": "sales_file_id",
+                        "category": "category",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "evidence_ref": "evidence_ref",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "exclusion_policy_ref": "exclusion_policy_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Royalties application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Agreed Exclusions",
+                    "description": "Read-only reporting view bound to SQLite table \"agreed_exclusions\" in Franchise Royalties. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclusion_code",
+                    "type": "short_text",
+                    "label": "Exclusion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reporting-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sales_file_id",
+                    "type": "linked_record",
+                    "label": "Sales File",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:sales-files",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclusion_policy_ref",
+                    "type": "short_text",
+                    "label": "Exclusion Policy Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Agreed Exclusions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:agreed-exclusions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Agreed Exclusions by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:agreed-exclusions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Agreed Exclusions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:agreed-exclusions",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "statement-adjustments",
+            "title": "Statement Adjustments",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"statement_adjustments\" in Franchise Royalties.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Statement Adjustments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-458-franchise-sales-royalty-statements-app",
+                    "table": "statement_adjustments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "adjustment_code": "adjustment_code",
+                        "branch_id": "branch_id",
+                        "period_id": "period_id",
+                        "adjustment_kind": "adjustment_kind",
+                        "amount_cents": "amount_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "reason_text": "reason_text",
+                        "reference_code": "reference_code",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "adjustment_ticket_ref": "adjustment_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Royalties application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Statement Adjustments",
+                    "description": "Read-only reporting view bound to SQLite table \"statement_adjustments\" in Franchise Royalties. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_code",
+                    "type": "short_text",
+                    "label": "Adjustment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reporting-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "adjustment_kind",
+                    "type": "short_text",
+                    "label": "Adjustment Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_text",
+                    "type": "long_text",
+                    "label": "Reason Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_code",
+                    "type": "short_text",
+                    "label": "Reference Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_ticket_ref",
+                    "type": "short_text",
+                    "label": "Adjustment Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Statement Adjustments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statement-adjustments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Statement Adjustments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statement-adjustments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Statement Adjustments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:statement-adjustments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "royalty-statements",
+            "title": "Royalty Statements",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"royalty_statements\" in Franchise Royalties.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Royalty Statements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-458-franchise-sales-royalty-statements-app",
+                    "table": "royalty_statements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "statement_code": "statement_code",
+                        "branch_id": "branch_id",
+                        "period_id": "period_id",
+                        "rate_version_id": "rate_version_id",
+                        "status": "status",
+                        "was_sealed": "was_sealed",
+                        "currency_snapshot": "currency_snapshot",
+                        "royalty_bps_snapshot": "royalty_bps_snapshot",
+                        "marketing_fund_bps_snapshot": "marketing_fund_bps_snapshot",
+                        "calculated_gross_sales_cents": "calculated_gross_sales_cents",
+                        "calculated_refunds_cents": "calculated_refunds_cents",
+                        "calculated_exclusions_cents": "calculated_exclusions_cents",
+                        "calculated_base_adjustments_cents": "calculated_base_adjustments_cents",
+                        "calculated_base_cents": "calculated_base_cents",
+                        "calculated_royalty_adjustments_cents": "calculated_royalty_adjustments_cents",
+                        "calculated_fund_adjustments_cents": "calculated_fund_adjustments_cents",
+                        "calculated_royalty_cents": "calculated_royalty_cents",
+                        "calculated_fund_cents": "calculated_fund_cents",
+                        "calculated_total_charges_cents": "calculated_total_charges_cents",
+                        "issued_base_cents": "issued_base_cents",
+                        "issued_royalty_cents": "issued_royalty_cents",
+                        "issued_fund_cents": "issued_fund_cents",
+                        "issued_total_charges_cents": "issued_total_charges_cents",
+                        "review_notes": "review_notes",
+                        "submitted_by": "submitted_by",
+                        "submitted_at": "submitted_at",
+                        "issued_date": "issued_date",
+                        "issued_by_actor": "issued_by_actor",
+                        "issued_by_name": "issued_by_name",
+                        "superseded_reason": "superseded_reason",
+                        "superseded_by": "superseded_by",
+                        "superseded_at": "superseded_at",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "seal_sha256": "seal_sha256",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "statement_delivery_note": "statement_delivery_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Franchise Royalties application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Royalty Statements",
+                    "description": "Read-only reporting view bound to SQLite table \"royalty_statements\" in Franchise Royalties. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_code",
+                    "type": "short_text",
+                    "label": "Statement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reporting-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rate_version_id",
+                    "type": "linked_record",
+                    "label": "Rate Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rate-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "royalty_bps_snapshot",
+                    "type": "number",
+                    "label": "Royalty Bps Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "marketing_fund_bps_snapshot",
+                    "type": "number",
+                    "label": "Marketing Fund Bps Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_gross_sales_cents",
+                    "type": "number",
+                    "label": "Calculated Gross Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_refunds_cents",
+                    "type": "number",
+                    "label": "Calculated Refunds (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_exclusions_cents",
+                    "type": "number",
+                    "label": "Calculated Exclusions (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_base_adjustments_cents",
+                    "type": "number",
+                    "label": "Calculated Base Adjustments (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_base_cents",
+                    "type": "number",
+                    "label": "Calculated Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_royalty_adjustments_cents",
+                    "type": "number",
+                    "label": "Calculated Royalty Adjustments (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_fund_adjustments_cents",
+                    "type": "number",
+                    "label": "Calculated Fund Adjustments (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_royalty_cents",
+                    "type": "number",
+                    "label": "Calculated Royalty (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_fund_cents",
+                    "type": "number",
+                    "label": "Calculated Fund (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_total_charges_cents",
+                    "type": "number",
+                    "label": "Calculated Total Charges (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_base_cents",
+                    "type": "number",
+                    "label": "Issued Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_royalty_cents",
+                    "type": "number",
+                    "label": "Issued Royalty (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_fund_cents",
+                    "type": "number",
+                    "label": "Issued Fund (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_total_charges_cents",
+                    "type": "number",
+                    "label": "Issued Total Charges (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_notes",
+                    "type": "long_text",
+                    "label": "Review Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_by",
+                    "type": "short_text",
+                    "label": "Submitted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_at",
+                    "type": "short_text",
+                    "label": "Submitted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_actor",
+                    "type": "short_text",
+                    "label": "Issued By Actor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_name",
+                    "type": "short_text",
+                    "label": "Issued By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_reason",
+                    "type": "long_text",
+                    "label": "Superseded Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by",
+                    "type": "short_text",
+                    "label": "Superseded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_at",
+                    "type": "short_text",
+                    "label": "Superseded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_sha256",
+                    "type": "short_text",
+                    "label": "Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_delivery_note",
+                    "type": "short_text",
+                    "label": "Statement Delivery Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Royalty Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:royalty-statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Royalty Statements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:royalty-statements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Royalty Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:royalty-statements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-458-franchise-sales-royalty-statements-app",
+            "name": "Franchise Royalties",
+            "description": "Import branch period sales files, reconcile refunds and agreed exclusions, apply dated staff-entered royalty and marketing fund rates, record traceable adjustments, and issue sealed B2B statements while keeping each operator's sales strictly private.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-458-franchise-sales-royalty-statements-forms",
+            "name": "Franchise Royalties Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Franchise Royalties's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-458-franchise-sales-royalty-statements-app",
+                "linkedSoftnAppId": "@packApp:fl-458-franchise-sales-royalty-statements-app"
+            },
+            "theme": {
+                "primaryColor": "#0f5132",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "branches",
+                    "displayName": "Branches",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reporting-periods",
+                    "displayName": "Reporting Periods",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rate-versions",
+                    "displayName": "Rate Versions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sales-files",
+                    "displayName": "Sales Files",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "agreed-exclusions",
+                    "displayName": "Agreed Exclusions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "statement-adjustments",
+                    "displayName": "Statement Adjustments",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "royalty-statements",
+                    "displayName": "Royalty Statements",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_branches",
+                    "kind": "chart",
+                    "name": "Total Branches",
+                    "spec": {
+                        "formId": "@pack:branches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_reporting_periods",
+                    "kind": "chart",
+                    "name": "Total Reporting Periods",
+                    "spec": {
+                        "formId": "@pack:reporting-periods",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_reporting_periods",
+                    "kind": "chart",
+                    "name": "Reporting Periods by Status",
+                    "spec": {
+                        "formId": "@pack:reporting-periods",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rate_versions",
+                    "kind": "chart",
+                    "name": "Total Rate Versions",
+                    "spec": {
+                        "formId": "@pack:rate-versions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_sales_files",
+                    "kind": "chart",
+                    "name": "Total Sales Files",
+                    "spec": {
+                        "formId": "@pack:sales-files",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Reporting Periods",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:reporting-periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Reporting Periods by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:reporting-periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Rate Versions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rate-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Sales Files",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sales-files",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "reporting-periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reporting-periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rate-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rate-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales-files",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales-files",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "agreed-exclusions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "agreed-exclusions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statement-adjustments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statement-adjustments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "royalty-statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "royalty-statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reporting-periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reporting-periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rate-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rate-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales-files",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales-files",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "agreed-exclusions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "agreed-exclusions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statement-adjustments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statement-adjustments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "royalty-statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "royalty-statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

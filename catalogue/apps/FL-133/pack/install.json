@@ -1,0 +1,1809 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-133-horse-riding-lessons",
+        "name": "FL-133 · Horse Riding School Lesson Allocation (SoftN + Reports)",
+        "description": "Riding school rider-to-horse matching, arena lesson diary, horse workload caps, and printable stable sheet where an unavailable horse is excluded from every simultaneous lesson. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-133",
+            "FL-133",
+            "equestrian lessons",
+            "riding instructor",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "riders",
+            "title": "Riders",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"riders\" in FL-133 · Horse Riding School Lesson Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Riders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-133-horse-riding-lessons-app",
+                    "table": "riders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rider_code": "rider_code",
+                        "full_name": "full_name",
+                        "skill_group": "skill_group",
+                        "weight_kg": "weight_kg",
+                        "owner_user_id": "owner_user_id",
+                        "emergency_note": "emergency_note",
+                        "rider_portal_note": "rider_portal_note",
+                        "rider_portal_note_by": "rider_portal_note_by",
+                        "internal_notes": "internal_notes",
+                        "lesson_credit_cents": "lesson_credit_cents",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-133 · Horse Riding School Lesson Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Riders",
+                    "description": "Read-only reporting view bound to SQLite table \"riders\" in FL-133 · Horse Riding School Lesson Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rider_code",
+                    "type": "short_text",
+                    "label": "Rider Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "skill_group",
+                    "type": "short_text",
+                    "label": "Skill Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_kg",
+                    "type": "number",
+                    "label": "Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "emergency_note",
+                    "type": "short_text",
+                    "label": "Emergency Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rider_portal_note",
+                    "type": "short_text",
+                    "label": "Rider Portal Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rider_portal_note_by",
+                    "type": "short_text",
+                    "label": "Rider Portal Note By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lesson_credit_cents",
+                    "type": "number",
+                    "label": "Lesson Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Riders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:riders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Riders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:riders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Riders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:riders",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "horses",
+            "title": "Horses",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"horses\" in FL-133 · Horse Riding School Lesson Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Horses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-133-horse-riding-lessons-app",
+                    "table": "horses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "horse_code": "horse_code",
+                        "name": "name",
+                        "breed": "breed",
+                        "height_hands_tenths": "height_hands_tenths",
+                        "max_rider_weight_kg": "max_rider_weight_kg",
+                        "max_daily_sessions": "max_daily_sessions",
+                        "tack_saddle": "tack_saddle",
+                        "tack_bridle": "tack_bridle",
+                        "tack_notes": "tack_notes",
+                        "vet_record_url": "vet_record_url",
+                        "availability_status": "availability_status",
+                        "unavailable_reason": "unavailable_reason",
+                        "daily_upkeep_cents": "daily_upkeep_cents",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "required_rest_min": "required_rest_min"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-133 · Horse Riding School Lesson Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Horses",
+                    "description": "Read-only reporting view bound to SQLite table \"horses\" in FL-133 · Horse Riding School Lesson Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "horse_code",
+                    "type": "short_text",
+                    "label": "Horse Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "breed",
+                    "type": "short_text",
+                    "label": "Breed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_hands_tenths",
+                    "type": "number",
+                    "label": "Height Hands Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_rider_weight_kg",
+                    "type": "number",
+                    "label": "Max Rider Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_daily_sessions",
+                    "type": "number",
+                    "label": "Max Daily Sessions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tack_saddle",
+                    "type": "short_text",
+                    "label": "Tack Saddle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tack_bridle",
+                    "type": "short_text",
+                    "label": "Tack Bridle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tack_notes",
+                    "type": "long_text",
+                    "label": "Tack Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vet_record_url",
+                    "type": "url",
+                    "label": "Vet Record URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "availability_status",
+                    "type": "short_text",
+                    "label": "Availability Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unavailable_reason",
+                    "type": "long_text",
+                    "label": "Unavailable Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_upkeep_cents",
+                    "type": "number",
+                    "label": "Daily Upkeep (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_rest_min",
+                    "type": "number",
+                    "label": "Required Rest Min",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Horses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:horses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Horses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:horses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Horses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:horses",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "matches",
+            "title": "Matches",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"matches\" in FL-133 · Horse Riding School Lesson Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Matches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-133-horse-riding-lessons-app",
+                    "table": "matches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rider_id": "rider_id",
+                        "horse_id": "horse_id",
+                        "owner_user_id": "owner_user_id",
+                        "approved_by": "approved_by",
+                        "approved_date": "approved_date",
+                        "max_level": "max_level",
+                        "tack_adjustment": "tack_adjustment",
+                        "notes": "notes",
+                        "status": "status",
+                        "revoked_at": "revoked_at",
+                        "revoke_reason": "revoke_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-133 · Horse Riding School Lesson Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Matches",
+                    "description": "Read-only reporting view bound to SQLite table \"matches\" in FL-133 · Horse Riding School Lesson Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rider_id",
+                    "type": "linked_record",
+                    "label": "Rider",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:riders",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_id",
+                    "type": "linked_record",
+                    "label": "Horse",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:horses",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_level",
+                    "type": "short_text",
+                    "label": "Max Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tack_adjustment",
+                    "type": "short_text",
+                    "label": "Tack Adjustment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoked_at",
+                    "type": "short_text",
+                    "label": "Revoked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoke_reason",
+                    "type": "long_text",
+                    "label": "Revoke Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Matches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:matches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Matches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:matches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Matches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:matches",
+                                "titleField": "approved_date",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "arenas",
+            "title": "Arenas",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"arenas\" in FL-133 · Horse Riding School Lesson Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Arenas",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-133-horse-riding-lessons-app",
+                    "table": "arenas",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "arena_code": "arena_code",
+                        "name": "name",
+                        "surface_type": "surface_type",
+                        "max_riders": "max_riders",
+                        "lighting": "lighting",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-133 · Horse Riding School Lesson Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Arenas",
+                    "description": "Read-only reporting view bound to SQLite table \"arenas\" in FL-133 · Horse Riding School Lesson Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arena_code",
+                    "type": "short_text",
+                    "label": "Arena Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "surface_type",
+                    "type": "short_text",
+                    "label": "Surface Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_riders",
+                    "type": "number",
+                    "label": "Max Riders",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lighting",
+                    "type": "number",
+                    "label": "Lighting",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Arenas",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:arenas",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Arenas by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:arenas",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Arenas",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:arenas",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lessons",
+            "title": "Lessons",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lessons\" in FL-133 · Horse Riding School Lesson Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lessons",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-133-horse-riding-lessons-app",
+                    "table": "lessons",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lesson_code": "lesson_code",
+                        "lesson_date": "lesson_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "arena_id": "arena_id",
+                        "lesson_group": "lesson_group",
+                        "instructor_name": "instructor_name",
+                        "max_riders": "max_riders",
+                        "fee_cents": "fee_cents",
+                        "notes": "notes",
+                        "status": "status",
+                        "completed_date": "completed_date",
+                        "cancelled_at": "cancelled_at",
+                        "cancel_reason": "cancel_reason",
+                        "weather_plan": "weather_plan"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-133 · Horse Riding School Lesson Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lessons",
+                    "description": "Read-only reporting view bound to SQLite table \"lessons\" in FL-133 · Horse Riding School Lesson Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lesson_code",
+                    "type": "short_text",
+                    "label": "Lesson Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lesson_date",
+                    "type": "date",
+                    "label": "Lesson Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arena_id",
+                    "type": "linked_record",
+                    "label": "Arena",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:arenas",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lesson_group",
+                    "type": "short_text",
+                    "label": "Lesson Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "instructor_name",
+                    "type": "short_text",
+                    "label": "Instructor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_riders",
+                    "type": "number",
+                    "label": "Max Riders",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_cents",
+                    "type": "number",
+                    "label": "Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_plan",
+                    "type": "short_text",
+                    "label": "Weather Plan",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lessons",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lessons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lessons by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lessons",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lessons",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lessons",
+                                "titleField": "lesson_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-133 · Horse Riding School Lesson Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-133-horse-riding-lessons-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "allocation_number": "allocation_number",
+                        "lesson_id": "lesson_id",
+                        "rider_id": "rider_id",
+                        "horse_id": "horse_id",
+                        "owner_user_id": "owner_user_id",
+                        "tack_summary": "tack_summary",
+                        "change_note": "change_note",
+                        "reallocation_required": "reallocation_required",
+                        "fee_cents": "fee_cents",
+                        "internal_cost_cents": "internal_cost_cents",
+                        "margin_cents": "margin_cents",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "completed_date": "completed_date",
+                        "cancelled_at": "cancelled_at",
+                        "cancel_reason": "cancel_reason",
+                        "tack_checked": "tack_checked"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-133 · Horse Riding School Lesson Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-133 · Horse Riding School Lesson Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_number",
+                    "type": "short_text",
+                    "label": "Allocation Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lesson_id",
+                    "type": "linked_record",
+                    "label": "Lesson",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lessons",
+                        "displayFieldIds": [
+                            "lesson_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rider_id",
+                    "type": "linked_record",
+                    "label": "Rider",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:riders",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_id",
+                    "type": "linked_record",
+                    "label": "Horse",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:horses",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tack_summary",
+                    "type": "long_text",
+                    "label": "Tack Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_note",
+                    "type": "short_text",
+                    "label": "Change Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reallocation_required",
+                    "type": "number",
+                    "label": "Reallocation Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_cents",
+                    "type": "number",
+                    "label": "Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_cost_cents",
+                    "type": "number",
+                    "label": "Internal Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_cents",
+                    "type": "number",
+                    "label": "Margin (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tack_checked",
+                    "type": "number",
+                    "label": "Tack Checked",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "allocation_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-133-horse-riding-lessons-app",
+            "name": "FL-133 · Horse Riding School Lesson Allocation",
+            "description": "Riding school rider-to-horse matching, arena lesson diary, horse workload caps, and printable stable sheet where an unavailable horse is excluded from every simultaneous lesson.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-133-horse-riding-lessons-forms",
+            "name": "FL-133 · Horse Riding School Lesson Allocation Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-133 · Horse Riding School Lesson Allocation's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-133-horse-riding-lessons-app",
+                "linkedSoftnAppId": "@packApp:fl-133-horse-riding-lessons-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "riders",
+                    "displayName": "Riders",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "horses",
+                    "displayName": "Horses",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "matches",
+                    "displayName": "Matches",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "arenas",
+                    "displayName": "Arenas",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lessons",
+                    "displayName": "Lessons",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_riders",
+                    "kind": "chart",
+                    "name": "Total Riders",
+                    "spec": {
+                        "formId": "@pack:riders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_riders",
+                    "kind": "chart",
+                    "name": "Riders by Status",
+                    "spec": {
+                        "formId": "@pack:riders",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_horses",
+                    "kind": "chart",
+                    "name": "Total Horses",
+                    "spec": {
+                        "formId": "@pack:horses",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_horses",
+                    "kind": "chart",
+                    "name": "Horses by Status",
+                    "spec": {
+                        "formId": "@pack:horses",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_matches",
+                    "kind": "chart",
+                    "name": "Total Matches",
+                    "spec": {
+                        "formId": "@pack:matches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_arenas",
+                    "kind": "chart",
+                    "name": "Total Arenas",
+                    "spec": {
+                        "formId": "@pack:arenas",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Riders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:riders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Riders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:riders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Horses",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:horses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Horses by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:horses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Matches",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:matches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Arenas",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:arenas",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "riders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "riders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "horses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "horses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "matches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "matches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "arenas",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "arenas",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lessons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lessons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "riders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "riders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "horses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "horses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "matches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "matches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "arenas",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "arenas",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lessons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lessons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

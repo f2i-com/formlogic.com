@@ -1,0 +1,2295 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-020-fence-installation-quotes",
+        "name": "FL-020 · Fence Installation Quotes & Materials (SoftN + Reports)",
+        "description": "Fence contractor segment sketching, shared corner post deduplication, gate openings, separated demolition and optional finishes estimates, yard pick lists, and per-run crew install sheets. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-020",
+            "FL-020",
+            "fencing contractor",
+            "gate estimator",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "components",
+            "title": "Components",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"components\" in FL-020 · Fence Installation Quotes & Materials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Components",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-020-fence-installation-quotes-app",
+                    "table": "components",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sku": "sku",
+                        "category": "category",
+                        "name": "name",
+                        "unit": "unit",
+                        "panel_width_mm": "panel_width_mm",
+                        "height_mm": "height_mm",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "unit_price_cents": "unit_price_cents",
+                        "default_colour": "default_colour",
+                        "notes": "notes",
+                        "active": "active"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-020 · Fence Installation Quotes & Materials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Components",
+                    "description": "Read-only reporting view bound to SQLite table \"components\" in FL-020 · Fence Installation Quotes & Materials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_width_mm",
+                    "type": "number",
+                    "label": "Panel Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_colour",
+                    "type": "short_text",
+                    "label": "Default Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active",
+                    "type": "number",
+                    "label": "Active",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Components by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:components",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "sku"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "jobs",
+            "title": "Jobs",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"jobs\" in FL-020 · Fence Installation Quotes & Materials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Jobs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-020-fence-installation-quotes-app",
+                    "table": "jobs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_code": "job_code",
+                        "external_ref_id": "external_ref_id",
+                        "customer_name": "customer_name",
+                        "site_address": "site_address",
+                        "suburb": "suburb",
+                        "state": "state",
+                        "contact_phone": "contact_phone",
+                        "owner_user_id": "owner_user_id",
+                        "soil_type": "soil_type",
+                        "deposit_pct": "deposit_pct",
+                        "site_photo_url": "site_photo_url",
+                        "status": "status",
+                        "accepted_estimate_id": "accepted_estimate_id",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "scheduled_date": "scheduled_date",
+                        "crew_lead": "crew_lead",
+                        "site_access_notes": "site_access_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "state"
+                },
+                "closedMessage": "Managed via the FL-020 · Fence Installation Quotes & Materials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Jobs",
+                    "description": "Read-only reporting view bound to SQLite table \"jobs\" in FL-020 · Fence Installation Quotes & Materials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_code",
+                    "type": "short_text",
+                    "label": "Job Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "state",
+                    "type": "short_text",
+                    "label": "State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "soil_type",
+                    "type": "short_text",
+                    "label": "Soil Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_pct",
+                    "type": "number",
+                    "label": "Deposit Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_photo_url",
+                    "type": "url",
+                    "label": "Site Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_estimate_id",
+                    "type": "number",
+                    "label": "Accepted Estimate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_lead",
+                    "type": "short_text",
+                    "label": "Crew Lead",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_access_notes",
+                    "type": "long_text",
+                    "label": "Site Access Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Jobs by State",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "state",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:jobs",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "runs",
+            "title": "Runs",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"runs\" in FL-020 · Fence Installation Quotes & Materials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Runs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-020-fence-installation-quotes-app",
+                    "table": "runs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "run_code": "run_code",
+                        "label": "label",
+                        "start_node": "start_node",
+                        "end_node": "end_node",
+                        "start_x_m": "start_x_m",
+                        "start_y_m": "start_y_m",
+                        "end_x_m": "end_x_m",
+                        "end_y_m": "end_y_m",
+                        "length_mm": "length_mm",
+                        "style_code": "style_code",
+                        "height_mm": "height_mm",
+                        "colour_finish": "colour_finish",
+                        "panel_width_mm": "panel_width_mm",
+                        "slope_method": "slope_method",
+                        "demolition_required": "demolition_required",
+                        "demolition_type": "demolition_type",
+                        "demolition_length_mm": "demolition_length_mm",
+                        "optional_finish_code": "optional_finish_code",
+                        "is_shared_boundary": "is_shared_boundary",
+                        "neighbour_split_pct": "neighbour_split_pct",
+                        "notes": "notes",
+                        "dig_notes": "dig_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-020 · Fence Installation Quotes & Materials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Runs",
+                    "description": "Read-only reporting view bound to SQLite table \"runs\" in FL-020 · Fence Installation Quotes & Materials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_code",
+                    "type": "short_text",
+                    "label": "Run Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_node",
+                    "type": "short_text",
+                    "label": "Start Node",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_node",
+                    "type": "short_text",
+                    "label": "End Node",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_x_m",
+                    "type": "number",
+                    "label": "Start X M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_y_m",
+                    "type": "number",
+                    "label": "Start Y M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_x_m",
+                    "type": "number",
+                    "label": "End X M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_y_m",
+                    "type": "number",
+                    "label": "End Y M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "length_mm",
+                    "type": "number",
+                    "label": "Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "style_code",
+                    "type": "short_text",
+                    "label": "Style Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_finish",
+                    "type": "short_text",
+                    "label": "Colour Finish",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_width_mm",
+                    "type": "number",
+                    "label": "Panel Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slope_method",
+                    "type": "short_text",
+                    "label": "Slope Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "demolition_required",
+                    "type": "number",
+                    "label": "Demolition Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "demolition_type",
+                    "type": "short_text",
+                    "label": "Demolition Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "demolition_length_mm",
+                    "type": "number",
+                    "label": "Demolition Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "optional_finish_code",
+                    "type": "short_text",
+                    "label": "Optional Finish Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_shared_boundary",
+                    "type": "number",
+                    "label": "Is Shared Boundary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "neighbour_split_pct",
+                    "type": "number",
+                    "label": "Neighbour Split Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dig_notes",
+                    "type": "long_text",
+                    "label": "Dig Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:runs",
+                                "titleField": "run_code",
+                                "limit": 10,
+                                "subtitleField": "label"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "gates",
+            "title": "Gates",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"gates\" in FL-020 · Fence Installation Quotes & Materials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Gates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-020-fence-installation-quotes-app",
+                    "table": "gates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "run_id": "run_id",
+                        "gate_code": "gate_code",
+                        "label": "label",
+                        "gate_type": "gate_type",
+                        "opening_width_mm": "opening_width_mm",
+                        "offset_from_start_mm": "offset_from_start_mm",
+                        "heavy_duty_posts": "heavy_duty_posts",
+                        "finish_colour": "finish_colour",
+                        "hardware_pack": "hardware_pack",
+                        "unit_price_cents": "unit_price_cents",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-020 · Fence Installation Quotes & Materials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Gates",
+                    "description": "Read-only reporting view bound to SQLite table \"gates\" in FL-020 · Fence Installation Quotes & Materials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "run_code",
+                            "label"
+                        ]
+                    }
+                },
+                {
+                    "id": "gate_code",
+                    "type": "short_text",
+                    "label": "Gate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_type",
+                    "type": "short_text",
+                    "label": "Gate Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_width_mm",
+                    "type": "number",
+                    "label": "Opening Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "offset_from_start_mm",
+                    "type": "number",
+                    "label": "Offset From Start Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "heavy_duty_posts",
+                    "type": "number",
+                    "label": "Heavy Duty Posts",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finish_colour",
+                    "type": "short_text",
+                    "label": "Finish Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hardware_pack",
+                    "type": "short_text",
+                    "label": "Hardware Pack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Gates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:gates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Gates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:gates",
+                                "titleField": "gate_code",
+                                "limit": 10,
+                                "subtitleField": "label"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "estimates",
+            "title": "Estimates",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"estimates\" in FL-020 · Fence Installation Quotes & Materials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Estimates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-020-fence-installation-quotes-app",
+                    "table": "estimates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "estimate_code": "estimate_code",
+                        "job_id": "job_id",
+                        "revision_no": "revision_no",
+                        "status": "status",
+                        "runs_subtotal_cents": "runs_subtotal_cents",
+                        "shared_posts_cents": "shared_posts_cents",
+                        "gates_subtotal_cents": "gates_subtotal_cents",
+                        "demolition_cents": "demolition_cents",
+                        "optional_finishes_cents": "optional_finishes_cents",
+                        "labour_cents": "labour_cents",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "total_posts": "total_posts",
+                        "shared_corner_posts": "shared_corner_posts",
+                        "posts_saved": "posts_saved",
+                        "summary_json": "summary_json",
+                        "accepted_by_name": "accepted_by_name",
+                        "accepted_at": "accepted_at",
+                        "notes": "notes",
+                        "created_by": "created_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-020 · Fence Installation Quotes & Materials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Estimates",
+                    "description": "Read-only reporting view bound to SQLite table \"estimates\" in FL-020 · Fence Installation Quotes & Materials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimate_code",
+                    "type": "short_text",
+                    "label": "Estimate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "runs_subtotal_cents",
+                    "type": "number",
+                    "label": "Runs Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shared_posts_cents",
+                    "type": "number",
+                    "label": "Shared Posts (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gates_subtotal_cents",
+                    "type": "number",
+                    "label": "Gates Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "demolition_cents",
+                    "type": "number",
+                    "label": "Demolition (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "optional_finishes_cents",
+                    "type": "number",
+                    "label": "Optional Finishes (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_cents",
+                    "type": "number",
+                    "label": "Labour (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_posts",
+                    "type": "number",
+                    "label": "Total Posts",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shared_corner_posts",
+                    "type": "number",
+                    "label": "Shared Corner Posts",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "posts_saved",
+                    "type": "number",
+                    "label": "Posts Saved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_json",
+                    "type": "long_text",
+                    "label": "Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_by_name",
+                    "type": "short_text",
+                    "label": "Accepted By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_at",
+                    "type": "short_text",
+                    "label": "Accepted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Estimates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:estimates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Estimates by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:estimates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Estimates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:estimates",
+                                "titleField": "estimate_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pick-lines",
+            "title": "Pick Lines",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pick_lines\" in FL-020 · Fence Installation Quotes & Materials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pick Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-020-fence-installation-quotes-app",
+                    "table": "pick_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "estimate_id": "estimate_id",
+                        "category": "category",
+                        "sku": "sku",
+                        "item_name": "item_name",
+                        "run_refs": "run_refs",
+                        "qty_required": "qty_required",
+                        "qty_picked": "qty_picked",
+                        "unit": "unit",
+                        "unit_price_cents": "unit_price_cents",
+                        "line_total_cents": "line_total_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "loaded_by": "loaded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-020 · Fence Installation Quotes & Materials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pick Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"pick_lines\" in FL-020 · Fence Installation Quotes & Materials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "estimate_id",
+                    "type": "linked_record",
+                    "label": "Estimate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:estimates",
+                        "displayFieldIds": [
+                            "estimate_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "run_refs",
+                    "type": "short_text",
+                    "label": "Run Refs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_required",
+                    "type": "number",
+                    "label": "Qty Required",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_picked",
+                    "type": "number",
+                    "label": "Qty Picked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loaded_by",
+                    "type": "short_text",
+                    "label": "Loaded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pick Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pick-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pick Lines by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pick-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pick Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pick-lines",
+                                "titleField": "sku",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "charges",
+            "title": "Charges",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-020 · Fence Installation Quotes & Materials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-020-fence-installation-quotes-app",
+                    "table": "charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "estimate_id": "estimate_id",
+                        "charge_category": "charge_category",
+                        "description": "description",
+                        "quantity": "quantity",
+                        "unit_amount_cents": "unit_amount_cents",
+                        "total_cents": "total_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "created_by": "created_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-020 · Fence Installation Quotes & Materials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-020 · Fence Installation Quotes & Materials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "estimate_id",
+                    "type": "linked_record",
+                    "label": "Estimate",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:estimates",
+                        "displayFieldIds": [
+                            "estimate_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "charge_category",
+                    "type": "short_text",
+                    "label": "Charge Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_amount_cents",
+                    "type": "number",
+                    "label": "Unit Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Charges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:charges",
+                                "titleField": "charge_category",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Fence",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-020 · Fence Installation Quotes & Materials.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-020-fence-installation-quotes-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "allocation": "allocation",
+                        "method": "method",
+                        "amount_cents": "amount_cents",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-020 · Fence Installation Quotes & Materials application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-020 · Fence Installation Quotes & Materials. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocation",
+                    "type": "short_text",
+                    "label": "Allocation",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-020-fence-installation-quotes-app",
+            "name": "FL-020 · Fence Installation Quotes & Materials",
+            "description": "Fence contractor segment sketching, shared corner post deduplication, gate openings, separated demolition and optional finishes estimates, yard pick lists, and per-run crew install sheets.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-020-fence-installation-quotes-forms",
+            "name": "FL-020 · Fence Installation Quotes & Materials Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-020 · Fence Installation Quotes & Materials's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-020-fence-installation-quotes-app",
+                "linkedSoftnAppId": "@packApp:fl-020-fence-installation-quotes-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "components",
+                    "displayName": "Components",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "jobs",
+                    "displayName": "Jobs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "runs",
+                    "displayName": "Runs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "gates",
+                    "displayName": "Gates",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "estimates",
+                    "displayName": "Estimates",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pick-lines",
+                    "displayName": "Pick Lines",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "charges",
+                    "displayName": "Charges",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_components",
+                    "kind": "chart",
+                    "name": "Total Components",
+                    "spec": {
+                        "formId": "@pack:components",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_components",
+                    "kind": "chart",
+                    "name": "Components by Category",
+                    "spec": {
+                        "formId": "@pack:components",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_jobs",
+                    "kind": "chart",
+                    "name": "Total Jobs",
+                    "spec": {
+                        "formId": "@pack:jobs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_jobs",
+                    "kind": "chart",
+                    "name": "Jobs by State",
+                    "spec": {
+                        "formId": "@pack:jobs",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "state",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_runs",
+                    "kind": "chart",
+                    "name": "Total Runs",
+                    "spec": {
+                        "formId": "@pack:runs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_gates",
+                    "kind": "chart",
+                    "name": "Total Gates",
+                    "spec": {
+                        "formId": "@pack:gates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Components by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Jobs by State",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "state",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Gates",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:gates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pick-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pick-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pick-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pick-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

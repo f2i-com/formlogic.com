@@ -1,0 +1,2091 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-123-reusable-building-salvage",
+        "name": "FL-123 · Reusable Building Materials Salvage (SoftN + Reports)",
+        "description": "Australian architectural salvage and deconstruction reclamation yard workspace: catalogue recovered doors, timber, windows and fittings by demolition site, dimensions and condition; search compatible opening sizes with tolerance; enforce single-buyer promises on unique pieces; manage holds, pick tickets, collections and material reused by project. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-123",
+            "FL-123",
+            "deconstruction",
+            "reclaimed materials",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "sites",
+            "title": "Sites",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-123 · Reusable Building Materials Salvage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sites",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-123-reusable-building-salvage-app",
+                    "table": "sites",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "site_code": "site_code",
+                        "name": "name",
+                        "suburb": "suburb",
+                        "intake_date": "intake_date",
+                        "deconstruction_contractor": "deconstruction_contractor",
+                        "site_url": "site_url",
+                        "acquisition_cost_cents": "acquisition_cost_cents",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-123 · Reusable Building Materials Salvage application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sites",
+                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-123 · Reusable Building Materials Salvage. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_code",
+                    "type": "short_text",
+                    "label": "Site Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "deconstruction_contractor",
+                    "type": "short_text",
+                    "label": "Deconstruction Contractor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_url",
+                    "type": "url",
+                    "label": "Site URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acquisition_cost_cents",
+                    "type": "number",
+                    "label": "Acquisition Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sites",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "projects",
+            "title": "Projects",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"projects\" in FL-123 · Reusable Building Materials Salvage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Projects",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-123-reusable-building-salvage-app",
+                    "table": "projects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "project_code": "project_code",
+                        "name": "name",
+                        "client_name": "client_name",
+                        "client_contact": "client_contact",
+                        "project_url": "project_url",
+                        "start_date": "start_date",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "diversion_target_kg": "diversion_target_kg"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-123 · Reusable Building Materials Salvage application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Projects",
+                    "description": "Read-only reporting view bound to SQLite table \"projects\" in FL-123 · Reusable Building Materials Salvage. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_code",
+                    "type": "short_text",
+                    "label": "Project Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_contact",
+                    "type": "short_text",
+                    "label": "Client Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_url",
+                    "type": "url",
+                    "label": "Project URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "diversion_target_kg",
+                    "type": "number",
+                    "label": "Diversion Target Kg",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Projects by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:projects",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "items",
+            "title": "Items",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"items\" in FL-123 · Reusable Building Materials Salvage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-123-reusable-building-salvage-app",
+                    "table": "items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "tag_code": "tag_code",
+                        "site_id": "site_id",
+                        "title": "title",
+                        "category": "category",
+                        "item_kind": "item_kind",
+                        "material": "material",
+                        "era_style": "era_style",
+                        "condition_grade": "condition_grade",
+                        "storage_location": "storage_location",
+                        "catalogued_date": "catalogued_date",
+                        "height_mm": "height_mm",
+                        "width_mm": "width_mm",
+                        "thickness_mm": "thickness_mm",
+                        "length_mm": "length_mm",
+                        "unit_weight_grams": "unit_weight_grams",
+                        "quantity_total": "quantity_total",
+                        "quantity_unit": "quantity_unit",
+                        "unit_price_cents": "unit_price_cents",
+                        "cost_cents": "cost_cents",
+                        "wholesale_cents": "wholesale_cents",
+                        "photo_url": "photo_url",
+                        "condition_notes": "condition_notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-123 · Reusable Building Materials Salvage application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Items",
+                    "description": "Read-only reporting view bound to SQLite table \"items\" in FL-123 · Reusable Building Materials Salvage. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_code",
+                    "type": "short_text",
+                    "label": "Tag Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_kind",
+                    "type": "short_text",
+                    "label": "Item Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material",
+                    "type": "short_text",
+                    "label": "Material",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "era_style",
+                    "type": "short_text",
+                    "label": "Era Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_location",
+                    "type": "short_text",
+                    "label": "Storage Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogued_date",
+                    "type": "date",
+                    "label": "Catalogued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "thickness_mm",
+                    "type": "number",
+                    "label": "Thickness Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "length_mm",
+                    "type": "number",
+                    "label": "Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_weight_grams",
+                    "type": "number",
+                    "label": "Unit Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_total",
+                    "type": "number",
+                    "label": "Quantity Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_unit",
+                    "type": "short_text",
+                    "label": "Quantity Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_cents",
+                    "type": "number",
+                    "label": "Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_cents",
+                    "type": "number",
+                    "label": "Wholesale (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_notes",
+                    "type": "long_text",
+                    "label": "Condition Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Items by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:items",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "measurements",
+            "title": "Measurements",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"measurements\" in FL-123 · Reusable Building Materials Salvage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Measurements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-123-reusable-building-salvage-app",
+                    "table": "measurements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "item_id": "item_id",
+                        "measured_date": "measured_date",
+                        "dimension_label": "dimension_label",
+                        "value_mm": "value_mm",
+                        "metric_unit": "metric_unit",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-123 · Reusable Building Materials Salvage application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Measurements",
+                    "description": "Read-only reporting view bound to SQLite table \"measurements\" in FL-123 · Reusable Building Materials Salvage. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "measured_date",
+                    "type": "date",
+                    "label": "Measured Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dimension_label",
+                    "type": "short_text",
+                    "label": "Dimension Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "value_mm",
+                    "type": "number",
+                    "label": "Value Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "metric_unit",
+                    "type": "short_text",
+                    "label": "Metric Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Measurements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:measurements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Measurements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:measurements",
+                                "titleField": "measured_date",
+                                "limit": 10,
+                                "subtitleField": "dimension_label"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "holds",
+            "title": "Holds",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in FL-123 · Reusable Building Materials Salvage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-123-reusable-building-salvage-app",
+                    "table": "holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "hold_ref": "hold_ref",
+                        "item_id": "item_id",
+                        "item_kind": "item_kind",
+                        "project_id": "project_id",
+                        "buyer_name": "buyer_name",
+                        "buyer_contact": "buyer_contact",
+                        "owner_user_id": "owner_user_id",
+                        "quantity": "quantity",
+                        "unit_price_cents": "unit_price_cents",
+                        "deposit_cents": "deposit_cents",
+                        "hold_date": "hold_date",
+                        "expires_on": "expires_on",
+                        "status": "status",
+                        "release_reason": "release_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "created_by": "created_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-123 · Reusable Building Materials Salvage application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"holds\" in FL-123 · Reusable Building Materials Salvage. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_ref",
+                    "type": "short_text",
+                    "label": "Hold Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_kind",
+                    "type": "short_text",
+                    "label": "Item Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_contact",
+                    "type": "short_text",
+                    "label": "Buyer Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_cents",
+                    "type": "number",
+                    "label": "Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_date",
+                    "type": "date",
+                    "label": "Hold Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_on",
+                    "type": "short_text",
+                    "label": "Expires On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_reason",
+                    "type": "long_text",
+                    "label": "Release Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Holds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:holds",
+                                "titleField": "hold_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collections",
+            "title": "Collections",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in FL-123 · Reusable Building Materials Salvage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-123-reusable-building-salvage-app",
+                    "table": "collections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "collection_ref": "collection_ref",
+                        "item_id": "item_id",
+                        "item_kind": "item_kind",
+                        "hold_id": "hold_id",
+                        "project_id": "project_id",
+                        "buyer_name": "buyer_name",
+                        "buyer_contact": "buyer_contact",
+                        "owner_user_id": "owner_user_id",
+                        "quantity": "quantity",
+                        "unit_price_cents": "unit_price_cents",
+                        "subtotal_cents": "subtotal_cents",
+                        "handling_fee_cents": "handling_fee_cents",
+                        "total_cents": "total_cents",
+                        "paid_cents": "paid_cents",
+                        "payment_status": "payment_status",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "payment_date": "payment_date",
+                        "reclaimed_weight_grams": "reclaimed_weight_grams",
+                        "requested_date": "requested_date",
+                        "scheduled_date": "scheduled_date",
+                        "collected_date": "collected_date",
+                        "status": "status",
+                        "vehicle_rego": "vehicle_rego",
+                        "notes": "notes",
+                        "cancel_reason": "cancel_reason",
+                        "internal_notes": "internal_notes",
+                        "approved_by": "approved_by",
+                        "pick_ticket_ref": "pick_ticket_ref",
+                        "picked_date": "picked_date",
+                        "staging_bay": "staging_bay"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-123 · Reusable Building Materials Salvage application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collections",
+                    "description": "Read-only reporting view bound to SQLite table \"collections\" in FL-123 · Reusable Building Materials Salvage. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_ref",
+                    "type": "short_text",
+                    "label": "Collection Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_kind",
+                    "type": "short_text",
+                    "label": "Item Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:holds",
+                        "displayFieldIds": [
+                            "hold_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_contact",
+                    "type": "short_text",
+                    "label": "Buyer Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handling_fee_cents",
+                    "type": "number",
+                    "label": "Handling Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reclaimed_weight_grams",
+                    "type": "number",
+                    "label": "Reclaimed Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_rego",
+                    "type": "short_text",
+                    "label": "Vehicle Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pick_ticket_ref",
+                    "type": "short_text",
+                    "label": "Pick Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "picked_date",
+                    "type": "date",
+                    "label": "Picked Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staging_bay",
+                    "type": "short_text",
+                    "label": "Staging Bay",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Collections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collections",
+                                "titleField": "collection_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pick-ticket-events",
+            "title": "Pick Ticket Events",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pick_ticket_events\" in FL-123 · Reusable Building Materials Salvage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pick Ticket Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-123-reusable-building-salvage-app",
+                    "table": "pick_ticket_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "collection_id": "collection_id",
+                        "event_type": "event_type",
+                        "event_date": "event_date",
+                        "staging_bay": "staging_bay",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-123 · Reusable Building Materials Salvage application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pick Ticket Events",
+                    "description": "Read-only reporting view bound to SQLite table \"pick_ticket_events\" in FL-123 · Reusable Building Materials Salvage. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_id",
+                    "type": "linked_record",
+                    "label": "Collection",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:collections",
+                        "displayFieldIds": [
+                            "collection_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "staging_bay",
+                    "type": "short_text",
+                    "label": "Staging Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pick Ticket Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pick-ticket-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pick Ticket Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pick-ticket-events",
+                                "titleField": "event_type",
+                                "limit": 10,
+                                "subtitleField": "event_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-123-reusable-building-salvage-app",
+            "name": "FL-123 · Reusable Building Materials Salvage",
+            "description": "Australian architectural salvage and deconstruction reclamation yard workspace: catalogue recovered doors, timber, windows and fittings by demolition site, dimensions and condition; search compatible opening sizes with tolerance; enforce single-buyer promises on unique pieces; manage holds, pick tickets, collections and material reused by project.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-123-reusable-building-salvage-forms",
+            "name": "FL-123 · Reusable Building Materials Salvage Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-123 · Reusable Building Materials Salvage's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-123-reusable-building-salvage-app",
+                "linkedSoftnAppId": "@packApp:fl-123-reusable-building-salvage-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "sites",
+                    "displayName": "Sites",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "projects",
+                    "displayName": "Projects",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "items",
+                    "displayName": "Items",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "measurements",
+                    "displayName": "Measurements",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "holds",
+                    "displayName": "Holds",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collections",
+                    "displayName": "Collections",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pick-ticket-events",
+                    "displayName": "Pick Ticket Events",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_sites",
+                    "kind": "chart",
+                    "name": "Total Sites",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_sites",
+                    "kind": "chart",
+                    "name": "Sites by Status",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_projects",
+                    "kind": "chart",
+                    "name": "Total Projects",
+                    "spec": {
+                        "formId": "@pack:projects",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_projects",
+                    "kind": "chart",
+                    "name": "Projects by Status",
+                    "spec": {
+                        "formId": "@pack:projects",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_items",
+                    "kind": "chart",
+                    "name": "Total Items",
+                    "spec": {
+                        "formId": "@pack:items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_measurements",
+                    "kind": "chart",
+                    "name": "Total Measurements",
+                    "spec": {
+                        "formId": "@pack:measurements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Projects",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Projects by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Measurements",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:measurements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "measurements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "measurements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pick-ticket-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pick-ticket-events",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "measurements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "measurements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pick-ticket-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pick-ticket-events",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

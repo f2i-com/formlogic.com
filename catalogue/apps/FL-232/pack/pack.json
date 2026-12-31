@@ -1,0 +1,40 @@
+{
+  "id": "fl-232-casual-labour-placements",
+  "slug": "fl-232-casual-labour-placements",
+  "catalogueId": "FL-232",
+  "name": "Casual Labour Requests & Agency Placements",
+  "shortName": "Casual Labour Requests & Agency Placements",
+  "description": "Casual labour headcount requests by site, role and shift time, available worker matching, shift offers, confirmed placements with strict vacancy accounting, and privacy-scoped client placement lists.",
+  "icon": "Users",
+  "category": "Staffing & workplace operations",
+  "tags": [
+    "labour hire",
+    "temporary staffing",
+    "casual labour",
+    "agency placements",
+    "vacancies"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-232-casual-labour-placements.softn",
+  "softnArchiveSha256": "74f220186f7105e1097effbd1c7859cf3ff1f974bf2e0fc0791c052d359acf65",
+  "softnPackAppId": "fl-232-casual-labour-placements-app",
+  "formsPackAppId": "fl-232-casual-labour-placements-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "clients",
+    "sites",
+    "requests",
+    "workers",
+    "offers",
+    "placements"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

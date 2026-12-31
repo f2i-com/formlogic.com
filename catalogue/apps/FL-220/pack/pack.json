@@ -1,0 +1,39 @@
+{
+  "id": "fl-220-shared-inbox-response-review",
+  "slug": "fl-220-shared-inbox-response-review",
+  "catalogueId": "FL-220",
+  "name": "Shared Inbox Assignment & Response Review",
+  "shortName": "Shared Inbox Assignment & Response Review",
+  "description": "Shared customer enquiry queue with staff claiming, side-by-side draft comparison, colleague review approval, and strictly separate manual send recording.",
+  "icon": "Inbox",
+  "category": "IT & digital services",
+  "tags": [
+    "customer enquiries",
+    "email triage",
+    "shared inbox",
+    "response review"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-220-shared-inbox-response-review.softn",
+  "softnArchiveSha256": "180caa03a5d8e19c9f4fe6ea5a2b379fead4723b1668298449807663d0708672",
+  "softnPackAppId": "fl-220-shared-inbox-response-review-app",
+  "formsPackAppId": "fl-220-shared-inbox-response-review-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "threads",
+    "messages",
+    "assignments",
+    "drafts",
+    "reviews",
+    "deliveries"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

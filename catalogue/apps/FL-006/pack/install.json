@@ -1,0 +1,2182 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-006-portable-toilet-hire",
+        "name": "FL-006 · Portable Toilet Hire & Servicing (SoftN + Reports)",
+        "description": "Portable restroom and site amenities hire operations: unit allocation to construction/event sites, interactive site placement map, driver pump-out run sheets, blocked-site revisit generation without marking units serviced, and separate missed-visit office billing review. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-006",
+            "FL-006",
+            "portable restroom",
+            "site amenities",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "units",
+            "title": "Units",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"units\" in FL-006 · Portable Toilet Hire & Servicing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Units",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-006-portable-toilet-hire-app",
+                    "table": "units",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "unit_code": "unit_code",
+                        "serial_number": "serial_number",
+                        "external_ref_id": "external_ref_id",
+                        "unit_type": "unit_type",
+                        "label": "label",
+                        "tank_capacity_litres": "tank_capacity_litres",
+                        "weekly_rate_cents": "weekly_rate_cents",
+                        "service_fee_cents": "service_fee_cents",
+                        "status": "status",
+                        "last_serviced_at": "last_serviced_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-006 · Portable Toilet Hire & Servicing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Units",
+                    "description": "Read-only reporting view bound to SQLite table \"units\" in FL-006 · Portable Toilet Hire & Servicing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_code",
+                    "type": "short_text",
+                    "label": "Unit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_type",
+                    "type": "short_text",
+                    "label": "Unit Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_capacity_litres",
+                    "type": "number",
+                    "label": "Tank Capacity Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weekly_rate_cents",
+                    "type": "number",
+                    "label": "Weekly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_fee_cents",
+                    "type": "number",
+                    "label": "Service Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_serviced_at",
+                    "type": "short_text",
+                    "label": "Last Serviced At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Units by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:units",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:units",
+                                "titleField": "serial_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sites",
+            "title": "Sites",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-006 · Portable Toilet Hire & Servicing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sites",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-006-portable-toilet-hire-app",
+                    "table": "sites",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "site_code": "site_code",
+                        "site_name": "site_name",
+                        "customer_name": "customer_name",
+                        "customer_contact": "customer_contact",
+                        "customer_user_id": "customer_user_id",
+                        "address": "address",
+                        "suburb": "suburb",
+                        "map_x": "map_x",
+                        "map_y": "map_y",
+                        "status": "status",
+                        "notes": "notes",
+                        "gate_code_note": "gate_code_note",
+                        "water_access": "water_access"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-006 · Portable Toilet Hire & Servicing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sites",
+                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-006 · Portable Toilet Hire & Servicing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_code",
+                    "type": "short_text",
+                    "label": "Site Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_contact",
+                    "type": "short_text",
+                    "label": "Customer Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_user_id",
+                    "type": "short_text",
+                    "label": "Customer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "address",
+                    "type": "long_text",
+                    "label": "Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "map_x",
+                    "type": "number",
+                    "label": "Map X",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "map_y",
+                    "type": "number",
+                    "label": "Map Y",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_code_note",
+                    "type": "short_text",
+                    "label": "Gate Code Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "water_access",
+                    "type": "number",
+                    "label": "Water Access",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sites",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "placements",
+            "title": "Placements",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"placements\" in FL-006 · Portable Toilet Hire & Servicing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Placements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-006-portable-toilet-hire-app",
+                    "table": "placements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "placement_code": "placement_code",
+                        "unit_id": "unit_id",
+                        "site_id": "site_id",
+                        "start_date": "start_date",
+                        "collected_date": "collected_date",
+                        "service_interval_days": "service_interval_days",
+                        "last_serviced_date": "last_serviced_date",
+                        "next_service_due": "next_service_due",
+                        "status": "status",
+                        "weekly_rate_cents": "weekly_rate_cents",
+                        "service_fee_cents": "service_fee_cents",
+                        "notes": "notes",
+                        "created_by_user_id": "created_by_user_id",
+                        "customer_ref": "customer_ref",
+                        "deposit_cents": "deposit_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-006 · Portable Toilet Hire & Servicing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Placements",
+                    "description": "Read-only reporting view bound to SQLite table \"placements\" in FL-006 · Portable Toilet Hire & Servicing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_code",
+                    "type": "short_text",
+                    "label": "Placement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_id",
+                    "type": "linked_record",
+                    "label": "Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:units",
+                        "displayFieldIds": [
+                            "serial_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_interval_days",
+                    "type": "number",
+                    "label": "Service Interval Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_serviced_date",
+                    "type": "date",
+                    "label": "Last Serviced Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_service_due",
+                    "type": "short_text",
+                    "label": "Next Service Due",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weekly_rate_cents",
+                    "type": "number",
+                    "label": "Weekly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_fee_cents",
+                    "type": "number",
+                    "label": "Service Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_user_id",
+                    "type": "short_text",
+                    "label": "Created By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_ref",
+                    "type": "short_text",
+                    "label": "Customer Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_cents",
+                    "type": "number",
+                    "label": "Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Placements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:placements",
+                                "titleField": "placement_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "run-sheets",
+            "title": "Run Sheets",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"run_sheets\" in FL-006 · Portable Toilet Hire & Servicing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Run Sheets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-006-portable-toilet-hire-app",
+                    "table": "run_sheets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "run_code": "run_code",
+                        "driver_name": "driver_name",
+                        "truck_code": "truck_code",
+                        "run_date": "run_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "issued_at": "issued_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-006 · Portable Toilet Hire & Servicing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Run Sheets",
+                    "description": "Read-only reporting view bound to SQLite table \"run_sheets\" in FL-006 · Portable Toilet Hire & Servicing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_code",
+                    "type": "short_text",
+                    "label": "Run Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_code",
+                    "type": "short_text",
+                    "label": "Truck Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_date",
+                    "type": "date",
+                    "label": "Run Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Run Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:run-sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Run Sheets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:run-sheets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Run Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:run-sheets",
+                                "titleField": "run_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-006 · Portable Toilet Hire & Servicing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-006-portable-toilet-hire-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "visit_code": "visit_code",
+                        "placement_id": "placement_id",
+                        "unit_id": "unit_id",
+                        "site_id": "site_id",
+                        "run_sheet_id": "run_sheet_id",
+                        "parent_visit_id": "parent_visit_id",
+                        "scheduled_date": "scheduled_date",
+                        "status": "status",
+                        "is_revisit": "is_revisit",
+                        "pump_out_litres": "pump_out_litres",
+                        "chemical_recharged": "chemical_recharged",
+                        "paper_restocked": "paper_restocked",
+                        "sanitised": "sanitised",
+                        "driver_notes": "driver_notes",
+                        "logged_by_user_id": "logged_by_user_id",
+                        "completed_at": "completed_at",
+                        "waste_disposal_ref": "waste_disposal_ref",
+                        "photo_evidence_note": "photo_evidence_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-006 · Portable Toilet Hire & Servicing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-006 · Portable Toilet Hire & Servicing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_code",
+                    "type": "short_text",
+                    "label": "Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "placement_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_id",
+                    "type": "linked_record",
+                    "label": "Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:units",
+                        "displayFieldIds": [
+                            "serial_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_sheet_id",
+                    "type": "linked_record",
+                    "label": "Run Sheet",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:run-sheets",
+                        "displayFieldIds": [
+                            "run_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "parent_visit_id",
+                    "type": "number",
+                    "label": "Parent Visit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_revisit",
+                    "type": "number",
+                    "label": "Is Revisit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pump_out_litres",
+                    "type": "number",
+                    "label": "Pump Out Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chemical_recharged",
+                    "type": "number",
+                    "label": "Chemical Recharged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paper_restocked",
+                    "type": "number",
+                    "label": "Paper Restocked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sanitised",
+                    "type": "number",
+                    "label": "Sanitised",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_notes",
+                    "type": "long_text",
+                    "label": "Driver Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "logged_by_user_id",
+                    "type": "short_text",
+                    "label": "Logged By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_disposal_ref",
+                    "type": "short_text",
+                    "label": "Waste Disposal Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_evidence_note",
+                    "type": "long_text",
+                    "label": "Photo Evidence Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "visit_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exceptions",
+            "title": "Exceptions",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in FL-006 · Portable Toilet Hire & Servicing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-006-portable-toilet-hire-app",
+                    "table": "exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "exception_code": "exception_code",
+                        "visit_id": "visit_id",
+                        "revisit_visit_id": "revisit_visit_id",
+                        "placement_id": "placement_id",
+                        "unit_id": "unit_id",
+                        "site_id": "site_id",
+                        "exception_type": "exception_type",
+                        "reason_code": "reason_code",
+                        "driver_notes": "driver_notes",
+                        "revisit_completed": "revisit_completed",
+                        "resolved_at": "resolved_at",
+                        "logged_by_user_id": "logged_by_user_id",
+                        "billing_review_status": "billing_review_status",
+                        "review_notes": "review_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-006 · Portable Toilet Hire & Servicing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in FL-006 · Portable Toilet Hire & Servicing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "visit_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revisit_visit_id",
+                    "type": "number",
+                    "label": "Revisit Visit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "placement_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_id",
+                    "type": "linked_record",
+                    "label": "Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:units",
+                        "displayFieldIds": [
+                            "serial_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_notes",
+                    "type": "long_text",
+                    "label": "Driver Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revisit_completed",
+                    "type": "number",
+                    "label": "Revisit Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "logged_by_user_id",
+                    "type": "short_text",
+                    "label": "Logged By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_review_status",
+                    "type": "short_text",
+                    "label": "Billing Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_notes",
+                    "type": "long_text",
+                    "label": "Review Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exceptions",
+                                "titleField": "exception_code",
+                                "limit": 10,
+                                "subtitleField": "exception_type"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "charges",
+            "title": "Charges",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-006 · Portable Toilet Hire & Servicing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-006-portable-toilet-hire-app",
+                    "table": "charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "placement_id": "placement_id",
+                        "visit_id": "visit_id",
+                        "exception_id": "exception_id",
+                        "charge_type": "charge_type",
+                        "description": "description",
+                        "quantity": "quantity",
+                        "unit_amount_cents": "unit_amount_cents",
+                        "amount_cents": "amount_cents",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-006 · Portable Toilet Hire & Servicing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-006 · Portable Toilet Hire & Servicing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "placement_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "visit_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_id",
+                    "type": "linked_record",
+                    "label": "Exception",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:exceptions",
+                        "displayFieldIds": [
+                            "exception_code",
+                            "exception_type"
+                        ]
+                    }
+                },
+                {
+                    "id": "charge_type",
+                    "type": "short_text",
+                    "label": "Charge Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_amount_cents",
+                    "type": "number",
+                    "label": "Unit Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Charges by Charge Type",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "charge_type",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:charges",
+                                "titleField": "charge_type",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-006 · Portable Toilet Hire & Servicing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-006-portable-toilet-hire-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "placement_id": "placement_id",
+                        "allocation": "allocation",
+                        "method": "method",
+                        "amount_cents": "amount_cents",
+                        "reference": "reference",
+                        "recorded_by_user_id": "recorded_by_user_id",
+                        "recorded_at": "recorded_at"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-006 · Portable Toilet Hire & Servicing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-006 · Portable Toilet Hire & Servicing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "placement_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocation",
+                    "type": "short_text",
+                    "label": "Allocation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_user_id",
+                    "type": "short_text",
+                    "label": "Recorded By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-006-portable-toilet-hire-app",
+            "name": "FL-006 · Portable Toilet Hire & Servicing",
+            "description": "Portable restroom and site amenities hire operations: unit allocation to construction/event sites, interactive site placement map, driver pump-out run sheets, blocked-site revisit generation without marking units serviced, and separate missed-visit office billing review.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-006-portable-toilet-hire-forms",
+            "name": "FL-006 · Portable Toilet Hire & Servicing Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-006 · Portable Toilet Hire & Servicing's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-006-portable-toilet-hire-app",
+                "linkedSoftnAppId": "@packApp:fl-006-portable-toilet-hire-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "units",
+                    "displayName": "Units",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sites",
+                    "displayName": "Sites",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "placements",
+                    "displayName": "Placements",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "run-sheets",
+                    "displayName": "Run Sheets",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exceptions",
+                    "displayName": "Exceptions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "charges",
+                    "displayName": "Charges",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_units",
+                    "kind": "chart",
+                    "name": "Total Units",
+                    "spec": {
+                        "formId": "@pack:units",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_units",
+                    "kind": "chart",
+                    "name": "Units by Status",
+                    "spec": {
+                        "formId": "@pack:units",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_sites",
+                    "kind": "chart",
+                    "name": "Total Sites",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_sites",
+                    "kind": "chart",
+                    "name": "Sites by Status",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_placements",
+                    "kind": "chart",
+                    "name": "Total Placements",
+                    "spec": {
+                        "formId": "@pack:placements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_run_sheets",
+                    "kind": "chart",
+                    "name": "Total Run Sheets",
+                    "spec": {
+                        "formId": "@pack:run-sheets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Units by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:units",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Run Sheets",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:run-sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "run-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "run-sheets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "run-sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "run-sheets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

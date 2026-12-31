@@ -1,0 +1,64 @@
+{
+    "id": "fl-271-construction-rfis-response-deadlines",
+    "slug": "fl-271-construction-rfis-response-deadlines",
+    "catalogueId": "FL-271",
+    "name": "Construction RFIs & Response Deadlines",
+    "shortName": "Construction RFIs & Response Deadlines",
+    "description": "Pin construction requests for information to a drawing revision and work area, enforce mandatory review when superseding drawings arrive, track response deadlines and affected trade work, and verify subcontractor acknowledgement before closure.",
+    "icon": "ClipboardCheck",
+    "category": "Building and property",
+    "tags": [
+        "fl-271",
+        "construction-rfis",
+        "drawing-revisions",
+        "response-deadlines",
+        "subcontractor-acknowledgements"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-271-construction-rfis-response-deadlines.softn",
+    "softnArchiveSha256": "bb32bcd94c1baf3238635a9f9ff69b2b0244b2d5a17768599e5266508b208d4d",
+    "softnPackAppId": "fl-271-construction-rfis-response-deadlines-app",
+    "formsPackAppId": "fl-271-construction-rfis-response-deadlines-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "work_areas": 3,
+            "drawing_revisions": 5,
+            "rfi_questions": 4,
+            "rfi_responses": 2,
+            "affected_work_items": 5,
+            "subcontractor_acknowledgements": 3
+        }
+    },
+    "tables": [
+        "work_areas",
+        "drawing_revisions",
+        "rfi_questions",
+        "rfi_responses",
+        "affected_work_items",
+        "subcontractor_acknowledgements"
+    ],
+    "writableTables": [
+        "work_areas"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

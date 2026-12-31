@@ -1,0 +1,2134 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-444-radio-advertisement-play-reconciliation",
+        "name": "Radio Advertisement Play Reconciliation (SoftN + Forms)",
+        "description": "Compare sold radio sponsorship spots by programme and time band against supplied broadcast metadata logs, deduplicate repeated log IDs, hold late or missed placements outstanding until sponsor replacements are accepted, and seal immutable sponsor proof sheets.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-444",
+            "community-radio",
+            "sponsorship",
+            "broadcast-logs",
+            "ad-reconciliation",
+            "make-good",
+            "proof-sheet"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "time-bands",
+            "title": "Time Bands",
+            "icon": "Radio",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"time_bands\" in Radio Advertisement Play Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Time Bands",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-444-radio-advertisement-play-reconciliation-app",
+                    "table": "time_bands",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "band_code": "band_code",
+                        "programme_name": "programme_name",
+                        "band_name": "band_name",
+                        "window_start_sec": "window_start_sec",
+                        "window_end_sec": "window_end_sec",
+                        "days_mask": "days_mask",
+                        "default_spot_rate_cents": "default_spot_rate_cents",
+                        "currency": "currency",
+                        "band_notes": "band_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Radio Advertisement Play Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#141923",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Time Bands",
+                    "description": "Read-only reporting view bound to SQLite table \"time_bands\" in Radio Advertisement Play Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "band_code",
+                    "type": "short_text",
+                    "label": "Band Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "programme_name",
+                    "type": "short_text",
+                    "label": "Programme Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "band_name",
+                    "type": "short_text",
+                    "label": "Band Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_start_sec",
+                    "type": "number",
+                    "label": "Window Start Sec",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_end_sec",
+                    "type": "number",
+                    "label": "Window End Sec",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "days_mask",
+                    "type": "short_text",
+                    "label": "Days Mask",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_spot_rate_cents",
+                    "type": "number",
+                    "label": "Default Spot Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "band_notes",
+                    "type": "long_text",
+                    "label": "Band Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Time Bands",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:time-bands",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Time Bands by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:time-bands",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Time Bands",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:time-bands",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "campaigns",
+            "title": "Campaigns",
+            "icon": "Radio",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"campaigns\" in Radio Advertisement Play Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Campaigns",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-444-radio-advertisement-play-reconciliation-app",
+                    "table": "campaigns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "campaign_code": "campaign_code",
+                        "sponsor_name": "sponsor_name",
+                        "campaign_title": "campaign_title",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "currency": "currency",
+                        "campaign_notes": "campaign_notes",
+                        "sponsor_portal_url": "sponsor_portal_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#141923",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Campaigns",
+                    "description": "Synced live to SQLite table \"campaigns\" in Radio Advertisement Play Reconciliation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_name",
+                    "type": "short_text",
+                    "label": "Sponsor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_title",
+                    "type": "short_text",
+                    "label": "Campaign Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_notes",
+                    "type": "long_text",
+                    "label": "Campaign Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_portal_url",
+                    "type": "url",
+                    "label": "Sponsor Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:campaigns",
+                                "titleField": "campaign_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "spots",
+            "title": "Spots",
+            "icon": "Radio",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"spots\" in Radio Advertisement Play Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Spots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-444-radio-advertisement-play-reconciliation-app",
+                    "table": "spots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "spot_code": "spot_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "sponsor_name": "sponsor_name",
+                        "time_band_id": "time_band_id",
+                        "band_code": "band_code",
+                        "programme_name": "programme_name",
+                        "scheduled_date": "scheduled_date",
+                        "duration_sec": "duration_sec",
+                        "rate_cents": "rate_cents",
+                        "currency": "currency",
+                        "creative_ref": "creative_ref",
+                        "reconciliation_status": "reconciliation_status",
+                        "matched_log_id": "matched_log_id",
+                        "matched_log_uid": "matched_log_uid",
+                        "late_by_sec": "late_by_sec",
+                        "accepted_replacement_id": "accepted_replacement_id",
+                        "spot_notes": "spot_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "script_version_ref": "script_version_ref",
+                        "cart_notes": "cart_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Radio Advertisement Play Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#141923",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Spots",
+                    "description": "Read-only reporting view bound to SQLite table \"spots\" in Radio Advertisement Play Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "spot_code",
+                    "type": "short_text",
+                    "label": "Spot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_name",
+                    "type": "short_text",
+                    "label": "Sponsor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "time_band_id",
+                    "type": "linked_record",
+                    "label": "Time Band",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:time-bands",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "band_code",
+                    "type": "short_text",
+                    "label": "Band Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "programme_name",
+                    "type": "short_text",
+                    "label": "Programme Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_sec",
+                    "type": "number",
+                    "label": "Duration Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_cents",
+                    "type": "number",
+                    "label": "Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "creative_ref",
+                    "type": "short_text",
+                    "label": "Creative Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciliation_status",
+                    "type": "short_text",
+                    "label": "Reconciliation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_log_id",
+                    "type": "number",
+                    "label": "Matched Log",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_log_uid",
+                    "type": "short_text",
+                    "label": "Matched Log Uid",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_by_sec",
+                    "type": "number",
+                    "label": "Late By Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_replacement_id",
+                    "type": "number",
+                    "label": "Accepted Replacement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spot_notes",
+                    "type": "long_text",
+                    "label": "Spot Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "script_version_ref",
+                    "type": "short_text",
+                    "label": "Script Version Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cart_notes",
+                    "type": "long_text",
+                    "label": "Cart Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Spots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Spots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Spots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:spots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "broadcast-logs",
+            "title": "Broadcast Logs",
+            "icon": "Radio",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"broadcast_logs\" in Radio Advertisement Play Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Broadcast Logs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-444-radio-advertisement-play-reconciliation-app",
+                    "table": "broadcast_logs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "log_code": "log_code",
+                        "log_uid": "log_uid",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "time_band_id": "time_band_id",
+                        "band_code": "band_code",
+                        "spot_id": "spot_id",
+                        "aired_date": "aired_date",
+                        "aired_time_sec": "aired_time_sec",
+                        "duration_sec": "duration_sec",
+                        "programme_name": "programme_name",
+                        "creative_ref": "creative_ref",
+                        "classification": "classification",
+                        "is_duplicate": "is_duplicate",
+                        "duplicate_of_log_id": "duplicate_of_log_id",
+                        "late_by_sec": "late_by_sec",
+                        "source_batch": "source_batch",
+                        "log_notes": "log_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Radio Advertisement Play Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#141923",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Broadcast Logs",
+                    "description": "Read-only reporting view bound to SQLite table \"broadcast_logs\" in Radio Advertisement Play Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "log_code",
+                    "type": "short_text",
+                    "label": "Log Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "log_uid",
+                    "type": "short_text",
+                    "label": "Log Uid",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "time_band_id",
+                    "type": "linked_record",
+                    "label": "Time Band",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:time-bands",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "band_code",
+                    "type": "short_text",
+                    "label": "Band Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "spot_id",
+                    "type": "linked_record",
+                    "label": "Spot",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:spots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "aired_date",
+                    "type": "date",
+                    "label": "Aired Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "aired_time_sec",
+                    "type": "number",
+                    "label": "Aired Time Sec",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_sec",
+                    "type": "number",
+                    "label": "Duration Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "programme_name",
+                    "type": "short_text",
+                    "label": "Programme Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "creative_ref",
+                    "type": "short_text",
+                    "label": "Creative Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "classification",
+                    "type": "short_text",
+                    "label": "Classification",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_duplicate",
+                    "type": "number",
+                    "label": "Is Duplicate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_of_log_id",
+                    "type": "number",
+                    "label": "Duplicate Of Log",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_by_sec",
+                    "type": "number",
+                    "label": "Late By Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_batch",
+                    "type": "short_text",
+                    "label": "Source Batch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "log_notes",
+                    "type": "long_text",
+                    "label": "Log Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Broadcast Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:broadcast-logs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Broadcast Logs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:broadcast-logs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Broadcast Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:broadcast-logs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "replacements",
+            "title": "Replacements",
+            "icon": "Radio",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"replacements\" in Radio Advertisement Play Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Replacements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-444-radio-advertisement-play-reconciliation-app",
+                    "table": "replacements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "replacement_code": "replacement_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "original_spot_id": "original_spot_id",
+                        "original_spot_code": "original_spot_code",
+                        "replacement_band_id": "replacement_band_id",
+                        "replacement_band_code": "replacement_band_code",
+                        "proposed_date": "proposed_date",
+                        "proposed_time_sec": "proposed_time_sec",
+                        "replacement_log_uid": "replacement_log_uid",
+                        "reason": "reason",
+                        "approval_status": "approval_status",
+                        "sponsor_decision_by": "sponsor_decision_by",
+                        "sponsor_decision_at": "sponsor_decision_at",
+                        "decision_note": "decision_note",
+                        "replacement_notes": "replacement_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Radio Advertisement Play Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#141923",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Replacements",
+                    "description": "Read-only reporting view bound to SQLite table \"replacements\" in Radio Advertisement Play Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_code",
+                    "type": "short_text",
+                    "label": "Replacement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_spot_id",
+                    "type": "number",
+                    "label": "Original Spot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_spot_code",
+                    "type": "short_text",
+                    "label": "Original Spot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_band_id",
+                    "type": "number",
+                    "label": "Replacement Band",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_band_code",
+                    "type": "short_text",
+                    "label": "Replacement Band Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_date",
+                    "type": "date",
+                    "label": "Proposed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_time_sec",
+                    "type": "number",
+                    "label": "Proposed Time Sec",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_log_uid",
+                    "type": "short_text",
+                    "label": "Replacement Log Uid",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_status",
+                    "type": "short_text",
+                    "label": "Approval Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_decision_by",
+                    "type": "short_text",
+                    "label": "Sponsor Decision By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_decision_at",
+                    "type": "short_text",
+                    "label": "Sponsor Decision At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_note",
+                    "type": "short_text",
+                    "label": "Decision Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_notes",
+                    "type": "long_text",
+                    "label": "Replacement Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Replacements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Replacements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Replacements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:replacements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "statements",
+            "title": "Statements",
+            "icon": "Radio",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"statements\" in Radio Advertisement Play Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Statements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-444-radio-advertisement-play-reconciliation-app",
+                    "table": "statements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_code": "statement_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "sponsor_name": "sponsor_name",
+                        "campaign_title": "campaign_title",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "currency": "currency",
+                        "agreed_spots_count": "agreed_spots_count",
+                        "in_window_count": "in_window_count",
+                        "late_plays_count": "late_plays_count",
+                        "missed_count": "missed_count",
+                        "repeat_plays_count": "repeat_plays_count",
+                        "duplicate_logs_ignored_count": "duplicate_logs_ignored_count",
+                        "accepted_replacements_count": "accepted_replacements_count",
+                        "outstanding_count": "outstanding_count",
+                        "agreed_value_cents": "agreed_value_cents",
+                        "reconciled_value_cents": "reconciled_value_cents",
+                        "outstanding_value_cents": "outstanding_value_cents",
+                        "statement_status": "statement_status",
+                        "needs_refresh": "needs_refresh",
+                        "sealed_sha256": "sealed_sha256",
+                        "sealed_at": "sealed_at",
+                        "sealed_by": "sealed_by",
+                        "superseded_at": "superseded_at",
+                        "superseded_reason": "superseded_reason",
+                        "snapshot_json": "snapshot_json",
+                        "statement_notes": "statement_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "proof_reference": "proof_reference",
+                        "sponsor_signoff_note": "sponsor_signoff_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Radio Advertisement Play Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#141923",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Statements",
+                    "description": "Read-only reporting view bound to SQLite table \"statements\" in Radio Advertisement Play Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_code",
+                    "type": "short_text",
+                    "label": "Statement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_name",
+                    "type": "short_text",
+                    "label": "Sponsor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_title",
+                    "type": "short_text",
+                    "label": "Campaign Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_spots_count",
+                    "type": "number",
+                    "label": "Agreed Spots Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "in_window_count",
+                    "type": "number",
+                    "label": "In Window Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_plays_count",
+                    "type": "number",
+                    "label": "Late Plays Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_count",
+                    "type": "number",
+                    "label": "Missed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repeat_plays_count",
+                    "type": "number",
+                    "label": "Repeat Plays Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_logs_ignored_count",
+                    "type": "number",
+                    "label": "Duplicate Logs Ignored Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_replacements_count",
+                    "type": "number",
+                    "label": "Accepted Replacements Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_count",
+                    "type": "number",
+                    "label": "Outstanding Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_value_cents",
+                    "type": "number",
+                    "label": "Agreed Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciled_value_cents",
+                    "type": "number",
+                    "label": "Reconciled Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_value_cents",
+                    "type": "number",
+                    "label": "Outstanding Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_status",
+                    "type": "short_text",
+                    "label": "Statement Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_refresh",
+                    "type": "number",
+                    "label": "Needs Refresh",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_at",
+                    "type": "short_text",
+                    "label": "Superseded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_reason",
+                    "type": "long_text",
+                    "label": "Superseded Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_notes",
+                    "type": "long_text",
+                    "label": "Statement Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_reference",
+                    "type": "short_text",
+                    "label": "Proof Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_signoff_note",
+                    "type": "short_text",
+                    "label": "Sponsor Signoff Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Statements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:statements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-444-radio-advertisement-play-reconciliation-app",
+            "name": "Radio Advertisement Play Reconciliation",
+            "description": "Compare sold radio sponsorship spots by programme and time band against supplied broadcast metadata logs, deduplicate repeated log IDs, hold late or missed placements outstanding until sponsor replacements are accepted, and seal immutable sponsor proof sheets.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#141923",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-444-radio-advertisement-play-reconciliation-forms",
+            "name": "Radio Advertisement Play Reconciliation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Radio Advertisement Play Reconciliation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-444-radio-advertisement-play-reconciliation-app",
+                "linkedSoftnAppId": "@packApp:fl-444-radio-advertisement-play-reconciliation-app"
+            },
+            "theme": {
+                "primaryColor": "#141923",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "time-bands",
+                    "displayName": "Time Bands",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "campaigns",
+                    "displayName": "Campaigns",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "spots",
+                    "displayName": "Spots",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "broadcast-logs",
+                    "displayName": "Broadcast Logs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "replacements",
+                    "displayName": "Replacements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "statements",
+                    "displayName": "Statements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_time_bands",
+                    "kind": "chart",
+                    "name": "Total Time Bands",
+                    "spec": {
+                        "formId": "@pack:time-bands",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_time_bands",
+                    "kind": "chart",
+                    "name": "Time Bands by Status",
+                    "spec": {
+                        "formId": "@pack:time-bands",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_campaigns",
+                    "kind": "chart",
+                    "name": "Total Campaigns",
+                    "spec": {
+                        "formId": "@pack:campaigns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_spots",
+                    "kind": "chart",
+                    "name": "Total Spots",
+                    "spec": {
+                        "formId": "@pack:spots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_broadcast_logs",
+                    "kind": "chart",
+                    "name": "Total Broadcast Logs",
+                    "spec": {
+                        "formId": "@pack:broadcast-logs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Time Bands",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:time-bands",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Time Bands by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:time-bands",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Spots",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:spots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Broadcast Logs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:broadcast-logs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "time-bands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "time-bands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "spots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "broadcast-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "broadcast-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "time-bands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "time-bands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "spots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "broadcast-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "broadcast-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

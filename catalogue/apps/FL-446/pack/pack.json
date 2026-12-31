@@ -1,0 +1,66 @@
+{
+    "id": "fl-446-mine-dispatch-plan-actual-assignments",
+    "slug": "fl-446-mine-dispatch-plan-actual-assignments",
+    "catalogueId": "FL-446",
+    "name": "Mine Dispatch Plan",
+    "shortName": "Mine Dispatch Plan",
+    "description": "Compare planned truck-to-loader shift allocations against time-stamped actual dispatch assignments, calculate exact integer on-plan, reassigned off-plan, and unassigned minutes by work area, flag overlapping actual records, and seal immutable shift reviews without issuing live machine commands.",
+    "icon": "Truck",
+    "category": "Mining dispatch and maintenance",
+    "tags": [
+        "fl-446",
+        "mining",
+        "dispatch",
+        "haul-trucks",
+        "loaders",
+        "shift-reconciliation",
+        "variance"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-446-mine-dispatch-plan-actual-assignments.softn",
+    "softnArchiveSha256": "a3ad024e49ebadfd6933eb1e147fee8aeb973ee5916200dc55ee74835155c44a",
+    "softnPackAppId": "fl-446-mine-dispatch-plan-actual-assignments-app",
+    "formsPackAppId": "fl-446-mine-dispatch-plan-actual-assignments-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Perth",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "dispatch_shifts": 2,
+            "haul_trucks": 3,
+            "pit_loaders": 3,
+            "reassignment_reasons": 4,
+            "planned_intervals": 4,
+            "actual_intervals": 8
+        }
+    },
+    "tables": [
+        "haul_trucks",
+        "pit_loaders",
+        "reassignment_reasons",
+        "dispatch_shifts",
+        "planned_intervals",
+        "actual_intervals"
+    ],
+    "writableTables": [
+        "haul_trucks"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

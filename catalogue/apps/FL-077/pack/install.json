@@ -1,0 +1,2532 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-077-csa-box-orders",
+        "name": "FL-077 · Community Supported Agriculture Box Orders (SoftN + Reports)",
+        "description": "CSA weekly harvest allocation, box size distribution, produce substitutions, pickup hub check-off rosters with mutually exclusive subscriber collection vs charity donation handovers, missed-pickup tracking, and manual subscription billing. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-077",
+            "FL-077",
+            "CSA shares",
+            "produce subscriptions",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "plans",
+            "title": "Plans",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"plans\" in FL-077 · Community Supported Agriculture Box Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-077-csa-box-orders-app",
+                    "table": "plans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_code": "plan_code",
+                        "plan_name": "plan_name",
+                        "size_tier": "size_tier",
+                        "target_weight_grams": "target_weight_grams",
+                        "weekly_price_cents": "weekly_price_cents",
+                        "grower_wholesale_cost_cents": "grower_wholesale_cost_cents",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-077 · Community Supported Agriculture Box Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plans",
+                    "description": "Read-only reporting view bound to SQLite table \"plans\" in FL-077 · Community Supported Agriculture Box Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_code",
+                    "type": "short_text",
+                    "label": "Plan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_name",
+                    "type": "short_text",
+                    "label": "Plan Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_tier",
+                    "type": "short_text",
+                    "label": "Size Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_weight_grams",
+                    "type": "number",
+                    "label": "Target Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weekly_price_cents",
+                    "type": "number",
+                    "label": "Weekly Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grower_wholesale_cost_cents",
+                    "type": "number",
+                    "label": "Grower Wholesale Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Plans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plans",
+                                "titleField": "plan_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "hubs",
+            "title": "Hubs",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"hubs\" in FL-077 · Community Supported Agriculture Box Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Hubs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-077-csa-box-orders-app",
+                    "table": "hubs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "hub_code": "hub_code",
+                        "hub_name": "hub_name",
+                        "street_address": "street_address",
+                        "suburb_state": "suburb_state",
+                        "pickup_window_label": "pickup_window_label",
+                        "max_boxes": "max_boxes",
+                        "delivery_fee_cents": "delivery_fee_cents",
+                        "host_contact_name": "host_contact_name",
+                        "host_phone": "host_phone",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-077 · Community Supported Agriculture Box Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Hubs",
+                    "description": "Read-only reporting view bound to SQLite table \"hubs\" in FL-077 · Community Supported Agriculture Box Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hub_code",
+                    "type": "short_text",
+                    "label": "Hub Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hub_name",
+                    "type": "short_text",
+                    "label": "Hub Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_state",
+                    "type": "short_text",
+                    "label": "Suburb State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_window_label",
+                    "type": "short_text",
+                    "label": "Pickup Window Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_boxes",
+                    "type": "number",
+                    "label": "Max Boxes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "host_contact_name",
+                    "type": "short_text",
+                    "label": "Host Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "host_phone",
+                    "type": "phone",
+                    "label": "Host Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Hubs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hubs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Hubs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hubs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Hubs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:hubs",
+                                "titleField": "hub_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "households",
+            "title": "Households",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in FL-077 · Community Supported Agriculture Box Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Households",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-077-csa-box-orders-app",
+                    "table": "households",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "household_code": "household_code",
+                        "household_name": "household_name",
+                        "primary_contact": "primary_contact",
+                        "phone": "phone",
+                        "email": "email",
+                        "street_address": "street_address",
+                        "dietary_notes": "dietary_notes",
+                        "missed_box_preference": "missed_box_preference",
+                        "preferred_charity": "preferred_charity",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-077 · Community Supported Agriculture Box Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Households",
+                    "description": "Read-only reporting view bound to SQLite table \"households\" in FL-077 · Community Supported Agriculture Box Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_code",
+                    "type": "short_text",
+                    "label": "Household Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "household_name",
+                    "type": "short_text",
+                    "label": "Household Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_contact",
+                    "type": "short_text",
+                    "label": "Primary Contact",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_notes",
+                    "type": "long_text",
+                    "label": "Dietary Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_box_preference",
+                    "type": "short_text",
+                    "label": "Missed Box Preference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_charity",
+                    "type": "short_text",
+                    "label": "Preferred Charity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Households by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:households",
+                                "titleField": "household_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shares",
+            "title": "Shares",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shares\" in FL-077 · Community Supported Agriculture Box Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shares",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-077-csa-box-orders-app",
+                    "table": "shares",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "share_code": "share_code",
+                        "household_id": "household_id",
+                        "plan_id": "plan_id",
+                        "hub_id": "hub_id",
+                        "owner_user_id": "owner_user_id",
+                        "external_ref_id": "external_ref_id",
+                        "season_name": "season_name",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "weeks_count": "weeks_count",
+                        "weekly_price_snapshot_cents": "weekly_price_snapshot_cents",
+                        "delivery_fee_snapshot_cents": "delivery_fee_snapshot_cents",
+                        "gst_percent_snapshot": "gst_percent_snapshot",
+                        "grower_cost_snapshot_cents": "grower_cost_snapshot_cents",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "total_inc_gst_cents": "total_inc_gst_cents",
+                        "paid_cents": "paid_cents",
+                        "outstanding_cents": "outstanding_cents",
+                        "payment_status": "payment_status",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "invoice_reference": "invoice_reference"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-077 · Community Supported Agriculture Box Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shares",
+                    "description": "Read-only reporting view bound to SQLite table \"shares\" in FL-077 · Community Supported Agriculture Box Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "share_code",
+                    "type": "short_text",
+                    "label": "Share Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "household_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plans",
+                        "displayFieldIds": [
+                            "plan_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "hub_id",
+                    "type": "linked_record",
+                    "label": "Hub",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:hubs",
+                        "displayFieldIds": [
+                            "hub_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "season_name",
+                    "type": "short_text",
+                    "label": "Season Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weeks_count",
+                    "type": "number",
+                    "label": "Weeks Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weekly_price_snapshot_cents",
+                    "type": "number",
+                    "label": "Weekly Price Snapshot (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_snapshot_cents",
+                    "type": "number",
+                    "label": "Delivery Fee Snapshot (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_percent_snapshot",
+                    "type": "number",
+                    "label": "GST Percent Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grower_cost_snapshot_cents",
+                    "type": "number",
+                    "label": "Grower Cost Snapshot (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_inc_gst_cents",
+                    "type": "number",
+                    "label": "Total Inc GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_cents",
+                    "type": "number",
+                    "label": "Outstanding (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_reference",
+                    "type": "short_text",
+                    "label": "Invoice Reference",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shares",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shares by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shares",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shares",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shares",
+                                "titleField": "invoice_reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "harvests",
+            "title": "Harvests",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"harvests\" in FL-077 · Community Supported Agriculture Box Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Harvests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-077-csa-box-orders-app",
+                    "table": "harvests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "harvest_code": "harvest_code",
+                        "harvest_date": "harvest_date",
+                        "pickup_date": "pickup_date",
+                        "week_label": "week_label",
+                        "status": "status",
+                        "boxes_packed_count": "boxes_packed_count",
+                        "collected_count": "collected_count",
+                        "donated_count": "donated_count",
+                        "skipped_count": "skipped_count",
+                        "expired_count": "expired_count",
+                        "internal_harvest_notes": "internal_harvest_notes",
+                        "harvest_photo_url": "harvest_photo_url",
+                        "closed_at": "closed_at",
+                        "closed_by": "closed_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-077 · Community Supported Agriculture Box Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Harvests",
+                    "description": "Read-only reporting view bound to SQLite table \"harvests\" in FL-077 · Community Supported Agriculture Box Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "harvest_code",
+                    "type": "short_text",
+                    "label": "Harvest Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "harvest_date",
+                    "type": "date",
+                    "label": "Harvest Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_date",
+                    "type": "date",
+                    "label": "Pickup Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "week_label",
+                    "type": "short_text",
+                    "label": "Week Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "boxes_packed_count",
+                    "type": "number",
+                    "label": "Boxes Packed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_count",
+                    "type": "number",
+                    "label": "Collected Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "donated_count",
+                    "type": "number",
+                    "label": "Donated Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "skipped_count",
+                    "type": "number",
+                    "label": "Skipped Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expired_count",
+                    "type": "number",
+                    "label": "Expired Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_harvest_notes",
+                    "type": "long_text",
+                    "label": "Internal Harvest Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "harvest_photo_url",
+                    "type": "url",
+                    "label": "Harvest Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_at",
+                    "type": "short_text",
+                    "label": "Closed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_by",
+                    "type": "short_text",
+                    "label": "Closed By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Harvests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:harvests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Harvests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:harvests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Harvests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:harvests",
+                                "titleField": "harvest_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contents",
+            "title": "Contents",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contents\" in FL-077 · Community Supported Agriculture Box Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contents",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-077-csa-box-orders-app",
+                    "table": "contents",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "harvest_id": "harvest_id",
+                        "produce_name": "produce_name",
+                        "variety_or_farm": "variety_or_farm",
+                        "unit_label": "unit_label",
+                        "available_qty": "available_qty",
+                        "small_qty": "small_qty",
+                        "standard_qty": "standard_qty",
+                        "family_qty": "family_qty",
+                        "unit_grams": "unit_grams",
+                        "wholesale_unit_cost_cents": "wholesale_unit_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-077 · Community Supported Agriculture Box Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contents",
+                    "description": "Read-only reporting view bound to SQLite table \"contents\" in FL-077 · Community Supported Agriculture Box Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "harvest_id",
+                    "type": "linked_record",
+                    "label": "Harvest",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:harvests",
+                        "displayFieldIds": [
+                            "harvest_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "produce_name",
+                    "type": "short_text",
+                    "label": "Produce Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variety_or_farm",
+                    "type": "short_text",
+                    "label": "Variety Or Farm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_qty",
+                    "type": "number",
+                    "label": "Available Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "small_qty",
+                    "type": "number",
+                    "label": "Small Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standard_qty",
+                    "type": "number",
+                    "label": "Standard Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "family_qty",
+                    "type": "number",
+                    "label": "Family Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_grams",
+                    "type": "number",
+                    "label": "Unit Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_unit_cost_cents",
+                    "type": "number",
+                    "label": "Wholesale Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contents",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contents",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contents",
+                                "titleField": "produce_name",
+                                "limit": 10,
+                                "subtitleField": "variety_or_farm"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "boxes",
+            "title": "Boxes",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"boxes\" in FL-077 · Community Supported Agriculture Box Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Boxes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-077-csa-box-orders-app",
+                    "table": "boxes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "box_code": "box_code",
+                        "harvest_id": "harvest_id",
+                        "share_id": "share_id",
+                        "household_id": "household_id",
+                        "plan_id": "plan_id",
+                        "hub_id": "hub_id",
+                        "owner_user_id": "owner_user_id",
+                        "size_tier": "size_tier",
+                        "packed_weight_grams": "packed_weight_grams",
+                        "fulfilment_status": "fulfilment_status",
+                        "collected_at": "collected_at",
+                        "collected_by_name": "collected_by_name",
+                        "donated_at": "donated_at",
+                        "donation_recipient": "donation_recipient",
+                        "donation_notes": "donation_notes",
+                        "substitution_notes": "substitution_notes",
+                        "proof_photo_url": "proof_photo_url",
+                        "internal_pack_notes": "internal_pack_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-077 · Community Supported Agriculture Box Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Boxes",
+                    "description": "Read-only reporting view bound to SQLite table \"boxes\" in FL-077 · Community Supported Agriculture Box Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_code",
+                    "type": "short_text",
+                    "label": "Box Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "harvest_id",
+                    "type": "linked_record",
+                    "label": "Harvest",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:harvests",
+                        "displayFieldIds": [
+                            "harvest_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "share_id",
+                    "type": "linked_record",
+                    "label": "Share",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shares",
+                        "displayFieldIds": [
+                            "invoice_reference",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "household_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plans",
+                        "displayFieldIds": [
+                            "plan_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "hub_id",
+                    "type": "linked_record",
+                    "label": "Hub",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:hubs",
+                        "displayFieldIds": [
+                            "hub_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_tier",
+                    "type": "short_text",
+                    "label": "Size Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packed_weight_grams",
+                    "type": "number",
+                    "label": "Packed Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fulfilment_status",
+                    "type": "short_text",
+                    "label": "Fulfilment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_at",
+                    "type": "short_text",
+                    "label": "Collected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "donated_at",
+                    "type": "short_text",
+                    "label": "Donated At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "donation_recipient",
+                    "type": "short_text",
+                    "label": "Donation Recipient",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "donation_notes",
+                    "type": "long_text",
+                    "label": "Donation Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substitution_notes",
+                    "type": "long_text",
+                    "label": "Substitution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_photo_url",
+                    "type": "url",
+                    "label": "Proof Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_pack_notes",
+                    "type": "long_text",
+                    "label": "Internal Pack Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Boxes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:boxes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Boxes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:boxes",
+                                "titleField": "box_code",
+                                "limit": 10,
+                                "subtitleField": "size_tier"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pickups",
+            "title": "Pickups",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pickups\" in FL-077 · Community Supported Agriculture Box Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pickups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-077-csa-box-orders-app",
+                    "table": "pickups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pickup_code": "pickup_code",
+                        "box_id": "box_id",
+                        "harvest_id": "harvest_id",
+                        "household_id": "household_id",
+                        "hub_id": "hub_id",
+                        "owner_user_id": "owner_user_id",
+                        "event_type": "event_type",
+                        "recipient_name": "recipient_name",
+                        "recorded_by": "recorded_by",
+                        "recorded_at": "recorded_at",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "proof_photo_url": "proof_photo_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-077 · Community Supported Agriculture Box Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pickups",
+                    "description": "Read-only reporting view bound to SQLite table \"pickups\" in FL-077 · Community Supported Agriculture Box Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_code",
+                    "type": "short_text",
+                    "label": "Pickup Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "box_id",
+                    "type": "linked_record",
+                    "label": "Box",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boxes",
+                        "displayFieldIds": [
+                            "box_code",
+                            "size_tier"
+                        ]
+                    }
+                },
+                {
+                    "id": "harvest_id",
+                    "type": "linked_record",
+                    "label": "Harvest",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:harvests",
+                        "displayFieldIds": [
+                            "harvest_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "household_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "hub_id",
+                    "type": "linked_record",
+                    "label": "Hub",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:hubs",
+                        "displayFieldIds": [
+                            "hub_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_name",
+                    "type": "short_text",
+                    "label": "Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_photo_url",
+                    "type": "url",
+                    "label": "Proof Photo URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pickups",
+                                "titleField": "pickup_code",
+                                "limit": 10,
+                                "subtitleField": "event_type"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-077 · Community Supported Agriculture Box Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-077-csa-box-orders-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "share_id": "share_id",
+                        "household_id": "household_id",
+                        "owner_user_id": "owner_user_id",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "voided_by": "voided_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-077 · Community Supported Agriculture Box Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-077 · Community Supported Agriculture Box Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "share_id",
+                    "type": "linked_record",
+                    "label": "Share",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shares",
+                        "displayFieldIds": [
+                            "invoice_reference",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "household_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-077-csa-box-orders-app",
+            "name": "FL-077 · Community Supported Agriculture Box Orders",
+            "description": "CSA weekly harvest allocation, box size distribution, produce substitutions, pickup hub check-off rosters with mutually exclusive subscriber collection vs charity donation handovers, missed-pickup tracking, and manual subscription billing.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-077-csa-box-orders-forms",
+            "name": "FL-077 · Community Supported Agriculture Box Orders Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-077 · Community Supported Agriculture Box Orders's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-077-csa-box-orders-app",
+                "linkedSoftnAppId": "@packApp:fl-077-csa-box-orders-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "plans",
+                    "displayName": "Plans",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "hubs",
+                    "displayName": "Hubs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "households",
+                    "displayName": "Households",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shares",
+                    "displayName": "Shares",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "harvests",
+                    "displayName": "Harvests",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contents",
+                    "displayName": "Contents",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "boxes",
+                    "displayName": "Boxes",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pickups",
+                    "displayName": "Pickups",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 8,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_plans",
+                    "kind": "chart",
+                    "name": "Total Plans",
+                    "spec": {
+                        "formId": "@pack:plans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_plans",
+                    "kind": "chart",
+                    "name": "Plans by Status",
+                    "spec": {
+                        "formId": "@pack:plans",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_hubs",
+                    "kind": "chart",
+                    "name": "Total Hubs",
+                    "spec": {
+                        "formId": "@pack:hubs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_hubs",
+                    "kind": "chart",
+                    "name": "Hubs by Status",
+                    "spec": {
+                        "formId": "@pack:hubs",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_households",
+                    "kind": "chart",
+                    "name": "Total Households",
+                    "spec": {
+                        "formId": "@pack:households",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_shares",
+                    "kind": "chart",
+                    "name": "Total Shares",
+                    "spec": {
+                        "formId": "@pack:shares",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Plans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:plans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Hubs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:hubs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Hubs by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:hubs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Households",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Shares",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hubs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hubs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "harvests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "harvests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hubs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hubs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "harvests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "harvests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

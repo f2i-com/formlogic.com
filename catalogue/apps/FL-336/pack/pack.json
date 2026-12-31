@@ -1,0 +1,66 @@
+{
+    "id": "fl-336-software-usage-allowances-overage-review",
+    "slug": "fl-336-software-usage-allowances-overage-review",
+    "catalogueId": "FL-336",
+    "name": "Software Usage Allowances & Overage Review",
+    "shortName": "Software Usage Allowances & Overage Review",
+    "description": "Import metered API and SaaS usage events by customer and product, apply dated plan allowances, separate late data and duplicate replays, and review draft overage statements without automatic invoicing.",
+    "icon": "Activity",
+    "category": "SaaS & IT operations",
+    "tags": [
+        "fl-336",
+        "saas-metering",
+        "usage-allowances",
+        "overage-review",
+        "api-billing",
+        "event-deduplication",
+        "draft-statements"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-336-software-usage-allowances-overage-review.softn",
+    "softnArchiveSha256": "be051a4e602d8c7042286b90245343dc5ff99314ad397871e768450fd7452595",
+    "softnPackAppId": "fl-336-software-usage-allowances-overage-review-app",
+    "formsPackAppId": "fl-336-software-usage-allowances-overage-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "accounts": 2,
+            "metrics": 2,
+            "plan_versions": 2,
+            "periods": 2,
+            "events": 11,
+            "adjustments": 1
+        }
+    },
+    "tables": [
+        "accounts",
+        "metrics",
+        "plan_versions",
+        "periods",
+        "events",
+        "adjustments"
+    ],
+    "writableTables": [
+        "accounts"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,68 @@
+{
+    "id": "fl-435-repair-loan-device-pool",
+    "slug": "fl-435-repair-loan-device-pool",
+    "catalogueId": "FL-435",
+    "name": "Repair Loan Pool",
+    "shortName": "Repair Loan Pool",
+    "description": "Pair temporary loaner devices with open electronics repairs, track issued chargers and extensions, show overdue loans and post-repair recovery gaps independently of repair stage, and block unit reissue until return clearance is signed off without collecting customer data or credentials.",
+    "icon": "Laptop",
+    "category": "Electronics repair and reuse",
+    "tags": [
+        "fl-435",
+        "electronics-repair",
+        "loan-pool",
+        "loaner-devices",
+        "service-centre",
+        "accessories",
+        "clearance"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-435-repair-loan-device-pool.softn",
+    "softnArchiveSha256": "8846bbf09b2494333ff03d28060b7a62e8a20c5d7593d5847f92b70336b90d12",
+    "softnPackAppId": "fl-435-repair-loan-device-pool-app",
+    "formsPackAppId": "fl-435-repair-loan-device-pool-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "loan_units": 5,
+            "borrower_codes": 4,
+            "repairs": 4,
+            "loan_issues": 4,
+            "loan_accessories": 6,
+            "loan_returns": 2,
+            "clearance_signoffs": 1
+        }
+    },
+    "tables": [
+        "loan_units",
+        "borrower_codes",
+        "repairs",
+        "loan_issues",
+        "loan_accessories",
+        "loan_returns",
+        "clearance_signoffs"
+    ],
+    "writableTables": [
+        "loan_units"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

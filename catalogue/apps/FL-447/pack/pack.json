@@ -1,0 +1,60 @@
+{
+    "id": "fl-447-mine-payload-scale-comparison",
+    "slug": "fl-447-mine-payload-scale-comparison",
+    "catalogueId": "FL-447",
+    "name": "Mine Payload Scale Comparison",
+    "shortName": "Mine Payload Scale Comparison",
+    "description": "Pair truck payload readings with independent origin scale records for the same loads, group signed differences by truck and shift, isolate unmatched or ambiguous readings separately, and seal evidence-only comparison reviews without calibration or certification claims.",
+    "icon": "Scale",
+    "category": "Mining and resources",
+    "tags": [
+        "fl-447"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-447-mine-payload-scale-comparison.softn",
+    "softnArchiveSha256": "095c4d8bd82e41c93a5674846c99766619c6ddc5555c117787f9a99247d46c0b",
+    "softnPackAppId": "fl-447-mine-payload-scale-comparison-app",
+    "formsPackAppId": "fl-447-mine-payload-scale-comparison-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Perth",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "trucks": 3,
+            "load_references": 9,
+            "onboard_readings": 10,
+            "reference_readings": 9,
+            "scale_differences": 7,
+            "comparison_reviews": 2
+        }
+    },
+    "tables": [
+        "trucks",
+        "load_references",
+        "onboard_readings",
+        "reference_readings",
+        "scale_differences",
+        "comparison_reviews"
+    ],
+    "writableTables": [
+        "trucks"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

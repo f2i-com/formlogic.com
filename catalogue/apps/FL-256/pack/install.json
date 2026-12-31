@@ -1,0 +1,2351 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-256-supplier-statement-reconciliation",
+        "name": "Supplier Statement Reconciliation (SoftN + Forms)",
+        "description": "Line up supplier statements against recorded bills, credit notes, and payments. Detect missing entries, transposed references, and unmatched opening balances, build single-use match groups, and export reviewer-approved reconciliation packs.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-256",
+            "supplier-statements",
+            "bookkeeping",
+            "accounts-payable",
+            "reconciliation"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "suppliers",
+            "title": "Suppliers",
+            "icon": "Scale",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"suppliers\" in Supplier Statement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Suppliers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-256-supplier-statement-reconciliation-app",
+                    "table": "suppliers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "supplier_code": "supplier_code",
+                        "name": "name",
+                        "abn": "abn",
+                        "account_number": "account_number",
+                        "contact_name": "contact_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "status": "status",
+                        "payment_terms_days": "payment_terms_days"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Suppliers",
+                    "description": "Synced live to SQLite table \"suppliers\" in Supplier Statement Reconciliation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_number",
+                    "type": "short_text",
+                    "label": "Account Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_terms_days",
+                    "type": "number",
+                    "label": "Payment Terms Days",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Suppliers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:suppliers",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "statements",
+            "title": "Statements",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"statements\" in Supplier Statement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Statements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-256-supplier-statement-reconciliation-app",
+                    "table": "statements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "supplier_id": "supplier_id",
+                        "statement_ref": "statement_ref",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "statement_date": "statement_date",
+                        "opening_balance_cents": "opening_balance_cents",
+                        "closing_balance_cents": "closing_balance_cents",
+                        "recorded_opening_balance_cents": "recorded_opening_balance_cents",
+                        "opening_variance_cents": "opening_variance_cents",
+                        "statement_lines_net_cents": "statement_lines_net_cents",
+                        "matched_statement_cents": "matched_statement_cents",
+                        "matched_ledger_cents": "matched_ledger_cents",
+                        "unmatched_statement_cents": "unmatched_statement_cents",
+                        "unmatched_ledger_cents": "unmatched_ledger_cents",
+                        "closing_variance_cents": "closing_variance_cents",
+                        "open_exceptions_count": "open_exceptions_count",
+                        "status": "status",
+                        "signoff_status": "signoff_status",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref",
+                        "external_statement_id": "external_statement_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Supplier Statement Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Statements",
+                    "description": "Read-only reporting view bound to SQLite table \"statements\" in Supplier Statement Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "statement_ref",
+                    "type": "short_text",
+                    "label": "Statement Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_date",
+                    "type": "date",
+                    "label": "Statement Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_balance_cents",
+                    "type": "number",
+                    "label": "Opening Balance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_balance_cents",
+                    "type": "number",
+                    "label": "Closing Balance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_opening_balance_cents",
+                    "type": "number",
+                    "label": "Recorded Opening Balance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_variance_cents",
+                    "type": "number",
+                    "label": "Opening Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_lines_net_cents",
+                    "type": "number",
+                    "label": "Statement Lines Net (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_statement_cents",
+                    "type": "number",
+                    "label": "Matched Statement (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_ledger_cents",
+                    "type": "number",
+                    "label": "Matched Ledger (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unmatched_statement_cents",
+                    "type": "number",
+                    "label": "Unmatched Statement (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unmatched_ledger_cents",
+                    "type": "number",
+                    "label": "Unmatched Ledger (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_variance_cents",
+                    "type": "number",
+                    "label": "Closing Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exceptions_count",
+                    "type": "number",
+                    "label": "Open Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_status",
+                    "type": "short_text",
+                    "label": "Signoff Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_statement_id",
+                    "type": "short_text",
+                    "label": "External Statement",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Statements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:statements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "statement-lines",
+            "title": "Statement Lines",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"statement_lines\" in Supplier Statement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Statement Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-256-supplier-statement-reconciliation-app",
+                    "table": "statement_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_id": "statement_id",
+                        "supplier_id": "supplier_id",
+                        "line_type": "line_type",
+                        "reference": "reference",
+                        "normalized_ref": "normalized_ref",
+                        "line_date": "line_date",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "signed_cents": "signed_cents",
+                        "match_status": "match_status",
+                        "active_match_group_id": "active_match_group_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Supplier Statement Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Statement Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"statement_lines\" in Supplier Statement Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_id",
+                    "type": "linked_record",
+                    "label": "Statement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:statements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "line_type",
+                    "type": "short_text",
+                    "label": "Line Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "normalized_ref",
+                    "type": "short_text",
+                    "label": "Normalized Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_date",
+                    "type": "date",
+                    "label": "Line Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_cents",
+                    "type": "number",
+                    "label": "Signed (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "match_status",
+                    "type": "short_text",
+                    "label": "Match Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_match_group_id",
+                    "type": "number",
+                    "label": "Active Match Group",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Statement Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statement-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Statement Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:statement-lines",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "ledger-entries",
+            "title": "Ledger Entries",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"ledger_entries\" in Supplier Statement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Ledger Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-256-supplier-statement-reconciliation-app",
+                    "table": "ledger_entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "supplier_id": "supplier_id",
+                        "entry_type": "entry_type",
+                        "reference": "reference",
+                        "normalized_ref": "normalized_ref",
+                        "entry_date": "entry_date",
+                        "due_date": "due_date",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "signed_cents": "signed_cents",
+                        "match_status": "match_status",
+                        "active_match_group_id": "active_match_group_id",
+                        "revision_number": "revision_number",
+                        "revision_reason": "revision_reason",
+                        "status": "status",
+                        "import_batch_ref": "import_batch_ref",
+                        "gst_cents": "gst_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Supplier Statement Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Ledger Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"ledger_entries\" in Supplier Statement Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_type",
+                    "type": "short_text",
+                    "label": "Entry Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "normalized_ref",
+                    "type": "short_text",
+                    "label": "Normalized Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_date",
+                    "type": "date",
+                    "label": "Entry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_cents",
+                    "type": "number",
+                    "label": "Signed (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "match_status",
+                    "type": "short_text",
+                    "label": "Match Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_match_group_id",
+                    "type": "number",
+                    "label": "Active Match Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_reason",
+                    "type": "long_text",
+                    "label": "Revision Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Ledger Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:ledger-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Ledger Entries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:ledger-entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Ledger Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:ledger-entries",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "match-groups",
+            "title": "Match Groups",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"match_groups\" in Supplier Statement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Match Groups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-256-supplier-statement-reconciliation-app",
+                    "table": "match_groups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_id": "statement_id",
+                        "supplier_id": "supplier_id",
+                        "group_code": "group_code",
+                        "match_mode": "match_mode",
+                        "statement_net_cents": "statement_net_cents",
+                        "ledger_net_cents": "ledger_net_cents",
+                        "variance_cents": "variance_cents",
+                        "status": "status",
+                        "note": "note",
+                        "void_reason": "void_reason",
+                        "created_by": "created_by",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Supplier Statement Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Match Groups",
+                    "description": "Read-only reporting view bound to SQLite table \"match_groups\" in Supplier Statement Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_id",
+                    "type": "linked_record",
+                    "label": "Statement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:statements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "group_code",
+                    "type": "short_text",
+                    "label": "Group Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "match_mode",
+                    "type": "short_text",
+                    "label": "Match Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_net_cents",
+                    "type": "number",
+                    "label": "Statement Net (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ledger_net_cents",
+                    "type": "number",
+                    "label": "Ledger Net (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "note",
+                    "type": "short_text",
+                    "label": "Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Match Groups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:match-groups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Match Groups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:match-groups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Match Groups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:match-groups",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "match-group-items",
+            "title": "Match Group Items",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"match_group_items\" in Supplier Statement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Match Group Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-256-supplier-statement-reconciliation-app",
+                    "table": "match_group_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "match_group_id": "match_group_id",
+                        "statement_id": "statement_id",
+                        "item_kind": "item_kind",
+                        "statement_line_id": "statement_line_id",
+                        "ledger_entry_id": "ledger_entry_id",
+                        "signed_cents": "signed_cents",
+                        "is_active": "is_active"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Supplier Statement Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Match Group Items",
+                    "description": "Read-only reporting view bound to SQLite table \"match_group_items\" in Supplier Statement Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "match_group_id",
+                    "type": "linked_record",
+                    "label": "Match Group",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:match-groups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "statement_id",
+                    "type": "linked_record",
+                    "label": "Statement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:statements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_kind",
+                    "type": "short_text",
+                    "label": "Item Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_line_id",
+                    "type": "linked_record",
+                    "label": "Statement Line",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:statement-lines",
+                        "displayFieldIds": [
+                            "reference",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "ledger_entry_id",
+                    "type": "linked_record",
+                    "label": "Ledger Entry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:ledger-entries",
+                        "displayFieldIds": [
+                            "reference",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "signed_cents",
+                    "type": "number",
+                    "label": "Signed (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_active",
+                    "type": "number",
+                    "label": "Is Active",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Match Group Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:match-group-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Match Group Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:match-group-items",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "item_kind"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exceptions",
+            "title": "Exceptions",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in Supplier Statement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-256-supplier-statement-reconciliation-app",
+                    "table": "exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_id": "statement_id",
+                        "supplier_id": "supplier_id",
+                        "exception_type": "exception_type",
+                        "exception_key": "exception_key",
+                        "statement_line_id": "statement_line_id",
+                        "ledger_entry_id": "ledger_entry_id",
+                        "statement_ref": "statement_ref",
+                        "ledger_ref": "ledger_ref",
+                        "variance_cents": "variance_cents",
+                        "summary": "summary",
+                        "status": "status",
+                        "resolution_type": "resolution_type",
+                        "resolution_note": "resolution_note",
+                        "opened_by": "opened_by",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Supplier Statement Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in Supplier Statement Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_id",
+                    "type": "linked_record",
+                    "label": "Statement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:statements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_key",
+                    "type": "short_text",
+                    "label": "Exception Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_line_id",
+                    "type": "linked_record",
+                    "label": "Statement Line",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:statement-lines",
+                        "displayFieldIds": [
+                            "reference",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "ledger_entry_id",
+                    "type": "linked_record",
+                    "label": "Ledger Entry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:ledger-entries",
+                        "displayFieldIds": [
+                            "reference",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "statement_ref",
+                    "type": "short_text",
+                    "label": "Statement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ledger_ref",
+                    "type": "short_text",
+                    "label": "Ledger Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_type",
+                    "type": "short_text",
+                    "label": "Resolution Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_by",
+                    "type": "short_text",
+                    "label": "Opened By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exceptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "statement-signoffs",
+            "title": "Statement Signoffs",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"statement_signoffs\" in Supplier Statement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Statement Signoffs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-256-supplier-statement-reconciliation-app",
+                    "table": "statement_signoffs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_id": "statement_id",
+                        "supplier_id": "supplier_id",
+                        "decision": "decision",
+                        "reviewer_id": "reviewer_id",
+                        "reviewer_name": "reviewer_name",
+                        "reviewer_role": "reviewer_role",
+                        "reason": "reason",
+                        "opening_variance_snapshot": "opening_variance_snapshot",
+                        "closing_variance_snapshot": "closing_variance_snapshot",
+                        "matched_ledger_snapshot": "matched_ledger_snapshot",
+                        "open_exceptions_snapshot": "open_exceptions_snapshot",
+                        "is_current": "is_current",
+                        "superseded_by_signoff_id": "superseded_by_signoff_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Supplier Statement Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Statement Signoffs",
+                    "description": "Read-only reporting view bound to SQLite table \"statement_signoffs\" in Supplier Statement Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_id",
+                    "type": "linked_record",
+                    "label": "Statement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:statements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_id",
+                    "type": "short_text",
+                    "label": "Reviewer",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_name",
+                    "type": "short_text",
+                    "label": "Reviewer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_role",
+                    "type": "short_text",
+                    "label": "Reviewer Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_variance_snapshot",
+                    "type": "number",
+                    "label": "Opening Variance Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_variance_snapshot",
+                    "type": "number",
+                    "label": "Closing Variance Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_ledger_snapshot",
+                    "type": "number",
+                    "label": "Matched Ledger Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exceptions_snapshot",
+                    "type": "number",
+                    "label": "Open Exceptions Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current",
+                    "type": "number",
+                    "label": "Is Current",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_signoff_id",
+                    "type": "number",
+                    "label": "Superseded By Signoff",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Statement Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statement-signoffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Statement Signoffs by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statement-signoffs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Statement Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:statement-signoffs",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-256-supplier-statement-reconciliation-app",
+            "name": "Supplier Statement Reconciliation",
+            "description": "Line up supplier statements against recorded bills, credit notes, and payments. Detect missing entries, transposed references, and unmatched opening balances, build single-use match groups, and export reviewer-approved reconciliation packs.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-256-supplier-statement-reconciliation-forms",
+            "name": "Supplier Statement Reconciliation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Supplier Statement Reconciliation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-256-supplier-statement-reconciliation-app",
+                "linkedSoftnAppId": "@packApp:fl-256-supplier-statement-reconciliation-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "suppliers",
+                    "displayName": "Suppliers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "statements",
+                    "displayName": "Statements",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "statement-lines",
+                    "displayName": "Statement Lines",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "ledger-entries",
+                    "displayName": "Ledger Entries",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "match-groups",
+                    "displayName": "Match Groups",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "match-group-items",
+                    "displayName": "Match Group Items",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exceptions",
+                    "displayName": "Exceptions",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "statement-signoffs",
+                    "displayName": "Statement Signoffs",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_suppliers",
+                    "kind": "chart",
+                    "name": "Total Suppliers",
+                    "spec": {
+                        "formId": "@pack:suppliers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_suppliers",
+                    "kind": "chart",
+                    "name": "Suppliers by Status",
+                    "spec": {
+                        "formId": "@pack:suppliers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_statements",
+                    "kind": "chart",
+                    "name": "Total Statements",
+                    "spec": {
+                        "formId": "@pack:statements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_statements",
+                    "kind": "chart",
+                    "name": "Statements by Status",
+                    "spec": {
+                        "formId": "@pack:statements",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_statement_lines",
+                    "kind": "chart",
+                    "name": "Total Statement Lines",
+                    "spec": {
+                        "formId": "@pack:statement-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_ledger_entries",
+                    "kind": "chart",
+                    "name": "Total Ledger Entries",
+                    "spec": {
+                        "formId": "@pack:ledger-entries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Suppliers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Statements",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Statements by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:statements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Statement Lines",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:statement-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Ledger Entries",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:ledger-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statement-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statement-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ledger-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ledger-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "match-groups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "match-groups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "match-group-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "match-group-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statement-signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statement-signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statement-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statement-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ledger-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ledger-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "match-groups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "match-groups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "match-group-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "match-group-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statement-signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statement-signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

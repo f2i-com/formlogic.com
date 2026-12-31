@@ -1,0 +1,38 @@
+{
+  "id": "fl-105-beekeeping-apiary-honey",
+  "slug": "fl-105-beekeeping-apiary-honey",
+  "catalogueId": "FL-105",
+  "name": "Beekeeping Apiary & Honey Extraction Records",
+  "shortName": "Beekeeping Apiary & Honey Extraction Records",
+  "description": "Apiary hive register, hive movement ledger, colony inspections, super harvests with immutable site provenance, jar batch extraction tracking, and site yield comparison where moving a hive preserves the site attached to its earlier harvest.",
+  "icon": "Hexagon",
+  "category": "Agriculture & horticulture",
+  "tags": [
+    "hive register",
+    "honey lots"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-105-beekeeping-apiary-honey.softn",
+  "softnArchiveSha256": "d468c2a4e364893a45ace09829ffc4d0eaf7d2d66c42dc127996f1fde9ed7b62",
+  "softnPackAppId": "fl-105-beekeeping-apiary-honey-app",
+  "formsPackAppId": "fl-105-beekeeping-apiary-honey-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "apiaries",
+    "hives",
+    "movements",
+    "inspections",
+    "batches",
+    "harvests",
+    "jar_dispatches"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

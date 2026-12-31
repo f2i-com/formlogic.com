@@ -1,0 +1,2549 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-120-industrial-shutdown-kitting",
+        "name": "FL-120 · Industrial Shutdown Parts Kitting (SoftN + Reports)",
+        "description": "Australian heavy-industry and mining shutdown parts kitting workspace for importing planned turnaround jobs, allocating mandatory and optional BOM parts to labelled kits, managing bin picks, returns, and approved substitutions, staging kits across named laydown zones, tracking cross-job shortages before mobilisation, and exporting packing slips and CSV sheets. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-120",
+            "FL-120",
+            "turnaround planning",
+            "maintenance kits",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "staging-zones",
+            "title": "Staging Zones",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"staging_zones\" in FL-120 · Industrial Shutdown Parts Kitting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Staging Zones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-120-industrial-shutdown-kitting-app",
+                    "table": "staging_zones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "zone_code": "zone_code",
+                        "name": "name",
+                        "zone_type": "zone_type",
+                        "area_name": "area_name",
+                        "bay_capacity": "bay_capacity",
+                        "custodian_role": "custodian_role",
+                        "map_url": "map_url",
+                        "holding_cost_per_day_cents": "holding_cost_per_day_cents",
+                        "internal_zone_notes": "internal_zone_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-120 · Industrial Shutdown Parts Kitting application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Staging Zones",
+                    "description": "Read-only reporting view bound to SQLite table \"staging_zones\" in FL-120 · Industrial Shutdown Parts Kitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_code",
+                    "type": "short_text",
+                    "label": "Zone Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_type",
+                    "type": "short_text",
+                    "label": "Zone Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_name",
+                    "type": "short_text",
+                    "label": "Area Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_capacity",
+                    "type": "number",
+                    "label": "Bay Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "custodian_role",
+                    "type": "short_text",
+                    "label": "Custodian Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "map_url",
+                    "type": "url",
+                    "label": "Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "holding_cost_per_day_cents",
+                    "type": "number",
+                    "label": "Holding Cost Per Day (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_zone_notes",
+                    "type": "long_text",
+                    "label": "Internal Zone Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Staging Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:staging-zones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Staging Zones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:staging-zones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Staging Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:staging-zones",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shutdowns",
+            "title": "Shutdowns",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shutdowns\" in FL-120 · Industrial Shutdown Parts Kitting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shutdowns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-120-industrial-shutdown-kitting-app",
+                    "table": "shutdowns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "shutdown_code": "shutdown_code",
+                        "name": "name",
+                        "plant_area": "plant_area",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "mobilisation_date": "mobilisation_date",
+                        "planner_name": "planner_name",
+                        "stores_lead": "stores_lead",
+                        "notes": "notes",
+                        "schedule_url": "schedule_url",
+                        "budget_cents": "budget_cents",
+                        "internal_planner_notes": "internal_planner_notes",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "cancel_reason": "cancel_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-120 · Industrial Shutdown Parts Kitting application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shutdowns",
+                    "description": "Read-only reporting view bound to SQLite table \"shutdowns\" in FL-120 · Industrial Shutdown Parts Kitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shutdown_code",
+                    "type": "short_text",
+                    "label": "Shutdown Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_area",
+                    "type": "short_text",
+                    "label": "Plant Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "mobilisation_date",
+                    "type": "date",
+                    "label": "Mobilisation Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planner_name",
+                    "type": "short_text",
+                    "label": "Planner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stores_lead",
+                    "type": "short_text",
+                    "label": "Stores Lead",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "schedule_url",
+                    "type": "url",
+                    "label": "Schedule URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_cents",
+                    "type": "number",
+                    "label": "Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_planner_notes",
+                    "type": "long_text",
+                    "label": "Internal Planner Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shutdowns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shutdowns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shutdowns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shutdowns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shutdowns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shutdowns",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "jobs",
+            "title": "Jobs",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"jobs\" in FL-120 · Industrial Shutdown Parts Kitting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Jobs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-120-industrial-shutdown-kitting-app",
+                    "table": "jobs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_code": "job_code",
+                        "shutdown_id": "shutdown_id",
+                        "owner_user_id": "owner_user_id",
+                        "title": "title",
+                        "work_order_ref": "work_order_ref",
+                        "equipment_tag": "equipment_tag",
+                        "trade": "trade",
+                        "priority": "priority",
+                        "planned_start_date": "planned_start_date",
+                        "planned_end_date": "planned_end_date",
+                        "supervisor_name": "supervisor_name",
+                        "contractor_name": "contractor_name",
+                        "scope_notes": "scope_notes",
+                        "job_pack_url": "job_pack_url",
+                        "estimated_parts_cost_cents": "estimated_parts_cost_cents",
+                        "internal_job_notes": "internal_job_notes",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "cancel_reason": "cancel_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-120 · Industrial Shutdown Parts Kitting application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Jobs",
+                    "description": "Read-only reporting view bound to SQLite table \"jobs\" in FL-120 · Industrial Shutdown Parts Kitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_code",
+                    "type": "short_text",
+                    "label": "Job Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shutdown_id",
+                    "type": "linked_record",
+                    "label": "Shutdown",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shutdowns",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_tag",
+                    "type": "short_text",
+                    "label": "Equipment Tag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trade",
+                    "type": "short_text",
+                    "label": "Trade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_start_date",
+                    "type": "date",
+                    "label": "Planned Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_end_date",
+                    "type": "date",
+                    "label": "Planned End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_name",
+                    "type": "short_text",
+                    "label": "Supervisor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_name",
+                    "type": "short_text",
+                    "label": "Contractor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scope_notes",
+                    "type": "long_text",
+                    "label": "Scope Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_pack_url",
+                    "type": "url",
+                    "label": "Job Pack URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_parts_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Parts Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_job_notes",
+                    "type": "long_text",
+                    "label": "Internal Job Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Jobs by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:jobs",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "kits",
+            "title": "Kits",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"kits\" in FL-120 · Industrial Shutdown Parts Kitting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Kits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-120-industrial-shutdown-kitting-app",
+                    "table": "kits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "kit_code": "kit_code",
+                        "shutdown_id": "shutdown_id",
+                        "job_id": "job_id",
+                        "staging_zone_id": "staging_zone_id",
+                        "owner_user_id": "owner_user_id",
+                        "label": "label",
+                        "container_type": "container_type",
+                        "staging_location": "staging_location",
+                        "assigned_picker": "assigned_picker",
+                        "required_by_date": "required_by_date",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "completed_at": "completed_at",
+                        "completed_by": "completed_by",
+                        "staged_at": "staged_at",
+                        "staged_by": "staged_by",
+                        "issued_at": "issued_at",
+                        "issued_to": "issued_to",
+                        "returned_at": "returned_at",
+                        "packing_notes": "packing_notes",
+                        "cancel_reason": "cancel_reason",
+                        "expedite_cost_cents": "expedite_cost_cents",
+                        "internal_kit_notes": "internal_kit_notes",
+                        "staging_bay": "staging_bay",
+                        "last_verified_at": "last_verified_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-120 · Industrial Shutdown Parts Kitting application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Kits",
+                    "description": "Read-only reporting view bound to SQLite table \"kits\" in FL-120 · Industrial Shutdown Parts Kitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_code",
+                    "type": "short_text",
+                    "label": "Kit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shutdown_id",
+                    "type": "linked_record",
+                    "label": "Shutdown",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shutdowns",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "staging_zone_id",
+                    "type": "linked_record",
+                    "label": "Staging Zone",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:staging-zones",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "container_type",
+                    "type": "short_text",
+                    "label": "Container Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staging_location",
+                    "type": "short_text",
+                    "label": "Staging Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_picker",
+                    "type": "short_text",
+                    "label": "Assigned Picker",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_by_date",
+                    "type": "date",
+                    "label": "Required By Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staged_at",
+                    "type": "short_text",
+                    "label": "Staged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staged_by",
+                    "type": "short_text",
+                    "label": "Staged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_to",
+                    "type": "short_text",
+                    "label": "Issued To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_at",
+                    "type": "short_text",
+                    "label": "Returned At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packing_notes",
+                    "type": "long_text",
+                    "label": "Packing Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expedite_cost_cents",
+                    "type": "number",
+                    "label": "Expedite Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_kit_notes",
+                    "type": "long_text",
+                    "label": "Internal Kit Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staging_bay",
+                    "type": "short_text",
+                    "label": "Staging Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_verified_at",
+                    "type": "short_text",
+                    "label": "Last Verified At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Kits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Kits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Kits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:kits",
+                                "titleField": "kit_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requirements",
+            "title": "Requirements",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requirements\" in FL-120 · Industrial Shutdown Parts Kitting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requirements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-120-industrial-shutdown-kitting-app",
+                    "table": "requirements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "req_code": "req_code",
+                        "shutdown_id": "shutdown_id",
+                        "job_id": "job_id",
+                        "kit_id": "kit_id",
+                        "owner_user_id": "owner_user_id",
+                        "part_number": "part_number",
+                        "part_description": "part_description",
+                        "component_category": "component_category",
+                        "is_mandatory": "is_mandatory",
+                        "required_qty": "required_qty",
+                        "picked_qty": "picked_qty",
+                        "returned_qty": "returned_qty",
+                        "unit": "unit",
+                        "bin_location": "bin_location",
+                        "supplier_name": "supplier_name",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "line_cost_cents": "line_cost_cents",
+                        "spec_url": "spec_url",
+                        "internal_procurement_notes": "internal_procurement_notes",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "critical_lead_days": "critical_lead_days"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-120 · Industrial Shutdown Parts Kitting application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requirements",
+                    "description": "Read-only reporting view bound to SQLite table \"requirements\" in FL-120 · Industrial Shutdown Parts Kitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "req_code",
+                    "type": "short_text",
+                    "label": "Req Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shutdown_id",
+                    "type": "linked_record",
+                    "label": "Shutdown",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shutdowns",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "kit_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "part_number",
+                    "type": "short_text",
+                    "label": "Part Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "part_description",
+                    "type": "long_text",
+                    "label": "Part Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "component_category",
+                    "type": "short_text",
+                    "label": "Component Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_qty",
+                    "type": "number",
+                    "label": "Required Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "picked_qty",
+                    "type": "number",
+                    "label": "Picked Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_qty",
+                    "type": "number",
+                    "label": "Returned Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_location",
+                    "type": "short_text",
+                    "label": "Bin Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_cost_cents",
+                    "type": "number",
+                    "label": "Line Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_procurement_notes",
+                    "type": "long_text",
+                    "label": "Internal Procurement Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "critical_lead_days",
+                    "type": "number",
+                    "label": "Critical Lead Days",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requirements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requirements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requirements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requirements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requirements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requirements",
+                                "titleField": "req_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "substitutions",
+            "title": "Substitutions",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"substitutions\" in FL-120 · Industrial Shutdown Parts Kitting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Substitutions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-120-industrial-shutdown-kitting-app",
+                    "table": "substitutions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sub_code": "sub_code",
+                        "shutdown_id": "shutdown_id",
+                        "kit_id": "kit_id",
+                        "requirement_id": "requirement_id",
+                        "owner_user_id": "owner_user_id",
+                        "original_part_number": "original_part_number",
+                        "substitute_part_number": "substitute_part_number",
+                        "substitute_description": "substitute_description",
+                        "substitute_qty": "substitute_qty",
+                        "unit": "unit",
+                        "reason": "reason",
+                        "engineering_ref": "engineering_ref",
+                        "spec_url": "spec_url",
+                        "cost_delta_cents": "cost_delta_cents",
+                        "internal_approval_notes": "internal_approval_notes",
+                        "requested_by": "requested_by",
+                        "requested_at": "requested_at",
+                        "status": "status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "decision_notes": "decision_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-120 · Industrial Shutdown Parts Kitting application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Substitutions",
+                    "description": "Read-only reporting view bound to SQLite table \"substitutions\" in FL-120 · Industrial Shutdown Parts Kitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_code",
+                    "type": "short_text",
+                    "label": "Sub Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shutdown_id",
+                    "type": "linked_record",
+                    "label": "Shutdown",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shutdowns",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "kit_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requirement_id",
+                    "type": "linked_record",
+                    "label": "Requirement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requirements",
+                        "displayFieldIds": [
+                            "req_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_part_number",
+                    "type": "short_text",
+                    "label": "Original Part Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "substitute_part_number",
+                    "type": "short_text",
+                    "label": "Substitute Part Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "substitute_description",
+                    "type": "long_text",
+                    "label": "Substitute Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "substitute_qty",
+                    "type": "number",
+                    "label": "Substitute Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "engineering_ref",
+                    "type": "short_text",
+                    "label": "Engineering Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_delta_cents",
+                    "type": "number",
+                    "label": "Cost Delta (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_approval_notes",
+                    "type": "long_text",
+                    "label": "Internal Approval Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_by",
+                    "type": "short_text",
+                    "label": "Requested By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_at",
+                    "type": "short_text",
+                    "label": "Requested At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Substitutions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:substitutions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Substitutions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:substitutions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Substitutions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:substitutions",
+                                "titleField": "sub_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "picks",
+            "title": "Picks",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"picks\" in FL-120 · Industrial Shutdown Parts Kitting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Picks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-120-industrial-shutdown-kitting-app",
+                    "table": "picks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pick_code": "pick_code",
+                        "shutdown_id": "shutdown_id",
+                        "kit_id": "kit_id",
+                        "requirement_id": "requirement_id",
+                        "owner_user_id": "owner_user_id",
+                        "action_type": "action_type",
+                        "quantity": "quantity",
+                        "unit": "unit",
+                        "bin_location": "bin_location",
+                        "batch_lot_no": "batch_lot_no",
+                        "substitution_id": "substitution_id",
+                        "picked_by": "picked_by",
+                        "picked_at": "picked_at",
+                        "notes": "notes",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "is_voided": "is_voided",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-120 · Industrial Shutdown Parts Kitting application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Picks",
+                    "description": "Read-only reporting view bound to SQLite table \"picks\" in FL-120 · Industrial Shutdown Parts Kitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pick_code",
+                    "type": "short_text",
+                    "label": "Pick Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shutdown_id",
+                    "type": "linked_record",
+                    "label": "Shutdown",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shutdowns",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "kit_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requirement_id",
+                    "type": "linked_record",
+                    "label": "Requirement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requirements",
+                        "displayFieldIds": [
+                            "req_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "action_type",
+                    "type": "short_text",
+                    "label": "Action Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_location",
+                    "type": "short_text",
+                    "label": "Bin Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_lot_no",
+                    "type": "short_text",
+                    "label": "Batch Lot No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substitution_id",
+                    "type": "linked_record",
+                    "label": "Substitution",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:substitutions",
+                        "displayFieldIds": [
+                            "sub_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "picked_by",
+                    "type": "short_text",
+                    "label": "Picked By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "picked_at",
+                    "type": "short_text",
+                    "label": "Picked At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_voided",
+                    "type": "number",
+                    "label": "Is Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Picks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:picks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Picks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:picks",
+                                "titleField": "pick_code",
+                                "limit": 10,
+                                "subtitleField": "action_type"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "kit-events",
+            "title": "Kit Events",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"kit_events\" in FL-120 · Industrial Shutdown Parts Kitting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Kit Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-120-industrial-shutdown-kitting-app",
+                    "table": "kit_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "kit_id": "kit_id",
+                        "sequence_no": "sequence_no",
+                        "event_type": "event_type",
+                        "previous_status": "previous_status",
+                        "new_status": "new_status",
+                        "staging_location": "staging_location",
+                        "note": "note",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-120 · Industrial Shutdown Parts Kitting application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Kit Events",
+                    "description": "Read-only reporting view bound to SQLite table \"kit_events\" in FL-120 · Industrial Shutdown Parts Kitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "kit_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sequence_no",
+                    "type": "number",
+                    "label": "Sequence No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_status",
+                    "type": "short_text",
+                    "label": "Previous Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_status",
+                    "type": "short_text",
+                    "label": "New Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staging_location",
+                    "type": "short_text",
+                    "label": "Staging Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "note",
+                    "type": "short_text",
+                    "label": "Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Kit Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kit-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Kit Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:kit-events",
+                                "titleField": "sequence_no",
+                                "limit": 10,
+                                "subtitleField": "event_type"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-120-industrial-shutdown-kitting-app",
+            "name": "FL-120 · Industrial Shutdown Parts Kitting",
+            "description": "Australian heavy-industry and mining shutdown parts kitting workspace for importing planned turnaround jobs, allocating mandatory and optional BOM parts to labelled kits, managing bin picks, returns, and approved substitutions, staging kits across named laydown zones, tracking cross-job shortages before mobilisation, and exporting packing slips and CSV sheets.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-120-industrial-shutdown-kitting-forms",
+            "name": "FL-120 · Industrial Shutdown Parts Kitting Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-120 · Industrial Shutdown Parts Kitting's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-120-industrial-shutdown-kitting-app",
+                "linkedSoftnAppId": "@packApp:fl-120-industrial-shutdown-kitting-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "staging-zones",
+                    "displayName": "Staging Zones",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shutdowns",
+                    "displayName": "Shutdowns",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "jobs",
+                    "displayName": "Jobs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "kits",
+                    "displayName": "Kits",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requirements",
+                    "displayName": "Requirements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "substitutions",
+                    "displayName": "Substitutions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "picks",
+                    "displayName": "Picks",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "kit-events",
+                    "displayName": "Kit Events",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_staging_zones",
+                    "kind": "chart",
+                    "name": "Total Staging Zones",
+                    "spec": {
+                        "formId": "@pack:staging-zones",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_staging_zones",
+                    "kind": "chart",
+                    "name": "Staging Zones by Status",
+                    "spec": {
+                        "formId": "@pack:staging-zones",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_shutdowns",
+                    "kind": "chart",
+                    "name": "Total Shutdowns",
+                    "spec": {
+                        "formId": "@pack:shutdowns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_shutdowns",
+                    "kind": "chart",
+                    "name": "Shutdowns by Status",
+                    "spec": {
+                        "formId": "@pack:shutdowns",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_jobs",
+                    "kind": "chart",
+                    "name": "Total Jobs",
+                    "spec": {
+                        "formId": "@pack:jobs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_kits",
+                    "kind": "chart",
+                    "name": "Total Kits",
+                    "spec": {
+                        "formId": "@pack:kits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Staging Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:staging-zones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Staging Zones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:staging-zones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Shutdowns",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shutdowns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Shutdowns by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:shutdowns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Kits",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:kits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "staging-zones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "staging-zones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shutdowns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shutdowns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requirements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requirements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "substitutions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "substitutions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "picks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "picks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kit-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kit-events",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "staging-zones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "staging-zones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shutdowns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shutdowns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requirements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requirements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "substitutions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "substitutions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "picks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "picks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kit-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kit-events",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,2341 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-389-quilt-block-layout-fabric-requirements",
+        "name": "Quilt Block Layout & Fabric Requirements (SoftN + Forms)",
+        "description": "Arrange coloured quilt blocks in a visual grid, count unique fabric pieces with exact seam and waste allowances, recalculate per-colour cutting and shopping lists automatically without altering overall dimensions, and issue immutable maker-confirmed cutting estimates.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-389",
+            "quilting",
+            "quilt-blocks",
+            "fabric-requirements",
+            "cutting-list",
+            "seam-allowance",
+            "textiles"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "fabrics",
+            "title": "Fabrics",
+            "icon": "Grid2x2",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"fabrics\" in Quilt Block Layout & Fabric Requirements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fabrics",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-389-quilt-block-layout-fabric-requirements-app",
+                    "table": "fabrics",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "fabric_code": "fabric_code",
+                        "colour_name": "colour_name",
+                        "collection_name": "collection_name",
+                        "sku": "sku",
+                        "colour_hex": "colour_hex",
+                        "usable_width_mm": "usable_width_mm",
+                        "bolt_price_per_metre_cents": "bolt_price_per_metre_cents",
+                        "supplier_name": "supplier_name",
+                        "fabric_notes": "fabric_notes",
+                        "swatch_url": "swatch_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fabrics",
+                    "description": "Synced live to SQLite table \"fabrics\" in Quilt Block Layout & Fabric Requirements. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_code",
+                    "type": "short_text",
+                    "label": "Fabric Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_name",
+                    "type": "short_text",
+                    "label": "Collection Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_hex",
+                    "type": "short_text",
+                    "label": "Colour Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usable_width_mm",
+                    "type": "number",
+                    "label": "Usable Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bolt_price_per_metre_cents",
+                    "type": "number",
+                    "label": "Bolt Price Per Metre (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_notes",
+                    "type": "long_text",
+                    "label": "Fabric Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swatch_url",
+                    "type": "url",
+                    "label": "Swatch URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fabrics",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fabrics",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fabrics",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fabrics",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "sku"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "block-templates",
+            "title": "Block Templates",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"block_templates\" in Quilt Block Layout & Fabric Requirements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Block Templates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-389-quilt-block-layout-fabric-requirements-app",
+                    "table": "block_templates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "block_code": "block_code",
+                        "name": "name",
+                        "category": "category",
+                        "finished_width_mm": "finished_width_mm",
+                        "finished_height_mm": "finished_height_mm",
+                        "default_seam_allowance_mm": "default_seam_allowance_mm",
+                        "difficulty": "difficulty",
+                        "notes": "notes",
+                        "status": "status",
+                        "piece_count": "piece_count",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "pattern_source_note": "pattern_source_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quilt Block Layout & Fabric Requirements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Block Templates",
+                    "description": "Read-only reporting view bound to SQLite table \"block_templates\" in Quilt Block Layout & Fabric Requirements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "block_code",
+                    "type": "short_text",
+                    "label": "Block Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finished_width_mm",
+                    "type": "number",
+                    "label": "Finished Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finished_height_mm",
+                    "type": "number",
+                    "label": "Finished Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_seam_allowance_mm",
+                    "type": "number",
+                    "label": "Default Seam Allowance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "difficulty",
+                    "type": "short_text",
+                    "label": "Difficulty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "piece_count",
+                    "type": "number",
+                    "label": "Piece Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_source_note",
+                    "type": "short_text",
+                    "label": "Pattern Source Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Block Templates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:block-templates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Block Templates by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:block-templates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Block Templates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:block-templates",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "block-pieces",
+            "title": "Block Pieces",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"block_pieces\" in Quilt Block Layout & Fabric Requirements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Block Pieces",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-389-quilt-block-layout-fabric-requirements-app",
+                    "table": "block_pieces",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "piece_code": "piece_code",
+                        "block_id": "block_id",
+                        "piece_name": "piece_name",
+                        "shape": "shape",
+                        "colour_slot": "colour_slot",
+                        "finished_width_mm": "finished_width_mm",
+                        "finished_height_mm": "finished_height_mm",
+                        "pieces_per_block": "pieces_per_block",
+                        "extra_trim_mm": "extra_trim_mm",
+                        "cutting_note": "cutting_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Quilt Block Layout & Fabric Requirements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Block Pieces",
+                    "description": "Read-only reporting view bound to SQLite table \"block_pieces\" in Quilt Block Layout & Fabric Requirements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "piece_code",
+                    "type": "short_text",
+                    "label": "Piece Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "block_id",
+                    "type": "number",
+                    "label": "Block",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "piece_name",
+                    "type": "short_text",
+                    "label": "Piece Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shape",
+                    "type": "short_text",
+                    "label": "Shape",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_slot",
+                    "type": "short_text",
+                    "label": "Colour Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finished_width_mm",
+                    "type": "number",
+                    "label": "Finished Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finished_height_mm",
+                    "type": "number",
+                    "label": "Finished Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pieces_per_block",
+                    "type": "number",
+                    "label": "Pieces Per Block",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extra_trim_mm",
+                    "type": "number",
+                    "label": "Extra Trim Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cutting_note",
+                    "type": "short_text",
+                    "label": "Cutting Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Block Pieces",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:block-pieces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Block Pieces",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:block-pieces",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "piece_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "quilt-projects",
+            "title": "Quilt Projects",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"quilt_projects\" in Quilt Block Layout & Fabric Requirements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quilt Projects",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-389-quilt-block-layout-fabric-requirements-app",
+                    "table": "quilt_projects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "project_code": "project_code",
+                        "title": "title",
+                        "customer_name": "customer_name",
+                        "customer_email": "customer_email",
+                        "customer_user_id": "customer_user_id",
+                        "grid_rows": "grid_rows",
+                        "grid_cols": "grid_cols",
+                        "block_finished_width_mm": "block_finished_width_mm",
+                        "block_finished_height_mm": "block_finished_height_mm",
+                        "seam_allowance_mm": "seam_allowance_mm",
+                        "waste_allowance_pct": "waste_allowance_pct",
+                        "sashing_width_mm": "sashing_width_mm",
+                        "sashing_fabric_id": "sashing_fabric_id",
+                        "border_width_mm": "border_width_mm",
+                        "border_fabric_id": "border_fabric_id",
+                        "overall_width_mm": "overall_width_mm",
+                        "overall_height_mm": "overall_height_mm",
+                        "total_block_count": "total_block_count",
+                        "total_piece_count": "total_piece_count",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "active_estimate_id": "active_estimate_id",
+                        "needs_reconfirmation": "needs_reconfirmation",
+                        "design_notes": "design_notes",
+                        "snapshot_json": "snapshot_json",
+                        "completed_at": "completed_at",
+                        "completed_by": "completed_by",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "external_ref": "external_ref",
+                        "backing_allowance_mm": "backing_allowance_mm"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quilt Block Layout & Fabric Requirements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quilt Projects",
+                    "description": "Read-only reporting view bound to SQLite table \"quilt_projects\" in Quilt Block Layout & Fabric Requirements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_code",
+                    "type": "short_text",
+                    "label": "Project Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_user_id",
+                    "type": "short_text",
+                    "label": "Customer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grid_rows",
+                    "type": "number",
+                    "label": "Grid Rows",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grid_cols",
+                    "type": "number",
+                    "label": "Grid Cols",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "block_finished_width_mm",
+                    "type": "number",
+                    "label": "Block Finished Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "block_finished_height_mm",
+                    "type": "number",
+                    "label": "Block Finished Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seam_allowance_mm",
+                    "type": "number",
+                    "label": "Seam Allowance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_allowance_pct",
+                    "type": "number",
+                    "label": "Waste Allowance Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sashing_width_mm",
+                    "type": "number",
+                    "label": "Sashing Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sashing_fabric_id",
+                    "type": "number",
+                    "label": "Sashing Fabric",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "border_width_mm",
+                    "type": "number",
+                    "label": "Border Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "border_fabric_id",
+                    "type": "number",
+                    "label": "Border Fabric",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overall_width_mm",
+                    "type": "number",
+                    "label": "Overall Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overall_height_mm",
+                    "type": "number",
+                    "label": "Overall Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_block_count",
+                    "type": "number",
+                    "label": "Total Block Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_piece_count",
+                    "type": "number",
+                    "label": "Total Piece Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_estimate_id",
+                    "type": "number",
+                    "label": "Active Estimate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_reconfirmation",
+                    "type": "number",
+                    "label": "Needs Reconfirmation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "design_notes",
+                    "type": "long_text",
+                    "label": "Design Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "backing_allowance_mm",
+                    "type": "number",
+                    "label": "Backing Allowance Mm",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quilt Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quilt-projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Quilt Projects by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quilt-projects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quilt Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quilt-projects",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "customer_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "layout-cells",
+            "title": "Layout Cells",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"layout_cells\" in Quilt Block Layout & Fabric Requirements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Layout Cells",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-389-quilt-block-layout-fabric-requirements-app",
+                    "table": "layout_cells",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "project_id": "project_id",
+                        "row_index": "row_index",
+                        "col_index": "col_index",
+                        "block_id": "block_id",
+                        "rotation_deg": "rotation_deg",
+                        "primary_fabric_id": "primary_fabric_id",
+                        "secondary_fabric_id": "secondary_fabric_id",
+                        "accent_fabric_id": "accent_fabric_id",
+                        "background_fabric_id": "background_fabric_id",
+                        "cell_note": "cell_note"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Quilt Block Layout & Fabric Requirements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Layout Cells",
+                    "description": "Read-only reporting view bound to SQLite table \"layout_cells\" in Quilt Block Layout & Fabric Requirements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quilt-projects",
+                        "displayFieldIds": [
+                            "title",
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "row_index",
+                    "type": "number",
+                    "label": "Row Index",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "col_index",
+                    "type": "number",
+                    "label": "Col Index",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "block_id",
+                    "type": "number",
+                    "label": "Block",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rotation_deg",
+                    "type": "number",
+                    "label": "Rotation Deg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_fabric_id",
+                    "type": "number",
+                    "label": "Primary Fabric",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "secondary_fabric_id",
+                    "type": "number",
+                    "label": "Secondary Fabric",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accent_fabric_id",
+                    "type": "number",
+                    "label": "Accent Fabric",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "background_fabric_id",
+                    "type": "number",
+                    "label": "Background Fabric",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cell_note",
+                    "type": "short_text",
+                    "label": "Cell Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Layout Cells",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:layout-cells",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Layout Cells",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:layout-cells",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "row_index"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fabric-requirements",
+            "title": "Fabric Requirements",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fabric_requirements\" in Quilt Block Layout & Fabric Requirements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fabric Requirements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-389-quilt-block-layout-fabric-requirements-app",
+                    "table": "fabric_requirements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "project_id": "project_id",
+                        "fabric_id": "fabric_id",
+                        "fabric_code": "fabric_code",
+                        "colour_name": "colour_name",
+                        "colour_hex": "colour_hex",
+                        "usable_width_mm": "usable_width_mm",
+                        "block_occurrences": "block_occurrences",
+                        "unique_piece_count": "unique_piece_count",
+                        "cut_specs_json": "cut_specs_json",
+                        "total_strips": "total_strips",
+                        "net_length_mm": "net_length_mm",
+                        "allowance_mm": "allowance_mm",
+                        "gross_length_mm": "gross_length_mm",
+                        "recommended_purchase_mm": "recommended_purchase_mm",
+                        "bolt_price_per_metre_cents": "bolt_price_per_metre_cents",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "currency": "currency"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Quilt Block Layout & Fabric Requirements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fabric Requirements",
+                    "description": "Read-only reporting view bound to SQLite table \"fabric_requirements\" in Quilt Block Layout & Fabric Requirements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quilt-projects",
+                        "displayFieldIds": [
+                            "title",
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "fabric_id",
+                    "type": "linked_record",
+                    "label": "Fabric",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fabrics",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "fabric_code",
+                    "type": "short_text",
+                    "label": "Fabric Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_hex",
+                    "type": "short_text",
+                    "label": "Colour Hex",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "usable_width_mm",
+                    "type": "number",
+                    "label": "Usable Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "block_occurrences",
+                    "type": "number",
+                    "label": "Block Occurrences",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unique_piece_count",
+                    "type": "number",
+                    "label": "Unique Piece Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_specs_json",
+                    "type": "long_text",
+                    "label": "Cut Specs Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_strips",
+                    "type": "number",
+                    "label": "Total Strips",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_length_mm",
+                    "type": "number",
+                    "label": "Net Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allowance_mm",
+                    "type": "number",
+                    "label": "Allowance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_length_mm",
+                    "type": "number",
+                    "label": "Gross Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommended_purchase_mm",
+                    "type": "number",
+                    "label": "Recommended Purchase Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bolt_price_per_metre_cents",
+                    "type": "number",
+                    "label": "Bolt Price Per Metre (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fabric Requirements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fabric-requirements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fabric Requirements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fabric-requirements",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "fabric_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "estimate-confirmations",
+            "title": "Estimate Confirmations",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"estimate_confirmations\" in Quilt Block Layout & Fabric Requirements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Estimate Confirmations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-389-quilt-block-layout-fabric-requirements-app",
+                    "table": "estimate_confirmations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "confirmation_code": "confirmation_code",
+                        "project_id": "project_id",
+                        "revision": "revision",
+                        "overall_width_mm": "overall_width_mm",
+                        "overall_height_mm": "overall_height_mm",
+                        "seam_allowance_mm": "seam_allowance_mm",
+                        "waste_allowance_pct": "waste_allowance_pct",
+                        "total_blocks": "total_blocks",
+                        "total_pieces": "total_pieces",
+                        "total_purchase_mm": "total_purchase_mm",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "currency": "currency",
+                        "maker_note": "maker_note",
+                        "confirmed_by_name": "confirmed_by_name",
+                        "snapshot_json": "snapshot_json",
+                        "status": "status",
+                        "confirmed_by": "confirmed_by",
+                        "confirmed_at": "confirmed_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Quilt Block Layout & Fabric Requirements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Estimate Confirmations",
+                    "description": "Read-only reporting view bound to SQLite table \"estimate_confirmations\" in Quilt Block Layout & Fabric Requirements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmation_code",
+                    "type": "short_text",
+                    "label": "Confirmation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quilt-projects",
+                        "displayFieldIds": [
+                            "title",
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision",
+                    "type": "number",
+                    "label": "Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overall_width_mm",
+                    "type": "number",
+                    "label": "Overall Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overall_height_mm",
+                    "type": "number",
+                    "label": "Overall Height Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seam_allowance_mm",
+                    "type": "number",
+                    "label": "Seam Allowance Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_allowance_pct",
+                    "type": "number",
+                    "label": "Waste Allowance Pct",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_blocks",
+                    "type": "number",
+                    "label": "Total Blocks",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_pieces",
+                    "type": "number",
+                    "label": "Total Pieces",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_purchase_mm",
+                    "type": "number",
+                    "label": "Total Purchase Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "maker_note",
+                    "type": "short_text",
+                    "label": "Maker Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by_name",
+                    "type": "short_text",
+                    "label": "Confirmed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by",
+                    "type": "short_text",
+                    "label": "Confirmed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Estimate Confirmations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:estimate-confirmations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Estimate Confirmations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:estimate-confirmations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Estimate Confirmations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:estimate-confirmations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cutting-checklists",
+            "title": "Cutting Checklists",
+            "icon": "Grid2x2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cutting_checklists\" in Quilt Block Layout & Fabric Requirements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cutting Checklists",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-389-quilt-block-layout-fabric-requirements-app",
+                    "table": "cutting_checklists",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "checklist_code": "checklist_code",
+                        "project_id": "project_id",
+                        "confirmation_id": "confirmation_id",
+                        "fabric_id": "fabric_id",
+                        "fabric_code": "fabric_code",
+                        "colour_name": "colour_name",
+                        "colour_hex": "colour_hex",
+                        "strips_required": "strips_required",
+                        "strips_cut": "strips_cut",
+                        "recommended_purchase_mm": "recommended_purchase_mm",
+                        "cut_status": "cut_status",
+                        "cut_note": "cut_note",
+                        "cut_by": "cut_by",
+                        "cut_at": "cut_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Quilt Block Layout & Fabric Requirements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cutting Checklists",
+                    "description": "Read-only reporting view bound to SQLite table \"cutting_checklists\" in Quilt Block Layout & Fabric Requirements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_code",
+                    "type": "long_text",
+                    "label": "Checklist Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quilt-projects",
+                        "displayFieldIds": [
+                            "title",
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "confirmation_id",
+                    "type": "linked_record",
+                    "label": "Confirmation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:estimate-confirmations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "fabric_id",
+                    "type": "linked_record",
+                    "label": "Fabric",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fabrics",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "fabric_code",
+                    "type": "short_text",
+                    "label": "Fabric Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_hex",
+                    "type": "short_text",
+                    "label": "Colour Hex",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "strips_required",
+                    "type": "number",
+                    "label": "Strips Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "strips_cut",
+                    "type": "number",
+                    "label": "Strips Cut",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommended_purchase_mm",
+                    "type": "number",
+                    "label": "Recommended Purchase Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_status",
+                    "type": "short_text",
+                    "label": "Cut Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_note",
+                    "type": "short_text",
+                    "label": "Cut Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_by",
+                    "type": "short_text",
+                    "label": "Cut By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_at",
+                    "type": "short_text",
+                    "label": "Cut At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cutting Checklists",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cutting-checklists",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cutting Checklists",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cutting-checklists",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "checklist_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-389-quilt-block-layout-fabric-requirements-app",
+            "name": "Quilt Block Layout & Fabric Requirements",
+            "description": "Arrange coloured quilt blocks in a visual grid, count unique fabric pieces with exact seam and waste allowances, recalculate per-colour cutting and shopping lists automatically without altering overall dimensions, and issue immutable maker-confirmed cutting estimates.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-389-quilt-block-layout-fabric-requirements-forms",
+            "name": "Quilt Block Layout & Fabric Requirements Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Quilt Block Layout & Fabric Requirements's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-389-quilt-block-layout-fabric-requirements-app",
+                "linkedSoftnAppId": "@packApp:fl-389-quilt-block-layout-fabric-requirements-app"
+            },
+            "theme": {
+                "primaryColor": "#1d3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "fabrics",
+                    "displayName": "Fabrics",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "block-templates",
+                    "displayName": "Block Templates",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "block-pieces",
+                    "displayName": "Block Pieces",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "quilt-projects",
+                    "displayName": "Quilt Projects",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "layout-cells",
+                    "displayName": "Layout Cells",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fabric-requirements",
+                    "displayName": "Fabric Requirements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "estimate-confirmations",
+                    "displayName": "Estimate Confirmations",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cutting-checklists",
+                    "displayName": "Cutting Checklists",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_fabrics",
+                    "kind": "chart",
+                    "name": "Total Fabrics",
+                    "spec": {
+                        "formId": "@pack:fabrics",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_block_templates",
+                    "kind": "chart",
+                    "name": "Total Block Templates",
+                    "spec": {
+                        "formId": "@pack:block-templates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_block_templates",
+                    "kind": "chart",
+                    "name": "Block Templates by Category",
+                    "spec": {
+                        "formId": "@pack:block-templates",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_block_pieces",
+                    "kind": "chart",
+                    "name": "Total Block Pieces",
+                    "spec": {
+                        "formId": "@pack:block-pieces",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_quilt_projects",
+                    "kind": "chart",
+                    "name": "Total Quilt Projects",
+                    "spec": {
+                        "formId": "@pack:quilt-projects",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Fabrics",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fabrics",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Block Templates",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:block-templates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Block Templates by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:block-templates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Block Pieces",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:block-pieces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Quilt Projects",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:quilt-projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "fabrics",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fabrics",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fabrics",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "fabrics",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "block-templates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "block-templates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "block-pieces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "block-pieces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quilt-projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quilt-projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "layout-cells",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "layout-cells",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fabric-requirements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fabric-requirements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "estimate-confirmations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "estimate-confirmations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cutting-checklists",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cutting-checklists",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "fabrics",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fabrics",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "block-templates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "block-templates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "block-pieces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "block-pieces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quilt-projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quilt-projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "layout-cells",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "layout-cells",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fabric-requirements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fabric-requirements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "estimate-confirmations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "estimate-confirmations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cutting-checklists",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cutting-checklists",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

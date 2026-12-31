@@ -1,0 +1,66 @@
+{
+    "id": "fl-433-device-refresh-wave-planner",
+    "slug": "fl-433-device-refresh-wave-planner",
+    "catalogueId": "FL-433",
+    "name": "Device Refresh Wave Planner",
+    "shortName": "Device Refresh Wave Planner",
+    "description": "Group staff computers by site and planned refresh period, compare ready replacement units and technician appointment slots against each proposed wave, and highlight unavailable migration windows and deferred devices.",
+    "icon": "Laptop",
+    "category": "Electronics repair and reuse",
+    "tags": [
+        "fl-433",
+        "device-refresh",
+        "wave-planner",
+        "it-rollout",
+        "technician-slots",
+        "workstation-fleet",
+        "capacity-planning"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-433-device-refresh-wave-planner.softn",
+    "softnArchiveSha256": "f85487a7daa689783eb3b7a96900053dbccf58edae14443783846622cfb9dd36",
+    "softnPackAppId": "fl-433-device-refresh-wave-planner-app",
+    "formsPackAppId": "fl-433-device-refresh-wave-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "refresh_sites": 2,
+            "refresh_devices": 24,
+            "replacement_units": 22,
+            "technician_slots": 4,
+            "appointments": 20,
+            "refresh_waves": 2
+        }
+    },
+    "tables": [
+        "refresh_sites",
+        "refresh_waves",
+        "refresh_devices",
+        "replacement_units",
+        "technician_slots",
+        "appointments"
+    ],
+    "writableTables": [
+        "refresh_sites"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

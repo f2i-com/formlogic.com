@@ -1,0 +1,2432 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-468-spreadsheet-replacement-planner",
+        "name": "Spreadsheet Replacement Planner (SoftN + Forms)",
+        "description": "Inventory legacy workbook tabs, recurring reports, manual handoffs, and the decisions behind them. Map duplicate registers to a reviewed shared source, identify process owners, track parallel-run report checkpoints, and protect legacy workflows until all required checks pass without automatic cutover.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-468",
+            "spreadsheet-migration",
+            "workbook-inventory",
+            "shared-register",
+            "parallel-run",
+            "cutover-planning",
+            "report-dependencies"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "workbooks",
+            "title": "Workbooks",
+            "icon": "FileSpreadsheet",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"workbooks\" in Spreadsheet Replacement Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Workbooks",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-468-spreadsheet-replacement-planner-app",
+                    "table": "workbooks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workbook_code": "workbook_code",
+                        "workbook_name": "workbook_name",
+                        "department": "department",
+                        "source_location_ref": "source_location_ref",
+                        "cadence": "cadence",
+                        "has_macros": "has_macros",
+                        "macro_warning_note": "macro_warning_note",
+                        "owner_contact_email": "owner_contact_email",
+                        "inventory_notes": "inventory_notes",
+                        "spec_url": "spec_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#162A3E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Workbooks",
+                    "description": "Synced live to SQLite table \"workbooks\" in Spreadsheet Replacement Planner. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workbook_code",
+                    "type": "short_text",
+                    "label": "Workbook Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "workbook_name",
+                    "type": "short_text",
+                    "label": "Workbook Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "department",
+                    "type": "short_text",
+                    "label": "Department",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_location_ref",
+                    "type": "short_text",
+                    "label": "Source Location Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cadence",
+                    "type": "short_text",
+                    "label": "Cadence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_macros",
+                    "type": "number",
+                    "label": "Has Macros",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "macro_warning_note",
+                    "type": "short_text",
+                    "label": "Macro Warning Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_contact_email",
+                    "type": "email",
+                    "label": "Owner Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inventory_notes",
+                    "type": "long_text",
+                    "label": "Inventory Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Workbooks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:workbooks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Workbooks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:workbooks",
+                                "titleField": "workbook_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "process-owners",
+            "title": "Process Owners",
+            "icon": "FileSpreadsheet",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"process_owners\" in Spreadsheet Replacement Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Process Owners",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-468-spreadsheet-replacement-planner-app",
+                    "table": "process_owners",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "workbook_id": "workbook_id",
+                        "owner_code": "owner_code",
+                        "full_name": "full_name",
+                        "role_title": "role_title",
+                        "department": "department",
+                        "contact_email": "contact_email",
+                        "responsibility_type": "responsibility_type",
+                        "escalation_notes": "escalation_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "handover_ref": "handover_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spreadsheet Replacement Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#162A3E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Process Owners",
+                    "description": "Read-only reporting view bound to SQLite table \"process_owners\" in Spreadsheet Replacement Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workbook_id",
+                    "type": "linked_record",
+                    "label": "Workbook",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:workbooks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_code",
+                    "type": "short_text",
+                    "label": "Owner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "role_title",
+                    "type": "short_text",
+                    "label": "Role Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "department",
+                    "type": "short_text",
+                    "label": "Department",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responsibility_type",
+                    "type": "short_text",
+                    "label": "Responsibility Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_notes",
+                    "type": "long_text",
+                    "label": "Escalation Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_ref",
+                    "type": "short_text",
+                    "label": "Handover Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Process Owners",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:process-owners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Process Owners by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:process-owners",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Process Owners",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:process-owners",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "business-records",
+            "title": "Business Records",
+            "icon": "FileSpreadsheet",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"business_records\" in Spreadsheet Replacement Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Business Records",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-468-spreadsheet-replacement-planner-app",
+                    "table": "business_records",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "workbook_id": "workbook_id",
+                        "owner_id": "owner_id",
+                        "record_code": "record_code",
+                        "register_key": "register_key",
+                        "record_name": "record_name",
+                        "target_entity_type": "target_entity_type",
+                        "register_status": "register_status",
+                        "schema_equivalence_reviewed": "schema_equivalence_reviewed",
+                        "decision_rationale": "decision_rationale",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "proposed_masters": "proposed_masters",
+                        "mapped_tab_count": "mapped_tab_count",
+                        "dependency_count": "dependency_count",
+                        "total_checks": "total_checks",
+                        "passed_checks": "passed_checks",
+                        "outstanding_checks": "outstanding_checks",
+                        "can_request_cutover": "can_request_cutover",
+                        "automatic_cutover": "automatic_cutover",
+                        "legacy_workflow_active": "legacy_workflow_active",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "governance_ref": "governance_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spreadsheet Replacement Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#162A3E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Business Records",
+                    "description": "Read-only reporting view bound to SQLite table \"business_records\" in Spreadsheet Replacement Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workbook_id",
+                    "type": "linked_record",
+                    "label": "Workbook",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:workbooks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "record_code",
+                    "type": "short_text",
+                    "label": "Record Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "register_key",
+                    "type": "short_text",
+                    "label": "Register Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "record_name",
+                    "type": "short_text",
+                    "label": "Record Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_entity_type",
+                    "type": "short_text",
+                    "label": "Target Entity Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "register_status",
+                    "type": "short_text",
+                    "label": "Register Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "schema_equivalence_reviewed",
+                    "type": "number",
+                    "label": "Schema Equivalence Reviewed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_rationale",
+                    "type": "short_text",
+                    "label": "Decision Rationale",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_masters",
+                    "type": "number",
+                    "label": "Proposed Masters",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mapped_tab_count",
+                    "type": "number",
+                    "label": "Mapped Tab Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dependency_count",
+                    "type": "number",
+                    "label": "Dependency Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_checks",
+                    "type": "number",
+                    "label": "Total Checks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_checks",
+                    "type": "number",
+                    "label": "Passed Checks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_checks",
+                    "type": "number",
+                    "label": "Outstanding Checks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "can_request_cutover",
+                    "type": "number",
+                    "label": "Can Request Cutover",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "automatic_cutover",
+                    "type": "number",
+                    "label": "Automatic Cutover",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "legacy_workflow_active",
+                    "type": "number",
+                    "label": "Legacy Workflow Active",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "governance_ref",
+                    "type": "short_text",
+                    "label": "Governance Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Business Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:business-records",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Business Records by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:business-records",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Business Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:business-records",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "workbook-tabs",
+            "title": "Workbook Tabs",
+            "icon": "FileSpreadsheet",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"workbook_tabs\" in Spreadsheet Replacement Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Workbook Tabs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-468-spreadsheet-replacement-planner-app",
+                    "table": "workbook_tabs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "workbook_id": "workbook_id",
+                        "owner_id": "owner_id",
+                        "business_record_id": "business_record_id",
+                        "tab_code": "tab_code",
+                        "tab_name": "tab_name",
+                        "tab_role": "tab_role",
+                        "column_signature": "column_signature",
+                        "estimated_rows": "estimated_rows",
+                        "duplicate_group_hint": "duplicate_group_hint",
+                        "column_review_status": "column_review_status",
+                        "column_review_notes": "column_review_notes",
+                        "handoff_notes": "handoff_notes",
+                        "has_macro_dependency": "has_macro_dependency",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "sample_schema_ref": "sample_schema_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spreadsheet Replacement Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#162A3E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Workbook Tabs",
+                    "description": "Read-only reporting view bound to SQLite table \"workbook_tabs\" in Spreadsheet Replacement Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workbook_id",
+                    "type": "linked_record",
+                    "label": "Workbook",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:workbooks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_record_id",
+                    "type": "linked_record",
+                    "label": "Business Record",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:business-records",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tab_code",
+                    "type": "short_text",
+                    "label": "Tab Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tab_name",
+                    "type": "short_text",
+                    "label": "Tab Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tab_role",
+                    "type": "short_text",
+                    "label": "Tab Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "column_signature",
+                    "type": "short_text",
+                    "label": "Column Signature",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_rows",
+                    "type": "number",
+                    "label": "Estimated Rows",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_group_hint",
+                    "type": "short_text",
+                    "label": "Duplicate Group Hint",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "column_review_status",
+                    "type": "short_text",
+                    "label": "Column Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "column_review_notes",
+                    "type": "long_text",
+                    "label": "Column Review Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_notes",
+                    "type": "long_text",
+                    "label": "Handoff Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_macro_dependency",
+                    "type": "number",
+                    "label": "Has Macro Dependency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_schema_ref",
+                    "type": "short_text",
+                    "label": "Sample Schema Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Workbook Tabs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:workbook-tabs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Workbook Tabs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:workbook-tabs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Workbook Tabs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:workbook-tabs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dependencies",
+            "title": "Dependencies",
+            "icon": "FileSpreadsheet",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dependencies\" in Spreadsheet Replacement Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dependencies",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-468-spreadsheet-replacement-planner-app",
+                    "table": "dependencies",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "workbook_id": "workbook_id",
+                        "source_tab_id": "source_tab_id",
+                        "business_record_id": "business_record_id",
+                        "owner_id": "owner_id",
+                        "dependency_code": "dependency_code",
+                        "report_key": "report_key",
+                        "report_name": "report_name",
+                        "dependency_type": "dependency_type",
+                        "cadence": "cadence",
+                        "handoff_procedure": "handoff_procedure",
+                        "decision_rationale": "decision_rationale",
+                        "requires_parallel_check": "requires_parallel_check",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "distribution_ref": "distribution_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spreadsheet Replacement Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#162A3E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dependencies",
+                    "description": "Read-only reporting view bound to SQLite table \"dependencies\" in Spreadsheet Replacement Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workbook_id",
+                    "type": "linked_record",
+                    "label": "Workbook",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:workbooks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_tab_id",
+                    "type": "number",
+                    "label": "Source Tab",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_record_id",
+                    "type": "linked_record",
+                    "label": "Business Record",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:business-records",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dependency_code",
+                    "type": "short_text",
+                    "label": "Dependency Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "report_key",
+                    "type": "short_text",
+                    "label": "Report Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "report_name",
+                    "type": "short_text",
+                    "label": "Report Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dependency_type",
+                    "type": "short_text",
+                    "label": "Dependency Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cadence",
+                    "type": "short_text",
+                    "label": "Cadence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_procedure",
+                    "type": "short_text",
+                    "label": "Handoff Procedure",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_rationale",
+                    "type": "short_text",
+                    "label": "Decision Rationale",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_parallel_check",
+                    "type": "number",
+                    "label": "Requires Parallel Check",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distribution_ref",
+                    "type": "short_text",
+                    "label": "Distribution Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dependencies",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dependencies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dependencies by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dependencies",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dependencies",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dependencies",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "replacements",
+            "title": "Replacements",
+            "icon": "FileSpreadsheet",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"replacements\" in Spreadsheet Replacement Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Replacements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-468-spreadsheet-replacement-planner-app",
+                    "table": "replacements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "workbook_id": "workbook_id",
+                        "business_record_id": "business_record_id",
+                        "owner_id": "owner_id",
+                        "replacement_code": "replacement_code",
+                        "plan_title": "plan_title",
+                        "target_app_slug": "target_app_slug",
+                        "target_app_name": "target_app_name",
+                        "parallel_start_date": "parallel_start_date",
+                        "target_cutover_date": "target_cutover_date",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "rollback_plan": "rollback_plan",
+                        "cutover_criteria": "cutover_criteria",
+                        "legacy_workflow_active": "legacy_workflow_active",
+                        "plan_status": "plan_status",
+                        "proposed_masters": "proposed_masters",
+                        "total_checks": "total_checks",
+                        "passed_checks": "passed_checks",
+                        "failed_checks": "failed_checks",
+                        "outstanding_checks": "outstanding_checks",
+                        "can_request_cutover": "can_request_cutover",
+                        "automatic_cutover": "automatic_cutover",
+                        "cutover_requested_by": "cutover_requested_by",
+                        "cutover_requested_at": "cutover_requested_at",
+                        "sealed_by": "sealed_by",
+                        "sealed_at": "sealed_at",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "plan_snapshot_json": "plan_snapshot_json",
+                        "superseded_by_replacement_id": "superseded_by_replacement_id",
+                        "supersede_reason": "supersede_reason",
+                        "client_notes": "client_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "signoff_ref": "signoff_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spreadsheet Replacement Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#162A3E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Replacements",
+                    "description": "Read-only reporting view bound to SQLite table \"replacements\" in Spreadsheet Replacement Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workbook_id",
+                    "type": "linked_record",
+                    "label": "Workbook",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:workbooks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "business_record_id",
+                    "type": "linked_record",
+                    "label": "Business Record",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:business-records",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_code",
+                    "type": "short_text",
+                    "label": "Replacement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_title",
+                    "type": "short_text",
+                    "label": "Plan Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_app_slug",
+                    "type": "short_text",
+                    "label": "Target App Slug",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_app_name",
+                    "type": "short_text",
+                    "label": "Target App Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parallel_start_date",
+                    "type": "date",
+                    "label": "Parallel Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_cutover_date",
+                    "type": "date",
+                    "label": "Target Cutover Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rollback_plan",
+                    "type": "short_text",
+                    "label": "Rollback Plan",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cutover_criteria",
+                    "type": "short_text",
+                    "label": "Cutover Criteria",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "legacy_workflow_active",
+                    "type": "number",
+                    "label": "Legacy Workflow Active",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_status",
+                    "type": "short_text",
+                    "label": "Plan Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_masters",
+                    "type": "number",
+                    "label": "Proposed Masters",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_checks",
+                    "type": "number",
+                    "label": "Total Checks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_checks",
+                    "type": "number",
+                    "label": "Passed Checks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "failed_checks",
+                    "type": "number",
+                    "label": "Failed Checks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_checks",
+                    "type": "number",
+                    "label": "Outstanding Checks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "can_request_cutover",
+                    "type": "number",
+                    "label": "Can Request Cutover",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "automatic_cutover",
+                    "type": "number",
+                    "label": "Automatic Cutover",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cutover_requested_by",
+                    "type": "short_text",
+                    "label": "Cutover Requested By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cutover_requested_at",
+                    "type": "short_text",
+                    "label": "Cutover Requested At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_snapshot_json",
+                    "type": "long_text",
+                    "label": "Plan Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_replacement_id",
+                    "type": "number",
+                    "label": "Superseded By Replacement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersede_reason",
+                    "type": "long_text",
+                    "label": "Supersede Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_notes",
+                    "type": "long_text",
+                    "label": "Client Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_ref",
+                    "type": "short_text",
+                    "label": "Signoff Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Replacements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Replacements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Replacements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:replacements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "checkpoints",
+            "title": "Checkpoints",
+            "icon": "FileSpreadsheet",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"checkpoints\" in Spreadsheet Replacement Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Checkpoints",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-468-spreadsheet-replacement-planner-app",
+                    "table": "checkpoints",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "workbook_id": "workbook_id",
+                        "business_record_id": "business_record_id",
+                        "replacement_id": "replacement_id",
+                        "dependency_id": "dependency_id",
+                        "owner_id": "owner_id",
+                        "checkpoint_code": "checkpoint_code",
+                        "report_key": "report_key",
+                        "title": "title",
+                        "verification_method": "verification_method",
+                        "check_status": "check_status",
+                        "variance_count": "variance_count",
+                        "evidence_summary": "evidence_summary",
+                        "discrepancy_notes": "discrepancy_notes",
+                        "checked_by": "checked_by",
+                        "checked_at": "checked_at",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "evidence_ref": "evidence_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spreadsheet Replacement Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#162A3E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Checkpoints",
+                    "description": "Read-only reporting view bound to SQLite table \"checkpoints\" in Spreadsheet Replacement Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workbook_id",
+                    "type": "linked_record",
+                    "label": "Workbook",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:workbooks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "business_record_id",
+                    "type": "linked_record",
+                    "label": "Business Record",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:business-records",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "replacement_id",
+                    "type": "linked_record",
+                    "label": "Replacement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:replacements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dependency_id",
+                    "type": "linked_record",
+                    "label": "Dependency",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dependencies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checkpoint_code",
+                    "type": "short_text",
+                    "label": "Checkpoint Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "report_key",
+                    "type": "short_text",
+                    "label": "Report Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_method",
+                    "type": "short_text",
+                    "label": "Verification Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_status",
+                    "type": "short_text",
+                    "label": "Check Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_count",
+                    "type": "number",
+                    "label": "Variance Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_summary",
+                    "type": "long_text",
+                    "label": "Evidence Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discrepancy_notes",
+                    "type": "long_text",
+                    "label": "Discrepancy Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by",
+                    "type": "short_text",
+                    "label": "Checked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_at",
+                    "type": "short_text",
+                    "label": "Checked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Checkpoints",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:checkpoints",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Checkpoints by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:checkpoints",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Checkpoints",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:checkpoints",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-468-spreadsheet-replacement-planner-app",
+            "name": "Spreadsheet Replacement Planner",
+            "description": "Inventory legacy workbook tabs, recurring reports, manual handoffs, and the decisions behind them. Map duplicate registers to a reviewed shared source, identify process owners, track parallel-run report checkpoints, and protect legacy workflows until all required checks pass without automatic cutover.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#162A3E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-468-spreadsheet-replacement-planner-forms",
+            "name": "Spreadsheet Replacement Planner Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Spreadsheet Replacement Planner's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-468-spreadsheet-replacement-planner-app",
+                "linkedSoftnAppId": "@packApp:fl-468-spreadsheet-replacement-planner-app"
+            },
+            "theme": {
+                "primaryColor": "#162A3E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "workbooks",
+                    "displayName": "Workbooks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "process-owners",
+                    "displayName": "Process Owners",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "business-records",
+                    "displayName": "Business Records",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "workbook-tabs",
+                    "displayName": "Workbook Tabs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dependencies",
+                    "displayName": "Dependencies",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "replacements",
+                    "displayName": "Replacements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "checkpoints",
+                    "displayName": "Checkpoints",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_workbooks",
+                    "kind": "chart",
+                    "name": "Total Workbooks",
+                    "spec": {
+                        "formId": "@pack:workbooks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_process_owners",
+                    "kind": "chart",
+                    "name": "Total Process Owners",
+                    "spec": {
+                        "formId": "@pack:process-owners",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_process_owners",
+                    "kind": "chart",
+                    "name": "Process Owners by Status",
+                    "spec": {
+                        "formId": "@pack:process-owners",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_business_records",
+                    "kind": "chart",
+                    "name": "Total Business Records",
+                    "spec": {
+                        "formId": "@pack:business-records",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_workbook_tabs",
+                    "kind": "chart",
+                    "name": "Total Workbook Tabs",
+                    "spec": {
+                        "formId": "@pack:workbook-tabs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Workbooks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:workbooks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Process Owners",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:process-owners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Process Owners by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:process-owners",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Business Records",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:business-records",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Workbook Tabs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:workbook-tabs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "workbooks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "workbooks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "workbooks",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "workbooks",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "process-owners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "process-owners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "business-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "business-records",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "workbook-tabs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "workbook-tabs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dependencies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dependencies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "checkpoints",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "checkpoints",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "workbooks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "workbooks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "process-owners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "process-owners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "business-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "business-records",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "workbook-tabs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "workbook-tabs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dependencies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dependencies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "checkpoints",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "checkpoints",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

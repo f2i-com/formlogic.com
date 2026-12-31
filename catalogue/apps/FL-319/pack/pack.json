@@ -1,0 +1,56 @@
+{
+    "id": "fl-319-catering-equipment-return-breakage-sheets",
+    "slug": "fl-319-catering-equipment-return-breakage-sheets",
+    "catalogueId": "FL-319",
+    "name": "Catering Equipment Return & Breakage Sheets",
+    "shortName": "Catering Equipment Return & Breakage Sheets",
+    "description": "Reconcile trays, linen, tableware and beverage dispensers by event, collection point and owner. Track unwashed returns awaiting wash separately from broken, damaged or missing stock across caterer, venue and hire-company inventory.",
+    "icon": "Utensils",
+    "category": "Cafés and commercial kitchens",
+    "tags": [
+        "fl-319"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-319-catering-equipment-return-breakage-sheets.softn",
+    "softnArchiveSha256": "992369a62e32011171eb3145cac7683b2570d5b2a66de4c54bc6f6381c5065a7",
+    "softnPackAppId": "fl-319-catering-equipment-return-breakage-sheets-app",
+    "formsPackAppId": "fl-319-catering-equipment-return-breakage-sheets-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "equipment_owners": 3,
+            "events": 2,
+            "dispatches": 5,
+            "collections": 5,
+            "condition_entries": 2,
+            "discrepancies": 4
+        }
+    },
+    "tables": [
+        "equipment_owners",
+        "events",
+        "dispatches",
+        "collections",
+        "condition_entries",
+        "discrepancies"
+    ],
+    "writableTables": [
+        "equipment_owners"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

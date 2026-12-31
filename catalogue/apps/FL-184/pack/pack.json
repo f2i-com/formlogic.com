@@ -1,0 +1,40 @@
+{
+  "id": "fl-184-community-grant-review",
+  "slug": "fl-184-community-grant-review",
+  "catalogueId": "FL-184",
+  "name": "Community Grant Applications & Review",
+  "shortName": "Community Grant Applications & Review",
+  "description": "Grant administrators open a round with eligibility questions, a budget and scored criteria. Reviewers declare conflicts before accessing assigned applications. A decision meeting view combines completed scores, records panel reasons and shows remaining funds as awards are approved.",
+  "icon": "Award",
+  "category": "Community organisations & membership",
+  "tags": [
+    "funding round",
+    "grant assessment"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-184-community-grant-review.softn",
+  "softnArchiveSha256": "8c73b50eecfa39c34851a4f8f4bd10755cbf59e135789d576a1485bed1ddc230",
+  "softnPackAppId": "fl-184-community-grant-review-app",
+  "formsPackAppId": "fl-184-community-grant-review-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "rounds",
+    "criteria",
+    "reviewers",
+    "applicants",
+    "applications",
+    "conflicts",
+    "scores",
+    "awards",
+    "grant_disbursements"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

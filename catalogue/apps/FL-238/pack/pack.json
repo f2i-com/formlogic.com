@@ -1,0 +1,42 @@
+{
+  "id": "fl-238-staff-suggestions-trials",
+  "slug": "fl-238-staff-suggestions-trials",
+  "catalogueId": "FL-238",
+  "name": "Staff Suggestions & Improvement Trials",
+  "shortName": "Staff Suggestions & Improvement Trials",
+  "description": "Operational staff suggestion board with lossless suggestion merging preserving all contributors and original text, improvement themes, baseline-vs-outcome trial comparisons, and adopt/drop decision tracking.",
+  "icon": "Lightbulb",
+  "category": "Staffing & workplace operations",
+  "tags": [
+    "idea register",
+    "continuous improvement",
+    "staff suggestions",
+    "improvement trials",
+    "baseline comparison",
+    "kaizen"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-238-staff-suggestions-trials.softn",
+  "softnArchiveSha256": "31f6ed17109dbf7c5566f955a31ab60eab78e2e69991cd6889a5b94dbff44d72",
+  "softnPackAppId": "fl-238-staff-suggestions-trials-app",
+  "formsPackAppId": "fl-238-staff-suggestions-trials-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "themes",
+    "suggestions",
+    "suggestion_contributors",
+    "trials",
+    "measures",
+    "results",
+    "decisions"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

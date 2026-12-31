@@ -1,0 +1,2346 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-074-meal-prep-subscriptions",
+        "name": "FL-074 · Meal Preparation Subscriptions & Packing (SoftN + Reports)",
+        "description": "Rotating weekly meal prep menus, household swaps and pre-cutoff week pauses, kitchen portion and protein batch production totals, dietary packing labels with post-cutoff amendments, and manual billing. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-074",
+            "FL-074",
+            "meal prep",
+            "weekly meal boxes",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "meals",
+            "title": "Meals",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"meals\" in FL-074 · Meal Preparation Subscriptions & Packing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Meals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-074-meal-prep-subscriptions-app",
+                    "table": "meals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "meal_code": "meal_code",
+                        "name": "name",
+                        "protein_type": "protein_type",
+                        "dietary_tags": "dietary_tags",
+                        "allergens": "allergens",
+                        "serving_weight_g": "serving_weight_g",
+                        "protein_grams": "protein_grams",
+                        "unit_price_cents": "unit_price_cents",
+                        "wholesale_ingredient_cost_cents": "wholesale_ingredient_cost_cents",
+                        "prep_notes": "prep_notes",
+                        "image_url": "image_url",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-074 · Meal Preparation Subscriptions & Packing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Meals",
+                    "description": "Read-only reporting view bound to SQLite table \"meals\" in FL-074 · Meal Preparation Subscriptions & Packing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meal_code",
+                    "type": "short_text",
+                    "label": "Meal Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "protein_type",
+                    "type": "short_text",
+                    "label": "Protein Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_tags",
+                    "type": "short_text",
+                    "label": "Dietary Tags",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allergens",
+                    "type": "short_text",
+                    "label": "Allergens",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serving_weight_g",
+                    "type": "number",
+                    "label": "Serving Weight G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "protein_grams",
+                    "type": "number",
+                    "label": "Protein Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_ingredient_cost_cents",
+                    "type": "number",
+                    "label": "Wholesale Ingredient Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_notes",
+                    "type": "long_text",
+                    "label": "Prep Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "image_url",
+                    "type": "url",
+                    "label": "Image URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Meals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:meals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Meals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:meals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Meals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:meals",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "menus",
+            "title": "Menus",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"menus\" in FL-074 · Meal Preparation Subscriptions & Packing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Menus",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-074-meal-prep-subscriptions-app",
+                    "table": "menus",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "menu_code": "menu_code",
+                        "title": "title",
+                        "week_start_date": "week_start_date",
+                        "cutoff_date": "cutoff_date",
+                        "cutoff_time": "cutoff_time",
+                        "delivery_date": "delivery_date",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-074 · Meal Preparation Subscriptions & Packing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Menus",
+                    "description": "Read-only reporting view bound to SQLite table \"menus\" in FL-074 · Meal Preparation Subscriptions & Packing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "menu_code",
+                    "type": "short_text",
+                    "label": "Menu Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "week_start_date",
+                    "type": "date",
+                    "label": "Week Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_date",
+                    "type": "date",
+                    "label": "Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_time",
+                    "type": "time",
+                    "label": "Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Menus",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:menus",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Menus by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:menus",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Menus",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:menus",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "menu-meals",
+            "title": "Menu Meals",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"menu_meals\" in FL-074 · Meal Preparation Subscriptions & Packing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Menu Meals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-074-meal-prep-subscriptions-app",
+                    "table": "menu_meals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "menu_id": "menu_id",
+                        "meal_id": "meal_id",
+                        "sort_order": "sort_order",
+                        "max_portions_cap": "max_portions_cap"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-074 · Meal Preparation Subscriptions & Packing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Menu Meals",
+                    "description": "Read-only reporting view bound to SQLite table \"menu_meals\" in FL-074 · Meal Preparation Subscriptions & Packing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "menu_id",
+                    "type": "linked_record",
+                    "label": "Menu",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:menus",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "meal_id",
+                    "type": "linked_record",
+                    "label": "Meal",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:meals",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_portions_cap",
+                    "type": "number",
+                    "label": "Max Portions Cap",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Menu Meals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:menu-meals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Menu Meals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:menu-meals",
+                                "titleField": "sort_order",
+                                "limit": 10,
+                                "subtitleField": "max_portions_cap"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "subscriptions",
+            "title": "Subscriptions",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"subscriptions\" in FL-074 · Meal Preparation Subscriptions & Packing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Subscriptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-074-meal-prep-subscriptions-app",
+                    "table": "subscriptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "subscription_code": "subscription_code",
+                        "household_name": "household_name",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "owner_user_id": "owner_user_id",
+                        "plan_name": "plan_name",
+                        "meals_per_week": "meals_per_week",
+                        "delivery_zone": "delivery_zone",
+                        "delivery_address": "delivery_address",
+                        "suburb_state": "suburb_state",
+                        "delivery_access_notes": "delivery_access_notes",
+                        "dietary_requirements": "dietary_requirements",
+                        "allergies": "allergies",
+                        "internal_margin_notes": "internal_margin_notes",
+                        "delivery_fee_cents": "delivery_fee_cents",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-074 · Meal Preparation Subscriptions & Packing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Subscriptions",
+                    "description": "Read-only reporting view bound to SQLite table \"subscriptions\" in FL-074 · Meal Preparation Subscriptions & Packing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subscription_code",
+                    "type": "short_text",
+                    "label": "Subscription Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "household_name",
+                    "type": "short_text",
+                    "label": "Household Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_name",
+                    "type": "short_text",
+                    "label": "Plan Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meals_per_week",
+                    "type": "number",
+                    "label": "Meals Per Week",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_zone",
+                    "type": "short_text",
+                    "label": "Delivery Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_address",
+                    "type": "long_text",
+                    "label": "Delivery Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_state",
+                    "type": "short_text",
+                    "label": "Suburb State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_access_notes",
+                    "type": "long_text",
+                    "label": "Delivery Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_requirements",
+                    "type": "short_text",
+                    "label": "Dietary Requirements",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allergies",
+                    "type": "short_text",
+                    "label": "Allergies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_margin_notes",
+                    "type": "long_text",
+                    "label": "Internal Margin Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Subscriptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:subscriptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Subscriptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:subscriptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Subscriptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:subscriptions",
+                                "titleField": "subscription_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "boxes",
+            "title": "Boxes",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"boxes\" in FL-074 · Meal Preparation Subscriptions & Packing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Boxes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-074-meal-prep-subscriptions-app",
+                    "table": "boxes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "box_code": "box_code",
+                        "menu_id": "menu_id",
+                        "subscription_id": "subscription_id",
+                        "owner_user_id": "owner_user_id",
+                        "external_ref_id": "external_ref_id",
+                        "delivery_date": "delivery_date",
+                        "delivery_zone": "delivery_zone",
+                        "status": "status",
+                        "total_portions": "total_portions",
+                        "dietary_summary": "dietary_summary",
+                        "allergy_alert": "allergy_alert",
+                        "post_cutoff_changes": "post_cutoff_changes",
+                        "packing_label_printed_at": "packing_label_printed_at",
+                        "packed_at": "packed_at",
+                        "packed_by": "packed_by",
+                        "delivered_at": "delivered_at",
+                        "driver_name": "driver_name",
+                        "proof_photo_url": "proof_photo_url",
+                        "meals_subtotal_cents": "meals_subtotal_cents",
+                        "delivery_fee_cents_snapshot": "delivery_fee_cents_snapshot",
+                        "gst_percent_snapshot": "gst_percent_snapshot",
+                        "gst_cents": "gst_cents",
+                        "total_inc_gst_cents": "total_inc_gst_cents",
+                        "paid_cents": "paid_cents",
+                        "outstanding_cents": "outstanding_cents",
+                        "payment_status": "payment_status",
+                        "internal_food_cost_cents": "internal_food_cost_cents",
+                        "internal_notes": "internal_notes",
+                        "cancel_reason": "cancel_reason",
+                        "invoice_reference": "invoice_reference",
+                        "label_batch_code": "label_batch_code",
+                        "amended_by": "amended_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-074 · Meal Preparation Subscriptions & Packing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Boxes",
+                    "description": "Read-only reporting view bound to SQLite table \"boxes\" in FL-074 · Meal Preparation Subscriptions & Packing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_code",
+                    "type": "short_text",
+                    "label": "Box Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "menu_id",
+                    "type": "linked_record",
+                    "label": "Menu",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:menus",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "subscription_id",
+                    "type": "linked_record",
+                    "label": "Subscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscriptions",
+                        "displayFieldIds": [
+                            "subscription_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_zone",
+                    "type": "short_text",
+                    "label": "Delivery Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_portions",
+                    "type": "number",
+                    "label": "Total Portions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_summary",
+                    "type": "long_text",
+                    "label": "Dietary Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allergy_alert",
+                    "type": "short_text",
+                    "label": "Allergy Alert",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "post_cutoff_changes",
+                    "type": "short_text",
+                    "label": "Post Cutoff Changes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packing_label_printed_at",
+                    "type": "short_text",
+                    "label": "Packing Label Printed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packed_at",
+                    "type": "short_text",
+                    "label": "Packed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packed_by",
+                    "type": "short_text",
+                    "label": "Packed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_at",
+                    "type": "short_text",
+                    "label": "Delivered At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_photo_url",
+                    "type": "url",
+                    "label": "Proof Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meals_subtotal_cents",
+                    "type": "number",
+                    "label": "Meals Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents_snapshot",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_percent_snapshot",
+                    "type": "number",
+                    "label": "GST Percent Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_inc_gst_cents",
+                    "type": "number",
+                    "label": "Total Inc GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_cents",
+                    "type": "number",
+                    "label": "Outstanding (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_food_cost_cents",
+                    "type": "number",
+                    "label": "Internal Food Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_reference",
+                    "type": "short_text",
+                    "label": "Invoice Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label_batch_code",
+                    "type": "short_text",
+                    "label": "Label Batch Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amended_by",
+                    "type": "short_text",
+                    "label": "Amended By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Boxes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:boxes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Boxes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:boxes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Boxes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:boxes",
+                                "titleField": "box_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "choices",
+            "title": "Choices",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"choices\" in FL-074 · Meal Preparation Subscriptions & Packing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Choices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-074-meal-prep-subscriptions-app",
+                    "table": "choices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "box_id": "box_id",
+                        "menu_id": "menu_id",
+                        "subscription_id": "subscription_id",
+                        "meal_id": "meal_id",
+                        "owner_user_id": "owner_user_id",
+                        "meal_code_snapshot": "meal_code_snapshot",
+                        "meal_name_snapshot": "meal_name_snapshot",
+                        "protein_type_snapshot": "protein_type_snapshot",
+                        "dietary_tags_snapshot": "dietary_tags_snapshot",
+                        "allergens_snapshot": "allergens_snapshot",
+                        "serving_weight_g_snapshot": "serving_weight_g_snapshot",
+                        "protein_grams_snapshot": "protein_grams_snapshot",
+                        "unit_price_cents_snapshot": "unit_price_cents_snapshot",
+                        "wholesale_cost_cents_snapshot": "wholesale_cost_cents_snapshot",
+                        "portions": "portions",
+                        "line_total_cents": "line_total_cents",
+                        "status": "status",
+                        "amendment_note": "amendment_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-074 · Meal Preparation Subscriptions & Packing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Choices",
+                    "description": "Read-only reporting view bound to SQLite table \"choices\" in FL-074 · Meal Preparation Subscriptions & Packing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_id",
+                    "type": "linked_record",
+                    "label": "Box",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boxes",
+                        "displayFieldIds": [
+                            "box_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "menu_id",
+                    "type": "linked_record",
+                    "label": "Menu",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:menus",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "subscription_id",
+                    "type": "linked_record",
+                    "label": "Subscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscriptions",
+                        "displayFieldIds": [
+                            "subscription_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "meal_id",
+                    "type": "linked_record",
+                    "label": "Meal",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:meals",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meal_code_snapshot",
+                    "type": "short_text",
+                    "label": "Meal Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "meal_name_snapshot",
+                    "type": "short_text",
+                    "label": "Meal Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "protein_type_snapshot",
+                    "type": "short_text",
+                    "label": "Protein Type Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_tags_snapshot",
+                    "type": "short_text",
+                    "label": "Dietary Tags Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allergens_snapshot",
+                    "type": "short_text",
+                    "label": "Allergens Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serving_weight_g_snapshot",
+                    "type": "number",
+                    "label": "Serving Weight G Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "protein_grams_snapshot",
+                    "type": "number",
+                    "label": "Protein Grams Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents_snapshot",
+                    "type": "number",
+                    "label": "Unit Price (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_cost_cents_snapshot",
+                    "type": "number",
+                    "label": "Wholesale Cost (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portions",
+                    "type": "number",
+                    "label": "Portions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amendment_note",
+                    "type": "short_text",
+                    "label": "Amendment Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Choices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:choices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Choices by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:choices",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Choices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:choices",
+                                "titleField": "box_id",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pauses",
+            "title": "Pauses",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pauses\" in FL-074 · Meal Preparation Subscriptions & Packing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pauses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-074-meal-prep-subscriptions-app",
+                    "table": "pauses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "subscription_id": "subscription_id",
+                        "menu_id": "menu_id",
+                        "box_id": "box_id",
+                        "owner_user_id": "owner_user_id",
+                        "reason": "reason",
+                        "status": "status",
+                        "paused_at": "paused_at",
+                        "resumed_at": "resumed_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-074 · Meal Preparation Subscriptions & Packing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pauses",
+                    "description": "Read-only reporting view bound to SQLite table \"pauses\" in FL-074 · Meal Preparation Subscriptions & Packing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subscription_id",
+                    "type": "linked_record",
+                    "label": "Subscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscriptions",
+                        "displayFieldIds": [
+                            "subscription_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "menu_id",
+                    "type": "linked_record",
+                    "label": "Menu",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:menus",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "box_id",
+                    "type": "linked_record",
+                    "label": "Box",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boxes",
+                        "displayFieldIds": [
+                            "box_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paused_at",
+                    "type": "short_text",
+                    "label": "Paused At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resumed_at",
+                    "type": "short_text",
+                    "label": "Resumed At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pauses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pauses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pauses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pauses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pauses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pauses",
+                                "titleField": "paused_at",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-074 · Meal Preparation Subscriptions & Packing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-074-meal-prep-subscriptions-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "box_id": "box_id",
+                        "subscription_id": "subscription_id",
+                        "owner_user_id": "owner_user_id",
+                        "payment_date": "payment_date",
+                        "payment_type": "payment_type",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "voided_by": "voided_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-074 · Meal Preparation Subscriptions & Packing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-074 · Meal Preparation Subscriptions & Packing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_id",
+                    "type": "linked_record",
+                    "label": "Box",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boxes",
+                        "displayFieldIds": [
+                            "box_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "subscription_id",
+                    "type": "linked_record",
+                    "label": "Subscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscriptions",
+                        "displayFieldIds": [
+                            "subscription_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_type",
+                    "type": "short_text",
+                    "label": "Payment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-074-meal-prep-subscriptions-app",
+            "name": "FL-074 · Meal Preparation Subscriptions & Packing",
+            "description": "Rotating weekly meal prep menus, household swaps and pre-cutoff week pauses, kitchen portion and protein batch production totals, dietary packing labels with post-cutoff amendments, and manual billing.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-074-meal-prep-subscriptions-forms",
+            "name": "FL-074 · Meal Preparation Subscriptions & Packing Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-074 · Meal Preparation Subscriptions & Packing's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-074-meal-prep-subscriptions-app",
+                "linkedSoftnAppId": "@packApp:fl-074-meal-prep-subscriptions-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "meals",
+                    "displayName": "Meals",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "menus",
+                    "displayName": "Menus",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "menu-meals",
+                    "displayName": "Menu Meals",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "subscriptions",
+                    "displayName": "Subscriptions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "boxes",
+                    "displayName": "Boxes",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "choices",
+                    "displayName": "Choices",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pauses",
+                    "displayName": "Pauses",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_meals",
+                    "kind": "chart",
+                    "name": "Total Meals",
+                    "spec": {
+                        "formId": "@pack:meals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_meals",
+                    "kind": "chart",
+                    "name": "Meals by Status",
+                    "spec": {
+                        "formId": "@pack:meals",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_menus",
+                    "kind": "chart",
+                    "name": "Total Menus",
+                    "spec": {
+                        "formId": "@pack:menus",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_menus",
+                    "kind": "chart",
+                    "name": "Menus by Status",
+                    "spec": {
+                        "formId": "@pack:menus",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_menu_meals",
+                    "kind": "chart",
+                    "name": "Total Menu Meals",
+                    "spec": {
+                        "formId": "@pack:menu-meals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_subscriptions",
+                    "kind": "chart",
+                    "name": "Total Subscriptions",
+                    "spec": {
+                        "formId": "@pack:subscriptions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Meals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:meals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Meals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:meals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Menus",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:menus",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Menus by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:menus",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Menu Meals",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:menu-meals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Subscriptions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:subscriptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "meals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "meals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "menus",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "menus",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "menu-meals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "menu-meals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "subscriptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subscriptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "choices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "choices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pauses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pauses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "meals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "meals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "menus",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "menus",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "menu-meals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "menu-meals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "subscriptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subscriptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "choices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "choices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pauses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pauses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

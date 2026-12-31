@@ -1,0 +1,2042 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-432-it-equipment-disposal-evidence-register",
+        "name": "IT Equipment Disposal Evidence Register (SoftN + Forms)",
+        "description": "Map outgoing retired IT devices to collection batches and contractor-supplied disposition receipts, flag missing serial references and duplicates, keep unknown serials unassigned, and require human review before closing a batch.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-432",
+            "it-asset-disposal",
+            "serial-reconciliation",
+            "recycling-contractor",
+            "chain-of-custody",
+            "disposition-evidence",
+            "human-review"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "disposal-batches",
+            "title": "Disposal Batches",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"disposal_batches\" in IT Equipment Disposal Evidence Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Disposal Batches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-432-it-equipment-disposal-evidence-register-app",
+                    "table": "disposal_batches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "batch_code": "batch_code",
+                        "batch_title": "batch_title",
+                        "site_location": "site_location",
+                        "contractor_name": "contractor_name",
+                        "contractor_licence_ref": "contractor_licence_ref",
+                        "contractor_viewer_user_id": "contractor_viewer_user_id",
+                        "contact_email": "contact_email",
+                        "portal_url": "portal_url",
+                        "opened_date": "opened_date",
+                        "scheduled_pickup_date": "scheduled_pickup_date",
+                        "disposal_fee_cents": "disposal_fee_cents",
+                        "currency": "currency",
+                        "assigned_assets_count": "assigned_assets_count",
+                        "public_notes": "public_notes",
+                        "reviewer_user_id": "reviewer_user_id",
+                        "review_decision_notes": "review_decision_notes",
+                        "reviewed_at": "reviewed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "sealed_snapshot_sha256": "sealed_snapshot_sha256",
+                        "sealed_at": "sealed_at",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_paused": "was_paused",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "manifest_pack_ref": "manifest_pack_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the IT Equipment Disposal Evidence Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Disposal Batches",
+                    "description": "Read-only reporting view bound to SQLite table \"disposal_batches\" in IT Equipment Disposal Evidence Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_code",
+                    "type": "short_text",
+                    "label": "Batch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_title",
+                    "type": "short_text",
+                    "label": "Batch Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_location",
+                    "type": "short_text",
+                    "label": "Site Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_name",
+                    "type": "short_text",
+                    "label": "Contractor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_licence_ref",
+                    "type": "short_text",
+                    "label": "Contractor Licence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_viewer_user_id",
+                    "type": "short_text",
+                    "label": "Contractor Viewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_date",
+                    "type": "date",
+                    "label": "Opened Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_pickup_date",
+                    "type": "date",
+                    "label": "Scheduled Pickup Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "disposal_fee_cents",
+                    "type": "number",
+                    "label": "Disposal Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_assets_count",
+                    "type": "number",
+                    "label": "Assigned Assets Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_user_id",
+                    "type": "short_text",
+                    "label": "Reviewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_decision_notes",
+                    "type": "long_text",
+                    "label": "Review Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_pack_ref",
+                    "type": "short_text",
+                    "label": "Manifest Pack Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Disposal Batches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:disposal-batches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Disposal Batches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:disposal-batches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Disposal Batches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:disposal-batches",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "disposal-assets",
+            "title": "Disposal Assets",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"disposal_assets\" in IT Equipment Disposal Evidence Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Disposal Assets",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-432-it-equipment-disposal-evidence-register-app",
+                    "table": "disposal_assets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "asset_tag": "asset_tag",
+                        "serial_number": "serial_number",
+                        "device_type": "device_type",
+                        "make_model": "make_model",
+                        "source_site": "source_site",
+                        "removed_date": "removed_date",
+                        "estimated_value_cents": "estimated_value_cents",
+                        "custodian_email": "custodian_email",
+                        "reference_url": "reference_url",
+                        "public_notes": "public_notes",
+                        "cost_centre_ref": "cost_centre_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Disposal Assets",
+                    "description": "Synced live to SQLite table \"disposal_assets\" in IT Equipment Disposal Evidence Register. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_tag",
+                    "type": "short_text",
+                    "label": "Asset Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "device_type",
+                    "type": "short_text",
+                    "label": "Device Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "make_model",
+                    "type": "short_text",
+                    "label": "Make Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_site",
+                    "type": "short_text",
+                    "label": "Source Site",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_date",
+                    "type": "date",
+                    "label": "Removed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_value_cents",
+                    "type": "number",
+                    "label": "Estimated Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "custodian_email",
+                    "type": "email",
+                    "label": "Custodian Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_ref",
+                    "type": "short_text",
+                    "label": "Cost Centre Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Disposal Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:disposal-assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Disposal Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:disposal-assets",
+                                "titleField": "asset_tag",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "custody-transfers",
+            "title": "Custody Transfers",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"custody_transfers\" in IT Equipment Disposal Evidence Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Custody Transfers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-432-it-equipment-disposal-evidence-register-app",
+                    "table": "custody_transfers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "transfer_code": "transfer_code",
+                        "batch_id": "batch_id",
+                        "carrier_name": "carrier_name",
+                        "consignment_ref": "consignment_ref",
+                        "handover_date": "handover_date",
+                        "device_count_at_handover": "device_count_at_handover",
+                        "signed_by_name": "signed_by_name",
+                        "contractor_ack_ref": "contractor_ack_ref",
+                        "handover_status": "handover_status",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "seal_tag_ref": "seal_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the IT Equipment Disposal Evidence Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Custody Transfers",
+                    "description": "Read-only reporting view bound to SQLite table \"custody_transfers\" in IT Equipment Disposal Evidence Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_code",
+                    "type": "short_text",
+                    "label": "Transfer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_id",
+                    "type": "number",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_name",
+                    "type": "short_text",
+                    "label": "Carrier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consignment_ref",
+                    "type": "short_text",
+                    "label": "Consignment Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_date",
+                    "type": "date",
+                    "label": "Handover Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "device_count_at_handover",
+                    "type": "number",
+                    "label": "Device Count At Handover",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_name",
+                    "type": "short_text",
+                    "label": "Signed By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_ack_ref",
+                    "type": "short_text",
+                    "label": "Contractor Ack Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_status",
+                    "type": "short_text",
+                    "label": "Handover Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_tag_ref",
+                    "type": "short_text",
+                    "label": "Seal Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Custody Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:custody-transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Custody Transfers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:custody-transfers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Custody Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:custody-transfers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "evidence-receipts",
+            "title": "Evidence Receipts",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence_receipts\" in IT Equipment Disposal Evidence Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Evidence Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-432-it-equipment-disposal-evidence-register-app",
+                    "table": "evidence_receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "receipt_code": "receipt_code",
+                        "batch_id": "batch_id",
+                        "contractor_name": "contractor_name",
+                        "receipt_reference": "receipt_reference",
+                        "receipt_date": "receipt_date",
+                        "evidence_type": "evidence_type",
+                        "external_document_ref": "external_document_ref",
+                        "external_portal_url": "external_portal_url",
+                        "reported_fee_cents": "reported_fee_cents",
+                        "currency": "currency",
+                        "receipt_state": "receipt_state",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "contractor_batch_ref": "contractor_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the IT Equipment Disposal Evidence Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Evidence Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"evidence_receipts\" in IT Equipment Disposal Evidence Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_id",
+                    "type": "number",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_name",
+                    "type": "short_text",
+                    "label": "Contractor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_reference",
+                    "type": "short_text",
+                    "label": "Receipt Reference",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_date",
+                    "type": "date",
+                    "label": "Receipt Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_type",
+                    "type": "long_text",
+                    "label": "Evidence Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_document_ref",
+                    "type": "short_text",
+                    "label": "External Document Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_portal_url",
+                    "type": "url",
+                    "label": "External Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_fee_cents",
+                    "type": "number",
+                    "label": "Reported Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_state",
+                    "type": "short_text",
+                    "label": "Receipt State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_batch_ref",
+                    "type": "short_text",
+                    "label": "Contractor Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Evidence Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence-receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Evidence Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence-receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Evidence Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:evidence-receipts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "disposition-lines",
+            "title": "Disposition Lines",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"disposition_lines\" in IT Equipment Disposal Evidence Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Disposition Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-432-it-equipment-disposal-evidence-register-app",
+                    "table": "disposition_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "line_code": "line_code",
+                        "receipt_id": "receipt_id",
+                        "batch_id": "batch_id",
+                        "row_index": "row_index",
+                        "reported_serial": "reported_serial",
+                        "reported_serial_norm": "reported_serial_norm",
+                        "reported_asset_tag": "reported_asset_tag",
+                        "reported_device_desc": "reported_device_desc",
+                        "disposition_outcome": "disposition_outcome",
+                        "external_certificate_ref": "external_certificate_ref",
+                        "weight_grams": "weight_grams",
+                        "recovery_value_cents": "recovery_value_cents",
+                        "currency": "currency",
+                        "match_state": "match_state",
+                        "matched_asset_id": "matched_asset_id",
+                        "duplicate_of_line_id": "duplicate_of_line_id",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "lot_pallet_ref": "lot_pallet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the IT Equipment Disposal Evidence Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Disposition Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"disposition_lines\" in IT Equipment Disposal Evidence Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:evidence-receipts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "batch_id",
+                    "type": "number",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "row_index",
+                    "type": "number",
+                    "label": "Row Index",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_serial",
+                    "type": "short_text",
+                    "label": "Reported Serial",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_serial_norm",
+                    "type": "short_text",
+                    "label": "Reported Serial Norm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_asset_tag",
+                    "type": "short_text",
+                    "label": "Reported Asset Tag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_device_desc",
+                    "type": "short_text",
+                    "label": "Reported Device Desc",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposition_outcome",
+                    "type": "short_text",
+                    "label": "Disposition Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_certificate_ref",
+                    "type": "short_text",
+                    "label": "External Certificate Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recovery_value_cents",
+                    "type": "number",
+                    "label": "Recovery Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "match_state",
+                    "type": "short_text",
+                    "label": "Match State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_asset_id",
+                    "type": "number",
+                    "label": "Matched Asset",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_of_line_id",
+                    "type": "number",
+                    "label": "Duplicate Of Line",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_pallet_ref",
+                    "type": "short_text",
+                    "label": "Lot Pallet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Disposition Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:disposition-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Disposition Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:disposition-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Disposition Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:disposition-lines",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "review-exceptions",
+            "title": "Review Exceptions",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"review_exceptions\" in IT Equipment Disposal Evidence Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Review Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-432-it-equipment-disposal-evidence-register-app",
+                    "table": "review_exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exception_code": "exception_code",
+                        "batch_id": "batch_id",
+                        "asset_id": "asset_id",
+                        "line_id": "line_id",
+                        "exception_type": "exception_type",
+                        "severity": "severity",
+                        "flagged_date": "flagged_date",
+                        "summary_text": "summary_text",
+                        "resolution_notes": "resolution_notes",
+                        "assignee_user_id": "assignee_user_id",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "audit_ticket_ref": "audit_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the IT Equipment Disposal Evidence Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Review Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"review_exceptions\" in IT Equipment Disposal Evidence Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_id",
+                    "type": "number",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:disposal-assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "line_id",
+                    "type": "linked_record",
+                    "label": "Line",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:disposition-lines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_date",
+                    "type": "date",
+                    "label": "Flagged Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_text",
+                    "type": "long_text",
+                    "label": "Summary Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assignee_user_id",
+                    "type": "short_text",
+                    "label": "Assignee User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "audit_ticket_ref",
+                    "type": "short_text",
+                    "label": "AUDit Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Review Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:review-exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Review Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:review-exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Review Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:review-exceptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-432-it-equipment-disposal-evidence-register-app",
+            "name": "IT Equipment Disposal Evidence Register",
+            "description": "Map outgoing retired IT devices to collection batches and contractor-supplied disposition receipts, flag missing serial references and duplicates, keep unknown serials unassigned, and require human review before closing a batch.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-432-it-equipment-disposal-evidence-register-forms",
+            "name": "IT Equipment Disposal Evidence Register Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to IT Equipment Disposal Evidence Register's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-432-it-equipment-disposal-evidence-register-app",
+                "linkedSoftnAppId": "@packApp:fl-432-it-equipment-disposal-evidence-register-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "disposal-batches",
+                    "displayName": "Disposal Batches",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "disposal-assets",
+                    "displayName": "Disposal Assets",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "custody-transfers",
+                    "displayName": "Custody Transfers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "evidence-receipts",
+                    "displayName": "Evidence Receipts",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "disposition-lines",
+                    "displayName": "Disposition Lines",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "review-exceptions",
+                    "displayName": "Review Exceptions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_disposal_batches",
+                    "kind": "chart",
+                    "name": "Total Disposal Batches",
+                    "spec": {
+                        "formId": "@pack:disposal-batches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_disposal_batches",
+                    "kind": "chart",
+                    "name": "Disposal Batches by Status",
+                    "spec": {
+                        "formId": "@pack:disposal-batches",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_disposal_assets",
+                    "kind": "chart",
+                    "name": "Total Disposal Assets",
+                    "spec": {
+                        "formId": "@pack:disposal-assets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_custody_transfers",
+                    "kind": "chart",
+                    "name": "Total Custody Transfers",
+                    "spec": {
+                        "formId": "@pack:custody-transfers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_evidence_receipts",
+                    "kind": "chart",
+                    "name": "Total Evidence Receipts",
+                    "spec": {
+                        "formId": "@pack:evidence-receipts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Disposal Batches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:disposal-batches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Disposal Batches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:disposal-batches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Disposal Assets",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:disposal-assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Custody Transfers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:custody-transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Evidence Receipts",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:evidence-receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "disposal-batches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "disposal-batches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "disposal-assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "disposal-assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "disposal-assets",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "disposal-assets",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "custody-transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "custody-transfers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence-receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "disposition-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "disposition-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "review-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "review-exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "disposal-batches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "disposal-batches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "disposal-assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "disposal-assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "custody-transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "custody-transfers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence-receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "disposition-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "disposition-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "review-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "review-exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

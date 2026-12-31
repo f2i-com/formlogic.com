@@ -1,0 +1,56 @@
+{
+    "id": "fl-302-property-repair-spending-approvals",
+    "slug": "fl-302-property-repair-spending-approvals",
+    "catalogueId": "FL-302",
+    "name": "Property Repair Spending Approvals",
+    "shortName": "Property Repair Spending Approvals",
+    "description": "Compare repair estimates and cumulative variations against property-specific owner authority limits with effective dates, freeze estimates by revision, block release on stale revision approvals, and export reviewed work orders locally.",
+    "icon": "Layers",
+    "category": "Field Service & Property",
+    "tags": [
+        "fl-302"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-302-property-repair-spending-approvals.softn",
+    "softnArchiveSha256": "595c2a99ba1c0558c887ff45b80188fe0c7cfd984df50c0f19a4890744889580",
+    "softnPackAppId": "fl-302-property-repair-spending-approvals-app",
+    "formsPackAppId": "fl-302-property-repair-spending-approvals-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "properties": 3,
+            "limits": 3,
+            "work_orders": 3,
+            "estimates": 4,
+            "variations": 1,
+            "approvals": 2
+        }
+    },
+    "tables": [
+        "properties",
+        "limits",
+        "work_orders",
+        "estimates",
+        "variations",
+        "approvals"
+    ],
+    "writableTables": [
+        "properties"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

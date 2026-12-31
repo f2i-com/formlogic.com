@@ -1,0 +1,39 @@
+{
+  "id": "fl-074-meal-prep-subscriptions",
+  "slug": "fl-074-meal-prep-subscriptions",
+  "catalogueId": "FL-074",
+  "name": "Meal Preparation Subscriptions & Packing",
+  "shortName": "Meal Preparation Subscriptions & Packing",
+  "description": "Rotating weekly meal prep menus, household swaps and pre-cutoff week pauses, kitchen portion and protein batch production totals, dietary packing labels with post-cutoff amendments, and manual billing.",
+  "icon": "Layers",
+  "category": "Food production & hospitality",
+  "tags": [
+    "meal prep",
+    "weekly meal boxes"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-074-meal-prep-subscriptions.softn",
+  "softnArchiveSha256": "cf3b78804fbce7e782749396b88e1a6e4df585aa835a3ffed8ac98f55d53ce62",
+  "softnPackAppId": "fl-074-meal-prep-subscriptions-app",
+  "formsPackAppId": "fl-074-meal-prep-subscriptions-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "meals",
+    "menus",
+    "menu_meals",
+    "subscriptions",
+    "boxes",
+    "choices",
+    "pauses",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

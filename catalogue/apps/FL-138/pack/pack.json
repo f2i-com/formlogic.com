@@ -1,0 +1,42 @@
+{
+  "id": "fl-138-dog-training-progress",
+  "slug": "fl-138-dog-training-progress",
+  "catalogueId": "FL-138",
+  "name": "Dog Training Class Progress & Homework",
+  "shortName": "Dog Training Class Progress & Homework",
+  "description": "Dog training school class progress, weekly homework, and graduation manager featuring a visual Class Grid and Individual Progress Card, configurable class levels and exercise library, strict per-household privacy isolating practice notes and milestones across shared cohorts, trainer feedback and next-week exercise recommendations, graduation skill summaries, manual tuition payment recording, and formula-safe CSV exports.",
+  "icon": "Award",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "puppy school",
+    "obedience classes",
+    "dog training",
+    "homework"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-138-dog-training-progress.softn",
+  "softnArchiveSha256": "15fd3badb8fac442d423c97c04c1f965572a1f4a2e152b0fc6923634b885c3ba",
+  "softnPackAppId": "fl-138-dog-training-progress-app",
+  "formsPackAppId": "fl-138-dog-training-progress-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "class_levels",
+    "exercises",
+    "households",
+    "dogs",
+    "cohorts",
+    "sessions",
+    "enrolments",
+    "practice",
+    "milestones"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

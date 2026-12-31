@@ -1,0 +1,38 @@
+{
+  "id": "fl-100-factory-tooling-calibration",
+  "slug": "fl-100-factory-tooling-calibration",
+  "catalogueId": "FL-100",
+  "name": "Factory Tooling & Calibration Register",
+  "shortName": "Factory Tooling & Calibration Register",
+  "description": "Quality gauge register with calibration checks, NATA certificates, tool crib workstation loans, overdue tracking, quarantine holds that block further issues while retaining usage history, and work-order traceability.",
+  "icon": "Layers",
+  "category": "Manufacturing & supply",
+  "tags": [
+    "gauge register",
+    "instrument calibration"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-100-factory-tooling-calibration.softn",
+  "softnArchiveSha256": "ae3b4788c996026fdf5102a93ead61a89ac32149e2b2076ba7f7a50720d4b614",
+  "softnPackAppId": "fl-100-factory-tooling-calibration-app",
+  "formsPackAppId": "fl-100-factory-tooling-calibration-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "schema_meta",
+    "gauges",
+    "checks",
+    "certificates",
+    "loans",
+    "work_refs",
+    "holds"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

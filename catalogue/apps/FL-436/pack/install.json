@@ -1,0 +1,2259 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-436-cinema-distributor-box-office-statements",
+        "name": "Cinema Distributor Box Office Statements (SoftN + Forms)",
+        "description": "Group sold, complimentary and refunded admissions by film title and screening, apply manually entered distributor share terms to the agreed box office base, and issue SHA-256 sealed distributor statements with idempotent screening imports.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-436",
+            "cinema",
+            "box-office",
+            "film-distribution",
+            "admissions",
+            "film-society",
+            "distributor-statements"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "films",
+            "title": "Films",
+            "icon": "Film",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"films\" in Cinema Distributor Box Office Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Films",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-436-cinema-distributor-box-office-statements-app",
+                    "table": "films",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "film_code": "film_code",
+                        "film_title": "film_title",
+                        "distributor_name": "distributor_name",
+                        "distributor_email": "distributor_email",
+                        "classification": "classification",
+                        "runtime_minutes": "runtime_minutes",
+                        "season_start_date": "season_start_date",
+                        "season_end_date": "season_end_date",
+                        "default_share_bps": "default_share_bps",
+                        "film_notes": "film_notes",
+                        "press_kit_url": "press_kit_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#5B1933",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Films",
+                    "description": "Synced live to SQLite table \"films\" in Cinema Distributor Box Office Statements. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "film_code",
+                    "type": "short_text",
+                    "label": "Film Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "film_title",
+                    "type": "short_text",
+                    "label": "Film Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_name",
+                    "type": "short_text",
+                    "label": "Distributor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_email",
+                    "type": "email",
+                    "label": "Distributor Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "classification",
+                    "type": "short_text",
+                    "label": "Classification",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "runtime_minutes",
+                    "type": "number",
+                    "label": "Runtime Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "season_start_date",
+                    "type": "date",
+                    "label": "Season Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_end_date",
+                    "type": "date",
+                    "label": "Season End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "default_share_bps",
+                    "type": "number",
+                    "label": "Default Share Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "film_notes",
+                    "type": "long_text",
+                    "label": "Film Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "press_kit_url",
+                    "type": "url",
+                    "label": "Press Kit URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Films",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:films",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Films",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:films",
+                                "titleField": "film_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "admission-classes",
+            "title": "Admission Classes",
+            "icon": "Film",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"admission_classes\" in Cinema Distributor Box Office Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Admission Classes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-436-cinema-distributor-box-office-statements-app",
+                    "table": "admission_classes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "class_code": "class_code",
+                        "class_name": "class_name",
+                        "class_category": "class_category",
+                        "is_complimentary": "is_complimentary",
+                        "counts_in_gross": "counts_in_gross",
+                        "default_price_cents": "default_price_cents",
+                        "currency": "currency",
+                        "class_notes": "class_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cinema Distributor Box Office Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#5B1933",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Admission Classes",
+                    "description": "Read-only reporting view bound to SQLite table \"admission_classes\" in Cinema Distributor Box Office Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_code",
+                    "type": "short_text",
+                    "label": "Class Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_name",
+                    "type": "short_text",
+                    "label": "Class Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_category",
+                    "type": "short_text",
+                    "label": "Class Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_complimentary",
+                    "type": "number",
+                    "label": "Is Complimentary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counts_in_gross",
+                    "type": "number",
+                    "label": "Counts In Gross",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_price_cents",
+                    "type": "number",
+                    "label": "Default Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "class_notes",
+                    "type": "long_text",
+                    "label": "Class Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Admission Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:admission-classes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Admission Classes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:admission-classes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Admission Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:admission-classes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rates",
+            "title": "Rates",
+            "icon": "Film",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rates\" in Cinema Distributor Box Office Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-436-cinema-distributor-box-office-statements-app",
+                    "table": "rates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rate_code": "rate_code",
+                        "film_id": "film_id",
+                        "film_code": "film_code",
+                        "film_title": "film_title",
+                        "term_name": "term_name",
+                        "week_number": "week_number",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "share_bps": "share_bps",
+                        "base_rule": "base_rule",
+                        "house_nut_cents": "house_nut_cents",
+                        "minimum_guarantee_cents": "minimum_guarantee_cents",
+                        "currency": "currency",
+                        "term_notes": "term_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "contract_ref": "contract_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cinema Distributor Box Office Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#5B1933",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rates",
+                    "description": "Read-only reporting view bound to SQLite table \"rates\" in Cinema Distributor Box Office Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_code",
+                    "type": "short_text",
+                    "label": "Rate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "film_id",
+                    "type": "linked_record",
+                    "label": "Film",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:films",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "film_code",
+                    "type": "short_text",
+                    "label": "Film Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "film_title",
+                    "type": "short_text",
+                    "label": "Film Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "term_name",
+                    "type": "short_text",
+                    "label": "Term Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "week_number",
+                    "type": "number",
+                    "label": "Week Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "share_bps",
+                    "type": "number",
+                    "label": "Share Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "base_rule",
+                    "type": "short_text",
+                    "label": "Base Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "house_nut_cents",
+                    "type": "number",
+                    "label": "House Nut (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "minimum_guarantee_cents",
+                    "type": "number",
+                    "label": "Minimum Guarantee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "term_notes",
+                    "type": "long_text",
+                    "label": "Term Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_ref",
+                    "type": "short_text",
+                    "label": "Contract Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rates by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rates",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "screenings",
+            "title": "Screenings",
+            "icon": "Film",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"screenings\" in Cinema Distributor Box Office Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Screenings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-436-cinema-distributor-box-office-statements-app",
+                    "table": "screenings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "screening_code": "screening_code",
+                        "film_id": "film_id",
+                        "film_code": "film_code",
+                        "film_title": "film_title",
+                        "admission_class_id": "admission_class_id",
+                        "class_code": "class_code",
+                        "class_name": "class_name",
+                        "screen_name": "screen_name",
+                        "screening_date": "screening_date",
+                        "session_time": "session_time",
+                        "paid_tickets": "paid_tickets",
+                        "unit_price_cents": "unit_price_cents",
+                        "complimentary_tickets": "complimentary_tickets",
+                        "gross_paid_cents": "gross_paid_cents",
+                        "refunded_tickets": "refunded_tickets",
+                        "refunded_cents": "refunded_cents",
+                        "net_paid_tickets": "net_paid_tickets",
+                        "agreed_base_cents": "agreed_base_cents",
+                        "applied_rate_id": "applied_rate_id",
+                        "applied_rate_code": "applied_rate_code",
+                        "applied_share_bps": "applied_share_bps",
+                        "distributor_share_cents": "distributor_share_cents",
+                        "currency": "currency",
+                        "import_source_ref": "import_source_ref",
+                        "import_fingerprint": "import_fingerprint",
+                        "screening_notes": "screening_notes",
+                        "status": "status",
+                        "was_verified": "was_verified",
+                        "was_voided": "was_voided",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cinema Distributor Box Office Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#5B1933",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Screenings",
+                    "description": "Read-only reporting view bound to SQLite table \"screenings\" in Cinema Distributor Box Office Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "screening_code",
+                    "type": "short_text",
+                    "label": "Screening Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "film_id",
+                    "type": "linked_record",
+                    "label": "Film",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:films",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "film_code",
+                    "type": "short_text",
+                    "label": "Film Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "film_title",
+                    "type": "short_text",
+                    "label": "Film Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "admission_class_id",
+                    "type": "linked_record",
+                    "label": "Admission Class",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:admission-classes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "class_code",
+                    "type": "short_text",
+                    "label": "Class Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_name",
+                    "type": "short_text",
+                    "label": "Class Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "screen_name",
+                    "type": "short_text",
+                    "label": "Screen Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "screening_date",
+                    "type": "date",
+                    "label": "Screening Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "session_time",
+                    "type": "time",
+                    "label": "Session Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_tickets",
+                    "type": "number",
+                    "label": "Paid Tickets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "complimentary_tickets",
+                    "type": "number",
+                    "label": "Complimentary Tickets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_paid_cents",
+                    "type": "number",
+                    "label": "Gross Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refunded_tickets",
+                    "type": "number",
+                    "label": "Refunded Tickets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refunded_cents",
+                    "type": "number",
+                    "label": "Refunded (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_paid_tickets",
+                    "type": "number",
+                    "label": "Net Paid Tickets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_base_cents",
+                    "type": "number",
+                    "label": "Agreed Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_rate_id",
+                    "type": "number",
+                    "label": "Applied Rate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_rate_code",
+                    "type": "short_text",
+                    "label": "Applied Rate Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_share_bps",
+                    "type": "number",
+                    "label": "Applied Share Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_share_cents",
+                    "type": "number",
+                    "label": "Distributor Share (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_source_ref",
+                    "type": "short_text",
+                    "label": "Import Source Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_fingerprint",
+                    "type": "short_text",
+                    "label": "Import Fingerprint",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "screening_notes",
+                    "type": "long_text",
+                    "label": "Screening Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_verified",
+                    "type": "number",
+                    "label": "Was Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Screenings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:screenings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Screenings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:screenings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Screenings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:screenings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "refunds",
+            "title": "Refunds",
+            "icon": "Film",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"refunds\" in Cinema Distributor Box Office Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Refunds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-436-cinema-distributor-box-office-statements-app",
+                    "table": "refunds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "refund_code": "refund_code",
+                        "film_id": "film_id",
+                        "film_code": "film_code",
+                        "screening_id": "screening_id",
+                        "screening_code": "screening_code",
+                        "admission_class_id": "admission_class_id",
+                        "class_code": "class_code",
+                        "class_name": "class_name",
+                        "refund_date": "refund_date",
+                        "refunded_tickets": "refunded_tickets",
+                        "refund_amount_cents": "refund_amount_cents",
+                        "currency": "currency",
+                        "reason_code": "reason_code",
+                        "evidence_ref": "evidence_ref",
+                        "refund_notes": "refund_notes",
+                        "status": "status",
+                        "was_voided": "was_voided",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cinema Distributor Box Office Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#5B1933",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Refunds",
+                    "description": "Read-only reporting view bound to SQLite table \"refunds\" in Cinema Distributor Box Office Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "refund_code",
+                    "type": "short_text",
+                    "label": "Refund Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "film_id",
+                    "type": "linked_record",
+                    "label": "Film",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:films",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "film_code",
+                    "type": "short_text",
+                    "label": "Film Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "screening_id",
+                    "type": "linked_record",
+                    "label": "Screening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:screenings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "screening_code",
+                    "type": "short_text",
+                    "label": "Screening Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "admission_class_id",
+                    "type": "linked_record",
+                    "label": "Admission Class",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:admission-classes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "class_code",
+                    "type": "short_text",
+                    "label": "Class Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_name",
+                    "type": "short_text",
+                    "label": "Class Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "refund_date",
+                    "type": "date",
+                    "label": "Refund Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "refunded_tickets",
+                    "type": "number",
+                    "label": "Refunded Tickets",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "refund_amount_cents",
+                    "type": "number",
+                    "label": "Refund Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refund_notes",
+                    "type": "long_text",
+                    "label": "Refund Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Refunds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refunds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Refunds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refunds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Refunds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:refunds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "statements",
+            "title": "Statements",
+            "icon": "Film",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"statements\" in Cinema Distributor Box Office Statements.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Statements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-436-cinema-distributor-box-office-statements-app",
+                    "table": "statements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_code": "statement_code",
+                        "film_id": "film_id",
+                        "film_code": "film_code",
+                        "film_title": "film_title",
+                        "distributor_name": "distributor_name",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "statement_date": "statement_date",
+                        "rate_id": "rate_id",
+                        "rate_code": "rate_code",
+                        "term_name": "term_name",
+                        "share_bps": "share_bps",
+                        "base_rule": "base_rule",
+                        "house_nut_cents": "house_nut_cents",
+                        "minimum_guarantee_cents": "minimum_guarantee_cents",
+                        "currency": "currency",
+                        "screening_count": "screening_count",
+                        "paid_tickets": "paid_tickets",
+                        "refunded_tickets": "refunded_tickets",
+                        "net_paid_tickets": "net_paid_tickets",
+                        "complimentary_tickets": "complimentary_tickets",
+                        "total_admitted": "total_admitted",
+                        "gross_paid_cents": "gross_paid_cents",
+                        "refunds_cents": "refunds_cents",
+                        "agreed_base_cents": "agreed_base_cents",
+                        "distributor_share_cents": "distributor_share_cents",
+                        "cinema_retain_cents": "cinema_retain_cents",
+                        "screening_breakdown_json": "screening_breakdown_json",
+                        "class_breakdown_json": "class_breakdown_json",
+                        "refund_links_json": "refund_links_json",
+                        "summary_text": "summary_text",
+                        "statement_notes": "statement_notes",
+                        "issued_by_name": "issued_by_name",
+                        "issued_at": "issued_at",
+                        "status": "status",
+                        "was_issued": "was_issued",
+                        "was_superseded": "was_superseded",
+                        "pre_archive_status": "pre_archive_status",
+                        "sealed_statement_json": "sealed_statement_json",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "distributor_pack_ref": "distributor_pack_ref",
+                        "remittance_advice_url": "remittance_advice_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cinema Distributor Box Office Statements application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#5B1933",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Statements",
+                    "description": "Read-only reporting view bound to SQLite table \"statements\" in Cinema Distributor Box Office Statements. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_code",
+                    "type": "short_text",
+                    "label": "Statement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "film_id",
+                    "type": "linked_record",
+                    "label": "Film",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:films",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "film_code",
+                    "type": "short_text",
+                    "label": "Film Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "film_title",
+                    "type": "short_text",
+                    "label": "Film Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_name",
+                    "type": "short_text",
+                    "label": "Distributor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_date",
+                    "type": "date",
+                    "label": "Statement Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_id",
+                    "type": "linked_record",
+                    "label": "Rate",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:rates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rate_code",
+                    "type": "short_text",
+                    "label": "Rate Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "term_name",
+                    "type": "short_text",
+                    "label": "Term Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "share_bps",
+                    "type": "number",
+                    "label": "Share Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_rule",
+                    "type": "short_text",
+                    "label": "Base Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "house_nut_cents",
+                    "type": "number",
+                    "label": "House Nut (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "minimum_guarantee_cents",
+                    "type": "number",
+                    "label": "Minimum Guarantee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "screening_count",
+                    "type": "number",
+                    "label": "Screening Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_tickets",
+                    "type": "number",
+                    "label": "Paid Tickets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refunded_tickets",
+                    "type": "number",
+                    "label": "Refunded Tickets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_paid_tickets",
+                    "type": "number",
+                    "label": "Net Paid Tickets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "complimentary_tickets",
+                    "type": "number",
+                    "label": "Complimentary Tickets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_admitted",
+                    "type": "number",
+                    "label": "Total Admitted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_paid_cents",
+                    "type": "number",
+                    "label": "Gross Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refunds_cents",
+                    "type": "number",
+                    "label": "Refunds (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_base_cents",
+                    "type": "number",
+                    "label": "Agreed Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_share_cents",
+                    "type": "number",
+                    "label": "Distributor Share (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cinema_retain_cents",
+                    "type": "number",
+                    "label": "Cinema Retain (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "screening_breakdown_json",
+                    "type": "long_text",
+                    "label": "Screening Breakdown Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "class_breakdown_json",
+                    "type": "long_text",
+                    "label": "Class Breakdown Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refund_links_json",
+                    "type": "url",
+                    "label": "Refund Links Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_text",
+                    "type": "long_text",
+                    "label": "Summary Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_notes",
+                    "type": "long_text",
+                    "label": "Statement Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_name",
+                    "type": "short_text",
+                    "label": "Issued By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_issued",
+                    "type": "number",
+                    "label": "Was Issued",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_statement_json",
+                    "type": "long_text",
+                    "label": "Sealed Statement Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_pack_ref",
+                    "type": "short_text",
+                    "label": "Distributor Pack Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remittance_advice_url",
+                    "type": "url",
+                    "label": "Remittance Advice URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Statements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:statements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:statements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-436-cinema-distributor-box-office-statements-app",
+            "name": "Cinema Distributor Box Office Statements",
+            "description": "Group sold, complimentary and refunded admissions by film title and screening, apply manually entered distributor share terms to the agreed box office base, and issue SHA-256 sealed distributor statements with idempotent screening imports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#5B1933",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-436-cinema-distributor-box-office-statements-forms",
+            "name": "Cinema Distributor Box Office Statements Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Cinema Distributor Box Office Statements's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-436-cinema-distributor-box-office-statements-app",
+                "linkedSoftnAppId": "@packApp:fl-436-cinema-distributor-box-office-statements-app"
+            },
+            "theme": {
+                "primaryColor": "#5B1933",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "films",
+                    "displayName": "Films",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "admission-classes",
+                    "displayName": "Admission Classes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rates",
+                    "displayName": "Rates",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "screenings",
+                    "displayName": "Screenings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "refunds",
+                    "displayName": "Refunds",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "statements",
+                    "displayName": "Statements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_films",
+                    "kind": "chart",
+                    "name": "Total Films",
+                    "spec": {
+                        "formId": "@pack:films",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_admission_classes",
+                    "kind": "chart",
+                    "name": "Total Admission Classes",
+                    "spec": {
+                        "formId": "@pack:admission-classes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_admission_classes",
+                    "kind": "chart",
+                    "name": "Admission Classes by Status",
+                    "spec": {
+                        "formId": "@pack:admission-classes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rates",
+                    "kind": "chart",
+                    "name": "Total Rates",
+                    "spec": {
+                        "formId": "@pack:rates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_screenings",
+                    "kind": "chart",
+                    "name": "Total Screenings",
+                    "spec": {
+                        "formId": "@pack:screenings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Films",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:films",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Admission Classes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:admission-classes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Admission Classes by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:admission-classes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Rates",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Screenings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:screenings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "films",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "films",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "films",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "films",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "admission-classes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "admission-classes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "screenings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "screenings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refunds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refunds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "films",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "films",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "admission-classes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "admission-classes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "screenings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "screenings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refunds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refunds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "statements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

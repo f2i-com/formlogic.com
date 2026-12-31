@@ -1,0 +1,65 @@
+{
+    "id": "fl-371-volunteer-mileage-shared-trip-expenses",
+    "slug": "fl-371-volunteer-mileage-shared-trip-expenses",
+    "catalogueId": "FL-371",
+    "name": "Volunteer Mileage & Shared Trip Expenses",
+    "shortName": "Volunteer Mileage & Shared Trip Expenses",
+    "description": "Group shared volunteer travel claims under a single trip, distinguish driver mileage at an externally supplied cents-per-km rate from passenger out-of-pocket costs without multiplying distance, and split approved reimbursements across charity programme budgets.",
+    "icon": "Car",
+    "category": "Membership and community programmes",
+    "tags": [
+        "fl-371",
+        "volunteer-mileage",
+        "shared-trips",
+        "charity-reimbursement",
+        "programme-budget-split",
+        "community-programmes"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-371-volunteer-mileage-shared-trip-expenses.softn",
+    "softnArchiveSha256": "0f953d2d4288c60b591c5974236c0ec08b7bddc8b4e532fd66870cd1d8a72770",
+    "softnPackAppId": "fl-371-volunteer-mileage-shared-trip-expenses-app",
+    "formsPackAppId": "fl-371-volunteer-mileage-shared-trip-expenses-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "expectedRows": {
+            "programmes": 3,
+            "volunteers": 4,
+            "trips": 2,
+            "trip_passengers": 3,
+            "trip_expenses": 2,
+            "budget_allocations": 4
+        }
+    },
+    "tables": [
+        "programmes",
+        "volunteers",
+        "trips",
+        "trip_passengers",
+        "trip_expenses",
+        "budget_allocations"
+    ],
+    "writableTables": [
+        "programmes"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

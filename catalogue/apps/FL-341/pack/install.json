@@ -1,0 +1,2243 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-341-3d-print-farm-queue-filament-allocation",
+        "name": "3D Print Farm Queue & Filament Allocation (SoftN + Forms)",
+        "description": "Group ordered 3D-printed parts into build plates, compare printer availability, material colour, and spool balance, block over-allocations, record individual failed parts and actual filament used once, and queue only the missing quantity for reprint.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-341",
+            "3d-print-farm",
+            "filament-allocation",
+            "build-plates",
+            "spool-tracking",
+            "reprint-queue",
+            "additive-manufacturing"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "spools",
+            "title": "Spools",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"spools\" in 3D Print Farm Queue & Filament Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Spools",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-341-3d-print-farm-queue-filament-allocation-app",
+                    "table": "spools",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "spool_code": "spool_code",
+                        "brand": "brand",
+                        "material_type": "material_type",
+                        "colour_name": "colour_name",
+                        "colour_hex": "colour_hex",
+                        "diameter_mm_hundredths": "diameter_mm_hundredths",
+                        "initial_grams": "initial_grams",
+                        "remaining_grams": "remaining_grams",
+                        "reserved_grams": "reserved_grams",
+                        "available_grams": "available_grams",
+                        "low_stock_threshold_grams": "low_stock_threshold_grams",
+                        "cost_per_kg_cents": "cost_per_kg_cents",
+                        "batch_lot_ref": "batch_lot_ref",
+                        "storage_location": "storage_location",
+                        "opened_date": "opened_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "supplier_sku_ref": "supplier_sku_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the 3D Print Farm Queue & Filament Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Spools",
+                    "description": "Read-only reporting view bound to SQLite table \"spools\" in 3D Print Farm Queue & Filament Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spool_code",
+                    "type": "short_text",
+                    "label": "Spool Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand",
+                    "type": "short_text",
+                    "label": "Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_type",
+                    "type": "short_text",
+                    "label": "Material Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_hex",
+                    "type": "short_text",
+                    "label": "Colour Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "diameter_mm_hundredths",
+                    "type": "number",
+                    "label": "Diameter Mm Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "initial_grams",
+                    "type": "number",
+                    "label": "Initial Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_grams",
+                    "type": "number",
+                    "label": "Remaining Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_grams",
+                    "type": "number",
+                    "label": "Reserved Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_grams",
+                    "type": "number",
+                    "label": "Available Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "low_stock_threshold_grams",
+                    "type": "number",
+                    "label": "Low Stock Threshold Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_per_kg_cents",
+                    "type": "number",
+                    "label": "Cost Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_lot_ref",
+                    "type": "short_text",
+                    "label": "Batch Lot Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_location",
+                    "type": "short_text",
+                    "label": "Storage Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_date",
+                    "type": "date",
+                    "label": "Opened Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_sku_ref",
+                    "type": "short_text",
+                    "label": "Supplier SKU Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Spools",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spools",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Spools by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spools",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Spools",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:spools",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "printers",
+            "title": "Printers",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"printers\" in 3D Print Farm Queue & Filament Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Printers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-341-3d-print-farm-queue-filament-allocation-app",
+                    "table": "printers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "printer_code": "printer_code",
+                        "printer_name": "printer_name",
+                        "model_name": "model_name",
+                        "nozzle_mm_tenths": "nozzle_mm_tenths",
+                        "build_width_mm": "build_width_mm",
+                        "build_depth_mm": "build_depth_mm",
+                        "build_height_mm": "build_height_mm",
+                        "supported_materials": "supported_materials",
+                        "location_bay": "location_bay",
+                        "manual_url": "manual_url",
+                        "notes": "notes",
+                        "enclosure_ref": "enclosure_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Printers",
+                    "description": "Synced live to SQLite table \"printers\" in 3D Print Farm Queue & Filament Allocation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printer_code",
+                    "type": "short_text",
+                    "label": "Printer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "printer_name",
+                    "type": "short_text",
+                    "label": "Printer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model_name",
+                    "type": "short_text",
+                    "label": "Model Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nozzle_mm_tenths",
+                    "type": "number",
+                    "label": "Nozzle Mm Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "build_width_mm",
+                    "type": "number",
+                    "label": "Build Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "build_depth_mm",
+                    "type": "number",
+                    "label": "Build Depth Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "build_height_mm",
+                    "type": "number",
+                    "label": "Build Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supported_materials",
+                    "type": "short_text",
+                    "label": "Supported Materials",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_bay",
+                    "type": "short_text",
+                    "label": "Location Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manual_url",
+                    "type": "url",
+                    "label": "Manual URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enclosure_ref",
+                    "type": "short_text",
+                    "label": "Enclosure Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Printers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:printers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Printers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:printers",
+                                "titleField": "printer_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "jobs",
+            "title": "Jobs",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"jobs\" in 3D Print Farm Queue & Filament Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Jobs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-341-3d-print-farm-queue-filament-allocation-app",
+                    "table": "jobs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_code": "job_code",
+                        "customer_name": "customer_name",
+                        "part_name": "part_name",
+                        "part_sku": "part_sku",
+                        "material_type": "material_type",
+                        "colour_name": "colour_name",
+                        "ordered_qty": "ordered_qty",
+                        "est_grams_per_part": "est_grams_per_part",
+                        "est_minutes_per_part": "est_minutes_per_part",
+                        "priority": "priority",
+                        "order_date": "order_date",
+                        "due_date": "due_date",
+                        "quoted_total_cents": "quoted_total_cents",
+                        "queued_qty": "queued_qty",
+                        "passed_qty": "passed_qty",
+                        "failed_qty": "failed_qty",
+                        "reprint_pending_qty": "reprint_pending_qty",
+                        "missing_qty": "missing_qty",
+                        "actual_material_grams": "actual_material_grams",
+                        "actual_material_cost_cents": "actual_material_cost_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "customer_po_ref": "customer_po_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the 3D Print Farm Queue & Filament Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Jobs",
+                    "description": "Read-only reporting view bound to SQLite table \"jobs\" in 3D Print Farm Queue & Filament Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_code",
+                    "type": "short_text",
+                    "label": "Job Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "part_name",
+                    "type": "short_text",
+                    "label": "Part Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "part_sku",
+                    "type": "short_text",
+                    "label": "Part SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_type",
+                    "type": "short_text",
+                    "label": "Material Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ordered_qty",
+                    "type": "number",
+                    "label": "Ordered Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "est_grams_per_part",
+                    "type": "number",
+                    "label": "Est Grams Per Part",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "est_minutes_per_part",
+                    "type": "number",
+                    "label": "Est Minutes Per Part",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_date",
+                    "type": "date",
+                    "label": "Order Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_total_cents",
+                    "type": "number",
+                    "label": "Quoted Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "queued_qty",
+                    "type": "number",
+                    "label": "Queued Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_qty",
+                    "type": "number",
+                    "label": "Passed Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "failed_qty",
+                    "type": "number",
+                    "label": "Failed Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reprint_pending_qty",
+                    "type": "number",
+                    "label": "Reprint Pending Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_qty",
+                    "type": "number",
+                    "label": "Missing Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_material_grams",
+                    "type": "number",
+                    "label": "Actual Material Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_material_cost_cents",
+                    "type": "number",
+                    "label": "Actual Material Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_po_ref",
+                    "type": "short_text",
+                    "label": "Customer PO Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Jobs by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:jobs",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "plates",
+            "title": "Plates",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"plates\" in 3D Print Farm Queue & Filament Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-341-3d-print-farm-queue-filament-allocation-app",
+                    "table": "plates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plate_code": "plate_code",
+                        "job_id": "job_id",
+                        "printer_id": "printer_id",
+                        "plate_name": "plate_name",
+                        "is_reprint_plate": "is_reprint_plate",
+                        "planned_qty": "planned_qty",
+                        "material_type": "material_type",
+                        "colour_name": "colour_name",
+                        "estimated_grams": "estimated_grams",
+                        "estimated_minutes": "estimated_minutes",
+                        "scheduled_date": "scheduled_date",
+                        "reserved_grams": "reserved_grams",
+                        "actual_grams_used": "actual_grams_used",
+                        "passed_qty": "passed_qty",
+                        "failed_qty": "failed_qty",
+                        "material_cost_cents": "material_cost_cents",
+                        "machine_cost_cents": "machine_cost_cents",
+                        "status": "status",
+                        "started_at": "started_at",
+                        "completed_at": "completed_at",
+                        "completion_sha256": "completion_sha256",
+                        "completion_snapshot_json": "completion_snapshot_json",
+                        "notes": "notes",
+                        "slicer_profile_ref": "slicer_profile_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the 3D Print Farm Queue & Filament Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plates",
+                    "description": "Read-only reporting view bound to SQLite table \"plates\" in 3D Print Farm Queue & Filament Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plate_code",
+                    "type": "short_text",
+                    "label": "Plate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "printer_id",
+                    "type": "linked_record",
+                    "label": "Printer",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:printers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plate_name",
+                    "type": "short_text",
+                    "label": "Plate Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_reprint_plate",
+                    "type": "number",
+                    "label": "Is Reprint Plate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_qty",
+                    "type": "number",
+                    "label": "Planned Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "material_type",
+                    "type": "short_text",
+                    "label": "Material Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_grams",
+                    "type": "number",
+                    "label": "Estimated Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_minutes",
+                    "type": "number",
+                    "label": "Estimated Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_grams",
+                    "type": "number",
+                    "label": "Reserved Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_grams_used",
+                    "type": "number",
+                    "label": "Actual Grams Used",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_qty",
+                    "type": "number",
+                    "label": "Passed Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "failed_qty",
+                    "type": "number",
+                    "label": "Failed Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_cost_cents",
+                    "type": "number",
+                    "label": "Material Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_cost_cents",
+                    "type": "number",
+                    "label": "Machine Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "started_at",
+                    "type": "short_text",
+                    "label": "Started At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completion_sha256",
+                    "type": "short_text",
+                    "label": "Completion Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completion_snapshot_json",
+                    "type": "long_text",
+                    "label": "Completion Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slicer_profile_ref",
+                    "type": "short_text",
+                    "label": "Slicer Profile Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Plates by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plates",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reservations",
+            "title": "Reservations",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in 3D Print Farm Queue & Filament Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-341-3d-print-farm-queue-filament-allocation-app",
+                    "table": "reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reservation_code": "reservation_code",
+                        "plate_id": "plate_id",
+                        "spool_id": "spool_id",
+                        "reserved_grams": "reserved_grams",
+                        "consumed_grams": "consumed_grams",
+                        "material_cost_cents": "material_cost_cents",
+                        "reserved_date": "reserved_date",
+                        "status": "status",
+                        "reserved_by": "reserved_by",
+                        "released_at": "released_at",
+                        "consumed_at": "consumed_at",
+                        "notes": "notes",
+                        "allocation_ticket_ref": "allocation_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the 3D Print Farm Queue & Filament Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in 3D Print Farm Queue & Filament Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_code",
+                    "type": "short_text",
+                    "label": "Reservation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plate_id",
+                    "type": "linked_record",
+                    "label": "Plate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "spool_id",
+                    "type": "linked_record",
+                    "label": "Spool",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:spools",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reserved_grams",
+                    "type": "number",
+                    "label": "Reserved Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consumed_grams",
+                    "type": "number",
+                    "label": "Consumed Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_cost_cents",
+                    "type": "number",
+                    "label": "Material Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_date",
+                    "type": "date",
+                    "label": "Reserved Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_by",
+                    "type": "short_text",
+                    "label": "Reserved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consumed_at",
+                    "type": "short_text",
+                    "label": "Consumed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_ticket_ref",
+                    "type": "short_text",
+                    "label": "Allocation Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reservations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reservations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "results",
+            "title": "Results",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"results\" in 3D Print Farm Queue & Filament Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Results",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-341-3d-print-farm-queue-filament-allocation-app",
+                    "table": "results",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "result_code": "result_code",
+                        "plate_id": "plate_id",
+                        "job_id": "job_id",
+                        "reservation_id": "reservation_id",
+                        "spool_id": "spool_id",
+                        "planned_qty": "planned_qty",
+                        "passed_qty": "passed_qty",
+                        "failed_qty": "failed_qty",
+                        "actual_grams_used": "actual_grams_used",
+                        "actual_minutes": "actual_minutes",
+                        "material_deducted": "material_deducted",
+                        "material_cost_cents": "material_cost_cents",
+                        "machine_cost_cents": "machine_cost_cents",
+                        "outcome": "outcome",
+                        "failed_parts_json": "failed_parts_json",
+                        "recorded_date": "recorded_date",
+                        "recorded_by": "recorded_by",
+                        "result_sha256": "result_sha256",
+                        "notes": "notes",
+                        "qa_checklist_ref": "qa_checklist_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the 3D Print Farm Queue & Filament Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Results",
+                    "description": "Read-only reporting view bound to SQLite table \"results\" in 3D Print Farm Queue & Filament Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "result_code",
+                    "type": "short_text",
+                    "label": "Result Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plate_id",
+                    "type": "linked_record",
+                    "label": "Plate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reservation_id",
+                    "type": "linked_record",
+                    "label": "Reservation",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:reservations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "spool_id",
+                    "type": "linked_record",
+                    "label": "Spool",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:spools",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "planned_qty",
+                    "type": "number",
+                    "label": "Planned Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_qty",
+                    "type": "number",
+                    "label": "Passed Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "failed_qty",
+                    "type": "number",
+                    "label": "Failed Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_grams_used",
+                    "type": "number",
+                    "label": "Actual Grams Used",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_minutes",
+                    "type": "number",
+                    "label": "Actual Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_deducted",
+                    "type": "number",
+                    "label": "Material Deducted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_cost_cents",
+                    "type": "number",
+                    "label": "Material Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_cost_cents",
+                    "type": "number",
+                    "label": "Machine Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "failed_parts_json",
+                    "type": "long_text",
+                    "label": "Failed Parts Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_date",
+                    "type": "date",
+                    "label": "Recorded Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "result_sha256",
+                    "type": "short_text",
+                    "label": "Result Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qa_checklist_ref",
+                    "type": "long_text",
+                    "label": "Qa Checklist Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Results",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:results",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Results",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:results",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "result_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reprints",
+            "title": "Reprints",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reprints\" in 3D Print Farm Queue & Filament Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reprints",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-341-3d-print-farm-queue-filament-allocation-app",
+                    "table": "reprints",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reprint_code": "reprint_code",
+                        "job_id": "job_id",
+                        "source_plate_id": "source_plate_id",
+                        "source_result_id": "source_result_id",
+                        "replacement_plate_id": "replacement_plate_id",
+                        "missing_qty": "missing_qty",
+                        "estimated_grams": "estimated_grams",
+                        "failure_summary": "failure_summary",
+                        "requested_date": "requested_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "root_cause_ref": "root_cause_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the 3D Print Farm Queue & Filament Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reprints",
+                    "description": "Read-only reporting view bound to SQLite table \"reprints\" in 3D Print Farm Queue & Filament Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reprint_code",
+                    "type": "short_text",
+                    "label": "Reprint Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_plate_id",
+                    "type": "number",
+                    "label": "Source Plate",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_result_id",
+                    "type": "number",
+                    "label": "Source Result",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_plate_id",
+                    "type": "number",
+                    "label": "Replacement Plate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_qty",
+                    "type": "number",
+                    "label": "Missing Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_grams",
+                    "type": "number",
+                    "label": "Estimated Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "failure_summary",
+                    "type": "long_text",
+                    "label": "Failure Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "root_cause_ref",
+                    "type": "short_text",
+                    "label": "Root Cause Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reprints",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reprints",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reprints by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reprints",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reprints",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reprints",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-341-3d-print-farm-queue-filament-allocation-app",
+            "name": "3D Print Farm Queue & Filament Allocation",
+            "description": "Group ordered 3D-printed parts into build plates, compare printer availability, material colour, and spool balance, block over-allocations, record individual failed parts and actual filament used once, and queue only the missing quantity for reprint.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-341-3d-print-farm-queue-filament-allocation-forms",
+            "name": "3D Print Farm Queue & Filament Allocation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to 3D Print Farm Queue & Filament Allocation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-341-3d-print-farm-queue-filament-allocation-app",
+                "linkedSoftnAppId": "@packApp:fl-341-3d-print-farm-queue-filament-allocation-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "spools",
+                    "displayName": "Spools",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "printers",
+                    "displayName": "Printers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "jobs",
+                    "displayName": "Jobs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "plates",
+                    "displayName": "Plates",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reservations",
+                    "displayName": "Reservations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "results",
+                    "displayName": "Results",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reprints",
+                    "displayName": "Reprints",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_spools",
+                    "kind": "chart",
+                    "name": "Total Spools",
+                    "spec": {
+                        "formId": "@pack:spools",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_spools",
+                    "kind": "chart",
+                    "name": "Spools by Status",
+                    "spec": {
+                        "formId": "@pack:spools",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_printers",
+                    "kind": "chart",
+                    "name": "Total Printers",
+                    "spec": {
+                        "formId": "@pack:printers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_jobs",
+                    "kind": "chart",
+                    "name": "Total Jobs",
+                    "spec": {
+                        "formId": "@pack:jobs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_plates",
+                    "kind": "chart",
+                    "name": "Total Plates",
+                    "spec": {
+                        "formId": "@pack:plates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Spools",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:spools",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Spools by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:spools",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Printers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:printers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Plates",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:plates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "spools",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spools",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "printers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "printers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "printers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "printers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "results",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "results",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reprints",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reprints",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "spools",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spools",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "printers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "printers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "results",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "results",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reprints",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reprints",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

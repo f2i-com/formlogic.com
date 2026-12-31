@@ -1,0 +1,38 @@
+{
+  "id": "fl-117-heavy-equipment-standby",
+  "slug": "fl-117-heavy-equipment-standby",
+  "catalogueId": "FL-117",
+  "name": "Heavy Equipment Standby & Delay Analysis",
+  "shortName": "Heavy Equipment Standby & Delay Analysis",
+  "description": "Plant and heavy equipment stoppage timeline, shift-boundary event splitting, union-interval elapsed downtime calculation, delay Pareto drill-down, and supervisor shift reviews where two overlapping 30-minute stops offset by ten minutes total 40 minutes.",
+  "icon": "Gauge",
+  "category": "Mining, quarrying & heavy industry",
+  "tags": [
+    "downtime log",
+    "delay codes"
+  ],
+  "version": "1.0.3",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-117-heavy-equipment-standby.softn",
+  "softnArchiveSha256": "9c479193f081f84f9973c7c8b1445f6f0cd393a343a4b727ae0e165517f5feb0",
+  "softnPackAppId": "fl-117-heavy-equipment-standby-app",
+  "formsPackAppId": "fl-117-heavy-equipment-standby-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "assets",
+    "reasons",
+    "shifts",
+    "events",
+    "event_reasons",
+    "reviews",
+    "standby_claims"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fl-020-fence-installation-quotes",
+  "slug": "fl-020-fence-installation-quotes",
+  "catalogueId": "FL-020",
+  "name": "Fence Installation Quotes & Materials",
+  "shortName": "Fence Installation Quotes & Materials",
+  "description": "Fence contractor segment sketching, shared corner post deduplication, gate openings, separated demolition and optional finishes estimates, yard pick lists, and per-run crew install sheets.",
+  "icon": "Fence",
+  "category": "Trades & home services",
+  "tags": [
+    "fencing contractor",
+    "gate estimator"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-020-fence-installation-quotes.softn",
+  "softnArchiveSha256": "c1c7026a9bd6fb342e44f53468f1c62d4b4ba0aba263ca3b5dff0b6369063de4",
+  "softnPackAppId": "fl-020-fence-installation-quotes-app",
+  "formsPackAppId": "fl-020-fence-installation-quotes-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "components",
+    "jobs",
+    "runs",
+    "gates",
+    "estimates",
+    "pick_lines",
+    "charges",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

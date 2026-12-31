@@ -1,0 +1,60 @@
+{
+    "id": "fl-377-lost-pet-sightings-reunion-cases",
+    "slug": "fl-377-lost-pet-sightings-reunion-cases",
+    "catalogueId": "FL-377",
+    "name": "Lost Pet Sightings & Reunion Cases",
+    "shortName": "Lost Pet Sightings & Reunion Cases",
+    "description": "Consolidate duplicate lost-pet sightings under a case, plot approximate public areas, keep precise contact details private, and record proof reviewed before reunion.",
+    "icon": "PawPrint",
+    "category": "Animal care and equestrian services",
+    "tags": [
+        "fl-377"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-377-lost-pet-sightings-reunion-cases.softn",
+    "softnArchiveSha256": "325ef4218f3977d4901664f2517773d913e9cbe7de42f74c0919b2a950750b76",
+    "softnPackAppId": "fl-377-lost-pet-sightings-reunion-cases-app",
+    "formsPackAppId": "fl-377-lost-pet-sightings-reunion-cases-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "areas": 4,
+            "pet_cases": 4,
+            "animal_descriptions": 4,
+            "sightings": 7,
+            "claims": 4,
+            "reunions": 1
+        }
+    },
+    "tables": [
+        "areas",
+        "pet_cases",
+        "animal_descriptions",
+        "sightings",
+        "claims",
+        "reunions"
+    ],
+    "writableTables": [
+        "areas"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

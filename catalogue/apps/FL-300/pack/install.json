@@ -1,0 +1,1796 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-300-grant-spending-acquittal-reports",
+        "name": "Grant Spending & Acquittal Reports (SoftN + Forms)",
+        "description": "Built for community organisations managing awarded grants. Track approved budget categories, record dated expenses, split invoices cleanly across grants with strict hard caps, keep missing-proof amounts visible yet excluded from evidenced subtotals, and prepare printable draft end-of-grant acquittal reports for manual lodgement.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-300"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "awards",
+            "title": "Awards",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"awards\" in Grant Spending & Acquittal Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Awards",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-300-grant-spending-acquittal-reports-app",
+                    "table": "awards",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "award_code": "award_code",
+                        "title": "title",
+                        "funder_name": "funder_name",
+                        "grant_stream": "grant_stream",
+                        "agreement_ref": "agreement_ref",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "acquittal_due_date": "acquittal_due_date",
+                        "total_award_cents": "total_award_cents",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "notes": "notes",
+                        "cost_centre_code": "cost_centre_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Awards",
+                    "description": "Synced live to SQLite table \"awards\" in Grant Spending & Acquittal Reports. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "award_code",
+                    "type": "short_text",
+                    "label": "Award Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "funder_name",
+                    "type": "short_text",
+                    "label": "Funder Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grant_stream",
+                    "type": "short_text",
+                    "label": "Grant Stream",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_ref",
+                    "type": "short_text",
+                    "label": "Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "acquittal_due_date",
+                    "type": "date",
+                    "label": "Acquittal Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_award_cents",
+                    "type": "number",
+                    "label": "Total Award (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_code",
+                    "type": "short_text",
+                    "label": "Cost Centre Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Awards",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:awards",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Awards",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:awards",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "categories",
+            "title": "Categories",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"categories\" in Grant Spending & Acquittal Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Categories",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-300-grant-spending-acquittal-reports-app",
+                    "table": "categories",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "award_id": "award_id",
+                        "category_code": "category_code",
+                        "name": "name",
+                        "budget_cents": "budget_cents",
+                        "allocated_cents": "allocated_cents",
+                        "evidenced_cents": "evidenced_cents",
+                        "unevidenced_cents": "unevidenced_cents",
+                        "variance_cents": "variance_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "funder_line_code": "funder_line_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Grant Spending & Acquittal Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Categories",
+                    "description": "Read-only reporting view bound to SQLite table \"categories\" in Grant Spending & Acquittal Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "award_id",
+                    "type": "linked_record",
+                    "label": "Award",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:awards",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "category_code",
+                    "type": "short_text",
+                    "label": "Category Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_cents",
+                    "type": "number",
+                    "label": "Budget (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cents",
+                    "type": "number",
+                    "label": "Allocated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidenced_cents",
+                    "type": "number",
+                    "label": "Evidenced (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unevidenced_cents",
+                    "type": "number",
+                    "label": "Unevidenced (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "funder_line_code",
+                    "type": "short_text",
+                    "label": "Funder Line Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Categories",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:categories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Categories by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:categories",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Categories",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:categories",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "expenses",
+            "title": "Expenses",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"expenses\" in Grant Spending & Acquittal Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Expenses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-300-grant-spending-acquittal-reports-app",
+                    "table": "expenses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "expense_code": "expense_code",
+                        "supplier_name": "supplier_name",
+                        "invoice_number": "invoice_number",
+                        "expense_date": "expense_date",
+                        "description": "description",
+                        "total_cents": "total_cents",
+                        "gst_cents": "gst_cents",
+                        "allocated_cents": "allocated_cents",
+                        "unallocated_cents": "unallocated_cents",
+                        "verified_evidence_cents": "verified_evidence_cents",
+                        "evidence_count": "evidence_count",
+                        "evidence_status": "evidence_status",
+                        "status": "status",
+                        "notes": "notes",
+                        "payment_method": "payment_method"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Grant Spending & Acquittal Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Expenses",
+                    "description": "Read-only reporting view bound to SQLite table \"expenses\" in Grant Spending & Acquittal Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expense_code",
+                    "type": "short_text",
+                    "label": "Expense Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_number",
+                    "type": "short_text",
+                    "label": "Invoice Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expense_date",
+                    "type": "date",
+                    "label": "Expense Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cents",
+                    "type": "number",
+                    "label": "Allocated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unallocated_cents",
+                    "type": "number",
+                    "label": "Unallocated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_evidence_cents",
+                    "type": "number",
+                    "label": "Verified Evidence (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_count",
+                    "type": "number",
+                    "label": "Evidence Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_status",
+                    "type": "long_text",
+                    "label": "Evidence Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Expenses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:expenses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Expenses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:expenses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Expenses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:expenses",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "invoice_number"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in Grant Spending & Acquittal Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-300-grant-spending-acquittal-reports-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "allocation_code": "allocation_code",
+                        "expense_id": "expense_id",
+                        "award_id": "award_id",
+                        "category_id": "category_id",
+                        "amount_cents": "amount_cents",
+                        "allocation_basis": "allocation_basis",
+                        "out_of_period": "out_of_period",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "cost_split_note": "cost_split_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Grant Spending & Acquittal Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in Grant Spending & Acquittal Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_code",
+                    "type": "short_text",
+                    "label": "Allocation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expense_id",
+                    "type": "linked_record",
+                    "label": "Expense",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:expenses",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "invoice_number"
+                        ]
+                    }
+                },
+                {
+                    "id": "award_id",
+                    "type": "linked_record",
+                    "label": "Award",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:awards",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "category_id",
+                    "type": "linked_record",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:categories",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_basis",
+                    "type": "short_text",
+                    "label": "Allocation Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "out_of_period",
+                    "type": "number",
+                    "label": "Out Of Period",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_split_note",
+                    "type": "short_text",
+                    "label": "Cost Split Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "evidence",
+            "title": "Evidence",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in Grant Spending & Acquittal Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Evidence",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-300-grant-spending-acquittal-reports-app",
+                    "table": "evidence",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "evidence_code": "evidence_code",
+                        "expense_id": "expense_id",
+                        "evidence_type": "evidence_type",
+                        "document_ref": "document_ref",
+                        "document_date": "document_date",
+                        "document_url": "document_url",
+                        "covered_cents": "covered_cents",
+                        "status": "status",
+                        "verified_by": "verified_by",
+                        "verified_at": "verified_at",
+                        "rejection_reason": "rejection_reason",
+                        "notes": "notes",
+                        "file_checksum": "file_checksum"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Grant Spending & Acquittal Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Evidence",
+                    "description": "Read-only reporting view bound to SQLite table \"evidence\" in Grant Spending & Acquittal Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_code",
+                    "type": "long_text",
+                    "label": "Evidence Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expense_id",
+                    "type": "linked_record",
+                    "label": "Expense",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:expenses",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "invoice_number"
+                        ]
+                    }
+                },
+                {
+                    "id": "evidence_type",
+                    "type": "long_text",
+                    "label": "Evidence Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_ref",
+                    "type": "short_text",
+                    "label": "Document Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "document_date",
+                    "type": "date",
+                    "label": "Document Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "document_url",
+                    "type": "url",
+                    "label": "Document URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "covered_cents",
+                    "type": "number",
+                    "label": "Covered (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_at",
+                    "type": "short_text",
+                    "label": "Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_reason",
+                    "type": "long_text",
+                    "label": "Rejection Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_checksum",
+                    "type": "short_text",
+                    "label": "File Checksum",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Evidence",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Evidence by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Evidence",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:evidence",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reports",
+            "title": "Reports",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reports\" in Grant Spending & Acquittal Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reports",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-300-grant-spending-acquittal-reports-app",
+                    "table": "reports",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "report_code": "report_code",
+                        "award_id": "award_id",
+                        "title": "title",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "status": "status",
+                        "submission_mode": "submission_mode",
+                        "total_award_cents": "total_award_cents",
+                        "allocated_total_cents": "allocated_total_cents",
+                        "evidenced_total_cents": "evidenced_total_cents",
+                        "unevidenced_total_cents": "unevidenced_total_cents",
+                        "unspent_balance_cents": "unspent_balance_cents",
+                        "missing_proof_count": "missing_proof_count",
+                        "out_of_period_count": "out_of_period_count",
+                        "prepared_by": "prepared_by",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "executive_summary": "executive_summary",
+                        "notes": "notes",
+                        "funder_portal_ref": "funder_portal_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Grant Spending & Acquittal Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reports",
+                    "description": "Read-only reporting view bound to SQLite table \"reports\" in Grant Spending & Acquittal Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "report_code",
+                    "type": "short_text",
+                    "label": "Report Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "award_id",
+                    "type": "linked_record",
+                    "label": "Award",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:awards",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submission_mode",
+                    "type": "short_text",
+                    "label": "Submission Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_award_cents",
+                    "type": "number",
+                    "label": "Total Award (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_total_cents",
+                    "type": "number",
+                    "label": "Allocated Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidenced_total_cents",
+                    "type": "number",
+                    "label": "Evidenced Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unevidenced_total_cents",
+                    "type": "number",
+                    "label": "Unevidenced Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unspent_balance_cents",
+                    "type": "number",
+                    "label": "Unspent Balance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_proof_count",
+                    "type": "number",
+                    "label": "Missing Proof Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "out_of_period_count",
+                    "type": "number",
+                    "label": "Out Of Period Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_by",
+                    "type": "short_text",
+                    "label": "Prepared By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "executive_summary",
+                    "type": "long_text",
+                    "label": "Executive Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "funder_portal_ref",
+                    "type": "short_text",
+                    "label": "Funder Portal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reports",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reports",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reports by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reports",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reports",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reports",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-300-grant-spending-acquittal-reports-app",
+            "name": "Grant Spending & Acquittal Reports",
+            "description": "Built for community organisations managing awarded grants. Track approved budget categories, record dated expenses, split invoices cleanly across grants with strict hard caps, keep missing-proof amounts visible yet excluded from evidenced subtotals, and prepare printable draft end-of-grant acquittal reports for manual lodgement.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-300-grant-spending-acquittal-reports-forms",
+            "name": "Grant Spending & Acquittal Reports Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Grant Spending & Acquittal Reports's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-300-grant-spending-acquittal-reports-app",
+                "linkedSoftnAppId": "@packApp:fl-300-grant-spending-acquittal-reports-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "awards",
+                    "displayName": "Awards",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "categories",
+                    "displayName": "Categories",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "expenses",
+                    "displayName": "Expenses",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "evidence",
+                    "displayName": "Evidence",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reports",
+                    "displayName": "Reports",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_awards",
+                    "kind": "chart",
+                    "name": "Total Awards",
+                    "spec": {
+                        "formId": "@pack:awards",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_categories",
+                    "kind": "chart",
+                    "name": "Total Categories",
+                    "spec": {
+                        "formId": "@pack:categories",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_categories",
+                    "kind": "chart",
+                    "name": "Categories by Status",
+                    "spec": {
+                        "formId": "@pack:categories",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_expenses",
+                    "kind": "chart",
+                    "name": "Total Expenses",
+                    "spec": {
+                        "formId": "@pack:expenses",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_allocations",
+                    "kind": "chart",
+                    "name": "Total Allocations",
+                    "spec": {
+                        "formId": "@pack:allocations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Awards",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:awards",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Categories",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:categories",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Categories by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:categories",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Expenses",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:expenses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "awards",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "awards",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "awards",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "awards",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "categories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "categories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "expenses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "expenses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reports",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "awards",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "awards",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "categories",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "categories",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "expenses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "expenses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reports",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

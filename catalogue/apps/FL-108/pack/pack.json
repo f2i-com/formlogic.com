@@ -1,0 +1,38 @@
+{
+  "id": "fl-108-vineyard-harvest-winery",
+  "slug": "fl-108-vineyard-harvest-winery",
+  "catalogueId": "FL-108",
+  "name": "Vineyard Harvest & Winery Intake",
+  "shortName": "Vineyard Harvest & Winery Intake",
+  "description": "Vineyard harvest scheduling into winery receiving slots, driver load references, weighbridge gross/tare ticketing that flags tare-above-gross loads before posting, and grower statements comparing delivered vs contracted tonnes by variety and vineyard block.",
+  "icon": "Sprout",
+  "category": "Agriculture & horticulture",
+  "tags": [
+    "grape grower",
+    "vintage intake"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-108-vineyard-harvest-winery.softn",
+  "softnArchiveSha256": "52113bad4cf39f6623639c80c24d20124b6095e256cbef5bac31a4616497c94e",
+  "softnPackAppId": "fl-108-vineyard-harvest-winery-app",
+  "formsPackAppId": "fl-108-vineyard-harvest-winery-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "schema_meta",
+    "growers",
+    "blocks",
+    "contracts",
+    "slots",
+    "loads",
+    "weights"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

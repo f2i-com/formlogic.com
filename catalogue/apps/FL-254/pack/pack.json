@@ -1,0 +1,65 @@
+{
+    "id": "fl-254-unbooked-enquiry-lost-sales-review",
+    "slug": "fl-254-unbooked-enquiry-lost-sales-review",
+    "catalogueId": "FL-254",
+    "name": "Unbooked Enquiry & Lost Sales Review",
+    "shortName": "Unbooked Enquiry & Lost Sales Review",
+    "description": "Group repeated calls about one job without auto-merging on phone alone, record why enquiries never booked, queue eligible follow-ups by promised date with opt-out clearing, and review wins, losses, and unknown outcomes by reason and value band.",
+    "icon": "PhoneOff",
+    "category": "Five to try first",
+    "tags": [
+        "fl-254",
+        "lost-sales",
+        "enquiries",
+        "follow-up-queue",
+        "conversion-review",
+        "trades-and-services"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-254-unbooked-enquiry-lost-sales-review.softn",
+    "softnArchiveSha256": "908b58cca1aba86f58b4c6bbadc23fd875072e5599470f56ed00ec0ae0d76914",
+    "softnPackAppId": "fl-254-unbooked-enquiry-lost-sales-review-app",
+    "formsPackAppId": "fl-254-unbooked-enquiry-lost-sales-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "reasons": 6,
+            "permissions": 5,
+            "enquiries": 6,
+            "interactions": 10,
+            "follow_ups": 3,
+            "booking_references": 1
+        }
+    },
+    "tables": [
+        "reasons",
+        "permissions",
+        "enquiries",
+        "interactions",
+        "follow_ups",
+        "booking_references"
+    ],
+    "writableTables": [
+        "enquiries"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

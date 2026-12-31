@@ -1,0 +1,2054 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-407-coach-luggage-tag-bay-register",
+        "name": "Coach Luggage Tag & Bay Register (SoftN + Forms)",
+        "description": "Allocate numbered luggage tags to underfloor coach bays by stop, record inter-vehicle bag transfers with SHA-256 custody receipts, prevent duplicate check-in scans, and produce a missing-bag list at each departure point.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-407"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "coaches",
+            "title": "Coaches",
+            "icon": "Luggage",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"coaches\" in Coach Luggage Tag & Bay Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Coaches",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-407-coach-luggage-tag-bay-register-app",
+                    "table": "coaches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "coach_code": "coach_code",
+                        "coach_name": "coach_name",
+                        "registration_plate": "registration_plate",
+                        "depot_location": "depot_location",
+                        "seat_capacity": "seat_capacity",
+                        "luggage_bay_count": "luggage_bay_count",
+                        "max_luggage_weight_kg": "max_luggage_weight_kg",
+                        "depot_contact_email": "depot_contact_email",
+                        "fleet_spec_url": "fleet_spec_url",
+                        "public_notes": "public_notes",
+                        "fleet_radio_callsign": "fleet_radio_callsign"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Coaches",
+                    "description": "Synced live to SQLite table \"coaches\" in Coach Luggage Tag & Bay Register. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coach_code",
+                    "type": "short_text",
+                    "label": "Coach Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "coach_name",
+                    "type": "short_text",
+                    "label": "Coach Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "registration_plate",
+                    "type": "short_text",
+                    "label": "Registration Plate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_location",
+                    "type": "short_text",
+                    "label": "Depot Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_capacity",
+                    "type": "number",
+                    "label": "Seat Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "luggage_bay_count",
+                    "type": "number",
+                    "label": "Luggage Bay Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_luggage_weight_kg",
+                    "type": "number",
+                    "label": "Max Luggage Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_contact_email",
+                    "type": "email",
+                    "label": "Depot Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_spec_url",
+                    "type": "url",
+                    "label": "Fleet Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_radio_callsign",
+                    "type": "short_text",
+                    "label": "Fleet Radio Callsign",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Coaches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:coaches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Coaches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:coaches",
+                                "titleField": "coach_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "underfloor-bays",
+            "title": "Underfloor Bays",
+            "icon": "Luggage",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"underfloor_bays\" in Coach Luggage Tag & Bay Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Underfloor Bays",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-407-coach-luggage-tag-bay-register-app",
+                    "table": "underfloor_bays",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "bay_code": "bay_code",
+                        "coach_id": "coach_id",
+                        "bay_label": "bay_label",
+                        "bay_position": "bay_position",
+                        "assigned_stop": "assigned_stop",
+                        "bag_capacity": "bag_capacity",
+                        "weight_limit_kg": "weight_limit_kg",
+                        "occupied_bags": "occupied_bags",
+                        "occupied_weight_tenths_kg": "occupied_weight_tenths_kg",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "bay_seal_ref": "bay_seal_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Coach Luggage Tag & Bay Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Underfloor Bays",
+                    "description": "Read-only reporting view bound to SQLite table \"underfloor_bays\" in Coach Luggage Tag & Bay Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_code",
+                    "type": "short_text",
+                    "label": "Bay Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "coach_id",
+                    "type": "linked_record",
+                    "label": "Coach",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:coaches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bay_label",
+                    "type": "short_text",
+                    "label": "Bay Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_position",
+                    "type": "short_text",
+                    "label": "Bay Position",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_stop",
+                    "type": "short_text",
+                    "label": "Assigned Stop",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_capacity",
+                    "type": "number",
+                    "label": "Bag Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_limit_kg",
+                    "type": "number",
+                    "label": "Weight Limit Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occupied_bags",
+                    "type": "number",
+                    "label": "Occupied Bags",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occupied_weight_tenths_kg",
+                    "type": "number",
+                    "label": "Occupied Weight Tenths Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_seal_ref",
+                    "type": "short_text",
+                    "label": "Bay Seal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Underfloor Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:underfloor-bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Underfloor Bays by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:underfloor-bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Underfloor Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:underfloor-bays",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "journey-legs",
+            "title": "Journey Legs",
+            "icon": "Luggage",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"journey_legs\" in Coach Luggage Tag & Bay Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Journey Legs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-407-coach-luggage-tag-bay-register-app",
+                    "table": "journey_legs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "leg_code": "leg_code",
+                        "tour_code": "tour_code",
+                        "leg_sequence": "leg_sequence",
+                        "coach_id": "coach_id",
+                        "origin_stop": "origin_stop",
+                        "destination_stop": "destination_stop",
+                        "departure_date": "departure_date",
+                        "departure_time": "departure_time",
+                        "driver_name": "driver_name",
+                        "tour_director": "tour_director",
+                        "expected_bags": "expected_bags",
+                        "loaded_bags": "loaded_bags",
+                        "missing_bags": "missing_bags",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "departed_at": "departed_at",
+                        "departed_by": "departed_by",
+                        "manifest_snapshot_json": "manifest_snapshot_json",
+                        "manifest_snapshot_sha256": "manifest_snapshot_sha256",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "dispatch_sheet_ref": "dispatch_sheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Coach Luggage Tag & Bay Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Journey Legs",
+                    "description": "Read-only reporting view bound to SQLite table \"journey_legs\" in Coach Luggage Tag & Bay Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "leg_code",
+                    "type": "short_text",
+                    "label": "Leg Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tour_code",
+                    "type": "short_text",
+                    "label": "Tour Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "leg_sequence",
+                    "type": "number",
+                    "label": "Leg Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coach_id",
+                    "type": "linked_record",
+                    "label": "Coach",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:coaches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "origin_stop",
+                    "type": "short_text",
+                    "label": "Origin Stop",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_stop",
+                    "type": "short_text",
+                    "label": "Destination Stop",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_date",
+                    "type": "date",
+                    "label": "Departure Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_time",
+                    "type": "time",
+                    "label": "Departure Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tour_director",
+                    "type": "short_text",
+                    "label": "Tour Director",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_bags",
+                    "type": "number",
+                    "label": "Expected Bags",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loaded_bags",
+                    "type": "number",
+                    "label": "Loaded Bags",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_bags",
+                    "type": "number",
+                    "label": "Missing Bags",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departed_at",
+                    "type": "short_text",
+                    "label": "Departed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departed_by",
+                    "type": "short_text",
+                    "label": "Departed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_snapshot_json",
+                    "type": "long_text",
+                    "label": "Manifest Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Manifest Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_sheet_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Journey Legs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:journey-legs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Journey Legs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:journey-legs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Journey Legs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:journey-legs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "luggage-tags",
+            "title": "Luggage Tags",
+            "icon": "Luggage",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"luggage_tags\" in Coach Luggage Tag & Bay Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Luggage Tags",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-407-coach-luggage-tag-bay-register-app",
+                    "table": "luggage_tags",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tag_number": "tag_number",
+                        "booking_ref": "booking_ref",
+                        "passenger_name": "passenger_name",
+                        "passenger_contact_email": "passenger_contact_email",
+                        "passenger_viewer_user_id": "passenger_viewer_user_id",
+                        "destination_stop": "destination_stop",
+                        "tag_colour": "tag_colour",
+                        "issued_date": "issued_date",
+                        "handling_fee_cents": "handling_fee_cents",
+                        "currency": "currency",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_returned": "was_returned",
+                        "was_cancelled": "was_cancelled",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "barcode_lot_ref": "barcode_lot_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Coach Luggage Tag & Bay Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Luggage Tags",
+                    "description": "Read-only reporting view bound to SQLite table \"luggage_tags\" in Coach Luggage Tag & Bay Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_number",
+                    "type": "short_text",
+                    "label": "Tag Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_ref",
+                    "type": "short_text",
+                    "label": "Booking Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "passenger_name",
+                    "type": "short_text",
+                    "label": "Passenger Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "passenger_contact_email",
+                    "type": "email",
+                    "label": "Passenger Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passenger_viewer_user_id",
+                    "type": "short_text",
+                    "label": "Passenger Viewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_stop",
+                    "type": "short_text",
+                    "label": "Destination Stop",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_colour",
+                    "type": "short_text",
+                    "label": "Tag Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handling_fee_cents",
+                    "type": "number",
+                    "label": "Handling Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_returned",
+                    "type": "number",
+                    "label": "Was Returned",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "barcode_lot_ref",
+                    "type": "short_text",
+                    "label": "Barcode Lot Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Luggage Tags",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:luggage-tags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Luggage Tags by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:luggage-tags",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Luggage Tags",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:luggage-tags",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "luggage-bags",
+            "title": "Luggage Bags",
+            "icon": "Luggage",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"luggage_bags\" in Coach Luggage Tag & Bay Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Luggage Bags",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-407-coach-luggage-tag-bay-register-app",
+                    "table": "luggage_bags",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "bag_code": "bag_code",
+                        "tag_id": "tag_id",
+                        "scan_code": "scan_code",
+                        "booking_ref": "booking_ref",
+                        "passenger_name": "passenger_name",
+                        "bag_description": "bag_description",
+                        "bag_type": "bag_type",
+                        "weight_tenths_kg": "weight_tenths_kg",
+                        "destination_stop": "destination_stop",
+                        "checked_in_date": "checked_in_date",
+                        "origin_coach_id": "origin_coach_id",
+                        "current_coach_id": "current_coach_id",
+                        "current_bay_id": "current_bay_id",
+                        "current_leg_id": "current_leg_id",
+                        "expected_leg_id": "expected_leg_id",
+                        "scan_count": "scan_count",
+                        "last_scanned_at": "last_scanned_at",
+                        "status": "status",
+                        "flag_reason": "flag_reason",
+                        "was_collected": "was_collected",
+                        "was_cancelled": "was_cancelled",
+                        "collected_at": "collected_at",
+                        "public_notes": "public_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "handling_tag_ref": "handling_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Coach Luggage Tag & Bay Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Luggage Bags",
+                    "description": "Read-only reporting view bound to SQLite table \"luggage_bags\" in Coach Luggage Tag & Bay Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_code",
+                    "type": "short_text",
+                    "label": "Bag Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tag_id",
+                    "type": "linked_record",
+                    "label": "Tag",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:luggage-tags",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scan_code",
+                    "type": "short_text",
+                    "label": "Scan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_ref",
+                    "type": "short_text",
+                    "label": "Booking Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "passenger_name",
+                    "type": "short_text",
+                    "label": "Passenger Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_description",
+                    "type": "long_text",
+                    "label": "Bag Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_type",
+                    "type": "short_text",
+                    "label": "Bag Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_tenths_kg",
+                    "type": "number",
+                    "label": "Weight Tenths Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_stop",
+                    "type": "short_text",
+                    "label": "Destination Stop",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_in_date",
+                    "type": "date",
+                    "label": "Checked In Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_coach_id",
+                    "type": "number",
+                    "label": "Origin Coach",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_coach_id",
+                    "type": "number",
+                    "label": "Current Coach",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_bay_id",
+                    "type": "number",
+                    "label": "Current Bay",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_leg_id",
+                    "type": "number",
+                    "label": "Current Leg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_leg_id",
+                    "type": "number",
+                    "label": "Expected Leg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scan_count",
+                    "type": "number",
+                    "label": "Scan Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_scanned_at",
+                    "type": "short_text",
+                    "label": "Last Scanned At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flag_reason",
+                    "type": "long_text",
+                    "label": "Flag Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_collected",
+                    "type": "number",
+                    "label": "Was Collected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_at",
+                    "type": "short_text",
+                    "label": "Collected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handling_tag_ref",
+                    "type": "short_text",
+                    "label": "Handling Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Luggage Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:luggage-bags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Luggage Bags by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:luggage-bags",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Luggage Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:luggage-bags",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bag-transfers",
+            "title": "Bag Transfers",
+            "icon": "Luggage",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bag_transfers\" in Coach Luggage Tag & Bay Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bag Transfers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-407-coach-luggage-tag-bay-register-app",
+                    "table": "bag_transfers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "transfer_code": "transfer_code",
+                        "bag_id": "bag_id",
+                        "tag_id": "tag_id",
+                        "from_coach_id": "from_coach_id",
+                        "from_bay_id": "from_bay_id",
+                        "from_leg_id": "from_leg_id",
+                        "to_coach_id": "to_coach_id",
+                        "to_bay_id": "to_bay_id",
+                        "to_leg_id": "to_leg_id",
+                        "transfer_point": "transfer_point",
+                        "transfer_date": "transfer_date",
+                        "handled_by_name": "handled_by_name",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_confirmed": "was_confirmed",
+                        "was_cancelled": "was_cancelled",
+                        "confirmed_at": "confirmed_at",
+                        "confirmed_by": "confirmed_by",
+                        "transfer_snapshot_json": "transfer_snapshot_json",
+                        "transfer_snapshot_sha256": "transfer_snapshot_sha256",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "interchange_seal_ref": "interchange_seal_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Coach Luggage Tag & Bay Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bag Transfers",
+                    "description": "Read-only reporting view bound to SQLite table \"bag_transfers\" in Coach Luggage Tag & Bay Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_code",
+                    "type": "short_text",
+                    "label": "Transfer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_id",
+                    "type": "linked_record",
+                    "label": "Bag",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:luggage-bags",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tag_id",
+                    "type": "linked_record",
+                    "label": "Tag",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:luggage-tags",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_coach_id",
+                    "type": "number",
+                    "label": "From Coach",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_bay_id",
+                    "type": "number",
+                    "label": "From Bay",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_leg_id",
+                    "type": "number",
+                    "label": "From Leg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_coach_id",
+                    "type": "number",
+                    "label": "To Coach",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_bay_id",
+                    "type": "number",
+                    "label": "To Bay",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_leg_id",
+                    "type": "number",
+                    "label": "To Leg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_point",
+                    "type": "short_text",
+                    "label": "Transfer Point",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_date",
+                    "type": "date",
+                    "label": "Transfer Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handled_by_name",
+                    "type": "short_text",
+                    "label": "Handled By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_confirmed",
+                    "type": "number",
+                    "label": "Was Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by",
+                    "type": "short_text",
+                    "label": "Confirmed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_snapshot_json",
+                    "type": "long_text",
+                    "label": "Transfer Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Transfer Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "interchange_seal_ref",
+                    "type": "short_text",
+                    "label": "Interchange Seal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bag Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bag-transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bag Transfers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bag-transfers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bag Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bag-transfers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-407-coach-luggage-tag-bay-register-app",
+            "name": "Coach Luggage Tag & Bay Register",
+            "description": "Allocate numbered luggage tags to underfloor coach bays by stop, record inter-vehicle bag transfers with SHA-256 custody receipts, prevent duplicate check-in scans, and produce a missing-bag list at each departure point.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-407-coach-luggage-tag-bay-register-forms",
+            "name": "Coach Luggage Tag & Bay Register Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Coach Luggage Tag & Bay Register's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-407-coach-luggage-tag-bay-register-app",
+                "linkedSoftnAppId": "@packApp:fl-407-coach-luggage-tag-bay-register-app"
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "coaches",
+                    "displayName": "Coaches",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "underfloor-bays",
+                    "displayName": "Underfloor Bays",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "journey-legs",
+                    "displayName": "Journey Legs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "luggage-tags",
+                    "displayName": "Luggage Tags",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "luggage-bags",
+                    "displayName": "Luggage Bags",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bag-transfers",
+                    "displayName": "Bag Transfers",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_coaches",
+                    "kind": "chart",
+                    "name": "Total Coaches",
+                    "spec": {
+                        "formId": "@pack:coaches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_underfloor_bays",
+                    "kind": "chart",
+                    "name": "Total Underfloor Bays",
+                    "spec": {
+                        "formId": "@pack:underfloor-bays",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_underfloor_bays",
+                    "kind": "chart",
+                    "name": "Underfloor Bays by Status",
+                    "spec": {
+                        "formId": "@pack:underfloor-bays",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_journey_legs",
+                    "kind": "chart",
+                    "name": "Total Journey Legs",
+                    "spec": {
+                        "formId": "@pack:journey-legs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_luggage_tags",
+                    "kind": "chart",
+                    "name": "Total Luggage Tags",
+                    "spec": {
+                        "formId": "@pack:luggage-tags",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Coaches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:coaches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Underfloor Bays",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:underfloor-bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Underfloor Bays by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:underfloor-bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Journey Legs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:journey-legs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Luggage Tags",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:luggage-tags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "coaches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "coaches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "coaches",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "coaches",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "underfloor-bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "underfloor-bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "journey-legs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "journey-legs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "luggage-tags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "luggage-tags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "luggage-bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "luggage-bags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bag-transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bag-transfers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "coaches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "coaches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "underfloor-bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "underfloor-bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "journey-legs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "journey-legs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "luggage-tags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "luggage-tags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "luggage-bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "luggage-bags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bag-transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bag-transfers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

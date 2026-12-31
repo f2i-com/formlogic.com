@@ -1,0 +1,2521 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-196-party-entertainment",
+        "name": "FL-196 · Party Entertainment Enquiries & Performer Scheduling (SoftN + Reports)",
+        "description": "Agencies match party entertainment requests to available performers, costume requirements and travel windows. Customers approve a package before the organiser reserves props and assigns staff. Performers receive a call sheet with venue access and the agreed activity sequence. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-196",
+            "FL-196",
+            "kids parties",
+            "entertainer agency",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "acts",
+            "title": "Acts",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"acts\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Acts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-196-party-entertainment-app",
+                    "table": "acts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "act_code": "act_code",
+                        "name": "name",
+                        "theme_category": "theme_category",
+                        "duration_mins": "duration_mins",
+                        "setup_mins": "setup_mins",
+                        "packdown_mins": "packdown_mins",
+                        "performers_required": "performers_required",
+                        "max_children": "max_children",
+                        "costume_spec": "costume_spec",
+                        "default_activity_sequence": "default_activity_sequence",
+                        "base_price_cents": "base_price_cents",
+                        "deposit_cents": "deposit_cents",
+                        "performer_payout_cents": "performer_payout_cents",
+                        "description": "description",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-196 · Party Entertainment Enquiries & Performer Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Acts",
+                    "description": "Read-only reporting view bound to SQLite table \"acts\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "act_code",
+                    "type": "short_text",
+                    "label": "Act Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "theme_category",
+                    "type": "short_text",
+                    "label": "Theme Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_mins",
+                    "type": "number",
+                    "label": "Duration Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "setup_mins",
+                    "type": "number",
+                    "label": "Setup Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packdown_mins",
+                    "type": "number",
+                    "label": "Packdown Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performers_required",
+                    "type": "number",
+                    "label": "Performers Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_children",
+                    "type": "number",
+                    "label": "Max Children",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "costume_spec",
+                    "type": "short_text",
+                    "label": "Costume Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_activity_sequence",
+                    "type": "short_text",
+                    "label": "Default Activity Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_price_cents",
+                    "type": "number",
+                    "label": "Base Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_cents",
+                    "type": "number",
+                    "label": "Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performer_payout_cents",
+                    "type": "number",
+                    "label": "Performer Payout (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Acts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:acts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Acts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:acts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Acts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:acts",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "performers",
+            "title": "Performers",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"performers\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Performers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-196-party-entertainment-app",
+                    "table": "performers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "performer_code": "performer_code",
+                        "stage_name": "stage_name",
+                        "legal_name": "legal_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "wwcc_number": "wwcc_number",
+                        "wwcc_expiry": "wwcc_expiry",
+                        "home_suburb": "home_suburb",
+                        "specialties": "specialties",
+                        "costume_sizes": "costume_sizes",
+                        "min_travel_buffer_mins": "min_travel_buffer_mins",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "has_car": "has_car",
+                        "staff_user_id": "staff_user_id",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-196 · Party Entertainment Enquiries & Performer Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Performers",
+                    "description": "Read-only reporting view bound to SQLite table \"performers\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performer_code",
+                    "type": "short_text",
+                    "label": "Performer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_name",
+                    "type": "short_text",
+                    "label": "Stage Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "legal_name",
+                    "type": "short_text",
+                    "label": "Legal Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wwcc_number",
+                    "type": "short_text",
+                    "label": "Wwcc Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wwcc_expiry",
+                    "type": "date",
+                    "label": "Wwcc Expiry",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_suburb",
+                    "type": "short_text",
+                    "label": "Home Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "specialties",
+                    "type": "short_text",
+                    "label": "Specialties",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "costume_sizes",
+                    "type": "short_text",
+                    "label": "Costume Sizes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_travel_buffer_mins",
+                    "type": "number",
+                    "label": "Min Travel Buffer Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "number",
+                    "label": "Hourly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_car",
+                    "type": "number",
+                    "label": "Has Car",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_user_id",
+                    "type": "short_text",
+                    "label": "Staff User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Performers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:performers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Performers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:performers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Performers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:performers",
+                                "titleField": "performer_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "props",
+            "title": "Props",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"props\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Props",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-196-party-entertainment-app",
+                    "table": "props",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "prop_code": "prop_code",
+                        "name": "name",
+                        "category": "category",
+                        "costume_theme": "costume_theme",
+                        "quantity_total": "quantity_total",
+                        "quantity_unit": "quantity_unit",
+                        "replacement_cost_cents": "replacement_cost_cents",
+                        "storage_location": "storage_location",
+                        "maintenance_notes": "maintenance_notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-196 · Party Entertainment Enquiries & Performer Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Props",
+                    "description": "Read-only reporting view bound to SQLite table \"props\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prop_code",
+                    "type": "short_text",
+                    "label": "Prop Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "costume_theme",
+                    "type": "short_text",
+                    "label": "Costume Theme",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_total",
+                    "type": "number",
+                    "label": "Quantity Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_unit",
+                    "type": "short_text",
+                    "label": "Quantity Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_location",
+                    "type": "short_text",
+                    "label": "Storage Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "maintenance_notes",
+                    "type": "long_text",
+                    "label": "Maintenance Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Props",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:props",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Props by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:props",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Props",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:props",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "enquiries",
+            "title": "Enquiries",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"enquiries\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Enquiries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-196-party-entertainment-app",
+                    "table": "enquiries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "enquiry_code": "enquiry_code",
+                        "act_id": "act_id",
+                        "client_name": "client_name",
+                        "client_email": "client_email",
+                        "client_phone": "client_phone",
+                        "billing_address": "billing_address",
+                        "child_name_age": "child_name_age",
+                        "guest_count": "guest_count",
+                        "party_date": "party_date",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "venue_name": "venue_name",
+                        "venue_suburb": "venue_suburb",
+                        "venue_address": "venue_address",
+                        "venue_access_notes": "venue_access_notes",
+                        "costume_request": "costume_request",
+                        "special_requests": "special_requests",
+                        "reference_url": "reference_url",
+                        "quoted_fee_cents": "quoted_fee_cents",
+                        "quoted_deposit_cents": "quoted_deposit_cents",
+                        "customer_approved_at": "customer_approved_at",
+                        "customer_approval_note": "customer_approval_note",
+                        "enquiry_date": "enquiry_date",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-196 · Party Entertainment Enquiries & Performer Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Enquiries",
+                    "description": "Read-only reporting view bound to SQLite table \"enquiries\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_code",
+                    "type": "short_text",
+                    "label": "Enquiry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "act_id",
+                    "type": "linked_record",
+                    "label": "Act",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:acts",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_email",
+                    "type": "email",
+                    "label": "Client Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_phone",
+                    "type": "phone",
+                    "label": "Client Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_address",
+                    "type": "long_text",
+                    "label": "Billing Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "child_name_age",
+                    "type": "short_text",
+                    "label": "Child Name Age",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_count",
+                    "type": "number",
+                    "label": "Guest Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_date",
+                    "type": "date",
+                    "label": "Party Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_suburb",
+                    "type": "short_text",
+                    "label": "Venue Suburb",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_address",
+                    "type": "long_text",
+                    "label": "Venue Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_access_notes",
+                    "type": "long_text",
+                    "label": "Venue Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "costume_request",
+                    "type": "short_text",
+                    "label": "Costume Request",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "special_requests",
+                    "type": "short_text",
+                    "label": "Special Requests",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_fee_cents",
+                    "type": "number",
+                    "label": "Quoted Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_deposit_cents",
+                    "type": "number",
+                    "label": "Quoted Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_approved_at",
+                    "type": "short_text",
+                    "label": "Customer Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_approval_note",
+                    "type": "short_text",
+                    "label": "Customer Approval Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_date",
+                    "type": "date",
+                    "label": "Enquiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Enquiries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enquiries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Enquiries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enquiries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Enquiries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:enquiries",
+                                "titleField": "enquiry_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bookings",
+            "title": "Bookings",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-196-party-entertainment-app",
+                    "table": "bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_code": "booking_code",
+                        "enquiry_id": "enquiry_id",
+                        "act_id": "act_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "client_name": "client_name",
+                        "party_date": "party_date",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "setup_mins": "setup_mins",
+                        "packdown_mins": "packdown_mins",
+                        "venue_name": "venue_name",
+                        "venue_suburb": "venue_suburb",
+                        "venue_address": "venue_address",
+                        "venue_access_notes": "venue_access_notes",
+                        "costume_spec": "costume_spec",
+                        "activity_sequence": "activity_sequence",
+                        "emergency_contact": "emergency_contact",
+                        "package_fee_cents": "package_fee_cents",
+                        "deposit_due_cents": "deposit_due_cents",
+                        "performer_cost_cents": "performer_cost_cents",
+                        "confirmed_at": "confirmed_at",
+                        "cancel_reason": "cancel_reason",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "paid_cents": "paid_cents",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "call_sheet_issued_at": "call_sheet_issued_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-196 · Party Entertainment Enquiries & Performer Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_id",
+                    "type": "linked_record",
+                    "label": "Enquiry",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:enquiries",
+                        "displayFieldIds": [
+                            "enquiry_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "act_id",
+                    "type": "linked_record",
+                    "label": "Act",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:acts",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "party_date",
+                    "type": "date",
+                    "label": "Party Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "setup_mins",
+                    "type": "number",
+                    "label": "Setup Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packdown_mins",
+                    "type": "number",
+                    "label": "Packdown Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_suburb",
+                    "type": "short_text",
+                    "label": "Venue Suburb",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_address",
+                    "type": "long_text",
+                    "label": "Venue Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_access_notes",
+                    "type": "long_text",
+                    "label": "Venue Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "costume_spec",
+                    "type": "short_text",
+                    "label": "Costume Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "activity_sequence",
+                    "type": "short_text",
+                    "label": "Activity Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "emergency_contact",
+                    "type": "short_text",
+                    "label": "Emergency Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "package_fee_cents",
+                    "type": "number",
+                    "label": "Package Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_due_cents",
+                    "type": "number",
+                    "label": "Deposit Due (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performer_cost_cents",
+                    "type": "number",
+                    "label": "Performer Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "call_sheet_issued_at",
+                    "type": "short_text",
+                    "label": "Call Sheet Issued At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bookings",
+                                "titleField": "booking_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assignments",
+            "title": "Assignments",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assignments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-196-party-entertainment-app",
+                    "table": "assignments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_id": "booking_id",
+                        "performer_id": "performer_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "party_date": "party_date",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "onsite_start_min": "onsite_start_min",
+                        "onsite_end_min": "onsite_end_min",
+                        "travel_buffer_mins": "travel_buffer_mins",
+                        "travel_distance_tenths_km": "travel_distance_tenths_km",
+                        "role_label": "role_label",
+                        "costume_checklist": "costume_checklist",
+                        "payout_cents": "payout_cents",
+                        "internal_notes": "internal_notes",
+                        "assignment_status": "assignment_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-196 · Party Entertainment Enquiries & Performer Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assignments",
+                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "booking_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "performer_id",
+                    "type": "linked_record",
+                    "label": "Performer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:performers",
+                        "displayFieldIds": [
+                            "performer_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_date",
+                    "type": "date",
+                    "label": "Party Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "onsite_start_min",
+                    "type": "number",
+                    "label": "Onsite Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "onsite_end_min",
+                    "type": "number",
+                    "label": "Onsite End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "travel_buffer_mins",
+                    "type": "number",
+                    "label": "Travel Buffer Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "travel_distance_tenths_km",
+                    "type": "number",
+                    "label": "Travel Distance Tenths Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "role_label",
+                    "type": "short_text",
+                    "label": "Role Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "costume_checklist",
+                    "type": "long_text",
+                    "label": "Costume Checklist",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payout_cents",
+                    "type": "number",
+                    "label": "Payout (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assignment_status",
+                    "type": "short_text",
+                    "label": "Assignment Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assignments",
+                                "titleField": "owner_user_id_snapshot",
+                                "limit": 10,
+                                "subtitleField": "party_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "prop-allocations",
+            "title": "Prop Allocations",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"prop_allocations\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Prop Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-196-party-entertainment-app",
+                    "table": "prop_allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_id": "booking_id",
+                        "prop_id": "prop_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "party_date": "party_date",
+                        "onsite_start_min": "onsite_start_min",
+                        "onsite_end_min": "onsite_end_min",
+                        "qty_reserved": "qty_reserved",
+                        "quantity_unit": "quantity_unit",
+                        "pack_notes": "pack_notes",
+                        "allocation_status": "allocation_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-196 · Party Entertainment Enquiries & Performer Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Prop Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"prop_allocations\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "booking_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "prop_id",
+                    "type": "linked_record",
+                    "label": "Prop",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:props",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_date",
+                    "type": "date",
+                    "label": "Party Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "onsite_start_min",
+                    "type": "number",
+                    "label": "Onsite Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "onsite_end_min",
+                    "type": "number",
+                    "label": "Onsite End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_reserved",
+                    "type": "number",
+                    "label": "Qty Reserved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_unit",
+                    "type": "short_text",
+                    "label": "Quantity Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_notes",
+                    "type": "long_text",
+                    "label": "Pack Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_status",
+                    "type": "short_text",
+                    "label": "Allocation Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Prop Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:prop-allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Prop Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:prop-allocations",
+                                "titleField": "owner_user_id_snapshot",
+                                "limit": 10,
+                                "subtitleField": "party_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "booking-payments",
+            "title": "Booking Payments",
+            "icon": "Sparkles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"booking_payments\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Booking Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-196-party-entertainment-app",
+                    "table": "booking_payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_code": "payment_code",
+                        "booking_id": "booking_id",
+                        "enquiry_id": "enquiry_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "amount_cents": "amount_cents",
+                        "payment_type": "payment_type",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "paid_date": "paid_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-196 · Party Entertainment Enquiries & Performer Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Booking Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"booking_payments\" in FL-196 · Party Entertainment Enquiries & Performer Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_code",
+                    "type": "short_text",
+                    "label": "Payment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "booking_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "enquiry_id",
+                    "type": "linked_record",
+                    "label": "Enquiry",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:enquiries",
+                        "displayFieldIds": [
+                            "enquiry_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_type",
+                    "type": "short_text",
+                    "label": "Payment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Booking Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:booking-payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Booking Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:booking-payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Booking Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:booking-payments",
+                                "titleField": "payment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-196-party-entertainment-app",
+            "name": "FL-196 · Party Entertainment Enquiries & Performer Scheduling",
+            "description": "Agencies match party entertainment requests to available performers, costume requirements and travel windows. Customers approve a package before the organiser reserves props and assigns staff. Performers receive a call sheet with venue access and the agreed activity sequence.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-196-party-entertainment-forms",
+            "name": "FL-196 · Party Entertainment Enquiries & Performer Scheduling Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-196 · Party Entertainment Enquiries & Performer Scheduling's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-196-party-entertainment-app",
+                "linkedSoftnAppId": "@packApp:fl-196-party-entertainment-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "acts",
+                    "displayName": "Acts",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "performers",
+                    "displayName": "Performers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "props",
+                    "displayName": "Props",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "enquiries",
+                    "displayName": "Enquiries",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bookings",
+                    "displayName": "Bookings",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assignments",
+                    "displayName": "Assignments",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "prop-allocations",
+                    "displayName": "Prop Allocations",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "booking-payments",
+                    "displayName": "Booking Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_acts",
+                    "kind": "chart",
+                    "name": "Total Acts",
+                    "spec": {
+                        "formId": "@pack:acts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_acts",
+                    "kind": "chart",
+                    "name": "Acts by Status",
+                    "spec": {
+                        "formId": "@pack:acts",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_performers",
+                    "kind": "chart",
+                    "name": "Total Performers",
+                    "spec": {
+                        "formId": "@pack:performers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_performers",
+                    "kind": "chart",
+                    "name": "Performers by Status",
+                    "spec": {
+                        "formId": "@pack:performers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_props",
+                    "kind": "chart",
+                    "name": "Total Props",
+                    "spec": {
+                        "formId": "@pack:props",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_enquiries",
+                    "kind": "chart",
+                    "name": "Total Enquiries",
+                    "spec": {
+                        "formId": "@pack:enquiries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Acts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:acts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Acts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:acts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Performers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:performers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Performers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:performers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Props",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:props",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Enquiries",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:enquiries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "acts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "acts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "props",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "props",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "prop-allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "prop-allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "booking-payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "booking-payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "acts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "acts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "props",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "props",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "prop-allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "prop-allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "booking-payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "booking-payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

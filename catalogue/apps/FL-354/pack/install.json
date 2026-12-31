@@ -1,0 +1,1794 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-354-invoice-disputes-payment-promises",
+        "name": "Invoice Disputes & Payment Promises (SoftN + Forms)",
+        "description": "Split contested invoice lines from undisputed balances, record customer payment promises and instalments, allocate manual receipts once, show only missed commitments on a daily call list, and seal immutable dispute resolutions.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-354",
+            "credit-control",
+            "accounts-receivable",
+            "disputes",
+            "payment-promises",
+            "collections"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "invoices",
+            "title": "Invoices",
+            "icon": "Scale",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"invoices\" in Invoice Disputes & Payment Promises.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Invoices",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-354-invoice-disputes-payment-promises-app",
+                    "table": "invoices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "invoice_code": "invoice_code",
+                        "customer_name": "customer_name",
+                        "customer_ref": "customer_ref",
+                        "issue_date": "issue_date",
+                        "due_date": "due_date",
+                        "invoice_cents": "invoice_cents",
+                        "notes": "notes",
+                        "customer_po_ref": "customer_po_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Invoices",
+                    "description": "Synced live to SQLite table \"invoices\" in Invoice Disputes & Payment Promises. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_code",
+                    "type": "short_text",
+                    "label": "Invoice Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_ref",
+                    "type": "short_text",
+                    "label": "Customer Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_date",
+                    "type": "date",
+                    "label": "Issue Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_cents",
+                    "type": "number",
+                    "label": "Invoice (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_po_ref",
+                    "type": "short_text",
+                    "label": "Customer PO Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:invoices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:invoices",
+                                "titleField": "customer_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "disputes",
+            "title": "Disputes",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"disputes\" in Invoice Disputes & Payment Promises.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Disputes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-354-invoice-disputes-payment-promises-app",
+                    "table": "disputes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "invoice_id": "invoice_id",
+                        "dispute_code": "dispute_code",
+                        "line_ref": "line_ref",
+                        "reason_category": "reason_category",
+                        "reason_detail": "reason_detail",
+                        "evidence_ref": "evidence_ref",
+                        "disputed_cents": "disputed_cents",
+                        "original_disputed_cents": "original_disputed_cents",
+                        "opened_date": "opened_date",
+                        "status": "status",
+                        "revision_count": "revision_count",
+                        "resolution_id": "resolution_id",
+                        "notes": "notes",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Invoice Disputes & Payment Promises application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Disputes",
+                    "description": "Read-only reporting view bound to SQLite table \"disputes\" in Invoice Disputes & Payment Promises. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_id",
+                    "type": "linked_record",
+                    "label": "Invoice",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:invoices",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispute_code",
+                    "type": "short_text",
+                    "label": "Dispute Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_ref",
+                    "type": "short_text",
+                    "label": "Line Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_category",
+                    "type": "long_text",
+                    "label": "Reason Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_detail",
+                    "type": "long_text",
+                    "label": "Reason Detail",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_cents",
+                    "type": "number",
+                    "label": "Disputed (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_disputed_cents",
+                    "type": "number",
+                    "label": "Original Disputed (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_date",
+                    "type": "date",
+                    "label": "Opened Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_count",
+                    "type": "number",
+                    "label": "Revision Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_id",
+                    "type": "linked_record",
+                    "label": "Resolution",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:resolutions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "resolution_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Disputes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:disputes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Disputes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:disputes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Disputes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:disputes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "promises",
+            "title": "Promises",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"promises\" in Invoice Disputes & Payment Promises.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Promises",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-354-invoice-disputes-payment-promises-app",
+                    "table": "promises",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "invoice_id": "invoice_id",
+                        "promise_code": "promise_code",
+                        "promised_cents": "promised_cents",
+                        "promised_date": "promised_date",
+                        "initial_due_date": "initial_due_date",
+                        "current_due_date": "current_due_date",
+                        "reschedule_count": "reschedule_count",
+                        "reschedule_reason": "reschedule_reason",
+                        "attempt_no": "attempt_no",
+                        "supersedes_promise_id": "supersedes_promise_id",
+                        "contact_name": "contact_name",
+                        "channel": "channel",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id",
+                        "follow_up_draft": "follow_up_draft"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Invoice Disputes & Payment Promises application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Promises",
+                    "description": "Read-only reporting view bound to SQLite table \"promises\" in Invoice Disputes & Payment Promises. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_id",
+                    "type": "linked_record",
+                    "label": "Invoice",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:invoices",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "promise_code",
+                    "type": "short_text",
+                    "label": "Promise Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_cents",
+                    "type": "number",
+                    "label": "Promised (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_date",
+                    "type": "date",
+                    "label": "Promised Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "initial_due_date",
+                    "type": "date",
+                    "label": "Initial Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_due_date",
+                    "type": "date",
+                    "label": "Current Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reschedule_count",
+                    "type": "number",
+                    "label": "Reschedule Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reschedule_reason",
+                    "type": "long_text",
+                    "label": "Reschedule Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attempt_no",
+                    "type": "number",
+                    "label": "Attempt No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_promise_id",
+                    "type": "number",
+                    "label": "Supersedes Promise",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "follow_up_draft",
+                    "type": "short_text",
+                    "label": "Follow Up Draft",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Promises",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:promises",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Promises by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:promises",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Promises",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:promises",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "instalments",
+            "title": "Instalments",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"instalments\" in Invoice Disputes & Payment Promises.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Instalments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-354-invoice-disputes-payment-promises-app",
+                    "table": "instalments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "invoice_id": "invoice_id",
+                        "promise_id": "promise_id",
+                        "instalment_code": "instalment_code",
+                        "instalment_no": "instalment_no",
+                        "amount_cents": "amount_cents",
+                        "paid_cents": "paid_cents",
+                        "due_date": "due_date",
+                        "original_due_date": "original_due_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Invoice Disputes & Payment Promises application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Instalments",
+                    "description": "Read-only reporting view bound to SQLite table \"instalments\" in Invoice Disputes & Payment Promises. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_id",
+                    "type": "linked_record",
+                    "label": "Invoice",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:invoices",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "promise_id",
+                    "type": "linked_record",
+                    "label": "Promise",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:promises",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "instalment_code",
+                    "type": "short_text",
+                    "label": "Instalment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "instalment_no",
+                    "type": "number",
+                    "label": "Instalment No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_due_date",
+                    "type": "date",
+                    "label": "Original Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Instalments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:instalments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Instalments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:instalments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Instalments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:instalments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "receipts",
+            "title": "Receipts",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in Invoice Disputes & Payment Promises.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-354-invoice-disputes-payment-promises-app",
+                    "table": "receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "invoice_id": "invoice_id",
+                        "promise_id": "promise_id",
+                        "instalment_id": "instalment_id",
+                        "receipt_code": "receipt_code",
+                        "amount_cents": "amount_cents",
+                        "receipt_date": "receipt_date",
+                        "payment_method": "payment_method",
+                        "bank_reference": "bank_reference",
+                        "instalment_allocations_json": "instalment_allocations_json",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "notes": "notes",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Invoice Disputes & Payment Promises application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in Invoice Disputes & Payment Promises. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_id",
+                    "type": "linked_record",
+                    "label": "Invoice",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:invoices",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "promise_id",
+                    "type": "linked_record",
+                    "label": "Promise",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:promises",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "instalment_id",
+                    "type": "linked_record",
+                    "label": "Instalment",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:instalments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_date",
+                    "type": "date",
+                    "label": "Receipt Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bank_reference",
+                    "type": "short_text",
+                    "label": "Bank Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "instalment_allocations_json",
+                    "type": "long_text",
+                    "label": "Instalment Allocations Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:receipts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "resolutions",
+            "title": "Resolutions",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"resolutions\" in Invoice Disputes & Payment Promises.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Resolutions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-354-invoice-disputes-payment-promises-app",
+                    "table": "resolutions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "invoice_id": "invoice_id",
+                        "dispute_id": "dispute_id",
+                        "resolution_code": "resolution_code",
+                        "outcome": "outcome",
+                        "resolved_disputed_cents": "resolved_disputed_cents",
+                        "credit_applied_cents": "credit_applied_cents",
+                        "rebill_invoice_ref": "rebill_invoice_ref",
+                        "resolution_reason": "resolution_reason",
+                        "resolved_by_name": "resolved_by_name",
+                        "resolved_by_id": "resolved_by_id",
+                        "resolved_date": "resolved_date",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "statement_note": "statement_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Invoice Disputes & Payment Promises application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Resolutions",
+                    "description": "Read-only reporting view bound to SQLite table \"resolutions\" in Invoice Disputes & Payment Promises. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_id",
+                    "type": "linked_record",
+                    "label": "Invoice",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:invoices",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispute_id",
+                    "type": "linked_record",
+                    "label": "Dispute",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:disputes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "resolution_code",
+                    "type": "short_text",
+                    "label": "Resolution Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_disputed_cents",
+                    "type": "number",
+                    "label": "Resolved Disputed (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_applied_cents",
+                    "type": "number",
+                    "label": "Credit Applied (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rebill_invoice_ref",
+                    "type": "short_text",
+                    "label": "Rebill Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_reason",
+                    "type": "long_text",
+                    "label": "Resolution Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by_name",
+                    "type": "short_text",
+                    "label": "Resolved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by_id",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_date",
+                    "type": "date",
+                    "label": "Resolved Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_note",
+                    "type": "short_text",
+                    "label": "Statement Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Resolutions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:resolutions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Resolutions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:resolutions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "resolution_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-354-invoice-disputes-payment-promises-app",
+            "name": "Invoice Disputes & Payment Promises",
+            "description": "Split contested invoice lines from undisputed balances, record customer payment promises and instalments, allocate manual receipts once, show only missed commitments on a daily call list, and seal immutable dispute resolutions.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-354-invoice-disputes-payment-promises-forms",
+            "name": "Invoice Disputes & Payment Promises Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Invoice Disputes & Payment Promises's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-354-invoice-disputes-payment-promises-app",
+                "linkedSoftnAppId": "@packApp:fl-354-invoice-disputes-payment-promises-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "invoices",
+                    "displayName": "Invoices",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "disputes",
+                    "displayName": "Disputes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "promises",
+                    "displayName": "Promises",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "instalments",
+                    "displayName": "Instalments",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "receipts",
+                    "displayName": "Receipts",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "resolutions",
+                    "displayName": "Resolutions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_invoices",
+                    "kind": "chart",
+                    "name": "Total Invoices",
+                    "spec": {
+                        "formId": "@pack:invoices",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_disputes",
+                    "kind": "chart",
+                    "name": "Total Disputes",
+                    "spec": {
+                        "formId": "@pack:disputes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_disputes",
+                    "kind": "chart",
+                    "name": "Disputes by Status",
+                    "spec": {
+                        "formId": "@pack:disputes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_promises",
+                    "kind": "chart",
+                    "name": "Total Promises",
+                    "spec": {
+                        "formId": "@pack:promises",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_instalments",
+                    "kind": "chart",
+                    "name": "Total Instalments",
+                    "spec": {
+                        "formId": "@pack:instalments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:invoices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Disputes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:disputes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Disputes by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:disputes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Promises",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:promises",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Instalments",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:instalments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "disputes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "disputes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "promises",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "promises",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "instalments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "instalments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "resolutions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "resolutions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "disputes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "disputes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "promises",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "promises",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "instalments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "instalments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "resolutions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "resolutions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "fl-214-software-licence-seats",
+  "slug": "fl-214-software-licence-seats",
+  "catalogueId": "FL-214",
+  "name": "Software Licence & Seat Allocation",
+  "shortName": "Software Licence & Seat Allocation",
+  "description": "IT software licence register, fixed-seat pool caps, named seat allocations, contract renewal ledger, department requests, and actual team cost breakdowns without storing user passwords.",
+  "icon": "KeyRound",
+  "category": "IT & digital services",
+  "tags": [
+    "saas management",
+    "software licenses",
+    "licence seats",
+    "it renewals",
+    "seat allocation"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-214-software-licence-seats.softn",
+  "softnArchiveSha256": "a582d762e7e097c925e56ddb89342990f2d0522679e354c416c9987e1a118ed8",
+  "softnPackAppId": "fl-214-software-licence-seats-app",
+  "formsPackAppId": "fl-214-software-licence-seats-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "publishers",
+    "products",
+    "contracts",
+    "pools",
+    "assignments",
+    "requests"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,2314 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-383-headstone-inscription-plot-work-orders",
+        "name": "Headstone Inscription & Plot Work Orders (SoftN + Forms)",
+        "description": "Link headstone inscription proofs to the exact cemetery plot reference, stone layout, and installation booking. Require renewed family sign-off after any text or date edit, automatically invalidate superseded workshop copies, keep previous proofs readable yet un-issuable, and issue clean workshop job sheets.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-383",
+            "monumental-masonry",
+            "headstone-inscriptions",
+            "proof-approvals",
+            "plot-work-orders",
+            "workshop-releases"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "plots",
+            "title": "Plots",
+            "icon": "FileCheck2",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"plots\" in Headstone Inscription & Plot Work Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plots",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-383-headstone-inscription-plot-work-orders-app",
+                    "table": "plots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plot_code": "plot_code",
+                        "cemetery_name": "cemetery_name",
+                        "section_name": "section_name",
+                        "row_label": "row_label",
+                        "plot_number": "plot_number",
+                        "plot_type": "plot_type",
+                        "family_contact_name": "family_contact_name",
+                        "family_contact_email": "family_contact_email",
+                        "family_contact_phone": "family_contact_phone",
+                        "access_notes": "access_notes",
+                        "site_map_url": "site_map_url",
+                        "notes": "notes",
+                        "foundation_spec": "foundation_spec"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plots",
+                    "description": "Synced live to SQLite table \"plots\" in Headstone Inscription & Plot Work Orders. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_code",
+                    "type": "short_text",
+                    "label": "Plot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cemetery_name",
+                    "type": "short_text",
+                    "label": "Cemetery Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "section_name",
+                    "type": "short_text",
+                    "label": "Section Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "row_label",
+                    "type": "short_text",
+                    "label": "Row Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_number",
+                    "type": "short_text",
+                    "label": "Plot Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_type",
+                    "type": "short_text",
+                    "label": "Plot Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "family_contact_name",
+                    "type": "short_text",
+                    "label": "Family Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "family_contact_email",
+                    "type": "email",
+                    "label": "Family Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "family_contact_phone",
+                    "type": "phone",
+                    "label": "Family Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_map_url",
+                    "type": "url",
+                    "label": "Site Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "foundation_spec",
+                    "type": "short_text",
+                    "label": "Foundation Spec",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plots",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stones",
+            "title": "Stones",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stones\" in Headstone Inscription & Plot Work Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-383-headstone-inscription-plot-work-orders-app",
+                    "table": "stones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plot_id": "plot_id",
+                        "stone_code": "stone_code",
+                        "stone_type": "stone_type",
+                        "material": "material",
+                        "finish": "finish",
+                        "width_mm": "width_mm",
+                        "height_mm": "height_mm",
+                        "thickness_mm": "thickness_mm",
+                        "lettering_style": "lettering_style",
+                        "font_family": "font_family",
+                        "motif_spec": "motif_spec",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Headstone Inscription & Plot Work Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stones",
+                    "description": "Read-only reporting view bound to SQLite table \"stones\" in Headstone Inscription & Plot Work Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stone_code",
+                    "type": "short_text",
+                    "label": "Stone Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stone_type",
+                    "type": "short_text",
+                    "label": "Stone Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material",
+                    "type": "short_text",
+                    "label": "Material",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "finish",
+                    "type": "short_text",
+                    "label": "Finish",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "thickness_mm",
+                    "type": "number",
+                    "label": "Thickness Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lettering_style",
+                    "type": "short_text",
+                    "label": "Lettering Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "font_family",
+                    "type": "short_text",
+                    "label": "Font Family",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "motif_spec",
+                    "type": "short_text",
+                    "label": "Motif Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stones",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inscriptions",
+            "title": "Inscriptions",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inscriptions\" in Headstone Inscription & Plot Work Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inscriptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-383-headstone-inscription-plot-work-orders-app",
+                    "table": "inscriptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plot_id": "plot_id",
+                        "stone_id": "stone_id",
+                        "inscription_code": "inscription_code",
+                        "memorial_subject_name": "memorial_subject_name",
+                        "order_date": "order_date",
+                        "current_revision_id": "current_revision_id",
+                        "current_revision_number": "current_revision_number",
+                        "approved_revision_id": "approved_revision_id",
+                        "workshop_copy_id": "workshop_copy_id",
+                        "approval_status": "approval_status",
+                        "requires_reapproval": "requires_reapproval",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Headstone Inscription & Plot Work Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inscriptions",
+                    "description": "Read-only reporting view bound to SQLite table \"inscriptions\" in Headstone Inscription & Plot Work Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stone_id",
+                    "type": "linked_record",
+                    "label": "Stone",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stones",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "inscription_code",
+                    "type": "short_text",
+                    "label": "Inscription Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "memorial_subject_name",
+                    "type": "short_text",
+                    "label": "Memorial Subject Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_date",
+                    "type": "date",
+                    "label": "Order Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision_id",
+                    "type": "number",
+                    "label": "Current Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision_number",
+                    "type": "number",
+                    "label": "Current Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_revision_id",
+                    "type": "number",
+                    "label": "Approved Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workshop_copy_id",
+                    "type": "linked_record",
+                    "label": "Workshop Copy",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:workshop-copies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "approval_status",
+                    "type": "short_text",
+                    "label": "Approval Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_reapproval",
+                    "type": "number",
+                    "label": "Requires Reapproval",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inscriptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inscriptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inscriptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inscriptions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "inscription_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inscription-revisions",
+            "title": "Inscription Revisions",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inscription_revisions\" in Headstone Inscription & Plot Work Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inscription Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-383-headstone-inscription-plot-work-orders-app",
+                    "table": "inscription_revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "inscription_id": "inscription_id",
+                        "plot_id": "plot_id",
+                        "stone_id": "stone_id",
+                        "revision_code": "revision_code",
+                        "revision_number": "revision_number",
+                        "header_line": "header_line",
+                        "full_name_text": "full_name_text",
+                        "dates_text": "dates_text",
+                        "epitaph_text": "epitaph_text",
+                        "layout_notes": "layout_notes",
+                        "character_count": "character_count",
+                        "line_count": "line_count",
+                        "change_reason": "change_reason",
+                        "proof_sha256": "proof_sha256",
+                        "status": "status",
+                        "superseded_by_revision_id": "superseded_by_revision_id",
+                        "superseded_at": "superseded_at",
+                        "created_by": "created_by",
+                        "font_size_mm": "font_size_mm"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Headstone Inscription & Plot Work Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inscription Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"inscription_revisions\" in Headstone Inscription & Plot Work Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inscription_id",
+                    "type": "linked_record",
+                    "label": "Inscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:inscriptions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "inscription_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stone_id",
+                    "type": "linked_record",
+                    "label": "Stone",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stones",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "header_line",
+                    "type": "short_text",
+                    "label": "Header Line",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name_text",
+                    "type": "short_text",
+                    "label": "Full Name Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dates_text",
+                    "type": "short_text",
+                    "label": "Dates Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "epitaph_text",
+                    "type": "short_text",
+                    "label": "Epitaph Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "layout_notes",
+                    "type": "long_text",
+                    "label": "Layout Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "character_count",
+                    "type": "number",
+                    "label": "Character Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_count",
+                    "type": "number",
+                    "label": "Line Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_reason",
+                    "type": "long_text",
+                    "label": "Change Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_sha256",
+                    "type": "short_text",
+                    "label": "Proof Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_revision_id",
+                    "type": "number",
+                    "label": "Superseded By Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_at",
+                    "type": "short_text",
+                    "label": "Superseded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "font_size_mm",
+                    "type": "number",
+                    "label": "Font Size Mm",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inscription Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inscription-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Inscription Revisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inscription-revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inscription Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inscription-revisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sign-offs",
+            "title": "Sign Offs",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sign_offs\" in Headstone Inscription & Plot Work Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sign Offs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-383-headstone-inscription-plot-work-orders-app",
+                    "table": "sign_offs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "inscription_id": "inscription_id",
+                        "revision_id": "revision_id",
+                        "plot_id": "plot_id",
+                        "stone_id": "stone_id",
+                        "signoff_code": "signoff_code",
+                        "signer_name": "signer_name",
+                        "signer_relationship": "signer_relationship",
+                        "signer_user_id": "signer_user_id",
+                        "decision": "decision",
+                        "signed_date": "signed_date",
+                        "checked_spelling": "checked_spelling",
+                        "checked_dates": "checked_dates",
+                        "checked_plot_ref": "checked_plot_ref",
+                        "checked_stone_layout": "checked_stone_layout",
+                        "comments": "comments",
+                        "proof_sha256_signed": "proof_sha256_signed",
+                        "status": "status",
+                        "revoked_reason": "revoked_reason",
+                        "revoked_at": "revoked_at",
+                        "created_by": "created_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Headstone Inscription & Plot Work Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sign Offs",
+                    "description": "Read-only reporting view bound to SQLite table \"sign_offs\" in Headstone Inscription & Plot Work Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inscription_id",
+                    "type": "linked_record",
+                    "label": "Inscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:inscriptions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "inscription_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:inscription-revisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stone_id",
+                    "type": "linked_record",
+                    "label": "Stone",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stones",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "signoff_code",
+                    "type": "short_text",
+                    "label": "Signoff Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signer_name",
+                    "type": "short_text",
+                    "label": "Signer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signer_relationship",
+                    "type": "short_text",
+                    "label": "Signer Relationship",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signer_user_id",
+                    "type": "short_text",
+                    "label": "Signer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_date",
+                    "type": "date",
+                    "label": "Signed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_spelling",
+                    "type": "number",
+                    "label": "Checked Spelling",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_dates",
+                    "type": "number",
+                    "label": "Checked Dates",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_plot_ref",
+                    "type": "number",
+                    "label": "Checked Plot Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_stone_layout",
+                    "type": "number",
+                    "label": "Checked Stone Layout",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comments",
+                    "type": "short_text",
+                    "label": "Comments",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_sha256_signed",
+                    "type": "short_text",
+                    "label": "Proof Sha256 Signed",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoked_reason",
+                    "type": "long_text",
+                    "label": "Revoked Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revoked_at",
+                    "type": "short_text",
+                    "label": "Revoked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sign Offs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sign-offs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sign Offs by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sign-offs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sign Offs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sign-offs",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "workshop-copies",
+            "title": "Workshop Copies",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"workshop_copies\" in Headstone Inscription & Plot Work Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Workshop Copies",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-383-headstone-inscription-plot-work-orders-app",
+                    "table": "workshop_copies",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "inscription_id": "inscription_id",
+                        "revision_id": "revision_id",
+                        "signoff_id": "signoff_id",
+                        "plot_id": "plot_id",
+                        "stone_id": "stone_id",
+                        "copy_code": "copy_code",
+                        "issued_date": "issued_date",
+                        "issued_by": "issued_by",
+                        "carving_bay": "carving_bay",
+                        "assigned_mason": "assigned_mason",
+                        "status": "status",
+                        "invalidated_by_revision_id": "invalidated_by_revision_id",
+                        "invalidation_reason": "invalidation_reason",
+                        "invalidated_at": "invalidated_at",
+                        "completed_date": "completed_date",
+                        "completed_by": "completed_by",
+                        "workshop_snapshot_json": "workshop_snapshot_json",
+                        "workshop_snapshot_sha256": "workshop_snapshot_sha256",
+                        "notes": "notes",
+                        "stencil_batch_ref": "stencil_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Headstone Inscription & Plot Work Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Workshop Copies",
+                    "description": "Read-only reporting view bound to SQLite table \"workshop_copies\" in Headstone Inscription & Plot Work Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inscription_id",
+                    "type": "linked_record",
+                    "label": "Inscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:inscriptions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "inscription_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:inscription-revisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "signoff_id",
+                    "type": "number",
+                    "label": "Signoff",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stone_id",
+                    "type": "linked_record",
+                    "label": "Stone",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stones",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "copy_code",
+                    "type": "short_text",
+                    "label": "Copy Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carving_bay",
+                    "type": "short_text",
+                    "label": "Carving Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_mason",
+                    "type": "short_text",
+                    "label": "Assigned Mason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidated_by_revision_id",
+                    "type": "number",
+                    "label": "Invalidated By Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidation_reason",
+                    "type": "long_text",
+                    "label": "Invalidation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidated_at",
+                    "type": "short_text",
+                    "label": "Invalidated At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workshop_snapshot_json",
+                    "type": "long_text",
+                    "label": "Workshop Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "workshop_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Workshop Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stencil_batch_ref",
+                    "type": "short_text",
+                    "label": "Stencil Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Workshop Copies",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:workshop-copies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Workshop Copies by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:workshop-copies",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Workshop Copies",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:workshop-copies",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "install-bookings",
+            "title": "Install Bookings",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"install_bookings\" in Headstone Inscription & Plot Work Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Install Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-383-headstone-inscription-plot-work-orders-app",
+                    "table": "install_bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plot_id": "plot_id",
+                        "stone_id": "stone_id",
+                        "inscription_id": "inscription_id",
+                        "revision_id": "revision_id",
+                        "workshop_copy_id": "workshop_copy_id",
+                        "booking_code": "booking_code",
+                        "scheduled_date": "scheduled_date",
+                        "time_window": "time_window",
+                        "installer_crew": "installer_crew",
+                        "equipment_notes": "equipment_notes",
+                        "status": "status",
+                        "hold_reason": "hold_reason",
+                        "completed_date": "completed_date",
+                        "completed_by": "completed_by",
+                        "completion_notes": "completion_notes",
+                        "booking_snapshot_json": "booking_snapshot_json",
+                        "booking_snapshot_sha256": "booking_snapshot_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Headstone Inscription & Plot Work Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Install Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"install_bookings\" in Headstone Inscription & Plot Work Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stone_id",
+                    "type": "linked_record",
+                    "label": "Stone",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stones",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "inscription_id",
+                    "type": "linked_record",
+                    "label": "Inscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:inscriptions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "inscription_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:inscription-revisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "workshop_copy_id",
+                    "type": "linked_record",
+                    "label": "Workshop Copy",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:workshop-copies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "time_window",
+                    "type": "short_text",
+                    "label": "Time Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installer_crew",
+                    "type": "short_text",
+                    "label": "Installer Crew",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_notes",
+                    "type": "long_text",
+                    "label": "Equipment Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_reason",
+                    "type": "long_text",
+                    "label": "Hold Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completion_notes",
+                    "type": "long_text",
+                    "label": "Completion Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_snapshot_json",
+                    "type": "long_text",
+                    "label": "Booking Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Booking Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Install Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:install-bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Install Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:install-bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Install Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:install-bookings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-383-headstone-inscription-plot-work-orders-app",
+            "name": "Headstone Inscription & Plot Work Orders",
+            "description": "Link headstone inscription proofs to the exact cemetery plot reference, stone layout, and installation booking. Require renewed family sign-off after any text or date edit, automatically invalidate superseded workshop copies, keep previous proofs readable yet un-issuable, and issue clean workshop job sheets.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-383-headstone-inscription-plot-work-orders-forms",
+            "name": "Headstone Inscription & Plot Work Orders Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Headstone Inscription & Plot Work Orders's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-383-headstone-inscription-plot-work-orders-app",
+                "linkedSoftnAppId": "@packApp:fl-383-headstone-inscription-plot-work-orders-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "plots",
+                    "displayName": "Plots",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stones",
+                    "displayName": "Stones",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inscriptions",
+                    "displayName": "Inscriptions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inscription-revisions",
+                    "displayName": "Inscription Revisions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sign-offs",
+                    "displayName": "Sign Offs",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "workshop-copies",
+                    "displayName": "Workshop Copies",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "install-bookings",
+                    "displayName": "Install Bookings",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_plots",
+                    "kind": "chart",
+                    "name": "Total Plots",
+                    "spec": {
+                        "formId": "@pack:plots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_stones",
+                    "kind": "chart",
+                    "name": "Total Stones",
+                    "spec": {
+                        "formId": "@pack:stones",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_stones",
+                    "kind": "chart",
+                    "name": "Stones by Status",
+                    "spec": {
+                        "formId": "@pack:stones",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_inscriptions",
+                    "kind": "chart",
+                    "name": "Total Inscriptions",
+                    "spec": {
+                        "formId": "@pack:inscriptions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_inscription_revisions",
+                    "kind": "chart",
+                    "name": "Total Inscription Revisions",
+                    "spec": {
+                        "formId": "@pack:inscription-revisions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Plots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:plots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Stones",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Stones by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:stones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Inscriptions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:inscriptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Inscription Revisions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:inscription-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "stones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inscriptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inscriptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inscription-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inscription-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sign-offs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sign-offs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "workshop-copies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "workshop-copies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "install-bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "install-bookings",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inscriptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inscriptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inscription-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inscription-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sign-offs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sign-offs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "workshop-copies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "workshop-copies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "install-bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "install-bookings",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

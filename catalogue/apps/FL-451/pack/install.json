@@ -1,0 +1,2388 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-451-advertising-cost-per-completed-booking",
+        "name": "Advertising Cost per Completed Booking (SoftN + Forms)",
+        "description": "Link local advertising campaign spend to staff-entered source codes, optional Aokie references, enquiries, and distinct completed bookings. Show cost per completed booking, unbooked enquiries, and unknown or disputed attribution without cross-site tracking, while hiding cost data from reception staff.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-451",
+            "advertising-roi",
+            "cost-per-booking",
+            "local-ads",
+            "enquiries",
+            "source-attribution",
+            "trades-salons"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "campaigns",
+            "title": "Campaigns",
+            "icon": "BadgeDollarSign",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"campaigns\" in Advertising Cost per Completed Booking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Campaigns",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-451-advertising-cost-per-completed-booking-app",
+                    "table": "campaigns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "campaign_code": "campaign_code",
+                        "campaign_name": "campaign_name",
+                        "channel_label": "channel_label",
+                        "source_code": "source_code",
+                        "agency_name": "agency_name",
+                        "contact_email": "contact_email",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "currency": "currency",
+                        "campaign_notes": "campaign_notes",
+                        "ad_brief_url": "ad_brief_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0F2622",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Campaigns",
+                    "description": "Synced live to SQLite table \"campaigns\" in Advertising Cost per Completed Booking. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_name",
+                    "type": "short_text",
+                    "label": "Campaign Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_label",
+                    "type": "short_text",
+                    "label": "Channel Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_code",
+                    "type": "short_text",
+                    "label": "Source Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agency_name",
+                    "type": "short_text",
+                    "label": "Agency Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_notes",
+                    "type": "long_text",
+                    "label": "Campaign Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ad_brief_url",
+                    "type": "url",
+                    "label": "Ad Brief URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:campaigns",
+                                "titleField": "campaign_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "spend-entries",
+            "title": "Spend Entries",
+            "icon": "BadgeDollarSign",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"spend_entries\" in Advertising Cost per Completed Booking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Spend Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-451-advertising-cost-per-completed-booking-app",
+                    "table": "spend_entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "spend_code": "spend_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "spend_date": "spend_date",
+                        "amount_cents": "amount_cents",
+                        "currency": "currency",
+                        "vendor_name": "vendor_name",
+                        "invoice_ref": "invoice_ref",
+                        "source_batch": "source_batch",
+                        "spend_notes": "spend_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Advertising Cost per Completed Booking application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0F2622",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Spend Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"spend_entries\" in Advertising Cost per Completed Booking. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "spend_code",
+                    "type": "short_text",
+                    "label": "Spend Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "spend_date",
+                    "type": "date",
+                    "label": "Spend Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_name",
+                    "type": "short_text",
+                    "label": "Vendor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_batch",
+                    "type": "short_text",
+                    "label": "Source Batch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spend_notes",
+                    "type": "long_text",
+                    "label": "Spend Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Spend Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spend-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Spend Entries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spend-entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Spend Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:spend-entries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "enquiries",
+            "title": "Enquiries",
+            "icon": "BadgeDollarSign",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"enquiries\" in Advertising Cost per Completed Booking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Enquiries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-451-advertising-cost-per-completed-booking-app",
+                    "table": "enquiries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "enquiry_code": "enquiry_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "source_code_entered": "source_code_entered",
+                        "aokie_ref": "aokie_ref",
+                        "enquiry_date": "enquiry_date",
+                        "caller_label": "caller_label",
+                        "service_type": "service_type",
+                        "enquiry_status": "enquiry_status",
+                        "attribution_status": "attribution_status",
+                        "enquiry_notes": "enquiry_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Advertising Cost per Completed Booking application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0F2622",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Enquiries",
+                    "description": "Read-only reporting view bound to SQLite table \"enquiries\" in Advertising Cost per Completed Booking. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_code",
+                    "type": "short_text",
+                    "label": "Enquiry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_code_entered",
+                    "type": "short_text",
+                    "label": "Source Code Entered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aokie_ref",
+                    "type": "short_text",
+                    "label": "Aokie Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_date",
+                    "type": "date",
+                    "label": "Enquiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_label",
+                    "type": "short_text",
+                    "label": "Caller Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_type",
+                    "type": "short_text",
+                    "label": "Service Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_status",
+                    "type": "short_text",
+                    "label": "Enquiry Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attribution_status",
+                    "type": "short_text",
+                    "label": "Attribution Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_notes",
+                    "type": "long_text",
+                    "label": "Enquiry Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Enquiries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enquiries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Enquiries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enquiries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Enquiries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:enquiries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "source-claims",
+            "title": "Source Claims",
+            "icon": "BadgeDollarSign",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"source_claims\" in Advertising Cost per Completed Booking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Source Claims",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-451-advertising-cost-per-completed-booking-app",
+                    "table": "source_claims",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "claim_code": "claim_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "enquiry_id": "enquiry_id",
+                        "enquiry_code": "enquiry_code",
+                        "booking_id": "booking_id",
+                        "booking_code": "booking_code",
+                        "claimed_source_code": "claimed_source_code",
+                        "aokie_ref": "aokie_ref",
+                        "claim_status": "claim_status",
+                        "evidence_note": "evidence_note",
+                        "resolution_note": "resolution_note",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Advertising Cost per Completed Booking application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0F2622",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Source Claims",
+                    "description": "Read-only reporting view bound to SQLite table \"source_claims\" in Advertising Cost per Completed Booking. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_code",
+                    "type": "short_text",
+                    "label": "Claim Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_id",
+                    "type": "linked_record",
+                    "label": "Enquiry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:enquiries",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "enquiry_code",
+                    "type": "short_text",
+                    "label": "Enquiry Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claimed_source_code",
+                    "type": "short_text",
+                    "label": "Claimed Source Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aokie_ref",
+                    "type": "short_text",
+                    "label": "Aokie Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_status",
+                    "type": "short_text",
+                    "label": "Claim Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_note",
+                    "type": "long_text",
+                    "label": "Evidence Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Source Claims",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:source-claims",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Source Claims by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:source-claims",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Source Claims",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:source-claims",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bookings",
+            "title": "Bookings",
+            "icon": "BadgeDollarSign",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in Advertising Cost per Completed Booking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-451-advertising-cost-per-completed-booking-app",
+                    "table": "bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "booking_code": "booking_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "enquiry_id": "enquiry_id",
+                        "enquiry_code": "enquiry_code",
+                        "aokie_ref": "aokie_ref",
+                        "source_code_entered": "source_code_entered",
+                        "service_label": "service_label",
+                        "scheduled_date": "scheduled_date",
+                        "booking_status": "booking_status",
+                        "attribution_status": "attribution_status",
+                        "reschedule_count": "reschedule_count",
+                        "reopen_count": "reopen_count",
+                        "duplicate_completion_count": "duplicate_completion_count",
+                        "completed_at": "completed_at",
+                        "cancelled_at": "cancelled_at",
+                        "booking_notes": "booking_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "job_sheet_ref": "job_sheet_ref",
+                        "desk_notes": "desk_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Advertising Cost per Completed Booking application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0F2622",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in Advertising Cost per Completed Booking. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_id",
+                    "type": "linked_record",
+                    "label": "Enquiry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:enquiries",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "enquiry_code",
+                    "type": "short_text",
+                    "label": "Enquiry Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aokie_ref",
+                    "type": "short_text",
+                    "label": "Aokie Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_code_entered",
+                    "type": "short_text",
+                    "label": "Source Code Entered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_label",
+                    "type": "short_text",
+                    "label": "Service Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_status",
+                    "type": "short_text",
+                    "label": "Booking Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attribution_status",
+                    "type": "short_text",
+                    "label": "Attribution Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reschedule_count",
+                    "type": "number",
+                    "label": "Reschedule Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reopen_count",
+                    "type": "number",
+                    "label": "Reopen Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_completion_count",
+                    "type": "number",
+                    "label": "Duplicate Completion Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_notes",
+                    "type": "long_text",
+                    "label": "Booking Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "job_sheet_ref",
+                    "type": "short_text",
+                    "label": "Job Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "desk_notes",
+                    "type": "long_text",
+                    "label": "Desk Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bookings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "completion-events",
+            "title": "Completion Events",
+            "icon": "BadgeDollarSign",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"completion_events\" in Advertising Cost per Completed Booking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Completion Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-451-advertising-cost-per-completed-booking-app",
+                    "table": "completion_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "event_code": "event_code",
+                        "booking_id": "booking_id",
+                        "booking_code": "booking_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "event_type": "event_type",
+                        "event_date": "event_date",
+                        "new_scheduled_date": "new_scheduled_date",
+                        "external_event_ref": "external_event_ref",
+                        "is_duplicate": "is_duplicate",
+                        "effect_status": "effect_status",
+                        "event_notes": "event_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Advertising Cost per Completed Booking application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0F2622",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Completion Events",
+                    "description": "Read-only reporting view bound to SQLite table \"completion_events\" in Advertising Cost per Completed Booking. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "new_scheduled_date",
+                    "type": "date",
+                    "label": "New Scheduled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_event_ref",
+                    "type": "short_text",
+                    "label": "External Event Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_duplicate",
+                    "type": "number",
+                    "label": "Is Duplicate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effect_status",
+                    "type": "short_text",
+                    "label": "Effect Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_notes",
+                    "type": "long_text",
+                    "label": "Event Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Completion Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:completion-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Completion Events by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:completion-events",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Completion Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:completion-events",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cost-reviews",
+            "title": "Cost Reviews",
+            "icon": "BadgeDollarSign",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cost_reviews\" in Advertising Cost per Completed Booking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cost Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-451-advertising-cost-per-completed-booking-app",
+                    "table": "cost_reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "review_code": "review_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "campaign_name": "campaign_name",
+                        "channel_label": "channel_label",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "currency_snapshot": "currency_snapshot",
+                        "has_mixed_currency": "has_mixed_currency",
+                        "spend_by_currency_json": "spend_by_currency_json",
+                        "spend_cents": "spend_cents",
+                        "spend_entry_count": "spend_entry_count",
+                        "enquiry_count": "enquiry_count",
+                        "unbooked_enquiry_count": "unbooked_enquiry_count",
+                        "booked_count": "booked_count",
+                        "open_count": "open_count",
+                        "completed_count": "completed_count",
+                        "cancelled_count": "cancelled_count",
+                        "rescheduled_count": "rescheduled_count",
+                        "duplicate_completions_ignored": "duplicate_completions_ignored",
+                        "verified_completed_count": "verified_completed_count",
+                        "unknown_completed_count": "unknown_completed_count",
+                        "disputed_completed_count": "disputed_completed_count",
+                        "cost_per_completed_cents": "cost_per_completed_cents",
+                        "review_status": "review_status",
+                        "needs_refresh": "needs_refresh",
+                        "sealed_sha256": "sealed_sha256",
+                        "sealed_at": "sealed_at",
+                        "sealed_by": "sealed_by",
+                        "superseded_at": "superseded_at",
+                        "superseded_reason": "superseded_reason",
+                        "snapshot_json": "snapshot_json",
+                        "review_notes": "review_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "review_reference": "review_reference",
+                        "signoff_note": "signoff_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Advertising Cost per Completed Booking application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0F2622",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cost Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"cost_reviews\" in Advertising Cost per Completed Booking. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_code",
+                    "type": "short_text",
+                    "label": "Review Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_name",
+                    "type": "short_text",
+                    "label": "Campaign Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_label",
+                    "type": "short_text",
+                    "label": "Channel Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_mixed_currency",
+                    "type": "number",
+                    "label": "Has Mixed Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spend_by_currency_json",
+                    "type": "long_text",
+                    "label": "Spend By Currency Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spend_cents",
+                    "type": "number",
+                    "label": "Spend (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spend_entry_count",
+                    "type": "number",
+                    "label": "Spend Entry Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_count",
+                    "type": "number",
+                    "label": "Enquiry Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unbooked_enquiry_count",
+                    "type": "number",
+                    "label": "Unbooked Enquiry Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booked_count",
+                    "type": "number",
+                    "label": "Booked Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_count",
+                    "type": "number",
+                    "label": "Open Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_count",
+                    "type": "number",
+                    "label": "Completed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_count",
+                    "type": "number",
+                    "label": "Cancelled Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rescheduled_count",
+                    "type": "number",
+                    "label": "Rescheduled Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_completions_ignored",
+                    "type": "number",
+                    "label": "Duplicate Completions Ignored",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_completed_count",
+                    "type": "number",
+                    "label": "Verified Completed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unknown_completed_count",
+                    "type": "number",
+                    "label": "Unknown Completed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_completed_count",
+                    "type": "number",
+                    "label": "Disputed Completed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_per_completed_cents",
+                    "type": "number",
+                    "label": "Cost Per Completed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_status",
+                    "type": "short_text",
+                    "label": "Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_refresh",
+                    "type": "number",
+                    "label": "Needs Refresh",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_at",
+                    "type": "short_text",
+                    "label": "Superseded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_reason",
+                    "type": "long_text",
+                    "label": "Superseded Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_notes",
+                    "type": "long_text",
+                    "label": "Review Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_reference",
+                    "type": "short_text",
+                    "label": "Review Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_note",
+                    "type": "short_text",
+                    "label": "Signoff Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cost Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cost-reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cost Reviews by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cost-reviews",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cost Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cost-reviews",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-451-advertising-cost-per-completed-booking-app",
+            "name": "Advertising Cost per Completed Booking",
+            "description": "Link local advertising campaign spend to staff-entered source codes, optional Aokie references, enquiries, and distinct completed bookings. Show cost per completed booking, unbooked enquiries, and unknown or disputed attribution without cross-site tracking, while hiding cost data from reception staff.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0F2622",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-451-advertising-cost-per-completed-booking-forms",
+            "name": "Advertising Cost per Completed Booking Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Advertising Cost per Completed Booking's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-451-advertising-cost-per-completed-booking-app",
+                "linkedSoftnAppId": "@packApp:fl-451-advertising-cost-per-completed-booking-app"
+            },
+            "theme": {
+                "primaryColor": "#0F2622",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "campaigns",
+                    "displayName": "Campaigns",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "spend-entries",
+                    "displayName": "Spend Entries",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "enquiries",
+                    "displayName": "Enquiries",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "source-claims",
+                    "displayName": "Source Claims",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bookings",
+                    "displayName": "Bookings",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "completion-events",
+                    "displayName": "Completion Events",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cost-reviews",
+                    "displayName": "Cost Reviews",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_campaigns",
+                    "kind": "chart",
+                    "name": "Total Campaigns",
+                    "spec": {
+                        "formId": "@pack:campaigns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_spend_entries",
+                    "kind": "chart",
+                    "name": "Total Spend Entries",
+                    "spec": {
+                        "formId": "@pack:spend-entries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_spend_entries",
+                    "kind": "chart",
+                    "name": "Spend Entries by Status",
+                    "spec": {
+                        "formId": "@pack:spend-entries",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_enquiries",
+                    "kind": "chart",
+                    "name": "Total Enquiries",
+                    "spec": {
+                        "formId": "@pack:enquiries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_source_claims",
+                    "kind": "chart",
+                    "name": "Total Source Claims",
+                    "spec": {
+                        "formId": "@pack:source-claims",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Spend Entries",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:spend-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Spend Entries by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:spend-entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Enquiries",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:enquiries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Source Claims",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:source-claims",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "spend-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spend-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "source-claims",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "source-claims",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "completion-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "completion-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cost-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cost-reviews",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "spend-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spend-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "source-claims",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "source-claims",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "completion-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "completion-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cost-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cost-reviews",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

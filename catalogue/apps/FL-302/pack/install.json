@@ -1,0 +1,1935 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-302-property-repair-spending-approvals",
+        "name": "Property Repair Spending Approvals (SoftN + Forms)",
+        "description": "Compare repair estimates and cumulative variations against property-specific owner authority limits with effective dates, freeze estimates by revision, block release on stale revision approvals, and export reviewed work orders locally.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-302"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "properties",
+            "title": "Properties",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"properties\" in Property Repair Spending Approvals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Properties",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-302-property-repair-spending-approvals-app",
+                    "table": "properties",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "property_code": "property_code",
+                        "property_name": "property_name",
+                        "street_address": "street_address",
+                        "owner_name": "owner_name",
+                        "owner_contact": "owner_contact",
+                        "manager_name": "manager_name",
+                        "portal_url": "portal_url",
+                        "strata_lot_ref": "strata_lot_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Properties",
+                    "description": "Synced live to SQLite table \"properties\" in Property Repair Spending Approvals. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "property_code",
+                    "type": "short_text",
+                    "label": "Property Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "property_name",
+                    "type": "short_text",
+                    "label": "Property Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_contact",
+                    "type": "short_text",
+                    "label": "Owner Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_name",
+                    "type": "short_text",
+                    "label": "Manager Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "strata_lot_ref",
+                    "type": "short_text",
+                    "label": "Strata Lot Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Properties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:properties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Properties",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:properties",
+                                "titleField": "property_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "limits",
+            "title": "Limits",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"limits\" in Property Repair Spending Approvals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Limits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-302-property-repair-spending-approvals-app",
+                    "table": "limits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "limit_code": "limit_code",
+                        "property_id": "property_id",
+                        "category_scope": "category_scope",
+                        "authority_limit_cents": "authority_limit_cents",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "status": "status",
+                        "notes": "notes",
+                        "authority_doc_ref": "authority_doc_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Property Repair Spending Approvals application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Limits",
+                    "description": "Read-only reporting view bound to SQLite table \"limits\" in Property Repair Spending Approvals. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "limit_code",
+                    "type": "short_text",
+                    "label": "Limit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "property_id",
+                    "type": "linked_record",
+                    "label": "Property",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:properties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "category_scope",
+                    "type": "short_text",
+                    "label": "Category Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "authority_limit_cents",
+                    "type": "number",
+                    "label": "Authority Limit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "authority_doc_ref",
+                    "type": "short_text",
+                    "label": "Authority Doc Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Limits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:limits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Limits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:limits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Limits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:limits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "work-orders",
+            "title": "Work Orders",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"work_orders\" in Property Repair Spending Approvals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Work Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-302-property-repair-spending-approvals-app",
+                    "table": "work_orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "work_order_code": "work_order_code",
+                        "property_id": "property_id",
+                        "title": "title",
+                        "scope_summary": "scope_summary",
+                        "category": "category",
+                        "contractor_name": "contractor_name",
+                        "maintenance_request_ref": "maintenance_request_ref",
+                        "requested_date": "requested_date",
+                        "applied_limit_id": "applied_limit_id",
+                        "applied_limit_cents": "applied_limit_cents",
+                        "original_estimate_cents": "original_estimate_cents",
+                        "committed_variations_cents": "committed_variations_cents",
+                        "current_total_cents": "current_total_cents",
+                        "excess_over_limit_cents": "excess_over_limit_cents",
+                        "current_revision": "current_revision",
+                        "current_revision_num": "current_revision_num",
+                        "approved_revision": "approved_revision",
+                        "approved_revision_num": "approved_revision_num",
+                        "approved_amount_cents": "approved_amount_cents",
+                        "needs_review": "needs_review",
+                        "can_release": "can_release",
+                        "status": "status",
+                        "released_at": "released_at",
+                        "released_by_id": "released_by_id",
+                        "source_channel": "source_channel",
+                        "notes": "notes",
+                        "dispatch_notes": "dispatch_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Property Repair Spending Approvals application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Work Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"work_orders\" in Property Repair Spending Approvals. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_code",
+                    "type": "short_text",
+                    "label": "Work Order Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "property_id",
+                    "type": "linked_record",
+                    "label": "Property",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:properties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scope_summary",
+                    "type": "long_text",
+                    "label": "Scope Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_name",
+                    "type": "short_text",
+                    "label": "Contractor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "maintenance_request_ref",
+                    "type": "short_text",
+                    "label": "Maintenance Request Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_limit_id",
+                    "type": "number",
+                    "label": "Applied Limit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_limit_cents",
+                    "type": "number",
+                    "label": "Applied Limit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_estimate_cents",
+                    "type": "number",
+                    "label": "Original Estimate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "committed_variations_cents",
+                    "type": "number",
+                    "label": "Committed Variations (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_total_cents",
+                    "type": "number",
+                    "label": "Current Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excess_over_limit_cents",
+                    "type": "number",
+                    "label": "Excess Over Limit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision",
+                    "type": "short_text",
+                    "label": "Current Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision_num",
+                    "type": "number",
+                    "label": "Current Revision Num",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_revision",
+                    "type": "short_text",
+                    "label": "Approved Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_revision_num",
+                    "type": "number",
+                    "label": "Approved Revision Num",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_amount_cents",
+                    "type": "number",
+                    "label": "Approved Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_review",
+                    "type": "number",
+                    "label": "Needs Review",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "can_release",
+                    "type": "number",
+                    "label": "Can Release",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by_id",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_channel",
+                    "type": "short_text",
+                    "label": "Source Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_notes",
+                    "type": "long_text",
+                    "label": "Dispatch Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Work Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:work-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Work Orders by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:work-orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Work Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:work-orders",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "estimates",
+            "title": "Estimates",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"estimates\" in Property Repair Spending Approvals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Estimates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-302-property-repair-spending-approvals-app",
+                    "table": "estimates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "estimate_code": "estimate_code",
+                        "work_order_id": "work_order_id",
+                        "property_id": "property_id",
+                        "revision_code": "revision_code",
+                        "revision_number": "revision_number",
+                        "is_frozen": "is_frozen",
+                        "base_amount_cents": "base_amount_cents",
+                        "cumulative_variations_cents": "cumulative_variations_cents",
+                        "total_amount_cents": "total_amount_cents",
+                        "applied_limit_cents": "applied_limit_cents",
+                        "excess_over_limit_cents": "excess_over_limit_cents",
+                        "scope_snapshot": "scope_snapshot",
+                        "contractor_quote_ref": "contractor_quote_ref",
+                        "submitted_date": "submitted_date",
+                        "source_channel": "source_channel",
+                        "status": "status",
+                        "notes": "notes",
+                        "contractor_licence_ref": "contractor_licence_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Property Repair Spending Approvals application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Estimates",
+                    "description": "Read-only reporting view bound to SQLite table \"estimates\" in Property Repair Spending Approvals. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimate_code",
+                    "type": "short_text",
+                    "label": "Estimate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_id",
+                    "type": "linked_record",
+                    "label": "Work Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-orders",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "property_id",
+                    "type": "linked_record",
+                    "label": "Property",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:properties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_frozen",
+                    "type": "number",
+                    "label": "Is Frozen",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_amount_cents",
+                    "type": "number",
+                    "label": "Base Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cumulative_variations_cents",
+                    "type": "number",
+                    "label": "Cumulative Variations (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_amount_cents",
+                    "type": "number",
+                    "label": "Total Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_limit_cents",
+                    "type": "number",
+                    "label": "Applied Limit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excess_over_limit_cents",
+                    "type": "number",
+                    "label": "Excess Over Limit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scope_snapshot",
+                    "type": "short_text",
+                    "label": "Scope Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_quote_ref",
+                    "type": "short_text",
+                    "label": "Contractor Quote Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_date",
+                    "type": "date",
+                    "label": "Submitted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_channel",
+                    "type": "short_text",
+                    "label": "Source Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_licence_ref",
+                    "type": "short_text",
+                    "label": "Contractor Licence Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Estimates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:estimates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Estimates by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:estimates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Estimates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:estimates",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "variations",
+            "title": "Variations",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"variations\" in Property Repair Spending Approvals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Variations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-302-property-repair-spending-approvals-app",
+                    "table": "variations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "variation_code": "variation_code",
+                        "work_order_id": "work_order_id",
+                        "property_id": "property_id",
+                        "base_estimate_id": "base_estimate_id",
+                        "resulting_estimate_id": "resulting_estimate_id",
+                        "revision_code": "revision_code",
+                        "revision_number": "revision_number",
+                        "existing_total_cents": "existing_total_cents",
+                        "incremental_cents": "incremental_cents",
+                        "new_total_cents": "new_total_cents",
+                        "applied_limit_cents": "applied_limit_cents",
+                        "excess_over_limit_cents": "excess_over_limit_cents",
+                        "reason": "reason",
+                        "submitted_date": "submitted_date",
+                        "submitted_by_name": "submitted_by_name",
+                        "status": "status",
+                        "notes": "notes",
+                        "variation_order_ref": "variation_order_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Property Repair Spending Approvals application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Variations",
+                    "description": "Read-only reporting view bound to SQLite table \"variations\" in Property Repair Spending Approvals. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variation_code",
+                    "type": "short_text",
+                    "label": "Variation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_id",
+                    "type": "linked_record",
+                    "label": "Work Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-orders",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "property_id",
+                    "type": "linked_record",
+                    "label": "Property",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:properties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "base_estimate_id",
+                    "type": "number",
+                    "label": "Base Estimate",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resulting_estimate_id",
+                    "type": "number",
+                    "label": "Resulting Estimate",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "existing_total_cents",
+                    "type": "number",
+                    "label": "Existing Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incremental_cents",
+                    "type": "number",
+                    "label": "Incremental (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_total_cents",
+                    "type": "number",
+                    "label": "New Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_limit_cents",
+                    "type": "number",
+                    "label": "Applied Limit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excess_over_limit_cents",
+                    "type": "number",
+                    "label": "Excess Over Limit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_date",
+                    "type": "date",
+                    "label": "Submitted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_by_name",
+                    "type": "short_text",
+                    "label": "Submitted By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variation_order_ref",
+                    "type": "short_text",
+                    "label": "Variation Order Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Variations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Variations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Variations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:variations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "approvals",
+            "title": "Approvals",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in Property Repair Spending Approvals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Approvals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-302-property-repair-spending-approvals-app",
+                    "table": "approvals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "approval_code": "approval_code",
+                        "work_order_id": "work_order_id",
+                        "property_id": "property_id",
+                        "estimate_id": "estimate_id",
+                        "revision_code": "revision_code",
+                        "revision_number": "revision_number",
+                        "approved_scope_snapshot": "approved_scope_snapshot",
+                        "revision_total_cents": "revision_total_cents",
+                        "applied_limit_cents": "applied_limit_cents",
+                        "excess_over_limit_cents": "excess_over_limit_cents",
+                        "decision": "decision",
+                        "is_current_revision": "is_current_revision",
+                        "decided_by_id": "decided_by_id",
+                        "decided_by_name": "decided_by_name",
+                        "decided_by_role": "decided_by_role",
+                        "decided_date": "decided_date",
+                        "response_channel": "response_channel",
+                        "notes": "notes",
+                        "owner_reference_code": "owner_reference_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Property Repair Spending Approvals application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Approvals",
+                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in Property Repair Spending Approvals. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_code",
+                    "type": "short_text",
+                    "label": "Approval Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_id",
+                    "type": "linked_record",
+                    "label": "Work Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-orders",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "property_id",
+                    "type": "linked_record",
+                    "label": "Property",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:properties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "estimate_id",
+                    "type": "linked_record",
+                    "label": "Estimate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:estimates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_scope_snapshot",
+                    "type": "short_text",
+                    "label": "Approved Scope Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_total_cents",
+                    "type": "number",
+                    "label": "Revision Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_limit_cents",
+                    "type": "number",
+                    "label": "Applied Limit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excess_over_limit_cents",
+                    "type": "number",
+                    "label": "Excess Over Limit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current_revision",
+                    "type": "number",
+                    "label": "Is Current Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_id",
+                    "type": "short_text",
+                    "label": "Decided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_name",
+                    "type": "short_text",
+                    "label": "Decided By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_role",
+                    "type": "short_text",
+                    "label": "Decided By Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_date",
+                    "type": "date",
+                    "label": "Decided Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_channel",
+                    "type": "short_text",
+                    "label": "Response Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_reference_code",
+                    "type": "short_text",
+                    "label": "Owner Reference Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Approvals by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:approvals",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "approval_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-302-property-repair-spending-approvals-app",
+            "name": "Property Repair Spending Approvals",
+            "description": "Compare repair estimates and cumulative variations against property-specific owner authority limits with effective dates, freeze estimates by revision, block release on stale revision approvals, and export reviewed work orders locally.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-302-property-repair-spending-approvals-forms",
+            "name": "Property Repair Spending Approvals Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Property Repair Spending Approvals's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-302-property-repair-spending-approvals-app",
+                "linkedSoftnAppId": "@packApp:fl-302-property-repair-spending-approvals-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "properties",
+                    "displayName": "Properties",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "limits",
+                    "displayName": "Limits",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "work-orders",
+                    "displayName": "Work Orders",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "estimates",
+                    "displayName": "Estimates",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "variations",
+                    "displayName": "Variations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "approvals",
+                    "displayName": "Approvals",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_properties",
+                    "kind": "chart",
+                    "name": "Total Properties",
+                    "spec": {
+                        "formId": "@pack:properties",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_limits",
+                    "kind": "chart",
+                    "name": "Total Limits",
+                    "spec": {
+                        "formId": "@pack:limits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_limits",
+                    "kind": "chart",
+                    "name": "Limits by Status",
+                    "spec": {
+                        "formId": "@pack:limits",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_work_orders",
+                    "kind": "chart",
+                    "name": "Total Work Orders",
+                    "spec": {
+                        "formId": "@pack:work-orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_estimates",
+                    "kind": "chart",
+                    "name": "Total Estimates",
+                    "spec": {
+                        "formId": "@pack:estimates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Properties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:properties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Limits",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:limits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Limits by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:limits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Work Orders",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:work-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Estimates",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:estimates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "limits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "limits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "limits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "limits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

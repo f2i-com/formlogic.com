@@ -1,0 +1,43 @@
+{
+  "id": "fl-187-charity-donation-sorting",
+  "slug": "fl-187-charity-donation-sorting",
+  "catalogueId": "FL-187",
+  "name": "Charity Donation Sorting & Distribution",
+  "shortName": "Charity Donation Sorting & Distribution",
+  "description": "Warehouse volunteers sort donated goods into usable lots, label storage locations, match partner organisation requests, prepare collection manifests, and record partial pickups while keeping remaining demand separate from stock awaiting assessment.",
+  "icon": "Package",
+  "category": "Community organisations & membership",
+  "tags": [
+    "donated goods",
+    "relief supplies",
+    "charity",
+    "warehouse sorting"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-187-charity-donation-sorting.softn",
+  "softnArchiveSha256": "0c683b53b50e64a3f3434f332c76ad84a6f296a4bce3415c35893e835b3abd5a",
+  "softnPackAppId": "fl-187-charity-donation-sorting-app",
+  "formsPackAppId": "fl-187-charity-donation-sorting-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "grades",
+    "locations",
+    "partners",
+    "donations",
+    "lots",
+    "requests",
+    "allocations",
+    "pickups",
+    "collection_manifests",
+    "logistics_costs"
+  ],
+  "formCount": 10,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,1957 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-402-grain-silo-space-delivery-slots",
+        "name": "Grain Silo Space & Delivery Slots (SoftN + Forms)",
+        "description": "Allocate inbound grower bookings against silo capacity and operator-provided grade restrictions, reserve unloading delivery slots, reconcile weighbridge receipts against estimated tonnes, and report remaining bookable space. Excludes plant automation and handling machinery control.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-402",
+            "grain-silo",
+            "delivery-slots",
+            "grower-bookings",
+            "weighbridge-receipts",
+            "storage-capacity",
+            "grade-restrictions"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "grades",
+            "title": "Grades",
+            "icon": "Warehouse",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"grades\" in Grain Silo Space & Delivery Slots.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Grades",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-402-grain-silo-space-delivery-slots-app",
+                    "table": "grades",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "grade_code": "grade_code",
+                        "grade_name": "grade_name",
+                        "commodity": "commodity",
+                        "min_protein_bps": "min_protein_bps",
+                        "max_moisture_bps": "max_moisture_bps",
+                        "min_test_weight_kg_hl": "min_test_weight_kg_hl",
+                        "receival_fee_cents_per_t": "receival_fee_cents_per_t",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Grain Silo Space & Delivery Slots application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Grades",
+                    "description": "Read-only reporting view bound to SQLite table \"grades\" in Grain Silo Space & Delivery Slots. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_code",
+                    "type": "short_text",
+                    "label": "Grade Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_name",
+                    "type": "short_text",
+                    "label": "Grade Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "commodity",
+                    "type": "short_text",
+                    "label": "Commodity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_protein_bps",
+                    "type": "number",
+                    "label": "Min Protein Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_moisture_bps",
+                    "type": "number",
+                    "label": "Max Moisture Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_test_weight_kg_hl",
+                    "type": "number",
+                    "label": "Min Test Weight Kg Hl",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receival_fee_cents_per_t",
+                    "type": "number",
+                    "label": "Receival Fee (Cents) Per T",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Grades by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:grades",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "silos",
+            "title": "Silos",
+            "icon": "Warehouse",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"silos\" in Grain Silo Space & Delivery Slots.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Silos",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-402-grain-silo-space-delivery-slots-app",
+                    "table": "silos",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "silo_code": "silo_code",
+                        "silo_name": "silo_name",
+                        "site_zone": "site_zone",
+                        "silo_type": "silo_type",
+                        "capacity_kg": "capacity_kg",
+                        "operator_contact_email": "operator_contact_email",
+                        "site_spec_url": "site_spec_url",
+                        "notes": "notes",
+                        "nhvr_site_ref": "nhvr_site_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Silos",
+                    "description": "Synced live to SQLite table \"silos\" in Grain Silo Space & Delivery Slots. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "silo_code",
+                    "type": "short_text",
+                    "label": "Silo Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "silo_name",
+                    "type": "short_text",
+                    "label": "Silo Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_zone",
+                    "type": "short_text",
+                    "label": "Site Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "silo_type",
+                    "type": "short_text",
+                    "label": "Silo Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_kg",
+                    "type": "number",
+                    "label": "Capacity Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_contact_email",
+                    "type": "email",
+                    "label": "Operator Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_spec_url",
+                    "type": "url",
+                    "label": "Site Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nhvr_site_ref",
+                    "type": "short_text",
+                    "label": "Nhvr Site Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Silos",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:silos",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Silos",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:silos",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "growers",
+            "title": "Growers",
+            "icon": "Warehouse",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"growers\" in Grain Silo Space & Delivery Slots.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Growers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-402-grain-silo-space-delivery-slots-app",
+                    "table": "growers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "grower_code": "grower_code",
+                        "grower_name": "grower_name",
+                        "trading_entity": "trading_entity",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "grower_user_id": "grower_user_id",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "ngr_card_number": "ngr_card_number"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Grain Silo Space & Delivery Slots application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Growers",
+                    "description": "Read-only reporting view bound to SQLite table \"growers\" in Grain Silo Space & Delivery Slots. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grower_code",
+                    "type": "short_text",
+                    "label": "Grower Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grower_name",
+                    "type": "short_text",
+                    "label": "Grower Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trading_entity",
+                    "type": "short_text",
+                    "label": "Trading Entity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grower_user_id",
+                    "type": "short_text",
+                    "label": "Grower User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ngr_card_number",
+                    "type": "short_text",
+                    "label": "Ngr Card Number",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Growers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:growers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Growers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:growers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Growers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:growers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "delivery-slots",
+            "title": "Delivery Slots",
+            "icon": "Warehouse",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"delivery_slots\" in Grain Silo Space & Delivery Slots.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Delivery Slots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-402-grain-silo-space-delivery-slots-app",
+                    "table": "delivery_slots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "silo_id": "silo_id",
+                        "slot_code": "slot_code",
+                        "slot_date": "slot_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "unloading_point": "unloading_point",
+                        "max_loads": "max_loads",
+                        "max_tonnage_kg": "max_tonnage_kg",
+                        "booked_loads": "booked_loads",
+                        "booked_kg": "booked_kg",
+                        "status": "status",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Grain Silo Space & Delivery Slots application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Delivery Slots",
+                    "description": "Read-only reporting view bound to SQLite table \"delivery_slots\" in Grain Silo Space & Delivery Slots. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "silo_id",
+                    "type": "linked_record",
+                    "label": "Silo",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:silos",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_code",
+                    "type": "short_text",
+                    "label": "Slot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_date",
+                    "type": "date",
+                    "label": "Slot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unloading_point",
+                    "type": "short_text",
+                    "label": "Unloading Point",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_loads",
+                    "type": "number",
+                    "label": "Max Loads",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_tonnage_kg",
+                    "type": "number",
+                    "label": "Max Tonnage Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booked_loads",
+                    "type": "number",
+                    "label": "Booked Loads",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booked_kg",
+                    "type": "number",
+                    "label": "Booked Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Delivery Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:delivery-slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Delivery Slots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:delivery-slots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Delivery Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:delivery-slots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reservations",
+            "title": "Reservations",
+            "icon": "Warehouse",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in Grain Silo Space & Delivery Slots.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-402-grain-silo-space-delivery-slots-app",
+                    "table": "reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reservation_code": "reservation_code",
+                        "silo_id": "silo_id",
+                        "slot_id": "slot_id",
+                        "grower_id": "grower_id",
+                        "grade_id": "grade_id",
+                        "booked_date": "booked_date",
+                        "estimated_kg": "estimated_kg",
+                        "received_kg": "received_kg",
+                        "variance_kg": "variance_kg",
+                        "released_space_kg": "released_space_kg",
+                        "truck_count_est": "truck_count_est",
+                        "status": "status",
+                        "was_closed": "was_closed",
+                        "was_cancelled": "was_cancelled",
+                        "closed_date": "closed_date",
+                        "closed_by_name": "closed_by_name",
+                        "closed_by_user_id": "closed_by_user_id",
+                        "closure_notes": "closure_notes",
+                        "sealed_summary_json": "sealed_summary_json",
+                        "sealed_summary_sha256": "sealed_summary_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Grain Silo Space & Delivery Slots application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in Grain Silo Space & Delivery Slots. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_code",
+                    "type": "short_text",
+                    "label": "Reservation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "silo_id",
+                    "type": "linked_record",
+                    "label": "Silo",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:silos",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_id",
+                    "type": "linked_record",
+                    "label": "Slot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:delivery-slots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "grower_id",
+                    "type": "linked_record",
+                    "label": "Grower",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:growers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "grade_id",
+                    "type": "linked_record",
+                    "label": "Grade",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grades",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booked_date",
+                    "type": "date",
+                    "label": "Booked Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_kg",
+                    "type": "number",
+                    "label": "Estimated Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_kg",
+                    "type": "number",
+                    "label": "Received Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_kg",
+                    "type": "number",
+                    "label": "Variance Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_space_kg",
+                    "type": "number",
+                    "label": "Released Space Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_count_est",
+                    "type": "number",
+                    "label": "Truck Count Est",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_closed",
+                    "type": "number",
+                    "label": "Was Closed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_date",
+                    "type": "date",
+                    "label": "Closed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_by_name",
+                    "type": "short_text",
+                    "label": "Closed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_by_user_id",
+                    "type": "short_text",
+                    "label": "Closed By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_notes",
+                    "type": "long_text",
+                    "label": "Closure Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_summary_json",
+                    "type": "long_text",
+                    "label": "Sealed Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_summary_sha256",
+                    "type": "long_text",
+                    "label": "Sealed Summary Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reservations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reservations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "receipts",
+            "title": "Receipts",
+            "icon": "Warehouse",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in Grain Silo Space & Delivery Slots.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-402-grain-silo-space-delivery-slots-app",
+                    "table": "receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "receipt_code": "receipt_code",
+                        "reservation_id": "reservation_id",
+                        "silo_id": "silo_id",
+                        "slot_id": "slot_id",
+                        "grower_id": "grower_id",
+                        "grade_id": "grade_id",
+                        "received_date": "received_date",
+                        "gross_kg": "gross_kg",
+                        "tare_kg": "tare_kg",
+                        "net_kg": "net_kg",
+                        "moisture_bps": "moisture_bps",
+                        "protein_bps": "protein_bps",
+                        "test_weight_kg_hl": "test_weight_kg_hl",
+                        "receival_fee_cents": "receival_fee_cents",
+                        "currency": "currency",
+                        "vehicle_rego": "vehicle_rego",
+                        "docket_ref": "docket_ref",
+                        "operator_grade_decision": "operator_grade_decision",
+                        "status": "status",
+                        "was_voided": "was_voided",
+                        "void_reason": "void_reason",
+                        "sealed_docket_json": "sealed_docket_json",
+                        "sealed_docket_sha256": "sealed_docket_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "weighbridge_ticket_ref": "weighbridge_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Grain Silo Space & Delivery Slots application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in Grain Silo Space & Delivery Slots. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_id",
+                    "type": "linked_record",
+                    "label": "Reservation",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:reservations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "silo_id",
+                    "type": "linked_record",
+                    "label": "Silo",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:silos",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_id",
+                    "type": "linked_record",
+                    "label": "Slot",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:delivery-slots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "grower_id",
+                    "type": "linked_record",
+                    "label": "Grower",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:growers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "grade_id",
+                    "type": "linked_record",
+                    "label": "Grade",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grades",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_kg",
+                    "type": "number",
+                    "label": "Gross Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_kg",
+                    "type": "number",
+                    "label": "Tare Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_kg",
+                    "type": "number",
+                    "label": "Net Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "moisture_bps",
+                    "type": "number",
+                    "label": "Moisture Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "protein_bps",
+                    "type": "number",
+                    "label": "Protein Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "test_weight_kg_hl",
+                    "type": "number",
+                    "label": "Test Weight Kg Hl",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receival_fee_cents",
+                    "type": "number",
+                    "label": "Receival Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_rego",
+                    "type": "short_text",
+                    "label": "Vehicle Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_ref",
+                    "type": "short_text",
+                    "label": "Docket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_grade_decision",
+                    "type": "short_text",
+                    "label": "Operator Grade Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_docket_json",
+                    "type": "long_text",
+                    "label": "Sealed Docket Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_docket_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Docket Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighbridge_ticket_ref",
+                    "type": "short_text",
+                    "label": "Weighbridge Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:receipts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-402-grain-silo-space-delivery-slots-app",
+            "name": "Grain Silo Space & Delivery Slots",
+            "description": "Allocate inbound grower bookings against silo capacity and operator-provided grade restrictions, reserve unloading delivery slots, reconcile weighbridge receipts against estimated tonnes, and report remaining bookable space. Excludes plant automation and handling machinery control.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-402-grain-silo-space-delivery-slots-forms",
+            "name": "Grain Silo Space & Delivery Slots Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Grain Silo Space & Delivery Slots's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-402-grain-silo-space-delivery-slots-app",
+                "linkedSoftnAppId": "@packApp:fl-402-grain-silo-space-delivery-slots-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "grades",
+                    "displayName": "Grades",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "silos",
+                    "displayName": "Silos",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "growers",
+                    "displayName": "Growers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "delivery-slots",
+                    "displayName": "Delivery Slots",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reservations",
+                    "displayName": "Reservations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "receipts",
+                    "displayName": "Receipts",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_grades",
+                    "kind": "chart",
+                    "name": "Total Grades",
+                    "spec": {
+                        "formId": "@pack:grades",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_grades",
+                    "kind": "chart",
+                    "name": "Grades by Status",
+                    "spec": {
+                        "formId": "@pack:grades",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_silos",
+                    "kind": "chart",
+                    "name": "Total Silos",
+                    "spec": {
+                        "formId": "@pack:silos",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_growers",
+                    "kind": "chart",
+                    "name": "Total Growers",
+                    "spec": {
+                        "formId": "@pack:growers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_delivery_slots",
+                    "kind": "chart",
+                    "name": "Total Delivery Slots",
+                    "spec": {
+                        "formId": "@pack:delivery-slots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Grades by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Silos",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:silos",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Growers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:growers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Delivery Slots",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:delivery-slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "silos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "silos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "silos",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "silos",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "growers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "growers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "delivery-slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "delivery-slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "silos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "silos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "growers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "growers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "delivery-slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "delivery-slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

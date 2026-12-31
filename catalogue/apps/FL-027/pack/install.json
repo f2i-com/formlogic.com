@@ -1,0 +1,3027 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-027-roofing-quotes",
+        "name": "FL-027 · Roofing Quotes & Sheet Orders (SoftN + Reports)",
+        "description": "Australian metal roofing quote & sheet order manager: measure roof faces by pitch and rafter run, calculate Colorbond sheet counts and cut lengths in mm, add flashings, fasteners, sarking, removal and safety-rail allowances, lock immutable accepted quotes, and update draft supplier cutting lists grouped by profile, colour and length without mutating accepted quotes. Includes the standalone SoftN v2 application plus 10 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-027",
+            "FL-027",
+            "roof replacement",
+            "roofing supplies",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "sheet-profiles",
+            "title": "Sheet Profiles",
+            "icon": "Home",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sheet_profiles\" in FL-027 · Roofing Quotes & Sheet Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sheet Profiles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-027-roofing-quotes-app",
+                    "table": "sheet_profiles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "profile_code": "profile_code",
+                        "name": "name",
+                        "effective_cover_mm": "effective_cover_mm",
+                        "gauge_bmt": "gauge_bmt",
+                        "min_pitch_deg": "min_pitch_deg",
+                        "supplier_unit": "supplier_unit",
+                        "supply_rate_per_lm_cents": "supply_rate_per_lm_cents",
+                        "labour_rate_per_sqm_cents": "labour_rate_per_sqm_cents",
+                        "fasteners_per_sqm": "fasteners_per_sqm",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-027 · Roofing Quotes & Sheet Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sheet Profiles",
+                    "description": "Read-only reporting view bound to SQLite table \"sheet_profiles\" in FL-027 · Roofing Quotes & Sheet Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_code",
+                    "type": "short_text",
+                    "label": "Profile Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_cover_mm",
+                    "type": "number",
+                    "label": "Effective Cover Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gauge_bmt",
+                    "type": "short_text",
+                    "label": "Gauge Bmt",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_pitch_deg",
+                    "type": "number",
+                    "label": "Min Pitch Deg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_unit",
+                    "type": "short_text",
+                    "label": "Supplier Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supply_rate_per_lm_cents",
+                    "type": "number",
+                    "label": "Supply Rate Per Lm (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_rate_per_sqm_cents",
+                    "type": "number",
+                    "label": "Labour Rate Per Sqm (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fasteners_per_sqm",
+                    "type": "number",
+                    "label": "Fasteners Per Sqm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sheet Profiles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sheet-profiles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sheet Profiles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sheet-profiles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sheet Profiles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sheet-profiles",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "jobs",
+            "title": "Jobs",
+            "icon": "Home",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"jobs\" in FL-027 · Roofing Quotes & Sheet Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Jobs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-027-roofing-quotes-app",
+                    "table": "jobs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_code": "job_code",
+                        "external_ref_id": "external_ref_id",
+                        "owner_user_id": "owner_user_id",
+                        "project_name": "project_name",
+                        "customer_name": "customer_name",
+                        "customer_phone": "customer_phone",
+                        "customer_email": "customer_email",
+                        "site_address": "site_address",
+                        "suburb": "suburb",
+                        "postcode": "postcode",
+                        "building_class": "building_class",
+                        "roof_type": "roof_type",
+                        "default_profile_id": "default_profile_id",
+                        "default_colour_name": "default_colour_name",
+                        "default_swatch_hex": "default_swatch_hex",
+                        "default_gauge_bmt": "default_gauge_bmt",
+                        "overhang_mm": "overhang_mm",
+                        "waste_allowance_pct": "waste_allowance_pct",
+                        "gst_rate_pct": "gst_rate_pct",
+                        "status": "status",
+                        "accepted_quote_id": "accepted_quote_id",
+                        "site_access_notes": "site_access_notes",
+                        "site_photo_url": "site_photo_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-027 · Roofing Quotes & Sheet Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Jobs",
+                    "description": "Read-only reporting view bound to SQLite table \"jobs\" in FL-027 · Roofing Quotes & Sheet Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_code",
+                    "type": "short_text",
+                    "label": "Job Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_name",
+                    "type": "short_text",
+                    "label": "Project Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_phone",
+                    "type": "phone",
+                    "label": "Customer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "building_class",
+                    "type": "short_text",
+                    "label": "Building Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roof_type",
+                    "type": "short_text",
+                    "label": "Roof Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_profile_id",
+                    "type": "short_text",
+                    "label": "Default Profile",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_colour_name",
+                    "type": "short_text",
+                    "label": "Default Colour Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_swatch_hex",
+                    "type": "short_text",
+                    "label": "Default Swatch Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_gauge_bmt",
+                    "type": "short_text",
+                    "label": "Default Gauge Bmt",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overhang_mm",
+                    "type": "number",
+                    "label": "Overhang Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_allowance_pct",
+                    "type": "number",
+                    "label": "Waste Allowance Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_rate_pct",
+                    "type": "number",
+                    "label": "GST Rate Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_quote_id",
+                    "type": "short_text",
+                    "label": "Accepted Quote",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_access_notes",
+                    "type": "long_text",
+                    "label": "Site Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_photo_url",
+                    "type": "url",
+                    "label": "Site Photo URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Jobs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:jobs",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "faces",
+            "title": "Faces",
+            "icon": "Home",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"faces\" in FL-027 · Roofing Quotes & Sheet Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Faces",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-027-roofing-quotes-app",
+                    "table": "faces",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "face_code": "face_code",
+                        "face_name": "face_name",
+                        "face_shape": "face_shape",
+                        "eave_width_mm": "eave_width_mm",
+                        "rafter_run_mm": "rafter_run_mm",
+                        "pitch_tenths_deg": "pitch_tenths_deg",
+                        "measured_slope_mm": "measured_slope_mm",
+                        "overhang_mm": "overhang_mm",
+                        "computed_rafter_length_mm": "computed_rafter_length_mm",
+                        "profile_id": "profile_id",
+                        "colour_name": "colour_name",
+                        "swatch_hex": "swatch_hex",
+                        "gauge_bmt": "gauge_bmt",
+                        "existing_roof_material": "existing_roof_material",
+                        "notes": "notes",
+                        "sort_order": "sort_order"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-027 · Roofing Quotes & Sheet Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Faces",
+                    "description": "Read-only reporting view bound to SQLite table \"faces\" in FL-027 · Roofing Quotes & Sheet Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "face_code",
+                    "type": "short_text",
+                    "label": "Face Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "face_name",
+                    "type": "short_text",
+                    "label": "Face Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "face_shape",
+                    "type": "short_text",
+                    "label": "Face Shape",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eave_width_mm",
+                    "type": "number",
+                    "label": "Eave Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rafter_run_mm",
+                    "type": "number",
+                    "label": "Rafter Run Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pitch_tenths_deg",
+                    "type": "number",
+                    "label": "Pitch Tenths Deg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_slope_mm",
+                    "type": "number",
+                    "label": "Measured Slope Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overhang_mm",
+                    "type": "number",
+                    "label": "Overhang Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "computed_rafter_length_mm",
+                    "type": "number",
+                    "label": "Computed Rafter Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_id",
+                    "type": "linked_record",
+                    "label": "Profile",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sheet-profiles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swatch_hex",
+                    "type": "short_text",
+                    "label": "Swatch Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gauge_bmt",
+                    "type": "short_text",
+                    "label": "Gauge Bmt",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "existing_roof_material",
+                    "type": "short_text",
+                    "label": "Existing Roof Material",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Faces",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:faces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Faces",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:faces",
+                                "titleField": "face_code",
+                                "limit": 10,
+                                "subtitleField": "face_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sheets",
+            "title": "Sheets",
+            "icon": "Home",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sheets\" in FL-027 · Roofing Quotes & Sheet Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sheets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-027-roofing-quotes-app",
+                    "table": "sheets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "face_id": "face_id",
+                        "run_label": "run_label",
+                        "profile_id": "profile_id",
+                        "profile_name": "profile_name",
+                        "effective_cover_mm": "effective_cover_mm",
+                        "colour_name": "colour_name",
+                        "swatch_hex": "swatch_hex",
+                        "gauge_bmt": "gauge_bmt",
+                        "sheet_length_mm": "sheet_length_mm",
+                        "sheet_count": "sheet_count",
+                        "total_lineal_mm": "total_lineal_mm",
+                        "area_sqm_hundredths": "area_sqm_hundredths",
+                        "supply_rate_per_lm_cents": "supply_rate_per_lm_cents",
+                        "labour_rate_per_sqm_cents": "labour_rate_per_sqm_cents",
+                        "supply_total_cents": "supply_total_cents",
+                        "labour_total_cents": "labour_total_cents",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-027 · Roofing Quotes & Sheet Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sheets",
+                    "description": "Read-only reporting view bound to SQLite table \"sheets\" in FL-027 · Roofing Quotes & Sheet Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "face_id",
+                    "type": "linked_record",
+                    "label": "Face",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:faces",
+                        "displayFieldIds": [
+                            "face_code",
+                            "face_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_label",
+                    "type": "short_text",
+                    "label": "Run Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_id",
+                    "type": "linked_record",
+                    "label": "Profile",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sheet-profiles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "profile_name",
+                    "type": "short_text",
+                    "label": "Profile Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_cover_mm",
+                    "type": "number",
+                    "label": "Effective Cover Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swatch_hex",
+                    "type": "short_text",
+                    "label": "Swatch Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gauge_bmt",
+                    "type": "short_text",
+                    "label": "Gauge Bmt",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_length_mm",
+                    "type": "number",
+                    "label": "Sheet Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_count",
+                    "type": "number",
+                    "label": "Sheet Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_lineal_mm",
+                    "type": "number",
+                    "label": "Total Lineal Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "area_sqm_hundredths",
+                    "type": "number",
+                    "label": "Area Sqm Hundredths",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supply_rate_per_lm_cents",
+                    "type": "number",
+                    "label": "Supply Rate Per Lm (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_rate_per_sqm_cents",
+                    "type": "number",
+                    "label": "Labour Rate Per Sqm (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supply_total_cents",
+                    "type": "number",
+                    "label": "Supply Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_total_cents",
+                    "type": "number",
+                    "label": "Labour Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sheets",
+                                "titleField": "run_label",
+                                "limit": 10,
+                                "subtitleField": "profile_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "extras",
+            "title": "Extras",
+            "icon": "Home",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"extras\" in FL-027 · Roofing Quotes & Sheet Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Extras",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-027-roofing-quotes-app",
+                    "table": "extras",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "face_id": "face_id",
+                        "category": "category",
+                        "charge_bucket": "charge_bucket",
+                        "item_name": "item_name",
+                        "spec_note": "spec_note",
+                        "colour_matched": "colour_matched",
+                        "colour_name": "colour_name",
+                        "swatch_hex": "swatch_hex",
+                        "quantity_hundredths": "quantity_hundredths",
+                        "unit": "unit",
+                        "cut_length_mm": "cut_length_mm",
+                        "unit_price_cents": "unit_price_cents",
+                        "line_total_cents": "line_total_cents",
+                        "include_in_supplier_order": "include_in_supplier_order",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-027 · Roofing Quotes & Sheet Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Extras",
+                    "description": "Read-only reporting view bound to SQLite table \"extras\" in FL-027 · Roofing Quotes & Sheet Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "face_id",
+                    "type": "linked_record",
+                    "label": "Face",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:faces",
+                        "displayFieldIds": [
+                            "face_code",
+                            "face_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_bucket",
+                    "type": "short_text",
+                    "label": "Charge Bucket",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_note",
+                    "type": "short_text",
+                    "label": "Spec Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_matched",
+                    "type": "number",
+                    "label": "Colour Matched",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swatch_hex",
+                    "type": "short_text",
+                    "label": "Swatch Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_hundredths",
+                    "type": "number",
+                    "label": "Quantity Hundredths",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_length_mm",
+                    "type": "number",
+                    "label": "Cut Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "include_in_supplier_order",
+                    "type": "number",
+                    "label": "Include In Supplier Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Extras",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:extras",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Extras by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:extras",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Extras",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:extras",
+                                "titleField": "category",
+                                "limit": 10,
+                                "subtitleField": "charge_bucket"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "quotes",
+            "title": "Quotes",
+            "icon": "Home",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in FL-027 · Roofing Quotes & Sheet Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quotes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-027-roofing-quotes-app",
+                    "table": "quotes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "owner_user_id": "owner_user_id",
+                        "quote_code": "quote_code",
+                        "option_label": "option_label",
+                        "status": "status",
+                        "valid_until": "valid_until",
+                        "primary_profile_name": "primary_profile_name",
+                        "primary_colour_name": "primary_colour_name",
+                        "primary_swatch_hex": "primary_swatch_hex",
+                        "primary_gauge_bmt": "primary_gauge_bmt",
+                        "sheet_supply_cents": "sheet_supply_cents",
+                        "extras_supply_cents": "extras_supply_cents",
+                        "labour_removal_cents": "labour_removal_cents",
+                        "safety_access_cents": "safety_access_cents",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "deposit_percent": "deposit_percent",
+                        "deposit_cents": "deposit_cents",
+                        "accepted_at": "accepted_at",
+                        "accepted_by_name": "accepted_by_name",
+                        "accepted_by_actor_id": "accepted_by_actor_id",
+                        "accepted_notes": "accepted_notes",
+                        "snapshot_json": "snapshot_json",
+                        "client_signoff_ref": "client_signoff_ref",
+                        "warranty_years": "warranty_years"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-027 · Roofing Quotes & Sheet Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quotes",
+                    "description": "Read-only reporting view bound to SQLite table \"quotes\" in FL-027 · Roofing Quotes & Sheet Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_code",
+                    "type": "short_text",
+                    "label": "Quote Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "option_label",
+                    "type": "short_text",
+                    "label": "Option Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_until",
+                    "type": "short_text",
+                    "label": "Valid Until",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_profile_name",
+                    "type": "short_text",
+                    "label": "Primary Profile Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_colour_name",
+                    "type": "short_text",
+                    "label": "Primary Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_swatch_hex",
+                    "type": "short_text",
+                    "label": "Primary Swatch Hex",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_gauge_bmt",
+                    "type": "short_text",
+                    "label": "Primary Gauge Bmt",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_supply_cents",
+                    "type": "number",
+                    "label": "Sheet Supply (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extras_supply_cents",
+                    "type": "number",
+                    "label": "Extras Supply (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_removal_cents",
+                    "type": "number",
+                    "label": "Labour Removal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "safety_access_cents",
+                    "type": "number",
+                    "label": "Safety Access (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_percent",
+                    "type": "number",
+                    "label": "Deposit Percent",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_cents",
+                    "type": "number",
+                    "label": "Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_at",
+                    "type": "short_text",
+                    "label": "Accepted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_by_name",
+                    "type": "short_text",
+                    "label": "Accepted By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_by_actor_id",
+                    "type": "short_text",
+                    "label": "Accepted By Actor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_notes",
+                    "type": "long_text",
+                    "label": "Accepted Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_signoff_ref",
+                    "type": "short_text",
+                    "label": "Client Signoff Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warranty_years",
+                    "type": "number",
+                    "label": "Warranty Years",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quotes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quotes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Quotes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quotes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quotes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quotes",
+                                "titleField": "quote_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Home",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-027 · Roofing Quotes & Sheet Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-027-roofing-quotes-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "quote_id": "quote_id",
+                        "owner_user_id": "owner_user_id",
+                        "order_code": "order_code",
+                        "revision_no": "revision_no",
+                        "supplier_name": "supplier_name",
+                        "supplier_account_ref": "supplier_account_ref",
+                        "delivery_date": "delivery_date",
+                        "delivery_instructions": "delivery_instructions",
+                        "status": "status",
+                        "order_colour_name": "order_colour_name",
+                        "order_swatch_hex": "order_swatch_hex",
+                        "accepted_quote_colour_name": "accepted_quote_colour_name",
+                        "accepted_quote_swatch_hex": "accepted_quote_swatch_hex",
+                        "colour_variation_flag": "colour_variation_flag",
+                        "colour_change_reason": "colour_change_reason",
+                        "colour_changed_at": "colour_changed_at",
+                        "colour_changed_by": "colour_changed_by",
+                        "total_sheet_count": "total_sheet_count",
+                        "total_lineal_mm": "total_lineal_mm",
+                        "total_supply_cents": "total_supply_cents",
+                        "sent_at": "sent_at",
+                        "sent_snapshot_json": "sent_snapshot_json",
+                        "supplier_ack_ref": "supplier_ack_ref",
+                        "delivery_window": "delivery_window",
+                        "crane_lift_required": "crane_lift_required"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-027 · Roofing Quotes & Sheet Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-027 · Roofing Quotes & Sheet Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "quote_id",
+                    "type": "linked_record",
+                    "label": "Quote",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quotes",
+                        "displayFieldIds": [
+                            "quote_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_code",
+                    "type": "short_text",
+                    "label": "Order Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_account_ref",
+                    "type": "short_text",
+                    "label": "Supplier Account Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_instructions",
+                    "type": "short_text",
+                    "label": "Delivery Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_colour_name",
+                    "type": "short_text",
+                    "label": "Order Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_swatch_hex",
+                    "type": "short_text",
+                    "label": "Order Swatch Hex",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_quote_colour_name",
+                    "type": "short_text",
+                    "label": "Accepted Quote Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_quote_swatch_hex",
+                    "type": "short_text",
+                    "label": "Accepted Quote Swatch Hex",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_variation_flag",
+                    "type": "number",
+                    "label": "Colour Variation Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_change_reason",
+                    "type": "long_text",
+                    "label": "Colour Change Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_changed_at",
+                    "type": "short_text",
+                    "label": "Colour Changed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_changed_by",
+                    "type": "short_text",
+                    "label": "Colour Changed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_sheet_count",
+                    "type": "number",
+                    "label": "Total Sheet Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_lineal_mm",
+                    "type": "number",
+                    "label": "Total Lineal Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_supply_cents",
+                    "type": "number",
+                    "label": "Total Supply (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_at",
+                    "type": "short_text",
+                    "label": "Sent At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sent Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_ack_ref",
+                    "type": "short_text",
+                    "label": "Supplier Ack Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_window",
+                    "type": "short_text",
+                    "label": "Delivery Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crane_lift_required",
+                    "type": "number",
+                    "label": "Crane Lift Required",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "order_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-lines",
+            "title": "Order Lines",
+            "icon": "Home",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_lines\" in FL-027 · Roofing Quotes & Sheet Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-027-roofing-quotes-app",
+                    "table": "order_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "job_id": "job_id",
+                        "line_type": "line_type",
+                        "profile_name": "profile_name",
+                        "gauge_bmt": "gauge_bmt",
+                        "colour_name": "colour_name",
+                        "swatch_hex": "swatch_hex",
+                        "original_quote_colour_name": "original_quote_colour_name",
+                        "colour_changed": "colour_changed",
+                        "item_description": "item_description",
+                        "cut_length_mm": "cut_length_mm",
+                        "sheet_count": "sheet_count",
+                        "quantity_hundredths": "quantity_hundredths",
+                        "unit": "unit",
+                        "total_lineal_mm": "total_lineal_mm",
+                        "unit_price_cents": "unit_price_cents",
+                        "line_total_cents": "line_total_cents",
+                        "source_face_names": "source_face_names",
+                        "sort_order": "sort_order"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-027 · Roofing Quotes & Sheet Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"order_lines\" in FL-027 · Roofing Quotes & Sheet Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "line_type",
+                    "type": "short_text",
+                    "label": "Line Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_name",
+                    "type": "short_text",
+                    "label": "Profile Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gauge_bmt",
+                    "type": "short_text",
+                    "label": "Gauge Bmt",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swatch_hex",
+                    "type": "short_text",
+                    "label": "Swatch Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_quote_colour_name",
+                    "type": "short_text",
+                    "label": "Original Quote Colour Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_changed",
+                    "type": "number",
+                    "label": "Colour Changed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_description",
+                    "type": "long_text",
+                    "label": "Item Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_length_mm",
+                    "type": "number",
+                    "label": "Cut Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_count",
+                    "type": "number",
+                    "label": "Sheet Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_hundredths",
+                    "type": "number",
+                    "label": "Quantity Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_lineal_mm",
+                    "type": "number",
+                    "label": "Total Lineal Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_face_names",
+                    "type": "short_text",
+                    "label": "Source Face Names",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-lines",
+                                "titleField": "line_type",
+                                "limit": 10,
+                                "subtitleField": "profile_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "charges",
+            "title": "Charges",
+            "icon": "Home",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-027 · Roofing Quotes & Sheet Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-027-roofing-quotes-app",
+                    "table": "charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "quote_id": "quote_id",
+                        "owner_user_id": "owner_user_id",
+                        "charge_bucket": "charge_bucket",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-027 · Roofing Quotes & Sheet Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-027 · Roofing Quotes & Sheet Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "quote_id",
+                    "type": "linked_record",
+                    "label": "Quote",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:quotes",
+                        "displayFieldIds": [
+                            "quote_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_bucket",
+                    "type": "short_text",
+                    "label": "Charge Bucket",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Charges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:charges",
+                                "titleField": "charge_bucket",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Home",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-027 · Roofing Quotes & Sheet Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-027-roofing-quotes-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_id": "job_id",
+                        "owner_user_id": "owner_user_id",
+                        "charge_bucket": "charge_bucket",
+                        "amount_cents": "amount_cents",
+                        "payment_method": "payment_method",
+                        "reference_no": "reference_no",
+                        "received_date": "received_date",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-027 · Roofing Quotes & Sheet Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-027 · Roofing Quotes & Sheet Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_bucket",
+                    "type": "short_text",
+                    "label": "Charge Bucket",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_no",
+                    "type": "short_text",
+                    "label": "Reference No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "charge_bucket",
+                                "limit": 10,
+                                "subtitleField": "amount_cents"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-027-roofing-quotes-app",
+            "name": "FL-027 · Roofing Quotes & Sheet Orders",
+            "description": "Australian metal roofing quote & sheet order manager: measure roof faces by pitch and rafter run, calculate Colorbond sheet counts and cut lengths in mm, add flashings, fasteners, sarking, removal and safety-rail allowances, lock immutable accepted quotes, and update draft supplier cutting lists grouped by profile, colour and length without mutating accepted quotes.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-027-roofing-quotes-forms",
+            "name": "FL-027 · Roofing Quotes & Sheet Orders Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-027 · Roofing Quotes & Sheet Orders's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-027-roofing-quotes-app",
+                "linkedSoftnAppId": "@packApp:fl-027-roofing-quotes-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "sheet-profiles",
+                    "displayName": "Sheet Profiles",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "jobs",
+                    "displayName": "Jobs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "faces",
+                    "displayName": "Faces",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sheets",
+                    "displayName": "Sheets",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "extras",
+                    "displayName": "Extras",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "quotes",
+                    "displayName": "Quotes",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-lines",
+                    "displayName": "Order Lines",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "charges",
+                    "displayName": "Charges",
+                    "sortOrder": 8,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 9,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_sheet_profiles",
+                    "kind": "chart",
+                    "name": "Total Sheet Profiles",
+                    "spec": {
+                        "formId": "@pack:sheet-profiles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_sheet_profiles",
+                    "kind": "chart",
+                    "name": "Sheet Profiles by Status",
+                    "spec": {
+                        "formId": "@pack:sheet-profiles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_jobs",
+                    "kind": "chart",
+                    "name": "Total Jobs",
+                    "spec": {
+                        "formId": "@pack:jobs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_jobs",
+                    "kind": "chart",
+                    "name": "Jobs by Status",
+                    "spec": {
+                        "formId": "@pack:jobs",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_faces",
+                    "kind": "chart",
+                    "name": "Total Faces",
+                    "spec": {
+                        "formId": "@pack:faces",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_sheets",
+                    "kind": "chart",
+                    "name": "Total Sheets",
+                    "spec": {
+                        "formId": "@pack:sheets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Sheet Profiles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sheet-profiles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Sheet Profiles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sheet-profiles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Jobs by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Faces",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:faces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Sheets",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sheet-profiles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sheet-profiles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "faces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "faces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sheets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "extras",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "extras",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sheet-profiles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sheet-profiles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "faces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "faces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sheets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "extras",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "extras",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

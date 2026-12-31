@@ -1,0 +1,38 @@
+{
+  "id": "fl-145-home-support-visits",
+  "slug": "fl-145-home-support-visits",
+  "catalogueId": "FL-145",
+  "name": "Home Support Visit & Service Hours",
+  "shortName": "Home Support Visit & Service Hours",
+  "description": "Support coordinators assign agreed non-clinical tasks and visit windows to workers. Staff record arrival, departure and omitted tasks on a phone. The office compares delivered hours with the agreed schedule and sends exceptions to a supervisor for review.",
+  "icon": "Layers",
+  "category": "Health & support service administration",
+  "tags": [
+    "community support",
+    "home visits"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-145-home-support-visits.softn",
+  "softnArchiveSha256": "0cf9cb6a243d6ba41ca9b422090df0ab3530f27393cac345d38a73219305cf8b",
+  "softnPackAppId": "fl-145-home-support-visits-app",
+  "formsPackAppId": "fl-145-home-support-visits-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "clients",
+    "workers",
+    "visits",
+    "tasks",
+    "time_entries",
+    "exceptions",
+    "support_plans"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

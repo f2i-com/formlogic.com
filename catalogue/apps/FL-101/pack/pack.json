@@ -1,0 +1,40 @@
+{
+  "id": "fl-101-plant-nursery-propagation",
+  "slug": "fl-101-plant-nursery-propagation",
+  "catalogueId": "FL-101",
+  "name": "Plant Nursery Propagation & Bench Space",
+  "shortName": "Plant Nursery Propagation & Bench Space",
+  "description": "Nursery growers record cuttings or seed trays against parent stock, forecast potting dates and reserve growing benches. Counts are updated as plants develop. Sales staff see actual saleable stock separately from plants expected to mature next month.",
+  "icon": "Sprout",
+  "category": "Agriculture & horticulture",
+  "tags": [
+    "seedlings",
+    "nursery production",
+    "propagation",
+    "bench space"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-101-plant-nursery-propagation.softn",
+  "softnArchiveSha256": "097b04a6b423c19a992099cd11d89e6fb85942db01809ac50c63331e658dfaae",
+  "softnPackAppId": "fl-101-plant-nursery-propagation-app",
+  "formsPackAppId": "fl-101-plant-nursery-propagation-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "varieties",
+    "benches",
+    "batches",
+    "placements",
+    "counts",
+    "forecasts",
+    "dispatches"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,68 @@
+{
+    "id": "fl-451-advertising-cost-per-completed-booking",
+    "slug": "fl-451-advertising-cost-per-completed-booking",
+    "catalogueId": "FL-451",
+    "name": "Advertising Cost per Completed Booking",
+    "shortName": "Advertising Cost per Completed Booking",
+    "description": "Link local advertising campaign spend to staff-entered source codes, optional Aokie references, enquiries, and distinct completed bookings. Show cost per completed booking, unbooked enquiries, and unknown or disputed attribution without cross-site tracking, while hiding cost data from reception staff.",
+    "icon": "BadgeDollarSign",
+    "category": "Marketing and repeat business",
+    "tags": [
+        "fl-451",
+        "advertising-roi",
+        "cost-per-booking",
+        "local-ads",
+        "enquiries",
+        "source-attribution",
+        "trades-salons"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-451-advertising-cost-per-completed-booking.softn",
+    "softnArchiveSha256": "7504fdc82b4cd4bf570b8a082faa34d5752fa731f556f17793cdb7309883c03e",
+    "softnPackAppId": "fl-451-advertising-cost-per-completed-booking-app",
+    "formsPackAppId": "fl-451-advertising-cost-per-completed-booking-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "campaigns": 3,
+            "spend_entries": 4,
+            "enquiries": 24,
+            "source_claims": 4,
+            "bookings": 20,
+            "completion_events": 20,
+            "cost_reviews": 2
+        }
+    },
+    "tables": [
+        "campaigns",
+        "spend_entries",
+        "enquiries",
+        "source_claims",
+        "bookings",
+        "completion_events",
+        "cost_reviews"
+    ],
+    "writableTables": [
+        "campaigns"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

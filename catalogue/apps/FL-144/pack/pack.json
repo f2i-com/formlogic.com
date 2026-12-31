@@ -1,0 +1,38 @@
+{
+  "id": "fl-144-community-transport-bookings",
+  "slug": "fl-144-community-transport-bookings",
+  "catalogueId": "FL-144",
+  "name": "Community Transport Passenger Bookings",
+  "shortName": "Community Transport Passenger Bookings",
+  "description": "Community transport coordinator and volunteer driver workspace managing accessible vehicles and seating layouts, passenger trip requests with mandatory companion seat accounting, outbound and return leg scheduling with stranded-return alerts, minimal daily driver manifests, and formula-safe CSV exports.",
+  "icon": "Bus",
+  "category": "Health & support service administration",
+  "tags": [
+    "accessible transport",
+    "volunteer drivers"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-144-community-transport-bookings.softn",
+  "softnArchiveSha256": "e4ea355a875eaf80dce31e39957d9065d32e9317aa3eded9df339b6527f58442",
+  "softnPackAppId": "fl-144-community-transport-bookings-app",
+  "formsPackAppId": "fl-144-community-transport-bookings-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "vehicles",
+    "passengers",
+    "requests",
+    "trips",
+    "legs",
+    "assignments",
+    "trip_events"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

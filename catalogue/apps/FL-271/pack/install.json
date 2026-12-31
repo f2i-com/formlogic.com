@@ -1,0 +1,1951 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-271-construction-rfis-response-deadlines",
+        "name": "Construction RFIs & Response Deadlines (SoftN + Forms)",
+        "description": "Pin construction requests for information to a drawing revision and work area, enforce mandatory review when superseding drawings arrive, track response deadlines and affected trade work, and verify subcontractor acknowledgement before closure.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-271",
+            "construction-rfis",
+            "drawing-revisions",
+            "response-deadlines",
+            "subcontractor-acknowledgements"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "work-areas",
+            "title": "Work Areas",
+            "icon": "ClipboardCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"work_areas\" in Construction RFIs & Response Deadlines.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Work Areas",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-271-construction-rfis-response-deadlines-app",
+                    "table": "work_areas",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "area_code": "area_code",
+                        "area_name": "area_name",
+                        "building_or_zone": "building_or_zone",
+                        "level_ref": "level_ref",
+                        "grid_ref": "grid_ref",
+                        "site_supervisor": "site_supervisor",
+                        "project_stage": "project_stage"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Work Areas",
+                    "description": "Synced live to SQLite table \"work_areas\" in Construction RFIs & Response Deadlines. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_code",
+                    "type": "short_text",
+                    "label": "Area Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "area_name",
+                    "type": "short_text",
+                    "label": "Area Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "building_or_zone",
+                    "type": "short_text",
+                    "label": "Building Or Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "level_ref",
+                    "type": "short_text",
+                    "label": "Level Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grid_ref",
+                    "type": "short_text",
+                    "label": "Grid Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_supervisor",
+                    "type": "short_text",
+                    "label": "Site Supervisor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_stage",
+                    "type": "short_text",
+                    "label": "Project Stage",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Work Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:work-areas",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Work Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:work-areas",
+                                "titleField": "area_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "drawing-revisions",
+            "title": "Drawing Revisions",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"drawing_revisions\" in Construction RFIs & Response Deadlines.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Drawing Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-271-construction-rfis-response-deadlines-app",
+                    "table": "drawing_revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "drawing_number": "drawing_number",
+                        "revision_code": "revision_code",
+                        "title": "title",
+                        "discipline": "discipline",
+                        "work_area_id": "work_area_id",
+                        "issue_date": "issue_date",
+                        "issued_by": "issued_by",
+                        "issue_purpose": "issue_purpose",
+                        "supersedes_revision_id": "supersedes_revision_id",
+                        "superseded_by_revision_id": "superseded_by_revision_id",
+                        "supersession_summary": "supersession_summary",
+                        "status": "status",
+                        "linked_rfis_count": "linked_rfis_count",
+                        "open_rfis_count": "open_rfis_count",
+                        "review_required_rfis_count": "review_required_rfis_count",
+                        "transmittal_ref": "transmittal_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Construction RFIs & Response Deadlines application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Drawing Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"drawing_revisions\" in Construction RFIs & Response Deadlines. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drawing_number",
+                    "type": "short_text",
+                    "label": "Drawing Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discipline",
+                    "type": "short_text",
+                    "label": "Discipline",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_area_id",
+                    "type": "linked_record",
+                    "label": "Work Area",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:work-areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "issue_date",
+                    "type": "date",
+                    "label": "Issue Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_purpose",
+                    "type": "short_text",
+                    "label": "Issue Purpose",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_revision_id",
+                    "type": "number",
+                    "label": "Supersedes Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_revision_id",
+                    "type": "number",
+                    "label": "Superseded By Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersession_summary",
+                    "type": "long_text",
+                    "label": "Supersession Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_rfis_count",
+                    "type": "url",
+                    "label": "Linked Rfis Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_rfis_count",
+                    "type": "number",
+                    "label": "Open Rfis Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_required_rfis_count",
+                    "type": "number",
+                    "label": "Review Required Rfis Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transmittal_ref",
+                    "type": "short_text",
+                    "label": "Transmittal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Drawing Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:drawing-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Drawing Revisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:drawing-revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Drawing Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:drawing-revisions",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rfi-questions",
+            "title": "Rfi Questions",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rfi_questions\" in Construction RFIs & Response Deadlines.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rfi Questions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-271-construction-rfis-response-deadlines-app",
+                    "table": "rfi_questions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rfi_number": "rfi_number",
+                        "subject": "subject",
+                        "question_text": "question_text",
+                        "proposed_solution": "proposed_solution",
+                        "category": "category",
+                        "priority": "priority",
+                        "work_area_id": "work_area_id",
+                        "origin_revision_id": "origin_revision_id",
+                        "current_revision_id": "current_revision_id",
+                        "pending_revision_id": "pending_revision_id",
+                        "revision_review_status": "revision_review_status",
+                        "revision_reviewed_by": "revision_reviewed_by",
+                        "revision_reviewed_at": "revision_reviewed_at",
+                        "revision_review_note": "revision_review_note",
+                        "raised_by_name": "raised_by_name",
+                        "raised_date": "raised_date",
+                        "ball_in_court_party": "ball_in_court_party",
+                        "ball_in_court_role": "ball_in_court_role",
+                        "response_due_date": "response_due_date",
+                        "status": "status",
+                        "prior_status": "prior_status",
+                        "official_response_id": "official_response_id",
+                        "answered_at": "answered_at",
+                        "answered_date": "answered_date",
+                        "closed_at": "closed_at",
+                        "closed_by": "closed_by",
+                        "closure_note": "closure_note",
+                        "responses_count": "responses_count",
+                        "affected_work_count": "affected_work_count",
+                        "max_delay_days": "max_delay_days",
+                        "cost_impact_total_cents": "cost_impact_total_cents",
+                        "required_acks_count": "required_acks_count",
+                        "completed_acks_count": "completed_acks_count",
+                        "pending_acks_count": "pending_acks_count",
+                        "is_overdue": "is_overdue",
+                        "overdue_days": "overdue_days",
+                        "external_ref": "external_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Construction RFIs & Response Deadlines application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rfi Questions",
+                    "description": "Read-only reporting view bound to SQLite table \"rfi_questions\" in Construction RFIs & Response Deadlines. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rfi_number",
+                    "type": "short_text",
+                    "label": "Rfi Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subject",
+                    "type": "short_text",
+                    "label": "Subject",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "question_text",
+                    "type": "short_text",
+                    "label": "Question Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_solution",
+                    "type": "short_text",
+                    "label": "Proposed Solution",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_area_id",
+                    "type": "linked_record",
+                    "label": "Work Area",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "origin_revision_id",
+                    "type": "number",
+                    "label": "Origin Revision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision_id",
+                    "type": "number",
+                    "label": "Current Revision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_revision_id",
+                    "type": "number",
+                    "label": "Pending Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_review_status",
+                    "type": "short_text",
+                    "label": "Revision Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_reviewed_by",
+                    "type": "short_text",
+                    "label": "Revision Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_reviewed_at",
+                    "type": "short_text",
+                    "label": "Revision Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_review_note",
+                    "type": "short_text",
+                    "label": "Revision Review Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "raised_by_name",
+                    "type": "short_text",
+                    "label": "Raised By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "raised_date",
+                    "type": "date",
+                    "label": "Raised Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ball_in_court_party",
+                    "type": "short_text",
+                    "label": "Ball In Court Party",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ball_in_court_role",
+                    "type": "short_text",
+                    "label": "Ball In Court Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_due_date",
+                    "type": "date",
+                    "label": "Response Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prior_status",
+                    "type": "short_text",
+                    "label": "Prior Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "official_response_id",
+                    "type": "number",
+                    "label": "Official Response",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "answered_at",
+                    "type": "short_text",
+                    "label": "Answered At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "answered_date",
+                    "type": "date",
+                    "label": "Answered Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_at",
+                    "type": "short_text",
+                    "label": "Closed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_by",
+                    "type": "short_text",
+                    "label": "Closed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_note",
+                    "type": "short_text",
+                    "label": "Closure Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responses_count",
+                    "type": "number",
+                    "label": "Responses Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_work_count",
+                    "type": "number",
+                    "label": "Affected Work Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_delay_days",
+                    "type": "number",
+                    "label": "Max Delay Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_impact_total_cents",
+                    "type": "number",
+                    "label": "Cost Impact Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_acks_count",
+                    "type": "number",
+                    "label": "Required Acks Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_acks_count",
+                    "type": "number",
+                    "label": "Completed Acks Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_acks_count",
+                    "type": "number",
+                    "label": "Pending Acks Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_overdue",
+                    "type": "number",
+                    "label": "Is Overdue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overdue_days",
+                    "type": "number",
+                    "label": "Overdue Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rfi Questions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rfi-questions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rfi Questions by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rfi-questions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rfi Questions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rfi-questions",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rfi-responses",
+            "title": "Rfi Responses",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rfi_responses\" in Construction RFIs & Response Deadlines.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rfi Responses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-271-construction-rfis-response-deadlines-app",
+                    "table": "rfi_responses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rfi_id": "rfi_id",
+                        "applied_revision_id": "applied_revision_id",
+                        "response_number": "response_number",
+                        "response_type": "response_type",
+                        "responded_by_name": "responded_by_name",
+                        "responded_by_org": "responded_by_org",
+                        "response_date": "response_date",
+                        "response_text": "response_text",
+                        "instruction_summary": "instruction_summary",
+                        "supersedes_response_id": "supersedes_response_id",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Construction RFIs & Response Deadlines application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rfi Responses",
+                    "description": "Read-only reporting view bound to SQLite table \"rfi_responses\" in Construction RFIs & Response Deadlines. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rfi_id",
+                    "type": "number",
+                    "label": "Rfi",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_revision_id",
+                    "type": "number",
+                    "label": "Applied Revision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_number",
+                    "type": "short_text",
+                    "label": "Response Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_type",
+                    "type": "short_text",
+                    "label": "Response Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responded_by_name",
+                    "type": "short_text",
+                    "label": "Responded By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responded_by_org",
+                    "type": "short_text",
+                    "label": "Responded By Org",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_date",
+                    "type": "date",
+                    "label": "Response Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_text",
+                    "type": "short_text",
+                    "label": "Response Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "instruction_summary",
+                    "type": "long_text",
+                    "label": "Instruction Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_response_id",
+                    "type": "number",
+                    "label": "Supersedes Response",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rfi Responses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rfi-responses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rfi Responses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rfi-responses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rfi Responses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rfi-responses",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "affected-work-items",
+            "title": "Affected Work Items",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"affected_work_items\" in Construction RFIs & Response Deadlines.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Affected Work Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-271-construction-rfis-response-deadlines-app",
+                    "table": "affected_work_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rfi_id": "rfi_id",
+                        "work_area_id": "work_area_id",
+                        "package_code": "package_code",
+                        "trade_name": "trade_name",
+                        "subcontractor_company": "subcontractor_company",
+                        "activity_description": "activity_description",
+                        "hold_point_ref": "hold_point_ref",
+                        "impact_level": "impact_level",
+                        "hold_status": "hold_status",
+                        "estimated_delay_days": "estimated_delay_days",
+                        "cost_impact_cents": "cost_impact_cents",
+                        "cleared_at": "cleared_at",
+                        "cleared_by": "cleared_by",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Construction RFIs & Response Deadlines application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Affected Work Items",
+                    "description": "Read-only reporting view bound to SQLite table \"affected_work_items\" in Construction RFIs & Response Deadlines. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rfi_id",
+                    "type": "number",
+                    "label": "Rfi",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_area_id",
+                    "type": "linked_record",
+                    "label": "Work Area",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "package_code",
+                    "type": "short_text",
+                    "label": "Package Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_name",
+                    "type": "short_text",
+                    "label": "Trade Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subcontractor_company",
+                    "type": "short_text",
+                    "label": "Subcontractor Company",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "activity_description",
+                    "type": "long_text",
+                    "label": "Activity Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_point_ref",
+                    "type": "short_text",
+                    "label": "Hold Point Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "impact_level",
+                    "type": "short_text",
+                    "label": "Impact Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_status",
+                    "type": "short_text",
+                    "label": "Hold Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_delay_days",
+                    "type": "number",
+                    "label": "Estimated Delay Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_impact_cents",
+                    "type": "number",
+                    "label": "Cost Impact (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleared_at",
+                    "type": "short_text",
+                    "label": "Cleared At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleared_by",
+                    "type": "short_text",
+                    "label": "Cleared By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Affected Work Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:affected-work-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Affected Work Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:affected-work-items",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "package_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "subcontractor-acknowledgements",
+            "title": "Subcontractor Acknowledgements",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"subcontractor_acknowledgements\" in Construction RFIs & Response Deadlines.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Subcontractor Acknowledgements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-271-construction-rfis-response-deadlines-app",
+                    "table": "subcontractor_acknowledgements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rfi_id": "rfi_id",
+                        "response_id": "response_id",
+                        "applied_revision_id": "applied_revision_id",
+                        "affected_work_id": "affected_work_id",
+                        "subcontractor_company": "subcontractor_company",
+                        "trade_name": "trade_name",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "circulated_at": "circulated_at",
+                        "due_date": "due_date",
+                        "status": "status",
+                        "acknowledged_by_name": "acknowledged_by_name",
+                        "acknowledged_at": "acknowledged_at",
+                        "acknowledgement_note": "acknowledgement_note",
+                        "waived_by": "waived_by",
+                        "waived_at": "waived_at",
+                        "waive_reason": "waive_reason",
+                        "site_method_ref": "site_method_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Construction RFIs & Response Deadlines application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Subcontractor Acknowledgements",
+                    "description": "Read-only reporting view bound to SQLite table \"subcontractor_acknowledgements\" in Construction RFIs & Response Deadlines. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rfi_id",
+                    "type": "number",
+                    "label": "Rfi",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_id",
+                    "type": "linked_record",
+                    "label": "Response",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rfi-responses",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "applied_revision_id",
+                    "type": "number",
+                    "label": "Applied Revision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_work_id",
+                    "type": "number",
+                    "label": "Affected Work",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subcontractor_company",
+                    "type": "short_text",
+                    "label": "Subcontractor Company",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_name",
+                    "type": "short_text",
+                    "label": "Trade Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "circulated_at",
+                    "type": "short_text",
+                    "label": "Circulated At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_by_name",
+                    "type": "short_text",
+                    "label": "Acknowledged By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_at",
+                    "type": "short_text",
+                    "label": "Acknowledged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledgement_note",
+                    "type": "short_text",
+                    "label": "Acknowledgement Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_by",
+                    "type": "short_text",
+                    "label": "Waived By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_at",
+                    "type": "short_text",
+                    "label": "Waived At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waive_reason",
+                    "type": "long_text",
+                    "label": "Waive Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_method_ref",
+                    "type": "short_text",
+                    "label": "Site Method Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Subcontractor Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:subcontractor-acknowledgements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Subcontractor Acknowledgements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:subcontractor-acknowledgements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Subcontractor Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:subcontractor-acknowledgements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-271-construction-rfis-response-deadlines-app",
+            "name": "Construction RFIs & Response Deadlines",
+            "description": "Pin construction requests for information to a drawing revision and work area, enforce mandatory review when superseding drawings arrive, track response deadlines and affected trade work, and verify subcontractor acknowledgement before closure.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-271-construction-rfis-response-deadlines-forms",
+            "name": "Construction RFIs & Response Deadlines Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Construction RFIs & Response Deadlines's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-271-construction-rfis-response-deadlines-app",
+                "linkedSoftnAppId": "@packApp:fl-271-construction-rfis-response-deadlines-app"
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "work-areas",
+                    "displayName": "Work Areas",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "drawing-revisions",
+                    "displayName": "Drawing Revisions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rfi-questions",
+                    "displayName": "Rfi Questions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rfi-responses",
+                    "displayName": "Rfi Responses",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "affected-work-items",
+                    "displayName": "Affected Work Items",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "subcontractor-acknowledgements",
+                    "displayName": "Subcontractor Acknowledgements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_work_areas",
+                    "kind": "chart",
+                    "name": "Total Work Areas",
+                    "spec": {
+                        "formId": "@pack:work-areas",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_drawing_revisions",
+                    "kind": "chart",
+                    "name": "Total Drawing Revisions",
+                    "spec": {
+                        "formId": "@pack:drawing-revisions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_drawing_revisions",
+                    "kind": "chart",
+                    "name": "Drawing Revisions by Status",
+                    "spec": {
+                        "formId": "@pack:drawing-revisions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rfi_questions",
+                    "kind": "chart",
+                    "name": "Total Rfi Questions",
+                    "spec": {
+                        "formId": "@pack:rfi-questions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_rfi_responses",
+                    "kind": "chart",
+                    "name": "Total Rfi Responses",
+                    "spec": {
+                        "formId": "@pack:rfi-responses",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Work Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:work-areas",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Drawing Revisions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:drawing-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Drawing Revisions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:drawing-revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Rfi Questions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rfi-questions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Rfi Responses",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rfi-responses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "work-areas",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "work-areas",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "work-areas",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "work-areas",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "drawing-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "drawing-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rfi-questions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rfi-questions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rfi-responses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rfi-responses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "affected-work-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "affected-work-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "subcontractor-acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subcontractor-acknowledgements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "work-areas",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "work-areas",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "drawing-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "drawing-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rfi-questions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rfi-questions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rfi-responses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rfi-responses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "affected-work-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "affected-work-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "subcontractor-acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subcontractor-acknowledgements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

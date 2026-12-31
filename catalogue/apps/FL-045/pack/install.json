@@ -1,0 +1,2265 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-045-windscreen-replacement",
+    "name": "FL-045 · Windscreen Replacement & Mobile Fitting (SoftN + Reports)",
+    "description": "Collect vehicle glass variants, damage photos and ADAS options before reserving glass panes for mobile fitting vans, preventing two vans from reserving the same final pane, with area-grouped van pick lists, on-site mismatch reorder requests, urethane safe-drive-away tracking, and insurer excess vs private billing. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.1",
+    "author": "FormLogic",
+    "tags": [
+      "fl-045",
+      "FL-045",
+      "auto glass",
+      "windshield repair",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "variants",
+      "title": "Variants",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"variants\" in FL-045 · Windscreen Replacement & Mobile Fitting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Variants",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-045-windscreen-replacement-app",
+          "table": "variants",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "variant_code": "variant_code",
+            "variant_name": "variant_name",
+            "category": "category",
+            "requires_adas_calibration": "requires_adas_calibration",
+            "sort_order": "sort_order",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-045 · Windscreen Replacement & Mobile Fitting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Variants",
+          "description": "Read-only reporting view bound to SQLite table \"variants\" in FL-045 · Windscreen Replacement & Mobile Fitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "variant_code",
+          "type": "short_text",
+          "label": "Variant Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "variant_name",
+          "type": "short_text",
+          "label": "Variant Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requires_adas_calibration",
+          "type": "number",
+          "label": "Requires Adas Calibration",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Variants",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:variants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Variants by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:variants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Variants",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:variants",
+                "titleField": "variant_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vans",
+      "title": "Vans",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vans\" in FL-045 · Windscreen Replacement & Mobile Fitting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vans",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-045-windscreen-replacement-app",
+          "table": "vans",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "van_code": "van_code",
+            "van_name": "van_name",
+            "rego": "rego",
+            "technician_name": "technician_name",
+            "service_zone": "service_zone",
+            "rack_capacity_panes": "rack_capacity_panes",
+            "internal_van_cost_cents": "internal_van_cost_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-045 · Windscreen Replacement & Mobile Fitting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vans",
+          "description": "Read-only reporting view bound to SQLite table \"vans\" in FL-045 · Windscreen Replacement & Mobile Fitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "van_code",
+          "type": "short_text",
+          "label": "Van Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "van_name",
+          "type": "short_text",
+          "label": "Van Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rego",
+          "type": "short_text",
+          "label": "Rego",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_zone",
+          "type": "short_text",
+          "label": "Service Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rack_capacity_panes",
+          "type": "number",
+          "label": "Rack Capacity Panes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_van_cost_cents",
+          "type": "number",
+          "label": "Internal Van Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vans",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vans",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vans by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vans",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vans",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vans",
+                "titleField": "van_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "parts",
+      "title": "Parts",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"parts\" in FL-045 · Windscreen Replacement & Mobile Fitting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Parts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-045-windscreen-replacement-app",
+          "table": "parts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "part_sku": "part_sku",
+            "part_name": "part_name",
+            "glass_position": "glass_position",
+            "make_model_fit": "make_model_fit",
+            "required_variant_codes_json": "required_variant_codes_json",
+            "qty_on_hand": "qty_on_hand",
+            "reorder_point": "reorder_point",
+            "retail_price_cents": "retail_price_cents",
+            "wholesale_cost_cents": "wholesale_cost_cents",
+            "supplier_name": "supplier_name",
+            "supplier_part_ref": "supplier_part_ref",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-045 · Windscreen Replacement & Mobile Fitting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Parts",
+          "description": "Read-only reporting view bound to SQLite table \"parts\" in FL-045 · Windscreen Replacement & Mobile Fitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "part_sku",
+          "type": "short_text",
+          "label": "Part SKU",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "part_name",
+          "type": "short_text",
+          "label": "Part Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "glass_position",
+          "type": "short_text",
+          "label": "Glass Position",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "make_model_fit",
+          "type": "short_text",
+          "label": "Make Model Fit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "required_variant_codes_json",
+          "type": "long_text",
+          "label": "Required Variant Codes Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_on_hand",
+          "type": "number",
+          "label": "Qty On Hand",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reorder_point",
+          "type": "number",
+          "label": "Reorder Point",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retail_price_cents",
+          "type": "number",
+          "label": "Retail Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_cost_cents",
+          "type": "number",
+          "label": "Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_name",
+          "type": "short_text",
+          "label": "Supplier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_part_ref",
+          "type": "short_text",
+          "label": "Supplier Part Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Parts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Parts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Parts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:parts",
+                "titleField": "part_sku",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vehicles",
+      "title": "Vehicles",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-045 · Windscreen Replacement & Mobile Fitting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vehicles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-045-windscreen-replacement-app",
+          "table": "vehicles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rego": "rego",
+            "state_code": "state_code",
+            "vin": "vin",
+            "make": "make",
+            "model": "model",
+            "year_model": "year_model",
+            "body_type": "body_type",
+            "customer_name": "customer_name",
+            "contact_phone": "contact_phone",
+            "owner_user_id": "owner_user_id",
+            "checked_variants_json": "checked_variants_json",
+            "damage_photo_url": "damage_photo_url",
+            "notes": "notes",
+            "status": "status",
+            "billing_email": "billing_email"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-045 · Windscreen Replacement & Mobile Fitting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vehicles",
+          "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-045 · Windscreen Replacement & Mobile Fitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rego",
+          "type": "short_text",
+          "label": "Rego",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "state_code",
+          "type": "short_text",
+          "label": "State Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vin",
+          "type": "short_text",
+          "label": "Vin",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "make",
+          "type": "short_text",
+          "label": "Make",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "model",
+          "type": "short_text",
+          "label": "Model",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "year_model",
+          "type": "number",
+          "label": "Year Model",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "body_type",
+          "type": "short_text",
+          "label": "Body Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_variants_json",
+          "type": "long_text",
+          "label": "Checked Variants Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "damage_photo_url",
+          "type": "url",
+          "label": "Damage Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_email",
+          "type": "email",
+          "label": "Billing Email",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vehicles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vehicles",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "jobs",
+      "title": "Jobs",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"jobs\" in FL-045 · Windscreen Replacement & Mobile Fitting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Jobs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-045-windscreen-replacement-app",
+          "table": "jobs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "job_code": "job_code",
+            "vehicle_id": "vehicle_id",
+            "owner_user_id": "owner_user_id",
+            "part_id": "part_id",
+            "van_id": "van_id",
+            "service_zone": "service_zone",
+            "service_address": "service_address",
+            "scheduled_date": "scheduled_date",
+            "scheduled_window": "scheduled_window",
+            "billing_type": "billing_type",
+            "insurer_name": "insurer_name",
+            "claim_number": "claim_number",
+            "excess_cents": "excess_cents",
+            "glass_price_cents": "glass_price_cents",
+            "callout_fee_cents": "callout_fee_cents",
+            "adas_required": "adas_required",
+            "adas_fee_cents": "adas_fee_cents",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "cure_minutes": "cure_minutes",
+            "safe_drive_away_at": "safe_drive_away_at",
+            "adas_calibrated": "adas_calibrated",
+            "status": "status",
+            "notes": "notes",
+            "invoice_reference": "invoice_reference",
+            "adas_certificate_ref": "adas_certificate_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-045 · Windscreen Replacement & Mobile Fitting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Jobs",
+          "description": "Read-only reporting view bound to SQLite table \"jobs\" in FL-045 · Windscreen Replacement & Mobile Fitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_code",
+          "type": "short_text",
+          "label": "Job Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "part_id",
+          "type": "linked_record",
+          "label": "Part",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:parts",
+            "displayFieldIds": [
+              "part_sku",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "van_id",
+          "type": "linked_record",
+          "label": "Van",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:vans",
+            "displayFieldIds": [
+              "van_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "service_zone",
+          "type": "short_text",
+          "label": "Service Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_address",
+          "type": "long_text",
+          "label": "Service Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_window",
+          "type": "short_text",
+          "label": "Scheduled Window",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_type",
+          "type": "short_text",
+          "label": "Billing Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "insurer_name",
+          "type": "short_text",
+          "label": "Insurer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_number",
+          "type": "short_text",
+          "label": "Claim Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excess_cents",
+          "type": "number",
+          "label": "Excess (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "glass_price_cents",
+          "type": "number",
+          "label": "Glass Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "callout_fee_cents",
+          "type": "number",
+          "label": "Callout Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adas_required",
+          "type": "number",
+          "label": "Adas Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adas_fee_cents",
+          "type": "number",
+          "label": "Adas Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cure_minutes",
+          "type": "number",
+          "label": "Cure Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "safe_drive_away_at",
+          "type": "short_text",
+          "label": "Safe Drive Away At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adas_calibrated",
+          "type": "number",
+          "label": "Adas Calibrated",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adas_certificate_ref",
+          "type": "short_text",
+          "label": "Adas Certificate Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Jobs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:jobs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Jobs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:jobs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Jobs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:jobs",
+                "titleField": "job_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "van-loads",
+      "title": "Van Loads",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"van_loads\" in FL-045 · Windscreen Replacement & Mobile Fitting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Van Loads",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-045-windscreen-replacement-app",
+          "table": "van_loads",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "load_code": "load_code",
+            "job_id": "job_id",
+            "van_id": "van_id",
+            "part_id": "part_id",
+            "owner_user_id": "owner_user_id",
+            "service_date": "service_date",
+            "qty_reserved": "qty_reserved",
+            "status": "status",
+            "picked_at": "picked_at",
+            "fitted_at": "fitted_at",
+            "released_at": "released_at",
+            "release_reason": "release_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-045 · Windscreen Replacement & Mobile Fitting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Van Loads",
+          "description": "Read-only reporting view bound to SQLite table \"van_loads\" in FL-045 · Windscreen Replacement & Mobile Fitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "load_code",
+          "type": "short_text",
+          "label": "Load Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "job_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "van_id",
+          "type": "linked_record",
+          "label": "Van",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vans",
+            "displayFieldIds": [
+              "van_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "part_id",
+          "type": "linked_record",
+          "label": "Part",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:parts",
+            "displayFieldIds": [
+              "part_sku",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_date",
+          "type": "date",
+          "label": "Service Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qty_reserved",
+          "type": "number",
+          "label": "Qty Reserved",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "picked_at",
+          "type": "short_text",
+          "label": "Picked At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitted_at",
+          "type": "short_text",
+          "label": "Fitted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_at",
+          "type": "short_text",
+          "label": "Released At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_reason",
+          "type": "long_text",
+          "label": "Release Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Van Loads",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:van-loads",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Van Loads by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:van-loads",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Van Loads",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:van-loads",
+                "titleField": "load_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "exceptions",
+      "title": "Exceptions",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in FL-045 · Windscreen Replacement & Mobile Fitting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Exceptions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-045-windscreen-replacement-app",
+          "table": "exceptions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "exception_code": "exception_code",
+            "job_id": "job_id",
+            "van_load_id": "van_load_id",
+            "owner_user_id": "owner_user_id",
+            "wrong_part_id": "wrong_part_id",
+            "requested_replacement_part_id": "requested_replacement_part_id",
+            "exception_type": "exception_type",
+            "reported_by": "reported_by",
+            "evidence_photo_url": "evidence_photo_url",
+            "notes": "notes",
+            "status": "status",
+            "reorder_supplier_ref": "reorder_supplier_ref",
+            "resolved_by": "resolved_by",
+            "resolution_notes": "resolution_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-045 · Windscreen Replacement & Mobile Fitting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Exceptions",
+          "description": "Read-only reporting view bound to SQLite table \"exceptions\" in FL-045 · Windscreen Replacement & Mobile Fitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_code",
+          "type": "short_text",
+          "label": "Exception Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "job_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "van_load_id",
+          "type": "linked_record",
+          "label": "Van Load",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:van-loads",
+            "displayFieldIds": [
+              "load_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wrong_part_id",
+          "type": "short_text",
+          "label": "Wrong Part",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_replacement_part_id",
+          "type": "short_text",
+          "label": "Requested Replacement Part",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_type",
+          "type": "short_text",
+          "label": "Exception Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reported_by",
+          "type": "short_text",
+          "label": "Reported By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_photo_url",
+          "type": "url",
+          "label": "Evidence Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reorder_supplier_ref",
+          "type": "short_text",
+          "label": "Reorder Supplier Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_by",
+          "type": "short_text",
+          "label": "Resolved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_notes",
+          "type": "long_text",
+          "label": "Resolution Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Exceptions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exceptions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Exceptions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exceptions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Exceptions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:exceptions",
+                "titleField": "exception_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-045 · Windscreen Replacement & Mobile Fitting.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-045-windscreen-replacement-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "job_id": "job_id",
+            "owner_user_id": "owner_user_id",
+            "payer_type": "payer_type",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "voided": "voided",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-045 · Windscreen Replacement & Mobile Fitting application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-045 · Windscreen Replacement & Mobile Fitting. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "job_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payer_type",
+          "type": "short_text",
+          "label": "Payer Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided",
+          "type": "number",
+          "label": "Voided",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-045-windscreen-replacement-app",
+      "name": "FL-045 · Windscreen Replacement & Mobile Fitting",
+      "description": "Collect vehicle glass variants, damage photos and ADAS options before reserving glass panes for mobile fitting vans, preventing two vans from reserving the same final pane, with area-grouped van pick lists, on-site mismatch reorder requests, urethane safe-drive-away tracking, and insurer excess vs private billing.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-045-windscreen-replacement-forms",
+      "name": "FL-045 · Windscreen Replacement & Mobile Fitting Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-045 · Windscreen Replacement & Mobile Fitting's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-045-windscreen-replacement-app",
+        "linkedSoftnAppId": "@packApp:fl-045-windscreen-replacement-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "variants",
+          "displayName": "Variants",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vans",
+          "displayName": "Vans",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "parts",
+          "displayName": "Parts",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vehicles",
+          "displayName": "Vehicles",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "jobs",
+          "displayName": "Jobs",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "van-loads",
+          "displayName": "Van Loads",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "exceptions",
+          "displayName": "Exceptions",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_variants",
+          "kind": "chart",
+          "name": "Total Variants",
+          "spec": {
+            "formId": "@pack:variants",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_variants",
+          "kind": "chart",
+          "name": "Variants by Category",
+          "spec": {
+            "formId": "@pack:variants",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_vans",
+          "kind": "chart",
+          "name": "Total Vans",
+          "spec": {
+            "formId": "@pack:vans",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_vans",
+          "kind": "chart",
+          "name": "Vans by Status",
+          "spec": {
+            "formId": "@pack:vans",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_parts",
+          "kind": "chart",
+          "name": "Total Parts",
+          "spec": {
+            "formId": "@pack:parts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_vehicles",
+          "kind": "chart",
+          "name": "Total Vehicles",
+          "spec": {
+            "formId": "@pack:vehicles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Variants",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:variants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Variants by Category",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:variants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Vans",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vans",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Vans by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:vans",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Parts",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:parts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "variants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "variants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vans",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "van-loads",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "van-loads",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "variants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "variants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vans",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "van-loads",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "van-loads",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

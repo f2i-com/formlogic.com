@@ -1,0 +1,2801 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-013-electrical-contractor",
+    "name": "FL-013 · Electrical Contractor Job & Circuit Records (SoftN + Reports)",
+    "description": "Australian electrical contractor switchboard register, circuit directory with revision history, mobile job sheet with AS/NZS 3000 test readings and board photos, immutable historical visit snapshots when circuits are later renamed, unresolved-items register for the next visit, parts and labour charges with manual payments, and printable compliance certificates and CSV exports. Includes the standalone SoftN v2 application plus 10 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-013",
+      "FL-013",
+      "electrician",
+      "switchboard register",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "sites",
+      "title": "Sites",
+      "icon": "Zap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-013 · Electrical Contractor Job & Circuit Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sites",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-013-electrical-contractor-app",
+          "table": "sites",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_code": "site_code",
+            "property_name": "property_name",
+            "street_address": "street_address",
+            "suburb": "suburb",
+            "state_code": "state_code",
+            "postcode": "postcode",
+            "customer_name": "customer_name",
+            "customer_phone": "customer_phone",
+            "customer_email": "customer_email",
+            "owner_user_id": "owner_user_id",
+            "nmi_number": "nmi_number",
+            "access_notes": "access_notes",
+            "status": "status",
+            "work_order_ref": "work_order_ref",
+            "energy_distributor": "energy_distributor"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-013 · Electrical Contractor Job & Circuit Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sites",
+          "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-013 · Electrical Contractor Job & Circuit Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code",
+          "type": "short_text",
+          "label": "Site Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_name",
+          "type": "short_text",
+          "label": "Property Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "street_address",
+          "type": "long_text",
+          "label": "Street Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "state_code",
+          "type": "short_text",
+          "label": "State Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "postcode",
+          "type": "short_text",
+          "label": "Postcode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_phone",
+          "type": "phone",
+          "label": "Customer Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_email",
+          "type": "email",
+          "label": "Customer Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nmi_number",
+          "type": "short_text",
+          "label": "Nmi Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_notes",
+          "type": "long_text",
+          "label": "Access Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_order_ref",
+          "type": "short_text",
+          "label": "Work Order Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "energy_distributor",
+          "type": "short_text",
+          "label": "Energy Distributor",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sites",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sites",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "boards",
+      "title": "Boards",
+      "icon": "Zap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"boards\" in FL-013 · Electrical Contractor Job & Circuit Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Boards",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-013-electrical-contractor-app",
+          "table": "boards",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_id": "site_id",
+            "board_label": "board_label",
+            "board_name": "board_name",
+            "location": "location",
+            "board_type": "board_type",
+            "main_switch_amps": "main_switch_amps",
+            "phases": "phases",
+            "enclosure_ip_rating": "enclosure_ip_rating",
+            "total_poles": "total_poles",
+            "rcd_protection_summary": "rcd_protection_summary",
+            "status": "status",
+            "notes": "notes",
+            "earthing_system": "earthing_system",
+            "last_rcd_test_date": "last_rcd_test_date",
+            "next_rcd_test_due": "next_rcd_test_due"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-013 · Electrical Contractor Job & Circuit Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Boards",
+          "description": "Read-only reporting view bound to SQLite table \"boards\" in FL-013 · Electrical Contractor Job & Circuit Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "board_label",
+          "type": "short_text",
+          "label": "Board Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "board_name",
+          "type": "short_text",
+          "label": "Board Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "location",
+          "type": "short_text",
+          "label": "Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "board_type",
+          "type": "short_text",
+          "label": "Board Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "main_switch_amps",
+          "type": "number",
+          "label": "Main Switch Amps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phases",
+          "type": "short_text",
+          "label": "Phases",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "enclosure_ip_rating",
+          "type": "short_text",
+          "label": "Enclosure Ip Rating",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_poles",
+          "type": "number",
+          "label": "Total Poles",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rcd_protection_summary",
+          "type": "long_text",
+          "label": "Rcd Protection Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "earthing_system",
+          "type": "short_text",
+          "label": "Earthing System",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_rcd_test_date",
+          "type": "date",
+          "label": "Last Rcd Test Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_rcd_test_due",
+          "type": "short_text",
+          "label": "Next Rcd Test Due",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Boards",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:boards",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Boards by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:boards",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Boards",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:boards",
+                "titleField": "board_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "circuits",
+      "title": "Circuits",
+      "icon": "Zap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"circuits\" in FL-013 · Electrical Contractor Job & Circuit Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Circuits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-013-electrical-contractor-app",
+          "table": "circuits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "board_id": "board_id",
+            "site_id": "site_id",
+            "circuit_number": "circuit_number",
+            "label": "label",
+            "circuit_type": "circuit_type",
+            "pole_position": "pole_position",
+            "poles_count": "poles_count",
+            "breaker_amps": "breaker_amps",
+            "breaker_curve": "breaker_curve",
+            "rcd_type": "rcd_type",
+            "rcd_rating_ma": "rcd_rating_ma",
+            "cable_size_mm2": "cable_size_mm2",
+            "cable_unit": "cable_unit",
+            "max_demand_amps": "max_demand_amps",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-013 · Electrical Contractor Job & Circuit Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Circuits",
+          "description": "Read-only reporting view bound to SQLite table \"circuits\" in FL-013 · Electrical Contractor Job & Circuit Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "board_id",
+          "type": "linked_record",
+          "label": "Board",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:boards",
+            "displayFieldIds": [
+              "board_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "circuit_number",
+          "type": "short_text",
+          "label": "Circuit Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "circuit_type",
+          "type": "short_text",
+          "label": "Circuit Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pole_position",
+          "type": "number",
+          "label": "Pole Position",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "poles_count",
+          "type": "number",
+          "label": "Poles Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "breaker_amps",
+          "type": "number",
+          "label": "Breaker Amps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "breaker_curve",
+          "type": "short_text",
+          "label": "Breaker Curve",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rcd_type",
+          "type": "short_text",
+          "label": "Rcd Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rcd_rating_ma",
+          "type": "number",
+          "label": "Rcd Rating Ma",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cable_size_mm2",
+          "type": "short_text",
+          "label": "Cable Size Mm2",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cable_unit",
+          "type": "short_text",
+          "label": "Cable Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_demand_amps",
+          "type": "short_text",
+          "label": "Max Demand Amps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Circuits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:circuits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Circuits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:circuits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Circuits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:circuits",
+                "titleField": "circuit_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visits",
+      "title": "Visits",
+      "icon": "Zap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-013 · Electrical Contractor Job & Circuit Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-013-electrical-contractor-app",
+          "table": "visits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_ref": "visit_ref",
+            "site_id": "site_id",
+            "board_id": "board_id",
+            "owner_user_id": "owner_user_id",
+            "visit_date": "visit_date",
+            "job_type": "job_type",
+            "status": "status",
+            "electrician_name": "electrician_name",
+            "licence_number": "licence_number",
+            "customer_request": "customer_request",
+            "work_notes": "work_notes",
+            "safety_summary": "safety_summary",
+            "board_snapshot_json": "board_snapshot_json",
+            "snapshot_locked_at": "snapshot_locked_at",
+            "compliance_cert_number": "compliance_cert_number",
+            "test_instrument_serial": "test_instrument_serial",
+            "customer_signoff_name": "customer_signoff_name"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-013 · Electrical Contractor Job & Circuit Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visits",
+          "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-013 · Electrical Contractor Job & Circuit Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_ref",
+          "type": "short_text",
+          "label": "Visit Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "board_id",
+          "type": "linked_record",
+          "label": "Board",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:boards",
+            "displayFieldIds": [
+              "board_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_date",
+          "type": "date",
+          "label": "Visit Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "job_type",
+          "type": "short_text",
+          "label": "Job Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "electrician_name",
+          "type": "short_text",
+          "label": "Electrician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "licence_number",
+          "type": "short_text",
+          "label": "Licence Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_request",
+          "type": "short_text",
+          "label": "Customer Request",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_notes",
+          "type": "long_text",
+          "label": "Work Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "safety_summary",
+          "type": "long_text",
+          "label": "Safety Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "board_snapshot_json",
+          "type": "long_text",
+          "label": "Board Snapshot Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_locked_at",
+          "type": "short_text",
+          "label": "Snapshot Locked At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "compliance_cert_number",
+          "type": "short_text",
+          "label": "Compliance Cert Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "test_instrument_serial",
+          "type": "short_text",
+          "label": "Test Instrument Serial",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_signoff_name",
+          "type": "short_text",
+          "label": "Customer Signoff Name",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Visits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visits",
+                "titleField": "visit_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "revisions",
+      "title": "Revisions",
+      "icon": "Zap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in FL-013 · Electrical Contractor Job & Circuit Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Revisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-013-electrical-contractor-app",
+          "table": "revisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_id": "site_id",
+            "board_id": "board_id",
+            "circuit_id": "circuit_id",
+            "visit_id": "visit_id",
+            "revision_number": "revision_number",
+            "entity_kind": "entity_kind",
+            "change_type": "change_type",
+            "previous_label": "previous_label",
+            "new_label": "new_label",
+            "previous_spec_json": "previous_spec_json",
+            "new_spec_json": "new_spec_json",
+            "reason": "reason",
+            "requested_by": "requested_by",
+            "changed_by_actor": "changed_by_actor"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-013 · Electrical Contractor Job & Circuit Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Revisions",
+          "description": "Read-only reporting view bound to SQLite table \"revisions\" in FL-013 · Electrical Contractor Job & Circuit Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "board_id",
+          "type": "linked_record",
+          "label": "Board",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:boards",
+            "displayFieldIds": [
+              "board_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "circuit_id",
+          "type": "linked_record",
+          "label": "Circuit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:circuits",
+            "displayFieldIds": [
+              "circuit_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "revision_number",
+          "type": "number",
+          "label": "Revision Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entity_kind",
+          "type": "short_text",
+          "label": "Entity Kind",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "change_type",
+          "type": "short_text",
+          "label": "Change Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "previous_label",
+          "type": "short_text",
+          "label": "Previous Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "new_label",
+          "type": "short_text",
+          "label": "New Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_spec_json",
+          "type": "long_text",
+          "label": "Previous Spec Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "new_spec_json",
+          "type": "long_text",
+          "label": "New Spec Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_by",
+          "type": "short_text",
+          "label": "Requested By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "changed_by_actor",
+          "type": "short_text",
+          "label": "Changed By Actor",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Revisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:revisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Revisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:revisions",
+                "titleField": "revision_number",
+                "limit": 10,
+                "subtitleField": "entity_kind"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visit-circuit-tests",
+      "title": "Visit Circuit Tests",
+      "icon": "Zap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visit_circuit_tests\" in FL-013 · Electrical Contractor Job & Circuit Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visit Circuit Tests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-013-electrical-contractor-app",
+          "table": "visit_circuit_tests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "board_id": "board_id",
+            "circuit_id": "circuit_id",
+            "board_label_snapshot": "board_label_snapshot",
+            "circuit_number_snapshot": "circuit_number_snapshot",
+            "circuit_label_snapshot": "circuit_label_snapshot",
+            "circuit_type_snapshot": "circuit_type_snapshot",
+            "breaker_amps_snapshot": "breaker_amps_snapshot",
+            "breaker_curve_snapshot": "breaker_curve_snapshot",
+            "rcd_type_snapshot": "rcd_type_snapshot",
+            "rcd_rating_ma_snapshot": "rcd_rating_ma_snapshot",
+            "cable_size_mm2_snapshot": "cable_size_mm2_snapshot",
+            "cable_unit_snapshot": "cable_unit_snapshot",
+            "insulation_mohm": "insulation_mohm",
+            "earth_continuity_ohm": "earth_continuity_ohm",
+            "rcd_trip_time_ms": "rcd_trip_time_ms",
+            "polarity_result": "polarity_result",
+            "fault_loop_ohm": "fault_loop_ohm",
+            "visual_check": "visual_check",
+            "overall_result": "overall_result",
+            "test_notes": "test_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-013 · Electrical Contractor Job & Circuit Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visit Circuit Tests",
+          "description": "Read-only reporting view bound to SQLite table \"visit_circuit_tests\" in FL-013 · Electrical Contractor Job & Circuit Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "board_id",
+          "type": "linked_record",
+          "label": "Board",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:boards",
+            "displayFieldIds": [
+              "board_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "circuit_id",
+          "type": "linked_record",
+          "label": "Circuit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:circuits",
+            "displayFieldIds": [
+              "circuit_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "board_label_snapshot",
+          "type": "short_text",
+          "label": "Board Label Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "circuit_number_snapshot",
+          "type": "short_text",
+          "label": "Circuit Number Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "circuit_label_snapshot",
+          "type": "short_text",
+          "label": "Circuit Label Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "circuit_type_snapshot",
+          "type": "short_text",
+          "label": "Circuit Type Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "breaker_amps_snapshot",
+          "type": "number",
+          "label": "Breaker Amps Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "breaker_curve_snapshot",
+          "type": "short_text",
+          "label": "Breaker Curve Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rcd_type_snapshot",
+          "type": "short_text",
+          "label": "Rcd Type Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rcd_rating_ma_snapshot",
+          "type": "number",
+          "label": "Rcd Rating Ma Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cable_size_mm2_snapshot",
+          "type": "short_text",
+          "label": "Cable Size Mm2 Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cable_unit_snapshot",
+          "type": "short_text",
+          "label": "Cable Unit Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "insulation_mohm",
+          "type": "short_text",
+          "label": "Insulation Mohm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "earth_continuity_ohm",
+          "type": "short_text",
+          "label": "Earth Continuity Ohm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rcd_trip_time_ms",
+          "type": "number",
+          "label": "Rcd Trip Time Ms",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "polarity_result",
+          "type": "short_text",
+          "label": "Polarity Result",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fault_loop_ohm",
+          "type": "short_text",
+          "label": "Fault Loop Ohm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visual_check",
+          "type": "short_text",
+          "label": "Visual Check",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overall_result",
+          "type": "short_text",
+          "label": "Overall Result",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "test_notes",
+          "type": "long_text",
+          "label": "Test Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visit Circuit Tests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visit-circuit-tests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visit Circuit Tests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visit-circuit-tests",
+                "titleField": "board_label_snapshot",
+                "limit": 10,
+                "subtitleField": "circuit_number_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visit-photos",
+      "title": "Visit Photos",
+      "icon": "Zap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visit_photos\" in FL-013 · Electrical Contractor Job & Circuit Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visit Photos",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-013-electrical-contractor-app",
+          "table": "visit_photos",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "board_id": "board_id",
+            "circuit_id": "circuit_id",
+            "category": "category",
+            "caption": "caption",
+            "file_ref": "file_ref",
+            "notes": "notes",
+            "taken_at": "taken_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-013 · Electrical Contractor Job & Circuit Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visit Photos",
+          "description": "Read-only reporting view bound to SQLite table \"visit_photos\" in FL-013 · Electrical Contractor Job & Circuit Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "board_id",
+          "type": "linked_record",
+          "label": "Board",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:boards",
+            "displayFieldIds": [
+              "board_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "circuit_id",
+          "type": "linked_record",
+          "label": "Circuit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:circuits",
+            "displayFieldIds": [
+              "circuit_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "caption",
+          "type": "short_text",
+          "label": "Caption",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "file_ref",
+          "type": "short_text",
+          "label": "File Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "taken_at",
+          "type": "short_text",
+          "label": "Taken At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visit Photos",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visit-photos",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Visit Photos by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visit-photos",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visit Photos",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visit-photos",
+                "titleField": "category",
+                "limit": 10,
+                "subtitleField": "caption"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "unresolved-items",
+      "title": "Unresolved Items",
+      "icon": "Zap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"unresolved_items\" in FL-013 · Electrical Contractor Job & Circuit Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Unresolved Items",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-013-electrical-contractor-app",
+          "table": "unresolved_items",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_id": "site_id",
+            "board_id": "board_id",
+            "circuit_id": "circuit_id",
+            "circuit_label_snapshot": "circuit_label_snapshot",
+            "origin_visit_id": "origin_visit_id",
+            "resolved_visit_id": "resolved_visit_id",
+            "severity": "severity",
+            "title": "title",
+            "description": "description",
+            "recommended_action": "recommended_action",
+            "quoted_estimate_cents": "quoted_estimate_cents",
+            "status": "status",
+            "resolved_notes": "resolved_notes",
+            "resolved_at": "resolved_at",
+            "due_by_date": "due_by_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-013 · Electrical Contractor Job & Circuit Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Unresolved Items",
+          "description": "Read-only reporting view bound to SQLite table \"unresolved_items\" in FL-013 · Electrical Contractor Job & Circuit Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "board_id",
+          "type": "linked_record",
+          "label": "Board",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:boards",
+            "displayFieldIds": [
+              "board_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "circuit_id",
+          "type": "linked_record",
+          "label": "Circuit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:circuits",
+            "displayFieldIds": [
+              "circuit_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "circuit_label_snapshot",
+          "type": "short_text",
+          "label": "Circuit Label Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "origin_visit_id",
+          "type": "short_text",
+          "label": "Origin Visit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_visit_id",
+          "type": "short_text",
+          "label": "Resolved Visit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recommended_action",
+          "type": "short_text",
+          "label": "Recommended Action",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quoted_estimate_cents",
+          "type": "number",
+          "label": "Quoted Estimate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_notes",
+          "type": "long_text",
+          "label": "Resolved Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_by_date",
+          "type": "date",
+          "label": "Due By Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Unresolved Items",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:unresolved-items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Unresolved Items by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:unresolved-items",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Unresolved Items",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:unresolved-items",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Zap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-013 · Electrical Contractor Job & Circuit Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-013-electrical-contractor-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "charge_type": "charge_type",
+            "description": "description",
+            "quantity": "quantity",
+            "unit_label": "unit_label",
+            "unit_amount_cents": "unit_amount_cents",
+            "total_cents": "total_cents",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-013 · Electrical Contractor Job & Circuit Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-013 · Electrical Contractor Job & Circuit Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_amount_cents",
+          "type": "number",
+          "label": "Unit Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "unit_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Zap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-013 · Electrical Contractor Job & Circuit Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-013-electrical-contractor-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "reference": "reference",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-013 · Electrical Contractor Job & Circuit Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-013 · Electrical Contractor Job & Circuit Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-013-electrical-contractor-app",
+      "name": "FL-013 · Electrical Contractor Job & Circuit Records",
+      "description": "Australian electrical contractor switchboard register, circuit directory with revision history, mobile job sheet with AS/NZS 3000 test readings and board photos, immutable historical visit snapshots when circuits are later renamed, unresolved-items register for the next visit, parts and labour charges with manual payments, and printable compliance certificates and CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-013-electrical-contractor-forms",
+      "name": "FL-013 · Electrical Contractor Job & Circuit Records Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-013 · Electrical Contractor Job & Circuit Records's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-013-electrical-contractor-app",
+        "linkedSoftnAppId": "@packApp:fl-013-electrical-contractor-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "sites",
+          "displayName": "Sites",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "boards",
+          "displayName": "Boards",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "circuits",
+          "displayName": "Circuits",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visits",
+          "displayName": "Visits",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "revisions",
+          "displayName": "Revisions",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visit-circuit-tests",
+          "displayName": "Visit Circuit Tests",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visit-photos",
+          "displayName": "Visit Photos",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "unresolved-items",
+          "displayName": "Unresolved Items",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 8,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 9,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_sites",
+          "kind": "chart",
+          "name": "Total Sites",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_sites",
+          "kind": "chart",
+          "name": "Sites by Status",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_boards",
+          "kind": "chart",
+          "name": "Total Boards",
+          "spec": {
+            "formId": "@pack:boards",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_boards",
+          "kind": "chart",
+          "name": "Boards by Status",
+          "spec": {
+            "formId": "@pack:boards",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_circuits",
+          "kind": "chart",
+          "name": "Total Circuits",
+          "spec": {
+            "formId": "@pack:circuits",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_visits",
+          "kind": "chart",
+          "name": "Total Visits",
+          "spec": {
+            "formId": "@pack:visits",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Boards",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:boards",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Boards by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:boards",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Circuits",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:circuits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Visits",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "boards",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "boards",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "circuits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "circuits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visit-circuit-tests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visit-circuit-tests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visit-photos",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visit-photos",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "unresolved-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "unresolved-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "boards",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "boards",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "circuits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "circuits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "revisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visit-circuit-tests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visit-circuit-tests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visit-photos",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visit-photos",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "unresolved-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "unresolved-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

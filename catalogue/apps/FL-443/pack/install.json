@@ -1,0 +1,2287 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-443-caption-timing-reading-speed-review",
+        "name": "Caption Timing & Reading Speed Review (SoftN + Forms)",
+        "description": "Import supplied SRT, WebVTT, or CSV subtitle files, flag overlapping cues and excessive reading speed under editor-set CPS limits with exact integer millisecond arithmetic, preserve original cue IDs across revisions, preview corrected timing on a local timeline, and seal delivery sign-offs.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-443",
+            "captions",
+            "subtitles",
+            "reading-speed",
+            "cps",
+            "timecode",
+            "broadcast-qc",
+            "srt-vtt"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "review-projects",
+            "title": "Review Projects",
+            "icon": "Subtitles",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"review_projects\" in Caption Timing & Reading Speed Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Review Projects",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-443-caption-timing-reading-speed-review-app",
+                    "table": "review_projects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "project_code": "project_code",
+                        "title": "title",
+                        "client_name": "client_name",
+                        "episode_ref": "episode_ref",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "style_guide_url": "style_guide_url",
+                        "delivery_due_date": "delivery_due_date",
+                        "runtime_ms": "runtime_ms",
+                        "budget_cents": "budget_cents",
+                        "currency": "currency",
+                        "notes": "notes",
+                        "broadcast_spec_ref": "broadcast_spec_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Review Projects",
+                    "description": "Synced live to SQLite table \"review_projects\" in Caption Timing & Reading Speed Review. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_code",
+                    "type": "short_text",
+                    "label": "Project Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "episode_ref",
+                    "type": "short_text",
+                    "label": "Episode Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "style_guide_url",
+                    "type": "url",
+                    "label": "Style Guide URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_due_date",
+                    "type": "date",
+                    "label": "Delivery Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "runtime_ms",
+                    "type": "number",
+                    "label": "Runtime Ms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_cents",
+                    "type": "number",
+                    "label": "Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "broadcast_spec_ref",
+                    "type": "short_text",
+                    "label": "Broadcast Spec Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Review Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:review-projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Review Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:review-projects",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "subtitle-tracks",
+            "title": "Subtitle Tracks",
+            "icon": "Subtitles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"subtitle_tracks\" in Caption Timing & Reading Speed Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Subtitle Tracks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-443-caption-timing-reading-speed-review-app",
+                    "table": "subtitle_tracks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "track_code": "track_code",
+                        "project_id": "project_id",
+                        "track_label": "track_label",
+                        "language_code": "language_code",
+                        "source_format": "source_format",
+                        "source_filename": "source_filename",
+                        "target_platform": "target_platform",
+                        "max_cps_x10": "max_cps_x10",
+                        "min_gap_ms": "min_gap_ms",
+                        "min_duration_ms": "min_duration_ms",
+                        "max_duration_ms": "max_duration_ms",
+                        "max_lines": "max_lines",
+                        "max_chars_per_line": "max_chars_per_line",
+                        "review_fee_cents": "review_fee_cents",
+                        "currency": "currency",
+                        "cue_count": "cue_count",
+                        "total_chars": "total_chars",
+                        "peak_cps_x10": "peak_cps_x10",
+                        "avg_cps_x10": "avg_cps_x10",
+                        "overlap_count": "overlap_count",
+                        "speed_fail_count": "speed_fail_count",
+                        "open_findings_count": "open_findings_count",
+                        "blocking_findings_count": "blocking_findings_count",
+                        "revision_count": "revision_count",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "frame_rate_ref": "frame_rate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Caption Timing & Reading Speed Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Subtitle Tracks",
+                    "description": "Read-only reporting view bound to SQLite table \"subtitle_tracks\" in Caption Timing & Reading Speed Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "track_code",
+                    "type": "short_text",
+                    "label": "Track Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:review-projects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "track_label",
+                    "type": "short_text",
+                    "label": "Track Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "language_code",
+                    "type": "short_text",
+                    "label": "Language Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_format",
+                    "type": "short_text",
+                    "label": "Source Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_filename",
+                    "type": "short_text",
+                    "label": "Source Filename",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_platform",
+                    "type": "short_text",
+                    "label": "Target Platform",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_cps_x10",
+                    "type": "number",
+                    "label": "Max Cps X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_gap_ms",
+                    "type": "number",
+                    "label": "Min Gap Ms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_duration_ms",
+                    "type": "number",
+                    "label": "Min Duration Ms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_duration_ms",
+                    "type": "number",
+                    "label": "Max Duration Ms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_lines",
+                    "type": "number",
+                    "label": "Max Lines",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_chars_per_line",
+                    "type": "number",
+                    "label": "Max Chars Per Line",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_fee_cents",
+                    "type": "number",
+                    "label": "Review Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cue_count",
+                    "type": "number",
+                    "label": "Cue Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_chars",
+                    "type": "number",
+                    "label": "Total Chars",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "peak_cps_x10",
+                    "type": "number",
+                    "label": "Peak Cps X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "avg_cps_x10",
+                    "type": "number",
+                    "label": "Avg Cps X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_count",
+                    "type": "number",
+                    "label": "Overlap Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "speed_fail_count",
+                    "type": "number",
+                    "label": "Speed Fail Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_findings_count",
+                    "type": "number",
+                    "label": "Open Findings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_findings_count",
+                    "type": "number",
+                    "label": "Blocking Findings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_count",
+                    "type": "number",
+                    "label": "Revision Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frame_rate_ref",
+                    "type": "short_text",
+                    "label": "Frame Rate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Subtitle Tracks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:subtitle-tracks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Subtitle Tracks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:subtitle-tracks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Subtitle Tracks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:subtitle-tracks",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "caption-cues",
+            "title": "Caption Cues",
+            "icon": "Subtitles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"caption_cues\" in Caption Timing & Reading Speed Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Caption Cues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-443-caption-timing-reading-speed-review-app",
+                    "table": "caption_cues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "cue_code": "cue_code",
+                        "track_id": "track_id",
+                        "original_cue_id": "original_cue_id",
+                        "sequence_no": "sequence_no",
+                        "start_ms": "start_ms",
+                        "end_ms": "end_ms",
+                        "duration_ms": "duration_ms",
+                        "speaker_label": "speaker_label",
+                        "cue_text": "cue_text",
+                        "char_count": "char_count",
+                        "line_count": "line_count",
+                        "max_line_chars": "max_line_chars",
+                        "cps_x10": "cps_x10",
+                        "gap_to_next_ms": "gap_to_next_ms",
+                        "overlap_ms": "overlap_ms",
+                        "speed_ok": "speed_ok",
+                        "timing_ok": "timing_ok",
+                        "current_revision_no": "current_revision_no",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "position_tag": "position_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Caption Timing & Reading Speed Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Caption Cues",
+                    "description": "Read-only reporting view bound to SQLite table \"caption_cues\" in Caption Timing & Reading Speed Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cue_code",
+                    "type": "short_text",
+                    "label": "Cue Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "track_id",
+                    "type": "linked_record",
+                    "label": "Track",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subtitle-tracks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_cue_id",
+                    "type": "short_text",
+                    "label": "Original Cue",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sequence_no",
+                    "type": "number",
+                    "label": "Sequence No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_ms",
+                    "type": "number",
+                    "label": "Start Ms",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_ms",
+                    "type": "number",
+                    "label": "End Ms",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_ms",
+                    "type": "number",
+                    "label": "Duration Ms",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "speaker_label",
+                    "type": "short_text",
+                    "label": "Speaker Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cue_text",
+                    "type": "short_text",
+                    "label": "Cue Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "char_count",
+                    "type": "number",
+                    "label": "Char Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_count",
+                    "type": "number",
+                    "label": "Line Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_line_chars",
+                    "type": "number",
+                    "label": "Max Line Chars",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cps_x10",
+                    "type": "number",
+                    "label": "Cps X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gap_to_next_ms",
+                    "type": "number",
+                    "label": "Gap To Next Ms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_ms",
+                    "type": "number",
+                    "label": "Overlap Ms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "speed_ok",
+                    "type": "number",
+                    "label": "Speed Ok",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timing_ok",
+                    "type": "number",
+                    "label": "Timing Ok",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision_no",
+                    "type": "number",
+                    "label": "Current Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "position_tag",
+                    "type": "short_text",
+                    "label": "Position Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Caption Cues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:caption-cues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Caption Cues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:caption-cues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Caption Cues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:caption-cues",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "qc-findings",
+            "title": "Qc Findings",
+            "icon": "Subtitles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"qc_findings\" in Caption Timing & Reading Speed Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Qc Findings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-443-caption-timing-reading-speed-review-app",
+                    "table": "qc_findings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "finding_code": "finding_code",
+                        "track_id": "track_id",
+                        "cue_id": "cue_id",
+                        "related_cue_id": "related_cue_id",
+                        "original_cue_id": "original_cue_id",
+                        "finding_type": "finding_type",
+                        "severity": "severity",
+                        "source": "source",
+                        "measured_value": "measured_value",
+                        "threshold_value": "threshold_value",
+                        "unit_label": "unit_label",
+                        "message": "message",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "waiver_reason": "waiver_reason",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "resolved_in_revision_no": "resolved_in_revision_no",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rule_profile_ref": "rule_profile_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Caption Timing & Reading Speed Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Qc Findings",
+                    "description": "Read-only reporting view bound to SQLite table \"qc_findings\" in Caption Timing & Reading Speed Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finding_code",
+                    "type": "short_text",
+                    "label": "Finding Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "track_id",
+                    "type": "linked_record",
+                    "label": "Track",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subtitle-tracks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cue_id",
+                    "type": "linked_record",
+                    "label": "Cue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:caption-cues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "related_cue_id",
+                    "type": "number",
+                    "label": "Related Cue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_cue_id",
+                    "type": "short_text",
+                    "label": "Original Cue",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "finding_type",
+                    "type": "short_text",
+                    "label": "Finding Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source",
+                    "type": "short_text",
+                    "label": "Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_value",
+                    "type": "number",
+                    "label": "Measured Value",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "threshold_value",
+                    "type": "number",
+                    "label": "Threshold Value",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "message",
+                    "type": "short_text",
+                    "label": "Message",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waiver_reason",
+                    "type": "long_text",
+                    "label": "Waiver Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_in_revision_no",
+                    "type": "number",
+                    "label": "Resolved In Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_profile_ref",
+                    "type": "short_text",
+                    "label": "Rule Profile Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Qc Findings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:qc-findings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Qc Findings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:qc-findings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Qc Findings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:qc-findings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cue-revisions",
+            "title": "Cue Revisions",
+            "icon": "Subtitles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cue_revisions\" in Caption Timing & Reading Speed Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cue Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-443-caption-timing-reading-speed-review-app",
+                    "table": "cue_revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "revision_code": "revision_code",
+                        "track_id": "track_id",
+                        "cue_id": "cue_id",
+                        "original_cue_id": "original_cue_id",
+                        "revision_no": "revision_no",
+                        "change_type": "change_type",
+                        "prev_start_ms": "prev_start_ms",
+                        "prev_end_ms": "prev_end_ms",
+                        "prev_text": "prev_text",
+                        "prev_cps_x10": "prev_cps_x10",
+                        "new_start_ms": "new_start_ms",
+                        "new_end_ms": "new_end_ms",
+                        "new_text": "new_text",
+                        "new_cps_x10": "new_cps_x10",
+                        "change_reason": "change_reason",
+                        "findings_before_count": "findings_before_count",
+                        "findings_after_count": "findings_after_count",
+                        "edited_by": "edited_by",
+                        "edited_at": "edited_at",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "batch_import_ref": "batch_import_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Caption Timing & Reading Speed Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cue Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"cue_revisions\" in Caption Timing & Reading Speed Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "track_id",
+                    "type": "linked_record",
+                    "label": "Track",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subtitle-tracks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cue_id",
+                    "type": "linked_record",
+                    "label": "Cue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:caption-cues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_cue_id",
+                    "type": "short_text",
+                    "label": "Original Cue",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_type",
+                    "type": "short_text",
+                    "label": "Change Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prev_start_ms",
+                    "type": "number",
+                    "label": "Prev Start Ms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prev_end_ms",
+                    "type": "number",
+                    "label": "Prev End Ms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prev_text",
+                    "type": "short_text",
+                    "label": "Prev Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prev_cps_x10",
+                    "type": "number",
+                    "label": "Prev Cps X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_start_ms",
+                    "type": "number",
+                    "label": "New Start Ms",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "new_end_ms",
+                    "type": "number",
+                    "label": "New End Ms",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "new_text",
+                    "type": "short_text",
+                    "label": "New Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "new_cps_x10",
+                    "type": "number",
+                    "label": "New Cps X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_reason",
+                    "type": "long_text",
+                    "label": "Change Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "findings_before_count",
+                    "type": "number",
+                    "label": "Findings Before Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "findings_after_count",
+                    "type": "number",
+                    "label": "Findings After Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "edited_by",
+                    "type": "short_text",
+                    "label": "Edited By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "edited_at",
+                    "type": "short_text",
+                    "label": "Edited At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_import_ref",
+                    "type": "short_text",
+                    "label": "Batch Import Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cue Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cue-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cue Revisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cue-revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cue Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cue-revisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "review-signoffs",
+            "title": "Review Signoffs",
+            "icon": "Subtitles",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"review_signoffs\" in Caption Timing & Reading Speed Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Review Signoffs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-443-caption-timing-reading-speed-review-app",
+                    "table": "review_signoffs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "signoff_code": "signoff_code",
+                        "project_id": "project_id",
+                        "track_id": "track_id",
+                        "signoff_date": "signoff_date",
+                        "signoff_at": "signoff_at",
+                        "currency_snapshot": "currency_snapshot",
+                        "review_fee_cents_snapshot": "review_fee_cents_snapshot",
+                        "max_cps_x10_snapshot": "max_cps_x10_snapshot",
+                        "cue_count_snapshot": "cue_count_snapshot",
+                        "peak_cps_x10_snapshot": "peak_cps_x10_snapshot",
+                        "open_blocking_snapshot": "open_blocking_snapshot",
+                        "open_warning_snapshot": "open_warning_snapshot",
+                        "waived_count_snapshot": "waived_count_snapshot",
+                        "revision_count_snapshot": "revision_count_snapshot",
+                        "decision": "decision",
+                        "reviewer_id": "reviewer_id",
+                        "signed_by": "signed_by",
+                        "signed_at": "signed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "sealed_snapshot_sha256": "sealed_snapshot_sha256",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "delivery_package_ref": "delivery_package_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Caption Timing & Reading Speed Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Review Signoffs",
+                    "description": "Read-only reporting view bound to SQLite table \"review_signoffs\" in Caption Timing & Reading Speed Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_code",
+                    "type": "short_text",
+                    "label": "Signoff Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:review-projects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "track_id",
+                    "type": "linked_record",
+                    "label": "Track",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subtitle-tracks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "signoff_date",
+                    "type": "date",
+                    "label": "Signoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_at",
+                    "type": "short_text",
+                    "label": "Signoff At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_fee_cents_snapshot",
+                    "type": "number",
+                    "label": "Review Fee (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_cps_x10_snapshot",
+                    "type": "number",
+                    "label": "Max Cps X10 Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cue_count_snapshot",
+                    "type": "number",
+                    "label": "Cue Count Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "peak_cps_x10_snapshot",
+                    "type": "number",
+                    "label": "Peak Cps X10 Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_blocking_snapshot",
+                    "type": "number",
+                    "label": "Open Blocking Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_warning_snapshot",
+                    "type": "number",
+                    "label": "Open Warning Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_count_snapshot",
+                    "type": "number",
+                    "label": "Waived Count Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_count_snapshot",
+                    "type": "number",
+                    "label": "Revision Count Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_id",
+                    "type": "short_text",
+                    "label": "Reviewer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by",
+                    "type": "short_text",
+                    "label": "Signed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_at",
+                    "type": "short_text",
+                    "label": "Signed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_package_ref",
+                    "type": "short_text",
+                    "label": "Delivery Package Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Review Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:review-signoffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Review Signoffs by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:review-signoffs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Review Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:review-signoffs",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-443-caption-timing-reading-speed-review-app",
+            "name": "Caption Timing & Reading Speed Review",
+            "description": "Import supplied SRT, WebVTT, or CSV subtitle files, flag overlapping cues and excessive reading speed under editor-set CPS limits with exact integer millisecond arithmetic, preserve original cue IDs across revisions, preview corrected timing on a local timeline, and seal delivery sign-offs.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-443-caption-timing-reading-speed-review-forms",
+            "name": "Caption Timing & Reading Speed Review Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Caption Timing & Reading Speed Review's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-443-caption-timing-reading-speed-review-app",
+                "linkedSoftnAppId": "@packApp:fl-443-caption-timing-reading-speed-review-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "review-projects",
+                    "displayName": "Review Projects",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "subtitle-tracks",
+                    "displayName": "Subtitle Tracks",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "caption-cues",
+                    "displayName": "Caption Cues",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "qc-findings",
+                    "displayName": "Qc Findings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cue-revisions",
+                    "displayName": "Cue Revisions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "review-signoffs",
+                    "displayName": "Review Signoffs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_review_projects",
+                    "kind": "chart",
+                    "name": "Total Review Projects",
+                    "spec": {
+                        "formId": "@pack:review-projects",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_subtitle_tracks",
+                    "kind": "chart",
+                    "name": "Total Subtitle Tracks",
+                    "spec": {
+                        "formId": "@pack:subtitle-tracks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_subtitle_tracks",
+                    "kind": "chart",
+                    "name": "Subtitle Tracks by Status",
+                    "spec": {
+                        "formId": "@pack:subtitle-tracks",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_caption_cues",
+                    "kind": "chart",
+                    "name": "Total Caption Cues",
+                    "spec": {
+                        "formId": "@pack:caption-cues",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_qc_findings",
+                    "kind": "chart",
+                    "name": "Total Qc Findings",
+                    "spec": {
+                        "formId": "@pack:qc-findings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Review Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:review-projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Subtitle Tracks",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:subtitle-tracks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Subtitle Tracks by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:subtitle-tracks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Caption Cues",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:caption-cues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Qc Findings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:qc-findings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "review-projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "review-projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "review-projects",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "review-projects",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "subtitle-tracks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subtitle-tracks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "caption-cues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "caption-cues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "qc-findings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "qc-findings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cue-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cue-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "review-signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "review-signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "review-projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "review-projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "subtitle-tracks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subtitle-tracks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "caption-cues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "caption-cues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "qc-findings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "qc-findings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cue-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cue-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "review-signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "review-signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

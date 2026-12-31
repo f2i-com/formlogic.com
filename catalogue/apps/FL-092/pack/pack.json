@@ -1,0 +1,38 @@
+{
+  "id": "fl-092-bill-of-materials-costing",
+  "slug": "fl-092-bill-of-materials-costing",
+  "catalogueId": "FL-092",
+  "name": "Bill of Materials & Product Costing",
+  "shortName": "Bill of Materials & Product Costing",
+  "description": "Multi-level bill of materials editor with transitive cycle rejection, live material/packaging/labour/overhead cost roll-ups vs saved quote snapshots, where-used supplier price impact analysis, and substitution sandbox.",
+  "icon": "Layers",
+  "category": "Manufacturing & supply",
+  "tags": [
+    "bom",
+    "assembly costing"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-092-bill-of-materials-costing.softn",
+  "softnArchiveSha256": "13c35f1f9e8839206111d98061174ea18ad8352cff60f769d5bf856f930ed878",
+  "softnPackAppId": "fl-092-bill-of-materials-costing-app",
+  "formsPackAppId": "fl-092-bill-of-materials-costing-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "products",
+    "revisions",
+    "components",
+    "rates",
+    "bom_lines",
+    "snapshots",
+    "substitution_runs"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

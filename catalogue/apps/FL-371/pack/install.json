@@ -1,0 +1,1753 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-371-volunteer-mileage-shared-trip-expenses",
+        "name": "Volunteer Mileage & Shared Trip Expenses (SoftN + Forms)",
+        "description": "Group shared volunteer travel claims under a single trip, distinguish driver mileage at an externally supplied cents-per-km rate from passenger out-of-pocket costs without multiplying distance, and split approved reimbursements across charity programme budgets.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-371",
+            "volunteer-mileage",
+            "shared-trips",
+            "charity-reimbursement",
+            "programme-budget-split",
+            "community-programmes"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "programmes",
+            "title": "Programmes",
+            "icon": "Car",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"programmes\" in Volunteer Mileage & Shared Trip Expenses.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Programmes",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-371-volunteer-mileage-shared-trip-expenses-app",
+                    "table": "programmes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "programme_code": "programme_code",
+                        "programme_name": "programme_name",
+                        "cost_centre": "cost_centre",
+                        "annual_budget_cents": "annual_budget_cents",
+                        "lead_coordinator": "lead_coordinator",
+                        "notes": "notes",
+                        "status": "status",
+                        "policy_ref_url": "policy_ref_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Programmes",
+                    "description": "Synced live to SQLite table \"programmes\" in Volunteer Mileage & Shared Trip Expenses. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "programme_code",
+                    "type": "short_text",
+                    "label": "Programme Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "programme_name",
+                    "type": "short_text",
+                    "label": "Programme Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre",
+                    "type": "short_text",
+                    "label": "Cost Centre",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "annual_budget_cents",
+                    "type": "number",
+                    "label": "Annual Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_coordinator",
+                    "type": "short_text",
+                    "label": "Lead Coordinator",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "policy_ref_url",
+                    "type": "url",
+                    "label": "Policy Ref URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Programmes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:programmes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Programmes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:programmes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Programmes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:programmes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "volunteers",
+            "title": "Volunteers",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"volunteers\" in Volunteer Mileage & Shared Trip Expenses.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Volunteers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-371-volunteer-mileage-shared-trip-expenses-app",
+                    "table": "volunteers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "volunteer_code": "volunteer_code",
+                        "full_name": "full_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "vehicle_label": "vehicle_label",
+                        "volunteer_user_id": "volunteer_user_id",
+                        "notes": "notes",
+                        "status": "status",
+                        "external_payroll_ref": "external_payroll_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Volunteer Mileage & Shared Trip Expenses application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Volunteers",
+                    "description": "Read-only reporting view bound to SQLite table \"volunteers\" in Volunteer Mileage & Shared Trip Expenses. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "volunteer_code",
+                    "type": "short_text",
+                    "label": "Volunteer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_label",
+                    "type": "short_text",
+                    "label": "Vehicle Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "volunteer_user_id",
+                    "type": "short_text",
+                    "label": "Volunteer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_payroll_ref",
+                    "type": "short_text",
+                    "label": "External Payroll Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Volunteers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:volunteers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Volunteers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:volunteers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Volunteers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:volunteers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trips",
+            "title": "Trips",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trips\" in Volunteer Mileage & Shared Trip Expenses.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trips",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-371-volunteer-mileage-shared-trip-expenses-app",
+                    "table": "trips",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "trip_code": "trip_code",
+                        "external_ref": "external_ref",
+                        "trip_date": "trip_date",
+                        "origin_label": "origin_label",
+                        "destination_label": "destination_label",
+                        "purpose": "purpose",
+                        "driver_volunteer_id": "driver_volunteer_id",
+                        "distance_tenths_km": "distance_tenths_km",
+                        "supplied_rate_cents_per_km": "supplied_rate_cents_per_km",
+                        "rate_source_note": "rate_source_note",
+                        "driver_mileage_cents": "driver_mileage_cents",
+                        "driver_expenses_cents": "driver_expenses_cents",
+                        "passenger_expenses_cents": "passenger_expenses_cents",
+                        "total_reimbursable_cents": "total_reimbursable_cents",
+                        "allocated_cents": "allocated_cents",
+                        "passenger_count": "passenger_count",
+                        "status": "status",
+                        "submitted_at": "submitted_at",
+                        "submitted_by_user_id": "submitted_by_user_id",
+                        "approved_at": "approved_at",
+                        "approved_by_user_id": "approved_by_user_id",
+                        "rejected_at": "rejected_at",
+                        "rejected_by_user_id": "rejected_by_user_id",
+                        "rejection_reason": "rejection_reason",
+                        "cancelled_at": "cancelled_at",
+                        "cancelled_by_user_id": "cancelled_by_user_id",
+                        "cancellation_reason": "cancellation_reason",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "route_evidence_ref": "route_evidence_ref",
+                        "external_finance_ref": "external_finance_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Volunteer Mileage & Shared Trip Expenses application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trips",
+                    "description": "Read-only reporting view bound to SQLite table \"trips\" in Volunteer Mileage & Shared Trip Expenses. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_code",
+                    "type": "short_text",
+                    "label": "Trip Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_date",
+                    "type": "date",
+                    "label": "Trip Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_label",
+                    "type": "short_text",
+                    "label": "Origin Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_label",
+                    "type": "short_text",
+                    "label": "Destination Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "purpose",
+                    "type": "short_text",
+                    "label": "Purpose",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_volunteer_id",
+                    "type": "number",
+                    "label": "Driver Volunteer",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "distance_tenths_km",
+                    "type": "number",
+                    "label": "Distance Tenths Km",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplied_rate_cents_per_km",
+                    "type": "number",
+                    "label": "Supplied Rate (Cents) Per Km",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_source_note",
+                    "type": "short_text",
+                    "label": "Rate Source Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_mileage_cents",
+                    "type": "number",
+                    "label": "Driver Mileage (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_expenses_cents",
+                    "type": "number",
+                    "label": "Driver Expenses (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passenger_expenses_cents",
+                    "type": "number",
+                    "label": "Passenger Expenses (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_reimbursable_cents",
+                    "type": "number",
+                    "label": "Total Reimbursable (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cents",
+                    "type": "number",
+                    "label": "Allocated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passenger_count",
+                    "type": "number",
+                    "label": "Passenger Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_at",
+                    "type": "short_text",
+                    "label": "Submitted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_by_user_id",
+                    "type": "short_text",
+                    "label": "Submitted By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_user_id",
+                    "type": "short_text",
+                    "label": "Approved By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_at",
+                    "type": "short_text",
+                    "label": "Rejected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_by_user_id",
+                    "type": "short_text",
+                    "label": "Rejected By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_reason",
+                    "type": "long_text",
+                    "label": "Rejection Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by_user_id",
+                    "type": "short_text",
+                    "label": "Cancelled By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "route_evidence_ref",
+                    "type": "long_text",
+                    "label": "Route Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_finance_ref",
+                    "type": "short_text",
+                    "label": "External Finance Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trips",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trips",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Trips by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trips",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trips",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trips",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trip-passengers",
+            "title": "Trip Passengers",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trip_passengers\" in Volunteer Mileage & Shared Trip Expenses.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trip Passengers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-371-volunteer-mileage-shared-trip-expenses-app",
+                    "table": "trip_passengers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "trip_id": "trip_id",
+                        "volunteer_id": "volunteer_id",
+                        "boarding_note": "boarding_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Volunteer Mileage & Shared Trip Expenses application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trip Passengers",
+                    "description": "Read-only reporting view bound to SQLite table \"trip_passengers\" in Volunteer Mileage & Shared Trip Expenses. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_id",
+                    "type": "linked_record",
+                    "label": "Trip",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trips",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "volunteer_id",
+                    "type": "linked_record",
+                    "label": "Volunteer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:volunteers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "boarding_note",
+                    "type": "short_text",
+                    "label": "Boarding Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trip Passengers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trip-passengers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trip Passengers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trip-passengers",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "boarding_note"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trip-expenses",
+            "title": "Trip Expenses",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trip_expenses\" in Volunteer Mileage & Shared Trip Expenses.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trip Expenses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-371-volunteer-mileage-shared-trip-expenses-app",
+                    "table": "trip_expenses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "expense_code": "expense_code",
+                        "trip_id": "trip_id",
+                        "claimant_volunteer_id": "claimant_volunteer_id",
+                        "claimant_role": "claimant_role",
+                        "category": "category",
+                        "description": "description",
+                        "incurred_date": "incurred_date",
+                        "amount_cents": "amount_cents",
+                        "receipt_ref": "receipt_ref",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "evidence_url": "evidence_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Volunteer Mileage & Shared Trip Expenses application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trip Expenses",
+                    "description": "Read-only reporting view bound to SQLite table \"trip_expenses\" in Volunteer Mileage & Shared Trip Expenses. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expense_code",
+                    "type": "short_text",
+                    "label": "Expense Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_id",
+                    "type": "linked_record",
+                    "label": "Trip",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trips",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "claimant_volunteer_id",
+                    "type": "number",
+                    "label": "Claimant Volunteer",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claimant_role",
+                    "type": "short_text",
+                    "label": "Claimant Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "incurred_date",
+                    "type": "date",
+                    "label": "Incurred Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_ref",
+                    "type": "short_text",
+                    "label": "Receipt Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_url",
+                    "type": "url",
+                    "label": "Evidence URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trip Expenses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trip-expenses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Trip Expenses by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trip-expenses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trip Expenses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trip-expenses",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "budget-allocations",
+            "title": "Budget Allocations",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"budget_allocations\" in Volunteer Mileage & Shared Trip Expenses.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Budget Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-371-volunteer-mileage-shared-trip-expenses-app",
+                    "table": "budget_allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "allocation_code": "allocation_code",
+                        "trip_id": "trip_id",
+                        "programme_id": "programme_id",
+                        "amount_cents": "amount_cents",
+                        "split_basis": "split_basis",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "cost_code_ref": "cost_code_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Volunteer Mileage & Shared Trip Expenses application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Budget Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"budget_allocations\" in Volunteer Mileage & Shared Trip Expenses. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_code",
+                    "type": "short_text",
+                    "label": "Allocation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_id",
+                    "type": "linked_record",
+                    "label": "Trip",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trips",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "programme_id",
+                    "type": "linked_record",
+                    "label": "Programme",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:programmes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "split_basis",
+                    "type": "short_text",
+                    "label": "Split Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_code_ref",
+                    "type": "short_text",
+                    "label": "Cost Code Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Budget Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:budget-allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Budget Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:budget-allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Budget Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:budget-allocations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-371-volunteer-mileage-shared-trip-expenses-app",
+            "name": "Volunteer Mileage & Shared Trip Expenses",
+            "description": "Group shared volunteer travel claims under a single trip, distinguish driver mileage at an externally supplied cents-per-km rate from passenger out-of-pocket costs without multiplying distance, and split approved reimbursements across charity programme budgets.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-371-volunteer-mileage-shared-trip-expenses-forms",
+            "name": "Volunteer Mileage & Shared Trip Expenses Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Volunteer Mileage & Shared Trip Expenses's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-371-volunteer-mileage-shared-trip-expenses-app",
+                "linkedSoftnAppId": "@packApp:fl-371-volunteer-mileage-shared-trip-expenses-app"
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "programmes",
+                    "displayName": "Programmes",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "volunteers",
+                    "displayName": "Volunteers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trips",
+                    "displayName": "Trips",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trip-passengers",
+                    "displayName": "Trip Passengers",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trip-expenses",
+                    "displayName": "Trip Expenses",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "budget-allocations",
+                    "displayName": "Budget Allocations",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_programmes",
+                    "kind": "chart",
+                    "name": "Total Programmes",
+                    "spec": {
+                        "formId": "@pack:programmes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_programmes",
+                    "kind": "chart",
+                    "name": "Programmes by Status",
+                    "spec": {
+                        "formId": "@pack:programmes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_volunteers",
+                    "kind": "chart",
+                    "name": "Total Volunteers",
+                    "spec": {
+                        "formId": "@pack:volunteers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_volunteers",
+                    "kind": "chart",
+                    "name": "Volunteers by Status",
+                    "spec": {
+                        "formId": "@pack:volunteers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_trips",
+                    "kind": "chart",
+                    "name": "Total Trips",
+                    "spec": {
+                        "formId": "@pack:trips",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_trip_passengers",
+                    "kind": "chart",
+                    "name": "Total Trip Passengers",
+                    "spec": {
+                        "formId": "@pack:trip-passengers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Programmes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:programmes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Programmes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:programmes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Volunteers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:volunteers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Volunteers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:volunteers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Trips",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trips",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Trip Passengers",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trip-passengers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "programmes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "programmes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "programmes",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "programmes",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "volunteers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "volunteers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trip-passengers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trip-passengers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trip-expenses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trip-expenses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "budget-allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "budget-allocations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "programmes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "programmes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "volunteers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "volunteers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trips",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trip-passengers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trip-passengers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trip-expenses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trip-expenses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "budget-allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "budget-allocations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

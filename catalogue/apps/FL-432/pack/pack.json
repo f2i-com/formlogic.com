@@ -1,0 +1,66 @@
+{
+    "id": "fl-432-it-equipment-disposal-evidence-register",
+    "slug": "fl-432-it-equipment-disposal-evidence-register",
+    "catalogueId": "FL-432",
+    "name": "IT Equipment Disposal Evidence Register",
+    "shortName": "IT Equipment Disposal Evidence Register",
+    "description": "Map outgoing retired IT devices to collection batches and contractor-supplied disposition receipts, flag missing serial references and duplicates, keep unknown serials unassigned, and require human review before closing a batch.",
+    "icon": "Layers",
+    "category": "Electronics Repair & Reuse",
+    "tags": [
+        "fl-432",
+        "it-asset-disposal",
+        "serial-reconciliation",
+        "recycling-contractor",
+        "chain-of-custody",
+        "disposition-evidence",
+        "human-review"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-432-it-equipment-disposal-evidence-register.softn",
+    "softnArchiveSha256": "c602fec1afae1853bd9b1cf53300afcc4b3cc1ec63a221a8a34d28552a96abf5",
+    "softnPackAppId": "fl-432-it-equipment-disposal-evidence-register-app",
+    "formsPackAppId": "fl-432-it-equipment-disposal-evidence-register-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "disposal_assets": 34,
+            "disposal_batches": 2,
+            "custody_transfers": 2,
+            "evidence_receipts": 2,
+            "disposition_lines": 34,
+            "review_exceptions": 4
+        }
+    },
+    "tables": [
+        "disposal_batches",
+        "disposal_assets",
+        "custody_transfers",
+        "evidence_receipts",
+        "disposition_lines",
+        "review_exceptions"
+    ],
+    "writableTables": [
+        "disposal_assets"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

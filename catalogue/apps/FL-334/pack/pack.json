@@ -1,0 +1,56 @@
+{
+    "id": "fl-334-sports-ground-closures-fixture-relocation",
+    "slug": "fl-334-sports-ground-closures-fixture-relocation",
+    "catalogueId": "FL-334",
+    "name": "Sports Ground Closures & Fixture Relocation",
+    "shortName": "Sports Ground Closures & Fixture Relocation",
+    "description": "Flag fixtures affected by an operator-entered field closure, compare backup grounds by surface, time and recorded availability, draft a revised fixture sheet with clash protection, and track team acknowledgements across the district.",
+    "icon": "MapPin",
+    "category": "Clubs and recreation",
+    "tags": [
+        "fl-334"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-334-sports-ground-closures-fixture-relocation.softn",
+    "softnArchiveSha256": "464edebce73872cd73f08f2a104b80ad534ff1b021a0803dc7e05f42b12659e0",
+    "softnPackAppId": "fl-334-sports-ground-closures-fixture-relocation-app",
+    "formsPackAppId": "fl-334-sports-ground-closures-fixture-relocation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "grounds": 3,
+            "fields": 4,
+            "closures": 1,
+            "fixtures": 4,
+            "alternatives": 3,
+            "acknowledgements": 2
+        }
+    },
+    "tables": [
+        "grounds",
+        "fields",
+        "closures",
+        "fixtures",
+        "alternatives",
+        "acknowledgements"
+    ],
+    "writableTables": [
+        "grounds"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

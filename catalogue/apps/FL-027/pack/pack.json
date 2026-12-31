@@ -1,0 +1,41 @@
+{
+  "id": "fl-027-roofing-quotes",
+  "slug": "fl-027-roofing-quotes",
+  "catalogueId": "FL-027",
+  "name": "Roofing Quotes & Sheet Orders",
+  "shortName": "Roofing Quotes & Sheet Orders",
+  "description": "Australian metal roofing quote & sheet order manager: measure roof faces by pitch and rafter run, calculate Colorbond sheet counts and cut lengths in mm, add flashings, fasteners, sarking, removal and safety-rail allowances, lock immutable accepted quotes, and update draft supplier cutting lists grouped by profile, colour and length without mutating accepted quotes.",
+  "icon": "Home",
+  "category": "Building, design & construction",
+  "tags": [
+    "roof replacement",
+    "roofing supplies"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-027-roofing-quotes.softn",
+  "softnArchiveSha256": "53e93c8ab58101be9c6a94da9b3510688e3570322720a02b568ee62048677713",
+  "softnPackAppId": "fl-027-roofing-quotes-app",
+  "formsPackAppId": "fl-027-roofing-quotes-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sheet_profiles",
+    "jobs",
+    "faces",
+    "sheets",
+    "extras",
+    "quotes",
+    "orders",
+    "order_lines",
+    "charges",
+    "payments"
+  ],
+  "formCount": 10,
+  "appCount": 2,
+  "screenshots": []
+}

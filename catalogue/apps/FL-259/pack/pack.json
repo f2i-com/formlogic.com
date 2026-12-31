@@ -1,0 +1,63 @@
+{
+    "id": "fl-259-customer-backorder-allocation",
+    "slug": "fl-259-customer-backorder-allocation",
+    "catalogueId": "FL-259",
+    "name": "Customer Backorder Allocation",
+    "shortName": "Customer Backorder Allocation",
+    "description": "Distribute dated inbound supply lots across competing wholesale customer order lines, protect customer promises, enforce atomic unit capacity, flag customers needing revised dates, and hand off arrived stock before warehouse picking begins.",
+    "icon": "Boxes",
+    "category": "Purchasing and sales",
+    "tags": [
+        "fl-259",
+        "wholesale",
+        "backorder",
+        "allocation",
+        "supply-board"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-259-customer-backorder-allocation.softn",
+    "softnArchiveSha256": "d672d0923c308a026b4ea4d37db08b62d10a126cffd6918a5b9407535905d8cc",
+    "softnPackAppId": "fl-259-customer-backorder-allocation-app",
+    "formsPackAppId": "fl-259-customer-backorder-allocation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "units": "metric",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "supply_lots": 4,
+            "order_lines": 5,
+            "allocations": 4,
+            "promises": 3,
+            "releases": 1
+        }
+    },
+    "tables": [
+        "supply_lots",
+        "order_lines",
+        "allocations",
+        "promises",
+        "releases"
+    ],
+    "writableTables": [
+        "order_lines"
+    ],
+    "formCount": 5,
+    "appCount": 2,
+    "screenshots": []
+}

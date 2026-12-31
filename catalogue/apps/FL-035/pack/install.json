@@ -1,0 +1,2188 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-035-freight-consolidation",
+        "name": "FL-035 · Freight Consolidation & Pallet Allocation (SoftN + Reports)",
+        "description": "Interstate linehaul freight consolidation and trailer deck pallet allocation with visual bay maps, split-load tracking, gross payload and cold-chain/DG checks, immutable departure manifests, destination receiving, and manual freight payment tracking. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-035",
+            "FL-035",
+            "linehaul",
+            "load planning",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "routes",
+            "title": "Routes",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"routes\" in FL-035 · Freight Consolidation & Pallet Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Routes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-035-freight-consolidation-app",
+                    "table": "routes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "route_code": "route_code",
+                        "origin_depot": "origin_depot",
+                        "destination_depot": "destination_depot",
+                        "transit_hours": "transit_hours",
+                        "default_pallet_positions": "default_pallet_positions",
+                        "default_max_weight_kg": "default_max_weight_kg",
+                        "default_pallet_rate_cents": "default_pallet_rate_cents",
+                        "carrier_cost_per_trip_cents": "carrier_cost_per_trip_cents",
+                        "supports_chilled": "supports_chilled",
+                        "supports_dg": "supports_dg",
+                        "status": "status",
+                        "sort_order": "sort_order"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-035 · Freight Consolidation & Pallet Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Routes",
+                    "description": "Read-only reporting view bound to SQLite table \"routes\" in FL-035 · Freight Consolidation & Pallet Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "route_code",
+                    "type": "short_text",
+                    "label": "Route Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_depot",
+                    "type": "short_text",
+                    "label": "Origin Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_depot",
+                    "type": "short_text",
+                    "label": "Destination Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "transit_hours",
+                    "type": "number",
+                    "label": "Transit Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_pallet_positions",
+                    "type": "number",
+                    "label": "Default Pallet Positions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_max_weight_kg",
+                    "type": "number",
+                    "label": "Default Max Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_pallet_rate_cents",
+                    "type": "number",
+                    "label": "Default Pallet Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_cost_per_trip_cents",
+                    "type": "number",
+                    "label": "Carrier Cost Per Trip (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supports_chilled",
+                    "type": "number",
+                    "label": "Supports Chilled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supports_dg",
+                    "type": "number",
+                    "label": "Supports Dg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Routes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:routes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Routes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:routes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Routes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:routes",
+                                "titleField": "route_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "departures",
+            "title": "Departures",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"departures\" in FL-035 · Freight Consolidation & Pallet Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Departures",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-035-freight-consolidation-app",
+                    "table": "departures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "departure_code": "departure_code",
+                        "route_id": "route_id",
+                        "origin_depot": "origin_depot",
+                        "destination_depot": "destination_depot",
+                        "trailer_type": "trailer_type",
+                        "trailer_rego": "trailer_rego",
+                        "driver_name": "driver_name",
+                        "departure_date": "departure_date",
+                        "cutoff_time": "cutoff_time",
+                        "pallet_positions": "pallet_positions",
+                        "max_weight_kg": "max_weight_kg",
+                        "temp_mode": "temp_mode",
+                        "dg_certified": "dg_certified",
+                        "carrier_linehaul_cost_cents": "carrier_linehaul_cost_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "photo_url": "photo_url",
+                        "seal_number": "seal_number",
+                        "arrived_at": "arrived_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-035 · Freight Consolidation & Pallet Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Departures",
+                    "description": "Read-only reporting view bound to SQLite table \"departures\" in FL-035 · Freight Consolidation & Pallet Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_code",
+                    "type": "short_text",
+                    "label": "Departure Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "route_id",
+                    "type": "linked_record",
+                    "label": "Route",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:routes",
+                        "displayFieldIds": [
+                            "route_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "origin_depot",
+                    "type": "short_text",
+                    "label": "Origin Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_depot",
+                    "type": "short_text",
+                    "label": "Destination Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trailer_type",
+                    "type": "short_text",
+                    "label": "Trailer Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trailer_rego",
+                    "type": "short_text",
+                    "label": "Trailer Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_date",
+                    "type": "date",
+                    "label": "Departure Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_time",
+                    "type": "time",
+                    "label": "Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pallet_positions",
+                    "type": "number",
+                    "label": "Pallet Positions",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_weight_kg",
+                    "type": "number",
+                    "label": "Max Weight Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "temp_mode",
+                    "type": "short_text",
+                    "label": "Temp Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dg_certified",
+                    "type": "number",
+                    "label": "Dg Certified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_linehaul_cost_cents",
+                    "type": "number",
+                    "label": "Carrier Linehaul Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_number",
+                    "type": "short_text",
+                    "label": "Seal Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_at",
+                    "type": "short_text",
+                    "label": "Arrived At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Departures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:departures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Departures by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:departures",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Departures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:departures",
+                                "titleField": "departure_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "consignments",
+            "title": "Consignments",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"consignments\" in FL-035 · Freight Consolidation & Pallet Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Consignments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-035-freight-consolidation-app",
+                    "table": "consignments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "connote_number": "connote_number",
+                        "external_ref_id": "external_ref_id",
+                        "route_id": "route_id",
+                        "destination_depot": "destination_depot",
+                        "customer_name": "customer_name",
+                        "sender_name": "sender_name",
+                        "receiver_name": "receiver_name",
+                        "receiver_address": "receiver_address",
+                        "contact_phone": "contact_phone",
+                        "owner_user_id": "owner_user_id",
+                        "ready_date": "ready_date",
+                        "priority": "priority",
+                        "temp_requirement": "temp_requirement",
+                        "is_dg": "is_dg",
+                        "dg_class": "dg_class",
+                        "pallet_rate_cents": "pallet_rate_cents",
+                        "surcharge_cents": "surcharge_cents",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "total_inc_gst_cents": "total_inc_gst_cents",
+                        "handling_notes": "handling_notes",
+                        "doc_url": "doc_url",
+                        "status": "status",
+                        "billing_email": "billing_email",
+                        "invoice_reference": "invoice_reference"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-035 · Freight Consolidation & Pallet Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Consignments",
+                    "description": "Read-only reporting view bound to SQLite table \"consignments\" in FL-035 · Freight Consolidation & Pallet Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "connote_number",
+                    "type": "short_text",
+                    "label": "Connote Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "route_id",
+                    "type": "linked_record",
+                    "label": "Route",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:routes",
+                        "displayFieldIds": [
+                            "route_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "destination_depot",
+                    "type": "short_text",
+                    "label": "Destination Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sender_name",
+                    "type": "short_text",
+                    "label": "Sender Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receiver_name",
+                    "type": "short_text",
+                    "label": "Receiver Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receiver_address",
+                    "type": "long_text",
+                    "label": "Receiver Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ready_date",
+                    "type": "date",
+                    "label": "Ready Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temp_requirement",
+                    "type": "short_text",
+                    "label": "Temp Requirement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_dg",
+                    "type": "number",
+                    "label": "Is Dg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dg_class",
+                    "type": "short_text",
+                    "label": "Dg Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pallet_rate_cents",
+                    "type": "number",
+                    "label": "Pallet Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surcharge_cents",
+                    "type": "number",
+                    "label": "Surcharge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_inc_gst_cents",
+                    "type": "number",
+                    "label": "Total Inc GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handling_notes",
+                    "type": "long_text",
+                    "label": "Handling Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "doc_url",
+                    "type": "url",
+                    "label": "Doc URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_email",
+                    "type": "email",
+                    "label": "Billing Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_reference",
+                    "type": "short_text",
+                    "label": "Invoice Reference",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Consignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:consignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Consignments by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:consignments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Consignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:consignments",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pallets",
+            "title": "Pallets",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pallets\" in FL-035 · Freight Consolidation & Pallet Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pallets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-035-freight-consolidation-app",
+                    "table": "pallets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pallet_barcode": "pallet_barcode",
+                        "consignment_id": "consignment_id",
+                        "owner_user_id": "owner_user_id",
+                        "pallet_seq": "pallet_seq",
+                        "pallet_type": "pallet_type",
+                        "weight_kg": "weight_kg",
+                        "height_mm": "height_mm",
+                        "stackable": "stackable",
+                        "temp_requirement": "temp_requirement",
+                        "is_dg": "is_dg",
+                        "dg_class": "dg_class",
+                        "description": "description",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-035 · Freight Consolidation & Pallet Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pallets",
+                    "description": "Read-only reporting view bound to SQLite table \"pallets\" in FL-035 · Freight Consolidation & Pallet Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pallet_barcode",
+                    "type": "short_text",
+                    "label": "Pallet Barcode",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consignment_id",
+                    "type": "linked_record",
+                    "label": "Consignment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:consignments",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pallet_seq",
+                    "type": "number",
+                    "label": "Pallet Seq",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pallet_type",
+                    "type": "short_text",
+                    "label": "Pallet Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_kg",
+                    "type": "number",
+                    "label": "Weight Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stackable",
+                    "type": "number",
+                    "label": "Stackable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temp_requirement",
+                    "type": "short_text",
+                    "label": "Temp Requirement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_dg",
+                    "type": "number",
+                    "label": "Is Dg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dg_class",
+                    "type": "short_text",
+                    "label": "Dg Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pallets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pallets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pallets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pallets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pallets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pallets",
+                                "titleField": "pallet_barcode",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-035 · Freight Consolidation & Pallet Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-035-freight-consolidation-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "departure_id": "departure_id",
+                        "consignment_id": "consignment_id",
+                        "pallet_id": "pallet_id",
+                        "owner_user_id": "owner_user_id",
+                        "position_index": "position_index",
+                        "position_code": "position_code",
+                        "zone_label": "zone_label",
+                        "side": "side",
+                        "status": "status",
+                        "allocated_by": "allocated_by",
+                        "allocated_at": "allocated_at",
+                        "released_at": "released_at",
+                        "notes": "notes",
+                        "received_status": "received_status",
+                        "received_notes": "received_notes",
+                        "received_at": "received_at",
+                        "exception_photo_url": "exception_photo_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-035 · Freight Consolidation & Pallet Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-035 · Freight Consolidation & Pallet Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_id",
+                    "type": "linked_record",
+                    "label": "Departure",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:departures",
+                        "displayFieldIds": [
+                            "departure_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "consignment_id",
+                    "type": "linked_record",
+                    "label": "Consignment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:consignments",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pallet_id",
+                    "type": "linked_record",
+                    "label": "Pallet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pallets",
+                        "displayFieldIds": [
+                            "pallet_barcode",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "position_index",
+                    "type": "number",
+                    "label": "Position Index",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "position_code",
+                    "type": "short_text",
+                    "label": "Position Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_label",
+                    "type": "short_text",
+                    "label": "Zone Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "side",
+                    "type": "short_text",
+                    "label": "Side",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_by",
+                    "type": "short_text",
+                    "label": "Allocated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_at",
+                    "type": "short_text",
+                    "label": "Allocated At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_status",
+                    "type": "short_text",
+                    "label": "Received Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_notes",
+                    "type": "long_text",
+                    "label": "Received Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_at",
+                    "type": "short_text",
+                    "label": "Received At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_photo_url",
+                    "type": "url",
+                    "label": "Exception Photo URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "position_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "manifests",
+            "title": "Manifests",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"manifests\" in FL-035 · Freight Consolidation & Pallet Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Manifests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-035-freight-consolidation-app",
+                    "table": "manifests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "manifest_number": "manifest_number",
+                        "departure_id": "departure_id",
+                        "route_code": "route_code",
+                        "origin_depot": "origin_depot",
+                        "destination_depot": "destination_depot",
+                        "trailer_rego": "trailer_rego",
+                        "driver_name": "driver_name",
+                        "dispatched_at": "dispatched_at",
+                        "dispatched_by": "dispatched_by",
+                        "total_positions": "total_positions",
+                        "occupied_positions": "occupied_positions",
+                        "total_weight_kg": "total_weight_kg",
+                        "split_consignments_count": "split_consignments_count",
+                        "remaining_depot_pallets_count": "remaining_depot_pallets_count",
+                        "allocated_snapshot_json": "allocated_snapshot_json",
+                        "remaining_depot_snapshot_json": "remaining_depot_snapshot_json",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-035 · Freight Consolidation & Pallet Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Manifests",
+                    "description": "Read-only reporting view bound to SQLite table \"manifests\" in FL-035 · Freight Consolidation & Pallet Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_number",
+                    "type": "short_text",
+                    "label": "Manifest Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_id",
+                    "type": "linked_record",
+                    "label": "Departure",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:departures",
+                        "displayFieldIds": [
+                            "departure_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "route_code",
+                    "type": "short_text",
+                    "label": "Route Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_depot",
+                    "type": "short_text",
+                    "label": "Origin Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_depot",
+                    "type": "short_text",
+                    "label": "Destination Depot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trailer_rego",
+                    "type": "short_text",
+                    "label": "Trailer Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_at",
+                    "type": "short_text",
+                    "label": "Dispatched At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_by",
+                    "type": "short_text",
+                    "label": "Dispatched By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_positions",
+                    "type": "number",
+                    "label": "Total Positions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occupied_positions",
+                    "type": "number",
+                    "label": "Occupied Positions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_weight_kg",
+                    "type": "number",
+                    "label": "Total Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "split_consignments_count",
+                    "type": "number",
+                    "label": "Split Consignments Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_depot_pallets_count",
+                    "type": "number",
+                    "label": "Remaining Depot Pallets Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_snapshot_json",
+                    "type": "long_text",
+                    "label": "Allocated Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_depot_snapshot_json",
+                    "type": "long_text",
+                    "label": "Remaining Depot Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:manifests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:manifests",
+                                "titleField": "manifest_number",
+                                "limit": 10,
+                                "subtitleField": "route_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-035 · Freight Consolidation & Pallet Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-035-freight-consolidation-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "consignment_id": "consignment_id",
+                        "owner_user_id": "owner_user_id",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-035 · Freight Consolidation & Pallet Allocation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-035 · Freight Consolidation & Pallet Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consignment_id",
+                    "type": "linked_record",
+                    "label": "Consignment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:consignments",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-035-freight-consolidation-app",
+            "name": "FL-035 · Freight Consolidation & Pallet Allocation",
+            "description": "Interstate linehaul freight consolidation and trailer deck pallet allocation with visual bay maps, split-load tracking, gross payload and cold-chain/DG checks, immutable departure manifests, destination receiving, and manual freight payment tracking.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-035-freight-consolidation-forms",
+            "name": "FL-035 · Freight Consolidation & Pallet Allocation Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-035 · Freight Consolidation & Pallet Allocation's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-035-freight-consolidation-app",
+                "linkedSoftnAppId": "@packApp:fl-035-freight-consolidation-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "routes",
+                    "displayName": "Routes",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "departures",
+                    "displayName": "Departures",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "consignments",
+                    "displayName": "Consignments",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pallets",
+                    "displayName": "Pallets",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "manifests",
+                    "displayName": "Manifests",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_routes",
+                    "kind": "chart",
+                    "name": "Total Routes",
+                    "spec": {
+                        "formId": "@pack:routes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_routes",
+                    "kind": "chart",
+                    "name": "Routes by Status",
+                    "spec": {
+                        "formId": "@pack:routes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_departures",
+                    "kind": "chart",
+                    "name": "Total Departures",
+                    "spec": {
+                        "formId": "@pack:departures",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_departures",
+                    "kind": "chart",
+                    "name": "Departures by Status",
+                    "spec": {
+                        "formId": "@pack:departures",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_consignments",
+                    "kind": "chart",
+                    "name": "Total Consignments",
+                    "spec": {
+                        "formId": "@pack:consignments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_pallets",
+                    "kind": "chart",
+                    "name": "Total Pallets",
+                    "spec": {
+                        "formId": "@pack:pallets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Routes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:routes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Routes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:routes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Departures",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:departures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Departures by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:departures",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Consignments",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:consignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Pallets",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pallets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "routes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "routes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "consignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "consignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pallets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pallets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "manifests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "routes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "routes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "departures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "consignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "consignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pallets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pallets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "manifests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

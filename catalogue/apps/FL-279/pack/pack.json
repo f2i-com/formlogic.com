@@ -1,0 +1,64 @@
+{
+    "id": "fl-279-outsourced-manufacturing-job-returns",
+    "slug": "fl-279-outsourced-manufacturing-job-returns",
+    "catalogueId": "FL-279",
+    "name": "Outsourced Manufacturing & Job Returns",
+    "shortName": "Outsourced Manufacturing & Job Returns",
+    "description": "Build send-out manifests from routing steps, record external workshop acknowledgements and idempotent partial return dockets, require supervisor scrap approvals, and track exact stock still off-site by operation and supplier.",
+    "icon": "Factory",
+    "category": "Workshops and production",
+    "tags": [
+        "fl-279",
+        "outsourced-manufacturing",
+        "subcontracting",
+        "wip-tracking",
+        "job-returns"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-279-outsourced-manufacturing-job-returns.softn",
+    "softnArchiveSha256": "e756a307d6e99f282fa5a8ec48784120b80e97902c4776f742f280432cb628c6",
+    "softnPackAppId": "fl-279-outsourced-manufacturing-job-returns-app",
+    "formsPackAppId": "fl-279-outsourced-manufacturing-job-returns-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "vendors": 3,
+            "work_orders": 3,
+            "operations": 3,
+            "dispatches": 3,
+            "job_returns": 3,
+            "scrap_approvals": 2
+        }
+    },
+    "tables": [
+        "vendors",
+        "work_orders",
+        "operations",
+        "dispatches",
+        "job_returns",
+        "scrap_approvals"
+    ],
+    "writableTables": [
+        "vendors"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

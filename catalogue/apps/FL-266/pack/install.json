@@ -1,0 +1,2110 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-266-freight-rate-surcharge-audit",
+        "name": "Freight Rate & Surcharge Audit (SoftN + Forms)",
+        "description": "Replay charged weight, lane rates, fuel add-ons, and minimums against dated carrier rate cards. Snapshot rate rules so later tariff edits leave historical audits reproducible and export disputed consignment breakdowns.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-266",
+            "freight-audit",
+            "rate-card",
+            "surcharges",
+            "carrier-disputes",
+            "logistics"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "carriers",
+            "title": "Carriers",
+            "icon": "Truck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"carriers\" in Freight Rate & Surcharge Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Carriers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-266-freight-rate-surcharge-audit-app",
+                    "table": "carriers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "carrier_code": "carrier_code",
+                        "name": "name",
+                        "abn": "abn",
+                        "account_number": "account_number",
+                        "contact_name": "contact_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "dim_factor_kg_per_m3": "dim_factor_kg_per_m3",
+                        "status": "status",
+                        "payment_terms_days": "payment_terms_days"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Carriers",
+                    "description": "Synced live to SQLite table \"carriers\" in Freight Rate & Surcharge Audit. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_code",
+                    "type": "short_text",
+                    "label": "Carrier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_number",
+                    "type": "short_text",
+                    "label": "Account Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dim_factor_kg_per_m3",
+                    "type": "number",
+                    "label": "Dim Factor Kg Per M3",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_terms_days",
+                    "type": "number",
+                    "label": "Payment Terms Days",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Carriers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Carriers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Carriers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:carriers",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lanes",
+            "title": "Lanes",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lanes\" in Freight Rate & Surcharge Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lanes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-266-freight-rate-surcharge-audit-app",
+                    "table": "lanes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "carrier_id": "carrier_id",
+                        "lane_code": "lane_code",
+                        "origin_zone": "origin_zone",
+                        "destination_zone": "destination_zone",
+                        "service_level": "service_level",
+                        "transit_days": "transit_days",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Freight Rate & Surcharge Audit application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lanes",
+                    "description": "Read-only reporting view bound to SQLite table \"lanes\" in Freight Rate & Surcharge Audit. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_id",
+                    "type": "linked_record",
+                    "label": "Carrier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:carriers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lane_code",
+                    "type": "short_text",
+                    "label": "Lane Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_zone",
+                    "type": "short_text",
+                    "label": "Origin Zone",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_zone",
+                    "type": "short_text",
+                    "label": "Destination Zone",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_level",
+                    "type": "short_text",
+                    "label": "Service Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transit_days",
+                    "type": "number",
+                    "label": "Transit Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lanes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lanes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lanes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lanes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lanes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lanes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "tariffs",
+            "title": "Tariffs",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"tariffs\" in Freight Rate & Surcharge Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tariffs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-266-freight-rate-surcharge-audit-app",
+                    "table": "tariffs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "carrier_id": "carrier_id",
+                        "lane_id": "lane_id",
+                        "tariff_code": "tariff_code",
+                        "revision_number": "revision_number",
+                        "supersedes_tariff_id": "supersedes_tariff_id",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "billing_basis": "billing_basis",
+                        "weight_rounding_mode": "weight_rounding_mode",
+                        "base_charge_cents": "base_charge_cents",
+                        "rate_per_kg_cents": "rate_per_kg_cents",
+                        "rate_per_pallet_cents": "rate_per_pallet_cents",
+                        "min_charge_cents": "min_charge_cents",
+                        "fuel_levy_bps": "fuel_levy_bps",
+                        "fuel_applies_to": "fuel_applies_to",
+                        "default_handling_cents": "default_handling_cents",
+                        "tail_lift_cents": "tail_lift_cents",
+                        "residential_cents": "residential_cents",
+                        "dangerous_goods_cents": "dangerous_goods_cents",
+                        "manual_handling_cents": "manual_handling_cents",
+                        "cubic_factor_kg_per_m3": "cubic_factor_kg_per_m3",
+                        "status": "status",
+                        "notes": "notes",
+                        "fuel_index_ref": "fuel_index_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Freight Rate & Surcharge Audit application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tariffs",
+                    "description": "Read-only reporting view bound to SQLite table \"tariffs\" in Freight Rate & Surcharge Audit. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_id",
+                    "type": "linked_record",
+                    "label": "Carrier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:carriers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lane_id",
+                    "type": "linked_record",
+                    "label": "Lane",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lanes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tariff_code",
+                    "type": "short_text",
+                    "label": "Tariff Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_tariff_id",
+                    "type": "number",
+                    "label": "Supersedes Tariff",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_basis",
+                    "type": "short_text",
+                    "label": "Billing Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_rounding_mode",
+                    "type": "short_text",
+                    "label": "Weight Rounding Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_charge_cents",
+                    "type": "number",
+                    "label": "Base Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_per_kg_cents",
+                    "type": "number",
+                    "label": "Rate Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_per_pallet_cents",
+                    "type": "number",
+                    "label": "Rate Per Pallet (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_charge_cents",
+                    "type": "number",
+                    "label": "Min Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fuel_levy_bps",
+                    "type": "number",
+                    "label": "Fuel Levy Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fuel_applies_to",
+                    "type": "short_text",
+                    "label": "Fuel Applies To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_handling_cents",
+                    "type": "number",
+                    "label": "Default Handling (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tail_lift_cents",
+                    "type": "number",
+                    "label": "Tail Lift (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "residential_cents",
+                    "type": "number",
+                    "label": "Residential (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dangerous_goods_cents",
+                    "type": "number",
+                    "label": "Dangerous Goods (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manual_handling_cents",
+                    "type": "number",
+                    "label": "Manual Handling (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cubic_factor_kg_per_m3",
+                    "type": "number",
+                    "label": "Cubic Factor Kg Per M3",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fuel_index_ref",
+                    "type": "short_text",
+                    "label": "Fuel Index Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tariffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tariffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Tariffs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tariffs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tariffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tariffs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "consignments",
+            "title": "Consignments",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"consignments\" in Freight Rate & Surcharge Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Consignments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-266-freight-rate-surcharge-audit-app",
+                    "table": "consignments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "carrier_id": "carrier_id",
+                        "lane_id": "lane_id",
+                        "tariff_id": "tariff_id",
+                        "consignment_ref": "consignment_ref",
+                        "invoice_number": "invoice_number",
+                        "dispatch_date": "dispatch_date",
+                        "invoice_date": "invoice_date",
+                        "pallets_count": "pallets_count",
+                        "actual_weight_g": "actual_weight_g",
+                        "cubic_milli_m3": "cubic_milli_m3",
+                        "volumetric_weight_g": "volumetric_weight_g",
+                        "charged_weight_g": "charged_weight_g",
+                        "billable_weight_g": "billable_weight_g",
+                        "billed_weight_g": "billed_weight_g",
+                        "tariff_code_snapshot": "tariff_code_snapshot",
+                        "tariff_revision_snapshot": "tariff_revision_snapshot",
+                        "tariff_effective_from_snapshot": "tariff_effective_from_snapshot",
+                        "tariff_effective_to_snapshot": "tariff_effective_to_snapshot",
+                        "snapshot_billing_basis": "snapshot_billing_basis",
+                        "snapshot_weight_rounding": "snapshot_weight_rounding",
+                        "snapshot_base_charge_cents": "snapshot_base_charge_cents",
+                        "snapshot_rate_per_kg_cents": "snapshot_rate_per_kg_cents",
+                        "snapshot_rate_per_pallet_cents": "snapshot_rate_per_pallet_cents",
+                        "snapshot_min_charge_cents": "snapshot_min_charge_cents",
+                        "snapshot_fuel_levy_bps": "snapshot_fuel_levy_bps",
+                        "snapshot_fuel_applies_to": "snapshot_fuel_applies_to",
+                        "snapshot_cubic_factor": "snapshot_cubic_factor",
+                        "rate_snapshot_json": "rate_snapshot_json",
+                        "expected_base_cents": "expected_base_cents",
+                        "expected_linehaul_cents": "expected_linehaul_cents",
+                        "min_charge_applied": "min_charge_applied",
+                        "expected_fuel_cents": "expected_fuel_cents",
+                        "expected_surcharges_cents": "expected_surcharges_cents",
+                        "expected_total_cents": "expected_total_cents",
+                        "billed_base_cents": "billed_base_cents",
+                        "billed_fuel_cents": "billed_fuel_cents",
+                        "billed_surcharges_cents": "billed_surcharges_cents",
+                        "billed_total_cents": "billed_total_cents",
+                        "variance_cents": "variance_cents",
+                        "audit_status": "audit_status",
+                        "approval_note": "approval_note",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref",
+                        "gst_cents": "gst_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Freight Rate & Surcharge Audit application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Consignments",
+                    "description": "Read-only reporting view bound to SQLite table \"consignments\" in Freight Rate & Surcharge Audit. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_id",
+                    "type": "linked_record",
+                    "label": "Carrier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:carriers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lane_id",
+                    "type": "linked_record",
+                    "label": "Lane",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lanes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tariff_id",
+                    "type": "linked_record",
+                    "label": "Tariff",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tariffs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "consignment_ref",
+                    "type": "short_text",
+                    "label": "Consignment Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_number",
+                    "type": "short_text",
+                    "label": "Invoice Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_date",
+                    "type": "date",
+                    "label": "Invoice Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pallets_count",
+                    "type": "number",
+                    "label": "Pallets Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_weight_g",
+                    "type": "number",
+                    "label": "Actual Weight G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cubic_milli_m3",
+                    "type": "number",
+                    "label": "Cubic Milli M3",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "volumetric_weight_g",
+                    "type": "number",
+                    "label": "Volumetric Weight G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charged_weight_g",
+                    "type": "number",
+                    "label": "Charged Weight G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billable_weight_g",
+                    "type": "number",
+                    "label": "Billable Weight G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_weight_g",
+                    "type": "number",
+                    "label": "Billed Weight G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tariff_code_snapshot",
+                    "type": "short_text",
+                    "label": "Tariff Code Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tariff_revision_snapshot",
+                    "type": "number",
+                    "label": "Tariff Revision Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tariff_effective_from_snapshot",
+                    "type": "short_text",
+                    "label": "Tariff Effective From Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tariff_effective_to_snapshot",
+                    "type": "short_text",
+                    "label": "Tariff Effective To Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_billing_basis",
+                    "type": "short_text",
+                    "label": "Snapshot Billing Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_weight_rounding",
+                    "type": "short_text",
+                    "label": "Snapshot Weight Rounding",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_base_charge_cents",
+                    "type": "number",
+                    "label": "Snapshot Base Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_rate_per_kg_cents",
+                    "type": "number",
+                    "label": "Snapshot Rate Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_rate_per_pallet_cents",
+                    "type": "number",
+                    "label": "Snapshot Rate Per Pallet (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_min_charge_cents",
+                    "type": "number",
+                    "label": "Snapshot Min Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_fuel_levy_bps",
+                    "type": "number",
+                    "label": "Snapshot Fuel Levy Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_fuel_applies_to",
+                    "type": "short_text",
+                    "label": "Snapshot Fuel Applies To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_cubic_factor",
+                    "type": "number",
+                    "label": "Snapshot Cubic Factor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_snapshot_json",
+                    "type": "long_text",
+                    "label": "Rate Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_base_cents",
+                    "type": "number",
+                    "label": "Expected Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_linehaul_cents",
+                    "type": "number",
+                    "label": "Expected Linehaul (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_charge_applied",
+                    "type": "number",
+                    "label": "Min Charge Applied",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_fuel_cents",
+                    "type": "number",
+                    "label": "Expected Fuel (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_surcharges_cents",
+                    "type": "number",
+                    "label": "Expected Surcharges (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_total_cents",
+                    "type": "number",
+                    "label": "Expected Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_base_cents",
+                    "type": "number",
+                    "label": "Billed Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_fuel_cents",
+                    "type": "number",
+                    "label": "Billed Fuel (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_surcharges_cents",
+                    "type": "number",
+                    "label": "Billed Surcharges (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_total_cents",
+                    "type": "number",
+                    "label": "Billed Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "audit_status",
+                    "type": "short_text",
+                    "label": "AUDit Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_note",
+                    "type": "short_text",
+                    "label": "Approval Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Consignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:consignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Consignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:consignments",
+                                "titleField": "invoice_number",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "surcharges",
+            "title": "Surcharges",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"surcharges\" in Freight Rate & Surcharge Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Surcharges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-266-freight-rate-surcharge-audit-app",
+                    "table": "surcharges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "consignment_id": "consignment_id",
+                        "surcharge_code": "surcharge_code",
+                        "label": "label",
+                        "fuel_eligible": "fuel_eligible",
+                        "expected_cents": "expected_cents",
+                        "billed_cents": "billed_cents",
+                        "variance_cents": "variance_cents",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Freight Rate & Surcharge Audit application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Surcharges",
+                    "description": "Read-only reporting view bound to SQLite table \"surcharges\" in Freight Rate & Surcharge Audit. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consignment_id",
+                    "type": "linked_record",
+                    "label": "Consignment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:consignments",
+                        "displayFieldIds": [
+                            "invoice_number"
+                        ]
+                    }
+                },
+                {
+                    "id": "surcharge_code",
+                    "type": "short_text",
+                    "label": "Surcharge Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fuel_eligible",
+                    "type": "number",
+                    "label": "Fuel Eligible",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_cents",
+                    "type": "number",
+                    "label": "Expected (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_cents",
+                    "type": "number",
+                    "label": "Billed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Surcharges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:surcharges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Surcharges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:surcharges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Surcharges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:surcharges",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "disputes",
+            "title": "Disputes",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"disputes\" in Freight Rate & Surcharge Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Disputes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-266-freight-rate-surcharge-audit-app",
+                    "table": "disputes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "consignment_id": "consignment_id",
+                        "carrier_id": "carrier_id",
+                        "dispute_ref": "dispute_ref",
+                        "reason_code": "reason_code",
+                        "reason_detail": "reason_detail",
+                        "disputed_cents": "disputed_cents",
+                        "expected_total_cents_snapshot": "expected_total_cents_snapshot",
+                        "billed_total_cents_snapshot": "billed_total_cents_snapshot",
+                        "breakdown_snapshot_json": "breakdown_snapshot_json",
+                        "status": "status",
+                        "credit_note_ref": "credit_note_ref",
+                        "credited_cents": "credited_cents",
+                        "opened_by": "opened_by",
+                        "reviewed_by": "reviewed_by",
+                        "resolution_note": "resolution_note",
+                        "submitted_at": "submitted_at",
+                        "resolved_at": "resolved_at",
+                        "carrier_response_ref": "carrier_response_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Freight Rate & Surcharge Audit application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Disputes",
+                    "description": "Read-only reporting view bound to SQLite table \"disputes\" in Freight Rate & Surcharge Audit. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consignment_id",
+                    "type": "linked_record",
+                    "label": "Consignment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:consignments",
+                        "displayFieldIds": [
+                            "invoice_number"
+                        ]
+                    }
+                },
+                {
+                    "id": "carrier_id",
+                    "type": "linked_record",
+                    "label": "Carrier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:carriers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispute_ref",
+                    "type": "short_text",
+                    "label": "Dispute Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_detail",
+                    "type": "long_text",
+                    "label": "Reason Detail",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_cents",
+                    "type": "number",
+                    "label": "Disputed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_total_cents_snapshot",
+                    "type": "number",
+                    "label": "Expected Total (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_total_cents_snapshot",
+                    "type": "number",
+                    "label": "Billed Total (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "breakdown_snapshot_json",
+                    "type": "long_text",
+                    "label": "Breakdown Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_note_ref",
+                    "type": "short_text",
+                    "label": "Credit Note Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credited_cents",
+                    "type": "number",
+                    "label": "Credited (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_by",
+                    "type": "short_text",
+                    "label": "Opened By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_at",
+                    "type": "short_text",
+                    "label": "Submitted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_response_ref",
+                    "type": "short_text",
+                    "label": "Carrier Response Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Disputes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:disputes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Disputes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:disputes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Disputes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:disputes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-266-freight-rate-surcharge-audit-app",
+            "name": "Freight Rate & Surcharge Audit",
+            "description": "Replay charged weight, lane rates, fuel add-ons, and minimums against dated carrier rate cards. Snapshot rate rules so later tariff edits leave historical audits reproducible and export disputed consignment breakdowns.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-266-freight-rate-surcharge-audit-forms",
+            "name": "Freight Rate & Surcharge Audit Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Freight Rate & Surcharge Audit's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-266-freight-rate-surcharge-audit-app",
+                "linkedSoftnAppId": "@packApp:fl-266-freight-rate-surcharge-audit-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "carriers",
+                    "displayName": "Carriers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lanes",
+                    "displayName": "Lanes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "tariffs",
+                    "displayName": "Tariffs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "consignments",
+                    "displayName": "Consignments",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "surcharges",
+                    "displayName": "Surcharges",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "disputes",
+                    "displayName": "Disputes",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_carriers",
+                    "kind": "chart",
+                    "name": "Total Carriers",
+                    "spec": {
+                        "formId": "@pack:carriers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_carriers",
+                    "kind": "chart",
+                    "name": "Carriers by Status",
+                    "spec": {
+                        "formId": "@pack:carriers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_lanes",
+                    "kind": "chart",
+                    "name": "Total Lanes",
+                    "spec": {
+                        "formId": "@pack:lanes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_lanes",
+                    "kind": "chart",
+                    "name": "Lanes by Status",
+                    "spec": {
+                        "formId": "@pack:lanes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_tariffs",
+                    "kind": "chart",
+                    "name": "Total Tariffs",
+                    "spec": {
+                        "formId": "@pack:tariffs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_consignments",
+                    "kind": "chart",
+                    "name": "Total Consignments",
+                    "spec": {
+                        "formId": "@pack:consignments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Carriers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Carriers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Lanes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lanes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Lanes by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:lanes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Tariffs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tariffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Consignments",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:consignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "lanes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lanes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tariffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tariffs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "consignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "consignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "surcharges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "surcharges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "disputes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "disputes",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lanes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lanes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tariffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tariffs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "consignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "consignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "surcharges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "surcharges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "disputes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "disputes",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

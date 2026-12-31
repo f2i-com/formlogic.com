@@ -1,0 +1,40 @@
+{
+  "id": "fl-194-stage-crew-cues",
+  "slug": "fl-194-stage-crew-cues",
+  "catalogueId": "FL-194",
+  "name": "Stage Crew Calls & Production Cues",
+  "shortName": "Stage Crew Calls & Production Cues",
+  "description": "Stage manager cue sequence editor, script scenes, department crew calls and acknowledgements, rehearsal notes, and immutable frozen performance running sheets.",
+  "icon": "Clapperboard",
+  "category": "Events & entertainment",
+  "tags": [
+    "stage manager",
+    "theatre production",
+    "cues",
+    "call sheets",
+    "running sheet"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-194-stage-crew-cues.softn",
+  "softnArchiveSha256": "9a77885d40f44420c18bbb289d6d2d7213db84b727a984ee6f4555091641b1fb",
+  "softnPackAppId": "fl-194-stage-crew-cues-app",
+  "formsPackAppId": "fl-194-stage-crew-cues-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "productions",
+    "scenes",
+    "cues",
+    "editions",
+    "calls",
+    "notes"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

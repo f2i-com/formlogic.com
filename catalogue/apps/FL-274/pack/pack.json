@@ -1,0 +1,65 @@
+{
+    "id": "fl-274-apartment-move-in-lift-bookings",
+    "slug": "fl-274-apartment-move-in-lift-bookings",
+    "catalogueId": "FL-274",
+    "name": "Apartment Move-In & Lift Bookings",
+    "shortName": "Apartment Move-In & Lift Bookings",
+    "description": "Reserve goods lifts, loading zones, and concierge windows together with automatic turnaround buffer clash detection, protection setup tracking, pre- and post-move condition inspections, and a shared day timeline view.",
+    "icon": "Building2",
+    "category": "Building and property",
+    "tags": [
+        "fl-274",
+        "strata",
+        "building-management",
+        "lift-bookings",
+        "loading-zone",
+        "move-in"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-274-apartment-move-in-lift-bookings.softn",
+    "softnArchiveSha256": "43298fb13e1acc7d51b666d58c432693886418b1f51e1d1d573ba5bf3952340c",
+    "softnPackAppId": "fl-274-apartment-move-in-lift-bookings-app",
+    "formsPackAppId": "fl-274-apartment-move-in-lift-bookings-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "buildings": 2,
+            "units": 5,
+            "lifts": 3,
+            "loading_zones": 3,
+            "moves": 4,
+            "inspections": 3
+        }
+    },
+    "tables": [
+        "buildings",
+        "units",
+        "lifts",
+        "loading_zones",
+        "moves",
+        "inspections"
+    ],
+    "writableTables": [
+        "buildings"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

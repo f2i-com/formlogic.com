@@ -1,0 +1,62 @@
+{
+    "id": "fl-305-manufacturer-warranty-labour-claims",
+    "slug": "fl-305-manufacturer-warranty-labour-claims",
+    "catalogueId": "FL-305",
+    "name": "Manufacturer Warranty Labour Claims",
+    "shortName": "Manufacturer Warranty Labour Claims",
+    "description": "Built for authorised repair workshops and appliance service agents. Register product serials and completed repairs, manage versioned manufacturer labour allowances, separate worked, eligible, submitted, accepted, and reimbursed amounts across multi-line claims, collect local evidence checklists, record partial decisions, appeals, and replacement decisions without losing history, and reconcile duplicate-safe receipts locally.",
+    "icon": "Layers",
+    "category": "Field service and call-outs",
+    "tags": [
+        "fl-305"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-305-manufacturer-warranty-labour-claims.softn",
+    "softnArchiveSha256": "830beb9d4dec84544d753ed8751fd139e273aea423d0db03d9863870eec55122",
+    "softnPackAppId": "fl-305-manufacturer-warranty-labour-claims-app",
+    "formsPackAppId": "fl-305-manufacturer-warranty-labour-claims-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/sample/load",
+        "resetEndpoint": "/api/sample/reset",
+        "expectedRows": {
+            "product_serials": 3,
+            "claim_codes": 4,
+            "allowances": 5,
+            "repairs": 3,
+            "claims": 3,
+            "claim_lines": 4,
+            "evidence": 6,
+            "decisions": 4,
+            "receipts": 2
+        }
+    },
+    "tables": [
+        "product_serials",
+        "claim_codes",
+        "allowances",
+        "repairs",
+        "claims",
+        "claim_lines",
+        "evidence",
+        "decisions",
+        "receipts"
+    ],
+    "writableTables": [
+        "product_serials"
+    ],
+    "formCount": 9,
+    "appCount": 2,
+    "screenshots": []
+}

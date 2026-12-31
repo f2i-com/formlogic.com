@@ -1,0 +1,60 @@
+{
+    "id": "fl-418-online-promotion-stacking-preview",
+    "slug": "fl-418-online-promotion-stacking-preview",
+    "catalogueId": "FL-418",
+    "name": "Online Promotion Stacking Preview",
+    "shortName": "Online Promotion Stacking Preview",
+    "description": "Test discount codes against synthetic sample baskets, preview exclusion and priority stacking rules, verify exact sequential discount order, and flag offers that cut deeper than intended without touching live checkout or pricing.",
+    "icon": "Percent",
+    "category": "Online stores and catalogue teams",
+    "tags": [
+        "fl-418"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-418-online-promotion-stacking-preview.softn",
+    "softnArchiveSha256": "9c72b45df268ed3ece20bdaf66f19426ee5482a4d661ddc8a18fb7df4a13e5bc",
+    "softnPackAppId": "fl-418-online-promotion-stacking-preview-app",
+    "formsPackAppId": "fl-418-online-promotion-stacking-preview-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "campaigns": 2,
+            "promotion_rules": 3,
+            "eligibility_criteria": 3,
+            "coupons": 3,
+            "sample_baskets": 2,
+            "preview_results": 3
+        }
+    },
+    "tables": [
+        "campaigns",
+        "promotion_rules",
+        "eligibility_criteria",
+        "coupons",
+        "sample_baskets",
+        "preview_results"
+    ],
+    "writableTables": [
+        "campaigns"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

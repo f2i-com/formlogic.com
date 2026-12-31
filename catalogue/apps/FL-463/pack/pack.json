@@ -1,0 +1,68 @@
+{
+    "id": "fl-463-hire-yard-return-turnaround-board",
+    "slug": "fl-463-hire-yard-return-turnaround-board",
+    "catalogueId": "FL-463",
+    "name": "Hire Yard Turnaround",
+    "shortName": "Hire Yard Turnaround",
+    "description": "Track returned hire fleet units through wash bays, missing accessory recovery, safety inspection, and explicit staff release clearance. Compare sequential expected ready time against the next promised pickup, flag shortfall minutes immediately, assemble ranked substitute shortlists, and seal immutable turnaround clearance dossiers.",
+    "icon": "Wrench",
+    "category": "Equipment hire and rental yards",
+    "tags": [
+        "fl-463",
+        "equipment-hire",
+        "rental-yard",
+        "turnaround",
+        "wash-bay",
+        "inspection",
+        "substitute-shortlist"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-463-hire-yard-return-turnaround-board.softn",
+    "softnArchiveSha256": "bbdc0c488cf0fefbd7f4ccb685eb1f831068b7ea0ea23cd11e0f0bc925210ed5",
+    "softnPackAppId": "fl-463-hire-yard-return-turnaround-board-app",
+    "formsPackAppId": "fl-463-hire-yard-return-turnaround-board-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Perth",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "assets": 4,
+            "yard_bays": 3,
+            "next_bookings": 3,
+            "return_turnarounds": 3,
+            "turnaround_tasks": 6,
+            "turnaround_inspections": 2,
+            "turnaround_releases": 1
+        }
+    },
+    "tables": [
+        "assets",
+        "yard_bays",
+        "next_bookings",
+        "return_turnarounds",
+        "turnaround_tasks",
+        "turnaround_inspections",
+        "turnaround_releases"
+    ],
+    "writableTables": [
+        "assets"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

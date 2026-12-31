@@ -1,0 +1,42 @@
+{
+  "id": "fl-181-club-membership-renewals",
+  "slug": "fl-181-club-membership-renewals",
+  "catalogueId": "FL-181",
+  "name": "Club Membership & Renewal Administration",
+  "shortName": "Club Membership & Renewal Administration",
+  "description": "Club secretaries manage individual, family and life memberships in one register. Renewals preserve prior years and linked household members. A check-in screen shows membership status while the treasurer reconciles payments and exports a list of unpaid renewals.",
+  "icon": "Users",
+  "category": "Community organisations & membership",
+  "tags": [
+    "association management",
+    "member dues",
+    "family membership",
+    "club renewals"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-181-club-membership-renewals.softn",
+  "softnArchiveSha256": "81d624cb0ce6afbdb6ebf2f38f2a8fe64a844046f5616591254f68902c446a47",
+  "softnPackAppId": "fl-181-club-membership-renewals-app",
+  "formsPackAppId": "fl-181-club-membership-renewals-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "plans",
+    "membership_seasons",
+    "households",
+    "members",
+    "renewals",
+    "renewal_coverages",
+    "fee_charges",
+    "payments",
+    "check_ins"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

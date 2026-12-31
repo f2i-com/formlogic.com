@@ -1,0 +1,65 @@
+{
+    "id": "fl-320-takeaway-menu-availability-across-channels",
+    "slug": "fl-320-takeaway-menu-availability-across-channels",
+    "catalogueId": "FL-320",
+    "name": "Takeaway Menu Availability Across Channels",
+    "shortName": "Takeaway Menu Availability Across Channels",
+    "description": "Use one ingredient shortage to generate a channel-by-channel list of affected dishes and listings. Track when staff confirm each removal or reinstatement across counter, online, and phone channels while keeping unaffected variants available.",
+    "icon": "Utensils",
+    "category": "Cafés and commercial kitchens",
+    "tags": [
+        "fl-320",
+        "takeaway",
+        "menu-availability",
+        "ingredient-shortage",
+        "channel-checklist",
+        "hospitality"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-320-takeaway-menu-availability-across-channels.softn",
+    "softnArchiveSha256": "56f8af0423b707a0d432fc3e0b6f59128698b7851fd6935b26af4ac150abbe02",
+    "softnPackAppId": "fl-320-takeaway-menu-availability-across-channels-app",
+    "formsPackAppId": "fl-320-takeaway-menu-availability-across-channels-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "ingredients": 4,
+            "channels": 3,
+            "menu_items": 4,
+            "recipe_options": 7,
+            "pauses": 2,
+            "confirmations": 10
+        }
+    },
+    "tables": [
+        "ingredients",
+        "channels",
+        "menu_items",
+        "recipe_options",
+        "pauses",
+        "confirmations"
+    ],
+    "writableTables": [
+        "ingredients"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

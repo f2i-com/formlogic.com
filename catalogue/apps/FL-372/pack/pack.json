@@ -1,0 +1,67 @@
+{
+    "id": "fl-372-community-time-bank",
+    "slug": "fl-372-community-time-bank",
+    "catalogueId": "FL-372",
+    "name": "Community Time Bank",
+    "shortName": "Community Time Bank",
+    "description": "Let neighbours offer time, request help, and confirm bilateral skill exchanges together. Maintain transferable time credits in a balanced double-entry minute ledger with linked reversals and immutable private activity statements.",
+    "icon": "Clock",
+    "category": "Membership and community programmes",
+    "tags": [
+        "fl-372",
+        "time-bank",
+        "community",
+        "skill-exchange",
+        "mutual-aid",
+        "time-credits"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-372-community-time-bank.softn",
+    "softnArchiveSha256": "8dcfa9e634bd716b424e136966f6bb5286f58253efa3aa3d06602a735c1e681d",
+    "softnPackAppId": "fl-372-community-time-bank-app",
+    "formsPackAppId": "fl-372-community-time-bank-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "members": 5,
+            "offers": 5,
+            "requests": 4,
+            "exchanges": 5,
+            "confirmations": 9,
+            "ledger_entries": 10,
+            "member_statements": 2
+        }
+    },
+    "tables": [
+        "members",
+        "offers",
+        "requests",
+        "exchanges",
+        "confirmations",
+        "ledger_entries",
+        "member_statements"
+    ],
+    "writableTables": [
+        "members"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

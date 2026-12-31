@@ -1,0 +1,2097 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-107-farm-gate-egg-sales",
+        "name": "FL-107 · Farm Gate Egg Sales & Packing Register (SoftN + Reports)",
+        "description": "Farm gate egg collection, grading, carton packing, and order workbench where producers tally eggs by flock, pack exact cartons with tracked loose remainders, reference collection batches on packing labels, assign cartons to retail and wholesale orders, and reconcile daily packed eggs, loose eggs, and losses. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-107",
+            "FL-107",
+            "egg producer",
+            "carton tracking",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "flocks",
+            "title": "Flocks",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"flocks\" in FL-107 · Farm Gate Egg Sales & Packing Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Flocks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-107-farm-gate-egg-sales-app",
+                    "table": "flocks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "flock_code": "flock_code",
+                        "name": "name",
+                        "breed": "breed",
+                        "hen_count": "hen_count",
+                        "housing_system": "housing_system",
+                        "paddock_location": "paddock_location",
+                        "stamp_suffix": "stamp_suffix",
+                        "biosecurity_url": "biosecurity_url",
+                        "feed_cost_dozen_cents": "feed_cost_dozen_cents",
+                        "notes": "notes",
+                        "internal_owner_notes": "internal_owner_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-107 · Farm Gate Egg Sales & Packing Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Flocks",
+                    "description": "Read-only reporting view bound to SQLite table \"flocks\" in FL-107 · Farm Gate Egg Sales & Packing Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flock_code",
+                    "type": "short_text",
+                    "label": "Flock Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "breed",
+                    "type": "short_text",
+                    "label": "Breed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hen_count",
+                    "type": "number",
+                    "label": "Hen Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "housing_system",
+                    "type": "short_text",
+                    "label": "Housing System",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paddock_location",
+                    "type": "short_text",
+                    "label": "Paddock Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stamp_suffix",
+                    "type": "short_text",
+                    "label": "Stamp Suffix",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "biosecurity_url",
+                    "type": "url",
+                    "label": "Biosecurity URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feed_cost_dozen_cents",
+                    "type": "number",
+                    "label": "Feed Cost Dozen (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_owner_notes",
+                    "type": "long_text",
+                    "label": "Internal Owner Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Flocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:flocks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Flocks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:flocks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Flocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:flocks",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "grades",
+            "title": "Grades",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"grades\" in FL-107 · Farm Gate Egg Sales & Packing Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Grades",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-107-farm-gate-egg-sales-app",
+                    "table": "grades",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "grade_code": "grade_code",
+                        "name": "name",
+                        "min_weight_g": "min_weight_g",
+                        "carton_weight_dozen_g": "carton_weight_dozen_g",
+                        "retail_price_dozen_cents": "retail_price_dozen_cents",
+                        "wholesale_price_dozen_cents": "wholesale_price_dozen_cents",
+                        "carton_cost_cents": "carton_cost_cents",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-107 · Farm Gate Egg Sales & Packing Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Grades",
+                    "description": "Read-only reporting view bound to SQLite table \"grades\" in FL-107 · Farm Gate Egg Sales & Packing Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_code",
+                    "type": "short_text",
+                    "label": "Grade Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "min_weight_g",
+                    "type": "number",
+                    "label": "Min Weight G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carton_weight_dozen_g",
+                    "type": "number",
+                    "label": "Carton Weight Dozen G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retail_price_dozen_cents",
+                    "type": "number",
+                    "label": "Retail Price Dozen (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_price_dozen_cents",
+                    "type": "number",
+                    "label": "Wholesale Price Dozen (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carton_cost_cents",
+                    "type": "number",
+                    "label": "Carton Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Grades by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:grades",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collections",
+            "title": "Collections",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in FL-107 · Farm Gate Egg Sales & Packing Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-107-farm-gate-egg-sales-app",
+                    "table": "collections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "batch_code": "batch_code",
+                        "flock_id": "flock_id",
+                        "collection_date": "collection_date",
+                        "shift": "shift",
+                        "total_collected_eggs": "total_collected_eggs",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "stamp_batch_ref": "stamp_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-107 · Farm Gate Egg Sales & Packing Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collections",
+                    "description": "Read-only reporting view bound to SQLite table \"collections\" in FL-107 · Farm Gate Egg Sales & Packing Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_code",
+                    "type": "short_text",
+                    "label": "Batch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "flock_id",
+                    "type": "linked_record",
+                    "label": "Flock",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:flocks",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "collection_date",
+                    "type": "date",
+                    "label": "Collection Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift",
+                    "type": "short_text",
+                    "label": "Shift",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_collected_eggs",
+                    "type": "number",
+                    "label": "Total Collected Eggs",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stamp_batch_ref",
+                    "type": "short_text",
+                    "label": "Stamp Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Collections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collections",
+                                "titleField": "batch_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cartons",
+            "title": "Cartons",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cartons\" in FL-107 · Farm Gate Egg Sales & Packing Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cartons",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-107-farm-gate-egg-sales-app",
+                    "table": "cartons",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pack_lot_code": "pack_lot_code",
+                        "collection_id": "collection_id",
+                        "flock_id": "flock_id",
+                        "grade_id": "grade_id",
+                        "packed_date": "packed_date",
+                        "best_before_date": "best_before_date",
+                        "eggs_submitted": "eggs_submitted",
+                        "pack_size": "pack_size",
+                        "cartons_packed": "cartons_packed",
+                        "loose_eggs_remainder": "loose_eggs_remainder",
+                        "cartons_assigned": "cartons_assigned",
+                        "stamp_code": "stamp_code",
+                        "packed_by": "packed_by",
+                        "unit_packaging_cost_cents_snapshot": "unit_packaging_cost_cents_snapshot",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-107 · Farm Gate Egg Sales & Packing Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cartons",
+                    "description": "Read-only reporting view bound to SQLite table \"cartons\" in FL-107 · Farm Gate Egg Sales & Packing Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_lot_code",
+                    "type": "short_text",
+                    "label": "Pack Lot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_id",
+                    "type": "linked_record",
+                    "label": "Collection",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:collections",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "flock_id",
+                    "type": "linked_record",
+                    "label": "Flock",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:flocks",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "grade_id",
+                    "type": "linked_record",
+                    "label": "Grade",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grades",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "packed_date",
+                    "type": "date",
+                    "label": "Packed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "best_before_date",
+                    "type": "date",
+                    "label": "Best Before Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "eggs_submitted",
+                    "type": "number",
+                    "label": "Eggs Submitted",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_size",
+                    "type": "number",
+                    "label": "Pack Size",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cartons_packed",
+                    "type": "number",
+                    "label": "Cartons Packed",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loose_eggs_remainder",
+                    "type": "number",
+                    "label": "Loose Eggs Remainder",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cartons_assigned",
+                    "type": "number",
+                    "label": "Cartons Assigned",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stamp_code",
+                    "type": "short_text",
+                    "label": "Stamp Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packed_by",
+                    "type": "short_text",
+                    "label": "Packed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_packaging_cost_cents_snapshot",
+                    "type": "number",
+                    "label": "Unit Packaging Cost (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cartons",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cartons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cartons by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cartons",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cartons",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cartons",
+                                "titleField": "pack_lot_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-107 · Farm Gate Egg Sales & Packing Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-107-farm-gate-egg-sales-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_ref": "order_ref",
+                        "carton_id": "carton_id",
+                        "grade_id": "grade_id",
+                        "flock_id": "flock_id",
+                        "channel": "channel",
+                        "customer_name": "customer_name",
+                        "customer_email": "customer_email",
+                        "customer_phone": "customer_phone",
+                        "owner_user_id": "owner_user_id",
+                        "order_date": "order_date",
+                        "delivery_date": "delivery_date",
+                        "pack_size_snapshot": "pack_size_snapshot",
+                        "cartons_qty": "cartons_qty",
+                        "eggs_total": "eggs_total",
+                        "unit_price_cents": "unit_price_cents",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_percent_snapshot": "gst_percent_snapshot",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "unit_cost_cents_snapshot": "unit_cost_cents_snapshot",
+                        "external_po_ref": "external_po_ref",
+                        "status": "status",
+                        "payment_status": "payment_status",
+                        "notes": "notes",
+                        "internal_owner_notes": "internal_owner_notes",
+                        "cancellation_reason": "cancellation_reason",
+                        "cancelled_at": "cancelled_at",
+                        "packing_label_url": "packing_label_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-107 · Farm Gate Egg Sales & Packing Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-107 · Farm Gate Egg Sales & Packing Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_ref",
+                    "type": "short_text",
+                    "label": "Order Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "carton_id",
+                    "type": "linked_record",
+                    "label": "Carton",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cartons",
+                        "displayFieldIds": [
+                            "pack_lot_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "grade_id",
+                    "type": "linked_record",
+                    "label": "Grade",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grades",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "flock_id",
+                    "type": "linked_record",
+                    "label": "Flock",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:flocks",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_phone",
+                    "type": "phone",
+                    "label": "Customer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_date",
+                    "type": "date",
+                    "label": "Order Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_size_snapshot",
+                    "type": "number",
+                    "label": "Pack Size Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cartons_qty",
+                    "type": "number",
+                    "label": "Cartons Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "eggs_total",
+                    "type": "number",
+                    "label": "Eggs Total",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_percent_snapshot",
+                    "type": "number",
+                    "label": "GST Percent Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents_snapshot",
+                    "type": "number",
+                    "label": "Unit Cost (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_po_ref",
+                    "type": "short_text",
+                    "label": "External PO Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_owner_notes",
+                    "type": "long_text",
+                    "label": "Internal Owner Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packing_label_url",
+                    "type": "url",
+                    "label": "Packing Label URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "losses",
+            "title": "Losses",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"losses\" in FL-107 · Farm Gate Egg Sales & Packing Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Losses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-107-farm-gate-egg-sales-app",
+                    "table": "losses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "loss_ref": "loss_ref",
+                        "collection_id": "collection_id",
+                        "flock_id": "flock_id",
+                        "loss_date": "loss_date",
+                        "loss_type": "loss_type",
+                        "eggs_lost": "eggs_lost",
+                        "reason": "reason",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-107 · Farm Gate Egg Sales & Packing Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Losses",
+                    "description": "Read-only reporting view bound to SQLite table \"losses\" in FL-107 · Farm Gate Egg Sales & Packing Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loss_ref",
+                    "type": "short_text",
+                    "label": "Loss Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_id",
+                    "type": "linked_record",
+                    "label": "Collection",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:collections",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "flock_id",
+                    "type": "linked_record",
+                    "label": "Flock",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:flocks",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loss_date",
+                    "type": "date",
+                    "label": "Loss Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loss_type",
+                    "type": "short_text",
+                    "label": "Loss Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eggs_lost",
+                    "type": "number",
+                    "label": "Eggs Lost",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Losses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:losses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Losses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:losses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Losses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:losses",
+                                "titleField": "loss_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-107 · Farm Gate Egg Sales & Packing Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-107-farm-gate-egg-sales-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_ref": "payment_ref",
+                        "order_id": "order_id",
+                        "owner_user_id": "owner_user_id",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference_no": "reference_no",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-107 · Farm Gate Egg Sales & Packing Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-107 · Farm Gate Egg Sales & Packing Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_no",
+                    "type": "short_text",
+                    "label": "Reference No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "payment_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-107-farm-gate-egg-sales-app",
+            "name": "FL-107 · Farm Gate Egg Sales & Packing Register",
+            "description": "Farm gate egg collection, grading, carton packing, and order workbench where producers tally eggs by flock, pack exact cartons with tracked loose remainders, reference collection batches on packing labels, assign cartons to retail and wholesale orders, and reconcile daily packed eggs, loose eggs, and losses.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-107-farm-gate-egg-sales-forms",
+            "name": "FL-107 · Farm Gate Egg Sales & Packing Register Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-107 · Farm Gate Egg Sales & Packing Register's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-107-farm-gate-egg-sales-app",
+                "linkedSoftnAppId": "@packApp:fl-107-farm-gate-egg-sales-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "flocks",
+                    "displayName": "Flocks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "grades",
+                    "displayName": "Grades",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collections",
+                    "displayName": "Collections",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cartons",
+                    "displayName": "Cartons",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "losses",
+                    "displayName": "Losses",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_flocks",
+                    "kind": "chart",
+                    "name": "Total Flocks",
+                    "spec": {
+                        "formId": "@pack:flocks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_flocks",
+                    "kind": "chart",
+                    "name": "Flocks by Status",
+                    "spec": {
+                        "formId": "@pack:flocks",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_grades",
+                    "kind": "chart",
+                    "name": "Total Grades",
+                    "spec": {
+                        "formId": "@pack:grades",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_grades",
+                    "kind": "chart",
+                    "name": "Grades by Status",
+                    "spec": {
+                        "formId": "@pack:grades",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_collections",
+                    "kind": "chart",
+                    "name": "Total Collections",
+                    "spec": {
+                        "formId": "@pack:collections",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_cartons",
+                    "kind": "chart",
+                    "name": "Total Cartons",
+                    "spec": {
+                        "formId": "@pack:cartons",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Flocks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:flocks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Flocks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:flocks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Grades",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Grades by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Collections",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Cartons",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:cartons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "flocks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "flocks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cartons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cartons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "losses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "losses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "flocks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "flocks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cartons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cartons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "losses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "losses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

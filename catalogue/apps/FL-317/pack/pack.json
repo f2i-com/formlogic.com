@@ -1,0 +1,56 @@
+{
+    "id": "fl-317-caf-coffee-machine-placement-agreements",
+    "slug": "fl-317-caf-coffee-machine-placement-agreements",
+    "catalogueId": "FL-317",
+    "name": "Café Coffee Machine Placement Agreements",
+    "shortName": "Café Coffee Machine Placement Agreements",
+    "description": "Manage loaned espresso machines assigned to wholesale cafés under dated supply agreements, compare actual delivered coffee less returns with minimum monthly volume commitments, preserve historical café results across machine relocations, and flag service and ownership review dates.",
+    "icon": "Layers",
+    "category": "Cafés & Commercial Kitchens",
+    "tags": [
+        "fl-317"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-317-caf-coffee-machine-placement-agreements.softn",
+    "softnArchiveSha256": "63529a4201827584ac5c50f58484a86f006d7256bf78399b9a47ed5fd02b5abb",
+    "softnPackAppId": "fl-317-caf-coffee-machine-placement-agreements-app",
+    "formsPackAppId": "fl-317-caf-coffee-machine-placement-agreements-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "cafes": 3,
+            "machines": 3,
+            "placements": 3,
+            "volume_commitments": 3,
+            "deliveries": 5,
+            "returns": 2
+        }
+    },
+    "tables": [
+        "cafes",
+        "machines",
+        "placements",
+        "volume_commitments",
+        "deliveries",
+        "returns"
+    ],
+    "writableTables": [
+        "cafes"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

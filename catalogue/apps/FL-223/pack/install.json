@@ -1,0 +1,2698 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-223-translation-bilingual-delivery",
+        "name": "FL-223 · Translation Quotes & Bilingual Delivery (SoftN + Reports)",
+        "description": "Translation agency and localisation console featuring language pair word-rate pricing, bilingual glossary agreement, a source-to-target file matrix, atomic source revision tracking that automatically reopens approved translations for language review, immutable paired delivery manifests, manual client invoicing, and formula-safe pure-PHP CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-223",
+            "FL-223",
+            "translator",
+            "localisation agency",
+            "bilingual delivery",
+            "translation quotes",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "languages",
+            "title": "Languages",
+            "icon": "Languages",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"languages\" in FL-223 · Translation Quotes & Bilingual Delivery.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Languages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-223-translation-bilingual-delivery-app",
+                    "table": "languages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pair_code": "pair_code",
+                        "source_lang_code": "source_lang_code",
+                        "source_lang_name": "source_lang_name",
+                        "target_lang_code": "target_lang_code",
+                        "target_lang_name": "target_lang_name",
+                        "rate_per_word_cents": "rate_per_word_cents",
+                        "review_rate_per_word_cents": "review_rate_per_word_cents",
+                        "minimum_charge_cents": "minimum_charge_cents",
+                        "default_turnaround_days": "default_turnaround_days",
+                        "certification_available": "certification_available",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-223 · Translation Quotes & Bilingual Delivery application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Languages",
+                    "description": "Read-only reporting view bound to SQLite table \"languages\" in FL-223 · Translation Quotes & Bilingual Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pair_code",
+                    "type": "short_text",
+                    "label": "Pair Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_lang_code",
+                    "type": "short_text",
+                    "label": "Source Lang Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_lang_name",
+                    "type": "short_text",
+                    "label": "Source Lang Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_lang_code",
+                    "type": "short_text",
+                    "label": "Target Lang Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_lang_name",
+                    "type": "short_text",
+                    "label": "Target Lang Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_per_word_cents",
+                    "type": "number",
+                    "label": "Rate Per Word (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_rate_per_word_cents",
+                    "type": "number",
+                    "label": "Review Rate Per Word (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "minimum_charge_cents",
+                    "type": "number",
+                    "label": "Minimum Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_turnaround_days",
+                    "type": "number",
+                    "label": "Default Turnaround Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "certification_available",
+                    "type": "number",
+                    "label": "Certification Available",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Languages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:languages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Languages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:languages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Languages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:languages",
+                                "titleField": "pair_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "projects",
+            "title": "Projects",
+            "icon": "Languages",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"projects\" in FL-223 · Translation Quotes & Bilingual Delivery.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Projects",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-223-translation-bilingual-delivery-app",
+                    "table": "projects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "project_code": "project_code",
+                        "title": "title",
+                        "client_name": "client_name",
+                        "client_org": "client_org",
+                        "client_email": "client_email",
+                        "client_phone": "client_phone",
+                        "owner_user_id": "owner_user_id",
+                        "source_lang_code": "source_lang_code",
+                        "source_lang_name": "source_lang_name",
+                        "glossary_terms_json": "glossary_terms_json",
+                        "glossary_agreed": "glossary_agreed",
+                        "glossary_agreed_at": "glossary_agreed_at",
+                        "glossary_agreed_by": "glossary_agreed_by",
+                        "quote_status": "quote_status",
+                        "quote_subtotal_cents": "quote_subtotal_cents",
+                        "quote_gst_cents": "quote_gst_cents",
+                        "quote_total_cents": "quote_total_cents",
+                        "quote_valid_until": "quote_valid_until",
+                        "quote_accepted_at": "quote_accepted_at",
+                        "quote_accepted_by": "quote_accepted_by",
+                        "due_date": "due_date",
+                        "delivery_method": "delivery_method",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner",
+                        "delivery_manifest_ref": "delivery_manifest_ref",
+                        "po_reference": "po_reference"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-223 · Translation Quotes & Bilingual Delivery application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Projects",
+                    "description": "Read-only reporting view bound to SQLite table \"projects\" in FL-223 · Translation Quotes & Bilingual Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_code",
+                    "type": "short_text",
+                    "label": "Project Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_org",
+                    "type": "short_text",
+                    "label": "Client Org",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_email",
+                    "type": "email",
+                    "label": "Client Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_phone",
+                    "type": "phone",
+                    "label": "Client Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_lang_code",
+                    "type": "short_text",
+                    "label": "Source Lang Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_lang_name",
+                    "type": "short_text",
+                    "label": "Source Lang Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "glossary_terms_json",
+                    "type": "long_text",
+                    "label": "Glossary Terms Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "glossary_agreed",
+                    "type": "number",
+                    "label": "Glossary Agreed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "glossary_agreed_at",
+                    "type": "short_text",
+                    "label": "Glossary Agreed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "glossary_agreed_by",
+                    "type": "short_text",
+                    "label": "Glossary Agreed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_status",
+                    "type": "short_text",
+                    "label": "Quote Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_subtotal_cents",
+                    "type": "number",
+                    "label": "Quote Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_gst_cents",
+                    "type": "number",
+                    "label": "Quote GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_total_cents",
+                    "type": "number",
+                    "label": "Quote Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_valid_until",
+                    "type": "short_text",
+                    "label": "Quote Valid Until",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_accepted_at",
+                    "type": "short_text",
+                    "label": "Quote Accepted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_accepted_by",
+                    "type": "short_text",
+                    "label": "Quote Accepted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_method",
+                    "type": "short_text",
+                    "label": "Delivery Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_manifest_ref",
+                    "type": "short_text",
+                    "label": "Delivery Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "po_reference",
+                    "type": "short_text",
+                    "label": "PO Reference",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Projects by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:projects",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "documents",
+            "title": "Documents",
+            "icon": "Languages",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"documents\" in FL-223 · Translation Quotes & Bilingual Delivery.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Documents",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-223-translation-bilingual-delivery-app",
+                    "table": "documents",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "doc_code": "doc_code",
+                        "project_id": "project_id",
+                        "owner_user_id": "owner_user_id",
+                        "title": "title",
+                        "file_name": "file_name",
+                        "file_format": "file_format",
+                        "word_count": "word_count",
+                        "char_count": "char_count",
+                        "current_source_version_id": "current_source_version_id",
+                        "current_source_revision": "current_source_revision",
+                        "source_file_url": "source_file_url",
+                        "is_internal": "is_internal",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-223 · Translation Quotes & Bilingual Delivery application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Documents",
+                    "description": "Read-only reporting view bound to SQLite table \"documents\" in FL-223 · Translation Quotes & Bilingual Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "doc_code",
+                    "type": "short_text",
+                    "label": "Doc Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_name",
+                    "type": "short_text",
+                    "label": "File Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_format",
+                    "type": "short_text",
+                    "label": "File Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "word_count",
+                    "type": "number",
+                    "label": "Word Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "char_count",
+                    "type": "number",
+                    "label": "Char Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_source_version_id",
+                    "type": "short_text",
+                    "label": "Current Source Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_source_revision",
+                    "type": "number",
+                    "label": "Current Source Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_file_url",
+                    "type": "url",
+                    "label": "Source File URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Documents",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:documents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Documents by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:documents",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Documents",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:documents",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assignments",
+            "title": "Assignments",
+            "icon": "Languages",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-223 · Translation Quotes & Bilingual Delivery.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assignments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-223-translation-bilingual-delivery-app",
+                    "table": "assignments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "assignment_code": "assignment_code",
+                        "project_id": "project_id",
+                        "document_id": "document_id",
+                        "language_id": "language_id",
+                        "owner_user_id": "owner_user_id",
+                        "translator_name": "translator_name",
+                        "reviewer_name": "reviewer_name",
+                        "word_count_snapshot": "word_count_snapshot",
+                        "rate_per_word_cents": "rate_per_word_cents",
+                        "line_total_cents": "line_total_cents",
+                        "source_version_id": "source_version_id",
+                        "source_revision_number": "source_revision_number",
+                        "current_target_version_id": "current_target_version_id",
+                        "approved_target_version_id": "approved_target_version_id",
+                        "reopened_reason": "reopened_reason",
+                        "reopened_at": "reopened_at",
+                        "due_date": "due_date",
+                        "is_internal": "is_internal",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-223 · Translation Quotes & Bilingual Delivery application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assignments",
+                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-223 · Translation Quotes & Bilingual Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assignment_code",
+                    "type": "short_text",
+                    "label": "Assignment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "document_id",
+                    "type": "linked_record",
+                    "label": "Document",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:documents",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "language_id",
+                    "type": "linked_record",
+                    "label": "Language",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:languages",
+                        "displayFieldIds": [
+                            "pair_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "translator_name",
+                    "type": "short_text",
+                    "label": "Translator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_name",
+                    "type": "short_text",
+                    "label": "Reviewer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "word_count_snapshot",
+                    "type": "number",
+                    "label": "Word Count Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_per_word_cents",
+                    "type": "number",
+                    "label": "Rate Per Word (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_version_id",
+                    "type": "short_text",
+                    "label": "Source Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_revision_number",
+                    "type": "number",
+                    "label": "Source Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_target_version_id",
+                    "type": "short_text",
+                    "label": "Current Target Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_target_version_id",
+                    "type": "short_text",
+                    "label": "Approved Target Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reopened_reason",
+                    "type": "long_text",
+                    "label": "Reopened Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reopened_at",
+                    "type": "short_text",
+                    "label": "Reopened At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Assignments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assignments",
+                                "titleField": "assignment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "versions",
+            "title": "Versions",
+            "icon": "Languages",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"versions\" in FL-223 · Translation Quotes & Bilingual Delivery.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-223-translation-bilingual-delivery-app",
+                    "table": "versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "version_code": "version_code",
+                        "project_id": "project_id",
+                        "document_id": "document_id",
+                        "assignment_id": "assignment_id",
+                        "language_id": "language_id",
+                        "owner_user_id": "owner_user_id",
+                        "kind": "kind",
+                        "revision_number": "revision_number",
+                        "source_version_id": "source_version_id",
+                        "supersedes_version_id": "supersedes_version_id",
+                        "file_name": "file_name",
+                        "file_url": "file_url",
+                        "checksum_sha256": "checksum_sha256",
+                        "word_count": "word_count",
+                        "char_count": "char_count",
+                        "change_summary": "change_summary",
+                        "uploaded_by": "uploaded_by",
+                        "is_internal": "is_internal",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-223 · Translation Quotes & Bilingual Delivery application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"versions\" in FL-223 · Translation Quotes & Bilingual Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "version_code",
+                    "type": "short_text",
+                    "label": "Version Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "document_id",
+                    "type": "linked_record",
+                    "label": "Document",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:documents",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assignment_id",
+                    "type": "linked_record",
+                    "label": "Assignment",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:assignments",
+                        "displayFieldIds": [
+                            "assignment_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "language_id",
+                    "type": "linked_record",
+                    "label": "Language",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:languages",
+                        "displayFieldIds": [
+                            "pair_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "kind",
+                    "type": "short_text",
+                    "label": "Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_version_id",
+                    "type": "short_text",
+                    "label": "Source Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_version_id",
+                    "type": "short_text",
+                    "label": "Supersedes Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_name",
+                    "type": "short_text",
+                    "label": "File Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_url",
+                    "type": "url",
+                    "label": "File URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "word_count",
+                    "type": "number",
+                    "label": "Word Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "char_count",
+                    "type": "number",
+                    "label": "Char Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_summary",
+                    "type": "long_text",
+                    "label": "Change Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uploaded_by",
+                    "type": "short_text",
+                    "label": "Uploaded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Versions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:versions",
+                                "titleField": "version_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reviews",
+            "title": "Reviews",
+            "icon": "Languages",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-223 · Translation Quotes & Bilingual Delivery.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-223-translation-bilingual-delivery-app",
+                    "table": "reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "review_code": "review_code",
+                        "project_id": "project_id",
+                        "document_id": "document_id",
+                        "assignment_id": "assignment_id",
+                        "language_id": "language_id",
+                        "source_version_id": "source_version_id",
+                        "target_version_id": "target_version_id",
+                        "owner_user_id": "owner_user_id",
+                        "reviewer_name": "reviewer_name",
+                        "decision": "decision",
+                        "glossary_checked": "glossary_checked",
+                        "terminology_score": "terminology_score",
+                        "bilingual_qa_notes": "bilingual_qa_notes",
+                        "internal_notes": "internal_notes",
+                        "is_internal": "is_internal",
+                        "is_current_for_source": "is_current_for_source",
+                        "reopened_by_source_version_id": "reopened_by_source_version_id",
+                        "reviewed_at": "reviewed_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-223 · Translation Quotes & Bilingual Delivery application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-223 · Translation Quotes & Bilingual Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_code",
+                    "type": "short_text",
+                    "label": "Review Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "document_id",
+                    "type": "linked_record",
+                    "label": "Document",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:documents",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assignment_id",
+                    "type": "linked_record",
+                    "label": "Assignment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assignments",
+                        "displayFieldIds": [
+                            "assignment_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "language_id",
+                    "type": "linked_record",
+                    "label": "Language",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:languages",
+                        "displayFieldIds": [
+                            "pair_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_version_id",
+                    "type": "short_text",
+                    "label": "Source Version",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_version_id",
+                    "type": "short_text",
+                    "label": "Target Version",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_name",
+                    "type": "short_text",
+                    "label": "Reviewer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "glossary_checked",
+                    "type": "number",
+                    "label": "Glossary Checked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "terminology_score",
+                    "type": "number",
+                    "label": "Terminology Score",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bilingual_qa_notes",
+                    "type": "long_text",
+                    "label": "Bilingual Qa Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current_for_source",
+                    "type": "number",
+                    "label": "Is Current For Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reopened_by_source_version_id",
+                    "type": "short_text",
+                    "label": "Reopened By Source Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reviews",
+                                "titleField": "review_code",
+                                "limit": 10,
+                                "subtitleField": "reviewer_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "delivery-manifests",
+            "title": "Delivery Manifests",
+            "icon": "Languages",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"delivery_manifests\" in FL-223 · Translation Quotes & Bilingual Delivery.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Delivery Manifests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-223-translation-bilingual-delivery-app",
+                    "table": "delivery_manifests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "manifest_code": "manifest_code",
+                        "project_id": "project_id",
+                        "owner_user_id": "owner_user_id",
+                        "package_title": "package_title",
+                        "manifest_items_json": "manifest_items_json",
+                        "paired_count": "paired_count",
+                        "total_words": "total_words",
+                        "package_url": "package_url",
+                        "delivered_by": "delivered_by",
+                        "delivered_at": "delivered_at",
+                        "client_acknowledged_at": "client_acknowledged_at",
+                        "client_acknowledged_by": "client_acknowledged_by",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-223 · Translation Quotes & Bilingual Delivery application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Delivery Manifests",
+                    "description": "Read-only reporting view bound to SQLite table \"delivery_manifests\" in FL-223 · Translation Quotes & Bilingual Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_code",
+                    "type": "short_text",
+                    "label": "Manifest Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "package_title",
+                    "type": "short_text",
+                    "label": "Package Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_items_json",
+                    "type": "long_text",
+                    "label": "Manifest Items Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paired_count",
+                    "type": "number",
+                    "label": "Paired Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_words",
+                    "type": "number",
+                    "label": "Total Words",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "package_url",
+                    "type": "url",
+                    "label": "Package URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_by",
+                    "type": "short_text",
+                    "label": "Delivered By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_at",
+                    "type": "short_text",
+                    "label": "Delivered At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_acknowledged_at",
+                    "type": "short_text",
+                    "label": "Client Acknowledged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_acknowledged_by",
+                    "type": "short_text",
+                    "label": "Client Acknowledged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Delivery Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:delivery-manifests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Delivery Manifests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:delivery-manifests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Delivery Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:delivery-manifests",
+                                "titleField": "manifest_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "invoices",
+            "title": "Invoices",
+            "icon": "Languages",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"invoices\" in FL-223 · Translation Quotes & Bilingual Delivery.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Invoices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-223-translation-bilingual-delivery-app",
+                    "table": "invoices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "invoice_code": "invoice_code",
+                        "project_id": "project_id",
+                        "owner_user_id": "owner_user_id",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "paid_cents": "paid_cents",
+                        "due_date": "due_date",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-223 · Translation Quotes & Bilingual Delivery application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Invoices",
+                    "description": "Read-only reporting view bound to SQLite table \"invoices\" in FL-223 · Translation Quotes & Bilingual Delivery. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_code",
+                    "type": "short_text",
+                    "label": "Invoice Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:invoices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Invoices by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:invoices",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:invoices",
+                                "titleField": "invoice_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-223-translation-bilingual-delivery-app",
+            "name": "FL-223 · Translation Quotes & Bilingual Delivery",
+            "description": "Translation agency and localisation console featuring language pair word-rate pricing, bilingual glossary agreement, a source-to-target file matrix, atomic source revision tracking that automatically reopens approved translations for language review, immutable paired delivery manifests, manual client invoicing, and formula-safe pure-PHP CSV exports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-223-translation-bilingual-delivery-forms",
+            "name": "FL-223 · Translation Quotes & Bilingual Delivery Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-223 · Translation Quotes & Bilingual Delivery's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-223-translation-bilingual-delivery-app",
+                "linkedSoftnAppId": "@packApp:fl-223-translation-bilingual-delivery-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "languages",
+                    "displayName": "Languages",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "projects",
+                    "displayName": "Projects",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "documents",
+                    "displayName": "Documents",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assignments",
+                    "displayName": "Assignments",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "versions",
+                    "displayName": "Versions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reviews",
+                    "displayName": "Reviews",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "delivery-manifests",
+                    "displayName": "Delivery Manifests",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "invoices",
+                    "displayName": "Invoices",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_languages",
+                    "kind": "chart",
+                    "name": "Total Languages",
+                    "spec": {
+                        "formId": "@pack:languages",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_languages",
+                    "kind": "chart",
+                    "name": "Languages by Status",
+                    "spec": {
+                        "formId": "@pack:languages",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_projects",
+                    "kind": "chart",
+                    "name": "Total Projects",
+                    "spec": {
+                        "formId": "@pack:projects",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_projects",
+                    "kind": "chart",
+                    "name": "Projects by Status",
+                    "spec": {
+                        "formId": "@pack:projects",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_documents",
+                    "kind": "chart",
+                    "name": "Total Documents",
+                    "spec": {
+                        "formId": "@pack:documents",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_assignments",
+                    "kind": "chart",
+                    "name": "Total Assignments",
+                    "spec": {
+                        "formId": "@pack:assignments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Languages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:languages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Languages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:languages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Projects",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Projects by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Documents",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:documents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Assignments",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:assignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "languages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "languages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "delivery-manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "delivery-manifests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "languages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "languages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "delivery-manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "delivery-manifests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "invoices",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

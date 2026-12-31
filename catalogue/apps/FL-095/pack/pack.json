@@ -1,0 +1,38 @@
+{
+  "id": "fl-095-supplier-sample-spec-approval",
+  "slug": "fl-095-supplier-sample-spec-approval",
+  "catalogueId": "FL-095",
+  "name": "Supplier Sample & Specification Approval",
+  "shortName": "Supplier Sample & Specification Approval",
+  "description": "Australian product development and first-article supplier sample approval workspace featuring revision-locked specification requirements, per-requirement measurement findings & photos, a live Supplier Sample Comparison Matrix showing re-sample needs vs purchasing production clearance, strict non-inheritance of approvals across new revisions, printable production release sign-off sheets, and manual sample fee ledger.",
+  "icon": "ClipboardCheck",
+  "category": "Manufacturing & supply",
+  "tags": [
+    "first article",
+    "vendor samples"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-095-supplier-sample-spec-approval.softn",
+  "softnArchiveSha256": "595af23257319dc65347a68c98f2635ed237194049daf322d34929b9a9ec493c",
+  "softnPackAppId": "fl-095-supplier-sample-spec-approval-app",
+  "formsPackAppId": "fl-095-supplier-sample-spec-approval-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "suppliers",
+    "specifications",
+    "revisions",
+    "samples",
+    "findings",
+    "approvals",
+    "sample_fees"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

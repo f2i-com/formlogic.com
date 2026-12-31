@@ -1,0 +1,2037 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-380-equestrian-rug-cleaning-repair-orders",
+        "name": "Equestrian Rug Cleaning & Repair Orders (SoftN + Forms)",
+        "description": "Tag horse rugs collected from several owners at a stable, track detachable necks and repairs requiring separate consent, flag missing components returning from cleaning, and hold only the affected return bundle.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-380",
+            "equestrian",
+            "horse-rugs",
+            "tack-repair",
+            "laundry-orders",
+            "detachable-necks",
+            "return-bundles"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "stables",
+            "title": "Stables",
+            "icon": "PackageCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"stables\" in Equestrian Rug Cleaning & Repair Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stables",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-380-equestrian-rug-cleaning-repair-orders-app",
+                    "table": "stables",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "stable_code": "stable_code",
+                        "stable_name": "stable_name",
+                        "suburb_region": "suburb_region",
+                        "pickup_day": "pickup_day",
+                        "access_notes": "access_notes",
+                        "info_url": "info_url",
+                        "business_code": "business_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stables",
+                    "description": "Synced live to SQLite table \"stables\" in Equestrian Rug Cleaning & Repair Orders. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stable_code",
+                    "type": "short_text",
+                    "label": "Stable Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stable_name",
+                    "type": "short_text",
+                    "label": "Stable Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_region",
+                    "type": "short_text",
+                    "label": "Suburb Region",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_day",
+                    "type": "short_text",
+                    "label": "Pickup Day",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "info_url",
+                    "type": "url",
+                    "label": "Info URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stables",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stables",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stables",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stables",
+                                "titleField": "stable_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "horse-owners",
+            "title": "Horse Owners",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"horse_owners\" in Equestrian Rug Cleaning & Repair Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Horse Owners",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-380-equestrian-rug-cleaning-repair-orders-app",
+                    "table": "horse_owners",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "owner_code": "owner_code",
+                        "stable_id": "stable_id",
+                        "owner_name": "owner_name",
+                        "horse_name": "horse_name",
+                        "contact_email": "contact_email",
+                        "contact_phone_label": "contact_phone_label",
+                        "authorised_user_id": "authorised_user_id",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Equestrian Rug Cleaning & Repair Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Horse Owners",
+                    "description": "Read-only reporting view bound to SQLite table \"horse_owners\" in Equestrian Rug Cleaning & Repair Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_code",
+                    "type": "short_text",
+                    "label": "Owner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stable_id",
+                    "type": "linked_record",
+                    "label": "Stable",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stables",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "horse_name",
+                    "type": "short_text",
+                    "label": "Horse Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone_label",
+                    "type": "phone",
+                    "label": "Contact Phone Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_user_id",
+                    "type": "short_text",
+                    "label": "Authorised User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Horse Owners",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:horse-owners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Horse Owners by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:horse-owners",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Horse Owners",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:horse-owners",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "return-bags",
+            "title": "Return Bags",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"return_bags\" in Equestrian Rug Cleaning & Repair Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Return Bags",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-380-equestrian-rug-cleaning-repair-orders-app",
+                    "table": "return_bags",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bag_code": "bag_code",
+                        "stable_id": "stable_id",
+                        "owner_id": "owner_id",
+                        "horse_name": "horse_name",
+                        "expected_pieces_count": "expected_pieces_count",
+                        "returned_pieces_count": "returned_pieces_count",
+                        "missing_pieces_count": "missing_pieces_count",
+                        "pending_repairs_count": "pending_repairs_count",
+                        "total_fee_cents": "total_fee_cents",
+                        "bag_status": "bag_status",
+                        "hold_reason": "hold_reason",
+                        "created_date": "created_date",
+                        "dispatched_date": "dispatched_date",
+                        "dispatched_by": "dispatched_by",
+                        "handover_recipient_label": "handover_recipient_label",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "drop_off_bay": "drop_off_bay"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Equestrian Rug Cleaning & Repair Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Return Bags",
+                    "description": "Read-only reporting view bound to SQLite table \"return_bags\" in Equestrian Rug Cleaning & Repair Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_code",
+                    "type": "short_text",
+                    "label": "Bag Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stable_id",
+                    "type": "linked_record",
+                    "label": "Stable",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stables",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "horse_name",
+                    "type": "short_text",
+                    "label": "Horse Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_pieces_count",
+                    "type": "number",
+                    "label": "Expected Pieces Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_pieces_count",
+                    "type": "number",
+                    "label": "Returned Pieces Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_pieces_count",
+                    "type": "number",
+                    "label": "Missing Pieces Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_repairs_count",
+                    "type": "number",
+                    "label": "Pending Repairs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_fee_cents",
+                    "type": "number",
+                    "label": "Total Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_status",
+                    "type": "short_text",
+                    "label": "Bag Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_reason",
+                    "type": "long_text",
+                    "label": "Hold Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_date",
+                    "type": "date",
+                    "label": "Created Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_date",
+                    "type": "date",
+                    "label": "Dispatched Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_by",
+                    "type": "short_text",
+                    "label": "Dispatched By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_recipient_label",
+                    "type": "short_text",
+                    "label": "Handover Recipient Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drop_off_bay",
+                    "type": "short_text",
+                    "label": "Drop Off Bay",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Return Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:return-bags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Return Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:return-bags",
+                                "titleField": "bag_code",
+                                "limit": 10,
+                                "subtitleField": "horse_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rugs",
+            "title": "Rugs",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rugs\" in Equestrian Rug Cleaning & Repair Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rugs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-380-equestrian-rug-cleaning-repair-orders-app",
+                    "table": "rugs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rug_tag": "rug_tag",
+                        "stable_id": "stable_id",
+                        "owner_id": "owner_id",
+                        "return_bag_id": "return_bag_id",
+                        "horse_name": "horse_name",
+                        "rug_type": "rug_type",
+                        "size_label": "size_label",
+                        "colour_pattern": "colour_pattern",
+                        "service_tier": "service_tier",
+                        "clean_fee_cents": "clean_fee_cents",
+                        "collected_date": "collected_date",
+                        "target_return_date": "target_return_date",
+                        "returned_from_clean_at": "returned_from_clean_at",
+                        "piece_status": "piece_status",
+                        "missing_reason": "missing_reason",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "wash_temp_note": "wash_temp_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Equestrian Rug Cleaning & Repair Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rugs",
+                    "description": "Read-only reporting view bound to SQLite table \"rugs\" in Equestrian Rug Cleaning & Repair Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rug_tag",
+                    "type": "short_text",
+                    "label": "Rug Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stable_id",
+                    "type": "linked_record",
+                    "label": "Stable",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stables",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_bag_id",
+                    "type": "linked_record",
+                    "label": "Return Bag",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:return-bags",
+                        "displayFieldIds": [
+                            "bag_code",
+                            "horse_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "horse_name",
+                    "type": "short_text",
+                    "label": "Horse Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rug_type",
+                    "type": "short_text",
+                    "label": "Rug Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_label",
+                    "type": "short_text",
+                    "label": "Size Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_pattern",
+                    "type": "short_text",
+                    "label": "Colour Pattern",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_tier",
+                    "type": "short_text",
+                    "label": "Service Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clean_fee_cents",
+                    "type": "number",
+                    "label": "Clean Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_return_date",
+                    "type": "date",
+                    "label": "Target Return Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_from_clean_at",
+                    "type": "short_text",
+                    "label": "Returned From Clean At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "piece_status",
+                    "type": "short_text",
+                    "label": "Piece Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_reason",
+                    "type": "long_text",
+                    "label": "Missing Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wash_temp_note",
+                    "type": "short_text",
+                    "label": "Wash Temp Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rugs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rugs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rugs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rugs",
+                                "titleField": "rug_tag",
+                                "limit": 10,
+                                "subtitleField": "horse_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "attachments",
+            "title": "Attachments",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"attachments\" in Equestrian Rug Cleaning & Repair Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Attachments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-380-equestrian-rug-cleaning-repair-orders-app",
+                    "table": "attachments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "attachment_tag": "attachment_tag",
+                        "rug_id": "rug_id",
+                        "stable_id": "stable_id",
+                        "owner_id": "owner_id",
+                        "attachment_type": "attachment_type",
+                        "description": "description",
+                        "attachment_fee_cents": "attachment_fee_cents",
+                        "collected_date": "collected_date",
+                        "returned_from_clean_at": "returned_from_clean_at",
+                        "piece_status": "piece_status",
+                        "missing_reason": "missing_reason",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Equestrian Rug Cleaning & Repair Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Attachments",
+                    "description": "Read-only reporting view bound to SQLite table \"attachments\" in Equestrian Rug Cleaning & Repair Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attachment_tag",
+                    "type": "short_text",
+                    "label": "Attachment Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rug_id",
+                    "type": "linked_record",
+                    "label": "Rug",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rugs",
+                        "displayFieldIds": [
+                            "rug_tag",
+                            "horse_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "stable_id",
+                    "type": "linked_record",
+                    "label": "Stable",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stables",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "attachment_type",
+                    "type": "short_text",
+                    "label": "Attachment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attachment_fee_cents",
+                    "type": "number",
+                    "label": "Attachment Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_from_clean_at",
+                    "type": "short_text",
+                    "label": "Returned From Clean At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "piece_status",
+                    "type": "short_text",
+                    "label": "Piece Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_reason",
+                    "type": "long_text",
+                    "label": "Missing Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Attachments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:attachments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Attachments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:attachments",
+                                "titleField": "description",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "repairs",
+            "title": "Repairs",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"repairs\" in Equestrian Rug Cleaning & Repair Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Repairs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-380-equestrian-rug-cleaning-repair-orders-app",
+                    "table": "repairs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "repair_code": "repair_code",
+                        "rug_id": "rug_id",
+                        "attachment_id": "attachment_id",
+                        "owner_id": "owner_id",
+                        "repair_type": "repair_type",
+                        "description": "description",
+                        "quote_cents": "quote_cents",
+                        "requires_consent": "requires_consent",
+                        "consent_status": "consent_status",
+                        "consent_recorded_by": "consent_recorded_by",
+                        "consent_recorded_at": "consent_recorded_at",
+                        "consent_note": "consent_note",
+                        "work_status": "work_status",
+                        "logged_date": "logged_date",
+                        "completed_date": "completed_date",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "consent_channel": "consent_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Equestrian Rug Cleaning & Repair Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Repairs",
+                    "description": "Read-only reporting view bound to SQLite table \"repairs\" in Equestrian Rug Cleaning & Repair Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_code",
+                    "type": "short_text",
+                    "label": "Repair Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rug_id",
+                    "type": "linked_record",
+                    "label": "Rug",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rugs",
+                        "displayFieldIds": [
+                            "rug_tag",
+                            "horse_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "attachment_id",
+                    "type": "linked_record",
+                    "label": "Attachment",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:attachments",
+                        "displayFieldIds": [
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_type",
+                    "type": "short_text",
+                    "label": "Repair Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_cents",
+                    "type": "number",
+                    "label": "Quote (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_consent",
+                    "type": "number",
+                    "label": "Requires Consent",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_status",
+                    "type": "short_text",
+                    "label": "Consent Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_recorded_by",
+                    "type": "short_text",
+                    "label": "Consent Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_recorded_at",
+                    "type": "short_text",
+                    "label": "Consent Recorded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_note",
+                    "type": "short_text",
+                    "label": "Consent Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_status",
+                    "type": "short_text",
+                    "label": "Work Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "logged_date",
+                    "type": "date",
+                    "label": "Logged Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_channel",
+                    "type": "short_text",
+                    "label": "Consent Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:repairs",
+                                "titleField": "description",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handover-dockets",
+            "title": "Handover Dockets",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handover_dockets\" in Equestrian Rug Cleaning & Repair Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handover Dockets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-380-equestrian-rug-cleaning-repair-orders-app",
+                    "table": "handover_dockets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "docket_code": "docket_code",
+                        "return_bag_id": "return_bag_id",
+                        "stable_id": "stable_id",
+                        "owner_id": "owner_id",
+                        "title": "title",
+                        "as_of_date": "as_of_date",
+                        "sealed_by": "sealed_by",
+                        "sealed_at": "sealed_at",
+                        "currency": "currency",
+                        "organisation_name": "organisation_name",
+                        "stable_name": "stable_name",
+                        "owner_name": "owner_name",
+                        "horse_name": "horse_name",
+                        "total_pieces": "total_pieces",
+                        "total_fee_cents": "total_fee_cents",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "snapshot_json": "snapshot_json",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Equestrian Rug Cleaning & Repair Orders application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handover Dockets",
+                    "description": "Read-only reporting view bound to SQLite table \"handover_dockets\" in Equestrian Rug Cleaning & Repair Orders. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_code",
+                    "type": "short_text",
+                    "label": "Docket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_bag_id",
+                    "type": "linked_record",
+                    "label": "Return Bag",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:return-bags",
+                        "displayFieldIds": [
+                            "bag_code",
+                            "horse_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "stable_id",
+                    "type": "linked_record",
+                    "label": "Stable",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stables",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "as_of_date",
+                    "type": "date",
+                    "label": "As Of Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organisation_name",
+                    "type": "short_text",
+                    "label": "Organisation Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stable_name",
+                    "type": "short_text",
+                    "label": "Stable Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "horse_name",
+                    "type": "short_text",
+                    "label": "Horse Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_pieces",
+                    "type": "number",
+                    "label": "Total Pieces",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_fee_cents",
+                    "type": "number",
+                    "label": "Total Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handover Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handover-dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handover Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handover-dockets",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-380-equestrian-rug-cleaning-repair-orders-app",
+            "name": "Equestrian Rug Cleaning & Repair Orders",
+            "description": "Tag horse rugs collected from several owners at a stable, track detachable necks and repairs requiring separate consent, flag missing components returning from cleaning, and hold only the affected return bundle.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-380-equestrian-rug-cleaning-repair-orders-forms",
+            "name": "Equestrian Rug Cleaning & Repair Orders Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Equestrian Rug Cleaning & Repair Orders's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-380-equestrian-rug-cleaning-repair-orders-app",
+                "linkedSoftnAppId": "@packApp:fl-380-equestrian-rug-cleaning-repair-orders-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "stables",
+                    "displayName": "Stables",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "horse-owners",
+                    "displayName": "Horse Owners",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "return-bags",
+                    "displayName": "Return Bags",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rugs",
+                    "displayName": "Rugs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "attachments",
+                    "displayName": "Attachments",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "repairs",
+                    "displayName": "Repairs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handover-dockets",
+                    "displayName": "Handover Dockets",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_stables",
+                    "kind": "chart",
+                    "name": "Total Stables",
+                    "spec": {
+                        "formId": "@pack:stables",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_horse_owners",
+                    "kind": "chart",
+                    "name": "Total Horse Owners",
+                    "spec": {
+                        "formId": "@pack:horse-owners",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_horse_owners",
+                    "kind": "chart",
+                    "name": "Horse Owners by Status",
+                    "spec": {
+                        "formId": "@pack:horse-owners",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_return_bags",
+                    "kind": "chart",
+                    "name": "Total Return Bags",
+                    "spec": {
+                        "formId": "@pack:return-bags",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_rugs",
+                    "kind": "chart",
+                    "name": "Total Rugs",
+                    "spec": {
+                        "formId": "@pack:rugs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Stables",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stables",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Horse Owners",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:horse-owners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Horse Owners by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:horse-owners",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Return Bags",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:return-bags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Rugs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rugs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "stables",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stables",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stables",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "stables",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "horse-owners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "horse-owners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "return-bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "return-bags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rugs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rugs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "attachments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "attachments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handover-dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handover-dockets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "stables",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stables",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "horse-owners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "horse-owners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "return-bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "return-bags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rugs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rugs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "attachments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "attachments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handover-dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handover-dockets",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

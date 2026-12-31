@@ -1,0 +1,39 @@
+{
+  "id": "fl-004-costume-hire",
+  "slug": "fl-004-costume-hire",
+  "catalogueId": "FL-004",
+  "name": "Costume Hire & Fitting Reservations",
+  "shortName": "Costume Hire & Fitting Reservations",
+  "description": "Theatrical and formal costume hire, wardrobe rental, and fancy dress management with cast fitting calendar, garment rail, temporary alteration notes, separate dress rehearsal bookings, cleaning queue turnaround gate, accessory checklists, bond and repair/stain ledgers, printable tickets, and CSV exports.",
+  "icon": "Shirt",
+  "category": "Equipment hire & lending",
+  "tags": [
+    "wardrobe rental",
+    "fancy dress"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-004-costume-hire.softn",
+  "softnArchiveSha256": "72c11af782f129e154e2c46e8fa0f7ef2b964fcb64fdbdf9eaba7607a57d2376",
+  "softnPackAppId": "fl-004-costume-hire-app",
+  "formsPackAppId": "fl-004-costume-hire-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "garments",
+    "garment_accessories",
+    "performers",
+    "fittings",
+    "loans",
+    "cleaning_runs",
+    "charges",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

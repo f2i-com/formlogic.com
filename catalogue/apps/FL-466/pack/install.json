@@ -1,0 +1,2041 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-466-subscription-plan-change-preview",
+        "name": "Subscription Plan Change Preview (SoftN + Forms)",
+        "description": "Display the unused portion of a fixed subscription plan and the cost of a replacement plan for the remaining billing period, comparing immediate and next-cycle changes using explicit integer day-count and rounding rules with immutable SHA-256 estimate snapshots while keeping metered usage, payment collection, tax, and live plan changes separate.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-466"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "subscription-plans",
+            "title": "Subscription Plans",
+            "icon": "ArrowLeftRight",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"subscription_plans\" in Subscription Plan Change Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Subscription Plans",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-466-subscription-plan-change-preview-app",
+                    "table": "subscription_plans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_code": "plan_code",
+                        "plan_name": "plan_name",
+                        "tier_family": "tier_family",
+                        "billing_interval": "billing_interval",
+                        "standard_days": "standard_days",
+                        "price_cents": "price_cents",
+                        "included_seats": "included_seats",
+                        "default_day_rule": "default_day_rule",
+                        "default_rounding_rule": "default_rounding_rule",
+                        "contact_email": "contact_email",
+                        "docs_url": "docs_url",
+                        "public_notes": "public_notes",
+                        "plan_external_ref": "plan_external_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Subscription Plans",
+                    "description": "Synced live to SQLite table \"subscription_plans\" in Subscription Plan Change Preview. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_code",
+                    "type": "short_text",
+                    "label": "Plan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_name",
+                    "type": "short_text",
+                    "label": "Plan Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tier_family",
+                    "type": "short_text",
+                    "label": "Tier Family",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_interval",
+                    "type": "short_text",
+                    "label": "Billing Interval",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standard_days",
+                    "type": "number",
+                    "label": "Standard Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_cents",
+                    "type": "number",
+                    "label": "Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "included_seats",
+                    "type": "number",
+                    "label": "Included Seats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_day_rule",
+                    "type": "short_text",
+                    "label": "Default Day Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_rounding_rule",
+                    "type": "short_text",
+                    "label": "Default Rounding Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docs_url",
+                    "type": "url",
+                    "label": "Docs URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_external_ref",
+                    "type": "short_text",
+                    "label": "Plan External Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Subscription Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:subscription-plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Subscription Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:subscription-plans",
+                                "titleField": "plan_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "customer-subscriptions",
+            "title": "Customer Subscriptions",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"customer_subscriptions\" in Subscription Plan Change Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Customer Subscriptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-466-subscription-plan-change-preview-app",
+                    "table": "customer_subscriptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "subscription_code": "subscription_code",
+                        "account_name": "account_name",
+                        "account_ref": "account_ref",
+                        "current_plan_id": "current_plan_id",
+                        "currency_snapshot": "currency_snapshot",
+                        "current_price_cents_snapshot": "current_price_cents_snapshot",
+                        "account_email": "account_email",
+                        "portal_url": "portal_url",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "subscription_external_ref": "subscription_external_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Subscription Plan Change Preview application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Customer Subscriptions",
+                    "description": "Read-only reporting view bound to SQLite table \"customer_subscriptions\" in Subscription Plan Change Preview. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subscription_code",
+                    "type": "short_text",
+                    "label": "Subscription Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_name",
+                    "type": "short_text",
+                    "label": "Account Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_ref",
+                    "type": "short_text",
+                    "label": "Account Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_plan_id",
+                    "type": "number",
+                    "label": "Current Plan",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_price_cents_snapshot",
+                    "type": "number",
+                    "label": "Current Price (Cents) Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_email",
+                    "type": "email",
+                    "label": "Account Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subscription_external_ref",
+                    "type": "short_text",
+                    "label": "Subscription External Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Customer Subscriptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customer-subscriptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Customer Subscriptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customer-subscriptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Customer Subscriptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:customer-subscriptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "billing-periods",
+            "title": "Billing Periods",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"billing_periods\" in Subscription Plan Change Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Billing Periods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-466-subscription-plan-change-preview-app",
+                    "table": "billing_periods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "period_code": "period_code",
+                        "subscription_id": "subscription_id",
+                        "plan_id": "plan_id",
+                        "plan_code_snapshot": "plan_code_snapshot",
+                        "plan_name_snapshot": "plan_name_snapshot",
+                        "plan_price_cents_snapshot": "plan_price_cents_snapshot",
+                        "currency_snapshot": "currency_snapshot",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "period_days": "period_days",
+                        "period_state": "period_state",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "period_external_ref": "period_external_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Subscription Plan Change Preview application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Billing Periods",
+                    "description": "Read-only reporting view bound to SQLite table \"billing_periods\" in Subscription Plan Change Preview. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subscription_id",
+                    "type": "linked_record",
+                    "label": "Subscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customer-subscriptions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscription-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plan_code_snapshot",
+                    "type": "short_text",
+                    "label": "Plan Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_name_snapshot",
+                    "type": "short_text",
+                    "label": "Plan Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_price_cents_snapshot",
+                    "type": "number",
+                    "label": "Plan Price (Cents) Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_days",
+                    "type": "number",
+                    "label": "Period Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_state",
+                    "type": "short_text",
+                    "label": "Period State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_external_ref",
+                    "type": "short_text",
+                    "label": "Period External Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Billing Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:billing-periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Billing Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:billing-periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Billing Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:billing-periods",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "proration-rule-presets",
+            "title": "Proration Rule Presets",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"proration_rule_presets\" in Subscription Plan Change Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Proration Rule Presets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-466-subscription-plan-change-preview-app",
+                    "table": "proration_rule_presets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "preset_code": "preset_code",
+                        "preset_name": "preset_name",
+                        "day_rule": "day_rule",
+                        "rounding_rule": "rounding_rule",
+                        "allow_downgrade_credit": "allow_downgrade_credit",
+                        "default_timing_mode": "default_timing_mode",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "preset_external_ref": "preset_external_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Subscription Plan Change Preview application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Proration Rule Presets",
+                    "description": "Read-only reporting view bound to SQLite table \"proration_rule_presets\" in Subscription Plan Change Preview. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preset_code",
+                    "type": "short_text",
+                    "label": "Preset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "preset_name",
+                    "type": "short_text",
+                    "label": "Preset Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "day_rule",
+                    "type": "short_text",
+                    "label": "Day Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rounding_rule",
+                    "type": "short_text",
+                    "label": "Rounding Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_downgrade_credit",
+                    "type": "number",
+                    "label": "Allow Downgrade Credit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_timing_mode",
+                    "type": "short_text",
+                    "label": "Default Timing Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preset_external_ref",
+                    "type": "short_text",
+                    "label": "Preset External Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Proration Rule Presets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proration-rule-presets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Proration Rule Presets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proration-rule-presets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Proration Rule Presets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:proration-rule-presets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "plan-change-previews",
+            "title": "Plan Change Previews",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"plan_change_previews\" in Subscription Plan Change Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plan Change Previews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-466-subscription-plan-change-preview-app",
+                    "table": "plan_change_previews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "preview_code": "preview_code",
+                        "subscription_id": "subscription_id",
+                        "period_id": "period_id",
+                        "current_plan_id": "current_plan_id",
+                        "target_plan_id": "target_plan_id",
+                        "preset_id": "preset_id",
+                        "current_plan_code_snapshot": "current_plan_code_snapshot",
+                        "current_plan_name_snapshot": "current_plan_name_snapshot",
+                        "target_plan_code_snapshot": "target_plan_code_snapshot",
+                        "target_plan_name_snapshot": "target_plan_name_snapshot",
+                        "timing_mode": "timing_mode",
+                        "effective_date": "effective_date",
+                        "day_rule": "day_rule",
+                        "rounding_rule": "rounding_rule",
+                        "period_start_snapshot": "period_start_snapshot",
+                        "period_end_snapshot": "period_end_snapshot",
+                        "period_days": "period_days",
+                        "used_days": "used_days",
+                        "remaining_days": "remaining_days",
+                        "current_cents": "current_cents",
+                        "next_cents": "next_cents",
+                        "credit_cents": "credit_cents",
+                        "charge_cents": "charge_cents",
+                        "net_now_cents": "net_now_cents",
+                        "next_cycle_cents": "next_cycle_cents",
+                        "immediate_credit_cents": "immediate_credit_cents",
+                        "immediate_charge_cents": "immediate_charge_cents",
+                        "immediate_net_cents": "immediate_net_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "change_direction": "change_direction",
+                        "preview_status": "preview_status",
+                        "sealed_date": "sealed_date",
+                        "sealed_by": "sealed_by",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "preview_external_ref": "preview_external_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Subscription Plan Change Preview application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plan Change Previews",
+                    "description": "Read-only reporting view bound to SQLite table \"plan_change_previews\" in Subscription Plan Change Preview. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preview_code",
+                    "type": "short_text",
+                    "label": "Preview Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subscription_id",
+                    "type": "linked_record",
+                    "label": "Subscription",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customer-subscriptions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:billing-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "current_plan_id",
+                    "type": "number",
+                    "label": "Current Plan",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_plan_id",
+                    "type": "number",
+                    "label": "Target Plan",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "preset_id",
+                    "type": "linked_record",
+                    "label": "Preset",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:proration-rule-presets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "current_plan_code_snapshot",
+                    "type": "short_text",
+                    "label": "Current Plan Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_plan_name_snapshot",
+                    "type": "short_text",
+                    "label": "Current Plan Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_plan_code_snapshot",
+                    "type": "short_text",
+                    "label": "Target Plan Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_plan_name_snapshot",
+                    "type": "short_text",
+                    "label": "Target Plan Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "timing_mode",
+                    "type": "short_text",
+                    "label": "Timing Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "day_rule",
+                    "type": "short_text",
+                    "label": "Day Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rounding_rule",
+                    "type": "short_text",
+                    "label": "Rounding Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start_snapshot",
+                    "type": "short_text",
+                    "label": "Period Start Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end_snapshot",
+                    "type": "short_text",
+                    "label": "Period End Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_days",
+                    "type": "number",
+                    "label": "Period Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "used_days",
+                    "type": "number",
+                    "label": "Used Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_days",
+                    "type": "number",
+                    "label": "Remaining Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_cents",
+                    "type": "number",
+                    "label": "Current (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "next_cents",
+                    "type": "number",
+                    "label": "Next (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_cents",
+                    "type": "number",
+                    "label": "Credit (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_cents",
+                    "type": "number",
+                    "label": "Charge (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_now_cents",
+                    "type": "number",
+                    "label": "Net Now (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "next_cycle_cents",
+                    "type": "number",
+                    "label": "Next Cycle (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "immediate_credit_cents",
+                    "type": "number",
+                    "label": "Immediate Credit (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "immediate_charge_cents",
+                    "type": "number",
+                    "label": "Immediate Charge (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "immediate_net_cents",
+                    "type": "number",
+                    "label": "Immediate Net (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_direction",
+                    "type": "short_text",
+                    "label": "Change Direction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preview_status",
+                    "type": "short_text",
+                    "label": "Preview Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_date",
+                    "type": "date",
+                    "label": "Sealed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preview_external_ref",
+                    "type": "short_text",
+                    "label": "Preview External Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plan Change Previews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plan-change-previews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Plan Change Previews by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plan-change-previews",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plan Change Previews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plan-change-previews",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "preview-line-items",
+            "title": "Preview Line Items",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"preview_line_items\" in Subscription Plan Change Preview.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Preview Line Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-466-subscription-plan-change-preview-app",
+                    "table": "preview_line_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "line_code": "line_code",
+                        "preview_id": "preview_id",
+                        "line_type": "line_type",
+                        "plan_id": "plan_id",
+                        "plan_code_snapshot": "plan_code_snapshot",
+                        "plan_name_snapshot": "plan_name_snapshot",
+                        "description": "description",
+                        "days_numerator": "days_numerator",
+                        "days_denominator": "days_denominator",
+                        "unit_plan_cents": "unit_plan_cents",
+                        "signed_amount_cents": "signed_amount_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "sort_order": "sort_order",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "line_external_ref": "line_external_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Subscription Plan Change Preview application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Preview Line Items",
+                    "description": "Read-only reporting view bound to SQLite table \"preview_line_items\" in Subscription Plan Change Preview. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "preview_id",
+                    "type": "linked_record",
+                    "label": "Preview",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plan-change-previews",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "line_type",
+                    "type": "short_text",
+                    "label": "Line Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:subscription-plans",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plan_code_snapshot",
+                    "type": "short_text",
+                    "label": "Plan Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_name_snapshot",
+                    "type": "short_text",
+                    "label": "Plan Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "days_numerator",
+                    "type": "number",
+                    "label": "Days Numerator",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "days_denominator",
+                    "type": "number",
+                    "label": "Days Denominator",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_plan_cents",
+                    "type": "number",
+                    "label": "Unit Plan (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_amount_cents",
+                    "type": "number",
+                    "label": "Signed Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_external_ref",
+                    "type": "short_text",
+                    "label": "Line External Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Preview Line Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preview-line-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Preview Line Items by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preview-line-items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Preview Line Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:preview-line-items",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-466-subscription-plan-change-preview-app",
+            "name": "Subscription Plan Change Preview",
+            "description": "Display the unused portion of a fixed subscription plan and the cost of a replacement plan for the remaining billing period, comparing immediate and next-cycle changes using explicit integer day-count and rounding rules with immutable SHA-256 estimate snapshots while keeping metered usage, payment collection, tax, and live plan changes separate.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-466-subscription-plan-change-preview-forms",
+            "name": "Subscription Plan Change Preview Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Subscription Plan Change Preview's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-466-subscription-plan-change-preview-app",
+                "linkedSoftnAppId": "@packApp:fl-466-subscription-plan-change-preview-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "subscription-plans",
+                    "displayName": "Subscription Plans",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "customer-subscriptions",
+                    "displayName": "Customer Subscriptions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "billing-periods",
+                    "displayName": "Billing Periods",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "proration-rule-presets",
+                    "displayName": "Proration Rule Presets",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "plan-change-previews",
+                    "displayName": "Plan Change Previews",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "preview-line-items",
+                    "displayName": "Preview Line Items",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_subscription_plans",
+                    "kind": "chart",
+                    "name": "Total Subscription Plans",
+                    "spec": {
+                        "formId": "@pack:subscription-plans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_customer_subscriptions",
+                    "kind": "chart",
+                    "name": "Total Customer Subscriptions",
+                    "spec": {
+                        "formId": "@pack:customer-subscriptions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_customer_subscriptions",
+                    "kind": "chart",
+                    "name": "Customer Subscriptions by Status",
+                    "spec": {
+                        "formId": "@pack:customer-subscriptions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_billing_periods",
+                    "kind": "chart",
+                    "name": "Total Billing Periods",
+                    "spec": {
+                        "formId": "@pack:billing-periods",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_proration_rule_presets",
+                    "kind": "chart",
+                    "name": "Total Proration Rule Presets",
+                    "spec": {
+                        "formId": "@pack:proration-rule-presets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Subscription Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:subscription-plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Customer Subscriptions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:customer-subscriptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Customer Subscriptions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:customer-subscriptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Billing Periods",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:billing-periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Proration Rule Presets",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:proration-rule-presets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "subscription-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subscription-plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "subscription-plans",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "subscription-plans",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "customer-subscriptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customer-subscriptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proration-rule-presets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proration-rule-presets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plan-change-previews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plan-change-previews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preview-line-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preview-line-items",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "subscription-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "subscription-plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "customer-subscriptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customer-subscriptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proration-rule-presets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proration-rule-presets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plan-change-previews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plan-change-previews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preview-line-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preview-line-items",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fl-088-picture-framing-workshop",
+  "slug": "fl-088-picture-framing-workshop",
+  "catalogueId": "FL-088",
+  "name": "Picture Framing Quotes & Workshop Orders",
+  "shortName": "Picture Framing Quotes & Workshop Orders",
+  "description": "Custom picture framing quotes, live proportional SVG mount & moulding comparisons, and dimensioned workshop cutting sheets where widening the mount changes frame dimensions without resizing the artwork.",
+  "icon": "Frame",
+  "category": "Retail & specialist shops",
+  "tags": [
+    "custom frames",
+    "art mounting"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-088-picture-framing-workshop.softn",
+  "softnArchiveSha256": "54054b2f94848ebdd2495272f674c4dd5d1e6885aa70b1cc2bc5624a871d4abb",
+  "softnPackAppId": "fl-088-picture-framing-workshop-app",
+  "formsPackAppId": "fl-088-picture-framing-workshop-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "customers",
+    "artworks",
+    "profiles",
+    "options",
+    "quotes",
+    "designs",
+    "cut_lines",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

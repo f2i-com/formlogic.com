@@ -1,0 +1,2478 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-453-supplier-advertising-reimbursement-claims",
+        "name": "Co-op Ad Claims (SoftN + Forms)",
+        "description": "Track supplier pre-promotion advertising approvals, assign eligible media cost lines and apportioned receipts against evidence cutoffs, review and seal claims, and reconcile supplier credits and aged balances offline.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-453",
+            "retail",
+            "co-op-advertising",
+            "supplier-reimbursement",
+            "claims",
+            "credits",
+            "marketing"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "suppliers",
+            "title": "Suppliers",
+            "icon": "Receipt",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"suppliers\" in Co-op Ad Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Suppliers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-453-supplier-advertising-reimbursement-claims-app",
+                    "table": "suppliers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "supplier_code": "supplier_code",
+                        "supplier_name": "supplier_name",
+                        "abn_ref": "abn_ref",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "payment_terms_days": "payment_terms_days",
+                        "default_reimbursement_pct": "default_reimbursement_pct",
+                        "supplier_notes": "supplier_notes",
+                        "portal_url": "portal_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#16302B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Suppliers",
+                    "description": "Synced live to SQLite table \"suppliers\" in Co-op Ad Claims. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "abn_ref",
+                    "type": "short_text",
+                    "label": "ABN Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_terms_days",
+                    "type": "number",
+                    "label": "Payment Terms Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_reimbursement_pct",
+                    "type": "number",
+                    "label": "Default Reimbursement Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_notes",
+                    "type": "long_text",
+                    "label": "Supplier Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:suppliers",
+                                "titleField": "supplier_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "campaigns",
+            "title": "Campaigns",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"campaigns\" in Co-op Ad Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Campaigns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-453-supplier-advertising-reimbursement-claims-app",
+                    "table": "campaigns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "campaign_code": "campaign_code",
+                        "supplier_id": "supplier_id",
+                        "supplier_code": "supplier_code",
+                        "supplier_name": "supplier_name",
+                        "campaign_name": "campaign_name",
+                        "channel": "channel",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "evidence_cutoff_date": "evidence_cutoff_date",
+                        "currency_snapshot": "currency_snapshot",
+                        "eligible_cost_cents": "eligible_cost_cents",
+                        "excluded_cost_cents": "excluded_cost_cents",
+                        "approved_claim_cents": "approved_claim_cents",
+                        "credited_cents": "credited_cents",
+                        "outstanding_cents": "outstanding_cents",
+                        "campaign_notes": "campaign_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "brief_ref": "brief_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Co-op Ad Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16302B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Campaigns",
+                    "description": "Read-only reporting view bound to SQLite table \"campaigns\" in Co-op Ad Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_name",
+                    "type": "short_text",
+                    "label": "Campaign Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_cutoff_date",
+                    "type": "date",
+                    "label": "Evidence Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eligible_cost_cents",
+                    "type": "number",
+                    "label": "Eligible Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_cost_cents",
+                    "type": "number",
+                    "label": "Excluded Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_claim_cents",
+                    "type": "number",
+                    "label": "Approved Claim (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credited_cents",
+                    "type": "number",
+                    "label": "Credited (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_cents",
+                    "type": "number",
+                    "label": "Outstanding (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_notes",
+                    "type": "long_text",
+                    "label": "Campaign Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brief_ref",
+                    "type": "short_text",
+                    "label": "Brief Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Campaigns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:campaigns",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "approvals",
+            "title": "Approvals",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in Co-op Ad Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Approvals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-453-supplier-advertising-reimbursement-claims-app",
+                    "table": "approvals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "approval_code": "approval_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "supplier_id": "supplier_id",
+                        "supplier_code": "supplier_code",
+                        "supplier_approver_name": "supplier_approver_name",
+                        "approval_date": "approval_date",
+                        "reimbursement_pct": "reimbursement_pct",
+                        "cap_cents": "cap_cents",
+                        "eligible_channels": "eligible_channels",
+                        "evidence_cutoff_date": "evidence_cutoff_date",
+                        "correction_cents": "correction_cents",
+                        "correction_reason": "correction_reason",
+                        "approval_notes": "approval_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "agreement_doc_url": "agreement_doc_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Co-op Ad Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16302B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Approvals",
+                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in Co-op Ad Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_code",
+                    "type": "short_text",
+                    "label": "Approval Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_approver_name",
+                    "type": "short_text",
+                    "label": "Supplier Approver Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_date",
+                    "type": "date",
+                    "label": "Approval Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reimbursement_pct",
+                    "type": "number",
+                    "label": "Reimbursement Pct",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cap_cents",
+                    "type": "number",
+                    "label": "Cap (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "eligible_channels",
+                    "type": "short_text",
+                    "label": "Eligible Channels",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_cutoff_date",
+                    "type": "date",
+                    "label": "Evidence Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "correction_cents",
+                    "type": "number",
+                    "label": "Correction (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "correction_reason",
+                    "type": "long_text",
+                    "label": "Correction Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_notes",
+                    "type": "long_text",
+                    "label": "Approval Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_doc_url",
+                    "type": "url",
+                    "label": "Agreement Doc URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Approvals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:approvals",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "evidence-documents",
+            "title": "Evidence Documents",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence_documents\" in Co-op Ad Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Evidence Documents",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-453-supplier-advertising-reimbursement-claims-app",
+                    "table": "evidence_documents",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "document_code": "document_code",
+                        "receipt_ref": "receipt_ref",
+                        "vendor_name": "vendor_name",
+                        "document_type": "document_type",
+                        "document_date": "document_date",
+                        "received_date": "received_date",
+                        "document_total_cents": "document_total_cents",
+                        "allocated_cents": "allocated_cents",
+                        "is_shared": "is_shared",
+                        "primary_campaign_id": "primary_campaign_id",
+                        "primary_campaign_code": "primary_campaign_code",
+                        "evidence_notes": "evidence_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "external_doc_url": "external_doc_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Co-op Ad Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16302B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Evidence Documents",
+                    "description": "Read-only reporting view bound to SQLite table \"evidence_documents\" in Co-op Ad Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "document_code",
+                    "type": "short_text",
+                    "label": "Document Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_ref",
+                    "type": "short_text",
+                    "label": "Receipt Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_name",
+                    "type": "short_text",
+                    "label": "Vendor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "document_type",
+                    "type": "short_text",
+                    "label": "Document Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_date",
+                    "type": "date",
+                    "label": "Document Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "document_total_cents",
+                    "type": "number",
+                    "label": "Document Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cents",
+                    "type": "number",
+                    "label": "Allocated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_shared",
+                    "type": "number",
+                    "label": "Is Shared",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_campaign_id",
+                    "type": "number",
+                    "label": "Primary Campaign",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_campaign_code",
+                    "type": "short_text",
+                    "label": "Primary Campaign Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_notes",
+                    "type": "long_text",
+                    "label": "Evidence Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_doc_url",
+                    "type": "url",
+                    "label": "External Doc URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Evidence Documents",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence-documents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Evidence Documents by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence-documents",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Evidence Documents",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:evidence-documents",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cost-lines",
+            "title": "Cost Lines",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cost_lines\" in Co-op Ad Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cost Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-453-supplier-advertising-reimbursement-claims-app",
+                    "table": "cost_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "line_code": "line_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "supplier_id": "supplier_id",
+                        "supplier_code": "supplier_code",
+                        "evidence_doc_id": "evidence_doc_id",
+                        "document_code": "document_code",
+                        "receipt_ref": "receipt_ref",
+                        "description": "description",
+                        "media_channel": "media_channel",
+                        "expense_date": "expense_date",
+                        "received_date": "received_date",
+                        "amount_cents": "amount_cents",
+                        "eligibility_status": "eligibility_status",
+                        "received_after_cutoff": "received_after_cutoff",
+                        "rejection_reason": "rejection_reason",
+                        "line_notes": "line_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Co-op Ad Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16302B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cost Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"cost_lines\" in Co-op Ad Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_doc_id",
+                    "type": "number",
+                    "label": "Evidence Doc",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_code",
+                    "type": "short_text",
+                    "label": "Document Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_ref",
+                    "type": "short_text",
+                    "label": "Receipt Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "media_channel",
+                    "type": "short_text",
+                    "label": "Media Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expense_date",
+                    "type": "date",
+                    "label": "Expense Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "eligibility_status",
+                    "type": "short_text",
+                    "label": "Eligibility Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_after_cutoff",
+                    "type": "number",
+                    "label": "Received After Cutoff",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_reason",
+                    "type": "long_text",
+                    "label": "Rejection Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_notes",
+                    "type": "long_text",
+                    "label": "Line Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cost Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cost-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cost Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cost-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cost Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cost-lines",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "claims",
+            "title": "Claims",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"claims\" in Co-op Ad Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Claims",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-453-supplier-advertising-reimbursement-claims-app",
+                    "table": "claims",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "claim_code": "claim_code",
+                        "campaign_id": "campaign_id",
+                        "campaign_code": "campaign_code",
+                        "campaign_name": "campaign_name",
+                        "supplier_id": "supplier_id",
+                        "supplier_code": "supplier_code",
+                        "supplier_name": "supplier_name",
+                        "approval_id": "approval_id",
+                        "approval_code": "approval_code",
+                        "claim_date": "claim_date",
+                        "due_date": "due_date",
+                        "review_status": "review_status",
+                        "currency_snapshot": "currency_snapshot",
+                        "eligible_cost_cents": "eligible_cost_cents",
+                        "excluded_cost_cents": "excluded_cost_cents",
+                        "reimbursement_pct_snapshot": "reimbursement_pct_snapshot",
+                        "cap_cents_snapshot": "cap_cents_snapshot",
+                        "correction_cents_snapshot": "correction_cents_snapshot",
+                        "calculated_allowed_cents": "calculated_allowed_cents",
+                        "reviewer_rejected_cents": "reviewer_rejected_cents",
+                        "approved_cents": "approved_cents",
+                        "credited_cents": "credited_cents",
+                        "outstanding_cents": "outstanding_cents",
+                        "rejection_reason": "rejection_reason",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "was_sealed": "was_sealed",
+                        "sealed_at": "sealed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "claim_notes": "claim_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "manifest_ref": "manifest_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Co-op Ad Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16302B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Claims",
+                    "description": "Read-only reporting view bound to SQLite table \"claims\" in Co-op Ad Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_code",
+                    "type": "short_text",
+                    "label": "Claim Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_name",
+                    "type": "short_text",
+                    "label": "Campaign Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_id",
+                    "type": "linked_record",
+                    "label": "Approval",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:approvals",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "approval_code",
+                    "type": "short_text",
+                    "label": "Approval Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_date",
+                    "type": "date",
+                    "label": "Claim Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_status",
+                    "type": "short_text",
+                    "label": "Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eligible_cost_cents",
+                    "type": "number",
+                    "label": "Eligible Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_cost_cents",
+                    "type": "number",
+                    "label": "Excluded Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reimbursement_pct_snapshot",
+                    "type": "number",
+                    "label": "Reimbursement Pct Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cap_cents_snapshot",
+                    "type": "number",
+                    "label": "Cap (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "correction_cents_snapshot",
+                    "type": "number",
+                    "label": "Correction (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_allowed_cents",
+                    "type": "number",
+                    "label": "Calculated Allowed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_rejected_cents",
+                    "type": "number",
+                    "label": "Reviewer Rejected (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_cents",
+                    "type": "number",
+                    "label": "Approved (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credited_cents",
+                    "type": "number",
+                    "label": "Credited (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_cents",
+                    "type": "number",
+                    "label": "Outstanding (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_reason",
+                    "type": "long_text",
+                    "label": "Rejection Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_notes",
+                    "type": "long_text",
+                    "label": "Claim Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_ref",
+                    "type": "short_text",
+                    "label": "Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Claims",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:claims",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Claims by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:claims",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Claims",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:claims",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "supplier-credits",
+            "title": "Supplier Credits",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"supplier_credits\" in Co-op Ad Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supplier Credits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-453-supplier-advertising-reimbursement-claims-app",
+                    "table": "supplier_credits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "credit_code": "credit_code",
+                        "credit_ref": "credit_ref",
+                        "claim_id": "claim_id",
+                        "claim_code": "claim_code",
+                        "campaign_id": "campaign_id",
+                        "supplier_id": "supplier_id",
+                        "supplier_code": "supplier_code",
+                        "credit_date": "credit_date",
+                        "amount_cents": "amount_cents",
+                        "credit_type": "credit_type",
+                        "credit_notes": "credit_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "remittance_ref": "remittance_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Co-op Ad Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16302B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supplier Credits",
+                    "description": "Read-only reporting view bound to SQLite table \"supplier_credits\" in Co-op Ad Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_code",
+                    "type": "short_text",
+                    "label": "Credit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_ref",
+                    "type": "short_text",
+                    "label": "Credit Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_id",
+                    "type": "linked_record",
+                    "label": "Claim",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:claims",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "claim_code",
+                    "type": "short_text",
+                    "label": "Claim Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_date",
+                    "type": "date",
+                    "label": "Credit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_type",
+                    "type": "short_text",
+                    "label": "Credit Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_notes",
+                    "type": "long_text",
+                    "label": "Credit Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "remittance_ref",
+                    "type": "short_text",
+                    "label": "Remittance Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supplier Credits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supplier-credits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supplier Credits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supplier-credits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supplier Credits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supplier-credits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-453-supplier-advertising-reimbursement-claims-app",
+            "name": "Co-op Ad Claims",
+            "description": "Track supplier pre-promotion advertising approvals, assign eligible media cost lines and apportioned receipts against evidence cutoffs, review and seal claims, and reconcile supplier credits and aged balances offline.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#16302B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-453-supplier-advertising-reimbursement-claims-forms",
+            "name": "Co-op Ad Claims Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Co-op Ad Claims's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-453-supplier-advertising-reimbursement-claims-app",
+                "linkedSoftnAppId": "@packApp:fl-453-supplier-advertising-reimbursement-claims-app"
+            },
+            "theme": {
+                "primaryColor": "#16302B",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "suppliers",
+                    "displayName": "Suppliers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "campaigns",
+                    "displayName": "Campaigns",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "approvals",
+                    "displayName": "Approvals",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "evidence-documents",
+                    "displayName": "Evidence Documents",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cost-lines",
+                    "displayName": "Cost Lines",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "claims",
+                    "displayName": "Claims",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "supplier-credits",
+                    "displayName": "Supplier Credits",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_suppliers",
+                    "kind": "chart",
+                    "name": "Total Suppliers",
+                    "spec": {
+                        "formId": "@pack:suppliers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_campaigns",
+                    "kind": "chart",
+                    "name": "Total Campaigns",
+                    "spec": {
+                        "formId": "@pack:campaigns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_campaigns",
+                    "kind": "chart",
+                    "name": "Campaigns by Status",
+                    "spec": {
+                        "formId": "@pack:campaigns",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_approvals",
+                    "kind": "chart",
+                    "name": "Total Approvals",
+                    "spec": {
+                        "formId": "@pack:approvals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_evidence_documents",
+                    "kind": "chart",
+                    "name": "Total Evidence Documents",
+                    "spec": {
+                        "formId": "@pack:evidence-documents",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Campaigns by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Approvals",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Evidence Documents",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:evidence-documents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence-documents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence-documents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cost-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cost-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supplier-credits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supplier-credits",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence-documents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence-documents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cost-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cost-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supplier-credits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supplier-credits",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

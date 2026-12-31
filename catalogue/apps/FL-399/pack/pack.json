@@ -1,0 +1,63 @@
+{
+    "id": "fl-399-boat-brokerage-sea-trial-feedback",
+    "slug": "fl-399-boat-brokerage-sea-trial-feedback",
+    "catalogueId": "FL-399",
+    "name": "Boat Brokerage Sea Trial Feedback",
+    "shortName": "Boat Brokerage Sea Trial Feedback",
+    "description": "Maintain a buyer's shortlist across vessels, record multi-attendee sea trials without inflating buyer opportunity counts, collect feature-by-feature objections and requested follow-ups, and issue anonymous vendor reports with competing vessel details hidden.",
+    "icon": "Anchor",
+    "category": "Marine operations",
+    "tags": [
+        "fl-399"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-399-boat-brokerage-sea-trial-feedback.softn",
+    "softnArchiveSha256": "b6e83bc1fc8470e0d667598ae872e6829949ad216f681df506ac0e3f6b4fbefb",
+    "softnPackAppId": "fl-399-boat-brokerage-sea-trial-feedback-app",
+    "formsPackAppId": "fl-399-boat-brokerage-sea-trial-feedback-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney"
+        },
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "vessel_listings": 3,
+            "buyer_references": 1,
+            "trial_features": 9,
+            "sea_trials": 3,
+            "feature_feedback": 6,
+            "trial_followups": 4,
+            "vendor_reports": 2
+        }
+    },
+    "tables": [
+        "vessel_listings",
+        "buyer_references",
+        "trial_features",
+        "sea_trials",
+        "feature_feedback",
+        "trial_followups",
+        "vendor_reports"
+    ],
+    "writableTables": [
+        "vessel_listings"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

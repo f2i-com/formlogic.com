@@ -1,0 +1,56 @@
+{
+    "id": "fl-322-preorder-campaigns-minimum-order-quantities",
+    "slug": "fl-322-preorder-campaigns-minimum-order-quantities",
+    "catalogueId": "FL-322",
+    "name": "Preorder Campaigns & MOQ",
+    "shortName": "Preorder Campaigns & MOQ",
+    "description": "Collect revocable buyer expressions of interest by colour and size without charging buyers, track supplier MOQ thresholds per colour or variant, freeze reviewed order snapshots at cutoff, and issue shortfall lists.",
+    "icon": "PackageCheck",
+    "category": "Independent retail and studio brands",
+    "tags": [
+        "fl-322"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-322-preorder-campaigns-minimum-order-quantities.softn",
+    "softnArchiveSha256": "68fcad361418b43e3c01b48e501dce98d86255146227779e447886d8344ed5f5",
+    "softnPackAppId": "fl-322-preorder-campaigns-minimum-order-quantities-app",
+    "formsPackAppId": "fl-322-preorder-campaigns-minimum-order-quantities-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "campaigns": 2,
+            "variants": 5,
+            "thresholds": 2,
+            "pledges": 6,
+            "cutoffs": 2,
+            "order_snapshots": 1
+        }
+    },
+    "tables": [
+        "campaigns",
+        "variants",
+        "thresholds",
+        "pledges",
+        "cutoffs",
+        "order_snapshots"
+    ],
+    "writableTables": [
+        "campaigns"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

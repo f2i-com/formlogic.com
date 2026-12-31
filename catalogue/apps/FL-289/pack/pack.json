@@ -1,0 +1,65 @@
+{
+    "id": "fl-289-festival-wristband-gate-reconciliation",
+    "slug": "fl-289-festival-wristband-gate-reconciliation",
+    "catalogueId": "FL-289",
+    "name": "Festival Wristband & Gate Reconciliation",
+    "shortName": "Festival Wristband & Gate Reconciliation",
+    "description": "Issue numbered wristband ranges to festival entry gates, capture first-entry redemptions, replacement bands, spoilage, and unused stock returns, and pinpoint missing bands and exact serial gaps at closing without inflating attendance.",
+    "icon": "Ticket",
+    "category": "Creative work and venues",
+    "tags": [
+        "fl-289",
+        "festival-wristbands",
+        "gate-reconciliation",
+        "admission-stock",
+        "serial-gaps",
+        "event-operations"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-289-festival-wristband-gate-reconciliation.softn",
+    "softnArchiveSha256": "d6c1a8404a3475a73e371f9786283d7d1f6176c5dde499613593063de6e61c1c",
+    "softnPackAppId": "fl-289-festival-wristband-gate-reconciliation-app",
+    "formsPackAppId": "fl-289-festival-wristband-gate-reconciliation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "gates": 3,
+            "wristband_ranges": 2,
+            "gate_issues": 3,
+            "redemptions": 3,
+            "replacements": 3,
+            "closing_counts": 2
+        }
+    },
+    "tables": [
+        "gates",
+        "wristband_ranges",
+        "gate_issues",
+        "redemptions",
+        "replacements",
+        "closing_counts"
+    ],
+    "writableTables": [
+        "gates"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

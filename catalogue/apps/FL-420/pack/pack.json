@@ -1,0 +1,66 @@
+{
+    "id": "fl-420-online-order-edit-fulfilment-lock",
+    "slug": "fl-420-online-order-edit-fulfilment-lock",
+    "catalogueId": "FL-420",
+    "name": "Online Order Edit & Fulfilment Lock",
+    "shortName": "Online Order Edit & Fulfilment Lock",
+    "description": "Compare requested post-checkout address, quantity, or item edits against live warehouse pick states, reserve proposed changes, hold revisions racing with active picking for mandatory warehouse acknowledgement, void superseded pick slips on approval, and route post-dispatch requests to exceptions without changing sealed shipments. Excludes product alternatives (FL-324) and payment capture.",
+    "icon": "PackageCheck",
+    "category": "Online stores and catalogue teams",
+    "tags": [
+        "fl-420",
+        "order-edit",
+        "fulfilment-lock",
+        "warehouse-picking",
+        "pick-slips",
+        "ecommerce-dispatch",
+        "order-revisions"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-420-online-order-edit-fulfilment-lock.softn",
+    "softnArchiveSha256": "5c7f5088b78515e30d42d915c15530e7926e952770a1c2726c8ae8f175f35bc3",
+    "softnPackAppId": "fl-420-online-order-edit-fulfilment-lock-app",
+    "formsPackAppId": "fl-420-online-order-edit-fulfilment-lock-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "fulfilment_orders": 3,
+            "order_revisions": 3,
+            "order_changes": 3,
+            "pick_status_events": 4,
+            "warehouse_acknowledgements": 1,
+            "pick_slips": 4
+        }
+    },
+    "tables": [
+        "fulfilment_orders",
+        "order_revisions",
+        "order_changes",
+        "pick_status_events",
+        "warehouse_acknowledgements",
+        "pick_slips"
+    ],
+    "writableTables": [
+        "fulfilment_orders"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,66 @@
+{
+    "id": "fl-416-product-variant-listing-completeness",
+    "slug": "fl-416-product-variant-listing-completeness",
+    "catalogueId": "FL-416",
+    "name": "Variant Listing Readiness",
+    "shortName": "Variant Listing Readiness",
+    "description": "Audit product variants against per-channel required fields and images, highlight missing assets and holds, preview per-channel listing output, and export only ready rows without touching live stores or prices.",
+    "icon": "Grid",
+    "category": "Online stores and catalogue teams",
+    "tags": [
+        "fl-416",
+        "catalogue",
+        "product-variants",
+        "channel-readiness",
+        "listing-qa",
+        "assets",
+        "exports"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-416-product-variant-listing-completeness.softn",
+    "softnArchiveSha256": "da555a4687aa794ce68f16dedbd9cfd60268d9a9280d5860dfd06ceae1ff9e73",
+    "softnPackAppId": "fl-416-product-variant-listing-completeness-app",
+    "formsPackAppId": "fl-416-product-variant-listing-completeness-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "products": 2,
+            "variants": 10,
+            "channels": 2,
+            "requirements": 9,
+            "assets": 18,
+            "validations": 20
+        }
+    },
+    "tables": [
+        "products",
+        "variants",
+        "channels",
+        "requirements",
+        "assets",
+        "validations"
+    ],
+    "writableTables": [
+        "products"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

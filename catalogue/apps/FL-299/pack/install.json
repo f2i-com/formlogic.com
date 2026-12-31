@@ -1,0 +1,1811 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-299-community-garden-seed-library",
+        "name": "Community Garden Seed Library (SoftN + Forms)",
+        "description": "Catalogue donated seed lots, divide stock into numbered packets, issue seasonal packets to growers, preserve parent-lot lineage on next-generation returns without double-counting, and highlight varieties awaiting replenishment.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-299",
+            "seed-library",
+            "community-garden",
+            "seed-lineage",
+            "heirloom-seeds"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "varieties",
+            "title": "Varieties",
+            "icon": "Sprout",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"varieties\" in Community Garden Seed Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Varieties",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-299-community-garden-seed-library-app",
+                    "table": "varieties",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "variety_code": "variety_code",
+                        "common_name": "common_name",
+                        "botanical_name": "botanical_name",
+                        "crop_family": "crop_family",
+                        "sowing_season": "sowing_season",
+                        "difficulty": "difficulty",
+                        "days_to_harvest": "days_to_harvest",
+                        "min_replenishment_packets": "min_replenishment_packets",
+                        "packet_value_cents": "packet_value_cents",
+                        "notes": "notes",
+                        "catalogue_url": "catalogue_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Varieties",
+                    "description": "Synced live to SQLite table \"varieties\" in Community Garden Seed Library. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variety_code",
+                    "type": "short_text",
+                    "label": "Variety Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "common_name",
+                    "type": "short_text",
+                    "label": "Common Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "botanical_name",
+                    "type": "short_text",
+                    "label": "Botanical Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crop_family",
+                    "type": "short_text",
+                    "label": "Crop Family",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sowing_season",
+                    "type": "short_text",
+                    "label": "Sowing Season",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "difficulty",
+                    "type": "short_text",
+                    "label": "Difficulty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "days_to_harvest",
+                    "type": "number",
+                    "label": "Days To Harvest",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_replenishment_packets",
+                    "type": "number",
+                    "label": "Min Replenishment Packets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packet_value_cents",
+                    "type": "number",
+                    "label": "Packet Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogue_url",
+                    "type": "url",
+                    "label": "Catalogue URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Varieties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:varieties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Varieties",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:varieties",
+                                "titleField": "variety_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lots",
+            "title": "Lots",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lots\" in Community Garden Seed Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-299-community-garden-seed-library-app",
+                    "table": "lots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "variety_id": "variety_id",
+                        "parent_lot_id": "parent_lot_id",
+                        "lot_code": "lot_code",
+                        "generation": "generation",
+                        "source_type": "source_type",
+                        "donor_or_grower_name": "donor_or_grower_name",
+                        "harvest_year": "harvest_year",
+                        "received_date": "received_date",
+                        "expiry_date": "expiry_date",
+                        "seed_weight_tenths_g": "seed_weight_tenths_g",
+                        "germination_rate_pct": "germination_rate_pct",
+                        "storage_drawer": "storage_drawer",
+                        "status": "status",
+                        "total_packets_count": "total_packets_count",
+                        "available_packets_count": "available_packets_count",
+                        "issued_packets_count": "issued_packets_count",
+                        "retired_packets_count": "retired_packets_count",
+                        "notes": "notes",
+                        "isolation_method": "isolation_method",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Community Garden Seed Library application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lots",
+                    "description": "Read-only reporting view bound to SQLite table \"lots\" in Community Garden Seed Library. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variety_id",
+                    "type": "linked_record",
+                    "label": "Variety",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:varieties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "parent_lot_id",
+                    "type": "number",
+                    "label": "Parent Lot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_code",
+                    "type": "short_text",
+                    "label": "Lot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "generation",
+                    "type": "number",
+                    "label": "Generation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_type",
+                    "type": "short_text",
+                    "label": "Source Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_or_grower_name",
+                    "type": "short_text",
+                    "label": "Donor Or Grower Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "harvest_year",
+                    "type": "number",
+                    "label": "Harvest Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seed_weight_tenths_g",
+                    "type": "number",
+                    "label": "Seed Weight Tenths G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "germination_rate_pct",
+                    "type": "number",
+                    "label": "Germination Rate Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_drawer",
+                    "type": "short_text",
+                    "label": "Storage Drawer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_packets_count",
+                    "type": "number",
+                    "label": "Total Packets Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_packets_count",
+                    "type": "number",
+                    "label": "Available Packets Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_packets_count",
+                    "type": "number",
+                    "label": "Issued Packets Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retired_packets_count",
+                    "type": "number",
+                    "label": "Retired Packets Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "isolation_method",
+                    "type": "short_text",
+                    "label": "Isolation Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "packets",
+            "title": "Packets",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"packets\" in Community Garden Seed Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Packets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-299-community-garden-seed-library-app",
+                    "table": "packets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "variety_id": "variety_id",
+                        "lot_id": "lot_id",
+                        "parent_lot_id": "parent_lot_id",
+                        "packet_code": "packet_code",
+                        "generation": "generation",
+                        "seed_count_approx": "seed_count_approx",
+                        "packed_date": "packed_date",
+                        "status": "status",
+                        "current_issue_id": "current_issue_id",
+                        "notes": "notes",
+                        "label_qr_ref": "label_qr_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Community Garden Seed Library application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Packets",
+                    "description": "Read-only reporting view bound to SQLite table \"packets\" in Community Garden Seed Library. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variety_id",
+                    "type": "linked_record",
+                    "label": "Variety",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:varieties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lot_id",
+                    "type": "linked_record",
+                    "label": "Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "parent_lot_id",
+                    "type": "number",
+                    "label": "Parent Lot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packet_code",
+                    "type": "short_text",
+                    "label": "Packet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "generation",
+                    "type": "number",
+                    "label": "Generation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seed_count_approx",
+                    "type": "number",
+                    "label": "Seed Count Approx",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packed_date",
+                    "type": "date",
+                    "label": "Packed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_issue_id",
+                    "type": "number",
+                    "label": "Current Issue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label_qr_ref",
+                    "type": "short_text",
+                    "label": "Label Qr Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Packets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Packets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Packets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:packets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "issues",
+            "title": "Issues",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in Community Garden Seed Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Issues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-299-community-garden-seed-library-app",
+                    "table": "issues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "variety_id": "variety_id",
+                        "lot_id": "lot_id",
+                        "packet_id": "packet_id",
+                        "issue_code": "issue_code",
+                        "season_label": "season_label",
+                        "season_year": "season_year",
+                        "borrower_name": "borrower_name",
+                        "borrower_member_ref": "borrower_member_ref",
+                        "borrower_contact": "borrower_contact",
+                        "issued_date": "issued_date",
+                        "expected_return_season": "expected_return_season",
+                        "status": "status",
+                        "descendant_packets_returned_count": "descendant_packets_returned_count",
+                        "notes": "notes",
+                        "checkout_desk_ref": "checkout_desk_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Community Garden Seed Library application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Issues",
+                    "description": "Read-only reporting view bound to SQLite table \"issues\" in Community Garden Seed Library. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variety_id",
+                    "type": "linked_record",
+                    "label": "Variety",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:varieties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lot_id",
+                    "type": "linked_record",
+                    "label": "Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "packet_id",
+                    "type": "linked_record",
+                    "label": "Packet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:packets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "issue_code",
+                    "type": "short_text",
+                    "label": "Issue Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_label",
+                    "type": "short_text",
+                    "label": "Season Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "season_year",
+                    "type": "number",
+                    "label": "Season Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "borrower_name",
+                    "type": "short_text",
+                    "label": "Borrower Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "borrower_member_ref",
+                    "type": "short_text",
+                    "label": "Borrower Member Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "borrower_contact",
+                    "type": "short_text",
+                    "label": "Borrower Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_return_season",
+                    "type": "short_text",
+                    "label": "Expected Return Season",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "descendant_packets_returned_count",
+                    "type": "number",
+                    "label": "Descendant Packets Returned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checkout_desk_ref",
+                    "type": "short_text",
+                    "label": "Checkout Desk Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:issues",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "descendants",
+            "title": "Descendants",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"descendants\" in Community Garden Seed Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Descendants",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-299-community-garden-seed-library-app",
+                    "table": "descendants",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "variety_id": "variety_id",
+                        "parent_lot_id": "parent_lot_id",
+                        "child_lot_id": "child_lot_id",
+                        "source_issue_id": "source_issue_id",
+                        "descendant_code": "descendant_code",
+                        "generation": "generation",
+                        "grower_name": "grower_name",
+                        "harvest_date": "harvest_date",
+                        "packets_produced_count": "packets_produced_count",
+                        "status": "status",
+                        "notes": "notes",
+                        "pollinator_notes": "pollinator_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Community Garden Seed Library application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Descendants",
+                    "description": "Read-only reporting view bound to SQLite table \"descendants\" in Community Garden Seed Library. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variety_id",
+                    "type": "linked_record",
+                    "label": "Variety",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:varieties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "parent_lot_id",
+                    "type": "number",
+                    "label": "Parent Lot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "child_lot_id",
+                    "type": "number",
+                    "label": "Child Lot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_issue_id",
+                    "type": "number",
+                    "label": "Source Issue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "descendant_code",
+                    "type": "short_text",
+                    "label": "Descendant Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "generation",
+                    "type": "number",
+                    "label": "Generation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grower_name",
+                    "type": "short_text",
+                    "label": "Grower Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "harvest_date",
+                    "type": "date",
+                    "label": "Harvest Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packets_produced_count",
+                    "type": "number",
+                    "label": "Packets Produced Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pollinator_notes",
+                    "type": "long_text",
+                    "label": "Pollinator Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Descendants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:descendants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Descendants by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:descendants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Descendants",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:descendants",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "returns",
+            "title": "Returns",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in Community Garden Seed Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Returns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-299-community-garden-seed-library-app",
+                    "table": "returns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "variety_id": "variety_id",
+                        "parent_lot_id": "parent_lot_id",
+                        "issue_id": "issue_id",
+                        "descendant_id": "descendant_id",
+                        "child_lot_id": "child_lot_id",
+                        "return_code": "return_code",
+                        "grower_name": "grower_name",
+                        "return_date": "return_date",
+                        "returned_packets_count": "returned_packets_count",
+                        "seed_weight_tenths_g": "seed_weight_tenths_g",
+                        "cleanliness_grade": "cleanliness_grade",
+                        "status": "status",
+                        "notes": "notes",
+                        "intake_volunteer_ref": "intake_volunteer_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Community Garden Seed Library application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Returns",
+                    "description": "Read-only reporting view bound to SQLite table \"returns\" in Community Garden Seed Library. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variety_id",
+                    "type": "linked_record",
+                    "label": "Variety",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:varieties",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "parent_lot_id",
+                    "type": "number",
+                    "label": "Parent Lot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "descendant_id",
+                    "type": "linked_record",
+                    "label": "Descendant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:descendants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "child_lot_id",
+                    "type": "number",
+                    "label": "Child Lot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_code",
+                    "type": "short_text",
+                    "label": "Return Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grower_name",
+                    "type": "short_text",
+                    "label": "Grower Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_date",
+                    "type": "date",
+                    "label": "Return Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_packets_count",
+                    "type": "number",
+                    "label": "Returned Packets Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seed_weight_tenths_g",
+                    "type": "number",
+                    "label": "Seed Weight Tenths G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleanliness_grade",
+                    "type": "short_text",
+                    "label": "Cleanliness Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_volunteer_ref",
+                    "type": "short_text",
+                    "label": "Intake Volunteer Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Returns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:returns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Returns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:returns",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-299-community-garden-seed-library-app",
+            "name": "Community Garden Seed Library",
+            "description": "Catalogue donated seed lots, divide stock into numbered packets, issue seasonal packets to growers, preserve parent-lot lineage on next-generation returns without double-counting, and highlight varieties awaiting replenishment.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-299-community-garden-seed-library-forms",
+            "name": "Community Garden Seed Library Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Community Garden Seed Library's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-299-community-garden-seed-library-app",
+                "linkedSoftnAppId": "@packApp:fl-299-community-garden-seed-library-app"
+            },
+            "theme": {
+                "primaryColor": "#15803d",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "varieties",
+                    "displayName": "Varieties",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lots",
+                    "displayName": "Lots",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "packets",
+                    "displayName": "Packets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "issues",
+                    "displayName": "Issues",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "descendants",
+                    "displayName": "Descendants",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "returns",
+                    "displayName": "Returns",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_varieties",
+                    "kind": "chart",
+                    "name": "Total Varieties",
+                    "spec": {
+                        "formId": "@pack:varieties",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_lots",
+                    "kind": "chart",
+                    "name": "Total Lots",
+                    "spec": {
+                        "formId": "@pack:lots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_lots",
+                    "kind": "chart",
+                    "name": "Lots by Status",
+                    "spec": {
+                        "formId": "@pack:lots",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_packets",
+                    "kind": "chart",
+                    "name": "Total Packets",
+                    "spec": {
+                        "formId": "@pack:packets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_issues",
+                    "kind": "chart",
+                    "name": "Total Issues",
+                    "spec": {
+                        "formId": "@pack:issues",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Varieties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:varieties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Lots",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Lots by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Packets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:packets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "varieties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "varieties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "varieties",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "varieties",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "packets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "descendants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "descendants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "varieties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "varieties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "packets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "descendants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "descendants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "returns",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

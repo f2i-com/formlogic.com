@@ -1,0 +1,39 @@
+{
+  "id": "fl-044-panel-beating-estimates-parts",
+  "slug": "fl-044-panel-beating-estimates-parts",
+  "catalogueId": "FL-044",
+  "name": "Panel Beating Estimates & Parts Tracking",
+  "shortName": "Panel Beating Estimates & Parts Tracking",
+  "description": "Australian panel-beating and smash-repair workshop board with interactive SVG vehicle damage diagram, base & supplementary estimate line builder, supplier parts order & ETA tracker enforcing delayed-part stage blocks, insurer approvals, and separated insurer/excess/supplementary manual payment ledger.",
+  "icon": "Wrench",
+  "category": "Automotive & marine services",
+  "tags": [
+    "collision repair",
+    "body shop"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-044-panel-beating-estimates-parts.softn",
+  "softnArchiveSha256": "884ad8875e776ce833e6e140e4c316c142aa9eecab6459c0bef540c5bf4d506d",
+  "softnPackAppId": "fl-044-panel-beating-estimates-parts-app",
+  "formsPackAppId": "fl-044-panel-beating-estimates-parts-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "vehicles",
+    "stages",
+    "panels",
+    "approvals",
+    "estimates",
+    "parts",
+    "repair_charges",
+    "repair_payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

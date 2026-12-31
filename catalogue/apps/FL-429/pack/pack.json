@@ -1,0 +1,66 @@
+{
+    "id": "fl-429-event-waste-diversion-reports",
+    "slug": "fl-429-event-waste-diversion-reports",
+    "catalogueId": "FL-429",
+    "name": "Event Waste Diversion Reports",
+    "shortName": "Event Waste Diversion Reports",
+    "description": "Combine weighbridge and collection tickets by waste stream and venue, deduct facility rejections from confirmed diverted totals, flag double-counted transfers without adding duplicate mass, keep unverified weights explicit, and issue SHA-256 sealed evidence-linked organiser reports.",
+    "icon": "Recycle",
+    "category": "Energy, Water & Resource Recovery",
+    "tags": [
+        "fl-429",
+        "event-waste",
+        "waste-diversion",
+        "weigh-tickets",
+        "resource-recovery",
+        "contamination-rejections",
+        "organiser-reports"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-429-event-waste-diversion-reports.softn",
+    "softnArchiveSha256": "3d694658daf025daf164978864405801f2d20465471855e7c8844a13836c9bfe",
+    "softnPackAppId": "fl-429-event-waste-diversion-reports-app",
+    "formsPackAppId": "fl-429-event-waste-diversion-reports-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "events": 2,
+            "streams": 5,
+            "destinations": 4,
+            "tickets": 6,
+            "rejections": 2,
+            "reports": 2
+        }
+    },
+    "tables": [
+        "events",
+        "streams",
+        "destinations",
+        "tickets",
+        "rejections",
+        "reports"
+    ],
+    "writableTables": [
+        "events"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

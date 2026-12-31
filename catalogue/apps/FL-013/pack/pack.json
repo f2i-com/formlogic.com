@@ -1,0 +1,41 @@
+{
+  "id": "fl-013-electrical-contractor",
+  "slug": "fl-013-electrical-contractor",
+  "catalogueId": "FL-013",
+  "name": "Electrical Contractor Job & Circuit Records",
+  "shortName": "Electrical Contractor Job & Circuit Records",
+  "description": "Australian electrical contractor switchboard register, circuit directory with revision history, mobile job sheet with AS/NZS 3000 test readings and board photos, immutable historical visit snapshots when circuits are later renamed, unresolved-items register for the next visit, parts and labour charges with manual payments, and printable compliance certificates and CSV exports.",
+  "icon": "Zap",
+  "category": "Trades & home services",
+  "tags": [
+    "electrician",
+    "switchboard register"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-013-electrical-contractor.softn",
+  "softnArchiveSha256": "9651386f52140e5b2b97ee25cab815845a50b969878f7acba8a7531a2d1dfb7a",
+  "softnPackAppId": "fl-013-electrical-contractor-app",
+  "formsPackAppId": "fl-013-electrical-contractor-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "boards",
+    "circuits",
+    "visits",
+    "revisions",
+    "visit_circuit_tests",
+    "visit_photos",
+    "unresolved_items",
+    "charges",
+    "payments"
+  ],
+  "formCount": 10,
+  "appCount": 2,
+  "screenshots": []
+}

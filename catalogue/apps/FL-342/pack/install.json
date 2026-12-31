@@ -1,0 +1,2369 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-342-embroidery-orders-garment-personalisation",
+        "name": "Embroidery Orders & Garment Personalisation (SoftN + Forms)",
+        "description": "Assign names, logo revisions, colourways and thread choices to individual garments. Freeze customer-approved spelling and produce a sequence for the operator grouped by setup.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-342"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "designs",
+            "title": "Designs",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"designs\" in Embroidery Orders & Garment Personalisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Designs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-342-embroidery-orders-garment-personalisation-app",
+                    "table": "designs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "design_code": "design_code",
+                        "design_name": "design_name",
+                        "logo_revision": "logo_revision",
+                        "placement": "placement",
+                        "stitch_count": "stitch_count",
+                        "thread_palette": "thread_palette",
+                        "colourway": "colourway",
+                        "hoop_size": "hoop_size",
+                        "backing_type": "backing_type",
+                        "font_family": "font_family",
+                        "artwork_url": "artwork_url",
+                        "unit_embroidery_cents": "unit_embroidery_cents",
+                        "status": "status",
+                        "orders_count": "orders_count",
+                        "garments_count": "garments_count",
+                        "setups_count": "setups_count",
+                        "digitising_file_ref": "digitising_file_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Embroidery Orders & Garment Personalisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Designs",
+                    "description": "Read-only reporting view bound to SQLite table \"designs\" in Embroidery Orders & Garment Personalisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "design_code",
+                    "type": "short_text",
+                    "label": "Design Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "design_name",
+                    "type": "short_text",
+                    "label": "Design Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "logo_revision",
+                    "type": "short_text",
+                    "label": "Logo Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement",
+                    "type": "short_text",
+                    "label": "Placement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stitch_count",
+                    "type": "number",
+                    "label": "Stitch Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_palette",
+                    "type": "short_text",
+                    "label": "Thread Palette",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colourway",
+                    "type": "short_text",
+                    "label": "Colourway",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hoop_size",
+                    "type": "short_text",
+                    "label": "Hoop Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "backing_type",
+                    "type": "short_text",
+                    "label": "Backing Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "font_family",
+                    "type": "short_text",
+                    "label": "Font Family",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_url",
+                    "type": "url",
+                    "label": "Artwork URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_embroidery_cents",
+                    "type": "number",
+                    "label": "Unit Embroidery (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "orders_count",
+                    "type": "number",
+                    "label": "Orders Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garments_count",
+                    "type": "number",
+                    "label": "Garments Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "setups_count",
+                    "type": "number",
+                    "label": "Setups Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "digitising_file_ref",
+                    "type": "short_text",
+                    "label": "Digitising File Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Designs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:designs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Designs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:designs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Designs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:designs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "embroidery-orders",
+            "title": "Embroidery Orders",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"embroidery_orders\" in Embroidery Orders & Garment Personalisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Embroidery Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-342-embroidery-orders-garment-personalisation-app",
+                    "table": "embroidery_orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "order_code": "order_code",
+                        "customer_name": "customer_name",
+                        "customer_contact": "customer_contact",
+                        "customer_email": "customer_email",
+                        "customer_user_id": "customer_user_id",
+                        "po_reference": "po_reference",
+                        "order_date": "order_date",
+                        "due_date": "due_date",
+                        "default_design_id": "default_design_id",
+                        "unit_price_cents": "unit_price_cents",
+                        "setup_fee_cents": "setup_fee_cents",
+                        "status": "status",
+                        "garments_total_count": "garments_total_count",
+                        "awaiting_approval_count": "awaiting_approval_count",
+                        "released_count": "released_count",
+                        "completed_count": "completed_count",
+                        "rework_open_count": "rework_open_count",
+                        "spoiled_count": "spoiled_count",
+                        "proofs_count": "proofs_count",
+                        "setups_count": "setups_count",
+                        "order_total_cents": "order_total_cents",
+                        "spoilage_cost_cents": "spoilage_cost_cents",
+                        "cancelled_reason": "cancelled_reason",
+                        "completed_date": "completed_date",
+                        "job_bag_ref": "job_bag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Embroidery Orders & Garment Personalisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Embroidery Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"embroidery_orders\" in Embroidery Orders & Garment Personalisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_code",
+                    "type": "short_text",
+                    "label": "Order Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_contact",
+                    "type": "short_text",
+                    "label": "Customer Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_user_id",
+                    "type": "short_text",
+                    "label": "Customer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "po_reference",
+                    "type": "short_text",
+                    "label": "PO Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_date",
+                    "type": "date",
+                    "label": "Order Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "default_design_id",
+                    "type": "number",
+                    "label": "Default Design",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "setup_fee_cents",
+                    "type": "number",
+                    "label": "Setup Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garments_total_count",
+                    "type": "number",
+                    "label": "Garments Total Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "awaiting_approval_count",
+                    "type": "number",
+                    "label": "Awaiting Approval Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_count",
+                    "type": "number",
+                    "label": "Released Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_count",
+                    "type": "number",
+                    "label": "Completed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rework_open_count",
+                    "type": "number",
+                    "label": "Rework Open Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spoiled_count",
+                    "type": "number",
+                    "label": "Spoiled Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proofs_count",
+                    "type": "number",
+                    "label": "Proofs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "setups_count",
+                    "type": "number",
+                    "label": "Setups Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_total_cents",
+                    "type": "number",
+                    "label": "Order Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spoilage_cost_cents",
+                    "type": "number",
+                    "label": "Spoilage Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_reason",
+                    "type": "long_text",
+                    "label": "Cancelled Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_bag_ref",
+                    "type": "short_text",
+                    "label": "Job Bag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Embroidery Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:embroidery-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Embroidery Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:embroidery-orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Embroidery Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:embroidery-orders",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "wearer-references",
+            "title": "Wearer References",
+            "icon": "Scissors",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"wearer_references\" in Embroidery Orders & Garment Personalisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Wearer References",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-342-embroidery-orders-garment-personalisation-app",
+                    "table": "wearer_references",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "wearer_code": "wearer_code",
+                        "wearer_name": "wearer_name",
+                        "embroidery_text": "embroidery_text",
+                        "company_name": "company_name",
+                        "department": "department",
+                        "default_size": "default_size",
+                        "preferred_colour": "preferred_colour",
+                        "contact_email": "contact_email",
+                        "uniform_entitlement_ref": "uniform_entitlement_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Wearer References",
+                    "description": "Synced live to SQLite table \"wearer_references\" in Embroidery Orders & Garment Personalisation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wearer_code",
+                    "type": "short_text",
+                    "label": "Wearer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wearer_name",
+                    "type": "short_text",
+                    "label": "Wearer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "embroidery_text",
+                    "type": "short_text",
+                    "label": "Embroidery Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "department",
+                    "type": "short_text",
+                    "label": "Department",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_size",
+                    "type": "short_text",
+                    "label": "Default Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_colour",
+                    "type": "short_text",
+                    "label": "Preferred Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uniform_entitlement_ref",
+                    "type": "short_text",
+                    "label": "Uniform Entitlement Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Wearer References",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:wearer-references",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Wearer References",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:wearer-references",
+                                "titleField": "wearer_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "embroidery-setups",
+            "title": "Embroidery Setups",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"embroidery_setups\" in Embroidery Orders & Garment Personalisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Embroidery Setups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-342-embroidery-orders-garment-personalisation-app",
+                    "table": "embroidery_setups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "setup_code": "setup_code",
+                        "order_id": "order_id",
+                        "design_id": "design_id",
+                        "setup_name": "setup_name",
+                        "machine_name": "machine_name",
+                        "hoop_size": "hoop_size",
+                        "logo_revision": "logo_revision",
+                        "placement": "placement",
+                        "colourway": "colourway",
+                        "thread_sequence": "thread_sequence",
+                        "setup_group_key": "setup_group_key",
+                        "sequence_order": "sequence_order",
+                        "scheduled_date": "scheduled_date",
+                        "operator_name": "operator_name",
+                        "status": "status",
+                        "assigned_garments_count": "assigned_garments_count",
+                        "completed_garments_count": "completed_garments_count",
+                        "rework_garments_count": "rework_garments_count",
+                        "spoiled_garments_count": "spoiled_garments_count",
+                        "total_stitches_estimated": "total_stitches_estimated",
+                        "snapshot_sequence_json": "snapshot_sequence_json",
+                        "checksum_sha256": "checksum_sha256",
+                        "cancelled_reason": "cancelled_reason",
+                        "machine_program_ref": "machine_program_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Embroidery Orders & Garment Personalisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Embroidery Setups",
+                    "description": "Read-only reporting view bound to SQLite table \"embroidery_setups\" in Embroidery Orders & Garment Personalisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "setup_code",
+                    "type": "short_text",
+                    "label": "Setup Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:embroidery-orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "design_id",
+                    "type": "linked_record",
+                    "label": "Design",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:designs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "setup_name",
+                    "type": "short_text",
+                    "label": "Setup Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_name",
+                    "type": "short_text",
+                    "label": "Machine Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hoop_size",
+                    "type": "short_text",
+                    "label": "Hoop Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "logo_revision",
+                    "type": "short_text",
+                    "label": "Logo Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement",
+                    "type": "short_text",
+                    "label": "Placement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colourway",
+                    "type": "short_text",
+                    "label": "Colourway",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_sequence",
+                    "type": "short_text",
+                    "label": "Thread Sequence",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "setup_group_key",
+                    "type": "short_text",
+                    "label": "Setup Group Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sequence_order",
+                    "type": "number",
+                    "label": "Sequence Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_garments_count",
+                    "type": "number",
+                    "label": "Assigned Garments Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_garments_count",
+                    "type": "number",
+                    "label": "Completed Garments Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rework_garments_count",
+                    "type": "number",
+                    "label": "Rework Garments Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spoiled_garments_count",
+                    "type": "number",
+                    "label": "Spoiled Garments Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_stitches_estimated",
+                    "type": "number",
+                    "label": "Total Stitches Estimated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sequence_json",
+                    "type": "long_text",
+                    "label": "Snapshot Sequence Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_reason",
+                    "type": "long_text",
+                    "label": "Cancelled Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_program_ref",
+                    "type": "short_text",
+                    "label": "Machine Program Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Embroidery Setups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:embroidery-setups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Embroidery Setups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:embroidery-setups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Embroidery Setups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:embroidery-setups",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "garments",
+            "title": "Garments",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"garments\" in Embroidery Orders & Garment Personalisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Garments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-342-embroidery-orders-garment-personalisation-app",
+                    "table": "garments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "garment_code": "garment_code",
+                        "order_id": "order_id",
+                        "wearer_id": "wearer_id",
+                        "design_id": "design_id",
+                        "setup_id": "setup_id",
+                        "garment_type": "garment_type",
+                        "garment_colour": "garment_colour",
+                        "garment_size": "garment_size",
+                        "logo_revision": "logo_revision",
+                        "colourway": "colourway",
+                        "thread_choice": "thread_choice",
+                        "placement": "placement",
+                        "wearer_name_text": "wearer_name_text",
+                        "name_placement": "name_placement",
+                        "name_thread_colour": "name_thread_colour",
+                        "spelling_revision": "spelling_revision",
+                        "approval_status": "approval_status",
+                        "approved_proof_id": "approved_proof_id",
+                        "approved_spelling_snapshot": "approved_spelling_snapshot",
+                        "approved_at": "approved_at",
+                        "production_status": "production_status",
+                        "unit_price_cents": "unit_price_cents",
+                        "rework_count": "rework_count",
+                        "setup_key": "setup_key",
+                        "notes": "notes",
+                        "barcode_tag_ref": "barcode_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Embroidery Orders & Garment Personalisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Garments",
+                    "description": "Read-only reporting view bound to SQLite table \"garments\" in Embroidery Orders & Garment Personalisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_code",
+                    "type": "short_text",
+                    "label": "Garment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:embroidery-orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "wearer_id",
+                    "type": "number",
+                    "label": "Wearer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "design_id",
+                    "type": "linked_record",
+                    "label": "Design",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:designs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "setup_id",
+                    "type": "linked_record",
+                    "label": "Setup",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:embroidery-setups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "garment_type",
+                    "type": "short_text",
+                    "label": "Garment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_colour",
+                    "type": "short_text",
+                    "label": "Garment Colour",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_size",
+                    "type": "short_text",
+                    "label": "Garment Size",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "logo_revision",
+                    "type": "short_text",
+                    "label": "Logo Revision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colourway",
+                    "type": "short_text",
+                    "label": "Colourway",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_choice",
+                    "type": "short_text",
+                    "label": "Thread Choice",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placement",
+                    "type": "short_text",
+                    "label": "Placement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wearer_name_text",
+                    "type": "short_text",
+                    "label": "Wearer Name Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "name_placement",
+                    "type": "short_text",
+                    "label": "Name Placement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "name_thread_colour",
+                    "type": "short_text",
+                    "label": "Name Thread Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spelling_revision",
+                    "type": "number",
+                    "label": "Spelling Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_status",
+                    "type": "short_text",
+                    "label": "Approval Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_proof_id",
+                    "type": "number",
+                    "label": "Approved Proof",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_spelling_snapshot",
+                    "type": "short_text",
+                    "label": "Approved Spelling Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "production_status",
+                    "type": "short_text",
+                    "label": "Production Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rework_count",
+                    "type": "number",
+                    "label": "Rework Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "setup_key",
+                    "type": "short_text",
+                    "label": "Setup Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "barcode_tag_ref",
+                    "type": "short_text",
+                    "label": "Barcode Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:garments",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "garment_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "spelling-proofs",
+            "title": "Spelling Proofs",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"spelling_proofs\" in Embroidery Orders & Garment Personalisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Spelling Proofs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-342-embroidery-orders-garment-personalisation-app",
+                    "table": "spelling_proofs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "proof_code": "proof_code",
+                        "order_id": "order_id",
+                        "proof_revision": "proof_revision",
+                        "status": "status",
+                        "issued_date": "issued_date",
+                        "approved_date": "approved_date",
+                        "approved_by_name": "approved_by_name",
+                        "approval_channel": "approval_channel",
+                        "garments_covered_count": "garments_covered_count",
+                        "distinct_names_count": "distinct_names_count",
+                        "checksum_sha256": "checksum_sha256",
+                        "snapshot_garments_json": "snapshot_garments_json",
+                        "customer_comment": "customer_comment",
+                        "void_reason": "void_reason",
+                        "signoff_reference": "signoff_reference"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Embroidery Orders & Garment Personalisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Spelling Proofs",
+                    "description": "Read-only reporting view bound to SQLite table \"spelling_proofs\" in Embroidery Orders & Garment Personalisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_code",
+                    "type": "short_text",
+                    "label": "Proof Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:embroidery-orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "proof_revision",
+                    "type": "number",
+                    "label": "Proof Revision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_channel",
+                    "type": "short_text",
+                    "label": "Approval Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garments_covered_count",
+                    "type": "number",
+                    "label": "Garments Covered Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distinct_names_count",
+                    "type": "number",
+                    "label": "Distinct Names Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_garments_json",
+                    "type": "long_text",
+                    "label": "Snapshot Garments Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_comment",
+                    "type": "short_text",
+                    "label": "Customer Comment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_reference",
+                    "type": "short_text",
+                    "label": "Signoff Reference",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Spelling Proofs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spelling-proofs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Spelling Proofs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spelling-proofs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Spelling Proofs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:spelling-proofs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "completions",
+            "title": "Completions",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"completions\" in Embroidery Orders & Garment Personalisation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Completions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-342-embroidery-orders-garment-personalisation-app",
+                    "table": "completions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "completion_code": "completion_code",
+                        "order_id": "order_id",
+                        "setup_id": "setup_id",
+                        "garment_id": "garment_id",
+                        "outcome": "outcome",
+                        "completed_date": "completed_date",
+                        "operator_name": "operator_name",
+                        "machine_head": "machine_head",
+                        "actual_stitches": "actual_stitches",
+                        "thread_breaks_count": "thread_breaks_count",
+                        "defect_reason": "defect_reason",
+                        "rework_action": "rework_action",
+                        "replacement_cost_cents": "replacement_cost_cents",
+                        "verified_spelling": "verified_spelling",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "qc_inspector_ref": "qc_inspector_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Embroidery Orders & Garment Personalisation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Completions",
+                    "description": "Read-only reporting view bound to SQLite table \"completions\" in Embroidery Orders & Garment Personalisation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completion_code",
+                    "type": "short_text",
+                    "label": "Completion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:embroidery-orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "setup_id",
+                    "type": "linked_record",
+                    "label": "Setup",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:embroidery-setups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "business_code",
+                            "garment_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_name",
+                    "type": "short_text",
+                    "label": "Operator Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_head",
+                    "type": "short_text",
+                    "label": "Machine Head",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_stitches",
+                    "type": "number",
+                    "label": "Actual Stitches",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_breaks_count",
+                    "type": "number",
+                    "label": "Thread Breaks Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "defect_reason",
+                    "type": "long_text",
+                    "label": "Defect Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rework_action",
+                    "type": "short_text",
+                    "label": "Rework Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_spelling",
+                    "type": "short_text",
+                    "label": "Verified Spelling",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qc_inspector_ref",
+                    "type": "short_text",
+                    "label": "Qc Inspector Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Completions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:completions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Completions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:completions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Completions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:completions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-342-embroidery-orders-garment-personalisation-app",
+            "name": "Embroidery Orders & Garment Personalisation",
+            "description": "Assign names, logo revisions, colourways and thread choices to individual garments. Freeze customer-approved spelling and produce a sequence for the operator grouped by setup.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-342-embroidery-orders-garment-personalisation-forms",
+            "name": "Embroidery Orders & Garment Personalisation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Embroidery Orders & Garment Personalisation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-342-embroidery-orders-garment-personalisation-app",
+                "linkedSoftnAppId": "@packApp:fl-342-embroidery-orders-garment-personalisation-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a8a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "designs",
+                    "displayName": "Designs",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "embroidery-orders",
+                    "displayName": "Embroidery Orders",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "wearer-references",
+                    "displayName": "Wearer References",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "embroidery-setups",
+                    "displayName": "Embroidery Setups",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "garments",
+                    "displayName": "Garments",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "spelling-proofs",
+                    "displayName": "Spelling Proofs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "completions",
+                    "displayName": "Completions",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_designs",
+                    "kind": "chart",
+                    "name": "Total Designs",
+                    "spec": {
+                        "formId": "@pack:designs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_designs",
+                    "kind": "chart",
+                    "name": "Designs by Status",
+                    "spec": {
+                        "formId": "@pack:designs",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_embroidery_orders",
+                    "kind": "chart",
+                    "name": "Total Embroidery Orders",
+                    "spec": {
+                        "formId": "@pack:embroidery-orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_embroidery_orders",
+                    "kind": "chart",
+                    "name": "Embroidery Orders by Status",
+                    "spec": {
+                        "formId": "@pack:embroidery-orders",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_wearer_references",
+                    "kind": "chart",
+                    "name": "Total Wearer References",
+                    "spec": {
+                        "formId": "@pack:wearer-references",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_embroidery_setups",
+                    "kind": "chart",
+                    "name": "Total Embroidery Setups",
+                    "spec": {
+                        "formId": "@pack:embroidery-setups",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Designs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:designs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Designs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:designs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Embroidery Orders",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:embroidery-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Embroidery Orders by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:embroidery-orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Wearer References",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:wearer-references",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Embroidery Setups",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:embroidery-setups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "designs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "designs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "embroidery-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "embroidery-orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "wearer-references",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wearer-references",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "wearer-references",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "wearer-references",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "embroidery-setups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "embroidery-setups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "spelling-proofs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spelling-proofs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "completions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "completions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "designs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "designs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "embroidery-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "embroidery-orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "wearer-references",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wearer-references",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "embroidery-setups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "embroidery-setups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "spelling-proofs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spelling-proofs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "completions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "completions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

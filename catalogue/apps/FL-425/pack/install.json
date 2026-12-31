@@ -1,0 +1,2210 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-425-warehouse-quarantine-stock-release",
+        "name": "Warehouse Quarantine & Stock Release (SoftN + Forms)",
+        "description": "Place uncertain deliveries into clearly marked quarantine holds, record staff inspection outcomes per received quantity, route partial and full stock releases to an authorised quality reviewer, confirm returns or scrap dispositions, and retain disputed items separately in locked cages. Controls pre-sale inventory status without inferring product safety.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-425",
+            "warehouse-quarantine",
+            "stock-release",
+            "receiving-hold",
+            "quality-inspection",
+            "disputed-stock",
+            "partial-release"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "quarantine-locations",
+            "title": "Quarantine Locations",
+            "icon": "ShieldAlert",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"quarantine_locations\" in Warehouse Quarantine & Stock Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quarantine Locations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-425-warehouse-quarantine-stock-release-app",
+                    "table": "quarantine_locations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "location_code": "location_code",
+                        "location_name": "location_name",
+                        "zone_type": "zone_type",
+                        "warehouse_area": "warehouse_area",
+                        "capacity_units": "capacity_units",
+                        "current_held_qty": "current_held_qty",
+                        "is_disputed_zone": "is_disputed_zone",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "aisle_bay_ref": "aisle_bay_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Quarantine & Stock Release application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quarantine Locations",
+                    "description": "Read-only reporting view bound to SQLite table \"quarantine_locations\" in Warehouse Quarantine & Stock Release. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_code",
+                    "type": "short_text",
+                    "label": "Location Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location_name",
+                    "type": "short_text",
+                    "label": "Location Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_type",
+                    "type": "short_text",
+                    "label": "Zone Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_area",
+                    "type": "short_text",
+                    "label": "Warehouse Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_units",
+                    "type": "number",
+                    "label": "Capacity Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_held_qty",
+                    "type": "number",
+                    "label": "Current Held Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_disputed_zone",
+                    "type": "number",
+                    "label": "Is Disputed Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aisle_bay_ref",
+                    "type": "short_text",
+                    "label": "Aisle Bay Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quarantine Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quarantine-locations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Quarantine Locations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quarantine-locations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quarantine Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quarantine-locations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "quarantine-receipts",
+            "title": "Quarantine Receipts",
+            "icon": "ShieldAlert",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"quarantine_receipts\" in Warehouse Quarantine & Stock Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quarantine Receipts",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-425-warehouse-quarantine-stock-release-app",
+                    "table": "quarantine_receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "receipt_code": "receipt_code",
+                        "supplier_name": "supplier_name",
+                        "supplier_email": "supplier_email",
+                        "po_reference": "po_reference",
+                        "delivery_doc_url": "delivery_doc_url",
+                        "sku": "sku",
+                        "item_name": "item_name",
+                        "lot_batch_code": "lot_batch_code",
+                        "received_qty": "received_qty",
+                        "unit_of_measure": "unit_of_measure",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "currency": "currency",
+                        "received_date": "received_date",
+                        "quarantine_reason": "quarantine_reason",
+                        "notes": "notes",
+                        "carrier_connote_ref": "carrier_connote_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quarantine Receipts",
+                    "description": "Synced live to SQLite table \"quarantine_receipts\" in Warehouse Quarantine & Stock Release. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_email",
+                    "type": "email",
+                    "label": "Supplier Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "po_reference",
+                    "type": "short_text",
+                    "label": "PO Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_doc_url",
+                    "type": "url",
+                    "label": "Delivery Doc URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_batch_code",
+                    "type": "short_text",
+                    "label": "Lot Batch Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_qty",
+                    "type": "number",
+                    "label": "Received Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_of_measure",
+                    "type": "short_text",
+                    "label": "Unit Of Measure",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quarantine_reason",
+                    "type": "long_text",
+                    "label": "Quarantine Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_connote_ref",
+                    "type": "short_text",
+                    "label": "Carrier Connote Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quarantine Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quarantine-receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quarantine Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quarantine-receipts",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "sku"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "quarantine-holds",
+            "title": "Quarantine Holds",
+            "icon": "ShieldAlert",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"quarantine_holds\" in Warehouse Quarantine & Stock Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quarantine Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-425-warehouse-quarantine-stock-release-app",
+                    "table": "quarantine_holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "hold_code": "hold_code",
+                        "receipt_id": "receipt_id",
+                        "location_id": "location_id",
+                        "hold_tag_label": "hold_tag_label",
+                        "hold_reason": "hold_reason",
+                        "held_qty": "held_qty",
+                        "inspected_passed_qty": "inspected_passed_qty",
+                        "inspected_failed_qty": "inspected_failed_qty",
+                        "inspected_disputed_qty": "inspected_disputed_qty",
+                        "pending_release_qty": "pending_release_qty",
+                        "released_qty": "released_qty",
+                        "returned_qty": "returned_qty",
+                        "scrapped_qty": "scrapped_qty",
+                        "disputed_retained_qty": "disputed_retained_qty",
+                        "blocked_qty": "blocked_qty",
+                        "placed_date": "placed_date",
+                        "placed_by_name": "placed_by_name",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_sealed": "was_sealed",
+                        "closed_date": "closed_date",
+                        "sealed_hold_json": "sealed_hold_json",
+                        "sealed_hold_sha256": "sealed_hold_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "quarantine_seal_ref": "quarantine_seal_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Quarantine & Stock Release application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quarantine Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"quarantine_holds\" in Warehouse Quarantine & Stock Release. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_code",
+                    "type": "short_text",
+                    "label": "Hold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quarantine-receipts",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "location_id",
+                    "type": "linked_record",
+                    "label": "Location",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quarantine-locations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "hold_tag_label",
+                    "type": "short_text",
+                    "label": "Hold Tag Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_reason",
+                    "type": "long_text",
+                    "label": "Hold Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "held_qty",
+                    "type": "number",
+                    "label": "Held Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_passed_qty",
+                    "type": "number",
+                    "label": "Inspected Passed Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_failed_qty",
+                    "type": "number",
+                    "label": "Inspected Failed Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_disputed_qty",
+                    "type": "number",
+                    "label": "Inspected Disputed Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_release_qty",
+                    "type": "number",
+                    "label": "Pending Release Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_qty",
+                    "type": "number",
+                    "label": "Released Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_qty",
+                    "type": "number",
+                    "label": "Returned Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scrapped_qty",
+                    "type": "number",
+                    "label": "Scrapped Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_retained_qty",
+                    "type": "number",
+                    "label": "Disputed Retained Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocked_qty",
+                    "type": "number",
+                    "label": "Blocked Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placed_date",
+                    "type": "date",
+                    "label": "Placed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placed_by_name",
+                    "type": "short_text",
+                    "label": "Placed By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_date",
+                    "type": "date",
+                    "label": "Closed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_hold_json",
+                    "type": "long_text",
+                    "label": "Sealed Hold Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_hold_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Hold Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quarantine_seal_ref",
+                    "type": "short_text",
+                    "label": "Quarantine Seal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quarantine Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quarantine-holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Quarantine Holds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quarantine-holds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quarantine Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quarantine-holds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "quarantine-inspections",
+            "title": "Quarantine Inspections",
+            "icon": "ShieldAlert",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"quarantine_inspections\" in Warehouse Quarantine & Stock Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quarantine Inspections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-425-warehouse-quarantine-stock-release-app",
+                    "table": "quarantine_inspections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "inspection_code": "inspection_code",
+                        "hold_id": "hold_id",
+                        "receipt_id": "receipt_id",
+                        "inspector_name": "inspector_name",
+                        "inspector_user_id": "inspector_user_id",
+                        "inspection_date": "inspection_date",
+                        "passed_qty": "passed_qty",
+                        "failed_qty": "failed_qty",
+                        "disputed_qty": "disputed_qty",
+                        "inspected_qty": "inspected_qty",
+                        "outcome_summary": "outcome_summary",
+                        "staff_statement": "staff_statement",
+                        "safety_disclaimer": "safety_disclaimer",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "sealed_inspection_json": "sealed_inspection_json",
+                        "sealed_inspection_sha256": "sealed_inspection_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Quarantine & Stock Release application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quarantine Inspections",
+                    "description": "Read-only reporting view bound to SQLite table \"quarantine_inspections\" in Warehouse Quarantine & Stock Release. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_code",
+                    "type": "short_text",
+                    "label": "Inspection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quarantine-holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quarantine-receipts",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "inspector_name",
+                    "type": "short_text",
+                    "label": "Inspector Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspector_user_id",
+                    "type": "short_text",
+                    "label": "Inspector User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_date",
+                    "type": "date",
+                    "label": "Inspection Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_qty",
+                    "type": "number",
+                    "label": "Passed Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "failed_qty",
+                    "type": "number",
+                    "label": "Failed Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_qty",
+                    "type": "number",
+                    "label": "Disputed Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_qty",
+                    "type": "number",
+                    "label": "Inspected Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome_summary",
+                    "type": "long_text",
+                    "label": "Outcome Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_statement",
+                    "type": "short_text",
+                    "label": "Staff Statement",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "safety_disclaimer",
+                    "type": "short_text",
+                    "label": "Safety Disclaimer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_inspection_json",
+                    "type": "long_text",
+                    "label": "Sealed Inspection Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_inspection_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Inspection Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quarantine Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quarantine-inspections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Quarantine Inspections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quarantine-inspections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quarantine Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quarantine-inspections",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "quarantine-dispositions",
+            "title": "Quarantine Dispositions",
+            "icon": "ShieldAlert",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"quarantine_dispositions\" in Warehouse Quarantine & Stock Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quarantine Dispositions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-425-warehouse-quarantine-stock-release-app",
+                    "table": "quarantine_dispositions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "disposition_code": "disposition_code",
+                        "hold_id": "hold_id",
+                        "receipt_id": "receipt_id",
+                        "inspection_id": "inspection_id",
+                        "disposition_type": "disposition_type",
+                        "target_location_id": "target_location_id",
+                        "from_disputed": "from_disputed",
+                        "qty": "qty",
+                        "value_cents": "value_cents",
+                        "currency": "currency",
+                        "supplier_rma_ref": "supplier_rma_ref",
+                        "reason_text": "reason_text",
+                        "requested_date": "requested_date",
+                        "requested_by_name": "requested_by_name",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "decision_date": "decision_date",
+                        "decision_by_name": "decision_by_name",
+                        "decision_by_user_id": "decision_by_user_id",
+                        "decision_notes": "decision_notes",
+                        "was_confirmed": "was_confirmed",
+                        "sealed_disposition_json": "sealed_disposition_json",
+                        "sealed_disposition_sha256": "sealed_disposition_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Quarantine & Stock Release application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quarantine Dispositions",
+                    "description": "Read-only reporting view bound to SQLite table \"quarantine_dispositions\" in Warehouse Quarantine & Stock Release. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposition_code",
+                    "type": "short_text",
+                    "label": "Disposition Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quarantine-holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quarantine-receipts",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "inspection_id",
+                    "type": "linked_record",
+                    "label": "Inspection",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:quarantine-inspections",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "disposition_type",
+                    "type": "short_text",
+                    "label": "Disposition Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_location_id",
+                    "type": "number",
+                    "label": "Target Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "from_disputed",
+                    "type": "number",
+                    "label": "From Disputed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty",
+                    "type": "number",
+                    "label": "Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "value_cents",
+                    "type": "number",
+                    "label": "Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_rma_ref",
+                    "type": "short_text",
+                    "label": "Supplier Rma Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_text",
+                    "type": "long_text",
+                    "label": "Reason Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_by_name",
+                    "type": "short_text",
+                    "label": "Requested By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_by_name",
+                    "type": "short_text",
+                    "label": "Decision By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_by_user_id",
+                    "type": "short_text",
+                    "label": "Decision By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_confirmed",
+                    "type": "number",
+                    "label": "Was Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_disposition_json",
+                    "type": "long_text",
+                    "label": "Sealed Disposition Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_disposition_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Disposition Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quarantine Dispositions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quarantine-dispositions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Quarantine Dispositions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quarantine-dispositions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quarantine Dispositions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quarantine-dispositions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stock-releases",
+            "title": "Stock Releases",
+            "icon": "ShieldAlert",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stock_releases\" in Warehouse Quarantine & Stock Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stock Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-425-warehouse-quarantine-stock-release-app",
+                    "table": "stock_releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "release_code": "release_code",
+                        "hold_id": "hold_id",
+                        "receipt_id": "receipt_id",
+                        "inspection_id": "inspection_id",
+                        "destination_location_id": "destination_location_id",
+                        "release_type": "release_type",
+                        "release_qty": "release_qty",
+                        "released_value_cents": "released_value_cents",
+                        "currency": "currency",
+                        "requires_reviewer_approval": "requires_reviewer_approval",
+                        "requested_date": "requested_date",
+                        "requested_by_name": "requested_by_name",
+                        "requested_by_user_id": "requested_by_user_id",
+                        "staff_release_basis": "staff_release_basis",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "reviewer_name": "reviewer_name",
+                        "reviewer_user_id": "reviewer_user_id",
+                        "decision_date": "decision_date",
+                        "decision_notes": "decision_notes",
+                        "was_approved": "was_approved",
+                        "was_rejected": "was_rejected",
+                        "was_cancelled": "was_cancelled",
+                        "sealed_release_json": "sealed_release_json",
+                        "sealed_release_sha256": "sealed_release_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "release_certificate_ref": "release_certificate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Quarantine & Stock Release application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stock Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"stock_releases\" in Warehouse Quarantine & Stock Release. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_code",
+                    "type": "short_text",
+                    "label": "Release Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quarantine-holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quarantine-receipts",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "inspection_id",
+                    "type": "linked_record",
+                    "label": "Inspection",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quarantine-inspections",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "destination_location_id",
+                    "type": "number",
+                    "label": "Destination Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_type",
+                    "type": "short_text",
+                    "label": "Release Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_qty",
+                    "type": "number",
+                    "label": "Release Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "released_value_cents",
+                    "type": "number",
+                    "label": "Released Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_reviewer_approval",
+                    "type": "number",
+                    "label": "Requires Reviewer Approval",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_by_name",
+                    "type": "short_text",
+                    "label": "Requested By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_by_user_id",
+                    "type": "short_text",
+                    "label": "Requested By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_release_basis",
+                    "type": "short_text",
+                    "label": "Staff Release Basis",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_name",
+                    "type": "short_text",
+                    "label": "Reviewer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_user_id",
+                    "type": "short_text",
+                    "label": "Reviewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_rejected",
+                    "type": "number",
+                    "label": "Was Rejected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_release_json",
+                    "type": "long_text",
+                    "label": "Sealed Release Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_release_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Release Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_certificate_ref",
+                    "type": "short_text",
+                    "label": "Release Certificate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stock Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stock-releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stock Releases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stock-releases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stock Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stock-releases",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-425-warehouse-quarantine-stock-release-app",
+            "name": "Warehouse Quarantine & Stock Release",
+            "description": "Place uncertain deliveries into clearly marked quarantine holds, record staff inspection outcomes per received quantity, route partial and full stock releases to an authorised quality reviewer, confirm returns or scrap dispositions, and retain disputed items separately in locked cages. Controls pre-sale inventory status without inferring product safety.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-425-warehouse-quarantine-stock-release-forms",
+            "name": "Warehouse Quarantine & Stock Release Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Warehouse Quarantine & Stock Release's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-425-warehouse-quarantine-stock-release-app",
+                "linkedSoftnAppId": "@packApp:fl-425-warehouse-quarantine-stock-release-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "quarantine-locations",
+                    "displayName": "Quarantine Locations",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "quarantine-receipts",
+                    "displayName": "Quarantine Receipts",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "quarantine-holds",
+                    "displayName": "Quarantine Holds",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "quarantine-inspections",
+                    "displayName": "Quarantine Inspections",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "quarantine-dispositions",
+                    "displayName": "Quarantine Dispositions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stock-releases",
+                    "displayName": "Stock Releases",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_quarantine_locations",
+                    "kind": "chart",
+                    "name": "Total Quarantine Locations",
+                    "spec": {
+                        "formId": "@pack:quarantine-locations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_quarantine_locations",
+                    "kind": "chart",
+                    "name": "Quarantine Locations by Status",
+                    "spec": {
+                        "formId": "@pack:quarantine-locations",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_quarantine_receipts",
+                    "kind": "chart",
+                    "name": "Total Quarantine Receipts",
+                    "spec": {
+                        "formId": "@pack:quarantine-receipts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_quarantine_holds",
+                    "kind": "chart",
+                    "name": "Total Quarantine Holds",
+                    "spec": {
+                        "formId": "@pack:quarantine-holds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_quarantine_inspections",
+                    "kind": "chart",
+                    "name": "Total Quarantine Inspections",
+                    "spec": {
+                        "formId": "@pack:quarantine-inspections",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Quarantine Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:quarantine-locations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Quarantine Locations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:quarantine-locations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Quarantine Receipts",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:quarantine-receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Quarantine Holds",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:quarantine-holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Quarantine Inspections",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:quarantine-inspections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "quarantine-locations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-locations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-receipts",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-receipts",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-inspections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-dispositions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-dispositions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stock-releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stock-releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "quarantine-locations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-locations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-inspections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-dispositions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quarantine-dispositions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stock-releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stock-releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

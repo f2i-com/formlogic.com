@@ -1,0 +1,2293 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-219-meeting-room-av-checks",
+        "name": "Meeting Room AV Support & Equipment Checks (SoftN + Reports)",
+        "description": "Manage meeting room readiness checklists, required pre-flight AV equipment checks, verified substitute loaner pool tracking, and repeated fault tracing by room or hardware model. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.1.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-219",
+            "FL-219",
+            "audiovisual support",
+            "conference technology",
+            "meeting room av",
+            "equipment checks",
+            "loaner devices",
+            "fault tracing",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "MonitorSpeaker",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in Meeting Room AV Support & Equipment Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-219-meeting-room-av-checks-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "room_code": "room_code",
+                        "name": "name",
+                        "floor_wing": "floor_wing",
+                        "capacity": "capacity",
+                        "av_tier": "av_tier",
+                        "default_checklist_csv": "default_checklist_csv",
+                        "floor_plan_url": "floor_plan_url",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "acoustics_rating": "acoustics_rating"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Meeting Room AV Support & Equipment Checks application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in Meeting Room AV Support & Equipment Checks. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_code",
+                    "type": "short_text",
+                    "label": "Room Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_wing",
+                    "type": "short_text",
+                    "label": "Floor Wing",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity",
+                    "type": "number",
+                    "label": "Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "av_tier",
+                    "type": "short_text",
+                    "label": "Av Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_checklist_csv",
+                    "type": "long_text",
+                    "label": "Default Checklist CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_plan_url",
+                    "type": "url",
+                    "label": "Floor Plan URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acoustics_rating",
+                    "type": "short_text",
+                    "label": "Acoustics Rating",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rooms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "devices",
+            "title": "Devices",
+            "icon": "MonitorSpeaker",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"devices\" in Meeting Room AV Support & Equipment Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Devices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-219-meeting-room-av-checks-app",
+                    "table": "devices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "device_code": "device_code",
+                        "room_id": "room_id",
+                        "asset_tag": "asset_tag",
+                        "device_name": "device_name",
+                        "category": "category",
+                        "equipment_model": "equipment_model",
+                        "manufacturer": "manufacturer",
+                        "serial_number": "serial_number",
+                        "is_loaner_pool": "is_loaner_pool",
+                        "cable_run_cm": "cable_run_cm",
+                        "manual_url": "manual_url",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "firmware_version": "firmware_version"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Meeting Room AV Support & Equipment Checks application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Devices",
+                    "description": "Read-only reporting view bound to SQLite table \"devices\" in Meeting Room AV Support & Equipment Checks. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "device_code",
+                    "type": "short_text",
+                    "label": "Device Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "asset_tag",
+                    "type": "short_text",
+                    "label": "Asset Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "device_name",
+                    "type": "short_text",
+                    "label": "Device Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_model",
+                    "type": "short_text",
+                    "label": "Equipment Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer",
+                    "type": "short_text",
+                    "label": "Manufacturer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_loaner_pool",
+                    "type": "number",
+                    "label": "Is Loaner Pool",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cable_run_cm",
+                    "type": "number",
+                    "label": "Cable Run Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manual_url",
+                    "type": "url",
+                    "label": "Manual URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "firmware_version",
+                    "type": "short_text",
+                    "label": "Firmware Version",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Devices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:devices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Devices by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:devices",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Devices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:devices",
+                                "titleField": "serial_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "events",
+            "title": "Events",
+            "icon": "MonitorSpeaker",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"events\" in Meeting Room AV Support & Equipment Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-219-meeting-room-av-checks-app",
+                    "table": "events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "event_code": "event_code",
+                        "room_id": "room_id",
+                        "owner_user_id": "owner_user_id",
+                        "title": "title",
+                        "organiser_name": "organiser_name",
+                        "organiser_email": "organiser_email",
+                        "organiser_phone": "organiser_phone",
+                        "department_cost_centre": "department_cost_centre",
+                        "event_date": "event_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "prep_check_time": "prep_check_time",
+                        "attendee_count": "attendee_count",
+                        "av_requirements": "av_requirements",
+                        "assigned_tech": "assigned_tech",
+                        "support_fee_cents": "support_fee_cents",
+                        "paid_cents": "paid_cents",
+                        "internal_notes": "internal_notes",
+                        "cancellation_reason": "cancellation_reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "conferencing_platform": "conferencing_platform"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Meeting Room AV Support & Equipment Checks application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Events",
+                    "description": "Read-only reporting view bound to SQLite table \"events\" in Meeting Room AV Support & Equipment Checks. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_name",
+                    "type": "short_text",
+                    "label": "Organiser Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_email",
+                    "type": "email",
+                    "label": "Organiser Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_phone",
+                    "type": "phone",
+                    "label": "Organiser Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "department_cost_centre",
+                    "type": "short_text",
+                    "label": "Department Cost Centre",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_check_time",
+                    "type": "time",
+                    "label": "Prep Check Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendee_count",
+                    "type": "number",
+                    "label": "Attendee Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "av_requirements",
+                    "type": "short_text",
+                    "label": "Av Requirements",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_tech",
+                    "type": "short_text",
+                    "label": "Assigned Tech",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "support_fee_cents",
+                    "type": "number",
+                    "label": "Support Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conferencing_platform",
+                    "type": "short_text",
+                    "label": "Conferencing Platform",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Events by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:events",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "checks",
+            "title": "Checks",
+            "icon": "MonitorSpeaker",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"checks\" in Meeting Room AV Support & Equipment Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Checks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-219-meeting-room-av-checks-app",
+                    "table": "checks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "check_code": "check_code",
+                        "event_id": "event_id",
+                        "room_id": "room_id",
+                        "device_id": "device_id",
+                        "owner_user_id": "owner_user_id",
+                        "check_order": "check_order",
+                        "check_name": "check_name",
+                        "category": "category",
+                        "is_required": "is_required",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "checked_by": "checked_by",
+                        "checked_at": "checked_at",
+                        "failure_notes": "failure_notes",
+                        "resolution_type": "resolution_type",
+                        "verified_loan_id": "verified_loan_id",
+                        "resolution_notes": "resolution_notes",
+                        "verified_by": "verified_by",
+                        "resolved_at": "resolved_at",
+                        "is_internal": "is_internal"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Meeting Room AV Support & Equipment Checks application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Checks",
+                    "description": "Read-only reporting view bound to SQLite table \"checks\" in Meeting Room AV Support & Equipment Checks. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_code",
+                    "type": "short_text",
+                    "label": "Check Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "device_id",
+                    "type": "linked_record",
+                    "label": "Device",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:devices",
+                        "displayFieldIds": [
+                            "serial_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_order",
+                    "type": "number",
+                    "label": "Check Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_name",
+                    "type": "short_text",
+                    "label": "Check Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required",
+                    "type": "number",
+                    "label": "Is Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by",
+                    "type": "short_text",
+                    "label": "Checked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_at",
+                    "type": "short_text",
+                    "label": "Checked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "failure_notes",
+                    "type": "long_text",
+                    "label": "Failure Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_type",
+                    "type": "short_text",
+                    "label": "Resolution Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_loan_id",
+                    "type": "short_text",
+                    "label": "Verified Loan",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:checks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Checks by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:checks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:checks",
+                                "titleField": "check_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "faults",
+            "title": "Faults",
+            "icon": "MonitorSpeaker",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"faults\" in Meeting Room AV Support & Equipment Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Faults",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-219-meeting-room-av-checks-app",
+                    "table": "faults",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "fault_code": "fault_code",
+                        "room_id": "room_id",
+                        "device_id": "device_id",
+                        "event_id": "event_id",
+                        "check_id": "check_id",
+                        "owner_user_id": "owner_user_id",
+                        "equipment_model_snapshot": "equipment_model_snapshot",
+                        "severity": "severity",
+                        "symptom_summary": "symptom_summary",
+                        "root_cause": "root_cause",
+                        "resolution_notes": "resolution_notes",
+                        "reported_by": "reported_by",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "is_internal": "is_internal",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "repeat_issue_tag": "repeat_issue_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Meeting Room AV Support & Equipment Checks application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Faults",
+                    "description": "Read-only reporting view bound to SQLite table \"faults\" in Meeting Room AV Support & Equipment Checks. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fault_code",
+                    "type": "short_text",
+                    "label": "Fault Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "device_id",
+                    "type": "linked_record",
+                    "label": "Device",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:devices",
+                        "displayFieldIds": [
+                            "serial_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "check_id",
+                    "type": "linked_record",
+                    "label": "Check",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:checks",
+                        "displayFieldIds": [
+                            "check_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_model_snapshot",
+                    "type": "short_text",
+                    "label": "Equipment Model Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "symptom_summary",
+                    "type": "long_text",
+                    "label": "Symptom Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "root_cause",
+                    "type": "short_text",
+                    "label": "Root Cause",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_by",
+                    "type": "short_text",
+                    "label": "Reported By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repeat_issue_tag",
+                    "type": "short_text",
+                    "label": "Repeat Issue Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Faults",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:faults",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Faults by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:faults",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Faults",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:faults",
+                                "titleField": "fault_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loans",
+            "title": "Loans",
+            "icon": "MonitorSpeaker",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loans\" in Meeting Room AV Support & Equipment Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-219-meeting-room-av-checks-app",
+                    "table": "loans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "loan_code": "loan_code",
+                        "event_id": "event_id",
+                        "room_id": "room_id",
+                        "substitute_device_id": "substitute_device_id",
+                        "replaces_device_id": "replaces_device_id",
+                        "fault_id": "fault_id",
+                        "check_id": "check_id",
+                        "owner_user_id": "owner_user_id",
+                        "assigned_tech": "assigned_tech",
+                        "purpose_notes": "purpose_notes",
+                        "reserved_at": "reserved_at",
+                        "issued_at": "issued_at",
+                        "verified_at": "verified_at",
+                        "verified_by": "verified_by",
+                        "verification_notes": "verification_notes",
+                        "returned_at": "returned_at",
+                        "return_condition": "return_condition",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Meeting Room AV Support & Equipment Checks application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loans",
+                    "description": "Read-only reporting view bound to SQLite table \"loans\" in Meeting Room AV Support & Equipment Checks. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_code",
+                    "type": "short_text",
+                    "label": "Loan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "substitute_device_id",
+                    "type": "short_text",
+                    "label": "Substitute Device",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replaces_device_id",
+                    "type": "short_text",
+                    "label": "Replaces Device",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fault_id",
+                    "type": "linked_record",
+                    "label": "Fault",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:faults",
+                        "displayFieldIds": [
+                            "fault_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "check_id",
+                    "type": "linked_record",
+                    "label": "Check",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:checks",
+                        "displayFieldIds": [
+                            "check_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_tech",
+                    "type": "short_text",
+                    "label": "Assigned Tech",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purpose_notes",
+                    "type": "long_text",
+                    "label": "Purpose Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_at",
+                    "type": "short_text",
+                    "label": "Reserved At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_at",
+                    "type": "short_text",
+                    "label": "Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_notes",
+                    "type": "long_text",
+                    "label": "Verification Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_at",
+                    "type": "short_text",
+                    "label": "Returned At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_condition",
+                    "type": "short_text",
+                    "label": "Return Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loans",
+                                "titleField": "loan_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "service-charges",
+            "title": "Service Charges",
+            "icon": "MonitorSpeaker",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_charges\" in Meeting Room AV Support & Equipment Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Service Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-219-meeting-room-av-checks-app",
+                    "table": "service_charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "charge_code": "charge_code",
+                        "event_id": "event_id",
+                        "owner_user_id": "owner_user_id",
+                        "charge_type": "charge_type",
+                        "amount_cents": "amount_cents",
+                        "due_date": "due_date",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "invoice_ref": "invoice_ref",
+                        "notes": "notes",
+                        "void_reason": "void_reason",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Meeting Room AV Support & Equipment Checks application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Service Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"service_charges\" in Meeting Room AV Support & Equipment Checks. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_code",
+                    "type": "short_text",
+                    "label": "Charge Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_type",
+                    "type": "short_text",
+                    "label": "Charge Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Service Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Service Charges by Charge Type",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "charge_type",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Service Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:service-charges",
+                                "titleField": "charge_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-219-meeting-room-av-checks-app",
+            "name": "Meeting Room AV Support & Equipment Checks",
+            "description": "Manage meeting room readiness checklists, required pre-flight AV equipment checks, verified substitute loaner pool tracking, and repeated fault tracing by room or hardware model.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-219-meeting-room-av-checks-forms",
+            "name": "Meeting Room AV Support & Equipment Checks Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to Meeting Room AV Support & Equipment Checks's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-219-meeting-room-av-checks-app",
+                "linkedSoftnAppId": "@packApp:fl-219-meeting-room-av-checks-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "devices",
+                    "displayName": "Devices",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "events",
+                    "displayName": "Events",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "checks",
+                    "displayName": "Checks",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "faults",
+                    "displayName": "Faults",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loans",
+                    "displayName": "Loans",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "service-charges",
+                    "displayName": "Service Charges",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_rooms",
+                    "kind": "chart",
+                    "name": "Rooms by Status",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_devices",
+                    "kind": "chart",
+                    "name": "Total Devices",
+                    "spec": {
+                        "formId": "@pack:devices",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_devices",
+                    "kind": "chart",
+                    "name": "Devices by Category",
+                    "spec": {
+                        "formId": "@pack:devices",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_events",
+                    "kind": "chart",
+                    "name": "Total Events",
+                    "spec": {
+                        "formId": "@pack:events",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_checks",
+                    "kind": "chart",
+                    "name": "Total Checks",
+                    "spec": {
+                        "formId": "@pack:checks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Rooms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Devices",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:devices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Devices by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:devices",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Events",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Checks",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:checks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "devices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "devices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "checks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "faults",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "faults",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-charges",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "devices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "devices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "checks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "faults",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "faults",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-charges",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

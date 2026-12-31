@@ -1,0 +1,40 @@
+{
+  "id": "fl-099-wholesale-price-lists-portal",
+  "slug": "fl-099-wholesale-price-lists-portal",
+  "catalogueId": "FL-099",
+  "name": "Wholesale Price Lists & Customer Order Portal",
+  "shortName": "Wholesale Price Lists & Customer Order Portal",
+  "description": "Wholesalers publish pack sizes and customer-specific prices to trade accounts. Buyers repeat a previous order or change quantities in a quick-entry grid. The sales team reviews out-of-stock lines and sends an order confirmation with the agreed prices frozen.",
+  "icon": "Package",
+  "category": "Manufacturing & supply",
+  "tags": [
+    "b2b ordering",
+    "trade pricing",
+    "wholesale price lists",
+    "customer order portal"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-099-wholesale-price-lists-portal.softn",
+  "softnArchiveSha256": "deedd6e002f33d662691c0200b1a6111c34fa350266b908cca9ee9b48597c1b2",
+  "softnPackAppId": "fl-099-wholesale-price-lists-portal-app",
+  "formsPackAppId": "fl-099-wholesale-price-lists-portal-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "tiers",
+    "products",
+    "accounts",
+    "prices",
+    "orders",
+    "lines",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

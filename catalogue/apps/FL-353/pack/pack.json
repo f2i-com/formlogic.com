@@ -1,0 +1,65 @@
+{
+    "id": "fl-353-contract-price-adjustment-calendar",
+    "slug": "fl-353-contract-price-adjustment-calendar",
+    "catalogueId": "FL-353",
+    "name": "Contract Price Adjustment Calendar",
+    "shortName": "Contract Price Adjustment Calendar",
+    "description": "Record contract rate revision clauses with staff-entered dates, index values, caps, and rounding rules, preview old vs new unit rates on exact service dates, route proposals for commercial approval, track manual notices, and preserve immutable historical service period prices.",
+    "icon": "CalendarClock",
+    "category": "Commercial accounts and sales",
+    "tags": [
+        "fl-353",
+        "contract-price-adjustment",
+        "cpi-indexation",
+        "rate-revision-calendar",
+        "commercial-approvals",
+        "commercial-accounts-and-sales"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-353-contract-price-adjustment-calendar.softn",
+    "softnArchiveSha256": "6c3423e165aa6d40695cb8f3871e622b6888afe66be10f6eb91a8029d3d2a5a1",
+    "softnPackAppId": "fl-353-contract-price-adjustment-calendar-app",
+    "formsPackAppId": "fl-353-contract-price-adjustment-calendar-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "agreements": 3,
+            "rate_lines": 5,
+            "index_entries": 4,
+            "price_proposals": 5,
+            "proposal_decisions": 4,
+            "notice_logs": 3
+        }
+    },
+    "tables": [
+        "agreements",
+        "rate_lines",
+        "index_entries",
+        "price_proposals",
+        "proposal_decisions",
+        "notice_logs"
+    ],
+    "writableTables": [
+        "agreements"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

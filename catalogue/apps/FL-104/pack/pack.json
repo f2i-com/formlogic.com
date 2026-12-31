@@ -1,0 +1,38 @@
+{
+  "id": "fl-104-farm-machinery-scheduling",
+  "slug": "fl-104-farm-machinery-scheduling",
+  "catalogueId": "FL-104",
+  "name": "Farm Machinery Contractor Scheduling",
+  "shortName": "Farm Machinery Contractor Scheduling",
+  "description": "Agricultural contracting scheduler grouping farm bookings by district, crop window, and machinery requirements. Operators log worked hectares, travel time, and weather delays separately on field dockets; the office compares agreed rates against field dockets and tracks where late jobs cascade into the next property.",
+  "icon": "Tractor",
+  "category": "Agriculture & horticulture",
+  "tags": [
+    "harvest contractor",
+    "agricultural contracting"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-104-farm-machinery-scheduling.softn",
+  "softnArchiveSha256": "d95f0571e2b3d266d401ddbf1fd6c4484855f696e13026caeda903466aedcaa0",
+  "softnPackAppId": "fl-104-farm-machinery-scheduling-app",
+  "formsPackAppId": "fl-104-farm-machinery-scheduling-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "machines",
+    "farms",
+    "fields",
+    "bookings",
+    "logs",
+    "charges",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

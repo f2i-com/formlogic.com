@@ -1,0 +1,37 @@
+{
+  "id": "fl-007-scaffolding-hire",
+  "slug": "fl-007-scaffolding-hire",
+  "catalogueId": "FL-007",
+  "name": "Scaffolding Hire & Quantity Reconciliation",
+  "shortName": "Scaffolding Hire & Quantity Reconciliation",
+  "description": "Scaffolding hire yard and job-site quantity reconciliation ledger for frames, ledgers, braces, steel decks, and couplers with progressive partial returns, time-weighted ongoing hire statements, separate damaged/missing stock charges, reversible docket corrections, and manual payment tracking.",
+  "icon": "Layers",
+  "category": "Equipment hire & lending",
+  "tags": [
+    "scaffold rental",
+    "material returns"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-007-scaffolding-hire.softn",
+  "softnArchiveSha256": "19e0530aaa68ec16f83f88e2a781543db5615b2a87dc432661ae55b3ca1a89a7",
+  "softnPackAppId": "fl-007-scaffolding-hire-app",
+  "formsPackAppId": "fl-007-scaffolding-hire-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "components",
+    "sites",
+    "dispatches",
+    "movements",
+    "adjustments",
+    "payments"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

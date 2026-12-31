@@ -1,0 +1,39 @@
+{
+  "id": "fl-058-holiday-home-owner-statements",
+  "slug": "fl-058-holiday-home-owner-statements",
+  "catalogueId": "FL-058",
+  "name": "Holiday Home Owner Expense Statements",
+  "shortName": "Holiday Home Owner Expense Statements",
+  "description": "Letting managers allocate booking proceeds, caretaker costs and repairs to individually owned holiday homes, preview and issue monthly owner statements, record manual EFT payouts, and post dated adjustments so issued totals stay traceable. A repair assigned to one property never reduces another owner's balance.",
+  "icon": "Layers",
+  "category": "Property, strata & storage",
+  "tags": [
+    "holiday letting",
+    "owner reporting"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-058-holiday-home-owner-statements.softn",
+  "softnArchiveSha256": "6bd01425a83f5e1839c5c04c2890c0121d96695942d25b8a8f40d3af10ec315d",
+  "softnPackAppId": "fl-058-holiday-home-owner-statements-app",
+  "formsPackAppId": "fl-058-holiday-home-owner-statements-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "owners",
+    "properties",
+    "ownership_transfers",
+    "statements",
+    "stays",
+    "expenses",
+    "adjustments",
+    "owner_payouts"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

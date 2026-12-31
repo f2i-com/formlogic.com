@@ -1,0 +1,58 @@
+{
+    "id": "fl-344-window-furnishing-measurements-installation-packs",
+    "slug": "fl-344-window-furnishing-measurements-installation-packs",
+    "catalogueId": "FL-344",
+    "name": "Window Furnishing Measurements & Installation Packs",
+    "shortName": "Window Furnishing Measurements & Installation Packs",
+    "description": "Record each window opening by room with mounting choices and staff-confirmed measurements, freeze confirmed production sizes, pair rails and panels per opening, and print room-by-room fitting labels.",
+    "icon": "Ruler",
+    "category": "Trades & Manufacturing",
+    "tags": [
+        "fl-344"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-344-window-furnishing-measurements-installation-packs.softn",
+    "softnArchiveSha256": "6829b879cf73037cc2f1cd40b1b79fd3da54c73ff7059e18b35c4e58f7f78f1c",
+    "softnPackAppId": "fl-344-window-furnishing-measurements-installation-packs-app",
+    "formsPackAppId": "fl-344-window-furnishing-measurements-installation-packs-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/sample/load",
+        "resetEndpoint": "/api/sample/reset",
+        "expectedRows": {
+            "rooms": 2,
+            "openings": 5,
+            "measurements": 6,
+            "approved_sizes": 5,
+            "rails": 5,
+            "panels": 5,
+            "fitting_labels": 5
+        }
+    },
+    "tables": [
+        "rooms",
+        "openings",
+        "measurements",
+        "approved_sizes",
+        "rails",
+        "panels",
+        "fitting_labels"
+    ],
+    "writableTables": [
+        "rooms"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

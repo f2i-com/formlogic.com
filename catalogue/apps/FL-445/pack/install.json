@@ -1,0 +1,2063 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-445-audiobook-chapter-retake-delivery-audit",
+        "name": "Audiobook Chapter Retake & Delivery Audit (SoftN + Forms)",
+        "description": "Link manuscript chapters to delivered file references and pickups. Track chapter order, version, duration, and outstanding retakes before generating a sealed delivery manifest.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-445",
+            "audiobook-production",
+            "chapter-audit",
+            "retake-pickups",
+            "delivery-manifest",
+            "publishing-qc",
+            "voice-production"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "audiobook-titles",
+            "title": "AUDiobook Titles",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"audiobook_titles\" in Audiobook Chapter Retake & Delivery Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save AUDiobook Titles",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-445-audiobook-chapter-retake-delivery-audit-app",
+                    "table": "audiobook_titles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "book_code": "book_code",
+                        "title": "title",
+                        "author_name": "author_name",
+                        "narrator_name": "narrator_name",
+                        "isbn_ref": "isbn_ref",
+                        "publisher_name": "publisher_name",
+                        "planned_chapters": "planned_chapters",
+                        "target_duration_sec": "target_duration_sec",
+                        "studio_budget_cents": "studio_budget_cents",
+                        "target_delivery_date": "target_delivery_date",
+                        "producer_email": "producer_email",
+                        "manuscript_ref_url": "manuscript_ref_url",
+                        "public_notes": "public_notes",
+                        "acx_catalog_ref": "acx_catalog_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "AUDiobook Titles",
+                    "description": "Synced live to SQLite table \"audiobook_titles\" in Audiobook Chapter Retake & Delivery Audit. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "book_code",
+                    "type": "short_text",
+                    "label": "Book Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "author_name",
+                    "type": "short_text",
+                    "label": "Author Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "narrator_name",
+                    "type": "short_text",
+                    "label": "Narrator Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "isbn_ref",
+                    "type": "short_text",
+                    "label": "Isbn Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publisher_name",
+                    "type": "short_text",
+                    "label": "Publisher Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_chapters",
+                    "type": "number",
+                    "label": "Planned Chapters",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_duration_sec",
+                    "type": "number",
+                    "label": "Target Duration Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "studio_budget_cents",
+                    "type": "number",
+                    "label": "Studio Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_delivery_date",
+                    "type": "date",
+                    "label": "Target Delivery Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "producer_email",
+                    "type": "email",
+                    "label": "Producer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manuscript_ref_url",
+                    "type": "url",
+                    "label": "Manuscript Ref URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acx_catalog_ref",
+                    "type": "short_text",
+                    "label": "Acx Catalog Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total AUDiobook Titles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:audiobook-titles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent AUDiobook Titles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:audiobook-titles",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "manuscript-chapters",
+            "title": "Manuscript Chapters",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"manuscript_chapters\" in Audiobook Chapter Retake & Delivery Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Manuscript Chapters",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-445-audiobook-chapter-retake-delivery-audit-app",
+                    "table": "manuscript_chapters",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "chapter_code": "chapter_code",
+                        "book_id": "book_id",
+                        "chapter_number": "chapter_number",
+                        "chapter_title": "chapter_title",
+                        "section_kind": "section_kind",
+                        "expected_word_count": "expected_word_count",
+                        "target_duration_sec": "target_duration_sec",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_paused": "was_paused",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "manuscript_anchor_ref": "manuscript_anchor_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Audiobook Chapter Retake & Delivery Audit application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Manuscript Chapters",
+                    "description": "Read-only reporting view bound to SQLite table \"manuscript_chapters\" in Audiobook Chapter Retake & Delivery Audit. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chapter_code",
+                    "type": "short_text",
+                    "label": "Chapter Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "book_id",
+                    "type": "number",
+                    "label": "Book",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chapter_number",
+                    "type": "number",
+                    "label": "Chapter Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chapter_title",
+                    "type": "short_text",
+                    "label": "Chapter Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "section_kind",
+                    "type": "short_text",
+                    "label": "Section Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_word_count",
+                    "type": "number",
+                    "label": "Expected Word Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_duration_sec",
+                    "type": "number",
+                    "label": "Target Duration Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manuscript_anchor_ref",
+                    "type": "short_text",
+                    "label": "Manuscript Anchor Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Manuscript Chapters",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:manuscript-chapters",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Manuscript Chapters by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:manuscript-chapters",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Manuscript Chapters",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:manuscript-chapters",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "chapter-takes",
+            "title": "Chapter Takes",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"chapter_takes\" in Audiobook Chapter Retake & Delivery Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Chapter Takes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-445-audiobook-chapter-retake-delivery-audit-app",
+                    "table": "chapter_takes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "take_code": "take_code",
+                        "book_id": "book_id",
+                        "chapter_id": "chapter_id",
+                        "version_number": "version_number",
+                        "synthetic_filename": "synthetic_filename",
+                        "file_format": "file_format",
+                        "duration_sec": "duration_sec",
+                        "checksum_hint": "checksum_hint",
+                        "delivered_date": "delivered_date",
+                        "is_selected": "is_selected",
+                        "selection_notes": "selection_notes",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "daw_session_ref": "daw_session_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Audiobook Chapter Retake & Delivery Audit application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Chapter Takes",
+                    "description": "Read-only reporting view bound to SQLite table \"chapter_takes\" in Audiobook Chapter Retake & Delivery Audit. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "take_code",
+                    "type": "short_text",
+                    "label": "Take Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "book_id",
+                    "type": "number",
+                    "label": "Book",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chapter_id",
+                    "type": "linked_record",
+                    "label": "Chapter",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:manuscript-chapters",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_number",
+                    "type": "number",
+                    "label": "Version Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "synthetic_filename",
+                    "type": "short_text",
+                    "label": "Synthetic Filename",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_format",
+                    "type": "short_text",
+                    "label": "File Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_sec",
+                    "type": "number",
+                    "label": "Duration Sec",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_hint",
+                    "type": "short_text",
+                    "label": "Checksum Hint",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_date",
+                    "type": "date",
+                    "label": "Delivered Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_selected",
+                    "type": "number",
+                    "label": "Is Selected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "selection_notes",
+                    "type": "long_text",
+                    "label": "Selection Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daw_session_ref",
+                    "type": "short_text",
+                    "label": "Daw Session Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Chapter Takes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:chapter-takes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Chapter Takes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:chapter-takes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Chapter Takes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:chapter-takes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "retake-pickups",
+            "title": "Retake Pickups",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"retake_pickups\" in Audiobook Chapter Retake & Delivery Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Retake Pickups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-445-audiobook-chapter-retake-delivery-audit-app",
+                    "table": "retake_pickups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "retake_code": "retake_code",
+                        "book_id": "book_id",
+                        "chapter_id": "chapter_id",
+                        "source_take_id": "source_take_id",
+                        "resolved_take_id": "resolved_take_id",
+                        "timecode_sec": "timecode_sec",
+                        "issue_category": "issue_category",
+                        "severity": "severity",
+                        "pickup_instruction": "pickup_instruction",
+                        "fee_cents": "fee_cents",
+                        "currency": "currency",
+                        "reported_date": "reported_date",
+                        "resolution_notes": "resolution_notes",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "pickup_sheet_ref": "pickup_sheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Audiobook Chapter Retake & Delivery Audit application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Retake Pickups",
+                    "description": "Read-only reporting view bound to SQLite table \"retake_pickups\" in Audiobook Chapter Retake & Delivery Audit. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "retake_code",
+                    "type": "short_text",
+                    "label": "Retake Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "book_id",
+                    "type": "number",
+                    "label": "Book",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chapter_id",
+                    "type": "linked_record",
+                    "label": "Chapter",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:manuscript-chapters",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_take_id",
+                    "type": "number",
+                    "label": "Source Take",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_take_id",
+                    "type": "number",
+                    "label": "Resolved Take",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timecode_sec",
+                    "type": "number",
+                    "label": "Timecode Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_category",
+                    "type": "short_text",
+                    "label": "Issue Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_instruction",
+                    "type": "short_text",
+                    "label": "Pickup Instruction",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_cents",
+                    "type": "number",
+                    "label": "Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_date",
+                    "type": "date",
+                    "label": "Reported Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_sheet_ref",
+                    "type": "short_text",
+                    "label": "Pickup Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Retake Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:retake-pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Retake Pickups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:retake-pickups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Retake Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:retake-pickups",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "duration-audits",
+            "title": "Duration AUDits",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"duration_audits\" in Audiobook Chapter Retake & Delivery Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Duration AUDits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-445-audiobook-chapter-retake-delivery-audit-app",
+                    "table": "duration_audits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "audit_code": "audit_code",
+                        "book_id": "book_id",
+                        "chapter_id": "chapter_id",
+                        "take_id": "take_id",
+                        "measured_duration_sec": "measured_duration_sec",
+                        "head_silence_ms": "head_silence_ms",
+                        "tail_silence_ms": "tail_silence_ms",
+                        "rms_db_tenths": "rms_db_tenths",
+                        "peak_db_tenths": "peak_db_tenths",
+                        "duration_variance_sec": "duration_variance_sec",
+                        "compliance_outcome": "compliance_outcome",
+                        "checked_date": "checked_date",
+                        "checked_by": "checked_by",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "qc_spec_profile_ref": "qc_spec_profile_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Audiobook Chapter Retake & Delivery Audit application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Duration AUDits",
+                    "description": "Read-only reporting view bound to SQLite table \"duration_audits\" in Audiobook Chapter Retake & Delivery Audit. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "audit_code",
+                    "type": "short_text",
+                    "label": "AUDit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "book_id",
+                    "type": "number",
+                    "label": "Book",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chapter_id",
+                    "type": "linked_record",
+                    "label": "Chapter",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:manuscript-chapters",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "take_id",
+                    "type": "linked_record",
+                    "label": "Take",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:chapter-takes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "measured_duration_sec",
+                    "type": "number",
+                    "label": "Measured Duration Sec",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "head_silence_ms",
+                    "type": "number",
+                    "label": "Head Silence Ms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tail_silence_ms",
+                    "type": "number",
+                    "label": "Tail Silence Ms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rms_db_tenths",
+                    "type": "number",
+                    "label": "Rms Db Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "peak_db_tenths",
+                    "type": "number",
+                    "label": "Peak Db Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_variance_sec",
+                    "type": "number",
+                    "label": "Duration Variance Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compliance_outcome",
+                    "type": "short_text",
+                    "label": "Compliance Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_date",
+                    "type": "date",
+                    "label": "Checked Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by",
+                    "type": "short_text",
+                    "label": "Checked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qc_spec_profile_ref",
+                    "type": "short_text",
+                    "label": "Qc Spec Profile Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Duration AUDits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duration-audits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Duration AUDits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duration-audits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Duration AUDits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:duration-audits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "delivery-releases",
+            "title": "Delivery Releases",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"delivery_releases\" in Audiobook Chapter Retake & Delivery Audit.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Delivery Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-445-audiobook-chapter-retake-delivery-audit-app",
+                    "table": "delivery_releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "release_code": "release_code",
+                        "book_id": "book_id",
+                        "release_label": "release_label",
+                        "target_partner": "target_partner",
+                        "manifest_version": "manifest_version",
+                        "expected_chapters_count": "expected_chapters_count",
+                        "covered_chapters_count": "covered_chapters_count",
+                        "missing_chapters_csv": "missing_chapters_csv",
+                        "ambiguous_chapters_csv": "ambiguous_chapters_csv",
+                        "open_retakes_count": "open_retakes_count",
+                        "total_runtime_sec": "total_runtime_sec",
+                        "total_retake_cost_cents": "total_retake_cost_cents",
+                        "currency": "currency",
+                        "decision_notes": "decision_notes",
+                        "sealed_by": "sealed_by",
+                        "sealed_at": "sealed_at",
+                        "sealed_manifest_json": "sealed_manifest_json",
+                        "sealed_manifest_sha256": "sealed_manifest_sha256",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "distributor_batch_ref": "distributor_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Audiobook Chapter Retake & Delivery Audit application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Delivery Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"delivery_releases\" in Audiobook Chapter Retake & Delivery Audit. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_code",
+                    "type": "short_text",
+                    "label": "Release Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "book_id",
+                    "type": "number",
+                    "label": "Book",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_label",
+                    "type": "short_text",
+                    "label": "Release Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_partner",
+                    "type": "short_text",
+                    "label": "Target Partner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_version",
+                    "type": "number",
+                    "label": "Manifest Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_chapters_count",
+                    "type": "number",
+                    "label": "Expected Chapters Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "covered_chapters_count",
+                    "type": "number",
+                    "label": "Covered Chapters Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_chapters_csv",
+                    "type": "short_text",
+                    "label": "Missing Chapters CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ambiguous_chapters_csv",
+                    "type": "short_text",
+                    "label": "Ambiguous Chapters CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_retakes_count",
+                    "type": "number",
+                    "label": "Open Retakes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_runtime_sec",
+                    "type": "number",
+                    "label": "Total Runtime Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_retake_cost_cents",
+                    "type": "number",
+                    "label": "Total Retake Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_manifest_json",
+                    "type": "long_text",
+                    "label": "Sealed Manifest Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_manifest_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Manifest Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_batch_ref",
+                    "type": "short_text",
+                    "label": "Distributor Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Delivery Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:delivery-releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Delivery Releases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:delivery-releases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Delivery Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:delivery-releases",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-445-audiobook-chapter-retake-delivery-audit-app",
+            "name": "Audiobook Chapter Retake & Delivery Audit",
+            "description": "Link manuscript chapters to delivered file references and pickups. Track chapter order, version, duration, and outstanding retakes before generating a sealed delivery manifest.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-445-audiobook-chapter-retake-delivery-audit-forms",
+            "name": "Audiobook Chapter Retake & Delivery Audit Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Audiobook Chapter Retake & Delivery Audit's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-445-audiobook-chapter-retake-delivery-audit-app",
+                "linkedSoftnAppId": "@packApp:fl-445-audiobook-chapter-retake-delivery-audit-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "audiobook-titles",
+                    "displayName": "AUDiobook Titles",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "manuscript-chapters",
+                    "displayName": "Manuscript Chapters",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "chapter-takes",
+                    "displayName": "Chapter Takes",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "retake-pickups",
+                    "displayName": "Retake Pickups",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "duration-audits",
+                    "displayName": "Duration AUDits",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "delivery-releases",
+                    "displayName": "Delivery Releases",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_audiobook_titles",
+                    "kind": "chart",
+                    "name": "Total AUDiobook Titles",
+                    "spec": {
+                        "formId": "@pack:audiobook-titles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_manuscript_chapters",
+                    "kind": "chart",
+                    "name": "Total Manuscript Chapters",
+                    "spec": {
+                        "formId": "@pack:manuscript-chapters",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_manuscript_chapters",
+                    "kind": "chart",
+                    "name": "Manuscript Chapters by Status",
+                    "spec": {
+                        "formId": "@pack:manuscript-chapters",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_chapter_takes",
+                    "kind": "chart",
+                    "name": "Total Chapter Takes",
+                    "spec": {
+                        "formId": "@pack:chapter-takes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_retake_pickups",
+                    "kind": "chart",
+                    "name": "Total Retake Pickups",
+                    "spec": {
+                        "formId": "@pack:retake-pickups",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total AUDiobook Titles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:audiobook-titles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Manuscript Chapters",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:manuscript-chapters",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Manuscript Chapters by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:manuscript-chapters",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Chapter Takes",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:chapter-takes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Retake Pickups",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:retake-pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "audiobook-titles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "audiobook-titles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "audiobook-titles",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "audiobook-titles",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "manuscript-chapters",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "manuscript-chapters",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "chapter-takes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "chapter-takes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "retake-pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "retake-pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "duration-audits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duration-audits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "delivery-releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "delivery-releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "audiobook-titles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "audiobook-titles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "manuscript-chapters",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "manuscript-chapters",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "chapter-takes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "chapter-takes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "retake-pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "retake-pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "duration-audits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duration-audits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "delivery-releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "delivery-releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

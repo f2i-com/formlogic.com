@@ -1,0 +1,39 @@
+{
+  "id": "fl-192-festival-stallholders",
+  "slug": "fl-192-festival-stallholders",
+  "catalogueId": "FL-192",
+  "name": "Festival Stallholder Applications & Site Allocation",
+  "shortName": "Festival Stallholder Applications & Site Allocation",
+  "description": "Organisers review stall applications by category, frontage and service requests. Approved vendors are placed on a measured site plan without adjacent pitch overlaps, requested services are compared against recorded site provisions, and individual bump-in instructions are printed.",
+  "icon": "MapPin",
+  "category": "Events & entertainment",
+  "tags": [
+    "market organiser",
+    "vendor permits"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-192-festival-stallholders.softn",
+  "softnArchiveSha256": "8752b310da3a096b13dfd0128ceb62f0a61c7d3afa7d3775ccc0656157d57420",
+  "softnPackAppId": "fl-192-festival-stallholders-app",
+  "formsPackAppId": "fl-192-festival-stallholders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "events",
+    "pitches",
+    "applicants",
+    "requirements",
+    "allocations",
+    "allocation_pitches",
+    "arrivals",
+    "site_fee_payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

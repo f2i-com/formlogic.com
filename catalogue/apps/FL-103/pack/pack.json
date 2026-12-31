@@ -1,0 +1,39 @@
+{
+  "id": "fl-103-livestock-agistment-billing",
+  "slug": "fl-103-livestock-agistment-billing",
+  "catalogueId": "FL-103",
+  "name": "Livestock Agistment & Paddock Billing",
+  "shortName": "Livestock Agistment & Paddock Billing",
+  "description": "Australian pastoral agistment and grazing lease management workspace tracking livestock owners, herds/mobs, paddocks, arrival/transfer/head-count/departure movements, seasonal rate schedules, head-day agistment statements guaranteeing transfer days are never billed twice, printable statement & movement proof sheets, and manual agistment payment ledgers.",
+  "icon": "Tractor",
+  "category": "Agriculture & horticulture",
+  "tags": [
+    "grazing lease",
+    "pasture rental"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-103-livestock-agistment-billing.softn",
+  "softnArchiveSha256": "b17599ffe9b088706e7d14ac21209085cd4b635a7cd6bbbbd290fa713a0a83ca",
+  "softnPackAppId": "fl-103-livestock-agistment-billing-app",
+  "formsPackAppId": "fl-103-livestock-agistment-billing-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "paddocks",
+    "owners",
+    "herds",
+    "movements",
+    "rates",
+    "statements",
+    "statement_lines",
+    "statement_payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

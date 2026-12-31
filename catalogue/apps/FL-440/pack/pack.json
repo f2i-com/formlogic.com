@@ -1,0 +1,60 @@
+{
+    "id": "fl-440-theatre-subscription-seat-renewals",
+    "slug": "fl-440-theatre-subscription-seat-renewals",
+    "catalogueId": "FL-440",
+    "name": "Theatre Subscription Seat Renewals",
+    "shortName": "Theatre Subscription Seat Renewals",
+    "description": "Hold existing subscriber seats across a new theatre season, preserve seat continuity with per-performance exchange exceptions, flag subscriber pairs that would be separated by a move, prevent competing buyers from taking held seats, and release remaining unconfirmed seats to general sale after box-office review.",
+    "icon": "Ticket",
+    "category": "Venues and attractions",
+    "tags": [
+        "fl-440"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-440-theatre-subscription-seat-renewals.softn",
+    "softnArchiveSha256": "bbf259b512c24bcb3f5fff499d3ceecb97777cd35960e8db74f1d9fce1407238",
+    "softnPackAppId": "fl-440-theatre-subscription-seat-renewals-app",
+    "formsPackAppId": "fl-440-theatre-subscription-seat-renewals-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "seasons": 1,
+            "subscribers": 3,
+            "performances": 6,
+            "seats": 8,
+            "seat_holds": 28,
+            "seat_moves": 2
+        }
+    },
+    "tables": [
+        "subscribers",
+        "seasons",
+        "performances",
+        "seats",
+        "seat_holds",
+        "seat_moves"
+    ],
+    "writableTables": [
+        "subscribers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

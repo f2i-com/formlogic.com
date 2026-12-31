@@ -1,0 +1,38 @@
+{
+  "id": "fl-128-commercial-utility-meters",
+  "slug": "fl-128-commercial-utility-meters",
+  "catalogueId": "FL-128",
+  "name": "Commercial Utility Meter Reconciliation",
+  "shortName": "Commercial Utility Meter Reconciliation",
+  "description": "Commercial building utility submetering and period reconciliation workspace tracking hierarchical main and tenant meters, reporting cycles, explicit Unknown status for missing submeter data instead of zero, common-area variance analysis, manager exception review, printable usage statements with supporting figures, and formula-safe CSV exports.",
+  "icon": "Gauge",
+  "category": "Waste, utilities & environment",
+  "tags": [
+    "submetering",
+    "utility bills"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-128-commercial-utility-meters.softn",
+  "softnArchiveSha256": "3a9fd34f31c2a8517df5f32386262234eafc9cd548580bc6e0dc7d28e7281c92",
+  "softnPackAppId": "fl-128-commercial-utility-meters-app",
+  "formsPackAppId": "fl-128-commercial-utility-meters-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "premises",
+    "meters",
+    "periods",
+    "readings",
+    "allocations",
+    "statements",
+    "reconciliation_events"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

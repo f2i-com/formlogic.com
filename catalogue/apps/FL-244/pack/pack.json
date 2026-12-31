@@ -1,0 +1,38 @@
+{
+  "id": "fl-244-order-pickup-queue",
+  "slug": "fl-244-order-pickup-queue",
+  "catalogueId": "FL-244",
+  "name": "Customer Order Pickup & Collection Queue",
+  "shortName": "Customer Order Pickup & Collection Queue",
+  "description": "Online orders are packed into numbered bags, assigned to collection shelves and linked to pickup slots. Counter staff verify order references, record partial or full collections, free up shelf space and review the daily uncollected exception list.",
+  "icon": "Package",
+  "category": "Small business & customer service",
+  "tags": [
+    "click and collect",
+    "order pickup"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-244-order-pickup-queue.softn",
+  "softnArchiveSha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
+  "softnPackAppId": "fl-244-order-pickup-queue-app",
+  "formsPackAppId": "fl-244-order-pickup-queue-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "slots",
+    "shelves",
+    "orders",
+    "bags",
+    "lines",
+    "handovers",
+    "storage_fees"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,66 @@
+{
+    "id": "fl-437-attraction-timed-entry-live-occupancy",
+    "slug": "fl-437-attraction-timed-entry-live-occupancy",
+    "catalogueId": "FL-437",
+    "name": "Attraction Timed Entry & Live Occupancy",
+    "shortName": "Attraction Timed Entry & Live Occupancy",
+    "description": "Balance timed arrival quotas with live entry and exit counts for museums, gardens, and ticketed attractions. Track pass holders, re-entry, earlier-session groups still inside, deduplicated gate scans, verified exits, and sealed occupancy snapshots while keeping admission control with staff.",
+    "icon": "Ticket",
+    "category": "Venues and attractions",
+    "tags": [
+        "fl-437",
+        "timed-entry",
+        "live-occupancy",
+        "gate-dashboard",
+        "attractions",
+        "museums",
+        "gardens"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-437-attraction-timed-entry-live-occupancy.softn",
+    "softnArchiveSha256": "e1da20a1a24abb833cc40c6c9e881f2505b3b8e7d1bfeacbf0f34f333d690105",
+    "softnPackAppId": "fl-437-attraction-timed-entry-live-occupancy-app",
+    "formsPackAppId": "fl-437-attraction-timed-entry-live-occupancy-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "entry_windows": 3,
+            "visitor_groups": 2,
+            "admission_tickets": 6,
+            "gate_scans": 5,
+            "exit_records": 3,
+            "occupancy_snapshots": 2
+        }
+    },
+    "tables": [
+        "entry_windows",
+        "visitor_groups",
+        "admission_tickets",
+        "gate_scans",
+        "exit_records",
+        "occupancy_snapshots"
+    ],
+    "writableTables": [
+        "visitor_groups"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

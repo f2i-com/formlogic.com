@@ -1,0 +1,2113 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-369-textbook-class-set-distribution",
+        "name": "Textbook Class Set Distribution (SoftN + Forms)",
+        "description": "Build edition-specific school textbook class sets, track barcoded physical copies and condition grades, flag exact usable stock and edition shortages, link barcodes to private borrower references for term issue and homeroom return collection, track manual lost/damaged replacement fees, and publish immutable end-of-term reconciliation packs without exposing learner names.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-369",
+            "textbook-class-sets",
+            "school-library",
+            "edition-tracking",
+            "homeroom-returns",
+            "education-and-training-administration"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "textbook-titles",
+            "title": "Textbook Titles",
+            "icon": "BookOpen",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"textbook_titles\" in Textbook Class Set Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Textbook Titles",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-369-textbook-class-set-distribution-app",
+                    "table": "textbook_titles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "title_code": "title_code",
+                        "title_name": "title_name",
+                        "subject_area": "subject_area",
+                        "year_level": "year_level",
+                        "publisher": "publisher",
+                        "default_replacement_cents": "default_replacement_cents",
+                        "catalogue_url": "catalogue_url",
+                        "supplier_email": "supplier_email",
+                        "notes": "notes",
+                        "curriculum_ref": "curriculum_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Textbook Titles",
+                    "description": "Synced live to SQLite table \"textbook_titles\" in Textbook Class Set Distribution. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title_code",
+                    "type": "short_text",
+                    "label": "Title Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_name",
+                    "type": "short_text",
+                    "label": "Title Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subject_area",
+                    "type": "short_text",
+                    "label": "Subject Area",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "year_level",
+                    "type": "short_text",
+                    "label": "Year Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publisher",
+                    "type": "short_text",
+                    "label": "Publisher",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_replacement_cents",
+                    "type": "number",
+                    "label": "Default Replacement (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogue_url",
+                    "type": "url",
+                    "label": "Catalogue URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_email",
+                    "type": "email",
+                    "label": "Supplier Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "curriculum_ref",
+                    "type": "short_text",
+                    "label": "Curriculum Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Textbook Titles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:textbook-titles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Textbook Titles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:textbook-titles",
+                                "titleField": "title_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "textbook-editions",
+            "title": "Textbook Editions",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"textbook_editions\" in Textbook Class Set Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Textbook Editions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-369-textbook-class-set-distribution-app",
+                    "table": "textbook_editions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "edition_code": "edition_code",
+                        "title_id": "title_id",
+                        "edition_label": "edition_label",
+                        "isbn": "isbn",
+                        "publication_year": "publication_year",
+                        "is_current": "is_current",
+                        "replacement_cents": "replacement_cents",
+                        "total_copies": "total_copies",
+                        "usable_copies": "usable_copies",
+                        "damaged_or_lost_copies": "damaged_or_lost_copies",
+                        "issued_copies": "issued_copies",
+                        "status": "status",
+                        "notes": "notes",
+                        "syllabus_ref": "syllabus_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Textbook Class Set Distribution application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Textbook Editions",
+                    "description": "Read-only reporting view bound to SQLite table \"textbook_editions\" in Textbook Class Set Distribution. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_code",
+                    "type": "short_text",
+                    "label": "Edition Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:textbook-titles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_label",
+                    "type": "short_text",
+                    "label": "Edition Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "isbn",
+                    "type": "short_text",
+                    "label": "Isbn",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publication_year",
+                    "type": "number",
+                    "label": "Publication Year",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current",
+                    "type": "number",
+                    "label": "Is Current",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_cents",
+                    "type": "number",
+                    "label": "Replacement (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_copies",
+                    "type": "number",
+                    "label": "Total Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usable_copies",
+                    "type": "number",
+                    "label": "Usable Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damaged_or_lost_copies",
+                    "type": "number",
+                    "label": "Damaged Or Lost Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_copies",
+                    "type": "number",
+                    "label": "Issued Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "syllabus_ref",
+                    "type": "short_text",
+                    "label": "Syllabus Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Textbook Editions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:textbook-editions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Textbook Editions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:textbook-editions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Textbook Editions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:textbook-editions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "book-copies",
+            "title": "Book Copies",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"book_copies\" in Textbook Class Set Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Book Copies",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-369-textbook-class-set-distribution-app",
+                    "table": "book_copies",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "barcode": "barcode",
+                        "title_id": "title_id",
+                        "edition_id": "edition_id",
+                        "copy_number": "copy_number",
+                        "shelf_location": "shelf_location",
+                        "condition_grade": "condition_grade",
+                        "availability_status": "availability_status",
+                        "acquired_date": "acquired_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "asset_tag_ref": "asset_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Textbook Class Set Distribution application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Book Copies",
+                    "description": "Read-only reporting view bound to SQLite table \"book_copies\" in Textbook Class Set Distribution. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "barcode",
+                    "type": "short_text",
+                    "label": "Barcode",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:textbook-titles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:textbook-editions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "copy_number",
+                    "type": "short_text",
+                    "label": "Copy Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_location",
+                    "type": "short_text",
+                    "label": "Shelf Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "availability_status",
+                    "type": "short_text",
+                    "label": "Availability Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acquired_date",
+                    "type": "date",
+                    "label": "Acquired Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_tag_ref",
+                    "type": "short_text",
+                    "label": "Asset Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Book Copies",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:book-copies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Book Copies by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:book-copies",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Book Copies",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:book-copies",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "school-classes",
+            "title": "School Classes",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"school_classes\" in Textbook Class Set Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save School Classes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-369-textbook-class-set-distribution-app",
+                    "table": "school_classes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "class_code": "class_code",
+                        "class_name": "class_name",
+                        "homeroom": "homeroom",
+                        "term_label": "term_label",
+                        "title_id": "title_id",
+                        "edition_id": "edition_id",
+                        "required_copies": "required_copies",
+                        "term_start_date": "term_start_date",
+                        "return_due_date": "return_due_date",
+                        "teacher_user_id": "teacher_user_id",
+                        "usable_edition_copies": "usable_edition_copies",
+                        "older_edition_copies": "older_edition_copies",
+                        "damaged_edition_copies": "damaged_edition_copies",
+                        "shortage_copies": "shortage_copies",
+                        "issued_count": "issued_count",
+                        "returned_count": "returned_count",
+                        "overdue_count": "overdue_count",
+                        "replacement_due_cents": "replacement_due_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "timetable_ref": "timetable_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Textbook Class Set Distribution application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "School Classes",
+                    "description": "Read-only reporting view bound to SQLite table \"school_classes\" in Textbook Class Set Distribution. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "class_code",
+                    "type": "short_text",
+                    "label": "Class Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_name",
+                    "type": "short_text",
+                    "label": "Class Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "homeroom",
+                    "type": "short_text",
+                    "label": "Homeroom",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "term_label",
+                    "type": "short_text",
+                    "label": "Term Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:textbook-titles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:textbook-editions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "required_copies",
+                    "type": "number",
+                    "label": "Required Copies",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "term_start_date",
+                    "type": "date",
+                    "label": "Term Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_due_date",
+                    "type": "date",
+                    "label": "Return Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "teacher_user_id",
+                    "type": "short_text",
+                    "label": "Teacher User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usable_edition_copies",
+                    "type": "number",
+                    "label": "Usable Edition Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "older_edition_copies",
+                    "type": "number",
+                    "label": "Older Edition Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damaged_edition_copies",
+                    "type": "number",
+                    "label": "Damaged Edition Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortage_copies",
+                    "type": "number",
+                    "label": "Shortage Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_count",
+                    "type": "number",
+                    "label": "Issued Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_count",
+                    "type": "number",
+                    "label": "Returned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overdue_count",
+                    "type": "number",
+                    "label": "Overdue Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_due_cents",
+                    "type": "number",
+                    "label": "Replacement Due (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timetable_ref",
+                    "type": "short_text",
+                    "label": "Timetable Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total School Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:school-classes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "School Classes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:school-classes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent School Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:school-classes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "copy-issues",
+            "title": "Copy Issues",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"copy_issues\" in Textbook Class Set Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Copy Issues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-369-textbook-class-set-distribution-app",
+                    "table": "copy_issues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "issue_code": "issue_code",
+                        "class_id": "class_id",
+                        "copy_id": "copy_id",
+                        "title_id": "title_id",
+                        "edition_id": "edition_id",
+                        "borrower_ref": "borrower_ref",
+                        "issue_date": "issue_date",
+                        "due_date": "due_date",
+                        "issue_condition": "issue_condition",
+                        "returned_date": "returned_date",
+                        "return_condition": "return_condition",
+                        "replacement_fee_cents": "replacement_fee_cents",
+                        "currency": "currency",
+                        "fee_status": "fee_status",
+                        "status": "status",
+                        "issued_by": "issued_by",
+                        "returned_by": "returned_by",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "homeroom_slip_ref": "homeroom_slip_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Textbook Class Set Distribution application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Copy Issues",
+                    "description": "Read-only reporting view bound to SQLite table \"copy_issues\" in Textbook Class Set Distribution. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_code",
+                    "type": "short_text",
+                    "label": "Issue Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_id",
+                    "type": "number",
+                    "label": "Class",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "copy_id",
+                    "type": "number",
+                    "label": "Copy",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_id",
+                    "type": "linked_record",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:textbook-titles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:textbook-editions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "borrower_ref",
+                    "type": "short_text",
+                    "label": "Borrower Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_date",
+                    "type": "date",
+                    "label": "Issue Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_condition",
+                    "type": "short_text",
+                    "label": "Issue Condition",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_date",
+                    "type": "date",
+                    "label": "Returned Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_condition",
+                    "type": "short_text",
+                    "label": "Return Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_fee_cents",
+                    "type": "number",
+                    "label": "Replacement Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_status",
+                    "type": "short_text",
+                    "label": "Fee Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_by",
+                    "type": "short_text",
+                    "label": "Returned By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "homeroom_slip_ref",
+                    "type": "short_text",
+                    "label": "Homeroom Slip Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Copy Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:copy-issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Copy Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:copy-issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Copy Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:copy-issues",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "condition-logs",
+            "title": "Condition Logs",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"condition_logs\" in Textbook Class Set Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Condition Logs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-369-textbook-class-set-distribution-app",
+                    "table": "condition_logs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "log_code": "log_code",
+                        "copy_id": "copy_id",
+                        "issue_id": "issue_id",
+                        "class_id": "class_id",
+                        "event_type": "event_type",
+                        "previous_condition": "previous_condition",
+                        "new_condition": "new_condition",
+                        "inspected_date": "inspected_date",
+                        "inspected_by": "inspected_by",
+                        "summary": "summary",
+                        "notes": "notes",
+                        "repair_ticket_ref": "repair_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Textbook Class Set Distribution application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Condition Logs",
+                    "description": "Read-only reporting view bound to SQLite table \"condition_logs\" in Textbook Class Set Distribution. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "log_code",
+                    "type": "short_text",
+                    "label": "Log Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "copy_id",
+                    "type": "number",
+                    "label": "Copy",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:copy-issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "class_id",
+                    "type": "number",
+                    "label": "Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_condition",
+                    "type": "short_text",
+                    "label": "Previous Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_condition",
+                    "type": "short_text",
+                    "label": "New Condition",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_date",
+                    "type": "date",
+                    "label": "Inspected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_by",
+                    "type": "short_text",
+                    "label": "Inspected By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_ticket_ref",
+                    "type": "short_text",
+                    "label": "Repair Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Condition Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:condition-logs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Condition Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:condition-logs",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "log_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "return-packs",
+            "title": "Return Packs",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"return_packs\" in Textbook Class Set Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Return Packs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-369-textbook-class-set-distribution-app",
+                    "table": "return_packs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pack_code": "pack_code",
+                        "class_id": "class_id",
+                        "pack_title": "pack_title",
+                        "as_of_date": "as_of_date",
+                        "currency": "currency",
+                        "required_copies": "required_copies",
+                        "usable_copies": "usable_copies",
+                        "shortage_copies": "shortage_copies",
+                        "issued_total": "issued_total",
+                        "returned_usable_count": "returned_usable_count",
+                        "outstanding_overdue_count": "outstanding_overdue_count",
+                        "replacement_items_count": "replacement_items_count",
+                        "replacement_total_cents": "replacement_total_cents",
+                        "published_by": "published_by",
+                        "status": "status",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "archive_box_ref": "archive_box_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Textbook Class Set Distribution application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Return Packs",
+                    "description": "Read-only reporting view bound to SQLite table \"return_packs\" in Textbook Class Set Distribution. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_code",
+                    "type": "short_text",
+                    "label": "Pack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_id",
+                    "type": "number",
+                    "label": "Class",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_title",
+                    "type": "short_text",
+                    "label": "Pack Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "as_of_date",
+                    "type": "date",
+                    "label": "As Of Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_copies",
+                    "type": "number",
+                    "label": "Required Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usable_copies",
+                    "type": "number",
+                    "label": "Usable Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortage_copies",
+                    "type": "number",
+                    "label": "Shortage Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_total",
+                    "type": "number",
+                    "label": "Issued Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_usable_count",
+                    "type": "number",
+                    "label": "Returned Usable Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_overdue_count",
+                    "type": "number",
+                    "label": "Outstanding Overdue Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_items_count",
+                    "type": "number",
+                    "label": "Replacement Items Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_total_cents",
+                    "type": "number",
+                    "label": "Replacement Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_by",
+                    "type": "short_text",
+                    "label": "Published By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archive_box_ref",
+                    "type": "short_text",
+                    "label": "Archive Box Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Return Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:return-packs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Return Packs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:return-packs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Return Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:return-packs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-369-textbook-class-set-distribution-app",
+            "name": "Textbook Class Set Distribution",
+            "description": "Build edition-specific school textbook class sets, track barcoded physical copies and condition grades, flag exact usable stock and edition shortages, link barcodes to private borrower references for term issue and homeroom return collection, track manual lost/damaged replacement fees, and publish immutable end-of-term reconciliation packs without exposing learner names.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-369-textbook-class-set-distribution-forms",
+            "name": "Textbook Class Set Distribution Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Textbook Class Set Distribution's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-369-textbook-class-set-distribution-app",
+                "linkedSoftnAppId": "@packApp:fl-369-textbook-class-set-distribution-app"
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "textbook-titles",
+                    "displayName": "Textbook Titles",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "textbook-editions",
+                    "displayName": "Textbook Editions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "book-copies",
+                    "displayName": "Book Copies",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "school-classes",
+                    "displayName": "School Classes",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "copy-issues",
+                    "displayName": "Copy Issues",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "condition-logs",
+                    "displayName": "Condition Logs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "return-packs",
+                    "displayName": "Return Packs",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_textbook_titles",
+                    "kind": "chart",
+                    "name": "Total Textbook Titles",
+                    "spec": {
+                        "formId": "@pack:textbook-titles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_textbook_editions",
+                    "kind": "chart",
+                    "name": "Total Textbook Editions",
+                    "spec": {
+                        "formId": "@pack:textbook-editions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_textbook_editions",
+                    "kind": "chart",
+                    "name": "Textbook Editions by Status",
+                    "spec": {
+                        "formId": "@pack:textbook-editions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_book_copies",
+                    "kind": "chart",
+                    "name": "Total Book Copies",
+                    "spec": {
+                        "formId": "@pack:book-copies",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_school_classes",
+                    "kind": "chart",
+                    "name": "Total School Classes",
+                    "spec": {
+                        "formId": "@pack:school-classes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Textbook Titles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:textbook-titles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Textbook Editions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:textbook-editions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Textbook Editions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:textbook-editions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Book Copies",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:book-copies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total School Classes",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:school-classes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "textbook-titles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "textbook-titles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "textbook-titles",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "textbook-titles",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "textbook-editions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "textbook-editions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "book-copies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "book-copies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "school-classes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "school-classes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "copy-issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "copy-issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "condition-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "condition-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "return-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "return-packs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "textbook-titles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "textbook-titles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "textbook-editions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "textbook-editions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "book-copies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "book-copies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "school-classes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "school-classes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "copy-issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "copy-issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "condition-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "condition-logs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "return-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "return-packs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

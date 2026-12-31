@@ -1,0 +1,41 @@
+{
+  "id": "fl-249-supplier-reorder-comparison",
+  "slug": "fl-249-supplier-reorder-comparison",
+  "catalogueId": "FL-249",
+  "name": "Supplier Catalogue & Reorder Comparison",
+  "shortName": "Supplier Catalogue & Reorder Comparison",
+  "description": "Import and compare supplier price sheets across mismatched product codes, normalise carton and pack sizes to exact per-unit pricing before delivery, factor delivery fees and minimum orders, and split proposed reorder baskets into separate per-supplier purchase requests.",
+  "icon": "Package",
+  "category": "Small business & customer service",
+  "tags": [
+    "supplier pricing",
+    "purchasing comparison",
+    "reorder",
+    "suppliers"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-249-supplier-reorder-comparison.softn",
+  "softnArchiveSha256": "87039107cf2a24cf2acf1beeb5d5d0ae2b9914a88a97af68994656de3f67293a",
+  "softnPackAppId": "fl-249-supplier-reorder-comparison-app",
+  "formsPackAppId": "fl-249-supplier-reorder-comparison-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "suppliers",
+    "items",
+    "aliases",
+    "packs",
+    "offers",
+    "baskets",
+    "lines",
+    "supplier_orders"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

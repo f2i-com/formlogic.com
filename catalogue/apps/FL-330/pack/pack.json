@@ -1,0 +1,66 @@
+{
+    "id": "fl-330-serial-publication-release-page-planning",
+    "slug": "fl-330-serial-publication-release-page-planning",
+    "catalogueId": "FL-330",
+    "name": "Serial Publication Release & Page Planning",
+    "shortName": "Serial Publication Release & Page Planning",
+    "description": "Build a live page budget by issue, reserve fixed and advertisement pages, track editorial stories through copy and layout revisions, and freeze the exact versioned manifest sent to production.",
+    "icon": "BookOpen",
+    "category": "Publishing and print",
+    "tags": [
+        "fl-330",
+        "publishing-and-print",
+        "magazine-planning",
+        "flatplan",
+        "page-budget",
+        "editorial-workflow",
+        "production-release"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-330-serial-publication-release-page-planning.softn",
+    "softnArchiveSha256": "1a33a307135b78fd2f2919c4b07a6ed28d9be6c75f9a8d2b77471d5a95a4c845",
+    "softnPackAppId": "fl-330-serial-publication-release-page-planning-app",
+    "formsPackAppId": "fl-330-serial-publication-release-page-planning-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "issues": 2,
+            "page_budgets": 4,
+            "stories": 5,
+            "revisions": 4,
+            "assignments": 4,
+            "releases": 1
+        }
+    },
+    "tables": [
+        "issues",
+        "page_budgets",
+        "stories",
+        "revisions",
+        "assignments",
+        "releases"
+    ],
+    "writableTables": [
+        "issues"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

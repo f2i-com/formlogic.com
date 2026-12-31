@@ -1,0 +1,60 @@
+{
+    "id": "fl-424-warehouse-packaging-material-planner",
+    "slug": "fl-424-warehouse-packaging-material-planner",
+    "catalogueId": "FL-424",
+    "name": "Warehouse Packaging Material Planner",
+    "shortName": "Warehouse Packaging Material Planner",
+    "description": "Assign approved packaging recipes to open order types, count cartons, inserts, sleeves, tape and labels against packing-station stock, drop cancelled orders automatically, and prepare immutable shift replenishment pick-lists.",
+    "icon": "Package",
+    "category": "Warehouse operations",
+    "tags": [
+        "fl-424"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-424-warehouse-packaging-material-planner.softn",
+    "softnArchiveSha256": "6cbed69d5562e9bda936277d7e52cdb0e0e76e124eaf4147a3d7cb983071fdfb",
+    "softnPackAppId": "fl-424-warehouse-packaging-material-planner-app",
+    "formsPackAppId": "fl-424-warehouse-packaging-material-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "stations": 2,
+            "consumables": 5,
+            "order_types": 3,
+            "packaging_recipes": 3,
+            "order_demands": 4,
+            "refill_plans": 2
+        }
+    },
+    "tables": [
+        "stations",
+        "consumables",
+        "order_types",
+        "packaging_recipes",
+        "order_demands",
+        "refill_plans"
+    ],
+    "writableTables": [
+        "stations"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

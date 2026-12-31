@@ -1,0 +1,64 @@
+{
+    "id": "fl-285-picture-film-digitisation-orders",
+    "slug": "fl-285-picture-film-digitisation-orders",
+    "catalogueId": "FL-285",
+    "name": "Picture & Film Digitisation Orders",
+    "shortName": "Picture & Film Digitisation Orders",
+    "description": "Number boxes, reels, and albums at intake, map each original to scans, file references, and physical exceptions, verify coverage, and release digital copies separately from physical box returns.",
+    "icon": "Film",
+    "category": "Independent businesses",
+    "tags": [
+        "fl-285",
+        "photo-lab",
+        "film-digitisation",
+        "archive-custody",
+        "scan-coverage"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-285-picture-film-digitisation-orders.softn",
+    "softnArchiveSha256": "cab56a028032a56ed70a348f8682cb297ecb8c98118dc99f3a04ba58b582b1c1",
+    "softnPackAppId": "fl-285-picture-film-digitisation-orders-app",
+    "formsPackAppId": "fl-285-picture-film-digitisation-orders-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "containers": 3,
+            "originals": 6,
+            "scans": 5,
+            "file_references": 9,
+            "exceptions": 2,
+            "custody_returns": 2
+        }
+    },
+    "tables": [
+        "containers",
+        "originals",
+        "scans",
+        "file_references",
+        "exceptions",
+        "custody_returns"
+    ],
+    "writableTables": [
+        "containers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

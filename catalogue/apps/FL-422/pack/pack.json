@@ -1,0 +1,68 @@
+{
+    "id": "fl-422-warehouse-slotting-pick-distance-review",
+    "slug": "fl-422-warehouse-slotting-pick-distance-review",
+    "catalogueId": "FL-422",
+    "name": "Warehouse Slotting Review",
+    "shortName": "Warehouse Slotting Review",
+    "description": "Import historical pick frequency, map warehouse bins to measured walking distances, compare current versus proposed slotting scenarios counting every displaced item's extra travel, and protect fixed and incompatible locations without moving live inventory.",
+    "icon": "MapPin",
+    "category": "Warehouse operations",
+    "tags": [
+        "fl-422",
+        "warehouse",
+        "slotting",
+        "pick-distance",
+        "pick-routes",
+        "bin-layout",
+        "logistics"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-422-warehouse-slotting-pick-distance-review.softn",
+    "softnArchiveSha256": "6a1e726e74de3598cf51be3568a22cd5153d6b6d0d22c6b58a27db6a67828a23",
+    "softnPackAppId": "fl-422-warehouse-slotting-pick-distance-review-app",
+    "formsPackAppId": "fl-422-warehouse-slotting-pick-distance-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "locations": 7,
+            "distances": 7,
+            "skus": 6,
+            "pick_history": 6,
+            "restrictions": 4,
+            "scenarios": 2,
+            "scenario_moves": 3
+        }
+    },
+    "tables": [
+        "locations",
+        "distances",
+        "skus",
+        "pick_history",
+        "restrictions",
+        "scenarios",
+        "scenario_moves"
+    ],
+    "writableTables": [
+        "locations"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

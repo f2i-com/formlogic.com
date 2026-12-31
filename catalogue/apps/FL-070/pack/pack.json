@@ -1,0 +1,38 @@
+{
+  "id": "fl-070-luggage-storage-tickets",
+  "slug": "fl-070-luggage-storage-tickets",
+  "catalogueId": "FL-070",
+  "name": "Luggage Storage & Collection Tickets",
+  "shortName": "Luggage Storage & Collection Tickets",
+  "description": "Left-luggage counter & claim-ticket desk with multi-bag physical tagging, shelf capacity tracking, partial bag-by-bag collection on the same ticket, overdue alerts, manual storage fee collection, and closing-time physical shelf reconciliation.",
+  "icon": "Layers",
+  "category": "Accommodation, tourism & travel",
+  "tags": [
+    "bag drop",
+    "left luggage"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-070-luggage-storage-tickets.softn",
+  "softnArchiveSha256": "f644d4f2020496a2b4046e95f4408c934b4c487fb59d1909fe02b74eb4ab9d53",
+  "softnPackAppId": "fl-070-luggage-storage-tickets-app",
+  "formsPackAppId": "fl-070-luggage-storage-tickets-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "positions",
+    "tickets",
+    "bags",
+    "fees",
+    "collections",
+    "payments",
+    "reconciliations"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

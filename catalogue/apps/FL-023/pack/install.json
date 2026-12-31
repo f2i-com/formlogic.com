@@ -1,0 +1,1791 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-023-subcontractor-tenders",
+        "name": "FL-023 · Subcontractor Tender Comparison (SoftN + Reports)",
+        "description": "Subcontractor tender comparison and bid levelling workspace with common trade scope matrices, explicit UNPRICED vs Included ($0.00) handling, provisional allowances, exclusion flags, apples-to-apples levelled totals, and human-reviewed award control. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-023",
+            "FL-023",
+            "bid levelling",
+            "trade quotations",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "packages",
+            "title": "Packages",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-023 · Subcontractor Tender Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Packages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-023-subcontractor-tenders-app",
+                    "table": "packages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "package_code": "package_code",
+                        "external_ref_id": "external_ref_id",
+                        "project_name": "project_name",
+                        "package_name": "package_name",
+                        "trade_category": "trade_category",
+                        "issue_date": "issue_date",
+                        "due_date": "due_date",
+                        "spec_doc_url": "spec_doc_url",
+                        "awarded_bid_id": "awarded_bid_id",
+                        "awarded_date": "awarded_date",
+                        "award_justification": "award_justification",
+                        "status": "status",
+                        "notes": "notes",
+                        "client_owner_user_id": "client_owner_user_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-023 · Subcontractor Tender Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Packages",
+                    "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-023 · Subcontractor Tender Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "package_code",
+                    "type": "short_text",
+                    "label": "Package Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_name",
+                    "type": "short_text",
+                    "label": "Project Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "package_name",
+                    "type": "short_text",
+                    "label": "Package Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_category",
+                    "type": "short_text",
+                    "label": "Trade Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_date",
+                    "type": "date",
+                    "label": "Issue Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_doc_url",
+                    "type": "url",
+                    "label": "Spec Doc URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "awarded_bid_id",
+                    "type": "short_text",
+                    "label": "Awarded Bid",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "awarded_date",
+                    "type": "date",
+                    "label": "Awarded Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "award_justification",
+                    "type": "short_text",
+                    "label": "Award Justification",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_owner_user_id",
+                    "type": "short_text",
+                    "label": "Client Owner User",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Packages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Packages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Packages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:packages",
+                                "titleField": "package_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bidders",
+            "title": "Bidders",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bidders\" in FL-023 · Subcontractor Tender Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bidders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-023-subcontractor-tenders-app",
+                    "table": "bidders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bidder_code": "bidder_code",
+                        "company_name": "company_name",
+                        "trade": "trade",
+                        "abn": "abn",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "owner_user_id": "owner_user_id",
+                        "quote_portal_url": "quote_portal_url",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-023 · Subcontractor Tender Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bidders",
+                    "description": "Read-only reporting view bound to SQLite table \"bidders\" in FL-023 · Subcontractor Tender Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bidder_code",
+                    "type": "short_text",
+                    "label": "Bidder Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trade",
+                    "type": "short_text",
+                    "label": "Trade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_portal_url",
+                    "type": "url",
+                    "label": "Quote Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bidders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bidders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bidders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bidders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bidders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bidders",
+                                "titleField": "bidder_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scope-items",
+            "title": "Scope Items",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scope_items\" in FL-023 · Subcontractor Tender Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scope Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-023-subcontractor-tenders-app",
+                    "table": "scope_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "package_id": "package_id",
+                        "item_code": "item_code",
+                        "heading": "heading",
+                        "description": "description",
+                        "quantity": "quantity",
+                        "unit": "unit",
+                        "budget_cents": "budget_cents",
+                        "sort_order": "sort_order",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-023 · Subcontractor Tender Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scope Items",
+                    "description": "Read-only reporting view bound to SQLite table \"scope_items\" in FL-023 · Subcontractor Tender Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "package_id",
+                    "type": "linked_record",
+                    "label": "Package",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:packages",
+                        "displayFieldIds": [
+                            "package_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_code",
+                    "type": "short_text",
+                    "label": "Item Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "heading",
+                    "type": "short_text",
+                    "label": "Heading",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "short_text",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_cents",
+                    "type": "number",
+                    "label": "Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scope Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scope-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scope Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scope-items",
+                                "titleField": "description",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bids",
+            "title": "Bids",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bids\" in FL-023 · Subcontractor Tender Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bids",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-023-subcontractor-tenders-app",
+                    "table": "bids",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bid_code": "bid_code",
+                        "package_id": "package_id",
+                        "bidder_id": "bidder_id",
+                        "quote_ref": "quote_ref",
+                        "submitted_date": "submitted_date",
+                        "valid_until": "valid_until",
+                        "quote_attachment_url": "quote_attachment_url",
+                        "status": "status",
+                        "notes": "notes",
+                        "award_reference": "award_reference",
+                        "levelling_notes": "levelling_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-023 · Subcontractor Tender Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bids",
+                    "description": "Read-only reporting view bound to SQLite table \"bids\" in FL-023 · Subcontractor Tender Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bid_code",
+                    "type": "short_text",
+                    "label": "Bid Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "package_id",
+                    "type": "linked_record",
+                    "label": "Package",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:packages",
+                        "displayFieldIds": [
+                            "package_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bidder_id",
+                    "type": "linked_record",
+                    "label": "Bidder",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bidders",
+                        "displayFieldIds": [
+                            "bidder_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "quote_ref",
+                    "type": "short_text",
+                    "label": "Quote Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_date",
+                    "type": "date",
+                    "label": "Submitted Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_until",
+                    "type": "short_text",
+                    "label": "Valid Until",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_attachment_url",
+                    "type": "url",
+                    "label": "Quote Attachment URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "award_reference",
+                    "type": "short_text",
+                    "label": "Award Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "levelling_notes",
+                    "type": "long_text",
+                    "label": "Levelling Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bids",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bids",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bids by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bids",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bids",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bids",
+                                "titleField": "bid_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "prices",
+            "title": "Prices",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"prices\" in FL-023 · Subcontractor Tender Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Prices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-023-subcontractor-tenders-app",
+                    "table": "prices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bid_id": "bid_id",
+                        "scope_item_id": "scope_item_id",
+                        "price_status": "price_status",
+                        "amount_cents": "amount_cents",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-023 · Subcontractor Tender Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Prices",
+                    "description": "Read-only reporting view bound to SQLite table \"prices\" in FL-023 · Subcontractor Tender Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bid_id",
+                    "type": "linked_record",
+                    "label": "Bid",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bids",
+                        "displayFieldIds": [
+                            "bid_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scope_item_id",
+                    "type": "linked_record",
+                    "label": "Scope Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scope-items",
+                        "displayFieldIds": [
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "price_status",
+                    "type": "short_text",
+                    "label": "Price Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Prices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:prices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Prices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:prices",
+                                "titleField": "price_status",
+                                "limit": 10,
+                                "subtitleField": "amount_cents"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exclusions",
+            "title": "Exclusions",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exclusions\" in FL-023 · Subcontractor Tender Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exclusions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-023-subcontractor-tenders-app",
+                    "table": "exclusions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bid_id": "bid_id",
+                        "package_id": "package_id",
+                        "exclusion_type": "exclusion_type",
+                        "description": "description",
+                        "allowance_cents": "allowance_cents",
+                        "recorded_date": "recorded_date",
+                        "status": "status",
+                        "resolution_notes": "resolution_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-023 · Subcontractor Tender Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exclusions",
+                    "description": "Read-only reporting view bound to SQLite table \"exclusions\" in FL-023 · Subcontractor Tender Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bid_id",
+                    "type": "linked_record",
+                    "label": "Bid",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bids",
+                        "displayFieldIds": [
+                            "bid_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "package_id",
+                    "type": "linked_record",
+                    "label": "Package",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:packages",
+                        "displayFieldIds": [
+                            "package_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exclusion_type",
+                    "type": "short_text",
+                    "label": "Exclusion Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allowance_cents",
+                    "type": "number",
+                    "label": "Allowance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_date",
+                    "type": "date",
+                    "label": "Recorded Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exclusions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exclusions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exclusions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exclusions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exclusions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exclusions",
+                                "titleField": "exclusion_type",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bid-clarifications",
+            "title": "Bid Clarifications",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bid_clarifications\" in FL-023 · Subcontractor Tender Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bid Clarifications",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-023-subcontractor-tenders-app",
+                    "table": "bid_clarifications",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bid_id": "bid_id",
+                        "package_id": "package_id",
+                        "question": "question",
+                        "response": "response",
+                        "asked_date": "asked_date",
+                        "responded_date": "responded_date",
+                        "cost_impact_cents": "cost_impact_cents",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-023 · Subcontractor Tender Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bid Clarifications",
+                    "description": "Read-only reporting view bound to SQLite table \"bid_clarifications\" in FL-023 · Subcontractor Tender Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bid_id",
+                    "type": "linked_record",
+                    "label": "Bid",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bids",
+                        "displayFieldIds": [
+                            "bid_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "package_id",
+                    "type": "linked_record",
+                    "label": "Package",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:packages",
+                        "displayFieldIds": [
+                            "package_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "question",
+                    "type": "short_text",
+                    "label": "Question",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response",
+                    "type": "short_text",
+                    "label": "Response",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asked_date",
+                    "type": "date",
+                    "label": "Asked Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responded_date",
+                    "type": "date",
+                    "label": "Responded Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_impact_cents",
+                    "type": "number",
+                    "label": "Cost Impact (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bid Clarifications",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bid-clarifications",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bid Clarifications by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bid-clarifications",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bid Clarifications",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bid-clarifications",
+                                "titleField": "asked_date",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-023-subcontractor-tenders-app",
+            "name": "FL-023 · Subcontractor Tender Comparison",
+            "description": "Subcontractor tender comparison and bid levelling workspace with common trade scope matrices, explicit UNPRICED vs Included ($0.00) handling, provisional allowances, exclusion flags, apples-to-apples levelled totals, and human-reviewed award control.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-023-subcontractor-tenders-forms",
+            "name": "FL-023 · Subcontractor Tender Comparison Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-023 · Subcontractor Tender Comparison's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-023-subcontractor-tenders-app",
+                "linkedSoftnAppId": "@packApp:fl-023-subcontractor-tenders-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "packages",
+                    "displayName": "Packages",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bidders",
+                    "displayName": "Bidders",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scope-items",
+                    "displayName": "Scope Items",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bids",
+                    "displayName": "Bids",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "prices",
+                    "displayName": "Prices",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exclusions",
+                    "displayName": "Exclusions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bid-clarifications",
+                    "displayName": "Bid Clarifications",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_packages",
+                    "kind": "chart",
+                    "name": "Total Packages",
+                    "spec": {
+                        "formId": "@pack:packages",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_packages",
+                    "kind": "chart",
+                    "name": "Packages by Status",
+                    "spec": {
+                        "formId": "@pack:packages",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_bidders",
+                    "kind": "chart",
+                    "name": "Total Bidders",
+                    "spec": {
+                        "formId": "@pack:bidders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_bidders",
+                    "kind": "chart",
+                    "name": "Bidders by Status",
+                    "spec": {
+                        "formId": "@pack:bidders",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_scope_items",
+                    "kind": "chart",
+                    "name": "Total Scope Items",
+                    "spec": {
+                        "formId": "@pack:scope-items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_bids",
+                    "kind": "chart",
+                    "name": "Total Bids",
+                    "spec": {
+                        "formId": "@pack:bids",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Packages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:packages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Packages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:packages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Bidders",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bidders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Bidders by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:bidders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Scope Items",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:scope-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Bids",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bids",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "packages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bidders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bidders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scope-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scope-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bids",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bids",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "prices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "prices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bid-clarifications",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bid-clarifications",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "packages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bidders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bidders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scope-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scope-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bids",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bids",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "prices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "prices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bid-clarifications",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bid-clarifications",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

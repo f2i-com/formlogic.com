@@ -1,0 +1,56 @@
+{
+    "id": "fl-352-blanket-purchase-order-balance-tracker",
+    "slug": "fl-352-blanket-purchase-order-balance-tracker",
+    "catalogueId": "FL-352",
+    "name": "Blanket Purchase Order Balance Tracker",
+    "shortName": "Blanket Purchase Order Balance Tracker",
+    "description": "Track a customer's standing blanket purchase order across jobs and branches. Reserve value before accepting work, move invoiced amounts from reserved to spent in one transaction, record cap and expiry amendments with history, surface expiry and limit breaches, and issue immutable balance statements.",
+    "icon": "FileText",
+    "category": "Trades and field service",
+    "tags": [
+        "fl-352"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-352-blanket-purchase-order-balance-tracker.softn",
+    "softnArchiveSha256": "7284482e7b8f1fe3f0a79c6d48e369d305e2574a1ac14610bb1510b204a36b75",
+    "softnPackAppId": "fl-352-blanket-purchase-order-balance-tracker-app",
+    "formsPackAppId": "fl-352-blanket-purchase-order-balance-tracker-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "customers": 3,
+            "purchase_orders": 4,
+            "commitments": 6,
+            "invoices": 7,
+            "amendments": 2,
+            "balance_statements": 1
+        }
+    },
+    "tables": [
+        "customers",
+        "purchase_orders",
+        "commitments",
+        "invoices",
+        "amendments",
+        "balance_statements"
+    ],
+    "writableTables": [
+        "customers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

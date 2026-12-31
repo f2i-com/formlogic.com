@@ -1,0 +1,1506 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-259-customer-backorder-allocation",
+        "name": "Customer Backorder Allocation (SoftN + Forms)",
+        "description": "Distribute dated inbound supply lots across competing wholesale customer order lines, protect customer promises, enforce atomic unit capacity, flag customers needing revised dates, and hand off arrived stock before warehouse picking begins.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-259",
+            "wholesale",
+            "backorder",
+            "allocation",
+            "supply-board"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "supply-lots",
+            "title": "Supply Lots",
+            "icon": "Boxes",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"supply_lots\" in Customer Backorder Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supply Lots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-259-customer-backorder-allocation-app",
+                    "table": "supply_lots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lot_ref": "lot_ref",
+                        "supplier_name": "supplier_name",
+                        "po_ref": "po_ref",
+                        "warehouse_code": "warehouse_code",
+                        "sku": "sku",
+                        "item_name": "item_name",
+                        "uom": "uom",
+                        "original_eta": "original_eta",
+                        "expected_date": "expected_date",
+                        "received_date": "received_date",
+                        "total_qty": "total_qty",
+                        "allocated_qty": "allocated_qty",
+                        "released_qty": "released_qty",
+                        "available_qty": "available_qty",
+                        "status": "status",
+                        "notes": "notes",
+                        "container_ref": "container_ref",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Backorder Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supply Lots",
+                    "description": "Read-only reporting view bound to SQLite table \"supply_lots\" in Customer Backorder Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_ref",
+                    "type": "short_text",
+                    "label": "Lot Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "po_ref",
+                    "type": "short_text",
+                    "label": "PO Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_code",
+                    "type": "short_text",
+                    "label": "Warehouse Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uom",
+                    "type": "short_text",
+                    "label": "Uom",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_eta",
+                    "type": "short_text",
+                    "label": "Original Eta",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_date",
+                    "type": "date",
+                    "label": "Expected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_qty",
+                    "type": "number",
+                    "label": "Total Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_qty",
+                    "type": "number",
+                    "label": "Allocated Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_qty",
+                    "type": "number",
+                    "label": "Released Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_qty",
+                    "type": "number",
+                    "label": "Available Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_ref",
+                    "type": "short_text",
+                    "label": "Container Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supply Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supply-lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supply Lots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supply-lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supply Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supply-lots",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "sku"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-lines",
+            "title": "Order Lines",
+            "icon": "Boxes",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"order_lines\" in Customer Backorder Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Lines",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-259-customer-backorder-allocation-app",
+                    "table": "order_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_ref": "order_ref",
+                        "line_ref": "line_ref",
+                        "customer_code": "customer_code",
+                        "customer_name": "customer_name",
+                        "sku": "sku",
+                        "item_name": "item_name",
+                        "uom": "uom",
+                        "ordered_qty": "ordered_qty",
+                        "unit_price_cents": "unit_price_cents",
+                        "priority_tier": "priority_tier",
+                        "requested_date": "requested_date",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Lines",
+                    "description": "Synced live to SQLite table \"order_lines\" in Customer Backorder Allocation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_ref",
+                    "type": "short_text",
+                    "label": "Order Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_ref",
+                    "type": "short_text",
+                    "label": "Line Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_code",
+                    "type": "short_text",
+                    "label": "Customer Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uom",
+                    "type": "short_text",
+                    "label": "Uom",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ordered_qty",
+                    "type": "number",
+                    "label": "Ordered Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_tier",
+                    "type": "short_text",
+                    "label": "Priority Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-lines",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "sku"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Boxes",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in Customer Backorder Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-259-customer-backorder-allocation-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "allocation_ref": "allocation_ref",
+                        "order_line_id": "order_line_id",
+                        "supply_lot_id": "supply_lot_id",
+                        "sku": "sku",
+                        "allocated_qty": "allocated_qty",
+                        "status": "status",
+                        "allocated_by": "allocated_by",
+                        "reason": "reason",
+                        "cancelled_by": "cancelled_by",
+                        "cancelled_at": "cancelled_at",
+                        "cancel_reason": "cancel_reason",
+                        "reallocated_from_id": "reallocated_from_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Backorder Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in Customer Backorder Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_ref",
+                    "type": "short_text",
+                    "label": "Allocation Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_line_id",
+                    "type": "linked_record",
+                    "label": "Order Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "supply_lot_id",
+                    "type": "linked_record",
+                    "label": "Supply Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supply-lots",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_qty",
+                    "type": "number",
+                    "label": "Allocated Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_by",
+                    "type": "short_text",
+                    "label": "Allocated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by",
+                    "type": "short_text",
+                    "label": "Cancelled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reallocated_from_id",
+                    "type": "number",
+                    "label": "Reallocated From",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "sku",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "promises",
+            "title": "Promises",
+            "icon": "Boxes",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"promises\" in Customer Backorder Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Promises",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-259-customer-backorder-allocation-app",
+                    "table": "promises",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "promise_ref": "promise_ref",
+                        "order_line_id": "order_line_id",
+                        "promised_qty": "promised_qty",
+                        "promised_date": "promised_date",
+                        "previous_promised_date": "previous_promised_date",
+                        "status": "status",
+                        "revision_reason": "revision_reason",
+                        "customer_notified": "customer_notified",
+                        "notified_at": "notified_at",
+                        "promised_by": "promised_by",
+                        "notification_channel": "notification_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Backorder Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Promises",
+                    "description": "Read-only reporting view bound to SQLite table \"promises\" in Customer Backorder Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "promise_ref",
+                    "type": "short_text",
+                    "label": "Promise Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_line_id",
+                    "type": "linked_record",
+                    "label": "Order Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "promised_qty",
+                    "type": "number",
+                    "label": "Promised Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_date",
+                    "type": "date",
+                    "label": "Promised Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_promised_date",
+                    "type": "date",
+                    "label": "Previous Promised Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_reason",
+                    "type": "long_text",
+                    "label": "Revision Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_notified",
+                    "type": "number",
+                    "label": "Customer Notified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notified_at",
+                    "type": "short_text",
+                    "label": "Notified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_by",
+                    "type": "short_text",
+                    "label": "Promised By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notification_channel",
+                    "type": "short_text",
+                    "label": "Notification Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Promises",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:promises",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Promises by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:promises",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Promises",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:promises",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "releases",
+            "title": "Releases",
+            "icon": "Boxes",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in Customer Backorder Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-259-customer-backorder-allocation-app",
+                    "table": "releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "release_ref": "release_ref",
+                        "order_line_id": "order_line_id",
+                        "allocation_id": "allocation_id",
+                        "supply_lot_id": "supply_lot_id",
+                        "sku": "sku",
+                        "released_qty": "released_qty",
+                        "status": "status",
+                        "warehouse_zone": "warehouse_zone",
+                        "pick_batch_ref": "pick_batch_ref",
+                        "released_by": "released_by",
+                        "released_at": "released_at",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "carrier_cutoff": "carrier_cutoff"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Backorder Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"releases\" in Customer Backorder Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_ref",
+                    "type": "short_text",
+                    "label": "Release Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_line_id",
+                    "type": "linked_record",
+                    "label": "Order Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocation_id",
+                    "type": "linked_record",
+                    "label": "Allocation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:allocations",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supply_lot_id",
+                    "type": "linked_record",
+                    "label": "Supply Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supply-lots",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "released_qty",
+                    "type": "number",
+                    "label": "Released Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_zone",
+                    "type": "short_text",
+                    "label": "Warehouse Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pick_batch_ref",
+                    "type": "short_text",
+                    "label": "Pick Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_cutoff",
+                    "type": "short_text",
+                    "label": "Carrier Cutoff",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Releases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:releases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:releases",
+                                "titleField": "sku",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-259-customer-backorder-allocation-app",
+            "name": "Customer Backorder Allocation",
+            "description": "Distribute dated inbound supply lots across competing wholesale customer order lines, protect customer promises, enforce atomic unit capacity, flag customers needing revised dates, and hand off arrived stock before warehouse picking begins.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-259-customer-backorder-allocation-forms",
+            "name": "Customer Backorder Allocation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Customer Backorder Allocation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-259-customer-backorder-allocation-app",
+                "linkedSoftnAppId": "@packApp:fl-259-customer-backorder-allocation-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "supply-lots",
+                    "displayName": "Supply Lots",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-lines",
+                    "displayName": "Order Lines",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "promises",
+                    "displayName": "Promises",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "releases",
+                    "displayName": "Releases",
+                    "sortOrder": 4,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_supply_lots",
+                    "kind": "chart",
+                    "name": "Total Supply Lots",
+                    "spec": {
+                        "formId": "@pack:supply-lots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_supply_lots",
+                    "kind": "chart",
+                    "name": "Supply Lots by Status",
+                    "spec": {
+                        "formId": "@pack:supply-lots",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_order_lines",
+                    "kind": "chart",
+                    "name": "Total Order Lines",
+                    "spec": {
+                        "formId": "@pack:order-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_allocations",
+                    "kind": "chart",
+                    "name": "Total Allocations",
+                    "spec": {
+                        "formId": "@pack:allocations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_promises",
+                    "kind": "chart",
+                    "name": "Total Promises",
+                    "spec": {
+                        "formId": "@pack:promises",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Supply Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:supply-lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Supply Lots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:supply-lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Order Lines",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:order-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Promises",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:promises",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "supply-lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supply-lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-lines",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "order-lines",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "promises",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "promises",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "supply-lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supply-lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "promises",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "promises",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

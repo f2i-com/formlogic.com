@@ -1,0 +1,2173 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-358-customer-contact-preference-centre",
+        "name": "Customer Contact Preference Centre (SoftN + Forms)",
+        "description": "Record customer contact channel, purpose, and time-window preferences across multiple service desks, preview which pending contact tasks must be held before applying changes, explain every eligibility decision, and seal immutable preference snapshots.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-358",
+            "contact-preferences",
+            "service-desk",
+            "reception",
+            "consent-register",
+            "quiet-hours",
+            "preference-centre"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "contacts",
+            "title": "Contacts",
+            "icon": "SlidersHorizontal",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"contacts\" in Customer Contact Preference Centre.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contacts",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-358-customer-contact-preference-centre-app",
+                    "table": "contacts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "contact_code": "contact_code",
+                        "external_ref": "external_ref",
+                        "service_desk": "service_desk",
+                        "full_name": "full_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "mobile": "mobile",
+                        "postal_address": "postal_address",
+                        "timezone": "timezone",
+                        "notes": "notes",
+                        "desk_account_tag": "desk_account_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contacts",
+                    "description": "Synced live to SQLite table \"contacts\" in Customer Contact Preference Centre. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_code",
+                    "type": "short_text",
+                    "label": "Contact Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_desk",
+                    "type": "short_text",
+                    "label": "Service Desk",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mobile",
+                    "type": "phone",
+                    "label": "Mobile",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "postal_address",
+                    "type": "long_text",
+                    "label": "Postal Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timezone",
+                    "type": "short_text",
+                    "label": "Timezone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "desk_account_tag",
+                    "type": "short_text",
+                    "label": "Desk Account Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contacts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contacts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contacts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contacts",
+                                "titleField": "full_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "purposes",
+            "title": "Purposes",
+            "icon": "SlidersHorizontal",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"purposes\" in Customer Contact Preference Centre.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Purposes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-358-customer-contact-preference-centre-app",
+                    "table": "purposes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "purpose_code": "purpose_code",
+                        "name": "name",
+                        "category": "category",
+                        "description": "description",
+                        "default_state": "default_state",
+                        "requires_explicit_opt_in": "requires_explicit_opt_in",
+                        "status": "status",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Contact Preference Centre application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Purposes",
+                    "description": "Read-only reporting view bound to SQLite table \"purposes\" in Customer Contact Preference Centre. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purpose_code",
+                    "type": "short_text",
+                    "label": "Purpose Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_state",
+                    "type": "short_text",
+                    "label": "Default State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_explicit_opt_in",
+                    "type": "number",
+                    "label": "Requires Explicit Opt In",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Purposes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:purposes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Purposes by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:purposes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Purposes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:purposes",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contact-windows",
+            "title": "Contact Windows",
+            "icon": "SlidersHorizontal",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contact_windows\" in Customer Contact Preference Centre.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contact Windows",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-358-customer-contact-preference-centre-app",
+                    "table": "contact_windows",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "window_code": "window_code",
+                        "contact_id": "contact_id",
+                        "channel": "channel",
+                        "label": "label",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "allowed_days": "allowed_days",
+                        "timezone": "timezone",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Contact Preference Centre application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contact Windows",
+                    "description": "Read-only reporting view bound to SQLite table \"contact_windows\" in Customer Contact Preference Centre. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_code",
+                    "type": "short_text",
+                    "label": "Window Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_id",
+                    "type": "linked_record",
+                    "label": "Contact",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contacts",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allowed_days",
+                    "type": "short_text",
+                    "label": "Allowed Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timezone",
+                    "type": "short_text",
+                    "label": "Timezone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contact Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contact-windows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Contact Windows by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contact-windows",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contact Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contact-windows",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "preferences",
+            "title": "Preferences",
+            "icon": "SlidersHorizontal",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"preferences\" in Customer Contact Preference Centre.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Preferences",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-358-customer-contact-preference-centre-app",
+                    "table": "preferences",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "preference_code": "preference_code",
+                        "contact_id": "contact_id",
+                        "purpose_id": "purpose_id",
+                        "purpose_code": "purpose_code",
+                        "channel": "channel",
+                        "status": "status",
+                        "window_id": "window_id",
+                        "source_desk": "source_desk",
+                        "capture_method": "capture_method",
+                        "evidence_ref": "evidence_ref",
+                        "effective_date": "effective_date",
+                        "effective_time": "effective_time",
+                        "reason": "reason",
+                        "notes": "notes",
+                        "change_count": "change_count",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Contact Preference Centre application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Preferences",
+                    "description": "Read-only reporting view bound to SQLite table \"preferences\" in Customer Contact Preference Centre. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preference_code",
+                    "type": "short_text",
+                    "label": "Preference Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_id",
+                    "type": "linked_record",
+                    "label": "Contact",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contacts",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purpose_id",
+                    "type": "linked_record",
+                    "label": "Purpose",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:purposes",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purpose_code",
+                    "type": "short_text",
+                    "label": "Purpose Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_id",
+                    "type": "linked_record",
+                    "label": "Window",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:contact-windows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_desk",
+                    "type": "short_text",
+                    "label": "Source Desk",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capture_method",
+                    "type": "short_text",
+                    "label": "Capture Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_time",
+                    "type": "time",
+                    "label": "Effective Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_count",
+                    "type": "number",
+                    "label": "Change Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Preferences",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preferences",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Preferences by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preferences",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Preferences",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:preferences",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "preference-changes",
+            "title": "Preference Changes",
+            "icon": "SlidersHorizontal",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"preference_changes\" in Customer Contact Preference Centre.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Preference Changes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-358-customer-contact-preference-centre-app",
+                    "table": "preference_changes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "change_code": "change_code",
+                        "contact_id": "contact_id",
+                        "preference_id": "preference_id",
+                        "purpose_id": "purpose_id",
+                        "purpose_code": "purpose_code",
+                        "channel": "channel",
+                        "previous_status": "previous_status",
+                        "new_status": "new_status",
+                        "previous_window_id": "previous_window_id",
+                        "new_window_id": "new_window_id",
+                        "effective_date": "effective_date",
+                        "effective_time": "effective_time",
+                        "source_desk": "source_desk",
+                        "capture_method": "capture_method",
+                        "evidence_ref": "evidence_ref",
+                        "reason": "reason",
+                        "tasks_held_count": "tasks_held_count",
+                        "tasks_eligible_count": "tasks_eligible_count",
+                        "tasks_review_count": "tasks_review_count",
+                        "impact_summary_json": "impact_summary_json",
+                        "notes": "notes",
+                        "recorded_by_id": "recorded_by_id",
+                        "recorded_by_name": "recorded_by_name"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Customer Contact Preference Centre application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Preference Changes",
+                    "description": "Read-only reporting view bound to SQLite table \"preference_changes\" in Customer Contact Preference Centre. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_code",
+                    "type": "short_text",
+                    "label": "Change Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_id",
+                    "type": "linked_record",
+                    "label": "Contact",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contacts",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "preference_id",
+                    "type": "linked_record",
+                    "label": "Preference",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:preferences",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purpose_id",
+                    "type": "linked_record",
+                    "label": "Purpose",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:purposes",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purpose_code",
+                    "type": "short_text",
+                    "label": "Purpose Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_status",
+                    "type": "short_text",
+                    "label": "Previous Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "new_status",
+                    "type": "short_text",
+                    "label": "New Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_window_id",
+                    "type": "number",
+                    "label": "Previous Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_window_id",
+                    "type": "number",
+                    "label": "New Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_time",
+                    "type": "time",
+                    "label": "Effective Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_desk",
+                    "type": "short_text",
+                    "label": "Source Desk",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capture_method",
+                    "type": "short_text",
+                    "label": "Capture Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tasks_held_count",
+                    "type": "number",
+                    "label": "Tasks Held Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tasks_eligible_count",
+                    "type": "number",
+                    "label": "Tasks Eligible Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tasks_review_count",
+                    "type": "number",
+                    "label": "Tasks Review Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "impact_summary_json",
+                    "type": "long_text",
+                    "label": "Impact Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_id",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_name",
+                    "type": "short_text",
+                    "label": "Recorded By Name",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Preference Changes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preference-changes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Preference Changes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:preference-changes",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "change_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pending-tasks",
+            "title": "Pending Tasks",
+            "icon": "SlidersHorizontal",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pending_tasks\" in Customer Contact Preference Centre.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pending Tasks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-358-customer-contact-preference-centre-app",
+                    "table": "pending_tasks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "task_code": "task_code",
+                        "contact_id": "contact_id",
+                        "purpose_id": "purpose_id",
+                        "purpose_code": "purpose_code",
+                        "channel": "channel",
+                        "service_desk": "service_desk",
+                        "campaign_ref": "campaign_ref",
+                        "subject": "subject",
+                        "scheduled_date": "scheduled_date",
+                        "scheduled_time": "scheduled_time",
+                        "status": "status",
+                        "decision_state": "decision_state",
+                        "decision_reason": "decision_reason",
+                        "matched_preference_id": "matched_preference_id",
+                        "matched_window_id": "matched_window_id",
+                        "last_change_id": "last_change_id",
+                        "evaluated_at": "evaluated_at",
+                        "notes": "notes",
+                        "created_by_id": "created_by_id",
+                        "updated_by_id": "updated_by_id",
+                        "escalation_hint": "escalation_hint"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Contact Preference Centre application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pending Tasks",
+                    "description": "Read-only reporting view bound to SQLite table \"pending_tasks\" in Customer Contact Preference Centre. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "task_code",
+                    "type": "short_text",
+                    "label": "Task Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_id",
+                    "type": "linked_record",
+                    "label": "Contact",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contacts",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purpose_id",
+                    "type": "linked_record",
+                    "label": "Purpose",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:purposes",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "purpose_code",
+                    "type": "short_text",
+                    "label": "Purpose Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_desk",
+                    "type": "short_text",
+                    "label": "Service Desk",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_ref",
+                    "type": "short_text",
+                    "label": "Campaign Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subject",
+                    "type": "short_text",
+                    "label": "Subject",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_time",
+                    "type": "time",
+                    "label": "Scheduled Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_state",
+                    "type": "short_text",
+                    "label": "Decision State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_reason",
+                    "type": "long_text",
+                    "label": "Decision Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_preference_id",
+                    "type": "number",
+                    "label": "Matched Preference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_window_id",
+                    "type": "number",
+                    "label": "Matched Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_change_id",
+                    "type": "number",
+                    "label": "Last Change",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evaluated_at",
+                    "type": "short_text",
+                    "label": "Evaluated At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_id",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by_id",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_hint",
+                    "type": "short_text",
+                    "label": "Escalation Hint",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pending Tasks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pending-tasks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pending Tasks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pending-tasks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pending Tasks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pending-tasks",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "preference-snapshots",
+            "title": "Preference Snapshots",
+            "icon": "SlidersHorizontal",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"preference_snapshots\" in Customer Contact Preference Centre.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Preference Snapshots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-358-customer-contact-preference-centre-app",
+                    "table": "preference_snapshots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "snapshot_code": "snapshot_code",
+                        "scope_type": "scope_type",
+                        "contact_id": "contact_id",
+                        "as_of_date": "as_of_date",
+                        "as_of_time": "as_of_time",
+                        "summary_text": "summary_text",
+                        "contacts_count": "contacts_count",
+                        "preferences_count": "preferences_count",
+                        "tasks_eligible_count": "tasks_eligible_count",
+                        "tasks_held_count": "tasks_held_count",
+                        "tasks_review_count": "tasks_review_count",
+                        "snapshot_json": "snapshot_json",
+                        "status": "status",
+                        "sealed_by_id": "sealed_by_id",
+                        "sealed_by_name": "sealed_by_name",
+                        "compliance_note": "compliance_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Customer Contact Preference Centre application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Preference Snapshots",
+                    "description": "Read-only reporting view bound to SQLite table \"preference_snapshots\" in Customer Contact Preference Centre. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scope_type",
+                    "type": "short_text",
+                    "label": "Scope Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_id",
+                    "type": "linked_record",
+                    "label": "Contact",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:contacts",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "as_of_date",
+                    "type": "date",
+                    "label": "As Of Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "as_of_time",
+                    "type": "time",
+                    "label": "As Of Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_text",
+                    "type": "long_text",
+                    "label": "Summary Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contacts_count",
+                    "type": "number",
+                    "label": "Contacts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferences_count",
+                    "type": "number",
+                    "label": "Preferences Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tasks_eligible_count",
+                    "type": "number",
+                    "label": "Tasks Eligible Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tasks_held_count",
+                    "type": "number",
+                    "label": "Tasks Held Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tasks_review_count",
+                    "type": "number",
+                    "label": "Tasks Review Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_id",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_name",
+                    "type": "short_text",
+                    "label": "Sealed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compliance_note",
+                    "type": "short_text",
+                    "label": "Compliance Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Preference Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preference-snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Preference Snapshots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preference-snapshots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Preference Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:preference-snapshots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-358-customer-contact-preference-centre-app",
+            "name": "Customer Contact Preference Centre",
+            "description": "Record customer contact channel, purpose, and time-window preferences across multiple service desks, preview which pending contact tasks must be held before applying changes, explain every eligibility decision, and seal immutable preference snapshots.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-358-customer-contact-preference-centre-forms",
+            "name": "Customer Contact Preference Centre Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Customer Contact Preference Centre's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-358-customer-contact-preference-centre-app",
+                "linkedSoftnAppId": "@packApp:fl-358-customer-contact-preference-centre-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "contacts",
+                    "displayName": "Contacts",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "purposes",
+                    "displayName": "Purposes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contact-windows",
+                    "displayName": "Contact Windows",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "preferences",
+                    "displayName": "Preferences",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "preference-changes",
+                    "displayName": "Preference Changes",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pending-tasks",
+                    "displayName": "Pending Tasks",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "preference-snapshots",
+                    "displayName": "Preference Snapshots",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_contacts",
+                    "kind": "chart",
+                    "name": "Total Contacts",
+                    "spec": {
+                        "formId": "@pack:contacts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_purposes",
+                    "kind": "chart",
+                    "name": "Total Purposes",
+                    "spec": {
+                        "formId": "@pack:purposes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_purposes",
+                    "kind": "chart",
+                    "name": "Purposes by Category",
+                    "spec": {
+                        "formId": "@pack:purposes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_contact_windows",
+                    "kind": "chart",
+                    "name": "Total Contact Windows",
+                    "spec": {
+                        "formId": "@pack:contact-windows",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_preferences",
+                    "kind": "chart",
+                    "name": "Total Preferences",
+                    "spec": {
+                        "formId": "@pack:preferences",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Contacts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:contacts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Purposes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:purposes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Purposes by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:purposes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Contact Windows",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:contact-windows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Preferences",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:preferences",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "contacts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contacts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contacts",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "contacts",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "purposes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "purposes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contact-windows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contact-windows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preference-changes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preference-changes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pending-tasks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pending-tasks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preference-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preference-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "contacts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contacts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "purposes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "purposes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contact-windows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contact-windows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preference-changes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preference-changes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pending-tasks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pending-tasks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preference-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preference-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

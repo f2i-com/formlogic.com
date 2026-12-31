@@ -1,0 +1,2100 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-018-house-painting-estimates",
+        "name": "FL-018 · House Painting Estimates & Colour Schedules (SoftN + Reports)",
+        "description": "Australian residential painting takeoff, room estimator, opening deductions, surface preparation, paint coverage & litre calculator, room-by-room colour & sheen finish schedules with selective per-line revision approval diffs, immutable version history, manual deposit/stage payments, printable crew schedules, and CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-018",
+            "FL-018",
+            "decorator",
+            "paint takeoff",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "finishes",
+            "title": "Finishes",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"finishes\" in FL-018 · House Painting Estimates & Colour Schedules.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Finishes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-018-house-painting-estimates-app",
+                    "table": "finishes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "finish_code": "finish_code",
+                        "name": "name",
+                        "sheen_level": "sheen_level",
+                        "default_brand": "default_brand",
+                        "coverage_sqm_per_l": "coverage_sqm_per_l",
+                        "price_per_litre_cents": "price_per_litre_cents",
+                        "labour_rate_per_sqm_cents": "labour_rate_per_sqm_cents",
+                        "default_coats": "default_coats",
+                        "active": "active"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-018 · House Painting Estimates & Colour Schedules application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Finishes",
+                    "description": "Read-only reporting view bound to SQLite table \"finishes\" in FL-018 · House Painting Estimates & Colour Schedules. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finish_code",
+                    "type": "short_text",
+                    "label": "Finish Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheen_level",
+                    "type": "short_text",
+                    "label": "Sheen Level",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "default_brand",
+                    "type": "short_text",
+                    "label": "Default Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_sqm_per_l",
+                    "type": "number",
+                    "label": "Coverage Sqm Per L",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_per_litre_cents",
+                    "type": "number",
+                    "label": "Price Per Litre (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_rate_per_sqm_cents",
+                    "type": "number",
+                    "label": "Labour Rate Per Sqm (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_coats",
+                    "type": "number",
+                    "label": "Default Coats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active",
+                    "type": "number",
+                    "label": "Active",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Finishes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:finishes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Finishes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:finishes",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "estimates",
+            "title": "Estimates",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"estimates\" in FL-018 · House Painting Estimates & Colour Schedules.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Estimates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-018-house-painting-estimates-app",
+                    "table": "estimates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "estimate_code": "estimate_code",
+                        "external_ref_id": "external_ref_id",
+                        "project_name": "project_name",
+                        "customer_name": "customer_name",
+                        "customer_user_id": "customer_user_id",
+                        "contact_phone": "contact_phone",
+                        "site_address": "site_address",
+                        "suburb": "suburb",
+                        "postcode": "postcode",
+                        "status": "status",
+                        "current_version_no": "current_version_no",
+                        "approved_version_no": "approved_version_no",
+                        "deposit_percent": "deposit_percent",
+                        "notes": "notes",
+                        "approved_at": "approved_at",
+                        "approved_by": "approved_by",
+                        "crew_lead": "crew_lead",
+                        "schedule_issued_at": "schedule_issued_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-018 · House Painting Estimates & Colour Schedules application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Estimates",
+                    "description": "Read-only reporting view bound to SQLite table \"estimates\" in FL-018 · House Painting Estimates & Colour Schedules. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimate_code",
+                    "type": "short_text",
+                    "label": "Estimate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_name",
+                    "type": "short_text",
+                    "label": "Project Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_user_id",
+                    "type": "short_text",
+                    "label": "Customer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_version_no",
+                    "type": "number",
+                    "label": "Current Version No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_version_no",
+                    "type": "number",
+                    "label": "Approved Version No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_percent",
+                    "type": "number",
+                    "label": "Deposit Percent",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_lead",
+                    "type": "short_text",
+                    "label": "Crew Lead",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "schedule_issued_at",
+                    "type": "short_text",
+                    "label": "Schedule Issued At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Estimates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:estimates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Estimates by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:estimates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Estimates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:estimates",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-018 · House Painting Estimates & Colour Schedules.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-018-house-painting-estimates-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "estimate_id": "estimate_id",
+                        "room_name": "room_name",
+                        "zone_type": "zone_type",
+                        "floor_level": "floor_level",
+                        "length_m": "length_m",
+                        "width_m": "width_m",
+                        "height_m": "height_m",
+                        "prep_notes": "prep_notes",
+                        "sort_order": "sort_order",
+                        "status": "status",
+                        "crew_sequence": "crew_sequence"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-018 · House Painting Estimates & Colour Schedules application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-018 · House Painting Estimates & Colour Schedules. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimate_id",
+                    "type": "linked_record",
+                    "label": "Estimate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:estimates",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_type",
+                    "type": "short_text",
+                    "label": "Zone Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_level",
+                    "type": "short_text",
+                    "label": "Floor Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "length_m",
+                    "type": "number",
+                    "label": "Length M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_m",
+                    "type": "number",
+                    "label": "Width M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_m",
+                    "type": "number",
+                    "label": "Height M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_notes",
+                    "type": "long_text",
+                    "label": "Prep Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_sequence",
+                    "type": "number",
+                    "label": "Crew Sequence",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rooms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "zone_type",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "surfaces",
+            "title": "Surfaces",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"surfaces\" in FL-018 · House Painting Estimates & Colour Schedules.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Surfaces",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-018-house-painting-estimates-app",
+                    "table": "surfaces",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "estimate_id": "estimate_id",
+                        "room_id": "room_id",
+                        "surface_type": "surface_type",
+                        "label": "label",
+                        "gross_area_sqm": "gross_area_sqm",
+                        "area_unit": "area_unit",
+                        "prep_level": "prep_level",
+                        "prep_hours": "prep_hours",
+                        "prep_rate_cents": "prep_rate_cents",
+                        "prep_notes": "prep_notes",
+                        "coats": "coats",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-018 · House Painting Estimates & Colour Schedules application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Surfaces",
+                    "description": "Read-only reporting view bound to SQLite table \"surfaces\" in FL-018 · House Painting Estimates & Colour Schedules. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimate_id",
+                    "type": "linked_record",
+                    "label": "Estimate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:estimates",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "zone_type",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "surface_type",
+                    "type": "short_text",
+                    "label": "Surface Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_area_sqm",
+                    "type": "number",
+                    "label": "Gross Area Sqm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "area_unit",
+                    "type": "short_text",
+                    "label": "Area Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_level",
+                    "type": "short_text",
+                    "label": "Prep Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_hours",
+                    "type": "number",
+                    "label": "Prep Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_rate_cents",
+                    "type": "number",
+                    "label": "Prep Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_notes",
+                    "type": "long_text",
+                    "label": "Prep Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coats",
+                    "type": "number",
+                    "label": "Coats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Surfaces",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:surfaces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Surfaces by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:surfaces",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Surfaces",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:surfaces",
+                                "titleField": "label",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "openings",
+            "title": "Openings",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"openings\" in FL-018 · House Painting Estimates & Colour Schedules.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Openings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-018-house-painting-estimates-app",
+                    "table": "openings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "estimate_id": "estimate_id",
+                        "room_id": "room_id",
+                        "surface_id": "surface_id",
+                        "opening_type": "opening_type",
+                        "label": "label",
+                        "width_m": "width_m",
+                        "height_m": "height_m",
+                        "quantity": "quantity",
+                        "deduct_area_sqm": "deduct_area_sqm"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-018 · House Painting Estimates & Colour Schedules application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Openings",
+                    "description": "Read-only reporting view bound to SQLite table \"openings\" in FL-018 · House Painting Estimates & Colour Schedules. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimate_id",
+                    "type": "linked_record",
+                    "label": "Estimate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:estimates",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "zone_type",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "surface_id",
+                    "type": "linked_record",
+                    "label": "Surface",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:surfaces",
+                        "displayFieldIds": [
+                            "label",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "opening_type",
+                    "type": "short_text",
+                    "label": "Opening Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "width_m",
+                    "type": "number",
+                    "label": "Width M",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "height_m",
+                    "type": "number",
+                    "label": "Height M",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deduct_area_sqm",
+                    "type": "number",
+                    "label": "Deduct Area Sqm",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Openings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:openings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Openings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:openings",
+                                "titleField": "opening_type",
+                                "limit": 10,
+                                "subtitleField": "label"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "selections",
+            "title": "Selections",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"selections\" in FL-018 · House Painting Estimates & Colour Schedules.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Selections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-018-house-painting-estimates-app",
+                    "table": "selections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "estimate_id": "estimate_id",
+                        "room_id": "room_id",
+                        "surface_id": "surface_id",
+                        "finish_id": "finish_id",
+                        "paint_brand": "paint_brand",
+                        "colour_name": "colour_name",
+                        "colour_code": "colour_code",
+                        "swatch_hex": "swatch_hex",
+                        "sheen_level": "sheen_level",
+                        "coats": "coats",
+                        "net_area_sqm": "net_area_sqm",
+                        "estimated_litres_hundredths": "estimated_litres_hundredths",
+                        "paint_cost_cents": "paint_cost_cents",
+                        "labour_cost_cents": "labour_cost_cents",
+                        "prep_cost_cents": "prep_cost_cents",
+                        "line_total_cents": "line_total_cents",
+                        "approval_status": "approval_status",
+                        "revision_no": "revision_no",
+                        "change_reason": "change_reason",
+                        "last_approved_snapshot_json": "last_approved_snapshot_json",
+                        "approved_at": "approved_at",
+                        "approved_by": "approved_by",
+                        "tint_formula_note": "tint_formula_note",
+                        "sample_pot_ref": "sample_pot_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-018 · House Painting Estimates & Colour Schedules application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Selections",
+                    "description": "Read-only reporting view bound to SQLite table \"selections\" in FL-018 · House Painting Estimates & Colour Schedules. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimate_id",
+                    "type": "linked_record",
+                    "label": "Estimate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:estimates",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "zone_type",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "surface_id",
+                    "type": "linked_record",
+                    "label": "Surface",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:surfaces",
+                        "displayFieldIds": [
+                            "label",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "finish_id",
+                    "type": "linked_record",
+                    "label": "Finish",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:finishes",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "paint_brand",
+                    "type": "short_text",
+                    "label": "Paint Brand",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_code",
+                    "type": "short_text",
+                    "label": "Colour Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swatch_hex",
+                    "type": "short_text",
+                    "label": "Swatch Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheen_level",
+                    "type": "short_text",
+                    "label": "Sheen Level",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "coats",
+                    "type": "number",
+                    "label": "Coats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_area_sqm",
+                    "type": "number",
+                    "label": "Net Area Sqm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_litres_hundredths",
+                    "type": "number",
+                    "label": "Estimated Litres Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paint_cost_cents",
+                    "type": "number",
+                    "label": "Paint Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_cost_cents",
+                    "type": "number",
+                    "label": "Labour Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_cost_cents",
+                    "type": "number",
+                    "label": "Prep Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_status",
+                    "type": "short_text",
+                    "label": "Approval Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_reason",
+                    "type": "long_text",
+                    "label": "Change Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_approved_snapshot_json",
+                    "type": "long_text",
+                    "label": "Last Approved Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tint_formula_note",
+                    "type": "short_text",
+                    "label": "Tint Formula Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_pot_ref",
+                    "type": "short_text",
+                    "label": "Sample Pot Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Selections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:selections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Selections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:selections",
+                                "titleField": "paint_brand",
+                                "limit": 10,
+                                "subtitleField": "colour_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "versions",
+            "title": "Versions",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"versions\" in FL-018 · House Painting Estimates & Colour Schedules.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-018-house-painting-estimates-app",
+                    "table": "versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "estimate_id": "estimate_id",
+                        "version_no": "version_no",
+                        "event_type": "event_type",
+                        "summary": "summary",
+                        "affected_selection_ids_json": "affected_selection_ids_json",
+                        "diff_json": "diff_json",
+                        "snapshot_json": "snapshot_json",
+                        "total_cents": "total_cents",
+                        "created_by": "created_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-018 · House Painting Estimates & Colour Schedules application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"versions\" in FL-018 · House Painting Estimates & Colour Schedules. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimate_id",
+                    "type": "linked_record",
+                    "label": "Estimate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:estimates",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_no",
+                    "type": "number",
+                    "label": "Version No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_selection_ids_json",
+                    "type": "long_text",
+                    "label": "Affected Selection Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "diff_json",
+                    "type": "long_text",
+                    "label": "Diff Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:versions",
+                                "titleField": "version_no",
+                                "limit": 10,
+                                "subtitleField": "event_type"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-018 · House Painting Estimates & Colour Schedules.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-018-house-painting-estimates-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "estimate_id": "estimate_id",
+                        "stage_bucket": "stage_bucket",
+                        "amount_cents": "amount_cents",
+                        "payment_method": "payment_method",
+                        "reference_no": "reference_no",
+                        "received_date": "received_date",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-018 · House Painting Estimates & Colour Schedules application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-018 · House Painting Estimates & Colour Schedules. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimate_id",
+                    "type": "linked_record",
+                    "label": "Estimate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:estimates",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stage_bucket",
+                    "type": "short_text",
+                    "label": "Stage Bucket",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_no",
+                    "type": "short_text",
+                    "label": "Reference No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "stage_bucket",
+                                "limit": 10,
+                                "subtitleField": "amount_cents"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-018-house-painting-estimates-app",
+            "name": "FL-018 · House Painting Estimates & Colour Schedules",
+            "description": "Australian residential painting takeoff, room estimator, opening deductions, surface preparation, paint coverage & litre calculator, room-by-room colour & sheen finish schedules with selective per-line revision approval diffs, immutable version history, manual deposit/stage payments, printable crew schedules, and CSV exports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-018-house-painting-estimates-forms",
+            "name": "FL-018 · House Painting Estimates & Colour Schedules Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-018 · House Painting Estimates & Colour Schedules's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-018-house-painting-estimates-app",
+                "linkedSoftnAppId": "@packApp:fl-018-house-painting-estimates-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "finishes",
+                    "displayName": "Finishes",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "estimates",
+                    "displayName": "Estimates",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "surfaces",
+                    "displayName": "Surfaces",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "openings",
+                    "displayName": "Openings",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "selections",
+                    "displayName": "Selections",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "versions",
+                    "displayName": "Versions",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_finishes",
+                    "kind": "chart",
+                    "name": "Total Finishes",
+                    "spec": {
+                        "formId": "@pack:finishes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_estimates",
+                    "kind": "chart",
+                    "name": "Total Estimates",
+                    "spec": {
+                        "formId": "@pack:estimates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_estimates",
+                    "kind": "chart",
+                    "name": "Estimates by Status",
+                    "spec": {
+                        "formId": "@pack:estimates",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_surfaces",
+                    "kind": "chart",
+                    "name": "Total Surfaces",
+                    "spec": {
+                        "formId": "@pack:surfaces",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Finishes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:finishes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Estimates",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:estimates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Estimates by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:estimates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Surfaces",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:surfaces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "finishes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "finishes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "surfaces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "surfaces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "openings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "openings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "selections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "selections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "finishes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "finishes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "estimates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "surfaces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "surfaces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "openings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "openings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "selections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "selections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

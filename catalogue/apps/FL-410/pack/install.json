@@ -1,0 +1,1984 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-410-parcel-locker-occupancy-exceptions",
+        "name": "Parcel Locker Occupancy & Exceptions (SoftN + Forms)",
+        "description": "Assign deliveries to the smallest suitable parcel locker compartment, track overdue collections without auto-freeing occupied bays, and require a physical empty confirmation check before compartment reuse. Excludes access code generation, credential handling, and remote hardware unlocking.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-410",
+            "parcel-lockers",
+            "mailroom",
+            "click-and-collect",
+            "compartment-occupancy",
+            "overdue-parcels",
+            "empty-checks"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "size-tiers",
+            "title": "Size Tiers",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"size_tiers\" in Parcel Locker Occupancy & Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Size Tiers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-410-parcel-locker-occupancy-exceptions-app",
+                    "table": "size_tiers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "size_code": "size_code",
+                        "size_name": "size_name",
+                        "size_rank": "size_rank",
+                        "max_length_mm": "max_length_mm",
+                        "max_width_mm": "max_width_mm",
+                        "max_height_mm": "max_height_mm",
+                        "max_weight_g": "max_weight_g",
+                        "default_hold_days": "default_hold_days",
+                        "overdue_fee_cents_per_day": "overdue_fee_cents_per_day",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Parcel Locker Occupancy & Exceptions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Size Tiers",
+                    "description": "Read-only reporting view bound to SQLite table \"size_tiers\" in Parcel Locker Occupancy & Exceptions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_code",
+                    "type": "short_text",
+                    "label": "Size Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_name",
+                    "type": "short_text",
+                    "label": "Size Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_rank",
+                    "type": "number",
+                    "label": "Size Rank",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_length_mm",
+                    "type": "number",
+                    "label": "Max Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_width_mm",
+                    "type": "number",
+                    "label": "Max Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_height_mm",
+                    "type": "number",
+                    "label": "Max Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_weight_g",
+                    "type": "number",
+                    "label": "Max Weight G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_hold_days",
+                    "type": "number",
+                    "label": "Default Hold Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overdue_fee_cents_per_day",
+                    "type": "number",
+                    "label": "Overdue Fee (Cents) Per Day",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Size Tiers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:size-tiers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Size Tiers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:size-tiers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Size Tiers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:size-tiers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lockers",
+            "title": "Lockers",
+            "icon": "Package",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"lockers\" in Parcel Locker Occupancy & Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lockers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-410-parcel-locker-occupancy-exceptions-app",
+                    "table": "lockers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "locker_code": "locker_code",
+                        "locker_name": "locker_name",
+                        "location_zone": "location_zone",
+                        "locker_type": "locker_type",
+                        "site_contact_email": "site_contact_email",
+                        "floorplan_url": "floorplan_url",
+                        "notes": "notes",
+                        "asset_register_ref": "asset_register_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lockers",
+                    "description": "Synced live to SQLite table \"lockers\" in Parcel Locker Occupancy & Exceptions. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locker_code",
+                    "type": "short_text",
+                    "label": "Locker Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "locker_name",
+                    "type": "short_text",
+                    "label": "Locker Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location_zone",
+                    "type": "short_text",
+                    "label": "Location Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locker_type",
+                    "type": "short_text",
+                    "label": "Locker Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_contact_email",
+                    "type": "email",
+                    "label": "Site Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floorplan_url",
+                    "type": "url",
+                    "label": "Floorplan URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_register_ref",
+                    "type": "short_text",
+                    "label": "Asset Register Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lockers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lockers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lockers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lockers",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "compartments",
+            "title": "Compartments",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"compartments\" in Parcel Locker Occupancy & Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Compartments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-410-parcel-locker-occupancy-exceptions-app",
+                    "table": "compartments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "locker_id": "locker_id",
+                        "size_tier_id": "size_tier_id",
+                        "compartment_code": "compartment_code",
+                        "bay_position": "bay_position",
+                        "occupancy_state": "occupancy_state",
+                        "current_parcel_id": "current_parcel_id",
+                        "last_checked_at": "last_checked_at",
+                        "last_check_id": "last_check_id",
+                        "fault_reason": "fault_reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "physical_label_ref": "physical_label_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Parcel Locker Occupancy & Exceptions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Compartments",
+                    "description": "Read-only reporting view bound to SQLite table \"compartments\" in Parcel Locker Occupancy & Exceptions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locker_id",
+                    "type": "linked_record",
+                    "label": "Locker",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lockers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "size_tier_id",
+                    "type": "linked_record",
+                    "label": "Size Tier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:size-tiers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "compartment_code",
+                    "type": "short_text",
+                    "label": "Compartment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_position",
+                    "type": "short_text",
+                    "label": "Bay Position",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occupancy_state",
+                    "type": "short_text",
+                    "label": "Occupancy State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_parcel_id",
+                    "type": "number",
+                    "label": "Current Parcel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_checked_at",
+                    "type": "short_text",
+                    "label": "Last Checked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_check_id",
+                    "type": "number",
+                    "label": "Last Check",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fault_reason",
+                    "type": "long_text",
+                    "label": "Fault Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "physical_label_ref",
+                    "type": "short_text",
+                    "label": "Physical Label Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Compartments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:compartments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Compartments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:compartments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Compartments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:compartments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "parcels",
+            "title": "Parcels",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"parcels\" in Parcel Locker Occupancy & Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Parcels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-410-parcel-locker-occupancy-exceptions-app",
+                    "table": "parcels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "parcel_code": "parcel_code",
+                        "tracking_ref": "tracking_ref",
+                        "carrier_name": "carrier_name",
+                        "recipient_name": "recipient_name",
+                        "recipient_email": "recipient_email",
+                        "recipient_unit": "recipient_unit",
+                        "recipient_user_id": "recipient_user_id",
+                        "required_size_tier_id": "required_size_tier_id",
+                        "locker_id": "locker_id",
+                        "compartment_id": "compartment_id",
+                        "was_upsized": "was_upsized",
+                        "allocation_note": "allocation_note",
+                        "weight_g": "weight_g",
+                        "arrived_date": "arrived_date",
+                        "notice_expiry_date": "notice_expiry_date",
+                        "notice_expired_date": "notice_expired_date",
+                        "overdue_days": "overdue_days",
+                        "accrued_fee_cents": "accrued_fee_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "sealed_intake_json": "sealed_intake_json",
+                        "sealed_intake_sha256": "sealed_intake_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "courier_manifest_ref": "courier_manifest_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Parcel Locker Occupancy & Exceptions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Parcels",
+                    "description": "Read-only reporting view bound to SQLite table \"parcels\" in Parcel Locker Occupancy & Exceptions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parcel_code",
+                    "type": "short_text",
+                    "label": "Parcel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tracking_ref",
+                    "type": "short_text",
+                    "label": "Tracking Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_name",
+                    "type": "short_text",
+                    "label": "Carrier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_name",
+                    "type": "short_text",
+                    "label": "Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_email",
+                    "type": "email",
+                    "label": "Recipient Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_unit",
+                    "type": "short_text",
+                    "label": "Recipient Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_user_id",
+                    "type": "short_text",
+                    "label": "Recipient User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_size_tier_id",
+                    "type": "number",
+                    "label": "Required Size Tier",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "locker_id",
+                    "type": "linked_record",
+                    "label": "Locker",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lockers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "compartment_id",
+                    "type": "linked_record",
+                    "label": "Compartment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:compartments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "was_upsized",
+                    "type": "number",
+                    "label": "Was Upsized",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_note",
+                    "type": "short_text",
+                    "label": "Allocation Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_g",
+                    "type": "number",
+                    "label": "Weight G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_date",
+                    "type": "date",
+                    "label": "Arrived Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_expiry_date",
+                    "type": "date",
+                    "label": "Notice Expiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_expired_date",
+                    "type": "date",
+                    "label": "Notice Expired Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overdue_days",
+                    "type": "number",
+                    "label": "Overdue Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accrued_fee_cents",
+                    "type": "number",
+                    "label": "Accrued Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_intake_json",
+                    "type": "long_text",
+                    "label": "Sealed Intake Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_intake_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Intake Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "courier_manifest_ref",
+                    "type": "short_text",
+                    "label": "Courier Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Parcels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parcels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Parcels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parcels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Parcels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:parcels",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collections",
+            "title": "Collections",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in Parcel Locker Occupancy & Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-410-parcel-locker-occupancy-exceptions-app",
+                    "table": "collections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "collection_code": "collection_code",
+                        "parcel_id": "parcel_id",
+                        "locker_id": "locker_id",
+                        "compartment_id": "compartment_id",
+                        "collection_type": "collection_type",
+                        "collected_by_name": "collected_by_name",
+                        "verification_method": "verification_method",
+                        "collected_date": "collected_date",
+                        "overdue_days": "overdue_days",
+                        "fee_cents": "fee_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "exception_note": "exception_note",
+                        "sealed_handover_json": "sealed_handover_json",
+                        "sealed_handover_sha256": "sealed_handover_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Parcel Locker Occupancy & Exceptions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collections",
+                    "description": "Read-only reporting view bound to SQLite table \"collections\" in Parcel Locker Occupancy & Exceptions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_code",
+                    "type": "short_text",
+                    "label": "Collection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "parcel_id",
+                    "type": "linked_record",
+                    "label": "Parcel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:parcels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "locker_id",
+                    "type": "linked_record",
+                    "label": "Locker",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lockers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "compartment_id",
+                    "type": "linked_record",
+                    "label": "Compartment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:compartments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "collection_type",
+                    "type": "short_text",
+                    "label": "Collection Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_method",
+                    "type": "short_text",
+                    "label": "Verification Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overdue_days",
+                    "type": "number",
+                    "label": "Overdue Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_cents",
+                    "type": "number",
+                    "label": "Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_note",
+                    "type": "short_text",
+                    "label": "Exception Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_handover_json",
+                    "type": "long_text",
+                    "label": "Sealed Handover Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_handover_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Handover Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Collections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collections",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "empty-checks",
+            "title": "Empty Checks",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"empty_checks\" in Parcel Locker Occupancy & Exceptions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Empty Checks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-410-parcel-locker-occupancy-exceptions-app",
+                    "table": "empty_checks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "check_code": "check_code",
+                        "locker_id": "locker_id",
+                        "compartment_id": "compartment_id",
+                        "last_parcel_id": "last_parcel_id",
+                        "check_date": "check_date",
+                        "inspector_name": "inspector_name",
+                        "inspector_user_id": "inspector_user_id",
+                        "check_outcome": "check_outcome",
+                        "is_physically_empty": "is_physically_empty",
+                        "cleared_fault": "cleared_fault",
+                        "exception_details": "exception_details",
+                        "status": "status",
+                        "was_confirmed_empty": "was_confirmed_empty",
+                        "sealed_check_json": "sealed_check_json",
+                        "sealed_check_sha256": "sealed_check_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Parcel Locker Occupancy & Exceptions application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Empty Checks",
+                    "description": "Read-only reporting view bound to SQLite table \"empty_checks\" in Parcel Locker Occupancy & Exceptions. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_code",
+                    "type": "short_text",
+                    "label": "Check Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "locker_id",
+                    "type": "linked_record",
+                    "label": "Locker",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lockers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "compartment_id",
+                    "type": "linked_record",
+                    "label": "Compartment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:compartments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "last_parcel_id",
+                    "type": "number",
+                    "label": "Last Parcel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_date",
+                    "type": "date",
+                    "label": "Check Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspector_name",
+                    "type": "short_text",
+                    "label": "Inspector Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspector_user_id",
+                    "type": "short_text",
+                    "label": "Inspector User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_outcome",
+                    "type": "short_text",
+                    "label": "Check Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_physically_empty",
+                    "type": "number",
+                    "label": "Is Physically Empty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cleared_fault",
+                    "type": "number",
+                    "label": "Cleared Fault",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_details",
+                    "type": "long_text",
+                    "label": "Exception Details",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_confirmed_empty",
+                    "type": "number",
+                    "label": "Was Confirmed Empty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_check_json",
+                    "type": "long_text",
+                    "label": "Sealed Check Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_check_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Check Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Empty Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:empty-checks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Empty Checks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:empty-checks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Empty Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:empty-checks",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-410-parcel-locker-occupancy-exceptions-app",
+            "name": "Parcel Locker Occupancy & Exceptions",
+            "description": "Assign deliveries to the smallest suitable parcel locker compartment, track overdue collections without auto-freeing occupied bays, and require a physical empty confirmation check before compartment reuse. Excludes access code generation, credential handling, and remote hardware unlocking.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-410-parcel-locker-occupancy-exceptions-forms",
+            "name": "Parcel Locker Occupancy & Exceptions Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Parcel Locker Occupancy & Exceptions's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-410-parcel-locker-occupancy-exceptions-app",
+                "linkedSoftnAppId": "@packApp:fl-410-parcel-locker-occupancy-exceptions-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "size-tiers",
+                    "displayName": "Size Tiers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lockers",
+                    "displayName": "Lockers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "compartments",
+                    "displayName": "Compartments",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "parcels",
+                    "displayName": "Parcels",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collections",
+                    "displayName": "Collections",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "empty-checks",
+                    "displayName": "Empty Checks",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_size_tiers",
+                    "kind": "chart",
+                    "name": "Total Size Tiers",
+                    "spec": {
+                        "formId": "@pack:size-tiers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_size_tiers",
+                    "kind": "chart",
+                    "name": "Size Tiers by Status",
+                    "spec": {
+                        "formId": "@pack:size-tiers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_lockers",
+                    "kind": "chart",
+                    "name": "Total Lockers",
+                    "spec": {
+                        "formId": "@pack:lockers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_compartments",
+                    "kind": "chart",
+                    "name": "Total Compartments",
+                    "spec": {
+                        "formId": "@pack:compartments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_parcels",
+                    "kind": "chart",
+                    "name": "Total Parcels",
+                    "spec": {
+                        "formId": "@pack:parcels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Size Tiers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:size-tiers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Size Tiers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:size-tiers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Lockers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lockers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Compartments",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:compartments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Parcels",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:parcels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "size-tiers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "size-tiers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lockers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lockers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lockers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "lockers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "compartments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "compartments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parcels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parcels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "empty-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "empty-checks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "size-tiers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "size-tiers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lockers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lockers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "compartments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "compartments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parcels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parcels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "empty-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "empty-checks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "fl-102-orchard-picking-bin-traceability",
+  "slug": "fl-102-orchard-picking-bin-traceability",
+  "catalogueId": "FL-102",
+  "name": "Orchard Picking & Bin Traceability",
+  "shortName": "Orchard Picking & Bin Traceability",
+  "description": "Orchard supervisors allocate numbered bins to picking crews and blocks, packing shed staff weigh incoming bins and record grade splits without duplicate tonnage, and block reports reconcile harvested weight against packed fruit and waste with links back to each bin docket.",
+  "icon": "Apple",
+  "category": "Agriculture & horticulture",
+  "tags": [
+    "fruit harvest",
+    "orchard bins",
+    "packhouse",
+    "bin traceability"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-102-orchard-picking-bin-traceability.softn",
+  "softnArchiveSha256": "35890c9e39d0ca7b35b739ac664cafd41a9ed4c89580f4b8cc8d8a22177c87d9",
+  "softnPackAppId": "fl-102-orchard-picking-bin-traceability-app",
+  "formsPackAppId": "fl-102-orchard-picking-bin-traceability-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "blocks",
+    "crews",
+    "grades",
+    "bins",
+    "picks",
+    "receipts",
+    "receipt_grades",
+    "payouts"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

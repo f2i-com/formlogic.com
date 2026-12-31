@@ -1,0 +1,56 @@
+{
+    "id": "fl-327-print-sheet-layout-run-quantity-estimator",
+    "slug": "fl-327-print-sheet-layout-run-quantity-estimator",
+    "catalogueId": "FL-327",
+    "name": "Print Sheet Layout & Run Estimator",
+    "shortName": "Print Sheet Layout & Run Estimator",
+    "description": "Arrange rectangular print products on printable press sheets with margins, gutters, and allowed rotations. Compare orientations, visualise unused sheet space, and estimate exact press run sheet quantities and waste.",
+    "icon": "LayoutGrid",
+    "category": "Digital print and business card shops",
+    "tags": [
+        "fl-327"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-327-print-sheet-layout-run-quantity-estimator.softn",
+    "softnArchiveSha256": "807be63afc25c1985313b88d2d223f4a6df9d298535d76565b193faefa58ae74",
+    "softnPackAppId": "fl-327-print-sheet-layout-run-quantity-estimator-app",
+    "formsPackAppId": "fl-327-print-sheet-layout-run-quantity-estimator-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "sheets": 2,
+            "margin_profiles": 3,
+            "products": 3,
+            "layout_plans": 3,
+            "press_runs": 2,
+            "waste_summaries": 2
+        }
+    },
+    "tables": [
+        "sheets",
+        "margin_profiles",
+        "products",
+        "layout_plans",
+        "press_runs",
+        "waste_summaries"
+    ],
+    "writableTables": [
+        "sheets"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

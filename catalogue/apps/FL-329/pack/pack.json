@@ -1,0 +1,58 @@
+{
+    "id": "fl-329-newsagent-unsold-issue-returns",
+    "slug": "fl-329-newsagent-unsold-issue-returns",
+    "catalogueId": "FL-329",
+    "name": "Newsagent Unsold Issue Returns",
+    "shortName": "Newsagent Unsold Issue Returns",
+    "description": "Track periodical issues from bundle intake to counter sales, return cutoffs, unsold return manifests, and distributor allowance reconciliation. Print unsold manifests and highlight issues still awaiting a distributor response.",
+    "icon": "BookOpen",
+    "category": "Printing, Publishing & Media",
+    "tags": [
+        "fl-329"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-329-newsagent-unsold-issue-returns.softn",
+    "softnArchiveSha256": "02306894b87fda9e65f65e2f03c245f75784753be73c5c81f6ca98310c3d820a",
+    "softnPackAppId": "fl-329-newsagent-unsold-issue-returns-app",
+    "formsPackAppId": "fl-329-newsagent-unsold-issue-returns-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "publications": 3,
+            "issues": 3,
+            "intakes": 3,
+            "sales": 4,
+            "return_windows": 3,
+            "manifests": 2,
+            "allowances": 1
+        }
+    },
+    "tables": [
+        "publications",
+        "issues",
+        "intakes",
+        "sales",
+        "return_windows",
+        "manifests",
+        "allowances"
+    ],
+    "writableTables": [
+        "publications"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,1816 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-333-pool-lane-hire-public-capacity",
+        "name": "Pool Lane Hire & Capacity (SoftN + Forms)",
+        "description": "Draw aquatic centre pool schedules by lane and time. Allocate simultaneous club sessions, maintenance closures, and public swimming lanes, then invoice actual lane-hours.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-333"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "clubs",
+            "title": "Clubs",
+            "icon": "Waves",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"clubs\" in Pool Lane Hire & Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Clubs",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-333-pool-lane-hire-public-capacity-app",
+                    "table": "clubs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "club_code": "club_code",
+                        "club_name": "club_name",
+                        "sport_discipline": "sport_discipline",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "billing_terms_days": "billing_terms_days",
+                        "website_url": "website_url",
+                        "notes": "notes",
+                        "abn_ref": "abn_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f4c75",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Clubs",
+                    "description": "Synced live to SQLite table \"clubs\" in Pool Lane Hire & Capacity. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "club_code",
+                    "type": "short_text",
+                    "label": "Club Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "club_name",
+                    "type": "short_text",
+                    "label": "Club Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sport_discipline",
+                    "type": "short_text",
+                    "label": "Sport Discipline",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_terms_days",
+                    "type": "number",
+                    "label": "Billing Terms Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn_ref",
+                    "type": "short_text",
+                    "label": "ABN Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Clubs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clubs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Clubs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:clubs",
+                                "titleField": "club_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pools",
+            "title": "Pools",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pools\" in Pool Lane Hire & Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pools",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-333-pool-lane-hire-public-capacity-app",
+                    "table": "pools",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pool_code": "pool_code",
+                        "pool_name": "pool_name",
+                        "length_metres": "length_metres",
+                        "lane_count": "lane_count",
+                        "min_public_lanes": "min_public_lanes",
+                        "open_time": "open_time",
+                        "close_time": "close_time",
+                        "default_hourly_rate_cents": "default_hourly_rate_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "filtration_plant_ref": "filtration_plant_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pool Lane Hire & Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c75",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pools",
+                    "description": "Read-only reporting view bound to SQLite table \"pools\" in Pool Lane Hire & Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_code",
+                    "type": "short_text",
+                    "label": "Pool Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_name",
+                    "type": "short_text",
+                    "label": "Pool Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "length_metres",
+                    "type": "number",
+                    "label": "Length Metres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_count",
+                    "type": "number",
+                    "label": "Lane Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_public_lanes",
+                    "type": "number",
+                    "label": "Min Public Lanes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_time",
+                    "type": "time",
+                    "label": "Open Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "close_time",
+                    "type": "time",
+                    "label": "Close Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_hourly_rate_cents",
+                    "type": "url",
+                    "label": "Default Hourly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "filtration_plant_ref",
+                    "type": "short_text",
+                    "label": "Filtration Plant Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pools",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pools",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pools by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pools",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pools",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pools",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lanes",
+            "title": "Lanes",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lanes\" in Pool Lane Hire & Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lanes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-333-pool-lane-hire-public-capacity-app",
+                    "table": "lanes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "lane_code": "lane_code",
+                        "pool_id": "pool_id",
+                        "lane_number": "lane_number",
+                        "lane_label": "lane_label",
+                        "lane_role": "lane_role",
+                        "status": "status",
+                        "notes": "notes",
+                        "starting_block_ref": "starting_block_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pool Lane Hire & Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c75",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lanes",
+                    "description": "Read-only reporting view bound to SQLite table \"lanes\" in Pool Lane Hire & Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_code",
+                    "type": "short_text",
+                    "label": "Lane Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_id",
+                    "type": "linked_record",
+                    "label": "Pool",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pools",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lane_number",
+                    "type": "number",
+                    "label": "Lane Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_label",
+                    "type": "short_text",
+                    "label": "Lane Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_role",
+                    "type": "short_text",
+                    "label": "Lane Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "starting_block_ref",
+                    "type": "short_text",
+                    "label": "Starting Block Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lanes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lanes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lanes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lanes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lanes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lanes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lane-hour-invoices",
+            "title": "Lane Hour Invoices",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lane_hour_invoices\" in Pool Lane Hire & Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lane Hour Invoices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-333-pool-lane-hire-public-capacity-app",
+                    "table": "lane_hour_invoices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "invoice_code": "invoice_code",
+                        "club_id": "club_id",
+                        "pool_id": "pool_id",
+                        "billing_period_start": "billing_period_start",
+                        "billing_period_end": "billing_period_end",
+                        "issue_date": "issue_date",
+                        "due_date": "due_date",
+                        "sessions_count": "sessions_count",
+                        "total_lane_minutes": "total_lane_minutes",
+                        "total_amount_cents": "total_amount_cents",
+                        "lines_json": "lines_json",
+                        "status": "status",
+                        "issued_by_id": "issued_by_id",
+                        "issued_by_name": "issued_by_name",
+                        "paid_date": "paid_date",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "finance_batch_ref": "finance_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pool Lane Hire & Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c75",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lane Hour Invoices",
+                    "description": "Read-only reporting view bound to SQLite table \"lane_hour_invoices\" in Pool Lane Hire & Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_code",
+                    "type": "short_text",
+                    "label": "Invoice Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "club_id",
+                    "type": "linked_record",
+                    "label": "Club",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clubs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pool_id",
+                    "type": "linked_record",
+                    "label": "Pool",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:pools",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "billing_period_start",
+                    "type": "short_text",
+                    "label": "Billing Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_period_end",
+                    "type": "short_text",
+                    "label": "Billing Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_date",
+                    "type": "date",
+                    "label": "Issue Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sessions_count",
+                    "type": "number",
+                    "label": "Sessions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_lane_minutes",
+                    "type": "number",
+                    "label": "Total Lane Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_amount_cents",
+                    "type": "number",
+                    "label": "Total Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lines_json",
+                    "type": "long_text",
+                    "label": "Lines Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_id",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_name",
+                    "type": "short_text",
+                    "label": "Issued By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finance_batch_ref",
+                    "type": "short_text",
+                    "label": "Finance Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lane Hour Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lane-hour-invoices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lane Hour Invoices by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lane-hour-invoices",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lane Hour Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lane-hour-invoices",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sessions",
+            "title": "Sessions",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in Pool Lane Hire & Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sessions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-333-pool-lane-hire-public-capacity-app",
+                    "table": "sessions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "session_code": "session_code",
+                        "pool_id": "pool_id",
+                        "club_id": "club_id",
+                        "session_title": "session_title",
+                        "session_date": "session_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "start_minute": "start_minute",
+                        "end_minute": "end_minute",
+                        "duration_minutes": "duration_minutes",
+                        "lane_numbers_json": "lane_numbers_json",
+                        "lane_count": "lane_count",
+                        "lane_minutes": "lane_minutes",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "estimated_amount_cents": "estimated_amount_cents",
+                        "status": "status",
+                        "invoice_id": "invoice_id",
+                        "completed_date": "completed_date",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "duty_roster_ref": "duty_roster_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pool Lane Hire & Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c75",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sessions",
+                    "description": "Read-only reporting view bound to SQLite table \"sessions\" in Pool Lane Hire & Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "session_code",
+                    "type": "short_text",
+                    "label": "Session Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_id",
+                    "type": "linked_record",
+                    "label": "Pool",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pools",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "club_id",
+                    "type": "linked_record",
+                    "label": "Club",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clubs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "session_title",
+                    "type": "short_text",
+                    "label": "Session Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "session_date",
+                    "type": "date",
+                    "label": "Session Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_minute",
+                    "type": "number",
+                    "label": "Start Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_minute",
+                    "type": "number",
+                    "label": "End Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_numbers_json",
+                    "type": "long_text",
+                    "label": "Lane Numbers Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_count",
+                    "type": "number",
+                    "label": "Lane Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_minutes",
+                    "type": "number",
+                    "label": "Lane Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_amount_cents",
+                    "type": "number",
+                    "label": "Estimated Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_id",
+                    "type": "linked_record",
+                    "label": "Invoice",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:lane-hour-invoices",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duty_roster_ref",
+                    "type": "short_text",
+                    "label": "Duty Roster Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sessions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sessions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sessions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sessions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sessions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sessions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "closures",
+            "title": "Closures",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"closures\" in Pool Lane Hire & Capacity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Closures",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-333-pool-lane-hire-public-capacity-app",
+                    "table": "closures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "closure_code": "closure_code",
+                        "pool_id": "pool_id",
+                        "closure_title": "closure_title",
+                        "closure_reason": "closure_reason",
+                        "closure_date": "closure_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "start_minute": "start_minute",
+                        "end_minute": "end_minute",
+                        "duration_minutes": "duration_minutes",
+                        "lane_numbers_json": "lane_numbers_json",
+                        "lane_count": "lane_count",
+                        "status": "status",
+                        "lifted_date": "lifted_date",
+                        "lift_reason": "lift_reason",
+                        "notes": "notes",
+                        "work_order_ref": "work_order_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Pool Lane Hire & Capacity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c75",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Closures",
+                    "description": "Read-only reporting view bound to SQLite table \"closures\" in Pool Lane Hire & Capacity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_code",
+                    "type": "short_text",
+                    "label": "Closure Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_id",
+                    "type": "linked_record",
+                    "label": "Pool",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pools",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "closure_title",
+                    "type": "short_text",
+                    "label": "Closure Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_reason",
+                    "type": "long_text",
+                    "label": "Closure Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_date",
+                    "type": "date",
+                    "label": "Closure Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_minute",
+                    "type": "number",
+                    "label": "Start Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_minute",
+                    "type": "number",
+                    "label": "End Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_numbers_json",
+                    "type": "long_text",
+                    "label": "Lane Numbers Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_count",
+                    "type": "number",
+                    "label": "Lane Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lifted_date",
+                    "type": "date",
+                    "label": "Lifted Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lift_reason",
+                    "type": "long_text",
+                    "label": "Lift Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Closures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:closures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Closures by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:closures",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Closures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:closures",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-333-pool-lane-hire-public-capacity-app",
+            "name": "Pool Lane Hire & Capacity",
+            "description": "Draw aquatic centre pool schedules by lane and time. Allocate simultaneous club sessions, maintenance closures, and public swimming lanes, then invoice actual lane-hours.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f4c75",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-333-pool-lane-hire-public-capacity-forms",
+            "name": "Pool Lane Hire & Capacity Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Pool Lane Hire & Capacity's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-333-pool-lane-hire-public-capacity-app",
+                "linkedSoftnAppId": "@packApp:fl-333-pool-lane-hire-public-capacity-app"
+            },
+            "theme": {
+                "primaryColor": "#0f4c75",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "clubs",
+                    "displayName": "Clubs",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pools",
+                    "displayName": "Pools",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lanes",
+                    "displayName": "Lanes",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lane-hour-invoices",
+                    "displayName": "Lane Hour Invoices",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sessions",
+                    "displayName": "Sessions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "closures",
+                    "displayName": "Closures",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_clubs",
+                    "kind": "chart",
+                    "name": "Total Clubs",
+                    "spec": {
+                        "formId": "@pack:clubs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_pools",
+                    "kind": "chart",
+                    "name": "Total Pools",
+                    "spec": {
+                        "formId": "@pack:pools",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_pools",
+                    "kind": "chart",
+                    "name": "Pools by Status",
+                    "spec": {
+                        "formId": "@pack:pools",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_lanes",
+                    "kind": "chart",
+                    "name": "Total Lanes",
+                    "spec": {
+                        "formId": "@pack:lanes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_lane_hour_invoices",
+                    "kind": "chart",
+                    "name": "Total Lane Hour Invoices",
+                    "spec": {
+                        "formId": "@pack:lane-hour-invoices",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Clubs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:clubs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Pools",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pools",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Pools by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:pools",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Lanes",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lanes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Lane Hour Invoices",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lane-hour-invoices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "clubs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clubs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clubs",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "clubs",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lanes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lanes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lane-hour-invoices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lane-hour-invoices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sessions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sessions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "clubs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clubs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pools",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lanes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lanes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lane-hour-invoices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lane-hour-invoices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sessions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sessions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

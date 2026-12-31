@@ -1,0 +1,37 @@
+{
+  "id": "fl-066-charter-boat-seat-sales",
+  "slug": "fl-066-charter-boat-seat-sales",
+  "catalogueId": "FL-066",
+  "name": "Charter Boat Trip & Shared Seat Sales",
+  "shortName": "Charter Boat Trip & Shared Seat Sales",
+  "description": "Charter boat trip scheduling with live shared-seat vs private-charter capacity lock, passenger manifest and gear/dietary tracking, deposit ledger, and weather-hold sailing transfers that preserve attached payments.",
+  "icon": "Ship",
+  "category": "Accommodation, tourism & travel",
+  "tags": [
+    "fishing charter",
+    "private cruise"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-066-charter-boat-seat-sales.softn",
+  "softnArchiveSha256": "d0a69df628ea05022267d60524ff9bbbcef73b7bd05d5c1da79d5acb70fe337a",
+  "softnPackAppId": "fl-066-charter-boat-seat-sales-app",
+  "formsPackAppId": "fl-066-charter-boat-seat-sales-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "vessels",
+    "sailings",
+    "reservations",
+    "passengers",
+    "deposits",
+    "transfers"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

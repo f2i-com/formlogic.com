@@ -1,0 +1,1916 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-263-haul-truck-tyre-life-position-history",
+        "name": "Haul Truck Tyre Life & Position History (SoftN + Forms)",
+        "description": "Draw interactive haul truck axle maps, move serialised tyres across positions and trucks, capture fitting, inspection, and removal meter readings per vehicle without cross-truck odometer subtraction, and compare cumulative distance and cost per casing.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-263",
+            "haul-truck-tyres",
+            "quarries-and-fleet",
+            "axle-map",
+            "casing-life",
+            "fleet-maintenance"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "vehicles",
+            "title": "Vehicles",
+            "icon": "Truck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"vehicles\" in Haul Truck Tyre Life & Position History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vehicles",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-263-haul-truck-tyre-life-position-history-app",
+                    "table": "vehicles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "fleet_number": "fleet_number",
+                        "name": "name",
+                        "make_model": "make_model",
+                        "axle_config": "axle_config",
+                        "current_meter_km": "current_meter_km",
+                        "site_name": "site_name",
+                        "status": "status",
+                        "notes": "notes",
+                        "work_order_prefix": "work_order_prefix"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vehicles",
+                    "description": "Synced live to SQLite table \"vehicles\" in Haul Truck Tyre Life & Position History. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_number",
+                    "type": "short_text",
+                    "label": "Fleet Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "make_model",
+                    "type": "short_text",
+                    "label": "Make Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "axle_config",
+                    "type": "short_text",
+                    "label": "Axle Config",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_meter_km",
+                    "type": "number",
+                    "label": "Current Meter Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_prefix",
+                    "type": "short_text",
+                    "label": "Work Order Prefix",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vehicles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vehicles",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "positions",
+            "title": "Positions",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"positions\" in Haul Truck Tyre Life & Position History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Positions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-263-haul-truck-tyre-life-position-history-app",
+                    "table": "positions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "vehicle_id": "vehicle_id",
+                        "position_code": "position_code",
+                        "label": "label",
+                        "axle_number": "axle_number",
+                        "axle_role": "axle_role",
+                        "side": "side",
+                        "wheel_slot": "wheel_slot",
+                        "sort_order": "sort_order",
+                        "active_fitment_id": "active_fitment_id",
+                        "active_casing_id": "active_casing_id",
+                        "total_fitments_count": "total_fitments_count",
+                        "status": "status",
+                        "pressure_target_kpa": "pressure_target_kpa"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Haul Truck Tyre Life & Position History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Positions",
+                    "description": "Read-only reporting view bound to SQLite table \"positions\" in Haul Truck Tyre Life & Position History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "position_code",
+                    "type": "short_text",
+                    "label": "Position Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "axle_number",
+                    "type": "number",
+                    "label": "Axle Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "axle_role",
+                    "type": "short_text",
+                    "label": "Axle Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "side",
+                    "type": "short_text",
+                    "label": "Side",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wheel_slot",
+                    "type": "short_text",
+                    "label": "Wheel Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_fitment_id",
+                    "type": "number",
+                    "label": "Active Fitment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_casing_id",
+                    "type": "number",
+                    "label": "Active Casing",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_fitments_count",
+                    "type": "number",
+                    "label": "Total Fitments Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pressure_target_kpa",
+                    "type": "number",
+                    "label": "Pressure Target Kpa",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Positions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:positions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Positions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:positions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Positions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:positions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "casings",
+            "title": "Casings",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"casings\" in Haul Truck Tyre Life & Position History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Casings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-263-haul-truck-tyre-life-position-history-app",
+                    "table": "casings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "serial_number": "serial_number",
+                        "brand": "brand",
+                        "size_spec": "size_spec",
+                        "compound": "compound",
+                        "purchase_date": "purchase_date",
+                        "purchase_cost_cents": "purchase_cost_cents",
+                        "initial_tread_tenths_mm": "initial_tread_tenths_mm",
+                        "current_tread_tenths_mm": "current_tread_tenths_mm",
+                        "status": "status",
+                        "current_vehicle_id": "current_vehicle_id",
+                        "current_position_id": "current_position_id",
+                        "active_fitment_id": "active_fitment_id",
+                        "fitment_count": "fitment_count",
+                        "completed_fitment_count": "completed_fitment_count",
+                        "total_distance_km": "total_distance_km",
+                        "total_repair_cost_cents": "total_repair_cost_cents",
+                        "total_cost_cents": "total_cost_cents",
+                        "cost_per_km_cents": "cost_per_km_cents",
+                        "cost_per_1000_km_cents": "cost_per_1000_km_cents",
+                        "scrap_reason": "scrap_reason",
+                        "scrapped_at": "scrapped_at",
+                        "scrapped_by": "scrapped_by",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Haul Truck Tyre Life & Position History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Casings",
+                    "description": "Read-only reporting view bound to SQLite table \"casings\" in Haul Truck Tyre Life & Position History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand",
+                    "type": "short_text",
+                    "label": "Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_spec",
+                    "type": "short_text",
+                    "label": "Size Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compound",
+                    "type": "short_text",
+                    "label": "Compound",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_date",
+                    "type": "date",
+                    "label": "Purchase Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_cost_cents",
+                    "type": "number",
+                    "label": "Purchase Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "initial_tread_tenths_mm",
+                    "type": "number",
+                    "label": "Initial Tread Tenths Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_tread_tenths_mm",
+                    "type": "number",
+                    "label": "Current Tread Tenths Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_vehicle_id",
+                    "type": "number",
+                    "label": "Current Vehicle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_position_id",
+                    "type": "number",
+                    "label": "Current Position",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_fitment_id",
+                    "type": "number",
+                    "label": "Active Fitment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitment_count",
+                    "type": "number",
+                    "label": "Fitment Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_fitment_count",
+                    "type": "number",
+                    "label": "Completed Fitment Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_distance_km",
+                    "type": "number",
+                    "label": "Total Distance Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_repair_cost_cents",
+                    "type": "number",
+                    "label": "Total Repair Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_per_km_cents",
+                    "type": "number",
+                    "label": "Cost Per Km (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_per_1000_km_cents",
+                    "type": "number",
+                    "label": "Cost Per 1000 Km (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scrap_reason",
+                    "type": "long_text",
+                    "label": "Scrap Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scrapped_at",
+                    "type": "short_text",
+                    "label": "Scrapped At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scrapped_by",
+                    "type": "short_text",
+                    "label": "Scrapped By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Casings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:casings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Casings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:casings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Casings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:casings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fitments",
+            "title": "Fitments",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fitments\" in Haul Truck Tyre Life & Position History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fitments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-263-haul-truck-tyre-life-position-history-app",
+                    "table": "fitments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "casing_id": "casing_id",
+                        "vehicle_id": "vehicle_id",
+                        "position_id": "position_id",
+                        "work_order_ref": "work_order_ref",
+                        "remove_work_order_ref": "remove_work_order_ref",
+                        "fit_date": "fit_date",
+                        "fit_meter_km": "fit_meter_km",
+                        "latest_meter_km": "latest_meter_km",
+                        "fit_tread_tenths_mm": "fit_tread_tenths_mm",
+                        "remove_date": "remove_date",
+                        "remove_meter_km": "remove_meter_km",
+                        "remove_tread_tenths_mm": "remove_tread_tenths_mm",
+                        "removal_reason": "removal_reason",
+                        "distance_km": "distance_km",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "fitted_by": "fitted_by",
+                        "removed_by": "removed_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Haul Truck Tyre Life & Position History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fitments",
+                    "description": "Read-only reporting view bound to SQLite table \"fitments\" in Haul Truck Tyre Life & Position History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "casing_id",
+                    "type": "linked_record",
+                    "label": "Casing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:casings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "position_id",
+                    "type": "linked_record",
+                    "label": "Position",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:positions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remove_work_order_ref",
+                    "type": "short_text",
+                    "label": "Remove Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fit_date",
+                    "type": "date",
+                    "label": "Fit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fit_meter_km",
+                    "type": "number",
+                    "label": "Fit Meter Km",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_meter_km",
+                    "type": "number",
+                    "label": "Latest Meter Km",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fit_tread_tenths_mm",
+                    "type": "number",
+                    "label": "Fit Tread Tenths Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remove_date",
+                    "type": "date",
+                    "label": "Remove Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remove_meter_km",
+                    "type": "number",
+                    "label": "Remove Meter Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remove_tread_tenths_mm",
+                    "type": "number",
+                    "label": "Remove Tread Tenths Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_reason",
+                    "type": "long_text",
+                    "label": "Removal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distance_km",
+                    "type": "number",
+                    "label": "Distance Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitted_by",
+                    "type": "short_text",
+                    "label": "Fitted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_by",
+                    "type": "short_text",
+                    "label": "Removed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fitments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fitments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fitments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fitments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fitments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fitments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "readings",
+            "title": "Readings",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in Haul Truck Tyre Life & Position History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Readings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-263-haul-truck-tyre-life-position-history-app",
+                    "table": "readings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "fitment_id": "fitment_id",
+                        "casing_id": "casing_id",
+                        "vehicle_id": "vehicle_id",
+                        "position_id": "position_id",
+                        "reading_type": "reading_type",
+                        "reading_date": "reading_date",
+                        "meter_km": "meter_km",
+                        "tread_depth_tenths_mm": "tread_depth_tenths_mm",
+                        "pressure_kpa": "pressure_kpa",
+                        "work_order_ref": "work_order_ref",
+                        "inspector_name": "inspector_name",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Haul Truck Tyre Life & Position History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Readings",
+                    "description": "Read-only reporting view bound to SQLite table \"readings\" in Haul Truck Tyre Life & Position History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitment_id",
+                    "type": "linked_record",
+                    "label": "Fitment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fitments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "casing_id",
+                    "type": "linked_record",
+                    "label": "Casing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:casings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "position_id",
+                    "type": "linked_record",
+                    "label": "Position",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:positions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reading_type",
+                    "type": "short_text",
+                    "label": "Reading Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_date",
+                    "type": "date",
+                    "label": "Reading Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_km",
+                    "type": "number",
+                    "label": "Meter Km",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tread_depth_tenths_mm",
+                    "type": "number",
+                    "label": "Tread Depth Tenths Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pressure_kpa",
+                    "type": "number",
+                    "label": "Pressure Kpa",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspector_name",
+                    "type": "short_text",
+                    "label": "Inspector Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:readings",
+                                "titleField": "reading_type",
+                                "limit": 10,
+                                "subtitleField": "reading_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "repairs",
+            "title": "Repairs",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"repairs\" in Haul Truck Tyre Life & Position History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Repairs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-263-haul-truck-tyre-life-position-history-app",
+                    "table": "repairs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "casing_id": "casing_id",
+                        "vehicle_id": "vehicle_id",
+                        "work_order_ref": "work_order_ref",
+                        "repair_type": "repair_type",
+                        "repair_date": "repair_date",
+                        "vendor_name": "vendor_name",
+                        "cost_cents": "cost_cents",
+                        "tread_after_tenths_mm": "tread_after_tenths_mm",
+                        "status": "status",
+                        "approval_status": "approval_status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "approval_note": "approval_note",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "approval_ref": "approval_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Haul Truck Tyre Life & Position History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Repairs",
+                    "description": "Read-only reporting view bound to SQLite table \"repairs\" in Haul Truck Tyre Life & Position History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "casing_id",
+                    "type": "linked_record",
+                    "label": "Casing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:casings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_type",
+                    "type": "short_text",
+                    "label": "Repair Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_date",
+                    "type": "date",
+                    "label": "Repair Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_name",
+                    "type": "short_text",
+                    "label": "Vendor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_cents",
+                    "type": "number",
+                    "label": "Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tread_after_tenths_mm",
+                    "type": "number",
+                    "label": "Tread After Tenths Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_status",
+                    "type": "short_text",
+                    "label": "Approval Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_note",
+                    "type": "short_text",
+                    "label": "Approval Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_ref",
+                    "type": "short_text",
+                    "label": "Approval Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Repairs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:repairs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-263-haul-truck-tyre-life-position-history-app",
+            "name": "Haul Truck Tyre Life & Position History",
+            "description": "Draw interactive haul truck axle maps, move serialised tyres across positions and trucks, capture fitting, inspection, and removal meter readings per vehicle without cross-truck odometer subtraction, and compare cumulative distance and cost per casing.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-263-haul-truck-tyre-life-position-history-forms",
+            "name": "Haul Truck Tyre Life & Position History Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Haul Truck Tyre Life & Position History's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-263-haul-truck-tyre-life-position-history-app",
+                "linkedSoftnAppId": "@packApp:fl-263-haul-truck-tyre-life-position-history-app"
+            },
+            "theme": {
+                "primaryColor": "#c2410c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "vehicles",
+                    "displayName": "Vehicles",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "positions",
+                    "displayName": "Positions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "casings",
+                    "displayName": "Casings",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fitments",
+                    "displayName": "Fitments",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "readings",
+                    "displayName": "Readings",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "repairs",
+                    "displayName": "Repairs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_vehicles",
+                    "kind": "chart",
+                    "name": "Total Vehicles",
+                    "spec": {
+                        "formId": "@pack:vehicles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_vehicles",
+                    "kind": "chart",
+                    "name": "Vehicles by Status",
+                    "spec": {
+                        "formId": "@pack:vehicles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_positions",
+                    "kind": "chart",
+                    "name": "Total Positions",
+                    "spec": {
+                        "formId": "@pack:positions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_positions",
+                    "kind": "chart",
+                    "name": "Positions by Status",
+                    "spec": {
+                        "formId": "@pack:positions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_casings",
+                    "kind": "chart",
+                    "name": "Total Casings",
+                    "spec": {
+                        "formId": "@pack:casings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_fitments",
+                    "kind": "chart",
+                    "name": "Total Fitments",
+                    "spec": {
+                        "formId": "@pack:fitments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Vehicles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Positions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:positions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Positions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:positions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Casings",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:casings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Fitments",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fitments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "casings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "casings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fitments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fitments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "casings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "casings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fitments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fitments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

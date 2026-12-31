@@ -1,0 +1,2158 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-465-hire-equipment-swap-contract-continuity",
+        "name": "Hire Swap Continuity (SoftN + Forms)",
+        "description": "Link outgoing and replacement hire unit serials to the same customer contract line, carry forward agreed single-unit daily terms, and document overlapping physical custody separately from billable hire days.",
+        "version": "2.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-465",
+            "equipment-hire",
+            "rental-yards",
+            "unit-swap",
+            "contract-continuity",
+            "custody-tracking"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "fleet-units",
+            "title": "Fleet Units",
+            "icon": "RefreshCw",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"fleet_units\" in Hire Swap Continuity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fleet Units",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-465-hire-equipment-swap-contract-continuity-app",
+                    "table": "fleet_units",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "unit_serial": "unit_serial",
+                        "asset_class": "asset_class",
+                        "model_name": "model_name",
+                        "depot_name": "depot_name",
+                        "manufacturer": "manufacturer",
+                        "service_contact_email": "service_contact_email",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "public_notes": "public_notes",
+                        "yard_bay_note": "yard_bay_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#16263b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fleet Units",
+                    "description": "Synced live to SQLite table \"fleet_units\" in Hire Swap Continuity. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_serial",
+                    "type": "short_text",
+                    "label": "Unit Serial",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_class",
+                    "type": "short_text",
+                    "label": "Asset Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "model_name",
+                    "type": "short_text",
+                    "label": "Model Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_name",
+                    "type": "short_text",
+                    "label": "Depot Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer",
+                    "type": "short_text",
+                    "label": "Manufacturer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_contact_email",
+                    "type": "email",
+                    "label": "Service Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "yard_bay_note",
+                    "type": "short_text",
+                    "label": "Yard Bay Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fleet Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fleet-units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fleet Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fleet-units",
+                                "titleField": "unit_serial",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "hire-lines",
+            "title": "Hire Lines",
+            "icon": "RefreshCw",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"hire_lines\" in Hire Swap Continuity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Hire Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-465-hire-equipment-swap-contract-continuity-app",
+                    "table": "hire_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "line_code": "line_code",
+                        "agreement_ref": "agreement_ref",
+                        "customer_name": "customer_name",
+                        "site_name": "site_name",
+                        "asset_class": "asset_class",
+                        "contact_email": "contact_email",
+                        "site_portal_url": "site_portal_url",
+                        "original_unit_id": "original_unit_id",
+                        "current_unit_id": "current_unit_id",
+                        "hire_start_date": "hire_start_date",
+                        "hire_end_date": "hire_end_date",
+                        "hire_start_day": "hire_start_day",
+                        "hire_end_day": "hire_end_day",
+                        "daily_rate_cents": "daily_rate_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "single_unit_agreement": "single_unit_agreement",
+                        "line_status": "line_status",
+                        "was_sealed": "was_sealed",
+                        "seal_sha256": "seal_sha256",
+                        "sealed_date": "sealed_date",
+                        "sealed_by_actor": "sealed_by_actor",
+                        "sealed_by_name": "sealed_by_name",
+                        "sealed_billable_days": "sealed_billable_days",
+                        "sealed_physical_unit_days": "sealed_physical_unit_days",
+                        "sealed_overlap_unit_days": "sealed_overlap_unit_days",
+                        "sealed_total_charges_cents": "sealed_total_charges_cents",
+                        "billable_segments_json": "billable_segments_json",
+                        "superseded_reason": "superseded_reason",
+                        "status": "status",
+                        "public_notes": "public_notes",
+                        "business_code": "business_code",
+                        "continuity_terms_note": "continuity_terms_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Swap Continuity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16263b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Hire Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"hire_lines\" in Hire Swap Continuity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_ref",
+                    "type": "short_text",
+                    "label": "Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_class",
+                    "type": "short_text",
+                    "label": "Asset Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_portal_url",
+                    "type": "url",
+                    "label": "Site Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_unit_id",
+                    "type": "number",
+                    "label": "Original Unit",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_unit_id",
+                    "type": "number",
+                    "label": "Current Unit",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_start_date",
+                    "type": "date",
+                    "label": "Hire Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_end_date",
+                    "type": "date",
+                    "label": "Hire End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_start_day",
+                    "type": "number",
+                    "label": "Hire Start Day",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_end_day",
+                    "type": "number",
+                    "label": "Hire End Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_rate_cents",
+                    "type": "number",
+                    "label": "Daily Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "single_unit_agreement",
+                    "type": "number",
+                    "label": "Single Unit Agreement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_status",
+                    "type": "short_text",
+                    "label": "Line Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_sha256",
+                    "type": "short_text",
+                    "label": "Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_date",
+                    "type": "date",
+                    "label": "Sealed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_actor",
+                    "type": "short_text",
+                    "label": "Sealed By Actor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_name",
+                    "type": "short_text",
+                    "label": "Sealed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_billable_days",
+                    "type": "number",
+                    "label": "Sealed Billable Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_physical_unit_days",
+                    "type": "number",
+                    "label": "Sealed Physical Unit Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_overlap_unit_days",
+                    "type": "number",
+                    "label": "Sealed Overlap Unit Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_total_charges_cents",
+                    "type": "number",
+                    "label": "Sealed Total Charges (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billable_segments_json",
+                    "type": "long_text",
+                    "label": "Billable Segments Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_reason",
+                    "type": "long_text",
+                    "label": "Superseded Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "continuity_terms_note",
+                    "type": "short_text",
+                    "label": "Continuity Terms Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Hire Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hire-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Hire Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hire-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Hire Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:hire-lines",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "unit-swaps",
+            "title": "Unit Swaps",
+            "icon": "RefreshCw",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"unit_swaps\" in Hire Swap Continuity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Unit Swaps",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-465-hire-equipment-swap-contract-continuity-app",
+                    "table": "unit_swaps",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "swap_code": "swap_code",
+                        "hire_line_id": "hire_line_id",
+                        "outgoing_unit_id": "outgoing_unit_id",
+                        "replacement_unit_id": "replacement_unit_id",
+                        "swap_day": "swap_day",
+                        "swap_date": "swap_date",
+                        "swap_reason": "swap_reason",
+                        "terms_carried_forward": "terms_carried_forward",
+                        "carried_daily_rate_cents": "carried_daily_rate_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "overlap_billable_override": "overlap_billable_override",
+                        "swap_status": "swap_status",
+                        "status": "status",
+                        "public_notes": "public_notes",
+                        "business_code": "business_code",
+                        "swap_dispatch_ref": "swap_dispatch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Swap Continuity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16263b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Unit Swaps",
+                    "description": "Read-only reporting view bound to SQLite table \"unit_swaps\" in Hire Swap Continuity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swap_code",
+                    "type": "short_text",
+                    "label": "Swap Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_line_id",
+                    "type": "linked_record",
+                    "label": "Hire Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:hire-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outgoing_unit_id",
+                    "type": "number",
+                    "label": "Outgoing Unit",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_unit_id",
+                    "type": "number",
+                    "label": "Replacement Unit",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "swap_day",
+                    "type": "number",
+                    "label": "Swap Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "swap_date",
+                    "type": "date",
+                    "label": "Swap Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "swap_reason",
+                    "type": "long_text",
+                    "label": "Swap Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "terms_carried_forward",
+                    "type": "number",
+                    "label": "Terms Carried Forward",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carried_daily_rate_cents",
+                    "type": "number",
+                    "label": "Carried Daily Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_billable_override",
+                    "type": "number",
+                    "label": "Overlap Billable Override",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swap_status",
+                    "type": "short_text",
+                    "label": "Swap Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swap_dispatch_ref",
+                    "type": "short_text",
+                    "label": "Swap Dispatch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Unit Swaps",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:unit-swaps",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Unit Swaps by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:unit-swaps",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Unit Swaps",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:unit-swaps",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "swap-handovers",
+            "title": "Swap Handovers",
+            "icon": "RefreshCw",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"swap_handovers\" in Hire Swap Continuity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Swap Handovers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-465-hire-equipment-swap-contract-continuity-app",
+                    "table": "swap_handovers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "handover_code": "handover_code",
+                        "hire_line_id": "hire_line_id",
+                        "swap_id": "swap_id",
+                        "unit_id": "unit_id",
+                        "handover_day": "handover_day",
+                        "handover_date": "handover_date",
+                        "meter_reading_tenths": "meter_reading_tenths",
+                        "condition_summary": "condition_summary",
+                        "signed_by_name": "signed_by_name",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "handover_docket_ref": "handover_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Swap Continuity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16263b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Swap Handovers",
+                    "description": "Read-only reporting view bound to SQLite table \"swap_handovers\" in Hire Swap Continuity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_code",
+                    "type": "short_text",
+                    "label": "Handover Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_line_id",
+                    "type": "linked_record",
+                    "label": "Hire Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:hire-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "swap_id",
+                    "type": "linked_record",
+                    "label": "Swap",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:unit-swaps",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_id",
+                    "type": "linked_record",
+                    "label": "Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fleet-units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "handover_day",
+                    "type": "number",
+                    "label": "Handover Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_date",
+                    "type": "date",
+                    "label": "Handover Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_reading_tenths",
+                    "type": "number",
+                    "label": "Meter Reading Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_summary",
+                    "type": "long_text",
+                    "label": "Condition Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_name",
+                    "type": "short_text",
+                    "label": "Signed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_docket_ref",
+                    "type": "short_text",
+                    "label": "Handover Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Swap Handovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:swap-handovers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Swap Handovers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:swap-handovers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Swap Handovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:swap-handovers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "unit-collections",
+            "title": "Unit Collections",
+            "icon": "RefreshCw",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"unit_collections\" in Hire Swap Continuity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Unit Collections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-465-hire-equipment-swap-contract-continuity-app",
+                    "table": "unit_collections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "collection_code": "collection_code",
+                        "hire_line_id": "hire_line_id",
+                        "swap_id": "swap_id",
+                        "unit_id": "unit_id",
+                        "collection_day": "collection_day",
+                        "collection_date": "collection_date",
+                        "meter_reading_tenths": "meter_reading_tenths",
+                        "overlap_days_calculated": "overlap_days_calculated",
+                        "collection_condition": "collection_condition",
+                        "collected_by_name": "collected_by_name",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "collection_docket_ref": "collection_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Swap Continuity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16263b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Unit Collections",
+                    "description": "Read-only reporting view bound to SQLite table \"unit_collections\" in Hire Swap Continuity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_code",
+                    "type": "short_text",
+                    "label": "Collection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_line_id",
+                    "type": "linked_record",
+                    "label": "Hire Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:hire-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "swap_id",
+                    "type": "linked_record",
+                    "label": "Swap",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:unit-swaps",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_id",
+                    "type": "linked_record",
+                    "label": "Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fleet-units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "collection_day",
+                    "type": "number",
+                    "label": "Collection Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_date",
+                    "type": "date",
+                    "label": "Collection Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_reading_tenths",
+                    "type": "number",
+                    "label": "Meter Reading Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_days_calculated",
+                    "type": "number",
+                    "label": "Overlap Days Calculated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_condition",
+                    "type": "short_text",
+                    "label": "Collection Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_docket_ref",
+                    "type": "short_text",
+                    "label": "Collection Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Unit Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:unit-collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Unit Collections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:unit-collections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Unit Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:unit-collections",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "continuity-adjustments",
+            "title": "Continuity Adjustments",
+            "icon": "RefreshCw",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"continuity_adjustments\" in Hire Swap Continuity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Continuity Adjustments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-465-hire-equipment-swap-contract-continuity-app",
+                    "table": "continuity_adjustments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "adjustment_code": "adjustment_code",
+                        "hire_line_id": "hire_line_id",
+                        "swap_id": "swap_id",
+                        "adjustment_kind": "adjustment_kind",
+                        "amount_cents": "amount_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "reason_text": "reason_text",
+                        "reference_code": "reference_code",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "adjustment_approval_ref": "adjustment_approval_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Swap Continuity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16263b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Continuity Adjustments",
+                    "description": "Read-only reporting view bound to SQLite table \"continuity_adjustments\" in Hire Swap Continuity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_code",
+                    "type": "short_text",
+                    "label": "Adjustment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_line_id",
+                    "type": "linked_record",
+                    "label": "Hire Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:hire-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "swap_id",
+                    "type": "linked_record",
+                    "label": "Swap",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:unit-swaps",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "adjustment_kind",
+                    "type": "short_text",
+                    "label": "Adjustment Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_text",
+                    "type": "long_text",
+                    "label": "Reason Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_code",
+                    "type": "short_text",
+                    "label": "Reference Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_approval_ref",
+                    "type": "short_text",
+                    "label": "Adjustment Approval Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Continuity Adjustments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:continuity-adjustments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Continuity Adjustments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:continuity-adjustments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Continuity Adjustments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:continuity-adjustments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "custody-segments",
+            "title": "Custody Segments",
+            "icon": "RefreshCw",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"custody_segments\" in Hire Swap Continuity.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Custody Segments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-465-hire-equipment-swap-contract-continuity-app",
+                    "table": "custody_segments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "segment_code": "segment_code",
+                        "hire_line_id": "hire_line_id",
+                        "unit_id": "unit_id",
+                        "unit_serial": "unit_serial",
+                        "segment_role": "segment_role",
+                        "sequence_no": "sequence_no",
+                        "billable_start_day": "billable_start_day",
+                        "billable_end_day": "billable_end_day",
+                        "billable_days": "billable_days",
+                        "custody_start_day": "custody_start_day",
+                        "custody_end_day": "custody_end_day",
+                        "physical_unit_days": "physical_unit_days",
+                        "overlap_days": "overlap_days",
+                        "carried_daily_rate_cents": "carried_daily_rate_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "custody_audit_note": "custody_audit_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Swap Continuity application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#16263b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Custody Segments",
+                    "description": "Read-only reporting view bound to SQLite table \"custody_segments\" in Hire Swap Continuity. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "segment_code",
+                    "type": "short_text",
+                    "label": "Segment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_line_id",
+                    "type": "linked_record",
+                    "label": "Hire Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:hire-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_id",
+                    "type": "linked_record",
+                    "label": "Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fleet-units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_serial",
+                    "type": "short_text",
+                    "label": "Unit Serial",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "segment_role",
+                    "type": "short_text",
+                    "label": "Segment Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sequence_no",
+                    "type": "number",
+                    "label": "Sequence No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billable_start_day",
+                    "type": "number",
+                    "label": "Billable Start Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billable_end_day",
+                    "type": "number",
+                    "label": "Billable End Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billable_days",
+                    "type": "number",
+                    "label": "Billable Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "custody_start_day",
+                    "type": "number",
+                    "label": "Custody Start Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "custody_end_day",
+                    "type": "number",
+                    "label": "Custody End Day",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "physical_unit_days",
+                    "type": "number",
+                    "label": "Physical Unit Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_days",
+                    "type": "number",
+                    "label": "Overlap Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carried_daily_rate_cents",
+                    "type": "number",
+                    "label": "Carried Daily Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "custody_audit_note",
+                    "type": "short_text",
+                    "label": "Custody AUDit Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Custody Segments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:custody-segments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Custody Segments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:custody-segments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Custody Segments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:custody-segments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-465-hire-equipment-swap-contract-continuity-app",
+            "name": "Hire Swap Continuity",
+            "description": "Link outgoing and replacement hire unit serials to the same customer contract line, carry forward agreed single-unit daily terms, and document overlapping physical custody separately from billable hire days.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#16263b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-465-hire-equipment-swap-contract-continuity-forms",
+            "name": "Hire Swap Continuity Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Hire Swap Continuity's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-465-hire-equipment-swap-contract-continuity-app",
+                "linkedSoftnAppId": "@packApp:fl-465-hire-equipment-swap-contract-continuity-app"
+            },
+            "theme": {
+                "primaryColor": "#16263b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "fleet-units",
+                    "displayName": "Fleet Units",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "hire-lines",
+                    "displayName": "Hire Lines",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "unit-swaps",
+                    "displayName": "Unit Swaps",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "swap-handovers",
+                    "displayName": "Swap Handovers",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "unit-collections",
+                    "displayName": "Unit Collections",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "continuity-adjustments",
+                    "displayName": "Continuity Adjustments",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "custody-segments",
+                    "displayName": "Custody Segments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_fleet_units",
+                    "kind": "chart",
+                    "name": "Total Fleet Units",
+                    "spec": {
+                        "formId": "@pack:fleet-units",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_hire_lines",
+                    "kind": "chart",
+                    "name": "Total Hire Lines",
+                    "spec": {
+                        "formId": "@pack:hire-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_hire_lines",
+                    "kind": "chart",
+                    "name": "Hire Lines by Status",
+                    "spec": {
+                        "formId": "@pack:hire-lines",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_unit_swaps",
+                    "kind": "chart",
+                    "name": "Total Unit Swaps",
+                    "spec": {
+                        "formId": "@pack:unit-swaps",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_swap_handovers",
+                    "kind": "chart",
+                    "name": "Total Swap Handovers",
+                    "spec": {
+                        "formId": "@pack:swap-handovers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Fleet Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fleet-units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Hire Lines",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:hire-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Hire Lines by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:hire-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Unit Swaps",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:unit-swaps",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Swap Handovers",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:swap-handovers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "fleet-units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fleet-units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fleet-units",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "fleet-units",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "hire-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hire-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "unit-swaps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "unit-swaps",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "swap-handovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "swap-handovers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "unit-collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "unit-collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "continuity-adjustments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "continuity-adjustments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "custody-segments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "custody-segments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "fleet-units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fleet-units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hire-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hire-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "unit-swaps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "unit-swaps",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "swap-handovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "swap-handovers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "unit-collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "unit-collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "continuity-adjustments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "continuity-adjustments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "custody-segments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "custody-segments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

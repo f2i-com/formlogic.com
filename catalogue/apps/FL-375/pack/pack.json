@@ -1,0 +1,69 @@
+{
+    "id": "fl-375-community-project-participatory-budgeting",
+    "slug": "fl-375-community-project-participatory-budgeting",
+    "catalogueId": "FL-375",
+    "name": "Community Project Participatory Budgeting",
+    "shortName": "Community Project Participatory Budgeting",
+    "description": "Publish costed community proposals, issue single-use member ballots with private individual choices, publish approved aggregate preference counts, compare affordable project combinations against ring-fenced pool caps, and record separate human committee funding decisions.",
+    "icon": "Vote",
+    "category": "Membership and community programmes",
+    "tags": [
+        "fl-375",
+        "participatory-budgeting",
+        "community-projects",
+        "member-ballots",
+        "budget-scenarios",
+        "committee-decisions"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-375-community-project-participatory-budgeting.softn",
+    "softnArchiveSha256": "287a526e767a64311450841aad2dca32814d81d76be0138c11528170f5269f78",
+    "softnPackAppId": "fl-375-community-project-participatory-budgeting-app",
+    "formsPackAppId": "fl-375-community-project-participatory-budgeting-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "funding_rounds": 2,
+            "proposals": 6,
+            "proposal_costs": 12,
+            "ballots": 6,
+            "ballot_votes": 10,
+            "funding_results": 2,
+            "budget_scenarios": 3,
+            "scenario_items": 6
+        }
+    },
+    "tables": [
+        "funding_rounds",
+        "proposals",
+        "proposal_costs",
+        "ballots",
+        "ballot_votes",
+        "funding_results",
+        "budget_scenarios",
+        "scenario_items"
+    ],
+    "writableTables": [
+        "funding_rounds"
+    ],
+    "formCount": 8,
+    "appCount": 2,
+    "screenshots": []
+}

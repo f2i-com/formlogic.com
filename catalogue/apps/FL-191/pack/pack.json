@@ -1,0 +1,42 @@
+{
+  "id": "fl-191-wedding-seating-guests",
+  "slug": "fl-191-wedding-seating-guests",
+  "catalogueId": "FL-191",
+  "name": "Wedding Seating & Guest Responses",
+  "shortName": "Wedding Seating & Guest Responses",
+  "description": "Collect attendance by household, record meal choices and seating preferences, arrange confirmed guests on an interactive visual floor plan, and generate venue table counts and catering summaries with private planning notes excluded.",
+  "icon": "Users",
+  "category": "Events & entertainment",
+  "tags": [
+    "wedding planner",
+    "rsvp seating",
+    "floor plan",
+    "catering summary",
+    "guest responses"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-191-wedding-seating-guests.softn",
+  "softnArchiveSha256": "166983738d5fb0e025bc0642b2beb7b399173f383f2ea43a0f44ba6d56dd6715",
+  "softnPackAppId": "fl-191-wedding-seating-guests-app",
+  "formsPackAppId": "fl-191-wedding-seating-guests-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "meals",
+    "households",
+    "guests",
+    "responses",
+    "tables",
+    "seats",
+    "venue_snapshots",
+    "catering_payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

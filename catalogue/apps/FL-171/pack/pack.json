@@ -1,0 +1,41 @@
+{
+  "id": "fl-171-sports-team-fixtures",
+  "slug": "fl-171-sports-team-fixtures",
+  "catalogueId": "FL-171",
+  "name": "Sports Team Fixtures & Player Availability",
+  "shortName": "Sports Team Fixtures & Player Availability",
+  "description": "Sports team fixture calendar, player availability matrix, positional lineup board with automatic late-withdrawal vacancy tracking, reserve promotion, and duty volunteer sheets.",
+  "icon": "Trophy",
+  "category": "Sport & recreation",
+  "tags": [
+    "team roster",
+    "sports scheduling",
+    "fixtures",
+    "player availability",
+    "lineup board"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-171-sports-team-fixtures.softn",
+  "softnArchiveSha256": "ff3afda1b293e000cdd7b8f7354232f3c93d8a6c885dd01f9f34983ce4a56c98",
+  "softnPackAppId": "fl-171-sports-team-fixtures-app",
+  "formsPackAppId": "fl-171-sports-team-fixtures-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "teams",
+    "players",
+    "fixtures",
+    "responses",
+    "selections",
+    "duties",
+    "match_fees"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

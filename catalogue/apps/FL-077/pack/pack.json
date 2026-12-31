@@ -1,0 +1,40 @@
+{
+  "id": "fl-077-csa-box-orders",
+  "slug": "fl-077-csa-box-orders",
+  "catalogueId": "FL-077",
+  "name": "Community Supported Agriculture Box Orders",
+  "shortName": "Community Supported Agriculture Box Orders",
+  "description": "CSA weekly harvest allocation, box size distribution, produce substitutions, pickup hub check-off rosters with mutually exclusive subscriber collection vs charity donation handovers, missed-pickup tracking, and manual subscription billing.",
+  "icon": "Layers",
+  "category": "Food production & hospitality",
+  "tags": [
+    "csa shares",
+    "produce subscriptions"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-077-csa-box-orders.softn",
+  "softnArchiveSha256": "b6fce287668867b8e887bf1b3144135a85e2dbc80f0f2f7eec9cabaf5a1f117e",
+  "softnPackAppId": "fl-077-csa-box-orders-app",
+  "formsPackAppId": "fl-077-csa-box-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "plans",
+    "hubs",
+    "households",
+    "shares",
+    "harvests",
+    "contents",
+    "boxes",
+    "pickups",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

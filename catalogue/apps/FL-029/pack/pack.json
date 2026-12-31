@@ -1,0 +1,39 @@
+{
+  "id": "fl-029-survey-field-records",
+  "slug": "fl-029-survey-field-records",
+  "catalogueId": "FL-029",
+  "name": "Survey Field Records & Deliverable Tracking",
+  "shortName": "Survey Field Records & Deliverable Tracking",
+  "description": "Land surveying parcel worksheet and observation file tracker with field crew and instrument assignments, strict required-observation-file gating before ready-for-drafting, drafting missing-material requests, immutable SHA-256 sealed plan revision releases, manual fee tracking, and CSV exports.",
+  "icon": "Compass",
+  "category": "Building, design & construction",
+  "tags": [
+    "land survey",
+    "survey bookings"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-029-survey-field-records.softn",
+  "softnArchiveSha256": "64852790186f859d1a83014bce8a7f031a189df699bafbf03a68c96ab51520c8",
+  "softnPackAppId": "fl-029-survey-field-records-app",
+  "formsPackAppId": "fl-029-survey-field-records-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "crews",
+    "instruments",
+    "parcels",
+    "visits",
+    "files",
+    "issues",
+    "deliverables",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

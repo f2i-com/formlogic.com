@@ -1,0 +1,2234 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-236-employee-departure-returns",
+    "name": "FL-236 · Employee Departure & Property Returns (SoftN + Reports)",
+    "description": "Scheduled employee departures, departmental IT and work-handover task sign-offs, independent physical property custody tracking with return receipts, and a post-final-day custody exceptions sheet. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-236",
+      "FL-236",
+      "offboarding",
+      "leaver checklist",
+      "employee departure",
+      "property returns",
+      "asset custody",
+      "it closure",
+      "exceptions",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "workers",
+      "title": "Workers",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"workers\" in FL-236 · Employee Departure & Property Returns.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Workers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-236-employee-departure-returns-app",
+          "table": "workers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "worker_code": "worker_code",
+            "full_name": "full_name",
+            "role_title": "role_title",
+            "department": "department",
+            "work_location": "work_location",
+            "manager_name": "manager_name",
+            "personal_email": "personal_email",
+            "personal_phone": "personal_phone",
+            "owner_user_id": "owner_user_id",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "archived_from_status": "archived_from_status",
+            "payroll_ref": "payroll_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-236 · Employee Departure & Property Returns application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Workers",
+          "description": "Read-only reporting view bound to SQLite table \"workers\" in FL-236 · Employee Departure & Property Returns. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "worker_code",
+          "type": "short_text",
+          "label": "Worker Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_location",
+          "type": "short_text",
+          "label": "Work Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manager_name",
+          "type": "short_text",
+          "label": "Manager Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "personal_email",
+          "type": "email",
+          "label": "Personal Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "personal_phone",
+          "type": "phone",
+          "label": "Personal Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payroll_ref",
+          "type": "short_text",
+          "label": "Payroll Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Workers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:workers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Workers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:workers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Workers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:workers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "departures",
+      "title": "Departures",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"departures\" in FL-236 · Employee Departure & Property Returns.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Departures",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-236-employee-departure-returns-app",
+          "table": "departures",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "departure_code": "departure_code",
+            "worker_id": "worker_id",
+            "department": "department",
+            "departure_type": "departure_type",
+            "notice_date": "notice_date",
+            "final_working_day": "final_working_day",
+            "exit_reason_summary": "exit_reason_summary",
+            "final_pay_cents": "final_pay_cents",
+            "severance_cents": "severance_cents",
+            "deduction_cap_cents": "deduction_cap_cents",
+            "exit_interview_url": "exit_interview_url",
+            "owner_user_id": "owner_user_id",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "archived_from_status": "archived_from_status",
+            "cleared_at": "cleared_at",
+            "cleared_by": "cleared_by",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason",
+            "handover_summary": "handover_summary"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-236 · Employee Departure & Property Returns application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Departures",
+          "description": "Read-only reporting view bound to SQLite table \"departures\" in FL-236 · Employee Departure & Property Returns. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "departure_code",
+          "type": "short_text",
+          "label": "Departure Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "worker_id",
+          "type": "linked_record",
+          "label": "Worker",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:workers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "departure_type",
+          "type": "short_text",
+          "label": "Departure Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notice_date",
+          "type": "date",
+          "label": "Notice Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "final_working_day",
+          "type": "short_text",
+          "label": "Final Working Day",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "exit_reason_summary",
+          "type": "long_text",
+          "label": "Exit Reason Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "final_pay_cents",
+          "type": "number",
+          "label": "Final Pay (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "severance_cents",
+          "type": "number",
+          "label": "Severance (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deduction_cap_cents",
+          "type": "number",
+          "label": "Deduction Cap (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exit_interview_url",
+          "type": "url",
+          "label": "Exit Interview URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cleared_at",
+          "type": "short_text",
+          "label": "Cleared At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cleared_by",
+          "type": "short_text",
+          "label": "Cleared By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_summary",
+          "type": "long_text",
+          "label": "Handover Summary",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Departures",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:departures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Departures by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:departures",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Departures",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:departures",
+                "titleField": "departure_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "items",
+      "title": "Items",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"items\" in FL-236 · Employee Departure & Property Returns.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Items",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-236-employee-departure-returns-app",
+          "table": "items",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "item_code": "item_code",
+            "departure_id": "departure_id",
+            "worker_id": "worker_id",
+            "owner_user_id": "owner_user_id",
+            "category": "category",
+            "item_name": "item_name",
+            "asset_tag": "asset_tag",
+            "serial_number": "serial_number",
+            "quantity": "quantity",
+            "unit_label": "unit_label",
+            "custody_department": "custody_department",
+            "due_date": "due_date",
+            "is_mandatory": "is_mandatory",
+            "status": "status",
+            "archived_from_status": "archived_from_status",
+            "returned_at": "returned_at",
+            "returned_condition": "returned_condition",
+            "waived_reason": "waived_reason",
+            "waived_by": "waived_by",
+            "replacement_cost_cents": "replacement_cost_cents",
+            "fee_status": "fee_status",
+            "fee_assessed_cents": "fee_assessed_cents",
+            "fee_paid_date": "fee_paid_date",
+            "fee_payment_method": "fee_payment_method",
+            "fee_payment_ref": "fee_payment_ref",
+            "evidence_url": "evidence_url",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "custody_location": "custody_location"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-236 · Employee Departure & Property Returns application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Items",
+          "description": "Read-only reporting view bound to SQLite table \"items\" in FL-236 · Employee Departure & Property Returns. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_code",
+          "type": "short_text",
+          "label": "Item Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "departure_id",
+          "type": "linked_record",
+          "label": "Departure",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:departures",
+            "displayFieldIds": [
+              "departure_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "worker_id",
+          "type": "linked_record",
+          "label": "Worker",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:workers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_name",
+          "type": "short_text",
+          "label": "Item Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "asset_tag",
+          "type": "short_text",
+          "label": "Asset Tag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "custody_department",
+          "type": "short_text",
+          "label": "Custody Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_condition",
+          "type": "short_text",
+          "label": "Returned Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waived_reason",
+          "type": "long_text",
+          "label": "Waived Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waived_by",
+          "type": "short_text",
+          "label": "Waived By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_cost_cents",
+          "type": "number",
+          "label": "Replacement Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_status",
+          "type": "short_text",
+          "label": "Fee Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_assessed_cents",
+          "type": "number",
+          "label": "Fee Assessed (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_paid_date",
+          "type": "date",
+          "label": "Fee Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_payment_method",
+          "type": "short_text",
+          "label": "Fee Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_payment_ref",
+          "type": "short_text",
+          "label": "Fee Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "custody_location",
+          "type": "short_text",
+          "label": "Custody Location",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Items",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Items by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:items",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Items",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:items",
+                "titleField": "serial_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tasks",
+      "title": "Tasks",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tasks\" in FL-236 · Employee Departure & Property Returns.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tasks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-236-employee-departure-returns-app",
+          "table": "tasks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "task_code": "task_code",
+            "departure_id": "departure_id",
+            "worker_id": "worker_id",
+            "owner_user_id": "owner_user_id",
+            "task_stream": "task_stream",
+            "department": "department",
+            "title": "title",
+            "assigned_team": "assigned_team",
+            "due_date": "due_date",
+            "is_required": "is_required",
+            "status": "status",
+            "archived_from_status": "archived_from_status",
+            "closed_at": "closed_at",
+            "closed_by": "closed_by",
+            "closure_acknowledgement": "closure_acknowledgement",
+            "handover_note": "handover_note",
+            "evidence_url": "evidence_url",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "system_account_ref": "system_account_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-236 · Employee Departure & Property Returns application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tasks",
+          "description": "Read-only reporting view bound to SQLite table \"tasks\" in FL-236 · Employee Departure & Property Returns. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "task_code",
+          "type": "short_text",
+          "label": "Task Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "departure_id",
+          "type": "linked_record",
+          "label": "Departure",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:departures",
+            "displayFieldIds": [
+              "departure_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "worker_id",
+          "type": "linked_record",
+          "label": "Worker",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:workers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "task_stream",
+          "type": "short_text",
+          "label": "Task Stream",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "assigned_team",
+          "type": "short_text",
+          "label": "Assigned Team",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_required",
+          "type": "number",
+          "label": "Is Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_at",
+          "type": "short_text",
+          "label": "Closed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_by",
+          "type": "short_text",
+          "label": "Closed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closure_acknowledgement",
+          "type": "short_text",
+          "label": "Closure Acknowledgement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_note",
+          "type": "short_text",
+          "label": "Handover Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "system_account_ref",
+          "type": "short_text",
+          "label": "System Account Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tasks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tasks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tasks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tasks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tasks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tasks",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "receipts",
+      "title": "Receipts",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-236 · Employee Departure & Property Returns.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Receipts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-236-employee-departure-returns-app",
+          "table": "receipts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "receipt_code": "receipt_code",
+            "departure_id": "departure_id",
+            "item_id": "item_id",
+            "worker_id": "worker_id",
+            "owner_user_id": "owner_user_id",
+            "received_by_name": "received_by_name",
+            "received_department": "received_department",
+            "received_date": "received_date",
+            "quantity_returned": "quantity_returned",
+            "condition_grade": "condition_grade",
+            "handover_method": "handover_method",
+            "witness_name": "witness_name",
+            "proof_url": "proof_url",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "storage_bin": "storage_bin"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-236 · Employee Departure & Property Returns application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Receipts",
+          "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-236 · Employee Departure & Property Returns. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_code",
+          "type": "short_text",
+          "label": "Receipt Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "departure_id",
+          "type": "linked_record",
+          "label": "Departure",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:departures",
+            "displayFieldIds": [
+              "departure_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_id",
+          "type": "linked_record",
+          "label": "Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:items",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "worker_id",
+          "type": "linked_record",
+          "label": "Worker",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:workers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_by_name",
+          "type": "short_text",
+          "label": "Received By Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "received_department",
+          "type": "short_text",
+          "label": "Received Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_date",
+          "type": "date",
+          "label": "Received Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity_returned",
+          "type": "number",
+          "label": "Quantity Returned",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_grade",
+          "type": "short_text",
+          "label": "Condition Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_method",
+          "type": "short_text",
+          "label": "Handover Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "witness_name",
+          "type": "short_text",
+          "label": "Witness Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proof_url",
+          "type": "url",
+          "label": "Proof URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "storage_bin",
+          "type": "short_text",
+          "label": "Storage Bin",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Receipts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Receipts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Receipts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:receipts",
+                "titleField": "receipt_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "exceptions",
+      "title": "Exceptions",
+      "icon": "KeyRound",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in FL-236 · Employee Departure & Property Returns.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Exceptions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-236-employee-departure-returns-app",
+          "table": "exceptions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "exception_code": "exception_code",
+            "departure_id": "departure_id",
+            "worker_id": "worker_id",
+            "owner_user_id": "owner_user_id",
+            "item_id": "item_id",
+            "task_id": "task_id",
+            "exception_type": "exception_type",
+            "severity": "severity",
+            "summary": "summary",
+            "responsible_department": "responsible_department",
+            "escalated_to": "escalated_to",
+            "flagged_date": "flagged_date",
+            "status": "status",
+            "archived_from_status": "archived_from_status",
+            "resolution_note": "resolution_note",
+            "resolved_at": "resolved_at",
+            "resolved_by": "resolved_by",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "escalation_channel": "escalation_channel"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-236 · Employee Departure & Property Returns application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Exceptions",
+          "description": "Read-only reporting view bound to SQLite table \"exceptions\" in FL-236 · Employee Departure & Property Returns. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_code",
+          "type": "short_text",
+          "label": "Exception Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "departure_id",
+          "type": "linked_record",
+          "label": "Departure",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:departures",
+            "displayFieldIds": [
+              "departure_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "worker_id",
+          "type": "linked_record",
+          "label": "Worker",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:workers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_id",
+          "type": "linked_record",
+          "label": "Item",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:items",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "task_id",
+          "type": "linked_record",
+          "label": "Task",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:tasks",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "exception_type",
+          "type": "short_text",
+          "label": "Exception Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "responsible_department",
+          "type": "short_text",
+          "label": "Responsible Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "escalated_to",
+          "type": "short_text",
+          "label": "Escalated To",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "flagged_date",
+          "type": "date",
+          "label": "Flagged Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_note",
+          "type": "short_text",
+          "label": "Resolution Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_by",
+          "type": "short_text",
+          "label": "Resolved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "escalation_channel",
+          "type": "short_text",
+          "label": "Escalation Channel",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Exceptions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exceptions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Exceptions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exceptions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Exceptions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:exceptions",
+                "titleField": "exception_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-236-employee-departure-returns-app",
+      "name": "FL-236 · Employee Departure & Property Returns",
+      "description": "Scheduled employee departures, departmental IT and work-handover task sign-offs, independent physical property custody tracking with return receipts, and a post-final-day custody exceptions sheet.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-236-employee-departure-returns-forms",
+      "name": "FL-236 · Employee Departure & Property Returns Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-236 · Employee Departure & Property Returns's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-236-employee-departure-returns-app",
+        "linkedSoftnAppId": "@packApp:fl-236-employee-departure-returns-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "workers",
+          "displayName": "Workers",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "departures",
+          "displayName": "Departures",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "items",
+          "displayName": "Items",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tasks",
+          "displayName": "Tasks",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "receipts",
+          "displayName": "Receipts",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "exceptions",
+          "displayName": "Exceptions",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_workers",
+          "kind": "chart",
+          "name": "Total Workers",
+          "spec": {
+            "formId": "@pack:workers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_workers",
+          "kind": "chart",
+          "name": "Workers by Status",
+          "spec": {
+            "formId": "@pack:workers",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_departures",
+          "kind": "chart",
+          "name": "Total Departures",
+          "spec": {
+            "formId": "@pack:departures",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_departures",
+          "kind": "chart",
+          "name": "Departures by Status",
+          "spec": {
+            "formId": "@pack:departures",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_items",
+          "kind": "chart",
+          "name": "Total Items",
+          "spec": {
+            "formId": "@pack:items",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_tasks",
+          "kind": "chart",
+          "name": "Total Tasks",
+          "spec": {
+            "formId": "@pack:tasks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Workers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:workers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Workers by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:workers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Departures",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:departures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Departures by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:departures",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Items",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Tasks",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:tasks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "departures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "departures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "departures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "departures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tasks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

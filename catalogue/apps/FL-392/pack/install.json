@@ -1,0 +1,1997 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-392-fine-art-edition-number-register",
+        "name": "Fine Art Edition Number Register (SoftN + Forms)",
+        "description": "Assign limited edition numbers, separately mark artist and printer proofs, permanently void damaged impressions without silently returning them to stock, and issue immutable collector records linking physical prints to edition history.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-392",
+            "fine-art",
+            "printmaking",
+            "edition-register",
+            "artist-proofs",
+            "provenance",
+            "collector-records"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "artworks",
+            "title": "Artworks",
+            "icon": "Stamp",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"artworks\" in Fine Art Edition Number Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Artworks",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-392-fine-art-edition-number-register-app",
+                    "table": "artworks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "artwork_code": "artwork_code",
+                        "title": "title",
+                        "artist_name": "artist_name",
+                        "creation_year": "creation_year",
+                        "medium": "medium",
+                        "substrate_paper": "substrate_paper",
+                        "image_dimensions_mm": "image_dimensions_mm",
+                        "sheet_dimensions_mm": "sheet_dimensions_mm",
+                        "studio_email": "studio_email",
+                        "catalogue_url": "catalogue_url",
+                        "public_notes": "public_notes",
+                        "plate_matrix_ref": "plate_matrix_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d3f6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Artworks",
+                    "description": "Synced live to SQLite table \"artworks\" in Fine Art Edition Number Register. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_code",
+                    "type": "short_text",
+                    "label": "Artwork Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "artist_name",
+                    "type": "short_text",
+                    "label": "Artist Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "creation_year",
+                    "type": "number",
+                    "label": "Creation Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "medium",
+                    "type": "short_text",
+                    "label": "Medium",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substrate_paper",
+                    "type": "short_text",
+                    "label": "Substrate Paper",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "image_dimensions_mm",
+                    "type": "short_text",
+                    "label": "Image Dimensions Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_dimensions_mm",
+                    "type": "short_text",
+                    "label": "Sheet Dimensions Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "studio_email",
+                    "type": "email",
+                    "label": "Studio Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogue_url",
+                    "type": "url",
+                    "label": "Catalogue URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plate_matrix_ref",
+                    "type": "short_text",
+                    "label": "Plate Matrix Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Artworks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:artworks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Artworks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:artworks",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "editions",
+            "title": "Editions",
+            "icon": "Stamp",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"editions\" in Fine Art Edition Number Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Editions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-392-fine-art-edition-number-register-app",
+                    "table": "editions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "artwork_id": "artwork_id",
+                        "edition_code": "edition_code",
+                        "edition_title": "edition_title",
+                        "run_size": "run_size",
+                        "artist_proof_limit": "artist_proof_limit",
+                        "printer_proof_limit": "printer_proof_limit",
+                        "hors_commerce_limit": "hors_commerce_limit",
+                        "bon_a_tirer_required": "bon_a_tirer_required",
+                        "issue_price_cents": "issue_price_cents",
+                        "currency": "currency",
+                        "paper_stock": "paper_stock",
+                        "ink_notes": "ink_notes",
+                        "chop_mark_ref": "chop_mark_ref",
+                        "publication_date": "publication_date",
+                        "plate_cancelled_date": "plate_cancelled_date",
+                        "public_notes": "public_notes",
+                        "numbered_assigned_count": "numbered_assigned_count",
+                        "numbered_voided_count": "numbered_voided_count",
+                        "ap_assigned_count": "ap_assigned_count",
+                        "ap_voided_count": "ap_voided_count",
+                        "pp_assigned_count": "pp_assigned_count",
+                        "hc_assigned_count": "hc_assigned_count",
+                        "bat_assigned_count": "bat_assigned_count",
+                        "dispositions_count": "dispositions_count",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "colophon_ref": "colophon_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fine Art Edition Number Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3f6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Editions",
+                    "description": "Read-only reporting view bound to SQLite table \"editions\" in Fine Art Edition Number Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_id",
+                    "type": "linked_record",
+                    "label": "Artwork",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artworks",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_code",
+                    "type": "short_text",
+                    "label": "Edition Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_title",
+                    "type": "short_text",
+                    "label": "Edition Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "run_size",
+                    "type": "number",
+                    "label": "Run Size",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "artist_proof_limit",
+                    "type": "number",
+                    "label": "Artist Proof Limit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printer_proof_limit",
+                    "type": "number",
+                    "label": "Printer Proof Limit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hors_commerce_limit",
+                    "type": "number",
+                    "label": "Hors Commerce Limit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bon_a_tirer_required",
+                    "type": "number",
+                    "label": "Bon A Tirer Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_price_cents",
+                    "type": "number",
+                    "label": "Issue Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paper_stock",
+                    "type": "short_text",
+                    "label": "Paper Stock",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ink_notes",
+                    "type": "long_text",
+                    "label": "Ink Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chop_mark_ref",
+                    "type": "short_text",
+                    "label": "Chop Mark Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publication_date",
+                    "type": "date",
+                    "label": "Publication Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plate_cancelled_date",
+                    "type": "date",
+                    "label": "Plate Cancelled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "numbered_assigned_count",
+                    "type": "number",
+                    "label": "Numbered Assigned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "numbered_voided_count",
+                    "type": "number",
+                    "label": "Numbered Voided Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ap_assigned_count",
+                    "type": "number",
+                    "label": "Ap Assigned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ap_voided_count",
+                    "type": "number",
+                    "label": "Ap Voided Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pp_assigned_count",
+                    "type": "number",
+                    "label": "Pp Assigned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hc_assigned_count",
+                    "type": "number",
+                    "label": "Hc Assigned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bat_assigned_count",
+                    "type": "number",
+                    "label": "Bat Assigned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispositions_count",
+                    "type": "number",
+                    "label": "Dispositions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colophon_ref",
+                    "type": "short_text",
+                    "label": "Colophon Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Editions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:editions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Editions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:editions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Editions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:editions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "impressions",
+            "title": "Impressions",
+            "icon": "Stamp",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"impressions\" in Fine Art Edition Number Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Impressions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-392-fine-art-edition-number-register-app",
+                    "table": "impressions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "artwork_id": "artwork_id",
+                        "edition_id": "edition_id",
+                        "impression_code": "impression_code",
+                        "impression_kind": "impression_kind",
+                        "slot_number": "slot_number",
+                        "edition_notation": "edition_notation",
+                        "signed_by_artist": "signed_by_artist",
+                        "signed_date": "signed_date",
+                        "pull_date": "pull_date",
+                        "condition_grade": "condition_grade",
+                        "signature_placement": "signature_placement",
+                        "chop_stamped": "chop_stamped",
+                        "location_note": "location_note",
+                        "void_date": "void_date",
+                        "void_reason": "void_reason",
+                        "void_method": "void_method",
+                        "voided_by_name": "voided_by_name",
+                        "collector_user_id": "collector_user_id",
+                        "impression_status": "impression_status",
+                        "current_disposition_id": "current_disposition_id",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "archival_sleeve_ref": "archival_sleeve_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Fine Art Edition Number Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3f6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Impressions",
+                    "description": "Read-only reporting view bound to SQLite table \"impressions\" in Fine Art Edition Number Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_id",
+                    "type": "linked_record",
+                    "label": "Artwork",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artworks",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:editions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "impression_code",
+                    "type": "short_text",
+                    "label": "Impression Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "impression_kind",
+                    "type": "short_text",
+                    "label": "Impression Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_number",
+                    "type": "number",
+                    "label": "Slot Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_notation",
+                    "type": "short_text",
+                    "label": "Edition Notation",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_artist",
+                    "type": "number",
+                    "label": "Signed By Artist",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_date",
+                    "type": "date",
+                    "label": "Signed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pull_date",
+                    "type": "date",
+                    "label": "Pull Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signature_placement",
+                    "type": "short_text",
+                    "label": "Signature Placement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chop_stamped",
+                    "type": "number",
+                    "label": "Chop Stamped",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_note",
+                    "type": "short_text",
+                    "label": "Location Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_date",
+                    "type": "date",
+                    "label": "Void Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_method",
+                    "type": "short_text",
+                    "label": "Void Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by_name",
+                    "type": "short_text",
+                    "label": "Voided By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collector_user_id",
+                    "type": "short_text",
+                    "label": "Collector User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "impression_status",
+                    "type": "short_text",
+                    "label": "Impression Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_disposition_id",
+                    "type": "number",
+                    "label": "Current Disposition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archival_sleeve_ref",
+                    "type": "short_text",
+                    "label": "Archival Sleeve Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Impressions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:impressions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Impressions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:impressions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "impression_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "proof-reviews",
+            "title": "Proof Reviews",
+            "icon": "Stamp",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"proof_reviews\" in Fine Art Edition Number Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Proof Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-392-fine-art-edition-number-register-app",
+                    "table": "proof_reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "artwork_id": "artwork_id",
+                        "edition_id": "edition_id",
+                        "impression_id": "impression_id",
+                        "proof_code": "proof_code",
+                        "proof_stage": "proof_stage",
+                        "stage_number": "stage_number",
+                        "review_date": "review_date",
+                        "reviewer_name": "reviewer_name",
+                        "paper_ink_spec": "paper_ink_spec",
+                        "colour_notes": "colour_notes",
+                        "outcome": "outcome",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "press_log_ref": "press_log_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Fine Art Edition Number Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3f6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Proof Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"proof_reviews\" in Fine Art Edition Number Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_id",
+                    "type": "linked_record",
+                    "label": "Artwork",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artworks",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:editions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "impression_id",
+                    "type": "linked_record",
+                    "label": "Impression",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:impressions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "impression_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "proof_code",
+                    "type": "short_text",
+                    "label": "Proof Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_stage",
+                    "type": "short_text",
+                    "label": "Proof Stage",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_number",
+                    "type": "number",
+                    "label": "Stage Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_date",
+                    "type": "date",
+                    "label": "Review Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_name",
+                    "type": "short_text",
+                    "label": "Reviewer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paper_ink_spec",
+                    "type": "short_text",
+                    "label": "Paper Ink Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_notes",
+                    "type": "long_text",
+                    "label": "Colour Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "press_log_ref",
+                    "type": "short_text",
+                    "label": "Press Log Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Proof Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proof-reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Proof Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:proof-reviews",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "proof_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dispositions",
+            "title": "Dispositions",
+            "icon": "Stamp",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dispositions\" in Fine Art Edition Number Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dispositions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-392-fine-art-edition-number-register-app",
+                    "table": "dispositions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "artwork_id": "artwork_id",
+                        "edition_id": "edition_id",
+                        "impression_id": "impression_id",
+                        "disposition_code": "disposition_code",
+                        "disposition_type": "disposition_type",
+                        "recipient_name": "recipient_name",
+                        "recipient_city": "recipient_city",
+                        "collector_user_id": "collector_user_id",
+                        "private_contact_email": "private_contact_email",
+                        "private_contact_phone": "private_contact_phone",
+                        "private_shipping_address": "private_shipping_address",
+                        "custody_date": "custody_date",
+                        "release_price_cents": "release_price_cents",
+                        "currency": "currency",
+                        "signed_provenance_note": "signed_provenance_note",
+                        "disposition_status": "disposition_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "packing_crate_ref": "packing_crate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Fine Art Edition Number Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3f6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dispositions",
+                    "description": "Read-only reporting view bound to SQLite table \"dispositions\" in Fine Art Edition Number Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_id",
+                    "type": "linked_record",
+                    "label": "Artwork",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artworks",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:editions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "impression_id",
+                    "type": "linked_record",
+                    "label": "Impression",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:impressions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "impression_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "disposition_code",
+                    "type": "short_text",
+                    "label": "Disposition Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "disposition_type",
+                    "type": "short_text",
+                    "label": "Disposition Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_name",
+                    "type": "short_text",
+                    "label": "Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_city",
+                    "type": "short_text",
+                    "label": "Recipient City",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collector_user_id",
+                    "type": "short_text",
+                    "label": "Collector User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_contact_email",
+                    "type": "email",
+                    "label": "Private Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_contact_phone",
+                    "type": "phone",
+                    "label": "Private Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_shipping_address",
+                    "type": "long_text",
+                    "label": "Private Shipping Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "custody_date",
+                    "type": "date",
+                    "label": "Custody Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_price_cents",
+                    "type": "number",
+                    "label": "Release Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_provenance_note",
+                    "type": "short_text",
+                    "label": "Signed Provenance Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposition_status",
+                    "type": "short_text",
+                    "label": "Disposition Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packing_crate_ref",
+                    "type": "short_text",
+                    "label": "Packing Crate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dispositions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispositions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dispositions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dispositions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "disposition_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collector-records",
+            "title": "Collector Records",
+            "icon": "Stamp",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collector_records\" in Fine Art Edition Number Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collector Records",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-392-fine-art-edition-number-register-app",
+                    "table": "collector_records",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "artwork_id": "artwork_id",
+                        "edition_id": "edition_id",
+                        "impression_id": "impression_id",
+                        "disposition_id": "disposition_id",
+                        "record_code": "record_code",
+                        "edition_notation": "edition_notation",
+                        "collector_name": "collector_name",
+                        "collector_user_id": "collector_user_id",
+                        "issue_date": "issue_date",
+                        "signed_by_name": "signed_by_name",
+                        "chop_verified": "chop_verified",
+                        "currency": "currency",
+                        "public_provenance_notes": "public_provenance_notes",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "issued_by": "issued_by",
+                        "issued_at": "issued_at",
+                        "certificate_seal_ref": "certificate_seal_ref"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Fine Art Edition Number Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d3f6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collector Records",
+                    "description": "Read-only reporting view bound to SQLite table \"collector_records\" in Fine Art Edition Number Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_id",
+                    "type": "linked_record",
+                    "label": "Artwork",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artworks",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "edition_id",
+                    "type": "linked_record",
+                    "label": "Edition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:editions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "impression_id",
+                    "type": "linked_record",
+                    "label": "Impression",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:impressions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "impression_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "disposition_id",
+                    "type": "linked_record",
+                    "label": "Disposition",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dispositions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "disposition_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "record_code",
+                    "type": "short_text",
+                    "label": "Record Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_notation",
+                    "type": "short_text",
+                    "label": "Edition Notation",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collector_name",
+                    "type": "short_text",
+                    "label": "Collector Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collector_user_id",
+                    "type": "short_text",
+                    "label": "Collector User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_date",
+                    "type": "date",
+                    "label": "Issue Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_name",
+                    "type": "short_text",
+                    "label": "Signed By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chop_verified",
+                    "type": "number",
+                    "label": "Chop Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_provenance_notes",
+                    "type": "long_text",
+                    "label": "Public Provenance Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "certificate_seal_ref",
+                    "type": "short_text",
+                    "label": "Certificate Seal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collector Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collector-records",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collector Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collector-records",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "record_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-392-fine-art-edition-number-register-app",
+            "name": "Fine Art Edition Number Register",
+            "description": "Assign limited edition numbers, separately mark artist and printer proofs, permanently void damaged impressions without silently returning them to stock, and issue immutable collector records linking physical prints to edition history.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d3f6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-392-fine-art-edition-number-register-forms",
+            "name": "Fine Art Edition Number Register Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Fine Art Edition Number Register's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-392-fine-art-edition-number-register-app",
+                "linkedSoftnAppId": "@packApp:fl-392-fine-art-edition-number-register-app"
+            },
+            "theme": {
+                "primaryColor": "#1d3f6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "artworks",
+                    "displayName": "Artworks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "editions",
+                    "displayName": "Editions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "impressions",
+                    "displayName": "Impressions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "proof-reviews",
+                    "displayName": "Proof Reviews",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dispositions",
+                    "displayName": "Dispositions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collector-records",
+                    "displayName": "Collector Records",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_artworks",
+                    "kind": "chart",
+                    "name": "Total Artworks",
+                    "spec": {
+                        "formId": "@pack:artworks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_editions",
+                    "kind": "chart",
+                    "name": "Total Editions",
+                    "spec": {
+                        "formId": "@pack:editions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_editions",
+                    "kind": "chart",
+                    "name": "Editions by Status",
+                    "spec": {
+                        "formId": "@pack:editions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_impressions",
+                    "kind": "chart",
+                    "name": "Total Impressions",
+                    "spec": {
+                        "formId": "@pack:impressions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_proof_reviews",
+                    "kind": "chart",
+                    "name": "Total Proof Reviews",
+                    "spec": {
+                        "formId": "@pack:proof-reviews",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Artworks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:artworks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Editions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:editions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Editions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:editions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Impressions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:impressions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Proof Reviews",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:proof-reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "artworks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "artworks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "artworks",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "artworks",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "impressions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "impressions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proof-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proof-reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispositions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispositions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collector-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collector-records",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "artworks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "artworks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "editions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "impressions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "impressions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proof-reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proof-reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispositions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispositions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collector-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collector-records",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

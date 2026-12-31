@@ -1,0 +1,41 @@
+{
+  "id": "fl-156-personal-styling-wardrobe",
+  "slug": "fl-156-personal-styling-wardrobe",
+  "catalogueId": "FL-156",
+  "name": "Personal Styling & Wardrobe Planning",
+  "shortName": "Personal Styling & Wardrobe Planning",
+  "description": "Personal styling, lookbook canvas, and wardrobe gap planner managing client wardrobes, normalised reusable outfit links where a jacket used in three outfits is counted strictly once in the wardrobe, client favourites, seasonal spending limits, and budget-capped shopping lists.",
+  "icon": "Sparkles",
+  "category": "Beauty, fashion & personal care",
+  "tags": [
+    "image consultant",
+    "closet organiser",
+    "personal styling",
+    "wardrobe planning",
+    "lookbook",
+    "capsule wardrobe"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-156-personal-styling-wardrobe.softn",
+  "softnArchiveSha256": "f30c935c748ec067f4ec91e8e1449c6d28e097ad26ddcb419299823624584261",
+  "softnPackAppId": "fl-156-personal-styling-wardrobe-app",
+  "formsPackAppId": "fl-156-personal-styling-wardrobe-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "clients",
+    "garments",
+    "budgets",
+    "looks",
+    "look_items",
+    "requests"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

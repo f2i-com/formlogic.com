@@ -1,0 +1,38 @@
+{
+  "id": "fl-063-guided-tour-departures",
+  "slug": "fl-063-guided-tour-departures",
+  "catalogueId": "FL-063",
+  "name": "Guided Tour Departures & Guest Lists",
+  "shortName": "Guided Tour Departures & Guest Lists",
+  "description": "Manage guided tour timetables, ordered pickup stops, and departure manifests with exact guide seat capacities. Bookings support guests joining at different stops, a four-person group cannot take three remaining places without an explicit audited group split, and guides tick off passengers by stop on a phone without exposing the rest of the booking party's details.",
+  "icon": "Compass",
+  "category": "Accommodation, tourism & travel",
+  "tags": [
+    "tour operator",
+    "sightseeing bookings"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-063-guided-tour-departures.softn",
+  "softnArchiveSha256": "46caa42a2d5da5bf4e8a558b2797781074d3af8bfb0eb1d3ab60e9b51ecf4ed5",
+  "softnPackAppId": "fl-063-guided-tour-departures-app",
+  "formsPackAppId": "fl-063-guided-tour-departures-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "tours",
+    "stops",
+    "departures",
+    "bookings",
+    "passengers",
+    "checkins",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

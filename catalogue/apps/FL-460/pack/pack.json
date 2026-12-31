@@ -1,0 +1,60 @@
+{
+    "id": "fl-460-inter-branch-labour-recharges",
+    "slug": "fl-460-inter-branch-labour-recharges",
+    "catalogueId": "FL-460",
+    "name": "Inter-Branch Labour Recharges",
+    "shortName": "Inter-Branch Labour Recharges",
+    "description": "Match approved staff shifts worked at host branches to the home branch internal rate agreement, prevent double-allocation of split shift hours across locations, reconcile disputed hours and exceptions, track each branch receivable and payable share in exact integer minutes and cents, and prepare SHA-256 sealed matching internal statements without touching payroll, wages, or employee performance records.",
+    "icon": "ArrowLeftRight",
+    "category": "Franchises and branch operations",
+    "tags": [
+        "fl-460"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-460-inter-branch-labour-recharges.softn",
+    "softnArchiveSha256": "5b75be2b5bd415ebe579d4b6f173a19189cd2fd6e2e70337cd1ae49d068de970",
+    "softnPackAppId": "fl-460-inter-branch-labour-recharges-app",
+    "formsPackAppId": "fl-460-inter-branch-labour-recharges-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "branches": 4,
+            "rate_agreements": 4,
+            "approved_shifts": 4,
+            "recharge_splits": 6,
+            "hour_exceptions": 2,
+            "internal_statements": 2
+        }
+    },
+    "tables": [
+        "branches",
+        "rate_agreements",
+        "approved_shifts",
+        "internal_statements",
+        "recharge_splits",
+        "hour_exceptions"
+    ],
+    "writableTables": [
+        "branches"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,1905 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-125-environmental-sample-custody",
+    "name": "FL-125 · Environmental Sample Collection & Custody (SoftN + Reports)",
+    "description": "Field sampling and chain-of-custody ledger where environmental officers log sampling sites, field trips, samples, assigned containers, custody handovers and laboratory intake receipts, ensuring any missing container remains flagged when the rest of a shipment arrives and cannot be silently closed. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.3",
+    "author": "FormLogic",
+    "tags": [
+      "fl-125",
+      "FL-125",
+      "water sampling",
+      "field samples",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "sites",
+      "title": "Sites",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-125 · Environmental Sample Collection & Custody.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sites",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-125-environmental-sample-custody-app",
+          "table": "sites",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_code": "site_code",
+            "name": "name",
+            "waterway_or_area": "waterway_or_area",
+            "matrix_type": "matrix_type",
+            "gps_coords": "gps_coords",
+            "location_notes": "location_notes",
+            "site_map_url": "site_map_url",
+            "sampling_rate_cents": "sampling_rate_cents",
+            "internal_notes": "internal_notes",
+            "owner_user_id": "owner_user_id",
+            "status": "status",
+            "created_by": "created_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-125 · Environmental Sample Collection & Custody application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sites",
+          "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-125 · Environmental Sample Collection & Custody. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code",
+          "type": "short_text",
+          "label": "Site Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "waterway_or_area",
+          "type": "short_text",
+          "label": "Waterway Or Area",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "matrix_type",
+          "type": "short_text",
+          "label": "Matrix Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gps_coords",
+          "type": "short_text",
+          "label": "Gps Coords",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_notes",
+          "type": "long_text",
+          "label": "Location Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_map_url",
+          "type": "url",
+          "label": "Site Map URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sampling_rate_cents",
+          "type": "number",
+          "label": "Sampling Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sites",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sites",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "trips",
+      "title": "Trips",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"trips\" in FL-125 · Environmental Sample Collection & Custody.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Trips",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-125-environmental-sample-custody-app",
+          "table": "trips",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "trip_code": "trip_code",
+            "site_id": "site_id",
+            "planned_date": "planned_date",
+            "lead_sampler": "lead_sampler",
+            "lab_name": "lab_name",
+            "courier_name": "courier_name",
+            "cooler_seal_no": "cooler_seal_no",
+            "esky_temp_x10": "esky_temp_x10",
+            "courier_cost_cents": "courier_cost_cents",
+            "cancel_reason": "cancel_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "created_by": "created_by",
+            "coc_document_url": "coc_document_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-125 · Environmental Sample Collection & Custody application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Trips",
+          "description": "Read-only reporting view bound to SQLite table \"trips\" in FL-125 · Environmental Sample Collection & Custody. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trip_code",
+          "type": "short_text",
+          "label": "Trip Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "planned_date",
+          "type": "date",
+          "label": "Planned Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lead_sampler",
+          "type": "short_text",
+          "label": "Lead Sampler",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lab_name",
+          "type": "short_text",
+          "label": "Lab Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "courier_name",
+          "type": "short_text",
+          "label": "Courier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cooler_seal_no",
+          "type": "short_text",
+          "label": "Cooler Seal No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "esky_temp_x10",
+          "type": "number",
+          "label": "Esky Temp X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "courier_cost_cents",
+          "type": "number",
+          "label": "Courier Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "coc_document_url",
+          "type": "url",
+          "label": "Coc Document URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Trips",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Trips by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Trips",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:trips",
+                "titleField": "trip_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "samples",
+      "title": "Samples",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"samples\" in FL-125 · Environmental Sample Collection & Custody.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Samples",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-125-environmental-sample-custody-app",
+          "table": "samples",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sample_code": "sample_code",
+            "trip_id": "trip_id",
+            "site_id": "site_id",
+            "collected_date": "collected_date",
+            "collected_time": "collected_time",
+            "matrix_type": "matrix_type",
+            "field_ph_x100": "field_ph_x100",
+            "field_temp_x10": "field_temp_x10",
+            "location_notes": "location_notes",
+            "sampler_name": "sampler_name",
+            "status": "status",
+            "void_reason": "void_reason",
+            "created_by": "created_by",
+            "photo_url": "photo_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-125 · Environmental Sample Collection & Custody application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Samples",
+          "description": "Read-only reporting view bound to SQLite table \"samples\" in FL-125 · Environmental Sample Collection & Custody. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sample_code",
+          "type": "short_text",
+          "label": "Sample Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "collected_date",
+          "type": "date",
+          "label": "Collected Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "collected_time",
+          "type": "time",
+          "label": "Collected Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "matrix_type",
+          "type": "short_text",
+          "label": "Matrix Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "field_ph_x100",
+          "type": "number",
+          "label": "Field Ph X100",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "field_temp_x10",
+          "type": "number",
+          "label": "Field Temp X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_notes",
+          "type": "long_text",
+          "label": "Location Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sampler_name",
+          "type": "short_text",
+          "label": "Sampler Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Samples",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:samples",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Samples by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:samples",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Samples",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:samples",
+                "titleField": "sample_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "containers",
+      "title": "Containers",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"containers\" in FL-125 · Environmental Sample Collection & Custody.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Containers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-125-environmental-sample-custody-app",
+          "table": "containers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "container_code": "container_code",
+            "sample_id": "sample_id",
+            "trip_id": "trip_id",
+            "site_id": "site_id",
+            "container_type": "container_type",
+            "preservative": "preservative",
+            "volume_ml": "volume_ml",
+            "seal_code": "seal_code",
+            "custody_status": "custody_status",
+            "missing_flag": "missing_flag",
+            "received_receipt_id": "received_receipt_id",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "created_by": "created_by",
+            "resolution_action": "resolution_action",
+            "resolution_note": "resolution_note",
+            "resolved_at": "resolved_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-125 · Environmental Sample Collection & Custody application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Containers",
+          "description": "Read-only reporting view bound to SQLite table \"containers\" in FL-125 · Environmental Sample Collection & Custody. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "container_code",
+          "type": "short_text",
+          "label": "Container Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sample_id",
+          "type": "linked_record",
+          "label": "Sample",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:samples",
+            "displayFieldIds": [
+              "sample_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "container_type",
+          "type": "short_text",
+          "label": "Container Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preservative",
+          "type": "short_text",
+          "label": "Preservative",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "volume_ml",
+          "type": "number",
+          "label": "Volume Ml",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seal_code",
+          "type": "short_text",
+          "label": "Seal Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "custody_status",
+          "type": "short_text",
+          "label": "Custody Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "missing_flag",
+          "type": "number",
+          "label": "Missing Flag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_receipt_id",
+          "type": "short_text",
+          "label": "Received Receipt",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by",
+          "type": "short_text",
+          "label": "Created By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_action",
+          "type": "short_text",
+          "label": "Resolution Action",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_note",
+          "type": "short_text",
+          "label": "Resolution Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Containers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:containers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Containers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:containers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Containers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:containers",
+                "titleField": "container_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "transfers",
+      "title": "Transfers",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-125 · Environmental Sample Collection & Custody.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Transfers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-125-environmental-sample-custody-app",
+          "table": "transfers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "trip_id": "trip_id",
+            "site_id": "site_id",
+            "transfer_date": "transfer_date",
+            "transfer_time": "transfer_time",
+            "handing_party": "handing_party",
+            "receiving_party": "receiving_party",
+            "handover_role": "handover_role",
+            "temp_x10": "temp_x10",
+            "seal_intact": "seal_intact",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-125 · Environmental Sample Collection & Custody application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Transfers",
+          "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-125 · Environmental Sample Collection & Custody. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "transfer_date",
+          "type": "date",
+          "label": "Transfer Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "transfer_time",
+          "type": "time",
+          "label": "Transfer Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handing_party",
+          "type": "short_text",
+          "label": "Handing Party",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "receiving_party",
+          "type": "short_text",
+          "label": "Receiving Party",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "handover_role",
+          "type": "short_text",
+          "label": "Handover Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "temp_x10",
+          "type": "number",
+          "label": "Temp X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seal_intact",
+          "type": "number",
+          "label": "Seal Intact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Transfers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:transfers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Transfers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:transfers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Transfers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:transfers",
+                "titleField": "transfer_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "receipts",
+      "title": "Receipts",
+      "icon": "Droplets",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-125 · Environmental Sample Collection & Custody.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Receipts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-125-environmental-sample-custody-app",
+          "table": "receipts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "trip_id": "trip_id",
+            "site_id": "site_id",
+            "received_date": "received_date",
+            "received_by": "received_by",
+            "lab_job_ref": "lab_job_ref",
+            "arrival_temp_x10": "arrival_temp_x10",
+            "received_codes_json": "received_codes_json",
+            "missing_codes_json": "missing_codes_json",
+            "unexpected_codes_json": "unexpected_codes_json",
+            "received_count": "received_count",
+            "missing_count": "missing_count",
+            "mismatched_count": "mismatched_count",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by",
+            "lab_report_url": "lab_report_url",
+            "intake_fee_cents": "intake_fee_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-125 · Environmental Sample Collection & Custody application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Receipts",
+          "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-125 · Environmental Sample Collection & Custody. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "received_date",
+          "type": "date",
+          "label": "Received Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "received_by",
+          "type": "short_text",
+          "label": "Received By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lab_job_ref",
+          "type": "short_text",
+          "label": "Lab Job Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "arrival_temp_x10",
+          "type": "number",
+          "label": "Arrival Temp X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_codes_json",
+          "type": "long_text",
+          "label": "Received Codes Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "missing_codes_json",
+          "type": "long_text",
+          "label": "Missing Codes Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unexpected_codes_json",
+          "type": "long_text",
+          "label": "Unexpected Codes Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_count",
+          "type": "number",
+          "label": "Received Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "missing_count",
+          "type": "number",
+          "label": "Missing Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mismatched_count",
+          "type": "number",
+          "label": "Mismatched Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lab_report_url",
+          "type": "url",
+          "label": "Lab Report URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intake_fee_cents",
+          "type": "number",
+          "label": "Intake Fee (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Receipts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Receipts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:receipts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Receipts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:receipts",
+                "titleField": "lab_job_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-125-environmental-sample-custody-app",
+      "name": "FL-125 · Environmental Sample Collection & Custody",
+      "description": "Field sampling and chain-of-custody ledger where environmental officers log sampling sites, field trips, samples, assigned containers, custody handovers and laboratory intake receipts, ensuring any missing container remains flagged when the rest of a shipment arrives and cannot be silently closed.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-125-environmental-sample-custody-forms",
+      "name": "FL-125 · Environmental Sample Collection & Custody Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-125 · Environmental Sample Collection & Custody's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-125-environmental-sample-custody-app",
+        "linkedSoftnAppId": "@packApp:fl-125-environmental-sample-custody-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "sites",
+          "displayName": "Sites",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "trips",
+          "displayName": "Trips",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "samples",
+          "displayName": "Samples",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "containers",
+          "displayName": "Containers",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "transfers",
+          "displayName": "Transfers",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "receipts",
+          "displayName": "Receipts",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_sites",
+          "kind": "chart",
+          "name": "Total Sites",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_sites",
+          "kind": "chart",
+          "name": "Sites by Status",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_trips",
+          "kind": "chart",
+          "name": "Total Trips",
+          "spec": {
+            "formId": "@pack:trips",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_trips",
+          "kind": "chart",
+          "name": "Trips by Status",
+          "spec": {
+            "formId": "@pack:trips",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_samples",
+          "kind": "chart",
+          "name": "Total Samples",
+          "spec": {
+            "formId": "@pack:samples",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_containers",
+          "kind": "chart",
+          "name": "Total Containers",
+          "spec": {
+            "formId": "@pack:containers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Trips",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Trips by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Samples",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:samples",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Containers",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:containers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "samples",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "samples",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "containers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "containers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "samples",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "samples",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "containers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "containers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "transfers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "receipts",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

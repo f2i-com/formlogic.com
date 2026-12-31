@@ -1,0 +1,65 @@
+{
+    "id": "fl-297-produce-grading-grower-sales-returns",
+    "slug": "fl-297-produce-grading-grower-sales-returns",
+    "catalogueId": "FL-297",
+    "name": "Produce Grading & Grower Sales Returns",
+    "shortName": "Produce Grading & Grower Sales Returns",
+    "description": "Carry post-packing crate identities through shared grade pools and part-sales. Allocate proceeds, commissions, and remaining unsold weights back to growers and issue separate grower return statements.",
+    "icon": "Sprout",
+    "category": "Agriculture and community",
+    "tags": [
+        "fl-297",
+        "produce-grading",
+        "grower-returns",
+        "grade-pools",
+        "crate-traceability",
+        "consignment-statements"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-297-produce-grading-grower-sales-returns.softn",
+    "softnArchiveSha256": "856d97f0d28df76f219851fff2c29fdfe9f82ed488550cf13679ad83d4ecf695",
+    "softnPackAppId": "fl-297-produce-grading-grower-sales-returns-app",
+    "formsPackAppId": "fl-297-produce-grading-grower-sales-returns-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "growers": 3,
+            "grades": 3,
+            "pools": 3,
+            "intakes": 7,
+            "sales": 4,
+            "allocations": 10
+        }
+    },
+    "tables": [
+        "growers",
+        "grades",
+        "pools",
+        "intakes",
+        "sales",
+        "allocations"
+    ],
+    "writableTables": [
+        "growers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

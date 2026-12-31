@@ -1,0 +1,68 @@
+{
+    "id": "fl-469-business-app-finder-suite-planner",
+    "slug": "fl-469-business-app-finder-suite-planner",
+    "catalogueId": "FL-469",
+    "name": "Business App Finder",
+    "shortName": "Business App Finder",
+    "description": "Guide business owners and consultants across the 500-entry FormLogic catalogue (281 verified marketplace listings and 219 proposed concepts) before installation. Retain installed apps without duplication, require reviewed capability matches and listing rechecks, separate proposal-only gaps from available apps, preview the exact tasks uncovered when removing a suggestion, and export an adoption rollout checklist with zero automatic provisioning.",
+    "icon": "Compass",
+    "category": "Software subscriptions and app selection",
+    "tags": [
+        "fl-469",
+        "app-finder",
+        "suite-planner",
+        "rollout-checklist",
+        "catalogue",
+        "software-selection",
+        "gap-analysis"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-469-business-app-finder-suite-planner.softn",
+    "softnArchiveSha256": "fb3290e141cde4b976c149a0361eed40ecc7d7fad59cc6114b355f7779fcc469",
+    "softnPackAppId": "fl-469-business-app-finder-suite-planner-app",
+    "formsPackAppId": "fl-469-business-app-finder-suite-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "catalogue_entries": 500,
+            "suite_plans": 2,
+            "business_tasks": 7,
+            "installed_references": 2,
+            "capability_matches": 6,
+            "coverage_gaps": 3,
+            "rollout_checklists": 1
+        }
+    },
+    "tables": [
+        "suite_plans",
+        "catalogue_entries",
+        "business_tasks",
+        "installed_references",
+        "capability_matches",
+        "coverage_gaps",
+        "rollout_checklists"
+    ],
+    "writableTables": [
+        "suite_plans"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

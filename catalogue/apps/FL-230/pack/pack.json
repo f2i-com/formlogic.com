@@ -1,0 +1,41 @@
+{
+  "id": "fl-230-induction-mentoring-programmes",
+  "slug": "fl-230-induction-mentoring-programmes",
+  "catalogueId": "FL-230",
+  "name": "Professional Induction & Mentoring Programmes",
+  "shortName": "Professional Induction & Mentoring Programmes",
+  "description": "Induction cohorts, mentor capacity & interest matching, mentee goals, acceptance tracking, meeting timelines, shared action items, and author-only private reflections excluded from all coordinator activity exports.",
+  "icon": "Users",
+  "category": "Professional & advisory services",
+  "tags": [
+    "mentor matching",
+    "graduate programme",
+    "induction",
+    "mentoring",
+    "private reflections",
+    "advisory"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-230-induction-mentoring-programmes.softn",
+  "softnArchiveSha256": "41bcca9fbe1816b168c54a0ba365a1016ec859845ae84d8153d03c830146f394",
+  "softnPackAppId": "fl-230-induction-mentoring-programmes-app",
+  "formsPackAppId": "fl-230-induction-mentoring-programmes-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "cohorts",
+    "mentors",
+    "mentees",
+    "matches",
+    "meetings",
+    "actions"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,2090 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-294-client-data-handover-export-verification",
+        "name": "Client Data Handover & Export Verification (SoftN + Forms)",
+        "description": "Prepare versioned delivery manifests by dataset, compare source and recipient counts, flag missing groups, and record exact per-version client handover sign-offs.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-294",
+            "data-handover",
+            "export-verification",
+            "agencies",
+            "client-offboarding",
+            "manifests",
+            "sign-off"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "projects",
+            "title": "Projects",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"projects\" in Client Data Handover & Export Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Projects",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-294-client-data-handover-export-verification-app",
+                    "table": "projects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "project_code": "project_code",
+                        "client_name": "client_name",
+                        "project_name": "project_name",
+                        "incoming_provider_name": "incoming_provider_name",
+                        "incoming_provider_contact": "incoming_provider_contact",
+                        "incoming_provider_email": "incoming_provider_email",
+                        "handover_lead": "handover_lead",
+                        "target_cutover_date": "target_cutover_date",
+                        "portal_url": "portal_url",
+                        "retainer_fee_cents": "retainer_fee_cents",
+                        "notes": "notes",
+                        "transition_ref": "transition_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Projects",
+                    "description": "Synced live to SQLite table \"projects\" in Client Data Handover & Export Verification. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_code",
+                    "type": "short_text",
+                    "label": "Project Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_name",
+                    "type": "short_text",
+                    "label": "Project Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_provider_name",
+                    "type": "short_text",
+                    "label": "Incoming Provider Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_provider_contact",
+                    "type": "short_text",
+                    "label": "Incoming Provider Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_provider_email",
+                    "type": "email",
+                    "label": "Incoming Provider Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_lead",
+                    "type": "short_text",
+                    "label": "Handover Lead",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_cutover_date",
+                    "type": "date",
+                    "label": "Target Cutover Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retainer_fee_cents",
+                    "type": "number",
+                    "label": "Retainer Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transition_ref",
+                    "type": "short_text",
+                    "label": "Transition Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:projects",
+                                "titleField": "workspace_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "datasets",
+            "title": "Datasets",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"datasets\" in Client Data Handover & Export Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Datasets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-294-client-data-handover-export-verification-app",
+                    "table": "datasets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "project_id": "project_id",
+                        "dataset_code": "dataset_code",
+                        "dataset_name": "dataset_name",
+                        "group_category": "group_category",
+                        "source_system": "source_system",
+                        "export_format": "export_format",
+                        "expected_record_count": "expected_record_count",
+                        "owner_name": "owner_name",
+                        "status": "status",
+                        "latest_version_number": "latest_version_number",
+                        "latest_source_records": "latest_source_records",
+                        "latest_confirmed_records": "latest_confirmed_records",
+                        "latest_unresolved_records": "latest_unresolved_records",
+                        "open_discrepancies_count": "open_discrepancies_count",
+                        "notes": "notes",
+                        "retention_policy": "retention_policy"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Client Data Handover & Export Verification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Datasets",
+                    "description": "Read-only reporting view bound to SQLite table \"datasets\" in Client Data Handover & Export Verification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dataset_code",
+                    "type": "short_text",
+                    "label": "Dataset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dataset_name",
+                    "type": "short_text",
+                    "label": "Dataset Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "group_category",
+                    "type": "short_text",
+                    "label": "Group Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_system",
+                    "type": "short_text",
+                    "label": "Source System",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "export_format",
+                    "type": "short_text",
+                    "label": "Export Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_record_count",
+                    "type": "number",
+                    "label": "Expected Record Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_version_number",
+                    "type": "number",
+                    "label": "Latest Version Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_source_records",
+                    "type": "number",
+                    "label": "Latest Source Records",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_confirmed_records",
+                    "type": "number",
+                    "label": "Latest Confirmed Records",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_unresolved_records",
+                    "type": "number",
+                    "label": "Latest Unresolved Records",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_discrepancies_count",
+                    "type": "number",
+                    "label": "Open Discrepancies Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retention_policy",
+                    "type": "short_text",
+                    "label": "Retention Policy",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Datasets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:datasets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Datasets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:datasets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Datasets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:datasets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "export-versions",
+            "title": "Export Versions",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"export_versions\" in Client Data Handover & Export Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Export Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-294-client-data-handover-export-verification-app",
+                    "table": "export_versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "project_id": "project_id",
+                        "dataset_id": "dataset_id",
+                        "export_code": "export_code",
+                        "version_number": "version_number",
+                        "supersedes_export_id": "supersedes_export_id",
+                        "manifest_date": "manifest_date",
+                        "archive_file_ref": "archive_file_ref",
+                        "manifest_url": "manifest_url",
+                        "file_sha256": "file_sha256",
+                        "group_breakdown_json": "group_breakdown_json",
+                        "prepared_by": "prepared_by",
+                        "source_record_count": "source_record_count",
+                        "has_receipt": "has_receipt",
+                        "receipts_count": "receipts_count",
+                        "confirmed_record_count": "confirmed_record_count",
+                        "missing_record_count": "missing_record_count",
+                        "extra_record_count": "extra_record_count",
+                        "unresolved_record_count": "unresolved_record_count",
+                        "open_discrepancies_count": "open_discrepancies_count",
+                        "sign_offs_count": "sign_offs_count",
+                        "verification_status": "verification_status",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "voided_by": "voided_by",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "checksum_algorithm": "checksum_algorithm"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Client Data Handover & Export Verification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Export Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"export_versions\" in Client Data Handover & Export Verification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dataset_id",
+                    "type": "linked_record",
+                    "label": "Dataset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:datasets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "export_code",
+                    "type": "short_text",
+                    "label": "Export Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "version_number",
+                    "type": "number",
+                    "label": "Version Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_export_id",
+                    "type": "number",
+                    "label": "Supersedes Export",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_date",
+                    "type": "date",
+                    "label": "Manifest Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "archive_file_ref",
+                    "type": "short_text",
+                    "label": "Archive File Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_url",
+                    "type": "url",
+                    "label": "Manifest URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_sha256",
+                    "type": "short_text",
+                    "label": "File Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "group_breakdown_json",
+                    "type": "long_text",
+                    "label": "Group Breakdown Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_by",
+                    "type": "short_text",
+                    "label": "Prepared By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_record_count",
+                    "type": "number",
+                    "label": "Source Record Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "has_receipt",
+                    "type": "number",
+                    "label": "Has Receipt",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipts_count",
+                    "type": "number",
+                    "label": "Receipts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_record_count",
+                    "type": "number",
+                    "label": "Confirmed Record Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_record_count",
+                    "type": "number",
+                    "label": "Missing Record Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extra_record_count",
+                    "type": "number",
+                    "label": "Extra Record Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unresolved_record_count",
+                    "type": "number",
+                    "label": "Unresolved Record Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_discrepancies_count",
+                    "type": "number",
+                    "label": "Open Discrepancies Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sign_offs_count",
+                    "type": "number",
+                    "label": "Sign Offs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_status",
+                    "type": "short_text",
+                    "label": "Verification Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_algorithm",
+                    "type": "short_text",
+                    "label": "Checksum Algorithm",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Export Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:export-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Export Versions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:export-versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Export Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:export-versions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "receipts",
+            "title": "Receipts",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in Client Data Handover & Export Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-294-client-data-handover-export-verification-app",
+                    "table": "receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "project_id": "project_id",
+                        "dataset_id": "dataset_id",
+                        "export_version_id": "export_version_id",
+                        "receipt_code": "receipt_code",
+                        "received_date": "received_date",
+                        "recipient_name": "recipient_name",
+                        "recipient_org": "recipient_org",
+                        "recipient_email": "recipient_email",
+                        "confirmed_record_count": "confirmed_record_count",
+                        "confirmed_file_sha256": "confirmed_file_sha256",
+                        "confirmed_groups_json": "confirmed_groups_json",
+                        "missing_groups_json": "missing_groups_json",
+                        "source_count_snapshot": "source_count_snapshot",
+                        "variance_count": "variance_count",
+                        "unresolved_count": "unresolved_count",
+                        "checksum_match": "checksum_match",
+                        "status": "status",
+                        "recorded_by": "recorded_by",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "verification_tool": "verification_tool"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Client Data Handover & Export Verification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in Client Data Handover & Export Verification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dataset_id",
+                    "type": "linked_record",
+                    "label": "Dataset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:datasets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "export_version_id",
+                    "type": "linked_record",
+                    "label": "Export Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:export-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_name",
+                    "type": "short_text",
+                    "label": "Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_org",
+                    "type": "short_text",
+                    "label": "Recipient Org",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_email",
+                    "type": "email",
+                    "label": "Recipient Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_record_count",
+                    "type": "number",
+                    "label": "Confirmed Record Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_file_sha256",
+                    "type": "short_text",
+                    "label": "Confirmed File Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_groups_json",
+                    "type": "long_text",
+                    "label": "Confirmed Groups Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_groups_json",
+                    "type": "long_text",
+                    "label": "Missing Groups Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_count_snapshot",
+                    "type": "number",
+                    "label": "Source Count Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_count",
+                    "type": "number",
+                    "label": "Variance Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unresolved_count",
+                    "type": "number",
+                    "label": "Unresolved Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_match",
+                    "type": "number",
+                    "label": "Checksum Match",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_tool",
+                    "type": "short_text",
+                    "label": "Verification Tool",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:receipts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "discrepancies",
+            "title": "Discrepancies",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"discrepancies\" in Client Data Handover & Export Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Discrepancies",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-294-client-data-handover-export-verification-app",
+                    "table": "discrepancies",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "project_id": "project_id",
+                        "dataset_id": "dataset_id",
+                        "export_version_id": "export_version_id",
+                        "receipt_id": "receipt_id",
+                        "discrepancy_code": "discrepancy_code",
+                        "discrepancy_type": "discrepancy_type",
+                        "group_name": "group_name",
+                        "affected_record_count": "affected_record_count",
+                        "severity": "severity",
+                        "description": "description",
+                        "status": "status",
+                        "resolution_export_version_id": "resolution_export_version_id",
+                        "resolution_notes": "resolution_notes",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "reported_by": "reported_by",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "remediation_ticket_ref": "remediation_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Client Data Handover & Export Verification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Discrepancies",
+                    "description": "Read-only reporting view bound to SQLite table \"discrepancies\" in Client Data Handover & Export Verification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dataset_id",
+                    "type": "linked_record",
+                    "label": "Dataset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:datasets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "export_version_id",
+                    "type": "linked_record",
+                    "label": "Export Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:export-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:receipts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "discrepancy_code",
+                    "type": "short_text",
+                    "label": "Discrepancy Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discrepancy_type",
+                    "type": "short_text",
+                    "label": "Discrepancy Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "group_name",
+                    "type": "short_text",
+                    "label": "Group Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_record_count",
+                    "type": "number",
+                    "label": "Affected Record Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_export_version_id",
+                    "type": "number",
+                    "label": "Resolution Export Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_by",
+                    "type": "short_text",
+                    "label": "Reported By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remediation_ticket_ref",
+                    "type": "short_text",
+                    "label": "Remediation Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Discrepancies",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:discrepancies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Discrepancies by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:discrepancies",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Discrepancies",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:discrepancies",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sign-offs",
+            "title": "Sign Offs",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sign_offs\" in Client Data Handover & Export Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sign Offs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-294-client-data-handover-export-verification-app",
+                    "table": "sign_offs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "project_id": "project_id",
+                        "dataset_id": "dataset_id",
+                        "export_version_id": "export_version_id",
+                        "receipt_id": "receipt_id",
+                        "sign_off_code": "sign_off_code",
+                        "sign_off_type": "sign_off_type",
+                        "signed_date": "signed_date",
+                        "signatory_name": "signatory_name",
+                        "signatory_role": "signatory_role",
+                        "signatory_org": "signatory_org",
+                        "source_count_at_signoff": "source_count_at_signoff",
+                        "confirmed_count_at_signoff": "confirmed_count_at_signoff",
+                        "unresolved_count_at_signoff": "unresolved_count_at_signoff",
+                        "manifest_sha256_at_signoff": "manifest_sha256_at_signoff",
+                        "acceptance_notes": "acceptance_notes",
+                        "status": "status",
+                        "recorded_by": "recorded_by",
+                        "certificate_ref": "certificate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Client Data Handover & Export Verification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sign Offs",
+                    "description": "Read-only reporting view bound to SQLite table \"sign_offs\" in Client Data Handover & Export Verification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dataset_id",
+                    "type": "linked_record",
+                    "label": "Dataset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:datasets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "export_version_id",
+                    "type": "linked_record",
+                    "label": "Export Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:export-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:receipts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sign_off_code",
+                    "type": "short_text",
+                    "label": "Sign Off Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sign_off_type",
+                    "type": "short_text",
+                    "label": "Sign Off Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_date",
+                    "type": "date",
+                    "label": "Signed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signatory_name",
+                    "type": "short_text",
+                    "label": "Signatory Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signatory_role",
+                    "type": "short_text",
+                    "label": "Signatory Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signatory_org",
+                    "type": "short_text",
+                    "label": "Signatory Org",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_count_at_signoff",
+                    "type": "number",
+                    "label": "Source Count At Signoff",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_count_at_signoff",
+                    "type": "number",
+                    "label": "Confirmed Count At Signoff",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unresolved_count_at_signoff",
+                    "type": "number",
+                    "label": "Unresolved Count At Signoff",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_sha256_at_signoff",
+                    "type": "short_text",
+                    "label": "Manifest Sha256 At Signoff",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acceptance_notes",
+                    "type": "long_text",
+                    "label": "Acceptance Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "certificate_ref",
+                    "type": "short_text",
+                    "label": "Certificate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sign Offs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sign-offs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sign Offs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sign-offs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sign Offs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sign-offs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-294-client-data-handover-export-verification-app",
+            "name": "Client Data Handover & Export Verification",
+            "description": "Prepare versioned delivery manifests by dataset, compare source and recipient counts, flag missing groups, and record exact per-version client handover sign-offs.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-294-client-data-handover-export-verification-forms",
+            "name": "Client Data Handover & Export Verification Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Client Data Handover & Export Verification's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-294-client-data-handover-export-verification-app",
+                "linkedSoftnAppId": "@packApp:fl-294-client-data-handover-export-verification-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "projects",
+                    "displayName": "Projects",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "datasets",
+                    "displayName": "Datasets",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "export-versions",
+                    "displayName": "Export Versions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "receipts",
+                    "displayName": "Receipts",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "discrepancies",
+                    "displayName": "Discrepancies",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sign-offs",
+                    "displayName": "Sign Offs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_projects",
+                    "kind": "chart",
+                    "name": "Total Projects",
+                    "spec": {
+                        "formId": "@pack:projects",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_datasets",
+                    "kind": "chart",
+                    "name": "Total Datasets",
+                    "spec": {
+                        "formId": "@pack:datasets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_datasets",
+                    "kind": "chart",
+                    "name": "Datasets by Status",
+                    "spec": {
+                        "formId": "@pack:datasets",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_export_versions",
+                    "kind": "chart",
+                    "name": "Total Export Versions",
+                    "spec": {
+                        "formId": "@pack:export-versions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_receipts",
+                    "kind": "chart",
+                    "name": "Total Receipts",
+                    "spec": {
+                        "formId": "@pack:receipts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Datasets",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:datasets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Datasets by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:datasets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Export Versions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:export-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Receipts",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "datasets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "datasets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "export-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "export-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "discrepancies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "discrepancies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sign-offs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sign-offs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "datasets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "datasets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "export-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "export-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "discrepancies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "discrepancies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sign-offs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sign-offs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

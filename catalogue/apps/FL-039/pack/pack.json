@@ -1,0 +1,42 @@
+{
+  "id": "fl-039-newspaper-delivery-rounds",
+  "slug": "fl-039-newspaper-delivery-rounds",
+  "catalogueId": "FL-039",
+  "name": "Newspaper & Subscription Delivery Rounds",
+  "shortName": "Newspaper & Subscription Delivery Rounds",
+  "description": "Australian newsagency home delivery round manager with weekday title subscriptions, holiday pause auto-resume, tomorrow's bundle tally, walking-order carrier run sheets, substitute driver missed-delivery reconciliation, and manual account billing.",
+  "icon": "Newspaper",
+  "category": "Removals, freight & delivery",
+  "tags": [
+    "home delivery",
+    "paper routes"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-039-newspaper-delivery-rounds.softn",
+  "softnArchiveSha256": "bf869bf1423a75210b70aba2bd2bc317936f70b39988e98b8f0a343e383b91eb",
+  "softnPackAppId": "fl-039-newspaper-delivery-rounds-app",
+  "formsPackAppId": "fl-039-newspaper-delivery-rounds-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "rounds",
+    "titles",
+    "households",
+    "subscriptions",
+    "pauses",
+    "runs",
+    "run_drops",
+    "run_pauses",
+    "misses",
+    "account_ledger",
+    "payments"
+  ],
+  "formCount": 11,
+  "appCount": 2,
+  "screenshots": []
+}

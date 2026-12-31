@@ -1,0 +1,2337 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-393-artwork-conservation-treatment-records",
+        "name": "Artwork Conservation Treatment Records (SoftN + Forms)",
+        "description": "Annotate a condition image, compare proposed conservation work with owner authorisation, capture before-and-after photographic evidence by area, flag remaining work after consent withdrawal, and export cost-redacted treatment histories.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-393"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "artwork-objects",
+            "title": "Artwork Objects",
+            "icon": "Palette",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"artwork_objects\" in Artwork Conservation Treatment Records.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Artwork Objects",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-393-artwork-conservation-treatment-records-app",
+                    "table": "artwork_objects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "object_code": "object_code",
+                        "title": "title",
+                        "artist_maker": "artist_maker",
+                        "object_type": "object_type",
+                        "creation_period": "creation_period",
+                        "dimensions_text": "dimensions_text",
+                        "medium_support": "medium_support",
+                        "owner_institution": "owner_institution",
+                        "owner_contact_name": "owner_contact_name",
+                        "owner_email": "owner_email",
+                        "condition_image_url": "condition_image_url",
+                        "intake_date": "intake_date",
+                        "public_notes": "public_notes",
+                        "accession_ref": "accession_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Artwork Objects",
+                    "description": "Synced live to SQLite table \"artwork_objects\" in Artwork Conservation Treatment Records. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "object_code",
+                    "type": "short_text",
+                    "label": "Object Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "artist_maker",
+                    "type": "short_text",
+                    "label": "Artist Maker",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "object_type",
+                    "type": "short_text",
+                    "label": "Object Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "creation_period",
+                    "type": "short_text",
+                    "label": "Creation Period",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dimensions_text",
+                    "type": "short_text",
+                    "label": "Dimensions Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "medium_support",
+                    "type": "short_text",
+                    "label": "Medium Support",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_institution",
+                    "type": "short_text",
+                    "label": "Owner Institution",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_contact_name",
+                    "type": "short_text",
+                    "label": "Owner Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_email",
+                    "type": "email",
+                    "label": "Owner Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_image_url",
+                    "type": "url",
+                    "label": "Condition Image URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accession_ref",
+                    "type": "short_text",
+                    "label": "Accession Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Artwork Objects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:artwork-objects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Artwork Objects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:artwork-objects",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "condition-areas",
+            "title": "Condition Areas",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"condition_areas\" in Artwork Conservation Treatment Records.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Condition Areas",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-393-artwork-conservation-treatment-records-app",
+                    "table": "condition_areas",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "area_code": "area_code",
+                        "object_id": "object_id",
+                        "area_label": "area_label",
+                        "zone_ref": "zone_ref",
+                        "condition_issue": "condition_issue",
+                        "severity": "severity",
+                        "coord_x_bps": "coord_x_bps",
+                        "coord_y_bps": "coord_y_bps",
+                        "width_bps": "width_bps",
+                        "height_bps": "height_bps",
+                        "pin_colour": "pin_colour",
+                        "condition_notes": "condition_notes",
+                        "authorisation_status": "authorisation_status",
+                        "work_list_status": "work_list_status",
+                        "remaining_work_flagged": "remaining_work_flagged",
+                        "flagged_reason": "flagged_reason",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "mapping_grid_ref": "mapping_grid_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Artwork Conservation Treatment Records application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Condition Areas",
+                    "description": "Read-only reporting view bound to SQLite table \"condition_areas\" in Artwork Conservation Treatment Records. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_code",
+                    "type": "short_text",
+                    "label": "Area Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "object_id",
+                    "type": "linked_record",
+                    "label": "Object",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artwork-objects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "area_label",
+                    "type": "short_text",
+                    "label": "Area Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_ref",
+                    "type": "short_text",
+                    "label": "Zone Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_issue",
+                    "type": "short_text",
+                    "label": "Condition Issue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coord_x_bps",
+                    "type": "number",
+                    "label": "Coord X Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coord_y_bps",
+                    "type": "number",
+                    "label": "Coord Y Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_bps",
+                    "type": "number",
+                    "label": "Width Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_bps",
+                    "type": "number",
+                    "label": "Height Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pin_colour",
+                    "type": "short_text",
+                    "label": "Pin Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_notes",
+                    "type": "long_text",
+                    "label": "Condition Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "authorisation_status",
+                    "type": "short_text",
+                    "label": "Authorisation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_list_status",
+                    "type": "short_text",
+                    "label": "Work List Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_work_flagged",
+                    "type": "number",
+                    "label": "Remaining Work Flagged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_reason",
+                    "type": "long_text",
+                    "label": "Flagged Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mapping_grid_ref",
+                    "type": "short_text",
+                    "label": "Mapping Grid Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Condition Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:condition-areas",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Condition Areas by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:condition-areas",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Condition Areas",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:condition-areas",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "treatment-proposals",
+            "title": "Treatment Proposals",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"treatment_proposals\" in Artwork Conservation Treatment Records.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Treatment Proposals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-393-artwork-conservation-treatment-records-app",
+                    "table": "treatment_proposals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "proposal_code": "proposal_code",
+                        "object_id": "object_id",
+                        "area_id": "area_id",
+                        "proposal_version_no": "proposal_version_no",
+                        "proposed_method": "proposed_method",
+                        "materials_spec": "materials_spec",
+                        "reversibility_notes": "reversibility_notes",
+                        "risk_notes": "risk_notes",
+                        "estimated_hours_tenths": "estimated_hours_tenths",
+                        "currency": "currency",
+                        "client_quote_cents": "client_quote_cents",
+                        "internal_labour_cost_cents": "internal_labour_cost_cents",
+                        "internal_material_cost_cents": "internal_material_cost_cents",
+                        "internal_total_cost_cents": "internal_total_cost_cents",
+                        "content_sha256": "content_sha256",
+                        "submitted_by": "submitted_by",
+                        "submitted_at": "submitted_at",
+                        "was_locked": "was_locked",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "spec_sheet_ref": "spec_sheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Artwork Conservation Treatment Records application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Treatment Proposals",
+                    "description": "Read-only reporting view bound to SQLite table \"treatment_proposals\" in Artwork Conservation Treatment Records. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposal_code",
+                    "type": "short_text",
+                    "label": "Proposal Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "object_id",
+                    "type": "linked_record",
+                    "label": "Object",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artwork-objects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "area_id",
+                    "type": "linked_record",
+                    "label": "Area",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:condition-areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "proposal_version_no",
+                    "type": "number",
+                    "label": "Proposal Version No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_method",
+                    "type": "short_text",
+                    "label": "Proposed Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "materials_spec",
+                    "type": "short_text",
+                    "label": "Materials Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversibility_notes",
+                    "type": "long_text",
+                    "label": "Reversibility Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "risk_notes",
+                    "type": "long_text",
+                    "label": "Risk Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_hours_tenths",
+                    "type": "number",
+                    "label": "Estimated Hours Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_quote_cents",
+                    "type": "number",
+                    "label": "Client Quote (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_labour_cost_cents",
+                    "type": "number",
+                    "label": "Internal Labour Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_material_cost_cents",
+                    "type": "number",
+                    "label": "Internal Material Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_total_cost_cents",
+                    "type": "number",
+                    "label": "Internal Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "content_sha256",
+                    "type": "short_text",
+                    "label": "Content Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_by",
+                    "type": "short_text",
+                    "label": "Submitted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_at",
+                    "type": "short_text",
+                    "label": "Submitted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_ref",
+                    "type": "short_text",
+                    "label": "Spec Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Treatment Proposals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:treatment-proposals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Treatment Proposals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:treatment-proposals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Treatment Proposals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:treatment-proposals",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "owner-consents",
+            "title": "Owner Consents",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"owner_consents\" in Artwork Conservation Treatment Records.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Owner Consents",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-393-artwork-conservation-treatment-records-app",
+                    "table": "owner_consents",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "consent_code": "consent_code",
+                        "object_id": "object_id",
+                        "area_id": "area_id",
+                        "proposal_id": "proposal_id",
+                        "decision": "decision",
+                        "authorised_by_name": "authorised_by_name",
+                        "authorised_by_role": "authorised_by_role",
+                        "authorisation_ref": "authorisation_ref",
+                        "decision_date": "decision_date",
+                        "conditions_note": "conditions_note",
+                        "proposal_sha256_at_decision": "proposal_sha256_at_decision",
+                        "decided_by_user_id": "decided_by_user_id",
+                        "decided_at": "decided_at",
+                        "withdrawal_reason": "withdrawal_reason",
+                        "withdrawn_by_name": "withdrawn_by_name",
+                        "withdrawn_by_user_id": "withdrawn_by_user_id",
+                        "withdrawal_date": "withdrawal_date",
+                        "withdrawn_at": "withdrawn_at",
+                        "status": "status",
+                        "signatory_ref": "signatory_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Artwork Conservation Treatment Records application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Owner Consents",
+                    "description": "Read-only reporting view bound to SQLite table \"owner_consents\" in Artwork Conservation Treatment Records. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consent_code",
+                    "type": "short_text",
+                    "label": "Consent Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "object_id",
+                    "type": "linked_record",
+                    "label": "Object",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artwork-objects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "area_id",
+                    "type": "linked_record",
+                    "label": "Area",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:condition-areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "proposal_id",
+                    "type": "linked_record",
+                    "label": "Proposal",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:treatment-proposals",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_by_name",
+                    "type": "short_text",
+                    "label": "Authorised By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_by_role",
+                    "type": "short_text",
+                    "label": "Authorised By Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "authorisation_ref",
+                    "type": "short_text",
+                    "label": "Authorisation Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "conditions_note",
+                    "type": "short_text",
+                    "label": "Conditions Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposal_sha256_at_decision",
+                    "type": "short_text",
+                    "label": "Proposal Sha256 At Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_user_id",
+                    "type": "short_text",
+                    "label": "Decided By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdrawal_reason",
+                    "type": "long_text",
+                    "label": "Withdrawal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdrawn_by_name",
+                    "type": "short_text",
+                    "label": "Withdrawn By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdrawn_by_user_id",
+                    "type": "short_text",
+                    "label": "Withdrawn By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdrawal_date",
+                    "type": "date",
+                    "label": "Withdrawal Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdrawn_at",
+                    "type": "short_text",
+                    "label": "Withdrawn At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signatory_ref",
+                    "type": "short_text",
+                    "label": "Signatory Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Owner Consents",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:owner-consents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Owner Consents by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:owner-consents",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Owner Consents",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:owner-consents",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "interventions",
+            "title": "Interventions",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"interventions\" in Artwork Conservation Treatment Records.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Interventions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-393-artwork-conservation-treatment-records-app",
+                    "table": "interventions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "intervention_code": "intervention_code",
+                        "object_id": "object_id",
+                        "area_id": "area_id",
+                        "proposal_id": "proposal_id",
+                        "consent_id": "consent_id",
+                        "performed_date": "performed_date",
+                        "conservator_name": "conservator_name",
+                        "work_performed": "work_performed",
+                        "materials_used": "materials_used",
+                        "hours_spent_tenths": "hours_spent_tenths",
+                        "stage_status": "stage_status",
+                        "halted_by_withdrawal": "halted_by_withdrawal",
+                        "currency": "currency",
+                        "internal_labour_cost_cents": "internal_labour_cost_cents",
+                        "internal_material_cost_cents": "internal_material_cost_cents",
+                        "internal_total_cost_cents": "internal_total_cost_cents",
+                        "private_bench_notes": "private_bench_notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "solvent_batch_ref": "solvent_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Artwork Conservation Treatment Records application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Interventions",
+                    "description": "Read-only reporting view bound to SQLite table \"interventions\" in Artwork Conservation Treatment Records. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intervention_code",
+                    "type": "short_text",
+                    "label": "Intervention Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "object_id",
+                    "type": "linked_record",
+                    "label": "Object",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artwork-objects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "area_id",
+                    "type": "linked_record",
+                    "label": "Area",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:condition-areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "proposal_id",
+                    "type": "linked_record",
+                    "label": "Proposal",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:treatment-proposals",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "consent_id",
+                    "type": "linked_record",
+                    "label": "Consent",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:owner-consents",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "performed_date",
+                    "type": "date",
+                    "label": "Performed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "conservator_name",
+                    "type": "short_text",
+                    "label": "Conservator Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_performed",
+                    "type": "short_text",
+                    "label": "Work Performed",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "materials_used",
+                    "type": "short_text",
+                    "label": "Materials Used",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hours_spent_tenths",
+                    "type": "number",
+                    "label": "Hours Spent Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_status",
+                    "type": "short_text",
+                    "label": "Stage Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "halted_by_withdrawal",
+                    "type": "number",
+                    "label": "Halted By Withdrawal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_labour_cost_cents",
+                    "type": "number",
+                    "label": "Internal Labour Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_material_cost_cents",
+                    "type": "number",
+                    "label": "Internal Material Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_total_cost_cents",
+                    "type": "number",
+                    "label": "Internal Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_bench_notes",
+                    "type": "long_text",
+                    "label": "Private Bench Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "solvent_batch_ref",
+                    "type": "short_text",
+                    "label": "Solvent Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Interventions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interventions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Interventions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interventions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Interventions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:interventions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "evidence-photos",
+            "title": "Evidence Photos",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence_photos\" in Artwork Conservation Treatment Records.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Evidence Photos",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-393-artwork-conservation-treatment-records-app",
+                    "table": "evidence_photos",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "photo_code": "photo_code",
+                        "object_id": "object_id",
+                        "area_id": "area_id",
+                        "intervention_id": "intervention_id",
+                        "stage": "stage",
+                        "caption": "caption",
+                        "captured_date": "captured_date",
+                        "lighting_method": "lighting_method",
+                        "image_url": "image_url",
+                        "camera_ref": "camera_ref",
+                        "viewpoint_note": "viewpoint_note",
+                        "photographer_name": "photographer_name",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "colour_target_ref": "colour_target_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the Artwork Conservation Treatment Records application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Evidence Photos",
+                    "description": "Read-only reporting view bound to SQLite table \"evidence_photos\" in Artwork Conservation Treatment Records. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_code",
+                    "type": "short_text",
+                    "label": "Photo Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "object_id",
+                    "type": "linked_record",
+                    "label": "Object",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artwork-objects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "area_id",
+                    "type": "linked_record",
+                    "label": "Area",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:condition-areas",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "intervention_id",
+                    "type": "linked_record",
+                    "label": "Intervention",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:interventions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "caption",
+                    "type": "short_text",
+                    "label": "Caption",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "captured_date",
+                    "type": "date",
+                    "label": "Captured Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lighting_method",
+                    "type": "short_text",
+                    "label": "Lighting Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "image_url",
+                    "type": "url",
+                    "label": "Image URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "camera_ref",
+                    "type": "short_text",
+                    "label": "Camera Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "viewpoint_note",
+                    "type": "short_text",
+                    "label": "Viewpoint Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photographer_name",
+                    "type": "short_text",
+                    "label": "Photographer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_target_ref",
+                    "type": "short_text",
+                    "label": "Colour Target Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Evidence Photos",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence-photos",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Evidence Photos by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence-photos",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Evidence Photos",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:evidence-photos",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "treatment-reports",
+            "title": "Treatment Reports",
+            "icon": "Palette",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"treatment_reports\" in Artwork Conservation Treatment Records.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Treatment Reports",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-393-artwork-conservation-treatment-records-app",
+                    "table": "treatment_reports",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "report_code": "report_code",
+                        "object_id": "object_id",
+                        "report_title": "report_title",
+                        "currency": "currency",
+                        "areas_count": "areas_count",
+                        "approved_areas_count": "approved_areas_count",
+                        "interventions_count": "interventions_count",
+                        "photos_count": "photos_count",
+                        "flagged_areas_count": "flagged_areas_count",
+                        "snapshot_json": "snapshot_json",
+                        "checksum_sha256": "checksum_sha256",
+                        "issued_by": "issued_by",
+                        "issued_at": "issued_at",
+                        "status": "status",
+                        "dossier_ref": "dossier_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Artwork Conservation Treatment Records application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Treatment Reports",
+                    "description": "Read-only reporting view bound to SQLite table \"treatment_reports\" in Artwork Conservation Treatment Records. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "report_code",
+                    "type": "short_text",
+                    "label": "Report Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "object_id",
+                    "type": "linked_record",
+                    "label": "Object",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:artwork-objects",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "report_title",
+                    "type": "short_text",
+                    "label": "Report Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "areas_count",
+                    "type": "number",
+                    "label": "Areas Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_areas_count",
+                    "type": "number",
+                    "label": "Approved Areas Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "interventions_count",
+                    "type": "number",
+                    "label": "Interventions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photos_count",
+                    "type": "number",
+                    "label": "Photos Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_areas_count",
+                    "type": "number",
+                    "label": "Flagged Areas Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_sha256",
+                    "type": "short_text",
+                    "label": "Checksum Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dossier_ref",
+                    "type": "short_text",
+                    "label": "Dossier Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Treatment Reports",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:treatment-reports",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Treatment Reports by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:treatment-reports",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Treatment Reports",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:treatment-reports",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-393-artwork-conservation-treatment-records-app",
+            "name": "Artwork Conservation Treatment Records",
+            "description": "Annotate a condition image, compare proposed conservation work with owner authorisation, capture before-and-after photographic evidence by area, flag remaining work after consent withdrawal, and export cost-redacted treatment histories.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-393-artwork-conservation-treatment-records-forms",
+            "name": "Artwork Conservation Treatment Records Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Artwork Conservation Treatment Records's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-393-artwork-conservation-treatment-records-app",
+                "linkedSoftnAppId": "@packApp:fl-393-artwork-conservation-treatment-records-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "artwork-objects",
+                    "displayName": "Artwork Objects",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "condition-areas",
+                    "displayName": "Condition Areas",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "treatment-proposals",
+                    "displayName": "Treatment Proposals",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "owner-consents",
+                    "displayName": "Owner Consents",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "interventions",
+                    "displayName": "Interventions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "evidence-photos",
+                    "displayName": "Evidence Photos",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "treatment-reports",
+                    "displayName": "Treatment Reports",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_artwork_objects",
+                    "kind": "chart",
+                    "name": "Total Artwork Objects",
+                    "spec": {
+                        "formId": "@pack:artwork-objects",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_condition_areas",
+                    "kind": "chart",
+                    "name": "Total Condition Areas",
+                    "spec": {
+                        "formId": "@pack:condition-areas",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_condition_areas",
+                    "kind": "chart",
+                    "name": "Condition Areas by Status",
+                    "spec": {
+                        "formId": "@pack:condition-areas",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_treatment_proposals",
+                    "kind": "chart",
+                    "name": "Total Treatment Proposals",
+                    "spec": {
+                        "formId": "@pack:treatment-proposals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_owner_consents",
+                    "kind": "chart",
+                    "name": "Total Owner Consents",
+                    "spec": {
+                        "formId": "@pack:owner-consents",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Artwork Objects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:artwork-objects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Condition Areas",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:condition-areas",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Condition Areas by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:condition-areas",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Treatment Proposals",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:treatment-proposals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Owner Consents",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:owner-consents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "artwork-objects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "artwork-objects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "artwork-objects",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "artwork-objects",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "condition-areas",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "condition-areas",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "treatment-proposals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "treatment-proposals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "owner-consents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "owner-consents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interventions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interventions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence-photos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence-photos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "treatment-reports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "treatment-reports",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "artwork-objects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "artwork-objects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "condition-areas",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "condition-areas",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "treatment-proposals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "treatment-proposals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "owner-consents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "owner-consents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interventions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interventions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence-photos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence-photos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "treatment-reports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "treatment-reports",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

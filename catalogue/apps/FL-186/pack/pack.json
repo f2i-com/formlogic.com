@@ -1,0 +1,40 @@
+{
+  "id": "fl-186-community-garden-plots",
+  "slug": "fl-186-community-garden-plots",
+  "catalogueId": "FL-186",
+  "name": "Community Garden Plot Allocation",
+  "shortName": "Community Garden Plot Allocation",
+  "description": "Community garden allotment desk featuring an interactive Garden Plot Map with independent half-plot (Half A / Half B) exclusivity so releasing one half-plot leaves the other member's allocation completely intact, a prioritisation Waiting List Queue with one-click full or half-bed allocation, full-bed split-release downsizing, seasonal renewals, communal working bee duties, manual plot fee & key deposit tracking, isolated Member Portal, and formula-safe CSV exports.",
+  "icon": "Sprout",
+  "category": "Community organisations & membership",
+  "tags": [
+    "allotments",
+    "garden waiting list",
+    "community garden",
+    "plot allocation"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-186-community-garden-plots.softn",
+  "softnArchiveSha256": "bd29a91f189d25909bdc4d4b80e6b1ac1eed578b0978ca1509b32e58f6b47481",
+  "softnPackAppId": "fl-186-community-garden-plots-app",
+  "formsPackAppId": "fl-186-community-garden-plots-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "periods",
+    "plots",
+    "members",
+    "applications",
+    "allocations",
+    "duties",
+    "plot_fees"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

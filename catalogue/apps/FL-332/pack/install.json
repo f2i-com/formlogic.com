@@ -1,0 +1,1965 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-332-tournament-draws-court-progression",
+        "name": "Tournament Draws & Court Progression (SoftN + Forms)",
+        "description": "Seed knockout brackets with automatic byes, assign courts, progress winners across elimination rounds, and flag downstream matches affected by score corrections for racquet sport clubs and weekend tournament organisers.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-332",
+            "tournament-draws",
+            "knockout-bracket",
+            "court-progression",
+            "racquet-sports",
+            "clubs-and-recreation"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "courts",
+            "title": "Courts",
+            "icon": "Trophy",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"courts\" in Tournament Draws & Court Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Courts",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-332-tournament-draws-court-progression-app",
+                    "table": "courts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "court_code": "court_code",
+                        "court_name": "court_name",
+                        "venue_zone": "venue_zone",
+                        "surface_type": "surface_type",
+                        "lighting_type": "lighting_type",
+                        "court_url": "court_url",
+                        "notes": "notes",
+                        "court_ref": "court_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Courts",
+                    "description": "Synced live to SQLite table \"courts\" in Tournament Draws & Court Progression. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "court_code",
+                    "type": "short_text",
+                    "label": "Court Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "court_name",
+                    "type": "short_text",
+                    "label": "Court Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_zone",
+                    "type": "short_text",
+                    "label": "Venue Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surface_type",
+                    "type": "short_text",
+                    "label": "Surface Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lighting_type",
+                    "type": "short_text",
+                    "label": "Lighting Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "court_url",
+                    "type": "url",
+                    "label": "Court URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "court_ref",
+                    "type": "short_text",
+                    "label": "Court Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Courts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:courts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Courts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:courts",
+                                "titleField": "court_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "divisions",
+            "title": "Divisions",
+            "icon": "Trophy",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"divisions\" in Tournament Draws & Court Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Divisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-332-tournament-draws-court-progression-app",
+                    "table": "divisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "division_code": "division_code",
+                        "division_name": "division_name",
+                        "sport_type": "sport_type",
+                        "bracket_format": "bracket_format",
+                        "draw_size": "draw_size",
+                        "best_of_sets": "best_of_sets",
+                        "tournament_date": "tournament_date",
+                        "entry_fee_cents": "entry_fee_cents",
+                        "prize_pool_cents": "prize_pool_cents",
+                        "referee_name": "referee_name",
+                        "referee_user_id": "referee_user_id",
+                        "seeds_count": "seeds_count",
+                        "byes_count": "byes_count",
+                        "expected_played_matches": "expected_played_matches",
+                        "completed_matches_count": "completed_matches_count",
+                        "flagged_matches_count": "flagged_matches_count",
+                        "champion_seed_id": "champion_seed_id",
+                        "champion_name": "champion_name",
+                        "draw_generated": "draw_generated",
+                        "status": "status",
+                        "notes": "notes",
+                        "sanction_ref": "sanction_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tournament Draws & Court Progression application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Divisions",
+                    "description": "Read-only reporting view bound to SQLite table \"divisions\" in Tournament Draws & Court Progression. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "division_code",
+                    "type": "short_text",
+                    "label": "Division Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "division_name",
+                    "type": "short_text",
+                    "label": "Division Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sport_type",
+                    "type": "short_text",
+                    "label": "Sport Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bracket_format",
+                    "type": "short_text",
+                    "label": "Bracket Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "draw_size",
+                    "type": "number",
+                    "label": "Draw Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "best_of_sets",
+                    "type": "number",
+                    "label": "Best Of Sets",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tournament_date",
+                    "type": "date",
+                    "label": "Tournament Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_fee_cents",
+                    "type": "number",
+                    "label": "Entry Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prize_pool_cents",
+                    "type": "number",
+                    "label": "Prize Pool (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referee_name",
+                    "type": "short_text",
+                    "label": "Referee Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referee_user_id",
+                    "type": "short_text",
+                    "label": "Referee User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seeds_count",
+                    "type": "number",
+                    "label": "Seeds Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "byes_count",
+                    "type": "number",
+                    "label": "Byes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_played_matches",
+                    "type": "number",
+                    "label": "Expected Played Matches",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_matches_count",
+                    "type": "number",
+                    "label": "Completed Matches Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_matches_count",
+                    "type": "number",
+                    "label": "Flagged Matches Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "champion_seed_id",
+                    "type": "number",
+                    "label": "Champion Seed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "champion_name",
+                    "type": "short_text",
+                    "label": "Champion Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "draw_generated",
+                    "type": "number",
+                    "label": "Draw Generated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sanction_ref",
+                    "type": "short_text",
+                    "label": "Sanction Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Divisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:divisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Divisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:divisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Divisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:divisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "seeds",
+            "title": "Seeds",
+            "icon": "Trophy",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"seeds\" in Tournament Draws & Court Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Seeds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-332-tournament-draws-court-progression-app",
+                    "table": "seeds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "seed_code": "seed_code",
+                        "division_id": "division_id",
+                        "seed_number": "seed_number",
+                        "player_name": "player_name",
+                        "club_name": "club_name",
+                        "ranking_points": "ranking_points",
+                        "contact_email": "contact_email",
+                        "player_user_id": "player_user_id",
+                        "entry_paid_cents": "entry_paid_cents",
+                        "bracket_slot": "bracket_slot",
+                        "received_bye": "received_bye",
+                        "eliminated_round": "eliminated_round",
+                        "status": "status",
+                        "notes": "notes",
+                        "member_id_ref": "member_id_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tournament Draws & Court Progression application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Seeds",
+                    "description": "Read-only reporting view bound to SQLite table \"seeds\" in Tournament Draws & Court Progression. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seed_code",
+                    "type": "short_text",
+                    "label": "Seed Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "division_id",
+                    "type": "linked_record",
+                    "label": "Division",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:divisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "seed_number",
+                    "type": "number",
+                    "label": "Seed Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "player_name",
+                    "type": "short_text",
+                    "label": "Player Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "club_name",
+                    "type": "short_text",
+                    "label": "Club Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ranking_points",
+                    "type": "number",
+                    "label": "Ranking Points",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "player_user_id",
+                    "type": "short_text",
+                    "label": "Player User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_paid_cents",
+                    "type": "number",
+                    "label": "Entry Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bracket_slot",
+                    "type": "number",
+                    "label": "Bracket Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_bye",
+                    "type": "number",
+                    "label": "Received Bye",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eliminated_round",
+                    "type": "number",
+                    "label": "Eliminated Round",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "member_id_ref",
+                    "type": "short_text",
+                    "label": "Member Id Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Seeds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seeds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Seeds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seeds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Seeds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:seeds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "matches",
+            "title": "Matches",
+            "icon": "Trophy",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"matches\" in Tournament Draws & Court Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Matches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-332-tournament-draws-court-progression-app",
+                    "table": "matches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "match_code": "match_code",
+                        "division_id": "division_id",
+                        "round_number": "round_number",
+                        "round_label": "round_label",
+                        "match_position": "match_position",
+                        "bracket_order": "bracket_order",
+                        "player_a_seed_id": "player_a_seed_id",
+                        "player_b_seed_id": "player_b_seed_id",
+                        "winner_seed_id": "winner_seed_id",
+                        "next_match_id": "next_match_id",
+                        "next_slot": "next_slot",
+                        "court_id": "court_id",
+                        "scheduled_date": "scheduled_date",
+                        "scheduled_time": "scheduled_time",
+                        "court_order": "court_order",
+                        "started_at": "started_at",
+                        "completed_at": "completed_at",
+                        "score_summary": "score_summary",
+                        "status": "status",
+                        "downstream_flagged": "downstream_flagged",
+                        "flag_reason": "flag_reason",
+                        "flagged_by_match_id": "flagged_by_match_id",
+                        "flagged_at": "flagged_at",
+                        "pending_replacement_seed_id": "pending_replacement_seed_id",
+                        "pending_replacement_slot": "pending_replacement_slot",
+                        "notes": "notes",
+                        "umpire_chair_ref": "umpire_chair_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tournament Draws & Court Progression application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Matches",
+                    "description": "Read-only reporting view bound to SQLite table \"matches\" in Tournament Draws & Court Progression. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "match_code",
+                    "type": "short_text",
+                    "label": "Match Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "division_id",
+                    "type": "linked_record",
+                    "label": "Division",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:divisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "round_number",
+                    "type": "number",
+                    "label": "Round Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "round_label",
+                    "type": "short_text",
+                    "label": "Round Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "match_position",
+                    "type": "number",
+                    "label": "Match Position",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bracket_order",
+                    "type": "number",
+                    "label": "Bracket Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "player_a_seed_id",
+                    "type": "number",
+                    "label": "Player A Seed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "player_b_seed_id",
+                    "type": "number",
+                    "label": "Player B Seed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "winner_seed_id",
+                    "type": "number",
+                    "label": "Winner Seed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_match_id",
+                    "type": "number",
+                    "label": "Next Match",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_slot",
+                    "type": "short_text",
+                    "label": "Next Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "court_id",
+                    "type": "linked_record",
+                    "label": "Court",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:courts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_time",
+                    "type": "time",
+                    "label": "Scheduled Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "court_order",
+                    "type": "number",
+                    "label": "Court Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "started_at",
+                    "type": "short_text",
+                    "label": "Started At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "score_summary",
+                    "type": "long_text",
+                    "label": "Score Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "downstream_flagged",
+                    "type": "number",
+                    "label": "Downstream Flagged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flag_reason",
+                    "type": "long_text",
+                    "label": "Flag Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_by_match_id",
+                    "type": "number",
+                    "label": "Flagged By Match",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_at",
+                    "type": "short_text",
+                    "label": "Flagged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_replacement_seed_id",
+                    "type": "number",
+                    "label": "Pending Replacement Seed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_replacement_slot",
+                    "type": "short_text",
+                    "label": "Pending Replacement Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "umpire_chair_ref",
+                    "type": "short_text",
+                    "label": "Umpire Chair Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Matches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:matches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Matches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:matches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Matches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:matches",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scores",
+            "title": "Scores",
+            "icon": "Trophy",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scores\" in Tournament Draws & Court Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scores",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-332-tournament-draws-court-progression-app",
+                    "table": "scores",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "score_code": "score_code",
+                        "match_id": "match_id",
+                        "division_id": "division_id",
+                        "score_type": "score_type",
+                        "set_scores_json": "set_scores_json",
+                        "score_display": "score_display",
+                        "sets_won_a": "sets_won_a",
+                        "sets_won_b": "sets_won_b",
+                        "games_won_a": "games_won_a",
+                        "games_won_b": "games_won_b",
+                        "winner_seed_id": "winner_seed_id",
+                        "recorded_by": "recorded_by",
+                        "recorded_date": "recorded_date",
+                        "correction_reason": "correction_reason",
+                        "supersedes_score_id": "supersedes_score_id",
+                        "is_current": "is_current",
+                        "status": "status",
+                        "notes": "notes",
+                        "scorecard_ref": "scorecard_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tournament Draws & Court Progression application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scores",
+                    "description": "Read-only reporting view bound to SQLite table \"scores\" in Tournament Draws & Court Progression. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "score_code",
+                    "type": "short_text",
+                    "label": "Score Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "match_id",
+                    "type": "linked_record",
+                    "label": "Match",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:matches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "division_id",
+                    "type": "linked_record",
+                    "label": "Division",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:divisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "score_type",
+                    "type": "short_text",
+                    "label": "Score Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "set_scores_json",
+                    "type": "long_text",
+                    "label": "Set Scores Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "score_display",
+                    "type": "short_text",
+                    "label": "Score Display",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sets_won_a",
+                    "type": "number",
+                    "label": "Sets Won A",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sets_won_b",
+                    "type": "number",
+                    "label": "Sets Won B",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "games_won_a",
+                    "type": "number",
+                    "label": "Games Won A",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "games_won_b",
+                    "type": "number",
+                    "label": "Games Won B",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "winner_seed_id",
+                    "type": "number",
+                    "label": "Winner Seed",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_date",
+                    "type": "date",
+                    "label": "Recorded Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "correction_reason",
+                    "type": "long_text",
+                    "label": "Correction Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_score_id",
+                    "type": "number",
+                    "label": "Supersedes Score",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current",
+                    "type": "number",
+                    "label": "Is Current",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scorecard_ref",
+                    "type": "short_text",
+                    "label": "Scorecard Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scores",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scores",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scores by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scores",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scores",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scores",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "advancements",
+            "title": "Advancements",
+            "icon": "Trophy",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"advancements\" in Tournament Draws & Court Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Advancements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-332-tournament-draws-court-progression-app",
+                    "table": "advancements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "advancement_code": "advancement_code",
+                        "division_id": "division_id",
+                        "source_match_id": "source_match_id",
+                        "target_match_id": "target_match_id",
+                        "target_slot": "target_slot",
+                        "seed_id": "seed_id",
+                        "previous_seed_id": "previous_seed_id",
+                        "advancement_type": "advancement_type",
+                        "status": "status",
+                        "reason": "reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "progression_ref": "progression_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Tournament Draws & Court Progression application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Advancements",
+                    "description": "Read-only reporting view bound to SQLite table \"advancements\" in Tournament Draws & Court Progression. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "advancement_code",
+                    "type": "short_text",
+                    "label": "Advancement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "division_id",
+                    "type": "linked_record",
+                    "label": "Division",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:divisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_match_id",
+                    "type": "number",
+                    "label": "Source Match",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_match_id",
+                    "type": "number",
+                    "label": "Target Match",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_slot",
+                    "type": "short_text",
+                    "label": "Target Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seed_id",
+                    "type": "linked_record",
+                    "label": "Seed",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:seeds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "previous_seed_id",
+                    "type": "number",
+                    "label": "Previous Seed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "advancement_type",
+                    "type": "short_text",
+                    "label": "Advancement Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "progression_ref",
+                    "type": "short_text",
+                    "label": "Progression Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Advancements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:advancements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Advancements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:advancements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Advancements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:advancements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-332-tournament-draws-court-progression-app",
+            "name": "Tournament Draws & Court Progression",
+            "description": "Seed knockout brackets with automatic byes, assign courts, progress winners across elimination rounds, and flag downstream matches affected by score corrections for racquet sport clubs and weekend tournament organisers.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-332-tournament-draws-court-progression-forms",
+            "name": "Tournament Draws & Court Progression Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Tournament Draws & Court Progression's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-332-tournament-draws-court-progression-app",
+                "linkedSoftnAppId": "@packApp:fl-332-tournament-draws-court-progression-app"
+            },
+            "theme": {
+                "primaryColor": "#166534",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "courts",
+                    "displayName": "Courts",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "divisions",
+                    "displayName": "Divisions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "seeds",
+                    "displayName": "Seeds",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "matches",
+                    "displayName": "Matches",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scores",
+                    "displayName": "Scores",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "advancements",
+                    "displayName": "Advancements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_courts",
+                    "kind": "chart",
+                    "name": "Total Courts",
+                    "spec": {
+                        "formId": "@pack:courts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_divisions",
+                    "kind": "chart",
+                    "name": "Total Divisions",
+                    "spec": {
+                        "formId": "@pack:divisions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_divisions",
+                    "kind": "chart",
+                    "name": "Divisions by Status",
+                    "spec": {
+                        "formId": "@pack:divisions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_seeds",
+                    "kind": "chart",
+                    "name": "Total Seeds",
+                    "spec": {
+                        "formId": "@pack:seeds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_matches",
+                    "kind": "chart",
+                    "name": "Total Matches",
+                    "spec": {
+                        "formId": "@pack:matches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Courts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:courts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Divisions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:divisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Divisions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:divisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Seeds",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:seeds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Matches",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:matches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "courts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "courts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "courts",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "courts",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "divisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "divisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seeds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seeds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "matches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "matches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scores",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scores",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "advancements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "advancements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "courts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "courts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "divisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "divisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seeds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seeds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "matches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "matches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scores",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scores",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "advancements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "advancements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

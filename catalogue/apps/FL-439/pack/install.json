@@ -1,0 +1,2171 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-439-theatre-seat-sightline-production-holds",
+        "name": "Theatre Seat Sightline & Production Holds (SoftN + Forms)",
+        "description": "Overlay each production's camera positions, control desks, and restricted sightlines on the seating map, compute deduplicated seat holds, and prepare box-office relocation lists while keeping original bookings intact until approved.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-439",
+            "theatre-seating",
+            "sightline-restrictions",
+            "production-holds",
+            "box-office",
+            "seat-relocation",
+            "venue-operations"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "venues",
+            "title": "Venues",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"venues\" in Theatre Seat Sightline & Production Holds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Venues",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-439-theatre-seat-sightline-production-holds-app",
+                    "table": "venues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "venue_code": "venue_code",
+                        "venue_name": "venue_name",
+                        "city_location": "city_location",
+                        "auditorium_type": "auditorium_type",
+                        "row_count": "row_count",
+                        "seats_per_row": "seats_per_row",
+                        "commissioned_date": "commissioned_date",
+                        "default_ticket_price_cents": "default_ticket_price_cents",
+                        "box_office_email": "box_office_email",
+                        "stage_plan_url": "stage_plan_url",
+                        "public_notes": "public_notes",
+                        "rigging_grid_ref": "rigging_grid_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Venues",
+                    "description": "Synced live to SQLite table \"venues\" in Theatre Seat Sightline & Production Holds. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_code",
+                    "type": "short_text",
+                    "label": "Venue Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "city_location",
+                    "type": "short_text",
+                    "label": "City Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "auditorium_type",
+                    "type": "short_text",
+                    "label": "AUDitorium Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "row_count",
+                    "type": "number",
+                    "label": "Row Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seats_per_row",
+                    "type": "number",
+                    "label": "Seats Per Row",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commissioned_date",
+                    "type": "date",
+                    "label": "Commissioned Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_ticket_price_cents",
+                    "type": "number",
+                    "label": "Default Ticket Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_office_email",
+                    "type": "email",
+                    "label": "Box Office Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_plan_url",
+                    "type": "url",
+                    "label": "Stage Plan URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rigging_grid_ref",
+                    "type": "short_text",
+                    "label": "Rigging Grid Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Venues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:venues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Venues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:venues",
+                                "titleField": "venue_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "productions",
+            "title": "Productions",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"productions\" in Theatre Seat Sightline & Production Holds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Productions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-439-theatre-seat-sightline-production-holds-app",
+                    "table": "productions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "production_code": "production_code",
+                        "venue_id": "venue_id",
+                        "production_title": "production_title",
+                        "company_name": "company_name",
+                        "performance_date": "performance_date",
+                        "performance_time": "performance_time",
+                        "viewer_user_id": "viewer_user_id",
+                        "stage_manager_email": "stage_manager_email",
+                        "production_portal_url": "production_portal_url",
+                        "hold_budget_cents": "hold_budget_cents",
+                        "currency": "currency",
+                        "public_notes": "public_notes",
+                        "reviewer_user_id": "reviewer_user_id",
+                        "review_decision_notes": "review_decision_notes",
+                        "reviewed_at": "reviewed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "sealed_snapshot_sha256": "sealed_snapshot_sha256",
+                        "sealed_at": "sealed_at",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_paused": "was_paused",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "stage_plot_ref": "stage_plot_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Seat Sightline & Production Holds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Productions",
+                    "description": "Read-only reporting view bound to SQLite table \"productions\" in Theatre Seat Sightline & Production Holds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "production_code",
+                    "type": "short_text",
+                    "label": "Production Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_id",
+                    "type": "linked_record",
+                    "label": "Venue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:venues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "production_title",
+                    "type": "short_text",
+                    "label": "Production Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "performance_date",
+                    "type": "date",
+                    "label": "Performance Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "performance_time",
+                    "type": "time",
+                    "label": "Performance Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "viewer_user_id",
+                    "type": "short_text",
+                    "label": "Viewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_manager_email",
+                    "type": "email",
+                    "label": "Stage Manager Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "production_portal_url",
+                    "type": "url",
+                    "label": "Production Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_budget_cents",
+                    "type": "number",
+                    "label": "Hold Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_user_id",
+                    "type": "short_text",
+                    "label": "Reviewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_decision_notes",
+                    "type": "long_text",
+                    "label": "Review Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_plot_ref",
+                    "type": "short_text",
+                    "label": "Stage Plot Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Productions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:productions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Productions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:productions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Productions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:productions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "venue-seats",
+            "title": "Venue Seats",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"venue_seats\" in Theatre Seat Sightline & Production Holds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Venue Seats",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-439-theatre-seat-sightline-production-holds-app",
+                    "table": "venue_seats",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "venue_id": "venue_id",
+                        "seat_code": "seat_code",
+                        "row_label": "row_label",
+                        "seat_number": "seat_number",
+                        "section_name": "section_name",
+                        "price_band": "price_band",
+                        "seat_price_cents": "seat_price_cents",
+                        "currency": "currency",
+                        "is_accessible": "is_accessible",
+                        "base_sightline_note": "base_sightline_note",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_paused": "was_paused",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "sightline_zone_ref": "sightline_zone_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Seat Sightline & Production Holds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Venue Seats",
+                    "description": "Read-only reporting view bound to SQLite table \"venue_seats\" in Theatre Seat Sightline & Production Holds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_id",
+                    "type": "linked_record",
+                    "label": "Venue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:venues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "seat_code",
+                    "type": "short_text",
+                    "label": "Seat Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "row_label",
+                    "type": "short_text",
+                    "label": "Row Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_number",
+                    "type": "number",
+                    "label": "Seat Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "section_name",
+                    "type": "short_text",
+                    "label": "Section Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_band",
+                    "type": "short_text",
+                    "label": "Price Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_price_cents",
+                    "type": "number",
+                    "label": "Seat Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_accessible",
+                    "type": "number",
+                    "label": "Is Accessible",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_sightline_note",
+                    "type": "short_text",
+                    "label": "Base Sightline Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sightline_zone_ref",
+                    "type": "short_text",
+                    "label": "Sightline Zone Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Venue Seats",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:venue-seats",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Venue Seats by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:venue-seats",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Venue Seats",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:venue-seats",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "seat-restrictions",
+            "title": "Seat Restrictions",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"seat_restrictions\" in Theatre Seat Sightline & Production Holds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Seat Restrictions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-439-theatre-seat-sightline-production-holds-app",
+                    "table": "seat_restrictions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "restriction_code": "restriction_code",
+                        "production_id": "production_id",
+                        "venue_id": "venue_id",
+                        "restriction_type": "restriction_type",
+                        "title": "title",
+                        "owner_department": "owner_department",
+                        "blocked_seat_codes_csv": "blocked_seat_codes_csv",
+                        "blocked_seats_count": "blocked_seats_count",
+                        "severity": "severity",
+                        "effective_date": "effective_date",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "equipment_rig_ref": "equipment_rig_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Seat Sightline & Production Holds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Seat Restrictions",
+                    "description": "Read-only reporting view bound to SQLite table \"seat_restrictions\" in Theatre Seat Sightline & Production Holds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "restriction_code",
+                    "type": "short_text",
+                    "label": "Restriction Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "production_id",
+                    "type": "linked_record",
+                    "label": "Production",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:productions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "venue_id",
+                    "type": "linked_record",
+                    "label": "Venue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:venues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "restriction_type",
+                    "type": "short_text",
+                    "label": "Restriction Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_department",
+                    "type": "short_text",
+                    "label": "Owner Department",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocked_seat_codes_csv",
+                    "type": "short_text",
+                    "label": "Blocked Seat Codes CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocked_seats_count",
+                    "type": "number",
+                    "label": "Blocked Seats Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_rig_ref",
+                    "type": "short_text",
+                    "label": "Equipment Rig Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Seat Restrictions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seat-restrictions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Seat Restrictions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seat-restrictions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Seat Restrictions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:seat-restrictions",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "restriction-seats",
+            "title": "Restriction Seats",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"restriction_seats\" in Theatre Seat Sightline & Production Holds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Restriction Seats",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-439-theatre-seat-sightline-production-holds-app",
+                    "table": "restriction_seats",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "restriction_id": "restriction_id",
+                        "production_id": "production_id",
+                        "seat_id": "seat_id"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Theatre Seat Sightline & Production Holds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Restriction Seats",
+                    "description": "Read-only reporting view bound to SQLite table \"restriction_seats\" in Theatre Seat Sightline & Production Holds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "restriction_id",
+                    "type": "linked_record",
+                    "label": "Restriction",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:seat-restrictions",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "production_id",
+                    "type": "linked_record",
+                    "label": "Production",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:productions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "seat_id",
+                    "type": "linked_record",
+                    "label": "Seat",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:venue-seats",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Restriction Seats",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:restriction-seats",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Restriction Seats",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:restriction-seats",
+                                "titleField": "restriction_id",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "ticket-sales",
+            "title": "Ticket Sales",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"ticket_sales\" in Theatre Seat Sightline & Production Holds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Ticket Sales",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-439-theatre-seat-sightline-production-holds-app",
+                    "table": "ticket_sales",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "booking_code": "booking_code",
+                        "production_id": "production_id",
+                        "venue_id": "venue_id",
+                        "original_seat_id": "original_seat_id",
+                        "current_seat_id": "current_seat_id",
+                        "patron_ref": "patron_ref",
+                        "patron_contact_email": "patron_contact_email",
+                        "ticket_price_cents": "ticket_price_cents",
+                        "currency": "currency",
+                        "purchased_date": "purchased_date",
+                        "sale_status": "sale_status",
+                        "relocation_state": "relocation_state",
+                        "public_notes": "public_notes",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "order_batch_ref": "order_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Theatre Seat Sightline & Production Holds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Ticket Sales",
+                    "description": "Read-only reporting view bound to SQLite table \"ticket_sales\" in Theatre Seat Sightline & Production Holds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "production_id",
+                    "type": "linked_record",
+                    "label": "Production",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:productions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "venue_id",
+                    "type": "linked_record",
+                    "label": "Venue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:venues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_seat_id",
+                    "type": "number",
+                    "label": "Original Seat",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_seat_id",
+                    "type": "number",
+                    "label": "Current Seat",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "patron_ref",
+                    "type": "short_text",
+                    "label": "Patron Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "patron_contact_email",
+                    "type": "email",
+                    "label": "Patron Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_price_cents",
+                    "type": "number",
+                    "label": "Ticket Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchased_date",
+                    "type": "date",
+                    "label": "Purchased Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_status",
+                    "type": "short_text",
+                    "label": "Sale Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "relocation_state",
+                    "type": "short_text",
+                    "label": "Relocation State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_batch_ref",
+                    "type": "short_text",
+                    "label": "Order Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Ticket Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:ticket-sales",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Ticket Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:ticket-sales",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "booking_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "seat-relocations",
+            "title": "Seat Relocations",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"seat_relocations\" in Theatre Seat Sightline & Production Holds.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Seat Relocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-439-theatre-seat-sightline-production-holds-app",
+                    "table": "seat_relocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "relocation_code": "relocation_code",
+                        "production_id": "production_id",
+                        "sale_id": "sale_id",
+                        "from_seat_id": "from_seat_id",
+                        "to_seat_id": "to_seat_id",
+                        "blocking_restriction_codes": "blocking_restriction_codes",
+                        "price_adjustment_cents": "price_adjustment_cents",
+                        "currency": "currency",
+                        "reason_summary": "reason_summary",
+                        "approval_notes": "approval_notes",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "box_office_ticket_ref": "box_office_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Seat Sightline & Production Holds application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Seat Relocations",
+                    "description": "Read-only reporting view bound to SQLite table \"seat_relocations\" in Theatre Seat Sightline & Production Holds. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "relocation_code",
+                    "type": "short_text",
+                    "label": "Relocation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "production_id",
+                    "type": "linked_record",
+                    "label": "Production",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:productions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sale_id",
+                    "type": "linked_record",
+                    "label": "Sale",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:ticket-sales",
+                        "displayFieldIds": [
+                            "business_code",
+                            "booking_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_seat_id",
+                    "type": "number",
+                    "label": "From Seat",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_seat_id",
+                    "type": "number",
+                    "label": "To Seat",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_restriction_codes",
+                    "type": "short_text",
+                    "label": "Blocking Restriction Codes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_adjustment_cents",
+                    "type": "number",
+                    "label": "Price Adjustment (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_summary",
+                    "type": "long_text",
+                    "label": "Reason Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_notes",
+                    "type": "long_text",
+                    "label": "Approval Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_office_ticket_ref",
+                    "type": "short_text",
+                    "label": "Box Office Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Seat Relocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seat-relocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Seat Relocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:seat-relocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Seat Relocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:seat-relocations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-439-theatre-seat-sightline-production-holds-app",
+            "name": "Theatre Seat Sightline & Production Holds",
+            "description": "Overlay each production's camera positions, control desks, and restricted sightlines on the seating map, compute deduplicated seat holds, and prepare box-office relocation lists while keeping original bookings intact until approved.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-439-theatre-seat-sightline-production-holds-forms",
+            "name": "Theatre Seat Sightline & Production Holds Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Theatre Seat Sightline & Production Holds's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-439-theatre-seat-sightline-production-holds-app",
+                "linkedSoftnAppId": "@packApp:fl-439-theatre-seat-sightline-production-holds-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "venues",
+                    "displayName": "Venues",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "productions",
+                    "displayName": "Productions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "venue-seats",
+                    "displayName": "Venue Seats",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "seat-restrictions",
+                    "displayName": "Seat Restrictions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "restriction-seats",
+                    "displayName": "Restriction Seats",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "ticket-sales",
+                    "displayName": "Ticket Sales",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "seat-relocations",
+                    "displayName": "Seat Relocations",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_venues",
+                    "kind": "chart",
+                    "name": "Total Venues",
+                    "spec": {
+                        "formId": "@pack:venues",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_productions",
+                    "kind": "chart",
+                    "name": "Total Productions",
+                    "spec": {
+                        "formId": "@pack:productions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_productions",
+                    "kind": "chart",
+                    "name": "Productions by Status",
+                    "spec": {
+                        "formId": "@pack:productions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_venue_seats",
+                    "kind": "chart",
+                    "name": "Total Venue Seats",
+                    "spec": {
+                        "formId": "@pack:venue-seats",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_seat_restrictions",
+                    "kind": "chart",
+                    "name": "Total Seat Restrictions",
+                    "spec": {
+                        "formId": "@pack:seat-restrictions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Venues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:venues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Productions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:productions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Productions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:productions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Venue Seats",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:venue-seats",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Seat Restrictions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:seat-restrictions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "venues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "venues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "venues",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "venues",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "productions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "productions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "venue-seats",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "venue-seats",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seat-restrictions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seat-restrictions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "restriction-seats",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "restriction-seats",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ticket-sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ticket-sales",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seat-relocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seat-relocations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "venues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "venues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "productions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "productions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "venue-seats",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "venue-seats",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seat-restrictions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seat-restrictions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "restriction-seats",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "restriction-seats",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ticket-sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ticket-sales",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "seat-relocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "seat-relocations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

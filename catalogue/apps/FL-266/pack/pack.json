@@ -1,0 +1,65 @@
+{
+    "id": "fl-266-freight-rate-surcharge-audit",
+    "slug": "fl-266-freight-rate-surcharge-audit",
+    "catalogueId": "FL-266",
+    "name": "Freight Rate & Surcharge Audit",
+    "shortName": "Freight Rate & Surcharge Audit",
+    "description": "Replay charged weight, lane rates, fuel add-ons, and minimums against dated carrier rate cards. Snapshot rate rules so later tariff edits leave historical audits reproducible and export disputed consignment breakdowns.",
+    "icon": "Truck",
+    "category": "Freight and depots",
+    "tags": [
+        "fl-266",
+        "freight-audit",
+        "rate-card",
+        "surcharges",
+        "carrier-disputes",
+        "logistics"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-266-freight-rate-surcharge-audit.softn",
+    "softnArchiveSha256": "3138d8fc63c7f1b842e306198027758ef2cadc48193757b9083c87473b475ce1",
+    "softnPackAppId": "fl-266-freight-rate-surcharge-audit-app",
+    "formsPackAppId": "fl-266-freight-rate-surcharge-audit-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "carriers": 3,
+            "lanes": 4,
+            "tariffs": 4,
+            "consignments": 5,
+            "surcharges": 5,
+            "disputes": 2
+        }
+    },
+    "tables": [
+        "carriers",
+        "lanes",
+        "tariffs",
+        "consignments",
+        "surcharges",
+        "disputes"
+    ],
+    "writableTables": [
+        "carriers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

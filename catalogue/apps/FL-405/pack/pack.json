@@ -1,0 +1,66 @@
+{
+    "id": "fl-405-farm-fence-line-gate-maintenance",
+    "slug": "fl-405-farm-fence-line-gate-maintenance",
+    "catalogueId": "FL-405",
+    "name": "Farm Fence Line & Gate Maintenance",
+    "shortName": "Farm Fence Line & Gate Maintenance",
+    "description": "Plot fence segments shared between paddocks, mark gate repairs, produce one deduplicated repair list per physical segment, and divide agreed repair costs between adjoining properties.",
+    "icon": "Fence",
+    "category": "Rural contractors and growers",
+    "tags": [
+        "fl-405",
+        "farm-fencing",
+        "fence-maintenance",
+        "gate-repairs",
+        "boundary-splits",
+        "rural-property",
+        "agriculture"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-405-farm-fence-line-gate-maintenance.softn",
+    "softnArchiveSha256": "98581bc2d25a035ef153d6fa6c06c32395d32bd9161fd082b6588ec3c3a88cb2",
+    "softnPackAppId": "fl-405-farm-fence-line-gate-maintenance-app",
+    "formsPackAppId": "fl-405-farm-fence-line-gate-maintenance-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "paddocks": 3,
+            "boundaries": 2,
+            "gates": 2,
+            "issues": 4,
+            "repairs": 2,
+            "cost_splits": 4
+        }
+    },
+    "tables": [
+        "paddocks",
+        "boundaries",
+        "gates",
+        "issues",
+        "repairs",
+        "cost_splits"
+    ],
+    "writableTables": [
+        "paddocks"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

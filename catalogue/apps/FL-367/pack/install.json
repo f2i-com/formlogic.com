@@ -1,0 +1,1801 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-367-course-prerequisite-transfer-credit-review",
+        "name": "Transfer Credit Review (SoftN + Forms)",
+        "description": "Map completed modules to a course version. Approve equivalent units with documented evidence, preserve original rulings when courses change by opening review items, and show outstanding prerequisites on a private study plan without automating admissions or credential issuance.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-367"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "course-versions",
+            "title": "Course Versions",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"course_versions\" in Transfer Credit Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Course Versions",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-367-course-prerequisite-transfer-credit-review-app",
+                    "table": "course_versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "version_code": "version_code",
+                        "course_code": "course_code",
+                        "course_title": "course_title",
+                        "version_label": "version_label",
+                        "aqf_level": "aqf_level",
+                        "effective_from": "effective_from",
+                        "curriculum_coordinator": "curriculum_coordinator",
+                        "coordinator_email": "coordinator_email",
+                        "syllabus_url": "syllabus_url",
+                        "max_credit_transfer_pct": "max_credit_transfer_pct",
+                        "notes": "notes",
+                        "accreditation_ref": "accreditation_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Course Versions",
+                    "description": "Synced live to SQLite table \"course_versions\" in Transfer Credit Review. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "version_code",
+                    "type": "short_text",
+                    "label": "Version Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "course_code",
+                    "type": "short_text",
+                    "label": "Course Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "course_title",
+                    "type": "short_text",
+                    "label": "Course Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "version_label",
+                    "type": "short_text",
+                    "label": "Version Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aqf_level",
+                    "type": "short_text",
+                    "label": "Aqf Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "curriculum_coordinator",
+                    "type": "short_text",
+                    "label": "Curriculum Coordinator",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coordinator_email",
+                    "type": "email",
+                    "label": "Coordinator Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "syllabus_url",
+                    "type": "url",
+                    "label": "Syllabus URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_credit_transfer_pct",
+                    "type": "number",
+                    "label": "Max Credit Transfer Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accreditation_ref",
+                    "type": "short_text",
+                    "label": "Accreditation Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Course Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:course-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Course Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:course-versions",
+                                "titleField": "version_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "course-units",
+            "title": "Course Units",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"course_units\" in Transfer Credit Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Course Units",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-367-course-prerequisite-transfer-credit-review-app",
+                    "table": "course_units",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "course_version_id": "course_version_id",
+                        "unit_code": "unit_code",
+                        "unit_title": "unit_title",
+                        "requirement_type": "requirement_type",
+                        "credit_points": "credit_points",
+                        "nominal_hours": "nominal_hours",
+                        "currency_years": "currency_years",
+                        "status": "status",
+                        "notes": "notes",
+                        "tga_unit_ref": "tga_unit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Transfer Credit Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Course Units",
+                    "description": "Read-only reporting view bound to SQLite table \"course_units\" in Transfer Credit Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "course_version_id",
+                    "type": "linked_record",
+                    "label": "Course Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:course-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_code",
+                    "type": "short_text",
+                    "label": "Unit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_title",
+                    "type": "short_text",
+                    "label": "Unit Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requirement_type",
+                    "type": "short_text",
+                    "label": "Requirement Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_points",
+                    "type": "number",
+                    "label": "Credit Points",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nominal_hours",
+                    "type": "number",
+                    "label": "Nominal Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_years",
+                    "type": "number",
+                    "label": "Currency Years",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tga_unit_ref",
+                    "type": "short_text",
+                    "label": "Tga Unit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Course Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:course-units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Course Units by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:course-units",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Course Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:course-units",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "unit-prerequisites",
+            "title": "Unit Prerequisites",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"unit_prerequisites\" in Transfer Credit Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Unit Prerequisites",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-367-course-prerequisite-transfer-credit-review-app",
+                    "table": "unit_prerequisites",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "course_version_id": "course_version_id",
+                        "unit_id": "unit_id",
+                        "requires_unit_id": "requires_unit_id",
+                        "rule_type": "rule_type",
+                        "min_grade": "min_grade",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Transfer Credit Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Unit Prerequisites",
+                    "description": "Read-only reporting view bound to SQLite table \"unit_prerequisites\" in Transfer Credit Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "course_version_id",
+                    "type": "linked_record",
+                    "label": "Course Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:course-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_id",
+                    "type": "linked_record",
+                    "label": "Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:course-units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requires_unit_id",
+                    "type": "number",
+                    "label": "Requires Unit",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_type",
+                    "type": "short_text",
+                    "label": "Rule Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_grade",
+                    "type": "short_text",
+                    "label": "Min Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Unit Prerequisites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:unit-prerequisites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Unit Prerequisites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:unit-prerequisites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Unit Prerequisites",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:unit-prerequisites",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "learner-evidence",
+            "title": "Learner Evidence",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"learner_evidence\" in Transfer Credit Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Learner Evidence",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-367-course-prerequisite-transfer-credit-review-app",
+                    "table": "learner_evidence",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "evidence_code": "evidence_code",
+                        "learner_code": "learner_code",
+                        "learner_name": "learner_name",
+                        "learner_email": "learner_email",
+                        "learner_portal_user_id": "learner_portal_user_id",
+                        "prior_institution": "prior_institution",
+                        "prior_unit_code": "prior_unit_code",
+                        "prior_unit_title": "prior_unit_title",
+                        "completed_date": "completed_date",
+                        "evidence_type": "evidence_type",
+                        "document_ref": "document_ref",
+                        "assessment_fee_cents": "assessment_fee_cents",
+                        "currency": "currency",
+                        "verification_status": "verification_status",
+                        "verified_date": "verified_date",
+                        "verified_by": "verified_by",
+                        "verification_note": "verification_note",
+                        "notes": "notes",
+                        "usi_verification_ref": "usi_verification_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Transfer Credit Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Learner Evidence",
+                    "description": "Read-only reporting view bound to SQLite table \"learner_evidence\" in Transfer Credit Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_code",
+                    "type": "long_text",
+                    "label": "Evidence Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_code",
+                    "type": "short_text",
+                    "label": "Learner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_name",
+                    "type": "short_text",
+                    "label": "Learner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_email",
+                    "type": "email",
+                    "label": "Learner Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_portal_user_id",
+                    "type": "short_text",
+                    "label": "Learner Portal User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prior_institution",
+                    "type": "short_text",
+                    "label": "Prior Institution",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prior_unit_code",
+                    "type": "short_text",
+                    "label": "Prior Unit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prior_unit_title",
+                    "type": "short_text",
+                    "label": "Prior Unit Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_type",
+                    "type": "long_text",
+                    "label": "Evidence Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_ref",
+                    "type": "short_text",
+                    "label": "Document Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessment_fee_cents",
+                    "type": "number",
+                    "label": "Assessment Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_status",
+                    "type": "short_text",
+                    "label": "Verification Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_date",
+                    "type": "date",
+                    "label": "Verified Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_note",
+                    "type": "short_text",
+                    "label": "Verification Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usi_verification_ref",
+                    "type": "short_text",
+                    "label": "Usi Verification Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Learner Evidence",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:learner-evidence",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Learner Evidence",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:learner-evidence",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "evidence_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "unit-equivalences",
+            "title": "Unit Equivalences",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"unit_equivalences\" in Transfer Credit Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Unit Equivalences",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-367-course-prerequisite-transfer-credit-review-app",
+                    "table": "unit_equivalences",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "equivalence_code": "equivalence_code",
+                        "course_version_id": "course_version_id",
+                        "course_unit_id": "course_unit_id",
+                        "evidence_id": "evidence_id",
+                        "learner_code": "learner_code",
+                        "prior_unit_code": "prior_unit_code",
+                        "match_basis": "match_basis",
+                        "credit_points_awarded": "credit_points_awarded",
+                        "status": "status",
+                        "reviewed_date": "reviewed_date",
+                        "reviewed_by": "reviewed_by",
+                        "rationale": "rationale",
+                        "mapping_rubric_ref": "mapping_rubric_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Transfer Credit Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Unit Equivalences",
+                    "description": "Read-only reporting view bound to SQLite table \"unit_equivalences\" in Transfer Credit Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "equivalence_code",
+                    "type": "short_text",
+                    "label": "Equivalence Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "course_version_id",
+                    "type": "linked_record",
+                    "label": "Course Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:course-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "course_unit_id",
+                    "type": "linked_record",
+                    "label": "Course Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:course-units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "evidence_id",
+                    "type": "linked_record",
+                    "label": "Evidence",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:learner-evidence",
+                        "displayFieldIds": [
+                            "business_code",
+                            "evidence_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "learner_code",
+                    "type": "short_text",
+                    "label": "Learner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prior_unit_code",
+                    "type": "short_text",
+                    "label": "Prior Unit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "match_basis",
+                    "type": "short_text",
+                    "label": "Match Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_points_awarded",
+                    "type": "number",
+                    "label": "Credit Points Awarded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_date",
+                    "type": "date",
+                    "label": "Reviewed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rationale",
+                    "type": "short_text",
+                    "label": "Rationale",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mapping_rubric_ref",
+                    "type": "short_text",
+                    "label": "Mapping Rubric Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Unit Equivalences",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:unit-equivalences",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Unit Equivalences by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:unit-equivalences",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Unit Equivalences",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:unit-equivalences",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "credit-decisions",
+            "title": "Credit Decisions",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"credit_decisions\" in Transfer Credit Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Credit Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-367-course-prerequisite-transfer-credit-review-app",
+                    "table": "credit_decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "decision_code": "decision_code",
+                        "course_version_id": "course_version_id",
+                        "learner_code": "learner_code",
+                        "learner_name": "learner_name",
+                        "learner_portal_user_id": "learner_portal_user_id",
+                        "review_kind": "review_kind",
+                        "origin_decision_id": "origin_decision_id",
+                        "change_trigger_summary": "change_trigger_summary",
+                        "decision_date": "decision_date",
+                        "valid_until": "valid_until",
+                        "currency": "currency",
+                        "total_assessment_fee_cents": "total_assessment_fee_cents",
+                        "total_requirements_count": "total_requirements_count",
+                        "covered_requirements_count": "covered_requirements_count",
+                        "outstanding_requirements_count": "outstanding_requirements_count",
+                        "total_credit_points": "total_credit_points",
+                        "credited_points": "credited_points",
+                        "remaining_points": "remaining_points",
+                        "status": "status",
+                        "decided_by": "decided_by",
+                        "decision_summary": "decision_summary",
+                        "withdraw_reason": "withdraw_reason",
+                        "study_plan_snapshot_json": "study_plan_snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "committee_minute_ref": "committee_minute_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Transfer Credit Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Credit Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"credit_decisions\" in Transfer Credit Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "course_version_id",
+                    "type": "linked_record",
+                    "label": "Course Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:course-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "learner_code",
+                    "type": "short_text",
+                    "label": "Learner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_name",
+                    "type": "short_text",
+                    "label": "Learner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_portal_user_id",
+                    "type": "short_text",
+                    "label": "Learner Portal User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_kind",
+                    "type": "short_text",
+                    "label": "Review Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_decision_id",
+                    "type": "number",
+                    "label": "Origin Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_trigger_summary",
+                    "type": "long_text",
+                    "label": "Change Trigger Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_until",
+                    "type": "short_text",
+                    "label": "Valid Until",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_assessment_fee_cents",
+                    "type": "number",
+                    "label": "Total Assessment Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_requirements_count",
+                    "type": "number",
+                    "label": "Total Requirements Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "covered_requirements_count",
+                    "type": "number",
+                    "label": "Covered Requirements Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_requirements_count",
+                    "type": "number",
+                    "label": "Outstanding Requirements Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_credit_points",
+                    "type": "number",
+                    "label": "Total Credit Points",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credited_points",
+                    "type": "number",
+                    "label": "Credited Points",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_points",
+                    "type": "number",
+                    "label": "Remaining Points",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by",
+                    "type": "short_text",
+                    "label": "Decided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_summary",
+                    "type": "long_text",
+                    "label": "Decision Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "withdraw_reason",
+                    "type": "long_text",
+                    "label": "Withdraw Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "study_plan_snapshot_json",
+                    "type": "long_text",
+                    "label": "Study Plan Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "committee_minute_ref",
+                    "type": "short_text",
+                    "label": "Committee Minute Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Credit Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credit-decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Credit Decisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:credit-decisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Credit Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:credit-decisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-367-course-prerequisite-transfer-credit-review-app",
+            "name": "Transfer Credit Review",
+            "description": "Map completed modules to a course version. Approve equivalent units with documented evidence, preserve original rulings when courses change by opening review items, and show outstanding prerequisites on a private study plan without automating admissions or credential issuance.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-367-course-prerequisite-transfer-credit-review-forms",
+            "name": "Transfer Credit Review Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Transfer Credit Review's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-367-course-prerequisite-transfer-credit-review-app",
+                "linkedSoftnAppId": "@packApp:fl-367-course-prerequisite-transfer-credit-review-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "course-versions",
+                    "displayName": "Course Versions",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "course-units",
+                    "displayName": "Course Units",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "unit-prerequisites",
+                    "displayName": "Unit Prerequisites",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "learner-evidence",
+                    "displayName": "Learner Evidence",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "unit-equivalences",
+                    "displayName": "Unit Equivalences",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "credit-decisions",
+                    "displayName": "Credit Decisions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_course_versions",
+                    "kind": "chart",
+                    "name": "Total Course Versions",
+                    "spec": {
+                        "formId": "@pack:course-versions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_course_units",
+                    "kind": "chart",
+                    "name": "Total Course Units",
+                    "spec": {
+                        "formId": "@pack:course-units",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_course_units",
+                    "kind": "chart",
+                    "name": "Course Units by Status",
+                    "spec": {
+                        "formId": "@pack:course-units",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_unit_prerequisites",
+                    "kind": "chart",
+                    "name": "Total Unit Prerequisites",
+                    "spec": {
+                        "formId": "@pack:unit-prerequisites",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_learner_evidence",
+                    "kind": "chart",
+                    "name": "Total Learner Evidence",
+                    "spec": {
+                        "formId": "@pack:learner-evidence",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Course Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:course-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Course Units",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:course-units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Course Units by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:course-units",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Unit Prerequisites",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:unit-prerequisites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Learner Evidence",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:learner-evidence",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "course-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "course-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "course-versions",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "course-versions",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "course-units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "course-units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "unit-prerequisites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "unit-prerequisites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "learner-evidence",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "learner-evidence",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "unit-equivalences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "unit-equivalences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credit-decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credit-decisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "course-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "course-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "course-units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "course-units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "unit-prerequisites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "unit-prerequisites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "learner-evidence",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "learner-evidence",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "unit-equivalences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "unit-equivalences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "credit-decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "credit-decisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

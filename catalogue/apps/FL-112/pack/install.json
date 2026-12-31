@@ -1,0 +1,2142 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-112-quarry-weighbridge-dockets",
+        "name": "FL-112 · Quarry Weighbridge & Customer Dockets (SoftN + Reports)",
+        "description": "Quarry weighbridge ticket entry, exact kilogram order balance tracking, numbered dockets, reversible voids restoring exact tonnes to order balances, and daily tonnage reconciliation by material, account, and truck. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.1",
+        "author": "FormLogic",
+        "tags": [
+            "fl-112",
+            "FL-112",
+            "aggregate sales",
+            "weigh tickets",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "products",
+            "title": "Products",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in FL-112 · Quarry Weighbridge & Customer Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Products",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-112-quarry-weighbridge-dockets-app",
+                    "table": "products",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "product_code": "product_code",
+                        "name": "name",
+                        "material_grade": "material_grade",
+                        "nominal_size_mm": "nominal_size_mm",
+                        "unit_price_cents_per_tonne": "unit_price_cents_per_tonne",
+                        "crushing_cost_cents_per_tonne": "crushing_cost_cents_per_tonne",
+                        "royalty_cost_cents_per_tonne": "royalty_cost_cents_per_tonne",
+                        "quarry_spec_url": "quarry_spec_url",
+                        "internal_cost_notes": "internal_cost_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-112 · Quarry Weighbridge & Customer Dockets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Products",
+                    "description": "Read-only reporting view bound to SQLite table \"products\" in FL-112 · Quarry Weighbridge & Customer Dockets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_code",
+                    "type": "short_text",
+                    "label": "Product Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "material_grade",
+                    "type": "short_text",
+                    "label": "Material Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nominal_size_mm",
+                    "type": "number",
+                    "label": "Nominal Size Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents_per_tonne",
+                    "type": "number",
+                    "label": "Unit Price (Cents) Per Tonne",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crushing_cost_cents_per_tonne",
+                    "type": "number",
+                    "label": "Crushing Cost (Cents) Per Tonne",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "royalty_cost_cents_per_tonne",
+                    "type": "number",
+                    "label": "Royalty Cost (Cents) Per Tonne",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quarry_spec_url",
+                    "type": "url",
+                    "label": "Quarry Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_cost_notes",
+                    "type": "long_text",
+                    "label": "Internal Cost Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Products by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:products",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trucks",
+            "title": "Trucks",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trucks\" in FL-112 · Quarry Weighbridge & Customer Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trucks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-112-quarry-weighbridge-dockets-app",
+                    "table": "trucks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rego_number": "rego_number",
+                        "fleet_label": "fleet_label",
+                        "haulier_name": "haulier_name",
+                        "configuration": "configuration",
+                        "default_tare_kg": "default_tare_kg",
+                        "max_gvm_kg": "max_gvm_kg",
+                        "tare_cert_url": "tare_cert_url",
+                        "haulage_cost_cents_per_tonne": "haulage_cost_cents_per_tonne",
+                        "internal_fleet_notes": "internal_fleet_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-112 · Quarry Weighbridge & Customer Dockets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trucks",
+                    "description": "Read-only reporting view bound to SQLite table \"trucks\" in FL-112 · Quarry Weighbridge & Customer Dockets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rego_number",
+                    "type": "short_text",
+                    "label": "Rego Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_label",
+                    "type": "short_text",
+                    "label": "Fleet Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "haulier_name",
+                    "type": "short_text",
+                    "label": "Haulier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "configuration",
+                    "type": "short_text",
+                    "label": "Configuration",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_tare_kg",
+                    "type": "number",
+                    "label": "Default Tare Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_gvm_kg",
+                    "type": "number",
+                    "label": "Max Gvm Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_cert_url",
+                    "type": "url",
+                    "label": "Tare Cert URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "haulage_cost_cents_per_tonne",
+                    "type": "number",
+                    "label": "Haulage Cost (Cents) Per Tonne",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_fleet_notes",
+                    "type": "long_text",
+                    "label": "Internal Fleet Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trucks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Trucks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trucks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trucks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trucks",
+                                "titleField": "rego_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-112 · Quarry Weighbridge & Customer Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-112-quarry-weighbridge-dockets-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_ref": "order_ref",
+                        "account_code": "account_code",
+                        "customer_name": "customer_name",
+                        "project_site": "project_site",
+                        "contact_name": "contact_name",
+                        "contact_phone": "contact_phone",
+                        "product_id": "product_id",
+                        "owner_user_id": "owner_user_id",
+                        "order_date": "order_date",
+                        "expiry_date": "expiry_date",
+                        "contracted_kg": "contracted_kg",
+                        "unit_price_cents_per_tonne_snapshot": "unit_price_cents_per_tonne_snapshot",
+                        "crushing_cost_cents_per_tonne_snapshot": "crushing_cost_cents_per_tonne_snapshot",
+                        "royalty_cost_cents_per_tonne_snapshot": "royalty_cost_cents_per_tonne_snapshot",
+                        "gst_percent_snapshot": "gst_percent_snapshot",
+                        "po_number": "po_number",
+                        "order_notes": "order_notes",
+                        "internal_credit_notes": "internal_credit_notes",
+                        "status": "status",
+                        "closed_date": "closed_date",
+                        "cancelled_reason": "cancelled_reason",
+                        "external_erp_ref": "external_erp_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-112 · Quarry Weighbridge & Customer Dockets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-112 · Quarry Weighbridge & Customer Dockets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_ref",
+                    "type": "short_text",
+                    "label": "Order Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_code",
+                    "type": "short_text",
+                    "label": "Account Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_site",
+                    "type": "short_text",
+                    "label": "Project Site",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_date",
+                    "type": "date",
+                    "label": "Order Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contracted_kg",
+                    "type": "number",
+                    "label": "Contracted Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents_per_tonne_snapshot",
+                    "type": "number",
+                    "label": "Unit Price (Cents) Per Tonne Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crushing_cost_cents_per_tonne_snapshot",
+                    "type": "number",
+                    "label": "Crushing Cost (Cents) Per Tonne Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "royalty_cost_cents_per_tonne_snapshot",
+                    "type": "number",
+                    "label": "Royalty Cost (Cents) Per Tonne Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_percent_snapshot",
+                    "type": "number",
+                    "label": "GST Percent Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "po_number",
+                    "type": "short_text",
+                    "label": "PO Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_notes",
+                    "type": "long_text",
+                    "label": "Order Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_credit_notes",
+                    "type": "long_text",
+                    "label": "Internal Credit Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_date",
+                    "type": "date",
+                    "label": "Closed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_reason",
+                    "type": "long_text",
+                    "label": "Cancelled Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_erp_ref",
+                    "type": "short_text",
+                    "label": "External Erp Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "weighings",
+            "title": "Weighings",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"weighings\" in FL-112 · Quarry Weighbridge & Customer Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Weighings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-112-quarry-weighbridge-dockets-app",
+                    "table": "weighings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "weighing_ref": "weighing_ref",
+                        "order_id": "order_id",
+                        "truck_id": "truck_id",
+                        "product_id": "product_id",
+                        "owner_user_id": "owner_user_id",
+                        "weigh_date": "weigh_date",
+                        "gross_kg": "gross_kg",
+                        "tare_kg": "tare_kg",
+                        "net_kg": "net_kg",
+                        "reading_source": "reading_source",
+                        "driver_name": "driver_name",
+                        "weighbridge_lane": "weighbridge_lane",
+                        "evidence_url": "evidence_url",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-112 · Quarry Weighbridge & Customer Dockets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Weighings",
+                    "description": "Read-only reporting view bound to SQLite table \"weighings\" in FL-112 · Quarry Weighbridge & Customer Dockets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighing_ref",
+                    "type": "short_text",
+                    "label": "Weighing Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trucks",
+                        "displayFieldIds": [
+                            "rego_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weigh_date",
+                    "type": "date",
+                    "label": "Weigh Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_kg",
+                    "type": "number",
+                    "label": "Gross Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_kg",
+                    "type": "number",
+                    "label": "Tare Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_kg",
+                    "type": "number",
+                    "label": "Net Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_source",
+                    "type": "short_text",
+                    "label": "Reading Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighbridge_lane",
+                    "type": "short_text",
+                    "label": "Weighbridge Lane",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_url",
+                    "type": "url",
+                    "label": "Evidence URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Weighings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:weighings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Weighings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:weighings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Weighings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:weighings",
+                                "titleField": "weighing_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dockets",
+            "title": "Dockets",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dockets\" in FL-112 · Quarry Weighbridge & Customer Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dockets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-112-quarry-weighbridge-dockets-app",
+                    "table": "dockets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "docket_number": "docket_number",
+                        "weighing_id": "weighing_id",
+                        "order_id": "order_id",
+                        "truck_id": "truck_id",
+                        "product_id": "product_id",
+                        "owner_user_id": "owner_user_id",
+                        "dispatch_date": "dispatch_date",
+                        "gross_kg": "gross_kg",
+                        "tare_kg": "tare_kg",
+                        "net_kg": "net_kg",
+                        "unit_price_cents_per_tonne": "unit_price_cents_per_tonne",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "crushing_cost_cents": "crushing_cost_cents",
+                        "royalty_cost_cents": "royalty_cost_cents",
+                        "haulage_cost_cents": "haulage_cost_cents",
+                        "driver_name": "driver_name",
+                        "delivery_address": "delivery_address",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "haulier_manifest_ref": "haulier_manifest_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-112 · Quarry Weighbridge & Customer Dockets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dockets",
+                    "description": "Read-only reporting view bound to SQLite table \"dockets\" in FL-112 · Quarry Weighbridge & Customer Dockets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_number",
+                    "type": "short_text",
+                    "label": "Docket Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weighing_id",
+                    "type": "linked_record",
+                    "label": "Weighing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:weighings",
+                        "displayFieldIds": [
+                            "weighing_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "truck_id",
+                    "type": "linked_record",
+                    "label": "Truck",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trucks",
+                        "displayFieldIds": [
+                            "rego_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_kg",
+                    "type": "number",
+                    "label": "Gross Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_kg",
+                    "type": "number",
+                    "label": "Tare Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_kg",
+                    "type": "number",
+                    "label": "Net Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents_per_tonne",
+                    "type": "number",
+                    "label": "Unit Price (Cents) Per Tonne",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crushing_cost_cents",
+                    "type": "number",
+                    "label": "Crushing Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "royalty_cost_cents",
+                    "type": "number",
+                    "label": "Royalty Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "haulage_cost_cents",
+                    "type": "number",
+                    "label": "Haulage Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_address",
+                    "type": "long_text",
+                    "label": "Delivery Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "haulier_manifest_ref",
+                    "type": "short_text",
+                    "label": "Haulier Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dockets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dockets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dockets",
+                                "titleField": "docket_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reversals",
+            "title": "Reversals",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reversals\" in FL-112 · Quarry Weighbridge & Customer Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reversals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-112-quarry-weighbridge-dockets-app",
+                    "table": "reversals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reversal_ref": "reversal_ref",
+                        "docket_id": "docket_id",
+                        "order_id": "order_id",
+                        "owner_user_id": "owner_user_id",
+                        "reversal_date": "reversal_date",
+                        "restored_kg": "restored_kg",
+                        "restored_subtotal_cents": "restored_subtotal_cents",
+                        "restored_gst_cents": "restored_gst_cents",
+                        "restored_total_cents": "restored_total_cents",
+                        "reason": "reason",
+                        "approved_by": "approved_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-112 · Quarry Weighbridge & Customer Dockets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reversals",
+                    "description": "Read-only reporting view bound to SQLite table \"reversals\" in FL-112 · Quarry Weighbridge & Customer Dockets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_ref",
+                    "type": "short_text",
+                    "label": "Reversal Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_id",
+                    "type": "linked_record",
+                    "label": "Docket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dockets",
+                        "displayFieldIds": [
+                            "docket_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_date",
+                    "type": "date",
+                    "label": "Reversal Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "restored_kg",
+                    "type": "number",
+                    "label": "Restored Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "restored_subtotal_cents",
+                    "type": "number",
+                    "label": "Restored Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "restored_gst_cents",
+                    "type": "number",
+                    "label": "Restored GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "restored_total_cents",
+                    "type": "number",
+                    "label": "Restored Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reversals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reversals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reversals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reversals",
+                                "titleField": "reversal_ref",
+                                "limit": 10,
+                                "subtitleField": "reversal_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-112 · Quarry Weighbridge & Customer Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-112-quarry-weighbridge-dockets-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_ref": "payment_ref",
+                        "order_id": "order_id",
+                        "owner_user_id": "owner_user_id",
+                        "paid_date": "paid_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference_no": "reference_no",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-112 · Quarry Weighbridge & Customer Dockets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-112 · Quarry Weighbridge & Customer Dockets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_no",
+                    "type": "short_text",
+                    "label": "Reference No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "payment_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-112-quarry-weighbridge-dockets-app",
+            "name": "FL-112 · Quarry Weighbridge & Customer Dockets",
+            "description": "Quarry weighbridge ticket entry, exact kilogram order balance tracking, numbered dockets, reversible voids restoring exact tonnes to order balances, and daily tonnage reconciliation by material, account, and truck.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-112-quarry-weighbridge-dockets-forms",
+            "name": "FL-112 · Quarry Weighbridge & Customer Dockets Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-112 · Quarry Weighbridge & Customer Dockets's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-112-quarry-weighbridge-dockets-app",
+                "linkedSoftnAppId": "@packApp:fl-112-quarry-weighbridge-dockets-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "products",
+                    "displayName": "Products",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trucks",
+                    "displayName": "Trucks",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "weighings",
+                    "displayName": "Weighings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dockets",
+                    "displayName": "Dockets",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reversals",
+                    "displayName": "Reversals",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_products",
+                    "kind": "chart",
+                    "name": "Total Products",
+                    "spec": {
+                        "formId": "@pack:products",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_products",
+                    "kind": "chart",
+                    "name": "Products by Status",
+                    "spec": {
+                        "formId": "@pack:products",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_trucks",
+                    "kind": "chart",
+                    "name": "Total Trucks",
+                    "spec": {
+                        "formId": "@pack:trucks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_trucks",
+                    "kind": "chart",
+                    "name": "Trucks by Status",
+                    "spec": {
+                        "formId": "@pack:trucks",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_orders",
+                    "kind": "chart",
+                    "name": "Total Orders",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_weighings",
+                    "kind": "chart",
+                    "name": "Total Weighings",
+                    "spec": {
+                        "formId": "@pack:weighings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Products by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Trucks",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trucks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Trucks by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:trucks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Weighings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:weighings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "weighings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "weighings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reversals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reversals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trucks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "weighings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "weighings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reversals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reversals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

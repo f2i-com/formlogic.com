@@ -1,0 +1,1936 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-246-service-contract-renewals",
+        "name": "FL-246 · Recurring Service Contract Renewals (SoftN + Reports)",
+        "description": "Manage recurring service agreements, inclusions, renewal notice windows, revised renewal quotes with charge comparisons, and client accept/decline decisions while keeping declined renewals intact until contract end date. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-246",
+            "FL-246",
+            "service agreements",
+            "contract expiry",
+            "contract renewals",
+            "renewal timeline",
+            "term comparison",
+            "recurring services",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "accounts",
+            "title": "Accounts",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in FL-246 · Recurring Service Contract Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Accounts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-246-service-contract-renewals-app",
+                    "table": "accounts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "account_code": "account_code",
+                        "company_name": "company_name",
+                        "abn": "abn",
+                        "industry": "industry",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "account_owner_name": "account_owner_name",
+                        "client_user_id": "client_user_id",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "archived_from_status": "archived_from_status",
+                        "status": "status",
+                        "billing_tier": "billing_tier"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-246 · Recurring Service Contract Renewals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Accounts",
+                    "description": "Read-only reporting view bound to SQLite table \"accounts\" in FL-246 · Recurring Service Contract Renewals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_code",
+                    "type": "short_text",
+                    "label": "Account Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "industry",
+                    "type": "short_text",
+                    "label": "Industry",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_owner_name",
+                    "type": "short_text",
+                    "label": "Account Owner Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_user_id",
+                    "type": "short_text",
+                    "label": "Client User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_tier",
+                    "type": "short_text",
+                    "label": "Billing Tier",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Accounts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:accounts",
+                                "titleField": "account_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "agreements",
+            "title": "Agreements",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"agreements\" in FL-246 · Recurring Service Contract Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Agreements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-246-service-contract-renewals-app",
+                    "table": "agreements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "agreement_code": "agreement_code",
+                        "account_id": "account_id",
+                        "predecessor_agreement_id": "predecessor_agreement_id",
+                        "contract_type": "contract_type",
+                        "title": "title",
+                        "inclusions_summary": "inclusions_summary",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "notice_period_days": "notice_period_days",
+                        "billing_cycle": "billing_cycle",
+                        "agreed_fee_cents": "agreed_fee_cents",
+                        "cost_cents": "cost_cents",
+                        "discount_cents": "discount_cents",
+                        "auto_renew": "auto_renew",
+                        "renewal_stage": "renewal_stage",
+                        "invoice_status": "invoice_status",
+                        "invoice_paid_date": "invoice_paid_date",
+                        "invoice_method": "invoice_method",
+                        "invoice_ref": "invoice_ref",
+                        "contract_url": "contract_url",
+                        "is_mandatory": "is_mandatory",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "archived_from_status": "archived_from_status",
+                        "status": "status",
+                        "cpi_cap_percent": "cpi_cap_percent"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-246 · Recurring Service Contract Renewals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Agreements",
+                    "description": "Read-only reporting view bound to SQLite table \"agreements\" in FL-246 · Recurring Service Contract Renewals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_code",
+                    "type": "short_text",
+                    "label": "Agreement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "predecessor_agreement_id",
+                    "type": "short_text",
+                    "label": "Predecessor Agreement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_type",
+                    "type": "short_text",
+                    "label": "Contract Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inclusions_summary",
+                    "type": "long_text",
+                    "label": "Inclusions Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_period_days",
+                    "type": "number",
+                    "label": "Notice Period Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_cycle",
+                    "type": "short_text",
+                    "label": "Billing Cycle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_fee_cents",
+                    "type": "number",
+                    "label": "Agreed Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_cents",
+                    "type": "number",
+                    "label": "Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discount_cents",
+                    "type": "number",
+                    "label": "Discount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "auto_renew",
+                    "type": "number",
+                    "label": "Auto Renew",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "renewal_stage",
+                    "type": "short_text",
+                    "label": "Renewal Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_status",
+                    "type": "short_text",
+                    "label": "Invoice Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_paid_date",
+                    "type": "date",
+                    "label": "Invoice Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_method",
+                    "type": "short_text",
+                    "label": "Invoice Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_url",
+                    "type": "url",
+                    "label": "Contract URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cpi_cap_percent",
+                    "type": "short_text",
+                    "label": "Cpi Cap Percent",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Agreements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:agreements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Agreements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:agreements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Agreements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:agreements",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "terms",
+            "title": "Terms",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"terms\" in FL-246 · Recurring Service Contract Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Terms",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-246-service-contract-renewals-app",
+                    "table": "terms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "term_code": "term_code",
+                        "agreement_id": "agreement_id",
+                        "clause_title": "clause_title",
+                        "service_category": "service_category",
+                        "included_qty_text": "included_qty_text",
+                        "unit": "unit",
+                        "sla_target": "sla_target",
+                        "is_mandatory": "is_mandatory",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "escalation_contact": "escalation_contact"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-246 · Recurring Service Contract Renewals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Terms",
+                    "description": "Read-only reporting view bound to SQLite table \"terms\" in FL-246 · Recurring Service Contract Renewals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "term_code",
+                    "type": "short_text",
+                    "label": "Term Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_id",
+                    "type": "linked_record",
+                    "label": "Agreement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:agreements",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "clause_title",
+                    "type": "short_text",
+                    "label": "Clause Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_category",
+                    "type": "short_text",
+                    "label": "Service Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "included_qty_text",
+                    "type": "short_text",
+                    "label": "Included Qty Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit",
+                    "type": "short_text",
+                    "label": "Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sla_target",
+                    "type": "short_text",
+                    "label": "Sla Target",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_contact",
+                    "type": "short_text",
+                    "label": "Escalation Contact",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Terms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:terms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Terms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:terms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Terms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:terms",
+                                "titleField": "term_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "notices",
+            "title": "Notices",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"notices\" in FL-246 · Recurring Service Contract Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Notices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-246-service-contract-renewals-app",
+                    "table": "notices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "notice_code": "notice_code",
+                        "agreement_id": "agreement_id",
+                        "notice_kind": "notice_kind",
+                        "scheduled_date": "scheduled_date",
+                        "sent_date": "sent_date",
+                        "channel": "channel",
+                        "summary": "summary",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "archived_from_status": "archived_from_status",
+                        "status": "status",
+                        "delivery_ref": "delivery_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-246 · Recurring Service Contract Renewals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Notices",
+                    "description": "Read-only reporting view bound to SQLite table \"notices\" in FL-246 · Recurring Service Contract Renewals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_code",
+                    "type": "short_text",
+                    "label": "Notice Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_id",
+                    "type": "linked_record",
+                    "label": "Agreement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:agreements",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "notice_kind",
+                    "type": "short_text",
+                    "label": "Notice Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_date",
+                    "type": "date",
+                    "label": "Sent Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_ref",
+                    "type": "short_text",
+                    "label": "Delivery Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Notices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:notices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Notices by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:notices",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Notices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:notices",
+                                "titleField": "notice_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "quotes",
+            "title": "Quotes",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in FL-246 · Recurring Service Contract Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quotes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-246-service-contract-renewals-app",
+                    "table": "quotes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "quote_code": "quote_code",
+                        "agreement_id": "agreement_id",
+                        "account_id": "account_id",
+                        "proposed_start_date": "proposed_start_date",
+                        "proposed_end_date": "proposed_end_date",
+                        "proposed_billing_cycle": "proposed_billing_cycle",
+                        "proposed_fee_cents": "proposed_fee_cents",
+                        "proposed_cost_cents": "proposed_cost_cents",
+                        "proposed_discount_cents": "proposed_discount_cents",
+                        "fee_delta_cents": "fee_delta_cents",
+                        "fee_delta_pct_text": "fee_delta_pct_text",
+                        "revised_inclusions": "revised_inclusions",
+                        "valid_until_date": "valid_until_date",
+                        "prepared_by_name": "prepared_by_name",
+                        "proposal_url": "proposal_url",
+                        "successor_agreement_id": "successor_agreement_id",
+                        "is_mandatory": "is_mandatory",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "archived_from_status": "archived_from_status",
+                        "status": "status",
+                        "revision_label": "revision_label"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-246 · Recurring Service Contract Renewals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quotes",
+                    "description": "Read-only reporting view bound to SQLite table \"quotes\" in FL-246 · Recurring Service Contract Renewals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_code",
+                    "type": "short_text",
+                    "label": "Quote Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_id",
+                    "type": "linked_record",
+                    "label": "Agreement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:agreements",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "proposed_start_date",
+                    "type": "date",
+                    "label": "Proposed Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_end_date",
+                    "type": "date",
+                    "label": "Proposed End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_billing_cycle",
+                    "type": "short_text",
+                    "label": "Proposed Billing Cycle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_fee_cents",
+                    "type": "number",
+                    "label": "Proposed Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_cost_cents",
+                    "type": "number",
+                    "label": "Proposed Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_discount_cents",
+                    "type": "number",
+                    "label": "Proposed Discount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_delta_cents",
+                    "type": "number",
+                    "label": "Fee Delta (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_delta_pct_text",
+                    "type": "short_text",
+                    "label": "Fee Delta Pct Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revised_inclusions",
+                    "type": "short_text",
+                    "label": "Revised Inclusions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_until_date",
+                    "type": "date",
+                    "label": "Valid Until Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_by_name",
+                    "type": "short_text",
+                    "label": "Prepared By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposal_url",
+                    "type": "url",
+                    "label": "Proposal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "successor_agreement_id",
+                    "type": "short_text",
+                    "label": "Successor Agreement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_label",
+                    "type": "short_text",
+                    "label": "Revision Label",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quotes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quotes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Quotes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quotes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quotes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quotes",
+                                "titleField": "quote_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "decisions",
+            "title": "Decisions",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-246 · Recurring Service Contract Renewals.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-246-service-contract-renewals-app",
+                    "table": "decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "decision_code": "decision_code",
+                        "quote_id": "quote_id",
+                        "agreement_id": "agreement_id",
+                        "account_id": "account_id",
+                        "outcome": "outcome",
+                        "decided_by_name": "decided_by_name",
+                        "decided_date": "decided_date",
+                        "reason": "reason",
+                        "successor_agreement_id": "successor_agreement_id",
+                        "is_internal": "is_internal",
+                        "internal_notes": "internal_notes",
+                        "client_confirmation_ref": "client_confirmation_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-246 · Recurring Service Contract Renewals application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-246 · Recurring Service Contract Renewals. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_id",
+                    "type": "linked_record",
+                    "label": "Quote",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:quotes",
+                        "displayFieldIds": [
+                            "quote_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "agreement_id",
+                    "type": "linked_record",
+                    "label": "Agreement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:agreements",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_name",
+                    "type": "short_text",
+                    "label": "Decided By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_date",
+                    "type": "date",
+                    "label": "Decided Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "successor_agreement_id",
+                    "type": "short_text",
+                    "label": "Successor Agreement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_confirmation_ref",
+                    "type": "short_text",
+                    "label": "Client Confirmation Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:decisions",
+                                "titleField": "decision_code",
+                                "limit": 10,
+                                "subtitleField": "outcome"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-246-service-contract-renewals-app",
+            "name": "FL-246 · Recurring Service Contract Renewals",
+            "description": "Manage recurring service agreements, inclusions, renewal notice windows, revised renewal quotes with charge comparisons, and client accept/decline decisions while keeping declined renewals intact until contract end date.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-246-service-contract-renewals-forms",
+            "name": "FL-246 · Recurring Service Contract Renewals Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-246 · Recurring Service Contract Renewals's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-246-service-contract-renewals-app",
+                "linkedSoftnAppId": "@packApp:fl-246-service-contract-renewals-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "accounts",
+                    "displayName": "Accounts",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "agreements",
+                    "displayName": "Agreements",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "terms",
+                    "displayName": "Terms",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "notices",
+                    "displayName": "Notices",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "quotes",
+                    "displayName": "Quotes",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "decisions",
+                    "displayName": "Decisions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_accounts",
+                    "kind": "chart",
+                    "name": "Total Accounts",
+                    "spec": {
+                        "formId": "@pack:accounts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_accounts",
+                    "kind": "chart",
+                    "name": "Accounts by Status",
+                    "spec": {
+                        "formId": "@pack:accounts",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_agreements",
+                    "kind": "chart",
+                    "name": "Total Agreements",
+                    "spec": {
+                        "formId": "@pack:agreements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_agreements",
+                    "kind": "chart",
+                    "name": "Agreements by Status",
+                    "spec": {
+                        "formId": "@pack:agreements",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_terms",
+                    "kind": "chart",
+                    "name": "Total Terms",
+                    "spec": {
+                        "formId": "@pack:terms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_notices",
+                    "kind": "chart",
+                    "name": "Total Notices",
+                    "spec": {
+                        "formId": "@pack:notices",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Accounts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Agreements",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:agreements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Agreements by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:agreements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Terms",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:terms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Notices",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:notices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "agreements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "agreements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "terms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "terms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "notices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "notices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "agreements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "agreements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "terms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "terms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "notices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "notices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

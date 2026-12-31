@@ -1,0 +1,38 @@
+{
+  "id": "fl-241-client-document-portal",
+  "slug": "fl-241-client-document-portal",
+  "catalogueId": "FL-241",
+  "name": "Client Management & Document Portal",
+  "shortName": "Client Management & Document Portal",
+  "description": "Branded client workspaces for action requests, shared documents, project progress notes, and formal client approvals with strict per-client document isolation.",
+  "icon": "FolderLock",
+  "category": "Small business & customer service",
+  "tags": [
+    "customer portal",
+    "client workspace",
+    "document portal"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-241-client-document-portal.softn",
+  "softnArchiveSha256": "c2191ff58987cab340936c1de8befdd21117da2097642d7bfba12f60e3cf8368",
+  "softnPackAppId": "fl-241-client-document-portal-app",
+  "formsPackAppId": "fl-241-client-document-portal-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "clients",
+    "members",
+    "projects",
+    "requests",
+    "documents",
+    "approvals"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

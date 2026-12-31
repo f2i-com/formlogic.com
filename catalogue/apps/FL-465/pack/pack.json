@@ -1,0 +1,67 @@
+{
+    "id": "fl-465-hire-equipment-swap-contract-continuity",
+    "slug": "fl-465-hire-equipment-swap-contract-continuity",
+    "catalogueId": "FL-465",
+    "name": "Hire Swap Continuity",
+    "shortName": "Hire Swap Continuity",
+    "description": "Link outgoing and replacement hire unit serials to the same customer contract line, carry forward agreed single-unit daily terms, and document overlapping physical custody separately from billable hire days.",
+    "icon": "RefreshCw",
+    "category": "Equipment hire and rental yards",
+    "tags": [
+        "fl-465",
+        "equipment-hire",
+        "rental-yards",
+        "unit-swap",
+        "contract-continuity",
+        "custody-tracking"
+    ],
+    "version": "2.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-465-hire-equipment-swap-contract-continuity.softn",
+    "softnArchiveSha256": "29dcb8ca6f3112832dd1400a523eaa0e56e6ed7c462c154ff27875d42700eb71",
+    "softnPackAppId": "fl-465-hire-equipment-swap-contract-continuity-app",
+    "formsPackAppId": "fl-465-hire-equipment-swap-contract-continuity-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "fleet_units": 6,
+            "hire_lines": 3,
+            "unit_swaps": 2,
+            "swap_handovers": 2,
+            "unit_collections": 1,
+            "continuity_adjustments": 2,
+            "custody_segments": 5
+        }
+    },
+    "tables": [
+        "fleet_units",
+        "hire_lines",
+        "unit_swaps",
+        "swap_handovers",
+        "unit_collections",
+        "continuity_adjustments",
+        "custody_segments"
+    ],
+    "writableTables": [
+        "fleet_units"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

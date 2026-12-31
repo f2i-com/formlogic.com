@@ -1,0 +1,56 @@
+{
+    "id": "fl-328-personalised-print-data-preflight",
+    "slug": "fl-328-personalised-print-data-preflight",
+    "catalogueId": "FL-328",
+    "name": "Personalised Print Data Preflight",
+    "shortName": "Personalised Print Data Preflight",
+    "description": "Join a recipient data file to a fixed print template revision. Preview missing fields, duplicate record keys, text overflow and the longest entries before producing a press-ready print manifest.",
+    "icon": "Printer",
+    "category": "Publishing and print",
+    "tags": [
+        "fl-328"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-328-personalised-print-data-preflight.softn",
+    "softnArchiveSha256": "a7995e327102da7d116ec78bb0f00db9c54285ddeb516d06a05132541dbd846e",
+    "softnPackAppId": "fl-328-personalised-print-data-preflight-app",
+    "formsPackAppId": "fl-328-personalised-print-data-preflight-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "templates": 2,
+            "template_fields": 6,
+            "preflight_rules": 6,
+            "proof_versions": 2,
+            "input_rows": 12,
+            "print_manifests": 1
+        }
+    },
+    "tables": [
+        "templates",
+        "template_fields",
+        "preflight_rules",
+        "proof_versions",
+        "input_rows",
+        "print_manifests"
+    ],
+    "writableTables": [
+        "templates"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

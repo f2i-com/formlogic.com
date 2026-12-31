@@ -1,0 +1,38 @@
+{
+  "id": "fl-216-uat-release-decisions",
+  "slug": "fl-216-uat-release-decisions",
+  "catalogueId": "FL-216",
+  "name": "User Acceptance Testing & Release Decisions",
+  "shortName": "User Acceptance Testing & Release Decisions",
+  "description": "Coordinate business-tester UAT scenarios across named software builds where a passing test on an earlier build can never satisfy a required retest, capture execution evidence, and issue auditable release decision records with unresolved exceptions clearly listed.",
+  "icon": "CheckCircle2",
+  "category": "IT & digital services",
+  "tags": [
+    "uat",
+    "software sign-off"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-216-uat-release-decisions.softn",
+  "softnArchiveSha256": "9d7bd1e8d4d490bbc70fbf88e6e32119e425c306bb3be93b98d31469ca05a9bc",
+  "softnPackAppId": "fl-216-uat-release-decisions-app",
+  "formsPackAppId": "fl-216-uat-release-decisions-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "builds",
+    "scenarios",
+    "runs",
+    "outcomes",
+    "evidence",
+    "decisions",
+    "exception_waivers"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

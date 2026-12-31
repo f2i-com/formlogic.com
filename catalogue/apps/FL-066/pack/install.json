@@ -1,0 +1,1672 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-066-charter-boat-seat-sales",
+        "name": "FL-066 · Charter Boat Trip & Shared Seat Sales (SoftN + Reports)",
+        "description": "Charter boat trip scheduling with live shared-seat vs private-charter capacity lock, passenger manifest and gear/dietary tracking, deposit ledger, and weather-hold sailing transfers that preserve attached payments. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-066",
+            "FL-066",
+            "fishing charter",
+            "private cruise",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "vessels",
+            "title": "Vessels",
+            "icon": "Ship",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"vessels\" in FL-066 · Charter Boat Trip & Shared Seat Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vessels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-066-charter-boat-seat-sales-app",
+                    "table": "vessels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "vessel_code": "vessel_code",
+                        "vessel_name": "vessel_name",
+                        "vessel_type": "vessel_type",
+                        "max_passengers": "max_passengers",
+                        "berth_location": "berth_location",
+                        "home_skipper": "home_skipper",
+                        "amsa_survey_code": "amsa_survey_code",
+                        "photo_url": "photo_url",
+                        "internal_fuel_cost_cents": "internal_fuel_cost_cents",
+                        "internal_skipper_pay_cents": "internal_skipper_pay_cents",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-066 · Charter Boat Trip & Shared Seat Sales application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vessels",
+                    "description": "Read-only reporting view bound to SQLite table \"vessels\" in FL-066 · Charter Boat Trip & Shared Seat Sales. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_code",
+                    "type": "short_text",
+                    "label": "Vessel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_name",
+                    "type": "short_text",
+                    "label": "Vessel Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_type",
+                    "type": "short_text",
+                    "label": "Vessel Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_passengers",
+                    "type": "number",
+                    "label": "Max Passengers",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "berth_location",
+                    "type": "short_text",
+                    "label": "Berth Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_skipper",
+                    "type": "short_text",
+                    "label": "Home Skipper",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amsa_survey_code",
+                    "type": "short_text",
+                    "label": "Amsa Survey Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_fuel_cost_cents",
+                    "type": "number",
+                    "label": "Internal Fuel Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_skipper_pay_cents",
+                    "type": "number",
+                    "label": "Internal Skipper Pay (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vessels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vessels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vessels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vessels",
+                                "titleField": "vessel_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sailings",
+            "title": "Sailings",
+            "icon": "Ship",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sailings\" in FL-066 · Charter Boat Trip & Shared Seat Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sailings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-066-charter-boat-seat-sales-app",
+                    "table": "sailings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sailing_code": "sailing_code",
+                        "vessel_id": "vessel_id",
+                        "trip_title": "trip_title",
+                        "sailing_date": "sailing_date",
+                        "departure_time": "departure_time",
+                        "return_time": "return_time",
+                        "booking_mode": "booking_mode",
+                        "seat_capacity": "seat_capacity",
+                        "seat_price_cents": "seat_price_cents",
+                        "private_charter_price_cents": "private_charter_price_cents",
+                        "skipper_name": "skipper_name",
+                        "deckhand_name": "deckhand_name",
+                        "weather_status": "weather_status",
+                        "internal_weather_notes": "internal_weather_notes",
+                        "internal_operating_cost_cents": "internal_operating_cost_cents",
+                        "status": "status",
+                        "weather_hold_reason": "weather_hold_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-066 · Charter Boat Trip & Shared Seat Sales application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sailings",
+                    "description": "Read-only reporting view bound to SQLite table \"sailings\" in FL-066 · Charter Boat Trip & Shared Seat Sales. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sailing_code",
+                    "type": "short_text",
+                    "label": "Sailing Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "vessel_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "trip_title",
+                    "type": "short_text",
+                    "label": "Trip Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sailing_date",
+                    "type": "date",
+                    "label": "Sailing Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_time",
+                    "type": "time",
+                    "label": "Departure Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_time",
+                    "type": "time",
+                    "label": "Return Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_mode",
+                    "type": "short_text",
+                    "label": "Booking Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_capacity",
+                    "type": "number",
+                    "label": "Seat Capacity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_price_cents",
+                    "type": "number",
+                    "label": "Seat Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "private_charter_price_cents",
+                    "type": "number",
+                    "label": "Private Charter Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "skipper_name",
+                    "type": "short_text",
+                    "label": "Skipper Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deckhand_name",
+                    "type": "short_text",
+                    "label": "Deckhand Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_status",
+                    "type": "short_text",
+                    "label": "Weather Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_weather_notes",
+                    "type": "long_text",
+                    "label": "Internal Weather Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_operating_cost_cents",
+                    "type": "number",
+                    "label": "Internal Operating Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_hold_reason",
+                    "type": "long_text",
+                    "label": "Weather Hold Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sailings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sailings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sailings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sailings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sailings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sailings",
+                                "titleField": "sailing_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reservations",
+            "title": "Reservations",
+            "icon": "Ship",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in FL-066 · Charter Boat Trip & Shared Seat Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-066-charter-boat-seat-sales-app",
+                    "table": "reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_code": "booking_code",
+                        "sailing_id": "sailing_id",
+                        "owner_user_id": "owner_user_id",
+                        "lead_guest_name": "lead_guest_name",
+                        "contact_phone": "contact_phone",
+                        "email": "email",
+                        "booking_type": "booking_type",
+                        "seat_count": "seat_count",
+                        "unit_price_cents": "unit_price_cents",
+                        "total_price_cents": "total_price_cents",
+                        "deposit_required_cents": "deposit_required_cents",
+                        "gear_requests": "gear_requests",
+                        "dietary_medical_notes": "dietary_medical_notes",
+                        "external_ref_id": "external_ref_id",
+                        "internal_crew_notes": "internal_crew_notes",
+                        "status": "status",
+                        "checked_in_at": "checked_in_at",
+                        "voucher_reference": "voucher_reference"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-066 · Charter Boat Trip & Shared Seat Sales application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in FL-066 · Charter Boat Trip & Shared Seat Sales. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sailing_id",
+                    "type": "linked_record",
+                    "label": "Sailing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sailings",
+                        "displayFieldIds": [
+                            "sailing_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_guest_name",
+                    "type": "short_text",
+                    "label": "Lead Guest Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_type",
+                    "type": "short_text",
+                    "label": "Booking Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seat_count",
+                    "type": "number",
+                    "label": "Seat Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_price_cents",
+                    "type": "number",
+                    "label": "Total Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_required_cents",
+                    "type": "number",
+                    "label": "Deposit Required (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gear_requests",
+                    "type": "short_text",
+                    "label": "Gear Requests",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_medical_notes",
+                    "type": "long_text",
+                    "label": "Dietary Medical Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_crew_notes",
+                    "type": "long_text",
+                    "label": "Internal Crew Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_in_at",
+                    "type": "short_text",
+                    "label": "Checked In At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voucher_reference",
+                    "type": "short_text",
+                    "label": "Voucher Reference",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reservations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reservations",
+                                "titleField": "booking_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "passengers",
+            "title": "Passengers",
+            "icon": "Ship",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"passengers\" in FL-066 · Charter Boat Trip & Shared Seat Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Passengers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-066-charter-boat-seat-sales-app",
+                    "table": "passengers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reservation_id": "reservation_id",
+                        "full_name": "full_name",
+                        "emergency_contact": "emergency_contact",
+                        "medical_notes": "medical_notes",
+                        "gear_size": "gear_size",
+                        "boarded": "boarded"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-066 · Charter Boat Trip & Shared Seat Sales application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Passengers",
+                    "description": "Read-only reporting view bound to SQLite table \"passengers\" in FL-066 · Charter Boat Trip & Shared Seat Sales. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_id",
+                    "type": "linked_record",
+                    "label": "Reservation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reservations",
+                        "displayFieldIds": [
+                            "booking_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "emergency_contact",
+                    "type": "short_text",
+                    "label": "Emergency Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "medical_notes",
+                    "type": "long_text",
+                    "label": "Medical Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gear_size",
+                    "type": "short_text",
+                    "label": "Gear Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "boarded",
+                    "type": "number",
+                    "label": "Boarded",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Passengers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:passengers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Passengers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:passengers",
+                                "titleField": "full_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "deposits",
+            "title": "Deposits",
+            "icon": "Ship",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"deposits\" in FL-066 · Charter Boat Trip & Shared Seat Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Deposits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-066-charter-boat-seat-sales-app",
+                    "table": "deposits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "receipt_number": "receipt_number",
+                        "reservation_id": "reservation_id",
+                        "payment_type": "payment_type",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-066 · Charter Boat Trip & Shared Seat Sales application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Deposits",
+                    "description": "Read-only reporting view bound to SQLite table \"deposits\" in FL-066 · Charter Boat Trip & Shared Seat Sales. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_number",
+                    "type": "short_text",
+                    "label": "Receipt Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_id",
+                    "type": "linked_record",
+                    "label": "Reservation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reservations",
+                        "displayFieldIds": [
+                            "booking_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "payment_type",
+                    "type": "short_text",
+                    "label": "Payment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Deposits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deposits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Deposits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deposits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Deposits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:deposits",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "transfers",
+            "title": "Transfers",
+            "icon": "Ship",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-066 · Charter Boat Trip & Shared Seat Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Transfers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-066-charter-boat-seat-sales-app",
+                    "table": "transfers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "transfer_code": "transfer_code",
+                        "reservation_id": "reservation_id",
+                        "from_sailing_id": "from_sailing_id",
+                        "to_sailing_id": "to_sailing_id",
+                        "reason": "reason",
+                        "attached_deposit_cents": "attached_deposit_cents",
+                        "transferred_by": "transferred_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-066 · Charter Boat Trip & Shared Seat Sales application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Transfers",
+                    "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-066 · Charter Boat Trip & Shared Seat Sales. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_code",
+                    "type": "short_text",
+                    "label": "Transfer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_id",
+                    "type": "linked_record",
+                    "label": "Reservation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reservations",
+                        "displayFieldIds": [
+                            "booking_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_sailing_id",
+                    "type": "short_text",
+                    "label": "From Sailing",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_sailing_id",
+                    "type": "short_text",
+                    "label": "To Sailing",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attached_deposit_cents",
+                    "type": "number",
+                    "label": "Attached Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transferred_by",
+                    "type": "short_text",
+                    "label": "Transferred By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:transfers",
+                                "titleField": "transfer_code",
+                                "limit": 10,
+                                "subtitleField": "reason"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-066-charter-boat-seat-sales-app",
+            "name": "FL-066 · Charter Boat Trip & Shared Seat Sales",
+            "description": "Charter boat trip scheduling with live shared-seat vs private-charter capacity lock, passenger manifest and gear/dietary tracking, deposit ledger, and weather-hold sailing transfers that preserve attached payments.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-066-charter-boat-seat-sales-forms",
+            "name": "FL-066 · Charter Boat Trip & Shared Seat Sales Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-066 · Charter Boat Trip & Shared Seat Sales's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-066-charter-boat-seat-sales-app",
+                "linkedSoftnAppId": "@packApp:fl-066-charter-boat-seat-sales-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "vessels",
+                    "displayName": "Vessels",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sailings",
+                    "displayName": "Sailings",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reservations",
+                    "displayName": "Reservations",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "passengers",
+                    "displayName": "Passengers",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "deposits",
+                    "displayName": "Deposits",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "transfers",
+                    "displayName": "Transfers",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_vessels",
+                    "kind": "chart",
+                    "name": "Total Vessels",
+                    "spec": {
+                        "formId": "@pack:vessels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_vessels",
+                    "kind": "chart",
+                    "name": "Vessels by Status",
+                    "spec": {
+                        "formId": "@pack:vessels",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_sailings",
+                    "kind": "chart",
+                    "name": "Total Sailings",
+                    "spec": {
+                        "formId": "@pack:sailings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_sailings",
+                    "kind": "chart",
+                    "name": "Sailings by Status",
+                    "spec": {
+                        "formId": "@pack:sailings",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_reservations",
+                    "kind": "chart",
+                    "name": "Total Reservations",
+                    "spec": {
+                        "formId": "@pack:reservations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_passengers",
+                    "kind": "chart",
+                    "name": "Total Passengers",
+                    "spec": {
+                        "formId": "@pack:passengers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vessels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Vessels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:vessels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Sailings",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sailings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Sailings by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sailings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Passengers",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:passengers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sailings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sailings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "passengers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "passengers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deposits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deposits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sailings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sailings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "passengers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "passengers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deposits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deposits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

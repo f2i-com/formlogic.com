@@ -1,0 +1,2334 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-043-vehicle-sales-enquiries",
+        "name": "FL-043 · Vehicle Sales Enquiries & Test Drives (SoftN + Reports)",
+        "description": "Used-car yard and dealership lead management with stock vehicle cards, conflict-checked test-drive diary, trade-in appraisals, competing buyer offers, sales contracts with automatic availability closure, displaced-buyer comparable vehicle matching, and manual settlement payments. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-043",
+            "FL-043",
+            "used car yard",
+            "dealership leads",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "sales-staff",
+            "title": "Sales Staff",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sales_staff\" in FL-043 · Vehicle Sales Enquiries & Test Drives.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sales Staff",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-043-vehicle-sales-enquiries-app",
+                    "table": "sales_staff",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "staff_code": "staff_code",
+                        "full_name": "full_name",
+                        "role_title": "role_title",
+                        "phone": "phone",
+                        "status": "status",
+                        "sort_order": "sort_order"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-043 · Vehicle Sales Enquiries & Test Drives application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sales Staff",
+                    "description": "Read-only reporting view bound to SQLite table \"sales_staff\" in FL-043 · Vehicle Sales Enquiries & Test Drives. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_code",
+                    "type": "short_text",
+                    "label": "Staff Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "role_title",
+                    "type": "short_text",
+                    "label": "Role Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sales Staff",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales-staff",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sales Staff by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales-staff",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sales Staff",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sales-staff",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "vehicles",
+            "title": "Vehicles",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-043 · Vehicle Sales Enquiries & Test Drives.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vehicles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-043-vehicle-sales-enquiries-app",
+                    "table": "vehicles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "stock_number": "stock_number",
+                        "vin": "vin",
+                        "rego": "rego",
+                        "make": "make",
+                        "model": "model",
+                        "variant": "variant",
+                        "build_year": "build_year",
+                        "body_type": "body_type",
+                        "transmission": "transmission",
+                        "fuel_type": "fuel_type",
+                        "colour": "colour",
+                        "odometer_km": "odometer_km",
+                        "drive_away_price_cents": "drive_away_price_cents",
+                        "cost_price_cents": "cost_price_cents",
+                        "reconditioning_cents": "reconditioning_cents",
+                        "status": "status",
+                        "hold_buyer_id": "hold_buyer_id",
+                        "hold_until": "hold_until",
+                        "location_bay": "location_bay",
+                        "features_summary": "features_summary",
+                        "internal_notes": "internal_notes",
+                        "photo_url": "photo_url",
+                        "ppsr_certificate_ref": "ppsr_certificate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-043 · Vehicle Sales Enquiries & Test Drives application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vehicles",
+                    "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-043 · Vehicle Sales Enquiries & Test Drives. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stock_number",
+                    "type": "short_text",
+                    "label": "Stock Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vin",
+                    "type": "short_text",
+                    "label": "Vin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rego",
+                    "type": "short_text",
+                    "label": "Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "make",
+                    "type": "short_text",
+                    "label": "Make",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model",
+                    "type": "short_text",
+                    "label": "Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variant",
+                    "type": "short_text",
+                    "label": "Variant",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "build_year",
+                    "type": "number",
+                    "label": "Build Year",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "body_type",
+                    "type": "short_text",
+                    "label": "Body Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transmission",
+                    "type": "short_text",
+                    "label": "Transmission",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fuel_type",
+                    "type": "short_text",
+                    "label": "Fuel Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour",
+                    "type": "short_text",
+                    "label": "Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "odometer_km",
+                    "type": "number",
+                    "label": "Odometer Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drive_away_price_cents",
+                    "type": "number",
+                    "label": "Drive Away Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_price_cents",
+                    "type": "number",
+                    "label": "Cost Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconditioning_cents",
+                    "type": "number",
+                    "label": "Reconditioning (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_buyer_id",
+                    "type": "short_text",
+                    "label": "Hold Buyer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_until",
+                    "type": "short_text",
+                    "label": "Hold Until",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_bay",
+                    "type": "short_text",
+                    "label": "Location Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "features_summary",
+                    "type": "long_text",
+                    "label": "Features Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ppsr_certificate_ref",
+                    "type": "short_text",
+                    "label": "Ppsr Certificate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vehicles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vehicles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vehicles",
+                                "titleField": "stock_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "buyers",
+            "title": "Buyers",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"buyers\" in FL-043 · Vehicle Sales Enquiries & Test Drives.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Buyers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-043-vehicle-sales-enquiries-app",
+                    "table": "buyers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "buyer_code": "buyer_code",
+                        "full_name": "full_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "licence_ref": "licence_ref",
+                        "owner_user_id": "owner_user_id",
+                        "preferred_body_type": "preferred_body_type",
+                        "budget_max_cents": "budget_max_cents",
+                        "trade_in_summary": "trade_in_summary",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-043 · Vehicle Sales Enquiries & Test Drives application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Buyers",
+                    "description": "Read-only reporting view bound to SQLite table \"buyers\" in FL-043 · Vehicle Sales Enquiries & Test Drives. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_code",
+                    "type": "short_text",
+                    "label": "Buyer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "licence_ref",
+                    "type": "short_text",
+                    "label": "Licence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_body_type",
+                    "type": "short_text",
+                    "label": "Preferred Body Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_max_cents",
+                    "type": "number",
+                    "label": "Budget Max (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_in_summary",
+                    "type": "long_text",
+                    "label": "Trade In Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Buyers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:buyers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Buyers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:buyers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "email"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "enquiries",
+            "title": "Enquiries",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"enquiries\" in FL-043 · Vehicle Sales Enquiries & Test Drives.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Enquiries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-043-vehicle-sales-enquiries-app",
+                    "table": "enquiries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "enquiry_code": "enquiry_code",
+                        "vehicle_id": "vehicle_id",
+                        "buyer_id": "buyer_id",
+                        "assigned_staff_id": "assigned_staff_id",
+                        "source": "source",
+                        "enquiry_date": "enquiry_date",
+                        "follow_up_date": "follow_up_date",
+                        "trade_in_vehicle": "trade_in_vehicle",
+                        "trade_in_km": "trade_in_km",
+                        "trade_in_notes": "trade_in_notes",
+                        "trade_in_appraisal_cents": "trade_in_appraisal_cents",
+                        "buyer_notes": "buyer_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-043 · Vehicle Sales Enquiries & Test Drives application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Enquiries",
+                    "description": "Read-only reporting view bound to SQLite table \"enquiries\" in FL-043 · Vehicle Sales Enquiries & Test Drives. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_code",
+                    "type": "short_text",
+                    "label": "Enquiry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "stock_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_id",
+                    "type": "linked_record",
+                    "label": "Buyer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buyers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "assigned_staff_id",
+                    "type": "short_text",
+                    "label": "Assigned Staff",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source",
+                    "type": "short_text",
+                    "label": "Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_date",
+                    "type": "date",
+                    "label": "Enquiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "follow_up_date",
+                    "type": "date",
+                    "label": "Follow Up Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_in_vehicle",
+                    "type": "short_text",
+                    "label": "Trade In Vehicle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_in_km",
+                    "type": "number",
+                    "label": "Trade In Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_in_notes",
+                    "type": "long_text",
+                    "label": "Trade In Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_in_appraisal_cents",
+                    "type": "number",
+                    "label": "Trade In Appraisal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_notes",
+                    "type": "long_text",
+                    "label": "Buyer Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Enquiries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enquiries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Enquiries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enquiries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Enquiries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:enquiries",
+                                "titleField": "enquiry_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "drives",
+            "title": "Drives",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"drives\" in FL-043 · Vehicle Sales Enquiries & Test Drives.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Drives",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-043-vehicle-sales-enquiries-app",
+                    "table": "drives",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "drive_code": "drive_code",
+                        "vehicle_id": "vehicle_id",
+                        "buyer_id": "buyer_id",
+                        "enquiry_id": "enquiry_id",
+                        "staff_id": "staff_id",
+                        "drive_date": "drive_date",
+                        "start_time": "start_time",
+                        "duration_minutes": "duration_minutes",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "licence_verified": "licence_verified",
+                        "start_odometer_km": "start_odometer_km",
+                        "end_odometer_km": "end_odometer_km",
+                        "interest_level": "interest_level",
+                        "feedback_notes": "feedback_notes",
+                        "status": "status",
+                        "licence_photo_url": "licence_photo_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-043 · Vehicle Sales Enquiries & Test Drives application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Drives",
+                    "description": "Read-only reporting view bound to SQLite table \"drives\" in FL-043 · Vehicle Sales Enquiries & Test Drives. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drive_code",
+                    "type": "short_text",
+                    "label": "Drive Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "stock_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_id",
+                    "type": "linked_record",
+                    "label": "Buyer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buyers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "enquiry_id",
+                    "type": "linked_record",
+                    "label": "Enquiry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:enquiries",
+                        "displayFieldIds": [
+                            "enquiry_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "staff_id",
+                    "type": "linked_record",
+                    "label": "Staff",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:sales-staff",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "drive_date",
+                    "type": "date",
+                    "label": "Drive Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "licence_verified",
+                    "type": "number",
+                    "label": "Licence Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_odometer_km",
+                    "type": "number",
+                    "label": "Start Odometer Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_odometer_km",
+                    "type": "number",
+                    "label": "End Odometer Km",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "interest_level",
+                    "type": "short_text",
+                    "label": "Interest Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feedback_notes",
+                    "type": "long_text",
+                    "label": "Feedback Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "licence_photo_url",
+                    "type": "url",
+                    "label": "Licence Photo URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Drives",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:drives",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Drives by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:drives",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Drives",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:drives",
+                                "titleField": "drive_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "offers",
+            "title": "Offers",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in FL-043 · Vehicle Sales Enquiries & Test Drives.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Offers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-043-vehicle-sales-enquiries-app",
+                    "table": "offers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "offer_code": "offer_code",
+                        "vehicle_id": "vehicle_id",
+                        "buyer_id": "buyer_id",
+                        "enquiry_id": "enquiry_id",
+                        "offer_date": "offer_date",
+                        "offer_price_cents": "offer_price_cents",
+                        "trade_in_allowance_cents": "trade_in_allowance_cents",
+                        "net_changeover_cents": "net_changeover_cents",
+                        "finance_required": "finance_required",
+                        "expiry_date": "expiry_date",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-043 · Vehicle Sales Enquiries & Test Drives application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Offers",
+                    "description": "Read-only reporting view bound to SQLite table \"offers\" in FL-043 · Vehicle Sales Enquiries & Test Drives. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_code",
+                    "type": "short_text",
+                    "label": "Offer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "stock_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_id",
+                    "type": "linked_record",
+                    "label": "Buyer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buyers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "enquiry_id",
+                    "type": "linked_record",
+                    "label": "Enquiry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:enquiries",
+                        "displayFieldIds": [
+                            "enquiry_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "offer_date",
+                    "type": "date",
+                    "label": "Offer Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_price_cents",
+                    "type": "number",
+                    "label": "Offer Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_in_allowance_cents",
+                    "type": "number",
+                    "label": "Trade In Allowance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_changeover_cents",
+                    "type": "number",
+                    "label": "Net Changeover (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finance_required",
+                    "type": "number",
+                    "label": "Finance Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Offers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:offers",
+                                "titleField": "offer_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sales",
+            "title": "Sales",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sales\" in FL-043 · Vehicle Sales Enquiries & Test Drives.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sales",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-043-vehicle-sales-enquiries-app",
+                    "table": "sales",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "contract_number": "contract_number",
+                        "vehicle_id": "vehicle_id",
+                        "buyer_id": "buyer_id",
+                        "enquiry_id": "enquiry_id",
+                        "winning_offer_id": "winning_offer_id",
+                        "staff_id": "staff_id",
+                        "sale_date": "sale_date",
+                        "delivery_date": "delivery_date",
+                        "agreed_price_cents": "agreed_price_cents",
+                        "trade_in_allowance_cents": "trade_in_allowance_cents",
+                        "net_payable_cents": "net_payable_cents",
+                        "gst_cents": "gst_cents",
+                        "cost_snapshot_cents": "cost_snapshot_cents",
+                        "gross_margin_cents": "gross_margin_cents",
+                        "external_contract_ref": "external_contract_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "finance_lender": "finance_lender"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-043 · Vehicle Sales Enquiries & Test Drives application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sales",
+                    "description": "Read-only reporting view bound to SQLite table \"sales\" in FL-043 · Vehicle Sales Enquiries & Test Drives. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_number",
+                    "type": "short_text",
+                    "label": "Contract Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_id",
+                    "type": "linked_record",
+                    "label": "Vehicle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vehicles",
+                        "displayFieldIds": [
+                            "stock_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_id",
+                    "type": "linked_record",
+                    "label": "Buyer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buyers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "enquiry_id",
+                    "type": "linked_record",
+                    "label": "Enquiry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:enquiries",
+                        "displayFieldIds": [
+                            "enquiry_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "winning_offer_id",
+                    "type": "short_text",
+                    "label": "Winning Offer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_id",
+                    "type": "linked_record",
+                    "label": "Staff",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:sales-staff",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sale_date",
+                    "type": "date",
+                    "label": "Sale Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_price_cents",
+                    "type": "number",
+                    "label": "Agreed Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_in_allowance_cents",
+                    "type": "number",
+                    "label": "Trade In Allowance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_payable_cents",
+                    "type": "number",
+                    "label": "Net Payable (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_snapshot_cents",
+                    "type": "number",
+                    "label": "Cost Snapshot (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_margin_cents",
+                    "type": "number",
+                    "label": "Gross Margin (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_contract_ref",
+                    "type": "short_text",
+                    "label": "External Contract Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finance_lender",
+                    "type": "short_text",
+                    "label": "Finance Lender",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sales by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sales",
+                                "titleField": "contract_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Car",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-043 · Vehicle Sales Enquiries & Test Drives.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-043-vehicle-sales-enquiries-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sale_id": "sale_id",
+                        "buyer_id": "buyer_id",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-043 · Vehicle Sales Enquiries & Test Drives application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-043 · Vehicle Sales Enquiries & Test Drives. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_id",
+                    "type": "linked_record",
+                    "label": "Sale",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sales",
+                        "displayFieldIds": [
+                            "contract_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buyer_id",
+                    "type": "linked_record",
+                    "label": "Buyer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buyers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-043-vehicle-sales-enquiries-app",
+            "name": "FL-043 · Vehicle Sales Enquiries & Test Drives",
+            "description": "Used-car yard and dealership lead management with stock vehicle cards, conflict-checked test-drive diary, trade-in appraisals, competing buyer offers, sales contracts with automatic availability closure, displaced-buyer comparable vehicle matching, and manual settlement payments.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-043-vehicle-sales-enquiries-forms",
+            "name": "FL-043 · Vehicle Sales Enquiries & Test Drives Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-043 · Vehicle Sales Enquiries & Test Drives's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-043-vehicle-sales-enquiries-app",
+                "linkedSoftnAppId": "@packApp:fl-043-vehicle-sales-enquiries-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "sales-staff",
+                    "displayName": "Sales Staff",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "vehicles",
+                    "displayName": "Vehicles",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "buyers",
+                    "displayName": "Buyers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "enquiries",
+                    "displayName": "Enquiries",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "drives",
+                    "displayName": "Drives",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "offers",
+                    "displayName": "Offers",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sales",
+                    "displayName": "Sales",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_sales_staff",
+                    "kind": "chart",
+                    "name": "Total Sales Staff",
+                    "spec": {
+                        "formId": "@pack:sales-staff",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_sales_staff",
+                    "kind": "chart",
+                    "name": "Sales Staff by Status",
+                    "spec": {
+                        "formId": "@pack:sales-staff",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_vehicles",
+                    "kind": "chart",
+                    "name": "Total Vehicles",
+                    "spec": {
+                        "formId": "@pack:vehicles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_vehicles",
+                    "kind": "chart",
+                    "name": "Vehicles by Status",
+                    "spec": {
+                        "formId": "@pack:vehicles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_buyers",
+                    "kind": "chart",
+                    "name": "Total Buyers",
+                    "spec": {
+                        "formId": "@pack:buyers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_enquiries",
+                    "kind": "chart",
+                    "name": "Total Enquiries",
+                    "spec": {
+                        "formId": "@pack:enquiries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Sales Staff",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sales-staff",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Sales Staff by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sales-staff",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Vehicles",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Vehicles by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:vehicles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Buyers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:buyers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Enquiries",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:enquiries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sales-staff",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales-staff",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "buyers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "buyers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "drives",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "drives",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sales-staff",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales-staff",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vehicles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "buyers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "buyers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enquiries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "drives",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "drives",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

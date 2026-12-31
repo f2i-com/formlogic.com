@@ -1,0 +1,1896 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-274-apartment-move-in-lift-bookings",
+        "name": "Apartment Move-In & Lift Bookings (SoftN + Forms)",
+        "description": "Reserve goods lifts, loading zones, and concierge windows together with automatic turnaround buffer clash detection, protection setup tracking, pre- and post-move condition inspections, and a shared day timeline view.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-274",
+            "strata",
+            "building-management",
+            "lift-bookings",
+            "loading-zone",
+            "move-in"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "buildings",
+            "title": "Buildings",
+            "icon": "Building2",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"buildings\" in Apartment Move-In & Lift Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Buildings",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-274-apartment-move-in-lift-bookings-app",
+                    "table": "buildings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "building_code": "building_code",
+                        "name": "name",
+                        "strata_plan": "strata_plan",
+                        "address": "address",
+                        "default_buffer_minutes": "default_buffer_minutes",
+                        "default_bond_cents": "default_bond_cents",
+                        "notes": "notes",
+                        "concierge_phone": "concierge_phone",
+                        "bylaw_ref": "bylaw_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Buildings",
+                    "description": "Synced live to SQLite table \"buildings\" in Apartment Move-In & Lift Bookings. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "building_code",
+                    "type": "short_text",
+                    "label": "Building Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "strata_plan",
+                    "type": "short_text",
+                    "label": "Strata Plan",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "address",
+                    "type": "long_text",
+                    "label": "Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_buffer_minutes",
+                    "type": "number",
+                    "label": "Default Buffer Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_bond_cents",
+                    "type": "number",
+                    "label": "Default Bond (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "concierge_phone",
+                    "type": "phone",
+                    "label": "Concierge Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bylaw_ref",
+                    "type": "short_text",
+                    "label": "Bylaw Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Buildings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:buildings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Buildings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:buildings",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "units",
+            "title": "Units",
+            "icon": "Building2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"units\" in Apartment Move-In & Lift Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Units",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-274-apartment-move-in-lift-bookings-app",
+                    "table": "units",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "building_id": "building_id",
+                        "unit_number": "unit_number",
+                        "level_number": "level_number",
+                        "resident_name": "resident_name",
+                        "resident_phone": "resident_phone",
+                        "resident_email": "resident_email",
+                        "occupancy_type": "occupancy_type",
+                        "status": "status",
+                        "notes": "notes",
+                        "strata_lot_number": "strata_lot_number"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Apartment Move-In & Lift Bookings application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Units",
+                    "description": "Read-only reporting view bound to SQLite table \"units\" in Apartment Move-In & Lift Bookings. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "building_id",
+                    "type": "linked_record",
+                    "label": "Building",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buildings",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_number",
+                    "type": "short_text",
+                    "label": "Unit Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "level_number",
+                    "type": "number",
+                    "label": "Level Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resident_name",
+                    "type": "short_text",
+                    "label": "Resident Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resident_phone",
+                    "type": "phone",
+                    "label": "Resident Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resident_email",
+                    "type": "email",
+                    "label": "Resident Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occupancy_type",
+                    "type": "short_text",
+                    "label": "Occupancy Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "strata_lot_number",
+                    "type": "short_text",
+                    "label": "Strata Lot Number",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Units by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:units",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:units",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lifts",
+            "title": "Lifts",
+            "icon": "Building2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lifts\" in Apartment Move-In & Lift Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lifts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-274-apartment-move-in-lift-bookings-app",
+                    "table": "lifts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "building_id": "building_id",
+                        "lift_code": "lift_code",
+                        "name": "name",
+                        "max_weight_kg": "max_weight_kg",
+                        "internal_height_mm": "internal_height_mm",
+                        "internal_depth_mm": "internal_depth_mm",
+                        "has_protection_curtains": "has_protection_curtains",
+                        "requires_lockout_key": "requires_lockout_key",
+                        "status": "status",
+                        "notes": "notes",
+                        "service_vendor": "service_vendor"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Apartment Move-In & Lift Bookings application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lifts",
+                    "description": "Read-only reporting view bound to SQLite table \"lifts\" in Apartment Move-In & Lift Bookings. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "building_id",
+                    "type": "linked_record",
+                    "label": "Building",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buildings",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lift_code",
+                    "type": "short_text",
+                    "label": "Lift Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_weight_kg",
+                    "type": "number",
+                    "label": "Max Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_height_mm",
+                    "type": "number",
+                    "label": "Internal Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_depth_mm",
+                    "type": "number",
+                    "label": "Internal Depth Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_protection_curtains",
+                    "type": "number",
+                    "label": "Has Protection Curtains",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_lockout_key",
+                    "type": "number",
+                    "label": "Requires Lockout Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_vendor",
+                    "type": "short_text",
+                    "label": "Service Vendor",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lifts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lifts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lifts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lifts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lifts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lifts",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loading-zones",
+            "title": "Loading Zones",
+            "icon": "Building2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loading_zones\" in Apartment Move-In & Lift Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loading Zones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-274-apartment-move-in-lift-bookings-app",
+                    "table": "loading_zones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "building_id": "building_id",
+                        "zone_code": "zone_code",
+                        "name": "name",
+                        "clearance_height_mm": "clearance_height_mm",
+                        "max_vehicle_length_mm": "max_vehicle_length_mm",
+                        "access_notes": "access_notes",
+                        "status": "status",
+                        "notes": "notes",
+                        "dock_pin_code": "dock_pin_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Apartment Move-In & Lift Bookings application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loading Zones",
+                    "description": "Read-only reporting view bound to SQLite table \"loading_zones\" in Apartment Move-In & Lift Bookings. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "building_id",
+                    "type": "linked_record",
+                    "label": "Building",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buildings",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "zone_code",
+                    "type": "short_text",
+                    "label": "Zone Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "clearance_height_mm",
+                    "type": "number",
+                    "label": "Clearance Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_vehicle_length_mm",
+                    "type": "number",
+                    "label": "Max Vehicle Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dock_pin_code",
+                    "type": "short_text",
+                    "label": "Dock Pin Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loading Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loading-zones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loading Zones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loading-zones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loading Zones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loading-zones",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "moves",
+            "title": "Moves",
+            "icon": "Building2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"moves\" in Apartment Move-In & Lift Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Moves",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-274-apartment-move-in-lift-bookings-app",
+                    "table": "moves",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "move_ref": "move_ref",
+                        "building_id": "building_id",
+                        "unit_id": "unit_id",
+                        "lift_id": "lift_id",
+                        "loading_zone_id": "loading_zone_id",
+                        "move_type": "move_type",
+                        "booking_date": "booking_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "buffer_minutes": "buffer_minutes",
+                        "effective_end_min": "effective_end_min",
+                        "effective_end_time": "effective_end_time",
+                        "mover_company": "mover_company",
+                        "mover_contact": "mover_contact",
+                        "mover_phone": "mover_phone",
+                        "concierge_assigned": "concierge_assigned",
+                        "bond_amount_cents": "bond_amount_cents",
+                        "bond_status": "bond_status",
+                        "status": "status",
+                        "protection_setup_at": "protection_setup_at",
+                        "protection_setup_by": "protection_setup_by",
+                        "arrived_at": "arrived_at",
+                        "arrived_by": "arrived_by",
+                        "checked_out_at": "checked_out_at",
+                        "checked_out_by": "checked_out_by",
+                        "cancelled_at": "cancelled_at",
+                        "cancel_reason": "cancel_reason",
+                        "pre_inspection_status": "pre_inspection_status",
+                        "post_inspection_status": "post_inspection_status",
+                        "damage_estimate_cents": "damage_estimate_cents",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref",
+                        "insurance_cert_ref": "insurance_cert_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Apartment Move-In & Lift Bookings application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Moves",
+                    "description": "Read-only reporting view bound to SQLite table \"moves\" in Apartment Move-In & Lift Bookings. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_ref",
+                    "type": "short_text",
+                    "label": "Move Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "building_id",
+                    "type": "linked_record",
+                    "label": "Building",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buildings",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_id",
+                    "type": "linked_record",
+                    "label": "Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lift_id",
+                    "type": "linked_record",
+                    "label": "Lift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lifts",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loading_zone_id",
+                    "type": "linked_record",
+                    "label": "Loading Zone",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loading-zones",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "move_type",
+                    "type": "short_text",
+                    "label": "Move Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_date",
+                    "type": "date",
+                    "label": "Booking Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buffer_minutes",
+                    "type": "number",
+                    "label": "Buffer Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_end_min",
+                    "type": "number",
+                    "label": "Effective End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_end_time",
+                    "type": "time",
+                    "label": "Effective End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "mover_company",
+                    "type": "short_text",
+                    "label": "Mover Company",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mover_contact",
+                    "type": "short_text",
+                    "label": "Mover Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mover_phone",
+                    "type": "phone",
+                    "label": "Mover Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "concierge_assigned",
+                    "type": "short_text",
+                    "label": "Concierge Assigned",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bond_amount_cents",
+                    "type": "number",
+                    "label": "Bond Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bond_status",
+                    "type": "short_text",
+                    "label": "Bond Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "protection_setup_at",
+                    "type": "short_text",
+                    "label": "Protection Setup At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "protection_setup_by",
+                    "type": "short_text",
+                    "label": "Protection Setup By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_at",
+                    "type": "short_text",
+                    "label": "Arrived At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_by",
+                    "type": "short_text",
+                    "label": "Arrived By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_out_at",
+                    "type": "short_text",
+                    "label": "Checked Out At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_out_by",
+                    "type": "short_text",
+                    "label": "Checked Out By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_inspection_status",
+                    "type": "short_text",
+                    "label": "Pre Inspection Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "post_inspection_status",
+                    "type": "short_text",
+                    "label": "Post Inspection Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damage_estimate_cents",
+                    "type": "number",
+                    "label": "Damage Estimate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "insurance_cert_ref",
+                    "type": "short_text",
+                    "label": "Insurance Cert Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Moves",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:moves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Moves by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:moves",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Moves",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:moves",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inspections",
+            "title": "Inspections",
+            "icon": "Building2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inspections\" in Apartment Move-In & Lift Bookings.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inspections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-274-apartment-move-in-lift-bookings-app",
+                    "table": "inspections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "move_id": "move_id",
+                        "building_id": "building_id",
+                        "inspection_ref": "inspection_ref",
+                        "stage": "stage",
+                        "inspected_at": "inspected_at",
+                        "inspected_by": "inspected_by",
+                        "lift_curtains_fitted": "lift_curtains_fitted",
+                        "floor_protection_laid": "floor_protection_laid",
+                        "lobby_walls_clear": "lobby_walls_clear",
+                        "loading_zone_clear": "loading_zone_clear",
+                        "lift_key_returned": "lift_key_returned",
+                        "outcome": "outcome",
+                        "damage_summary": "damage_summary",
+                        "damage_estimate_cents": "damage_estimate_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "photo_evidence_ref": "photo_evidence_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the Apartment Move-In & Lift Bookings application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inspections",
+                    "description": "Read-only reporting view bound to SQLite table \"inspections\" in Apartment Move-In & Lift Bookings. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_id",
+                    "type": "linked_record",
+                    "label": "Move",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:moves",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "building_id",
+                    "type": "linked_record",
+                    "label": "Building",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:buildings",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "inspection_ref",
+                    "type": "short_text",
+                    "label": "Inspection Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_at",
+                    "type": "short_text",
+                    "label": "Inspected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_by",
+                    "type": "short_text",
+                    "label": "Inspected By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lift_curtains_fitted",
+                    "type": "number",
+                    "label": "Lift Curtains Fitted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_protection_laid",
+                    "type": "number",
+                    "label": "Floor Protection Laid",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lobby_walls_clear",
+                    "type": "number",
+                    "label": "Lobby Walls Clear",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loading_zone_clear",
+                    "type": "number",
+                    "label": "Loading Zone Clear",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lift_key_returned",
+                    "type": "number",
+                    "label": "Lift Key Returned",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damage_summary",
+                    "type": "long_text",
+                    "label": "Damage Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damage_estimate_cents",
+                    "type": "number",
+                    "label": "Damage Estimate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_evidence_ref",
+                    "type": "long_text",
+                    "label": "Photo Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inspections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Inspections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inspections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inspections",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-274-apartment-move-in-lift-bookings-app",
+            "name": "Apartment Move-In & Lift Bookings",
+            "description": "Reserve goods lifts, loading zones, and concierge windows together with automatic turnaround buffer clash detection, protection setup tracking, pre- and post-move condition inspections, and a shared day timeline view.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-274-apartment-move-in-lift-bookings-forms",
+            "name": "Apartment Move-In & Lift Bookings Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Apartment Move-In & Lift Bookings's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-274-apartment-move-in-lift-bookings-app",
+                "linkedSoftnAppId": "@packApp:fl-274-apartment-move-in-lift-bookings-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "buildings",
+                    "displayName": "Buildings",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "units",
+                    "displayName": "Units",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lifts",
+                    "displayName": "Lifts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loading-zones",
+                    "displayName": "Loading Zones",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "moves",
+                    "displayName": "Moves",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inspections",
+                    "displayName": "Inspections",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_buildings",
+                    "kind": "chart",
+                    "name": "Total Buildings",
+                    "spec": {
+                        "formId": "@pack:buildings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_units",
+                    "kind": "chart",
+                    "name": "Total Units",
+                    "spec": {
+                        "formId": "@pack:units",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_units",
+                    "kind": "chart",
+                    "name": "Units by Status",
+                    "spec": {
+                        "formId": "@pack:units",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_lifts",
+                    "kind": "chart",
+                    "name": "Total Lifts",
+                    "spec": {
+                        "formId": "@pack:lifts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_loading_zones",
+                    "kind": "chart",
+                    "name": "Total Loading Zones",
+                    "spec": {
+                        "formId": "@pack:loading-zones",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Buildings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:buildings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Units",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Units by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:units",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Lifts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lifts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Loading Zones",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:loading-zones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "buildings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "buildings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "buildings",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "buildings",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lifts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lifts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loading-zones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loading-zones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "moves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "moves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "buildings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "buildings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lifts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lifts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loading-zones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loading-zones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "moves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "moves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

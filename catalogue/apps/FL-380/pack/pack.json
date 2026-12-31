@@ -1,0 +1,67 @@
+{
+    "id": "fl-380-equestrian-rug-cleaning-repair-orders",
+    "slug": "fl-380-equestrian-rug-cleaning-repair-orders",
+    "catalogueId": "FL-380",
+    "name": "Equestrian Rug Cleaning & Repair Orders",
+    "shortName": "Equestrian Rug Cleaning & Repair Orders",
+    "description": "Tag horse rugs collected from several owners at a stable, track detachable necks and repairs requiring separate consent, flag missing components returning from cleaning, and hold only the affected return bundle.",
+    "icon": "PackageCheck",
+    "category": "Animal care and equestrian services",
+    "tags": [
+        "fl-380",
+        "equestrian",
+        "horse-rugs",
+        "tack-repair",
+        "laundry-orders",
+        "detachable-necks",
+        "return-bundles"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-380-equestrian-rug-cleaning-repair-orders.softn",
+    "softnArchiveSha256": "48bed54f5595e5d7a8f7eb059674cd1a871d450e2aca80c95bd74fa7f67db94b",
+    "softnPackAppId": "fl-380-equestrian-rug-cleaning-repair-orders-app",
+    "formsPackAppId": "fl-380-equestrian-rug-cleaning-repair-orders-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "stables": 2,
+            "horse_owners": 4,
+            "rugs": 4,
+            "attachments": 3,
+            "repairs": 2,
+            "return_bags": 4
+        }
+    },
+    "tables": [
+        "stables",
+        "horse_owners",
+        "return_bags",
+        "rugs",
+        "attachments",
+        "repairs",
+        "handover_dockets"
+    ],
+    "writableTables": [
+        "stables"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

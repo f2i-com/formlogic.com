@@ -1,0 +1,2121 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-148-community-equipment-delivery",
+        "name": "FL-148 · Community Equipment Delivery & Installation (SoftN + Reports)",
+        "description": "Home-adaptation equipment dispatch and installation tracker managing client sites, kit staging, mandatory fittings and substitution review, multi-visit installer routes, and completion sign-off sheets where a missing mandatory fitting leaves the installation open after delivery. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-148",
+            "FL-148",
+            "home adaptations",
+            "equipment dispatch",
+            "community equipment",
+            "installations",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "sites",
+            "title": "Sites",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-148 · Community Equipment Delivery & Installation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sites",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-148-community-equipment-delivery-app",
+                    "table": "sites",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "site_code": "site_code",
+                        "client_name": "client_name",
+                        "client_phone": "client_phone",
+                        "client_email": "client_email",
+                        "street_address": "street_address",
+                        "suburb": "suburb",
+                        "postcode": "postcode",
+                        "delivery_zone": "delivery_zone",
+                        "dwelling_type": "dwelling_type",
+                        "wall_construction": "wall_construction",
+                        "parking_notes": "parking_notes",
+                        "access_notes": "access_notes",
+                        "site_photo_url": "site_photo_url",
+                        "registered_date": "registered_date",
+                        "status": "status",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "asbestos_check_status": "asbestos_check_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-148 · Community Equipment Delivery & Installation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sites",
+                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-148 · Community Equipment Delivery & Installation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_code",
+                    "type": "short_text",
+                    "label": "Site Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_phone",
+                    "type": "phone",
+                    "label": "Client Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_email",
+                    "type": "email",
+                    "label": "Client Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_zone",
+                    "type": "short_text",
+                    "label": "Delivery Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dwelling_type",
+                    "type": "short_text",
+                    "label": "Dwelling Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wall_construction",
+                    "type": "short_text",
+                    "label": "Wall Construction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parking_notes",
+                    "type": "long_text",
+                    "label": "Parking Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_photo_url",
+                    "type": "url",
+                    "label": "Site Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registered_date",
+                    "type": "date",
+                    "label": "Registered Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asbestos_check_status",
+                    "type": "short_text",
+                    "label": "Asbestos Check Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sites",
+                                "titleField": "site_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requests",
+            "title": "Requests",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-148 · Community Equipment Delivery & Installation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-148-community-equipment-delivery-app",
+                    "table": "requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_code": "request_code",
+                        "site_id": "site_id",
+                        "kit_template_name": "kit_template_name",
+                        "referrer_name": "referrer_name",
+                        "funding_scheme": "funding_scheme",
+                        "priority": "priority",
+                        "requested_date": "requested_date",
+                        "approved_date": "approved_date",
+                        "target_install_date": "target_install_date",
+                        "completed_date": "completed_date",
+                        "delivery_status": "delivery_status",
+                        "installation_status": "installation_status",
+                        "delivery_fee_cents": "delivery_fee_cents",
+                        "install_fee_cents": "install_fee_cents",
+                        "materials_cost_cents": "materials_cost_cents",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "referral_doc_url": "referral_doc_url",
+                        "notes": "notes",
+                        "cancel_reason": "cancel_reason",
+                        "clinical_notes": "clinical_notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "ot_clearance_ref": "ot_clearance_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-148 · Community Equipment Delivery & Installation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-148 · Community Equipment Delivery & Installation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "site_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "kit_template_name",
+                    "type": "short_text",
+                    "label": "Kit Template Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "referrer_name",
+                    "type": "short_text",
+                    "label": "Referrer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "funding_scheme",
+                    "type": "short_text",
+                    "label": "Funding Scheme",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_install_date",
+                    "type": "date",
+                    "label": "Target Install Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_status",
+                    "type": "short_text",
+                    "label": "Delivery Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installation_status",
+                    "type": "short_text",
+                    "label": "Installation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "install_fee_cents",
+                    "type": "number",
+                    "label": "Install Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "materials_cost_cents",
+                    "type": "number",
+                    "label": "Materials Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "referral_doc_url",
+                    "type": "url",
+                    "label": "Referral Doc URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clinical_notes",
+                    "type": "long_text",
+                    "label": "Clinical Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ot_clearance_ref",
+                    "type": "short_text",
+                    "label": "Ot Clearance Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requests by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requests",
+                                "titleField": "request_code",
+                                "limit": 10,
+                                "subtitleField": "kit_template_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "kits",
+            "title": "Kits",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"kits\" in FL-148 · Community Equipment Delivery & Installation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Kits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-148-community-equipment-delivery-app",
+                    "table": "kits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "kit_code": "kit_code",
+                        "request_id": "request_id",
+                        "site_id": "site_id",
+                        "kit_name": "kit_name",
+                        "warehouse_bay": "warehouse_bay",
+                        "dimension_mm": "dimension_mm",
+                        "staged_date": "staged_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "batch_serial_ref": "batch_serial_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-148 · Community Equipment Delivery & Installation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Kits",
+                    "description": "Read-only reporting view bound to SQLite table \"kits\" in FL-148 · Community Equipment Delivery & Installation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_code",
+                    "type": "short_text",
+                    "label": "Kit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "kit_template_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "site_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "kit_name",
+                    "type": "short_text",
+                    "label": "Kit Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_bay",
+                    "type": "short_text",
+                    "label": "Warehouse Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dimension_mm",
+                    "type": "number",
+                    "label": "Dimension Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staged_date",
+                    "type": "date",
+                    "label": "Staged Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_serial_ref",
+                    "type": "short_text",
+                    "label": "Batch Serial Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Kits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Kits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:kits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Kits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:kits",
+                                "titleField": "kit_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "parts",
+            "title": "Parts",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"parts\" in FL-148 · Community Equipment Delivery & Installation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Parts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-148-community-equipment-delivery-app",
+                    "table": "parts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "part_code": "part_code",
+                        "kit_id": "kit_id",
+                        "request_id": "request_id",
+                        "site_id": "site_id",
+                        "name": "name",
+                        "sku": "sku",
+                        "part_role": "part_role",
+                        "is_mandatory": "is_mandatory",
+                        "quantity": "quantity",
+                        "quantity_unit": "quantity_unit",
+                        "status": "status",
+                        "substitution_note": "substitution_note",
+                        "substituted_sku": "substituted_sku",
+                        "substitution_approved": "substitution_approved",
+                        "substitution_reviewed_by": "substitution_reviewed_by",
+                        "substitution_reviewed_date": "substitution_reviewed_date",
+                        "installed_date": "installed_date",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "supplier_eta_date": "supplier_eta_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-148 · Community Equipment Delivery & Installation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Parts",
+                    "description": "Read-only reporting view bound to SQLite table \"parts\" in FL-148 · Community Equipment Delivery & Installation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "part_code",
+                    "type": "short_text",
+                    "label": "Part Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "kit_id",
+                    "type": "linked_record",
+                    "label": "Kit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:kits",
+                        "displayFieldIds": [
+                            "kit_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "kit_template_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "site_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "part_role",
+                    "type": "short_text",
+                    "label": "Part Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_unit",
+                    "type": "short_text",
+                    "label": "Quantity Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substitution_note",
+                    "type": "short_text",
+                    "label": "Substitution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substituted_sku",
+                    "type": "short_text",
+                    "label": "Substituted SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substitution_approved",
+                    "type": "number",
+                    "label": "Substitution Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substitution_reviewed_by",
+                    "type": "short_text",
+                    "label": "Substitution Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substitution_reviewed_date",
+                    "type": "date",
+                    "label": "Substitution Reviewed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_date",
+                    "type": "date",
+                    "label": "Installed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_eta_date",
+                    "type": "date",
+                    "label": "Supplier Eta Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Parts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Parts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Parts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:parts",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "sku"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-148 · Community Equipment Delivery & Installation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-148-community-equipment-delivery-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "visit_code": "visit_code",
+                        "request_id": "request_id",
+                        "site_id": "site_id",
+                        "visit_number": "visit_number",
+                        "visit_type": "visit_type",
+                        "installer_name": "installer_name",
+                        "vehicle_label": "vehicle_label",
+                        "visit_date": "visit_date",
+                        "arrival_window": "arrival_window",
+                        "estimated_minutes": "estimated_minutes",
+                        "delivered_date": "delivered_date",
+                        "status": "status",
+                        "access_verified": "access_verified",
+                        "visit_notes": "visit_notes",
+                        "cancel_reason": "cancel_reason",
+                        "visit_cost_cents": "visit_cost_cents",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "route_stop_order": "route_stop_order"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-148 · Community Equipment Delivery & Installation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-148 · Community Equipment Delivery & Installation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_code",
+                    "type": "short_text",
+                    "label": "Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "kit_template_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "site_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_number",
+                    "type": "number",
+                    "label": "Visit Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_type",
+                    "type": "short_text",
+                    "label": "Visit Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installer_name",
+                    "type": "short_text",
+                    "label": "Installer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_label",
+                    "type": "short_text",
+                    "label": "Vehicle Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_window",
+                    "type": "short_text",
+                    "label": "Arrival Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_minutes",
+                    "type": "number",
+                    "label": "Estimated Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_date",
+                    "type": "date",
+                    "label": "Delivered Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_verified",
+                    "type": "number",
+                    "label": "Access Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_notes",
+                    "type": "long_text",
+                    "label": "Visit Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_cost_cents",
+                    "type": "number",
+                    "label": "Visit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "route_stop_order",
+                    "type": "number",
+                    "label": "Route Stop Order",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "visit_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "signoffs",
+            "title": "Signoffs",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"signoffs\" in FL-148 · Community Equipment Delivery & Installation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Signoffs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-148-community-equipment-delivery-app",
+                    "table": "signoffs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "signoff_code": "signoff_code",
+                        "visit_id": "visit_id",
+                        "request_id": "request_id",
+                        "site_id": "site_id",
+                        "signoff_date": "signoff_date",
+                        "signed_by_name": "signed_by_name",
+                        "signer_role": "signer_role",
+                        "installer_name": "installer_name",
+                        "outcome": "outcome",
+                        "outstanding_items_json": "outstanding_items_json",
+                        "safety_demonstrated": "safety_demonstrated",
+                        "anchors_load_tested": "anchors_load_tested",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "handover_checklist_ref": "handover_checklist_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-148 · Community Equipment Delivery & Installation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Signoffs",
+                    "description": "Read-only reporting view bound to SQLite table \"signoffs\" in FL-148 · Community Equipment Delivery & Installation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_code",
+                    "type": "short_text",
+                    "label": "Signoff Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "visit_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "kit_template_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "site_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "signoff_date",
+                    "type": "date",
+                    "label": "Signoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_name",
+                    "type": "short_text",
+                    "label": "Signed By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signer_role",
+                    "type": "short_text",
+                    "label": "Signer Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installer_name",
+                    "type": "short_text",
+                    "label": "Installer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_items_json",
+                    "type": "long_text",
+                    "label": "Outstanding Items Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "safety_demonstrated",
+                    "type": "number",
+                    "label": "Safety Demonstrated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "anchors_load_tested",
+                    "type": "number",
+                    "label": "Anchors Load Tested",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_checklist_ref",
+                    "type": "long_text",
+                    "label": "Handover Checklist Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:signoffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Signoffs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:signoffs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:signoffs",
+                                "titleField": "signoff_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-148-community-equipment-delivery-app",
+            "name": "FL-148 · Community Equipment Delivery & Installation",
+            "description": "Home-adaptation equipment dispatch and installation tracker managing client sites, kit staging, mandatory fittings and substitution review, multi-visit installer routes, and completion sign-off sheets where a missing mandatory fitting leaves the installation open after delivery.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-148-community-equipment-delivery-forms",
+            "name": "FL-148 · Community Equipment Delivery & Installation Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-148 · Community Equipment Delivery & Installation's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-148-community-equipment-delivery-app",
+                "linkedSoftnAppId": "@packApp:fl-148-community-equipment-delivery-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "sites",
+                    "displayName": "Sites",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requests",
+                    "displayName": "Requests",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "kits",
+                    "displayName": "Kits",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "parts",
+                    "displayName": "Parts",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "signoffs",
+                    "displayName": "Signoffs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_sites",
+                    "kind": "chart",
+                    "name": "Total Sites",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_sites",
+                    "kind": "chart",
+                    "name": "Sites by Status",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_requests",
+                    "kind": "chart",
+                    "name": "Total Requests",
+                    "spec": {
+                        "formId": "@pack:requests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_requests",
+                    "kind": "chart",
+                    "name": "Requests by Priority",
+                    "spec": {
+                        "formId": "@pack:requests",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "priority",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_kits",
+                    "kind": "chart",
+                    "name": "Total Kits",
+                    "spec": {
+                        "formId": "@pack:kits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_parts",
+                    "kind": "chart",
+                    "name": "Total Parts",
+                    "spec": {
+                        "formId": "@pack:parts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Requests by Priority",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Kits",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:kits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Parts",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:parts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "kits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

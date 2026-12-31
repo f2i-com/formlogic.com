@@ -1,0 +1,2155 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-448-crusher-wear-liner-cost-per-tonne",
+        "name": "Crusher Wear Liner Cost/t (SoftN + Forms)",
+        "description": "Record installed crusher wear liner sets, replacement dates, cumulative feed readings and recorded parts costs, and compare completed service periods across machines with different throughput.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-448",
+            "quarry",
+            "mining",
+            "crusher",
+            "wear-liners",
+            "cost-per-tonne",
+            "maintenance"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "crushers",
+            "title": "Crushers",
+            "icon": "HardHat",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"crushers\" in Crusher Wear Liner Cost/t.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Crushers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-448-crusher-wear-liner-cost-per-tonne-app",
+                    "table": "crushers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "crusher_code": "crusher_code",
+                        "crusher_name": "crusher_name",
+                        "crusher_type": "crusher_type",
+                        "circuit_stage": "circuit_stage",
+                        "plant_area": "plant_area",
+                        "feed_rock_type": "feed_rock_type",
+                        "rated_tph": "rated_tph",
+                        "planner_email": "planner_email",
+                        "crusher_notes": "crusher_notes",
+                        "manual_url": "manual_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1E262E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Crushers",
+                    "description": "Synced live to SQLite table \"crushers\" in Crusher Wear Liner Cost/t. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_code",
+                    "type": "short_text",
+                    "label": "Crusher Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_name",
+                    "type": "short_text",
+                    "label": "Crusher Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_type",
+                    "type": "short_text",
+                    "label": "Crusher Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "circuit_stage",
+                    "type": "short_text",
+                    "label": "Circuit Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_area",
+                    "type": "short_text",
+                    "label": "Plant Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feed_rock_type",
+                    "type": "short_text",
+                    "label": "Feed Rock Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rated_tph",
+                    "type": "number",
+                    "label": "Rated Tph",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planner_email",
+                    "type": "email",
+                    "label": "Planner Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_notes",
+                    "type": "long_text",
+                    "label": "Crusher Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manual_url",
+                    "type": "url",
+                    "label": "Manual URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Crushers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:crushers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Crushers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:crushers",
+                                "titleField": "crusher_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "liner-sets",
+            "title": "Liner Sets",
+            "icon": "HardHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"liner_sets\" in Crusher Wear Liner Cost/t.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Liner Sets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-448-crusher-wear-liner-cost-per-tonne-app",
+                    "table": "liner_sets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "set_code": "set_code",
+                        "set_name": "set_name",
+                        "supplier_name": "supplier_name",
+                        "part_number": "part_number",
+                        "alloy_grade": "alloy_grade",
+                        "liner_position": "liner_position",
+                        "compatible_crusher_type": "compatible_crusher_type",
+                        "set_mass_kg": "set_mass_kg",
+                        "catalogue_cost_cents": "catalogue_cost_cents",
+                        "set_notes": "set_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "spec_sheet_ref": "spec_sheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Crusher Wear Liner Cost/t application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E262E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Liner Sets",
+                    "description": "Read-only reporting view bound to SQLite table \"liner_sets\" in Crusher Wear Liner Cost/t. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "set_code",
+                    "type": "short_text",
+                    "label": "Set Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "set_name",
+                    "type": "short_text",
+                    "label": "Set Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "part_number",
+                    "type": "short_text",
+                    "label": "Part Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "alloy_grade",
+                    "type": "short_text",
+                    "label": "Alloy Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "liner_position",
+                    "type": "short_text",
+                    "label": "Liner Position",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compatible_crusher_type",
+                    "type": "short_text",
+                    "label": "Compatible Crusher Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "set_mass_kg",
+                    "type": "number",
+                    "label": "Set Mass Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogue_cost_cents",
+                    "type": "number",
+                    "label": "Catalogue Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "set_notes",
+                    "type": "long_text",
+                    "label": "Set Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_ref",
+                    "type": "short_text",
+                    "label": "Spec Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Liner Sets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:liner-sets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Liner Sets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:liner-sets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Liner Sets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:liner-sets",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fitments",
+            "title": "Fitments",
+            "icon": "HardHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fitments\" in Crusher Wear Liner Cost/t.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fitments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-448-crusher-wear-liner-cost-per-tonne-app",
+                    "table": "fitments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "fitment_code": "fitment_code",
+                        "crusher_id": "crusher_id",
+                        "crusher_code": "crusher_code",
+                        "crusher_name": "crusher_name",
+                        "crusher_type": "crusher_type",
+                        "rated_tph": "rated_tph",
+                        "liner_set_id": "liner_set_id",
+                        "set_code": "set_code",
+                        "set_name": "set_name",
+                        "supplier_name": "supplier_name",
+                        "alloy_grade": "alloy_grade",
+                        "liner_position": "liner_position",
+                        "set_mass_kg": "set_mass_kg",
+                        "installed_date": "installed_date",
+                        "install_feed_kg": "install_feed_kg",
+                        "expected_life_kg": "expected_life_kg",
+                        "latest_feed_kg": "latest_feed_kg",
+                        "interim_processed_kg": "interim_processed_kg",
+                        "removal_id": "removal_id",
+                        "removal_code": "removal_code",
+                        "removed_date": "removed_date",
+                        "removal_feed_kg": "removal_feed_kg",
+                        "has_removal_reading": "has_removal_reading",
+                        "processed_kg": "processed_kg",
+                        "service_days": "service_days",
+                        "parts_cost_cents": "parts_cost_cents",
+                        "ancillary_cost_cents": "ancillary_cost_cents",
+                        "total_cost_cents": "total_cost_cents",
+                        "cost_per_tonne_cents": "cost_per_tonne_cents",
+                        "cost_per_tonne_x100": "cost_per_tonne_x100",
+                        "wear_rate_g_per_t_x10": "wear_rate_g_per_t_x10",
+                        "comparison_eligible": "comparison_eligible",
+                        "exclusion_reason": "exclusion_reason",
+                        "lifecycle_state": "lifecycle_state",
+                        "was_closed": "was_closed",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "closed_by_name": "closed_by_name",
+                        "closed_at": "closed_at",
+                        "fitment_notes": "fitment_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "work_order_ref": "work_order_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Crusher Wear Liner Cost/t application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E262E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fitments",
+                    "description": "Read-only reporting view bound to SQLite table \"fitments\" in Crusher Wear Liner Cost/t. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fitment_code",
+                    "type": "short_text",
+                    "label": "Fitment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_id",
+                    "type": "linked_record",
+                    "label": "Crusher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:crushers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "crusher_code",
+                    "type": "short_text",
+                    "label": "Crusher Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_name",
+                    "type": "short_text",
+                    "label": "Crusher Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_type",
+                    "type": "short_text",
+                    "label": "Crusher Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rated_tph",
+                    "type": "number",
+                    "label": "Rated Tph",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "liner_set_id",
+                    "type": "linked_record",
+                    "label": "Liner Set",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:liner-sets",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "set_code",
+                    "type": "short_text",
+                    "label": "Set Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "set_name",
+                    "type": "short_text",
+                    "label": "Set Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "alloy_grade",
+                    "type": "short_text",
+                    "label": "Alloy Grade",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "liner_position",
+                    "type": "short_text",
+                    "label": "Liner Position",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "set_mass_kg",
+                    "type": "number",
+                    "label": "Set Mass Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_date",
+                    "type": "date",
+                    "label": "Installed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "install_feed_kg",
+                    "type": "number",
+                    "label": "Install Feed Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_life_kg",
+                    "type": "number",
+                    "label": "Expected Life Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_feed_kg",
+                    "type": "number",
+                    "label": "Latest Feed Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "interim_processed_kg",
+                    "type": "number",
+                    "label": "Interim Processed Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_id",
+                    "type": "linked_record",
+                    "label": "Removal",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:removals",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "removal_code",
+                    "type": "short_text",
+                    "label": "Removal Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_date",
+                    "type": "date",
+                    "label": "Removed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_feed_kg",
+                    "type": "number",
+                    "label": "Removal Feed Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_removal_reading",
+                    "type": "number",
+                    "label": "Has Removal Reading",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "processed_kg",
+                    "type": "number",
+                    "label": "Processed Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_days",
+                    "type": "number",
+                    "label": "Service Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parts_cost_cents",
+                    "type": "number",
+                    "label": "Parts Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ancillary_cost_cents",
+                    "type": "number",
+                    "label": "Ancillary Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_per_tonne_cents",
+                    "type": "number",
+                    "label": "Cost Per Tonne (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_per_tonne_x100",
+                    "type": "number",
+                    "label": "Cost Per Tonne X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wear_rate_g_per_t_x10",
+                    "type": "number",
+                    "label": "Wear Rate G Per T X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_eligible",
+                    "type": "number",
+                    "label": "Comparison Eligible",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exclusion_reason",
+                    "type": "long_text",
+                    "label": "Exclusion Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lifecycle_state",
+                    "type": "short_text",
+                    "label": "Lifecycle State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_closed",
+                    "type": "number",
+                    "label": "Was Closed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_by_name",
+                    "type": "short_text",
+                    "label": "Closed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_at",
+                    "type": "short_text",
+                    "label": "Closed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitment_notes",
+                    "type": "long_text",
+                    "label": "Fitment Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_ref",
+                    "type": "short_text",
+                    "label": "Work Order Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fitments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fitments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fitments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fitments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fitments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fitments",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "feed-readings",
+            "title": "Feed Readings",
+            "icon": "HardHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"feed_readings\" in Crusher Wear Liner Cost/t.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Feed Readings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-448-crusher-wear-liner-cost-per-tonne-app",
+                    "table": "feed_readings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reading_code": "reading_code",
+                        "fitment_id": "fitment_id",
+                        "fitment_code": "fitment_code",
+                        "crusher_id": "crusher_id",
+                        "crusher_code": "crusher_code",
+                        "reading_date": "reading_date",
+                        "reading_type": "reading_type",
+                        "cumulative_feed_kg": "cumulative_feed_kg",
+                        "delta_from_install_kg": "delta_from_install_kg",
+                        "reading_source": "reading_source",
+                        "reading_notes": "reading_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "scale_ticket_ref": "scale_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Crusher Wear Liner Cost/t application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E262E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Feed Readings",
+                    "description": "Read-only reporting view bound to SQLite table \"feed_readings\" in Crusher Wear Liner Cost/t. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_code",
+                    "type": "short_text",
+                    "label": "Reading Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fitment_id",
+                    "type": "linked_record",
+                    "label": "Fitment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fitments",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "fitment_code",
+                    "type": "short_text",
+                    "label": "Fitment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_id",
+                    "type": "linked_record",
+                    "label": "Crusher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:crushers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "crusher_code",
+                    "type": "short_text",
+                    "label": "Crusher Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_date",
+                    "type": "date",
+                    "label": "Reading Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_type",
+                    "type": "short_text",
+                    "label": "Reading Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cumulative_feed_kg",
+                    "type": "number",
+                    "label": "Cumulative Feed Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_from_install_kg",
+                    "type": "number",
+                    "label": "Delta From Install Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_source",
+                    "type": "short_text",
+                    "label": "Reading Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_notes",
+                    "type": "long_text",
+                    "label": "Reading Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_ticket_ref",
+                    "type": "short_text",
+                    "label": "Scale Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Feed Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:feed-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Feed Readings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:feed-readings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Feed Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:feed-readings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "removals",
+            "title": "Removals",
+            "icon": "HardHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"removals\" in Crusher Wear Liner Cost/t.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Removals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-448-crusher-wear-liner-cost-per-tonne-app",
+                    "table": "removals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "removal_code": "removal_code",
+                        "fitment_id": "fitment_id",
+                        "fitment_code": "fitment_code",
+                        "crusher_id": "crusher_id",
+                        "crusher_code": "crusher_code",
+                        "liner_set_id": "liner_set_id",
+                        "set_code": "set_code",
+                        "removed_date": "removed_date",
+                        "removal_feed_kg": "removal_feed_kg",
+                        "processed_kg": "processed_kg",
+                        "removal_reason": "removal_reason",
+                        "downtime_minutes": "downtime_minutes",
+                        "removal_notes": "removal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "changeout_docket_ref": "changeout_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Crusher Wear Liner Cost/t application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E262E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Removals",
+                    "description": "Read-only reporting view bound to SQLite table \"removals\" in Crusher Wear Liner Cost/t. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_code",
+                    "type": "short_text",
+                    "label": "Removal Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fitment_id",
+                    "type": "linked_record",
+                    "label": "Fitment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fitments",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "fitment_code",
+                    "type": "short_text",
+                    "label": "Fitment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_id",
+                    "type": "linked_record",
+                    "label": "Crusher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:crushers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "crusher_code",
+                    "type": "short_text",
+                    "label": "Crusher Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "liner_set_id",
+                    "type": "linked_record",
+                    "label": "Liner Set",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:liner-sets",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "set_code",
+                    "type": "short_text",
+                    "label": "Set Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_date",
+                    "type": "date",
+                    "label": "Removed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_feed_kg",
+                    "type": "number",
+                    "label": "Removal Feed Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "processed_kg",
+                    "type": "number",
+                    "label": "Processed Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_reason",
+                    "type": "long_text",
+                    "label": "Removal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "downtime_minutes",
+                    "type": "number",
+                    "label": "Downtime Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_notes",
+                    "type": "long_text",
+                    "label": "Removal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "changeout_docket_ref",
+                    "type": "short_text",
+                    "label": "Changeout Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Removals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:removals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Removals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:removals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Removals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:removals",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "liner-costs",
+            "title": "Liner Costs",
+            "icon": "HardHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"liner_costs\" in Crusher Wear Liner Cost/t.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Liner Costs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-448-crusher-wear-liner-cost-per-tonne-app",
+                    "table": "liner_costs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "cost_code": "cost_code",
+                        "fitment_id": "fitment_id",
+                        "fitment_code": "fitment_code",
+                        "crusher_id": "crusher_id",
+                        "crusher_code": "crusher_code",
+                        "liner_set_id": "liner_set_id",
+                        "set_code": "set_code",
+                        "cost_date": "cost_date",
+                        "cost_category": "cost_category",
+                        "supplier_name": "supplier_name",
+                        "reference_no": "reference_no",
+                        "amount_cents": "amount_cents",
+                        "cost_notes": "cost_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "cost_document_url": "cost_document_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Crusher Wear Liner Cost/t application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1E262E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Liner Costs",
+                    "description": "Read-only reporting view bound to SQLite table \"liner_costs\" in Crusher Wear Liner Cost/t. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_code",
+                    "type": "short_text",
+                    "label": "Cost Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fitment_id",
+                    "type": "linked_record",
+                    "label": "Fitment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fitments",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "fitment_code",
+                    "type": "short_text",
+                    "label": "Fitment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crusher_id",
+                    "type": "linked_record",
+                    "label": "Crusher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:crushers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "crusher_code",
+                    "type": "short_text",
+                    "label": "Crusher Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "liner_set_id",
+                    "type": "linked_record",
+                    "label": "Liner Set",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:liner-sets",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "set_code",
+                    "type": "short_text",
+                    "label": "Set Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_date",
+                    "type": "date",
+                    "label": "Cost Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_category",
+                    "type": "short_text",
+                    "label": "Cost Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_no",
+                    "type": "short_text",
+                    "label": "Reference No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_notes",
+                    "type": "long_text",
+                    "label": "Cost Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_document_url",
+                    "type": "url",
+                    "label": "Cost Document URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Liner Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:liner-costs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Liner Costs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:liner-costs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Liner Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:liner-costs",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-448-crusher-wear-liner-cost-per-tonne-app",
+            "name": "Crusher Wear Liner Cost/t",
+            "description": "Record installed crusher wear liner sets, replacement dates, cumulative feed readings and recorded parts costs, and compare completed service periods across machines with different throughput.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1E262E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-448-crusher-wear-liner-cost-per-tonne-forms",
+            "name": "Crusher Wear Liner Cost/t Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Crusher Wear Liner Cost/t's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-448-crusher-wear-liner-cost-per-tonne-app",
+                "linkedSoftnAppId": "@packApp:fl-448-crusher-wear-liner-cost-per-tonne-app"
+            },
+            "theme": {
+                "primaryColor": "#1E262E",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "crushers",
+                    "displayName": "Crushers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "liner-sets",
+                    "displayName": "Liner Sets",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fitments",
+                    "displayName": "Fitments",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "feed-readings",
+                    "displayName": "Feed Readings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "removals",
+                    "displayName": "Removals",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "liner-costs",
+                    "displayName": "Liner Costs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_crushers",
+                    "kind": "chart",
+                    "name": "Total Crushers",
+                    "spec": {
+                        "formId": "@pack:crushers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_liner_sets",
+                    "kind": "chart",
+                    "name": "Total Liner Sets",
+                    "spec": {
+                        "formId": "@pack:liner-sets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_liner_sets",
+                    "kind": "chart",
+                    "name": "Liner Sets by Status",
+                    "spec": {
+                        "formId": "@pack:liner-sets",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_fitments",
+                    "kind": "chart",
+                    "name": "Total Fitments",
+                    "spec": {
+                        "formId": "@pack:fitments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_feed_readings",
+                    "kind": "chart",
+                    "name": "Total Feed Readings",
+                    "spec": {
+                        "formId": "@pack:feed-readings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Crushers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:crushers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Liner Sets",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:liner-sets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Liner Sets by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:liner-sets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Fitments",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fitments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Feed Readings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:feed-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "crushers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "crushers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "crushers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "crushers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "liner-sets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "liner-sets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fitments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fitments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "feed-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "feed-readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "removals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "removals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "liner-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "liner-costs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "crushers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "crushers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "liner-sets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "liner-sets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fitments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fitments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "feed-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "feed-readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "removals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "removals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "liner-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "liner-costs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "fl-119-contract-mining-claims",
+  "slug": "fl-119-contract-mining-claims",
+  "catalogueId": "FL-119",
+  "name": "Contract Mining Quantity Claims",
+  "shortName": "Contract Mining Quantity Claims",
+  "description": "Australian contract mining and earthmoving progress claim workspace reconciling end-of-period survey figures against submitted production dockets by pit, material class, and Schedule of Rates item, keeping disputed and excluded quantities strictly out of approved subtotals until resolved, tracing every disputed line to its original period and supporting entries, with printable claim schedules, manual payment ledgers, and CSV exports.",
+  "icon": "Pickaxe",
+  "category": "Mining, quarrying & heavy industry",
+  "tags": [
+    "earthmoving claims",
+    "production measurement"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-119-contract-mining-claims.softn",
+  "softnArchiveSha256": "92df6e7fe5dee3827ed04e0a7c7e614d7ab441a13ba774dd7f0aab6a8aec90b6",
+  "softnPackAppId": "fl-119-contract-mining-claims-app",
+  "formsPackAppId": "fl-119-contract-mining-claims-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "contracts",
+    "rate_items",
+    "periods",
+    "dockets",
+    "surveys",
+    "claims",
+    "claim_lines",
+    "dispute_events",
+    "claim_payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

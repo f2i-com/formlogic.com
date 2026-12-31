@@ -1,0 +1,64 @@
+{
+    "id": "fl-307-spare-parts-fitment-cross-reference",
+    "slug": "fl-307-spare-parts-fitment-cross-reference",
+    "catalogueId": "FL-307",
+    "name": "Spare Parts Fitment & Cross-Reference",
+    "shortName": "Spare Parts Fitment & Cross-Reference",
+    "description": "Search supplier part numbers, superseded codes, and recorded vehicle or bike model variants with exact compatibility sources, effective dates, flagged exclusions, and staff review routing without certifying suitability.",
+    "icon": "Wrench",
+    "category": "Automotive and parts",
+    "tags": [
+        "fl-307",
+        "spare-parts",
+        "fitment",
+        "cross-reference",
+        "supersession"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-307-spare-parts-fitment-cross-reference.softn",
+    "softnArchiveSha256": "2cbc23778bfd3b786f10189663c47219ac8f34fc8206e094acbdc0a553135b4c",
+    "softnPackAppId": "fl-307-spare-parts-fitment-cross-reference-app",
+    "formsPackAppId": "fl-307-spare-parts-fitment-cross-reference-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "manufacturers": 3,
+            "sources": 3,
+            "variants": 4,
+            "parts": 5,
+            "supersessions": 1,
+            "fitment_records": 5
+        }
+    },
+    "tables": [
+        "manufacturers",
+        "sources",
+        "variants",
+        "parts",
+        "supersessions",
+        "fitment_records"
+    ],
+    "writableTables": [
+        "manufacturers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

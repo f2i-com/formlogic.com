@@ -1,0 +1,2487 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-305-manufacturer-warranty-labour-claims",
+        "name": "Manufacturer Warranty Labour Claims (SoftN + Forms)",
+        "description": "Built for authorised repair workshops and appliance service agents. Register product serials and completed repairs, manage versioned manufacturer labour allowances, separate worked, eligible, submitted, accepted, and reimbursed amounts across multi-line claims, collect local evidence checklists, record partial decisions, appeals, and replacement decisions without losing history, and reconcile duplicate-safe receipts locally.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-305"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "product-serials",
+            "title": "Product Serials",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"product_serials\" in Manufacturer Warranty Labour Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Product Serials",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app",
+                    "table": "product_serials",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "serial_number": "serial_number",
+                        "manufacturer_name": "manufacturer_name",
+                        "brand_name": "brand_name",
+                        "model_number": "model_number",
+                        "product_category": "product_category",
+                        "purchase_date": "purchase_date",
+                        "warranty_expires_on": "warranty_expires_on",
+                        "customer_ref": "customer_ref",
+                        "notes": "notes",
+                        "dealer_code": "dealer_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Product Serials",
+                    "description": "Synced live to SQLite table \"product_serials\" in Manufacturer Warranty Labour Claims. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer_name",
+                    "type": "short_text",
+                    "label": "Manufacturer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand_name",
+                    "type": "short_text",
+                    "label": "Brand Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "model_number",
+                    "type": "short_text",
+                    "label": "Model Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_category",
+                    "type": "short_text",
+                    "label": "Product Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_date",
+                    "type": "date",
+                    "label": "Purchase Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warranty_expires_on",
+                    "type": "short_text",
+                    "label": "Warranty Expires On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_ref",
+                    "type": "short_text",
+                    "label": "Customer Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dealer_code",
+                    "type": "short_text",
+                    "label": "Dealer Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Product Serials",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:product-serials",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Product Serials",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:product-serials",
+                                "titleField": "serial_number",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "claim-codes",
+            "title": "Claim Codes",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"claim_codes\" in Manufacturer Warranty Labour Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Claim Codes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app",
+                    "table": "claim_codes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "code": "code",
+                        "manufacturer_name": "manufacturer_name",
+                        "title": "title",
+                        "fault_category": "fault_category",
+                        "required_evidence_csv": "required_evidence_csv",
+                        "status": "status",
+                        "notes": "notes",
+                        "oem_bulletin_ref": "oem_bulletin_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Manufacturer Warranty Labour Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Claim Codes",
+                    "description": "Read-only reporting view bound to SQLite table \"claim_codes\" in Manufacturer Warranty Labour Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "code",
+                    "type": "short_text",
+                    "label": "Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer_name",
+                    "type": "short_text",
+                    "label": "Manufacturer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fault_category",
+                    "type": "short_text",
+                    "label": "Fault Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_evidence_csv",
+                    "type": "long_text",
+                    "label": "Required Evidence CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "oem_bulletin_ref",
+                    "type": "short_text",
+                    "label": "Oem Bulletin Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Claim Codes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:claim-codes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Claim Codes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:claim-codes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Claim Codes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:claim-codes",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allowances",
+            "title": "Allowances",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allowances\" in Manufacturer Warranty Labour Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allowances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app",
+                    "table": "allowances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "allowance_code": "allowance_code",
+                        "claim_code_id": "claim_code_id",
+                        "term_version": "term_version",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "allowance_minutes": "allowance_minutes",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "supersedes_allowance_id": "supersedes_allowance_id",
+                        "status": "status",
+                        "notes": "notes",
+                        "rate_schedule_ref": "rate_schedule_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Manufacturer Warranty Labour Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allowances",
+                    "description": "Read-only reporting view bound to SQLite table \"allowances\" in Manufacturer Warranty Labour Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allowance_code",
+                    "type": "short_text",
+                    "label": "Allowance Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_code_id",
+                    "type": "linked_record",
+                    "label": "Claim Code",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:claim-codes",
+                        "displayFieldIds": [
+                            "title",
+                            "code"
+                        ]
+                    }
+                },
+                {
+                    "id": "term_version",
+                    "type": "number",
+                    "label": "Term Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allowance_minutes",
+                    "type": "number",
+                    "label": "Allowance Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_allowance_id",
+                    "type": "number",
+                    "label": "Supersedes Allowance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_schedule_ref",
+                    "type": "short_text",
+                    "label": "Rate Schedule Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allowances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allowances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allowances by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allowances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allowances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allowances",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "repairs",
+            "title": "Repairs",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"repairs\" in Manufacturer Warranty Labour Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Repairs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app",
+                    "table": "repairs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "repair_ref": "repair_ref",
+                        "product_serial_id": "product_serial_id",
+                        "remedy_completed_date": "remedy_completed_date",
+                        "technician_name": "technician_name",
+                        "fault_summary": "fault_summary",
+                        "remedy_summary": "remedy_summary",
+                        "worked_minutes": "worked_minutes",
+                        "status": "status",
+                        "notes": "notes",
+                        "workshop_bay": "workshop_bay"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Manufacturer Warranty Labour Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Repairs",
+                    "description": "Read-only reporting view bound to SQLite table \"repairs\" in Manufacturer Warranty Labour Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_ref",
+                    "type": "short_text",
+                    "label": "Repair Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_serial_id",
+                    "type": "linked_record",
+                    "label": "Product Serial",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:product-serials",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "remedy_completed_date",
+                    "type": "date",
+                    "label": "Remedy Completed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "technician_name",
+                    "type": "short_text",
+                    "label": "Technician Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fault_summary",
+                    "type": "long_text",
+                    "label": "Fault Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "remedy_summary",
+                    "type": "long_text",
+                    "label": "Remedy Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "worked_minutes",
+                    "type": "number",
+                    "label": "Worked Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workshop_bay",
+                    "type": "short_text",
+                    "label": "Workshop Bay",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Repairs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:repairs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "claims",
+            "title": "Claims",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"claims\" in Manufacturer Warranty Labour Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Claims",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app",
+                    "table": "claims",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "claim_number": "claim_number",
+                        "repair_id": "repair_id",
+                        "product_serial_id": "product_serial_id",
+                        "manufacturer_name": "manufacturer_name",
+                        "submission_mode": "submission_mode",
+                        "status": "status",
+                        "worked_minutes": "worked_minutes",
+                        "allowance_minutes": "allowance_minutes",
+                        "eligible_minutes": "eligible_minutes",
+                        "outside_minutes": "outside_minutes",
+                        "worked_cents": "worked_cents",
+                        "eligible_cents": "eligible_cents",
+                        "submitted_cents": "submitted_cents",
+                        "accepted_cents": "accepted_cents",
+                        "reimbursed_cents": "reimbursed_cents",
+                        "outstanding_cents": "outstanding_cents",
+                        "checklist_total_count": "checklist_total_count",
+                        "missing_evidence_count": "missing_evidence_count",
+                        "submitted_on": "submitted_on",
+                        "submitted_by": "submitted_by",
+                        "notes": "notes",
+                        "local_pack_ref": "local_pack_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Manufacturer Warranty Labour Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Claims",
+                    "description": "Read-only reporting view bound to SQLite table \"claims\" in Manufacturer Warranty Labour Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_number",
+                    "type": "short_text",
+                    "label": "Claim Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_id",
+                    "type": "linked_record",
+                    "label": "Repair",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:repairs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_serial_id",
+                    "type": "linked_record",
+                    "label": "Product Serial",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:product-serials",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "manufacturer_name",
+                    "type": "short_text",
+                    "label": "Manufacturer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submission_mode",
+                    "type": "short_text",
+                    "label": "Submission Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "worked_minutes",
+                    "type": "number",
+                    "label": "Worked Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allowance_minutes",
+                    "type": "number",
+                    "label": "Allowance Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eligible_minutes",
+                    "type": "number",
+                    "label": "Eligible Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outside_minutes",
+                    "type": "number",
+                    "label": "Outside Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "worked_cents",
+                    "type": "number",
+                    "label": "Worked (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eligible_cents",
+                    "type": "number",
+                    "label": "Eligible (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_cents",
+                    "type": "number",
+                    "label": "Submitted (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_cents",
+                    "type": "number",
+                    "label": "Accepted (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reimbursed_cents",
+                    "type": "number",
+                    "label": "Reimbursed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_cents",
+                    "type": "number",
+                    "label": "Outstanding (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_total_count",
+                    "type": "number",
+                    "label": "Checklist Total Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_evidence_count",
+                    "type": "number",
+                    "label": "Missing Evidence Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_on",
+                    "type": "short_text",
+                    "label": "Submitted On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_by",
+                    "type": "short_text",
+                    "label": "Submitted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "local_pack_ref",
+                    "type": "short_text",
+                    "label": "Local Pack Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Claims",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:claims",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Claims by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:claims",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Claims",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:claims",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "claim-lines",
+            "title": "Claim Lines",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"claim_lines\" in Manufacturer Warranty Labour Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Claim Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app",
+                    "table": "claim_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "line_code": "line_code",
+                        "claim_id": "claim_id",
+                        "claim_code_id": "claim_code_id",
+                        "allowance_id": "allowance_id",
+                        "term_version_snapshot": "term_version_snapshot",
+                        "worked_minutes": "worked_minutes",
+                        "allowance_minutes_snapshot": "allowance_minutes_snapshot",
+                        "hourly_rate_cents_snapshot": "hourly_rate_cents_snapshot",
+                        "eligible_minutes": "eligible_minutes",
+                        "outside_minutes": "outside_minutes",
+                        "worked_cents": "worked_cents",
+                        "eligible_cents": "eligible_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "labour_notes": "labour_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Manufacturer Warranty Labour Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Claim Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"claim_lines\" in Manufacturer Warranty Labour Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_id",
+                    "type": "linked_record",
+                    "label": "Claim",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:claims",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "claim_code_id",
+                    "type": "linked_record",
+                    "label": "Claim Code",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:claim-codes",
+                        "displayFieldIds": [
+                            "title",
+                            "code"
+                        ]
+                    }
+                },
+                {
+                    "id": "allowance_id",
+                    "type": "linked_record",
+                    "label": "Allowance",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:allowances",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "term_version_snapshot",
+                    "type": "number",
+                    "label": "Term Version Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "worked_minutes",
+                    "type": "number",
+                    "label": "Worked Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allowance_minutes_snapshot",
+                    "type": "number",
+                    "label": "Allowance Minutes Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents_snapshot",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents) Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "eligible_minutes",
+                    "type": "number",
+                    "label": "Eligible Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outside_minutes",
+                    "type": "number",
+                    "label": "Outside Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "worked_cents",
+                    "type": "number",
+                    "label": "Worked (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eligible_cents",
+                    "type": "number",
+                    "label": "Eligible (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_notes",
+                    "type": "long_text",
+                    "label": "Labour Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Claim Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:claim-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Claim Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:claim-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Claim Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:claim-lines",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "evidence",
+            "title": "Evidence",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in Manufacturer Warranty Labour Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Evidence",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app",
+                    "table": "evidence",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "evidence_code": "evidence_code",
+                        "claim_id": "claim_id",
+                        "evidence_type": "evidence_type",
+                        "label": "label",
+                        "is_required": "is_required",
+                        "document_ref": "document_ref",
+                        "document_date": "document_date",
+                        "document_url": "document_url",
+                        "status": "status",
+                        "collected_by": "collected_by",
+                        "collected_at": "collected_at",
+                        "verified_by": "verified_by",
+                        "verified_at": "verified_at",
+                        "rejection_reason": "rejection_reason",
+                        "notes": "notes",
+                        "archive_checksum": "archive_checksum"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Manufacturer Warranty Labour Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Evidence",
+                    "description": "Read-only reporting view bound to SQLite table \"evidence\" in Manufacturer Warranty Labour Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_code",
+                    "type": "long_text",
+                    "label": "Evidence Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_id",
+                    "type": "linked_record",
+                    "label": "Claim",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:claims",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "evidence_type",
+                    "type": "long_text",
+                    "label": "Evidence Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required",
+                    "type": "number",
+                    "label": "Is Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_ref",
+                    "type": "short_text",
+                    "label": "Document Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_date",
+                    "type": "date",
+                    "label": "Document Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_url",
+                    "type": "url",
+                    "label": "Document URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by",
+                    "type": "short_text",
+                    "label": "Collected By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_at",
+                    "type": "short_text",
+                    "label": "Collected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_at",
+                    "type": "short_text",
+                    "label": "Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_reason",
+                    "type": "long_text",
+                    "label": "Rejection Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archive_checksum",
+                    "type": "short_text",
+                    "label": "Archive Checksum",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Evidence",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Evidence by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Evidence",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:evidence",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "decisions",
+            "title": "Decisions",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in Manufacturer Warranty Labour Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app",
+                    "table": "decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "decision_code": "decision_code",
+                        "claim_id": "claim_id",
+                        "sequence_no": "sequence_no",
+                        "decision_type": "decision_type",
+                        "decided_cents": "decided_cents",
+                        "shortfall_cents": "shortfall_cents",
+                        "reason_code": "reason_code",
+                        "manufacturer_ref": "manufacturer_ref",
+                        "decided_on": "decided_on",
+                        "supersedes_decision_id": "supersedes_decision_id",
+                        "is_current": "is_current",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "appeal_case_ref": "appeal_case_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Manufacturer Warranty Labour Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"decisions\" in Manufacturer Warranty Labour Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_id",
+                    "type": "linked_record",
+                    "label": "Claim",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:claims",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sequence_no",
+                    "type": "number",
+                    "label": "Sequence No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_type",
+                    "type": "short_text",
+                    "label": "Decision Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_cents",
+                    "type": "number",
+                    "label": "Decided (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_cents",
+                    "type": "number",
+                    "label": "Shortfall (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer_ref",
+                    "type": "short_text",
+                    "label": "Manufacturer Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_on",
+                    "type": "short_text",
+                    "label": "Decided On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_decision_id",
+                    "type": "number",
+                    "label": "Supersedes Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current",
+                    "type": "number",
+                    "label": "Is Current",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "appeal_case_ref",
+                    "type": "short_text",
+                    "label": "Appeal Case Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:decisions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "decision_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "receipts",
+            "title": "Receipts",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in Manufacturer Warranty Labour Claims.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app",
+                    "table": "receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "receipt_code": "receipt_code",
+                        "claim_id": "claim_id",
+                        "remittance_ref": "remittance_ref",
+                        "received_on": "received_on",
+                        "amount_cents": "amount_cents",
+                        "payment_method": "payment_method",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "bank_batch_ref": "bank_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Manufacturer Warranty Labour Claims application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in Manufacturer Warranty Labour Claims. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_id",
+                    "type": "linked_record",
+                    "label": "Claim",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:claims",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "remittance_ref",
+                    "type": "short_text",
+                    "label": "Remittance Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_on",
+                    "type": "short_text",
+                    "label": "Received On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bank_batch_ref",
+                    "type": "short_text",
+                    "label": "Bank Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:receipts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-305-manufacturer-warranty-labour-claims-app",
+            "name": "Manufacturer Warranty Labour Claims",
+            "description": "Built for authorised repair workshops and appliance service agents. Register product serials and completed repairs, manage versioned manufacturer labour allowances, separate worked, eligible, submitted, accepted, and reimbursed amounts across multi-line claims, collect local evidence checklists, record partial decisions, appeals, and replacement decisions without losing history, and reconcile duplicate-safe receipts locally.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-305-manufacturer-warranty-labour-claims-forms",
+            "name": "Manufacturer Warranty Labour Claims Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Manufacturer Warranty Labour Claims's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app",
+                "linkedSoftnAppId": "@packApp:fl-305-manufacturer-warranty-labour-claims-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "product-serials",
+                    "displayName": "Product Serials",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "claim-codes",
+                    "displayName": "Claim Codes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allowances",
+                    "displayName": "Allowances",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "repairs",
+                    "displayName": "Repairs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "claims",
+                    "displayName": "Claims",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "claim-lines",
+                    "displayName": "Claim Lines",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "evidence",
+                    "displayName": "Evidence",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "decisions",
+                    "displayName": "Decisions",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "receipts",
+                    "displayName": "Receipts",
+                    "sortOrder": 8,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_product_serials",
+                    "kind": "chart",
+                    "name": "Total Product Serials",
+                    "spec": {
+                        "formId": "@pack:product-serials",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_claim_codes",
+                    "kind": "chart",
+                    "name": "Total Claim Codes",
+                    "spec": {
+                        "formId": "@pack:claim-codes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_claim_codes",
+                    "kind": "chart",
+                    "name": "Claim Codes by Status",
+                    "spec": {
+                        "formId": "@pack:claim-codes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_allowances",
+                    "kind": "chart",
+                    "name": "Total Allowances",
+                    "spec": {
+                        "formId": "@pack:allowances",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_repairs",
+                    "kind": "chart",
+                    "name": "Total Repairs",
+                    "spec": {
+                        "formId": "@pack:repairs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Product Serials",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:product-serials",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Claim Codes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:claim-codes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Claim Codes by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:claim-codes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Allowances",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:allowances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Repairs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "product-serials",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "product-serials",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "product-serials",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "product-serials",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "claim-codes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "claim-codes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allowances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allowances",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "claim-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "claim-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "product-serials",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "product-serials",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "claim-codes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "claim-codes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allowances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allowances",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "claims",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "claim-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "claim-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

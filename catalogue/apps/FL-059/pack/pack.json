@@ -1,0 +1,37 @@
+{
+  "id": "fl-059-parking-permits-visitor-bookings",
+  "slug": "fl-059-parking-permits-visitor-bookings",
+  "catalogueId": "FL-059",
+  "name": "Parking Space Permits & Visitor Bookings",
+  "shortName": "Parking Space Permits & Visitor Bookings",
+  "description": "Building car park management with colour-coded level bay map, permanent resident permits, visitor bay time-window bookings with household quotas, reception plate lookup and daily arrivals list, and manual fee receipts.",
+  "icon": "Car",
+  "category": "Property, strata & storage",
+  "tags": [
+    "car park management",
+    "guest parking"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-059-parking-permits-visitor-bookings.softn",
+  "softnArchiveSha256": "8b189cffb376caeb6b90a37a4cdc373a520be5ab20a932080eef7880baabfaf4",
+  "softnPackAppId": "fl-059-parking-permits-visitor-bookings-app",
+  "formsPackAppId": "fl-059-parking-permits-visitor-bookings-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "bays",
+    "households",
+    "vehicles",
+    "permits",
+    "reservations",
+    "payments"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

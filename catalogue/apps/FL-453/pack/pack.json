@@ -1,0 +1,68 @@
+{
+    "id": "fl-453-supplier-advertising-reimbursement-claims",
+    "slug": "fl-453-supplier-advertising-reimbursement-claims",
+    "catalogueId": "FL-453",
+    "name": "Co-op Ad Claims",
+    "shortName": "Co-op Ad Claims",
+    "description": "Track supplier pre-promotion advertising approvals, assign eligible media cost lines and apportioned receipts against evidence cutoffs, review and seal claims, and reconcile supplier credits and aged balances offline.",
+    "icon": "Receipt",
+    "category": "Marketing and repeat business",
+    "tags": [
+        "fl-453",
+        "retail",
+        "co-op-advertising",
+        "supplier-reimbursement",
+        "claims",
+        "credits",
+        "marketing"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-453-supplier-advertising-reimbursement-claims.softn",
+    "softnArchiveSha256": "2eaa7bce9726a4ea667970f8d6e8fc4ab66cdc6a75e54abd500a3c5bf4992eff",
+    "softnPackAppId": "fl-453-supplier-advertising-reimbursement-claims-app",
+    "formsPackAppId": "fl-453-supplier-advertising-reimbursement-claims-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "suppliers": 3,
+            "campaigns": 4,
+            "approvals": 4,
+            "evidence_documents": 6,
+            "cost_lines": 7,
+            "claims": 4,
+            "supplier_credits": 3
+        }
+    },
+    "tables": [
+        "suppliers",
+        "campaigns",
+        "approvals",
+        "evidence_documents",
+        "cost_lines",
+        "claims",
+        "supplier_credits"
+    ],
+    "writableTables": [
+        "suppliers"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

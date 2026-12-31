@@ -1,0 +1,2305 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-189-fundraising-pledges-benefits",
+        "name": "FL-189 · Fundraising Pledges & Sponsorship Benefits (SoftN + Reports)",
+        "description": "Fundraisers record pledged amounts, instalments and promised sponsor recognition. Staff assign logo placement, acknowledgements and event tickets to owners. A progress report compares money received with promises and shows benefits still owed to each supporter. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-189",
+            "FL-189",
+            "nonprofit sponsorship",
+            "donor commitments",
+            "fundraising pledges",
+            "sponsor benefits",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "campaigns",
+            "title": "Campaigns",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"campaigns\" in FL-189 · Fundraising Pledges & Sponsorship Benefits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Campaigns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-189-fundraising-pledges-benefits-app",
+                    "table": "campaigns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "campaign_code": "campaign_code",
+                        "name": "name",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "target_cents": "target_cents",
+                        "currency": "currency",
+                        "reference_url": "reference_url",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-189 · Fundraising Pledges & Sponsorship Benefits application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Campaigns",
+                    "description": "Read-only reporting view bound to SQLite table \"campaigns\" in FL-189 · Fundraising Pledges & Sponsorship Benefits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_cents",
+                    "type": "number",
+                    "label": "Target (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Campaigns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:campaigns",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "benefit-tiers",
+            "title": "Benefit Tiers",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"benefit_tiers\" in FL-189 · Fundraising Pledges & Sponsorship Benefits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Benefit Tiers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-189-fundraising-pledges-benefits-app",
+                    "table": "benefit_tiers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "tier_code": "tier_code",
+                        "name": "name",
+                        "min_pledge_cents": "min_pledge_cents",
+                        "tier_order": "tier_order",
+                        "badge_colour": "badge_colour",
+                        "description": "description",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-189 · Fundraising Pledges & Sponsorship Benefits application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Benefit Tiers",
+                    "description": "Read-only reporting view bound to SQLite table \"benefit_tiers\" in FL-189 · Fundraising Pledges & Sponsorship Benefits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tier_code",
+                    "type": "short_text",
+                    "label": "Tier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "min_pledge_cents",
+                    "type": "number",
+                    "label": "Min Pledge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tier_order",
+                    "type": "number",
+                    "label": "Tier Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "badge_colour",
+                    "type": "short_text",
+                    "label": "Badge Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Benefit Tiers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:benefit-tiers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Benefit Tiers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:benefit-tiers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Benefit Tiers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:benefit-tiers",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "benefits",
+            "title": "Benefits",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"benefits\" in FL-189 · Fundraising Pledges & Sponsorship Benefits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Benefits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-189-fundraising-pledges-benefits-app",
+                    "table": "benefits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "benefit_code": "benefit_code",
+                        "benefit_tier_id": "benefit_tier_id",
+                        "category": "category",
+                        "title": "title",
+                        "default_qty": "default_qty",
+                        "unit_label": "unit_label",
+                        "dimension_cm": "dimension_cm",
+                        "description": "description",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-189 · Fundraising Pledges & Sponsorship Benefits application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Benefits",
+                    "description": "Read-only reporting view bound to SQLite table \"benefits\" in FL-189 · Fundraising Pledges & Sponsorship Benefits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "benefit_code",
+                    "type": "short_text",
+                    "label": "Benefit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "benefit_tier_id",
+                    "type": "linked_record",
+                    "label": "Benefit Tier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:benefit-tiers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "default_qty",
+                    "type": "number",
+                    "label": "Default Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dimension_cm",
+                    "type": "number",
+                    "label": "Dimension Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Benefits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:benefits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Benefits by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:benefits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Benefits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:benefits",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "supporters",
+            "title": "Supporters",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"supporters\" in FL-189 · Fundraising Pledges & Sponsorship Benefits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supporters",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-189-fundraising-pledges-benefits-app",
+                    "table": "supporters",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "supporter_code": "supporter_code",
+                        "display_name": "display_name",
+                        "supporter_type": "supporter_type",
+                        "contact_name": "contact_name",
+                        "abn_acn": "abn_acn",
+                        "owner_user_id": "owner_user_id",
+                        "email": "email",
+                        "phone": "phone",
+                        "postal_address": "postal_address",
+                        "website_url": "website_url",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-189 · Fundraising Pledges & Sponsorship Benefits application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supporters",
+                    "description": "Read-only reporting view bound to SQLite table \"supporters\" in FL-189 · Fundraising Pledges & Sponsorship Benefits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supporter_code",
+                    "type": "short_text",
+                    "label": "Supporter Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supporter_type",
+                    "type": "short_text",
+                    "label": "Supporter Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn_acn",
+                    "type": "short_text",
+                    "label": "ABN Acn",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "postal_address",
+                    "type": "long_text",
+                    "label": "Postal Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supporters",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supporters",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supporters by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supporters",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supporters",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supporters",
+                                "titleField": "supporter_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pledges",
+            "title": "Pledges",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pledges\" in FL-189 · Fundraising Pledges & Sponsorship Benefits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pledges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-189-fundraising-pledges-benefits-app",
+                    "table": "pledges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pledge_code": "pledge_code",
+                        "campaign_id": "campaign_id",
+                        "supporter_id": "supporter_id",
+                        "benefit_tier_id": "benefit_tier_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "pledged_cents": "pledged_cents",
+                        "received_cents": "received_cents",
+                        "currency": "currency",
+                        "pledge_date": "pledge_date",
+                        "expected_fulfil_date": "expected_fulfil_date",
+                        "instalment_count": "instalment_count",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "last_receipt_date": "last_receipt_date",
+                        "last_receipt_method": "last_receipt_method",
+                        "last_receipt_ref": "last_receipt_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-189 · Fundraising Pledges & Sponsorship Benefits application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pledges",
+                    "description": "Read-only reporting view bound to SQLite table \"pledges\" in FL-189 · Fundraising Pledges & Sponsorship Benefits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pledge_code",
+                    "type": "short_text",
+                    "label": "Pledge Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supporter_id",
+                    "type": "linked_record",
+                    "label": "Supporter",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supporters",
+                        "displayFieldIds": [
+                            "supporter_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "benefit_tier_id",
+                    "type": "linked_record",
+                    "label": "Benefit Tier",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:benefit-tiers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pledged_cents",
+                    "type": "number",
+                    "label": "Pledged (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_cents",
+                    "type": "number",
+                    "label": "Received (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pledge_date",
+                    "type": "date",
+                    "label": "Pledge Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_fulfil_date",
+                    "type": "date",
+                    "label": "Expected Fulfil Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "instalment_count",
+                    "type": "number",
+                    "label": "Instalment Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_receipt_date",
+                    "type": "date",
+                    "label": "Last Receipt Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_receipt_method",
+                    "type": "short_text",
+                    "label": "Last Receipt Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_receipt_ref",
+                    "type": "short_text",
+                    "label": "Last Receipt Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pledges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pledges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pledges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pledges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pledges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pledges",
+                                "titleField": "pledge_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "receipts",
+            "title": "Receipts",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-189 · Fundraising Pledges & Sponsorship Benefits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-189-fundraising-pledges-benefits-app",
+                    "table": "receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "receipt_code": "receipt_code",
+                        "pledge_id": "pledge_id",
+                        "campaign_id": "campaign_id",
+                        "supporter_id": "supporter_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "amount_cents": "amount_cents",
+                        "receipt_date": "receipt_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "tax_deductible": "tax_deductible",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-189 · Fundraising Pledges & Sponsorship Benefits application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-189 · Fundraising Pledges & Sponsorship Benefits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pledge_id",
+                    "type": "linked_record",
+                    "label": "Pledge",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pledges",
+                        "displayFieldIds": [
+                            "pledge_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supporter_id",
+                    "type": "linked_record",
+                    "label": "Supporter",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supporters",
+                        "displayFieldIds": [
+                            "supporter_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_date",
+                    "type": "date",
+                    "label": "Receipt Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tax_deductible",
+                    "type": "number",
+                    "label": "Tax Deductible",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:receipts",
+                                "titleField": "receipt_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fulfilments",
+            "title": "Fulfilments",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fulfilments\" in FL-189 · Fundraising Pledges & Sponsorship Benefits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fulfilments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-189-fundraising-pledges-benefits-app",
+                    "table": "fulfilments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "fulfilment_code": "fulfilment_code",
+                        "pledge_id": "pledge_id",
+                        "campaign_id": "campaign_id",
+                        "supporter_id": "supporter_id",
+                        "benefit_id": "benefit_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "assigned_staff_name": "assigned_staff_name",
+                        "promised_qty": "promised_qty",
+                        "delivered_qty": "delivered_qty",
+                        "unit_label": "unit_label",
+                        "dimension_cm": "dimension_cm",
+                        "due_date": "due_date",
+                        "completed_date": "completed_date",
+                        "evidence_url": "evidence_url",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-189 · Fundraising Pledges & Sponsorship Benefits application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fulfilments",
+                    "description": "Read-only reporting view bound to SQLite table \"fulfilments\" in FL-189 · Fundraising Pledges & Sponsorship Benefits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fulfilment_code",
+                    "type": "short_text",
+                    "label": "Fulfilment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pledge_id",
+                    "type": "linked_record",
+                    "label": "Pledge",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pledges",
+                        "displayFieldIds": [
+                            "pledge_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supporter_id",
+                    "type": "linked_record",
+                    "label": "Supporter",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supporters",
+                        "displayFieldIds": [
+                            "supporter_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "benefit_id",
+                    "type": "linked_record",
+                    "label": "Benefit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:benefits",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_staff_name",
+                    "type": "short_text",
+                    "label": "Assigned Staff Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_qty",
+                    "type": "number",
+                    "label": "Promised Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_qty",
+                    "type": "number",
+                    "label": "Delivered Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dimension_cm",
+                    "type": "number",
+                    "label": "Dimension Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_url",
+                    "type": "url",
+                    "label": "Evidence URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fulfilments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fulfilments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fulfilments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fulfilments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fulfilments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fulfilments",
+                                "titleField": "fulfilment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pledge-instalments",
+            "title": "Pledge Instalments",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pledge_instalments\" in FL-189 · Fundraising Pledges & Sponsorship Benefits.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pledge Instalments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-189-fundraising-pledges-benefits-app",
+                    "table": "pledge_instalments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "instalment_code": "instalment_code",
+                        "pledge_id": "pledge_id",
+                        "campaign_id": "campaign_id",
+                        "supporter_id": "supporter_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "instalment_no": "instalment_no",
+                        "due_date": "due_date",
+                        "expected_cents": "expected_cents",
+                        "status": "status",
+                        "receipt_id": "receipt_id",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-189 · Fundraising Pledges & Sponsorship Benefits application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pledge Instalments",
+                    "description": "Read-only reporting view bound to SQLite table \"pledge_instalments\" in FL-189 · Fundraising Pledges & Sponsorship Benefits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "instalment_code",
+                    "type": "short_text",
+                    "label": "Instalment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pledge_id",
+                    "type": "linked_record",
+                    "label": "Pledge",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pledges",
+                        "displayFieldIds": [
+                            "pledge_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supporter_id",
+                    "type": "linked_record",
+                    "label": "Supporter",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supporters",
+                        "displayFieldIds": [
+                            "supporter_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "instalment_no",
+                    "type": "number",
+                    "label": "Instalment No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_cents",
+                    "type": "number",
+                    "label": "Expected (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:receipts",
+                        "displayFieldIds": [
+                            "receipt_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pledge Instalments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pledge-instalments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pledge Instalments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pledge-instalments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pledge Instalments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pledge-instalments",
+                                "titleField": "instalment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-189-fundraising-pledges-benefits-app",
+            "name": "FL-189 · Fundraising Pledges & Sponsorship Benefits",
+            "description": "Fundraisers record pledged amounts, instalments and promised sponsor recognition. Staff assign logo placement, acknowledgements and event tickets to owners. A progress report compares money received with promises and shows benefits still owed to each supporter.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-189-fundraising-pledges-benefits-forms",
+            "name": "FL-189 · Fundraising Pledges & Sponsorship Benefits Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-189 · Fundraising Pledges & Sponsorship Benefits's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-189-fundraising-pledges-benefits-app",
+                "linkedSoftnAppId": "@packApp:fl-189-fundraising-pledges-benefits-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "campaigns",
+                    "displayName": "Campaigns",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "benefit-tiers",
+                    "displayName": "Benefit Tiers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "benefits",
+                    "displayName": "Benefits",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "supporters",
+                    "displayName": "Supporters",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pledges",
+                    "displayName": "Pledges",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "receipts",
+                    "displayName": "Receipts",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fulfilments",
+                    "displayName": "Fulfilments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pledge-instalments",
+                    "displayName": "Pledge Instalments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_campaigns",
+                    "kind": "chart",
+                    "name": "Total Campaigns",
+                    "spec": {
+                        "formId": "@pack:campaigns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_campaigns",
+                    "kind": "chart",
+                    "name": "Campaigns by Status",
+                    "spec": {
+                        "formId": "@pack:campaigns",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_benefit_tiers",
+                    "kind": "chart",
+                    "name": "Total Benefit Tiers",
+                    "spec": {
+                        "formId": "@pack:benefit-tiers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_benefit_tiers",
+                    "kind": "chart",
+                    "name": "Benefit Tiers by Status",
+                    "spec": {
+                        "formId": "@pack:benefit-tiers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_benefits",
+                    "kind": "chart",
+                    "name": "Total Benefits",
+                    "spec": {
+                        "formId": "@pack:benefits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_supporters",
+                    "kind": "chart",
+                    "name": "Total Supporters",
+                    "spec": {
+                        "formId": "@pack:supporters",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Campaigns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Benefit Tiers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:benefit-tiers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Benefit Tiers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:benefit-tiers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Benefits",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:benefits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Supporters",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:supporters",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "benefit-tiers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "benefit-tiers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "benefits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "benefits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supporters",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supporters",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pledges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pledges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fulfilments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fulfilments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pledge-instalments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pledge-instalments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "benefit-tiers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "benefit-tiers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "benefits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "benefits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supporters",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supporters",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pledges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pledges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fulfilments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fulfilments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pledge-instalments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pledge-instalments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

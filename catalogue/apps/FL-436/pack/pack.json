@@ -1,0 +1,66 @@
+{
+    "id": "fl-436-cinema-distributor-box-office-statements",
+    "slug": "fl-436-cinema-distributor-box-office-statements",
+    "catalogueId": "FL-436",
+    "name": "Cinema Distributor Box Office Statements",
+    "shortName": "Cinema Distributor Box Office Statements",
+    "description": "Group sold, complimentary and refunded admissions by film title and screening, apply manually entered distributor share terms to the agreed box office base, and issue SHA-256 sealed distributor statements with idempotent screening imports.",
+    "icon": "Film",
+    "category": "Hospitality, Events & Culture",
+    "tags": [
+        "fl-436",
+        "cinema",
+        "box-office",
+        "film-distribution",
+        "admissions",
+        "film-society",
+        "distributor-statements"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-436-cinema-distributor-box-office-statements.softn",
+    "softnArchiveSha256": "4213692e3b7b636c3ab61b02d2dddce81649c9e42446917d2b88704f3ec9135a",
+    "softnPackAppId": "fl-436-cinema-distributor-box-office-statements-app",
+    "formsPackAppId": "fl-436-cinema-distributor-box-office-statements-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "films": 2,
+            "admission_classes": 4,
+            "rates": 2,
+            "screenings": 4,
+            "refunds": 2,
+            "statements": 2
+        }
+    },
+    "tables": [
+        "films",
+        "admission_classes",
+        "rates",
+        "screenings",
+        "refunds",
+        "statements"
+    ],
+    "writableTables": [
+        "films"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

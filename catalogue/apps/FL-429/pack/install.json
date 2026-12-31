@@ -1,0 +1,2269 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-429-event-waste-diversion-reports",
+        "name": "Event Waste Diversion Reports (SoftN + Forms)",
+        "description": "Combine weighbridge and collection tickets by waste stream and venue, deduct facility rejections from confirmed diverted totals, flag double-counted transfers without adding duplicate mass, keep unverified weights explicit, and issue SHA-256 sealed evidence-linked organiser reports.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-429",
+            "event-waste",
+            "waste-diversion",
+            "weigh-tickets",
+            "resource-recovery",
+            "contamination-rejections",
+            "organiser-reports"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "events",
+            "title": "Events",
+            "icon": "Recycle",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"events\" in Event Waste Diversion Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Events",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-429-event-waste-diversion-reports-app",
+                    "table": "events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "event_code": "event_code",
+                        "event_name": "event_name",
+                        "venue_name": "venue_name",
+                        "venue_zone": "venue_zone",
+                        "organiser_name": "organiser_name",
+                        "organiser_email": "organiser_email",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "diversion_target_bps": "diversion_target_bps",
+                        "diversion_rule": "diversion_rule",
+                        "event_notes": "event_notes",
+                        "site_plan_url": "site_plan_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#14532D",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Events",
+                    "description": "Synced live to SQLite table \"events\" in Event Waste Diversion Reports. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_name",
+                    "type": "short_text",
+                    "label": "Event Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_zone",
+                    "type": "short_text",
+                    "label": "Venue Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_name",
+                    "type": "short_text",
+                    "label": "Organiser Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_email",
+                    "type": "email",
+                    "label": "Organiser Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "diversion_target_bps",
+                    "type": "number",
+                    "label": "Diversion Target Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "diversion_rule",
+                    "type": "short_text",
+                    "label": "Diversion Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_notes",
+                    "type": "long_text",
+                    "label": "Event Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_plan_url",
+                    "type": "url",
+                    "label": "Site Plan URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:events",
+                                "titleField": "event_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "streams",
+            "title": "Streams",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"streams\" in Event Waste Diversion Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Streams",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-429-event-waste-diversion-reports-app",
+                    "table": "streams",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "stream_code": "stream_code",
+                        "stream_name": "stream_name",
+                        "stream_category": "stream_category",
+                        "recovery_eligible": "recovery_eligible",
+                        "contamination_limit_bps": "contamination_limit_bps",
+                        "stream_notes": "stream_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Event Waste Diversion Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#14532D",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Streams",
+                    "description": "Read-only reporting view bound to SQLite table \"streams\" in Event Waste Diversion Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stream_code",
+                    "type": "short_text",
+                    "label": "Stream Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stream_name",
+                    "type": "short_text",
+                    "label": "Stream Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stream_category",
+                    "type": "short_text",
+                    "label": "Stream Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recovery_eligible",
+                    "type": "number",
+                    "label": "Recovery Eligible",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contamination_limit_bps",
+                    "type": "number",
+                    "label": "Contamination Limit Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stream_notes",
+                    "type": "long_text",
+                    "label": "Stream Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Streams",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:streams",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Streams by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:streams",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Streams",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:streams",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "destinations",
+            "title": "Destinations",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"destinations\" in Event Waste Diversion Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Destinations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-429-event-waste-diversion-reports-app",
+                    "table": "destinations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "destination_code": "destination_code",
+                        "destination_name": "destination_name",
+                        "facility_type": "facility_type",
+                        "counts_as_diversion": "counts_as_diversion",
+                        "epa_licence_ref": "epa_licence_ref",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "suburb_state": "suburb_state",
+                        "default_gate_fee_cents": "default_gate_fee_cents",
+                        "currency": "currency",
+                        "destination_notes": "destination_notes",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "facility_portal_url": "facility_portal_url",
+                        "weighbridge_ref": "weighbridge_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Event Waste Diversion Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#14532D",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Destinations",
+                    "description": "Read-only reporting view bound to SQLite table \"destinations\" in Event Waste Diversion Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_code",
+                    "type": "short_text",
+                    "label": "Destination Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_name",
+                    "type": "short_text",
+                    "label": "Destination Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_type",
+                    "type": "short_text",
+                    "label": "Facility Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "counts_as_diversion",
+                    "type": "number",
+                    "label": "Counts As Diversion",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "epa_licence_ref",
+                    "type": "short_text",
+                    "label": "Epa Licence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_state",
+                    "type": "short_text",
+                    "label": "Suburb State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_gate_fee_cents",
+                    "type": "number",
+                    "label": "Default Gate Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_notes",
+                    "type": "long_text",
+                    "label": "Destination Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_portal_url",
+                    "type": "url",
+                    "label": "Facility Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighbridge_ref",
+                    "type": "short_text",
+                    "label": "Weighbridge Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Destinations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:destinations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Destinations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:destinations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Destinations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:destinations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "tickets",
+            "title": "Tickets",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"tickets\" in Event Waste Diversion Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tickets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-429-event-waste-diversion-reports-app",
+                    "table": "tickets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "ticket_code": "ticket_code",
+                        "event_id": "event_id",
+                        "event_code": "event_code",
+                        "stream_id": "stream_id",
+                        "stream_code": "stream_code",
+                        "stream_name": "stream_name",
+                        "destination_id": "destination_id",
+                        "destination_code": "destination_code",
+                        "destination_name": "destination_name",
+                        "ticket_date": "ticket_date",
+                        "ticket_type": "ticket_type",
+                        "source_ticket_id": "source_ticket_id",
+                        "source_ticket_code": "source_ticket_code",
+                        "docket_number": "docket_number",
+                        "haulier_name": "haulier_name",
+                        "vehicle_rego": "vehicle_rego",
+                        "weight_grams": "weight_grams",
+                        "weight_verification": "weight_verification",
+                        "evidence_ref": "evidence_ref",
+                        "evidence_url": "evidence_url",
+                        "disposal_fee_cents": "disposal_fee_cents",
+                        "currency": "currency",
+                        "double_count_flag": "double_count_flag",
+                        "double_count_reason": "double_count_reason",
+                        "rejected_grams": "rejected_grams",
+                        "confirmed_diverted_grams": "confirmed_diverted_grams",
+                        "ticket_notes": "ticket_notes",
+                        "status": "status",
+                        "was_verified": "was_verified",
+                        "was_voided": "was_voided",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Event Waste Diversion Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#14532D",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tickets",
+                    "description": "Read-only reporting view bound to SQLite table \"tickets\" in Event Waste Diversion Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_code",
+                    "type": "short_text",
+                    "label": "Ticket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stream_id",
+                    "type": "linked_record",
+                    "label": "Stream",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:streams",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stream_code",
+                    "type": "short_text",
+                    "label": "Stream Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stream_name",
+                    "type": "short_text",
+                    "label": "Stream Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_id",
+                    "type": "linked_record",
+                    "label": "Destination",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:destinations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "destination_code",
+                    "type": "short_text",
+                    "label": "Destination Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_name",
+                    "type": "short_text",
+                    "label": "Destination Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_date",
+                    "type": "date",
+                    "label": "Ticket Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_type",
+                    "type": "short_text",
+                    "label": "Ticket Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_ticket_id",
+                    "type": "number",
+                    "label": "Source Ticket",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_ticket_code",
+                    "type": "short_text",
+                    "label": "Source Ticket Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_number",
+                    "type": "short_text",
+                    "label": "Docket Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "haulier_name",
+                    "type": "short_text",
+                    "label": "Haulier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_rego",
+                    "type": "short_text",
+                    "label": "Vehicle Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_verification",
+                    "type": "short_text",
+                    "label": "Weight Verification",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_url",
+                    "type": "url",
+                    "label": "Evidence URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposal_fee_cents",
+                    "type": "number",
+                    "label": "Disposal Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "double_count_flag",
+                    "type": "number",
+                    "label": "Double Count Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "double_count_reason",
+                    "type": "long_text",
+                    "label": "Double Count Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_grams",
+                    "type": "number",
+                    "label": "Rejected Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_diverted_grams",
+                    "type": "number",
+                    "label": "Confirmed Diverted Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_notes",
+                    "type": "long_text",
+                    "label": "Ticket Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_verified",
+                    "type": "number",
+                    "label": "Was Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tickets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tickets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Tickets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tickets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tickets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tickets",
+                                "titleField": "docket_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rejections",
+            "title": "Rejections",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rejections\" in Event Waste Diversion Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rejections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-429-event-waste-diversion-reports-app",
+                    "table": "rejections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rejection_code": "rejection_code",
+                        "event_id": "event_id",
+                        "event_code": "event_code",
+                        "ticket_id": "ticket_id",
+                        "ticket_code": "ticket_code",
+                        "stream_id": "stream_id",
+                        "stream_code": "stream_code",
+                        "stream_name": "stream_name",
+                        "destination_id": "destination_id",
+                        "destination_code": "destination_code",
+                        "destination_name": "destination_name",
+                        "rejection_date": "rejection_date",
+                        "rejected_grams": "rejected_grams",
+                        "reason_code": "reason_code",
+                        "disposition": "disposition",
+                        "evidence_ref": "evidence_ref",
+                        "evidence_url": "evidence_url",
+                        "rejection_fee_cents": "rejection_fee_cents",
+                        "currency": "currency",
+                        "rejection_notes": "rejection_notes",
+                        "status": "status",
+                        "was_voided": "was_voided",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Event Waste Diversion Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#14532D",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rejections",
+                    "description": "Read-only reporting view bound to SQLite table \"rejections\" in Event Waste Diversion Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_code",
+                    "type": "short_text",
+                    "label": "Rejection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_id",
+                    "type": "linked_record",
+                    "label": "Ticket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tickets",
+                        "displayFieldIds": [
+                            "docket_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "ticket_code",
+                    "type": "short_text",
+                    "label": "Ticket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stream_id",
+                    "type": "linked_record",
+                    "label": "Stream",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:streams",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stream_code",
+                    "type": "short_text",
+                    "label": "Stream Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stream_name",
+                    "type": "short_text",
+                    "label": "Stream Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_id",
+                    "type": "linked_record",
+                    "label": "Destination",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:destinations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "destination_code",
+                    "type": "short_text",
+                    "label": "Destination Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_name",
+                    "type": "short_text",
+                    "label": "Destination Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_date",
+                    "type": "date",
+                    "label": "Rejection Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_grams",
+                    "type": "number",
+                    "label": "Rejected Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposition",
+                    "type": "short_text",
+                    "label": "Disposition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_url",
+                    "type": "url",
+                    "label": "Evidence URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_fee_cents",
+                    "type": "number",
+                    "label": "Rejection Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_notes",
+                    "type": "long_text",
+                    "label": "Rejection Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rejections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rejections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rejections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rejections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rejections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rejections",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reports",
+            "title": "Reports",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reports\" in Event Waste Diversion Reports.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reports",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-429-event-waste-diversion-reports-app",
+                    "table": "reports",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "report_code": "report_code",
+                        "event_id": "event_id",
+                        "event_code": "event_code",
+                        "event_name": "event_name",
+                        "venue_name": "venue_name",
+                        "organiser_name": "organiser_name",
+                        "report_date": "report_date",
+                        "diversion_rule": "diversion_rule",
+                        "diversion_rule_text": "diversion_rule_text",
+                        "currency": "currency",
+                        "collected_grams": "collected_grams",
+                        "verified_collected_grams": "verified_collected_grams",
+                        "unverified_grams": "unverified_grams",
+                        "recovery_sent_grams": "recovery_sent_grams",
+                        "rejected_grams": "rejected_grams",
+                        "confirmed_diverted_grams": "confirmed_diverted_grams",
+                        "landfill_grams": "landfill_grams",
+                        "transfer_grams": "transfer_grams",
+                        "flagged_transfer_count": "flagged_transfer_count",
+                        "diversion_bps": "diversion_bps",
+                        "target_bps": "target_bps",
+                        "meets_target": "meets_target",
+                        "total_cost_cents": "total_cost_cents",
+                        "evidence_ticket_count": "evidence_ticket_count",
+                        "verified_ticket_count": "verified_ticket_count",
+                        "rejection_count": "rejection_count",
+                        "stream_breakdown_json": "stream_breakdown_json",
+                        "evidence_links_json": "evidence_links_json",
+                        "summary_text": "summary_text",
+                        "report_notes": "report_notes",
+                        "issued_by_name": "issued_by_name",
+                        "issued_at": "issued_at",
+                        "status": "status",
+                        "was_issued": "was_issued",
+                        "was_superseded": "was_superseded",
+                        "pre_archive_status": "pre_archive_status",
+                        "sealed_report_json": "sealed_report_json",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "organiser_pack_ref": "organiser_pack_ref",
+                        "evidence_bundle_url": "evidence_bundle_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Event Waste Diversion Reports application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#14532D",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reports",
+                    "description": "Read-only reporting view bound to SQLite table \"reports\" in Event Waste Diversion Reports. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "report_code",
+                    "type": "short_text",
+                    "label": "Report Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_name",
+                    "type": "short_text",
+                    "label": "Event Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_name",
+                    "type": "short_text",
+                    "label": "Organiser Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "report_date",
+                    "type": "date",
+                    "label": "Report Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "diversion_rule",
+                    "type": "short_text",
+                    "label": "Diversion Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "diversion_rule_text",
+                    "type": "short_text",
+                    "label": "Diversion Rule Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_grams",
+                    "type": "number",
+                    "label": "Collected Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_collected_grams",
+                    "type": "number",
+                    "label": "Verified Collected Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unverified_grams",
+                    "type": "number",
+                    "label": "Unverified Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recovery_sent_grams",
+                    "type": "number",
+                    "label": "Recovery Sent Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_grams",
+                    "type": "number",
+                    "label": "Rejected Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_diverted_grams",
+                    "type": "number",
+                    "label": "Confirmed Diverted Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "landfill_grams",
+                    "type": "number",
+                    "label": "Landfill Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_grams",
+                    "type": "number",
+                    "label": "Transfer Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_transfer_count",
+                    "type": "number",
+                    "label": "Flagged Transfer Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "diversion_bps",
+                    "type": "number",
+                    "label": "Diversion Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_bps",
+                    "type": "number",
+                    "label": "Target Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meets_target",
+                    "type": "number",
+                    "label": "Meets Target",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ticket_count",
+                    "type": "number",
+                    "label": "Evidence Ticket Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_ticket_count",
+                    "type": "number",
+                    "label": "Verified Ticket Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejection_count",
+                    "type": "number",
+                    "label": "Rejection Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stream_breakdown_json",
+                    "type": "long_text",
+                    "label": "Stream Breakdown Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_links_json",
+                    "type": "url",
+                    "label": "Evidence Links Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_text",
+                    "type": "long_text",
+                    "label": "Summary Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "report_notes",
+                    "type": "long_text",
+                    "label": "Report Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_name",
+                    "type": "short_text",
+                    "label": "Issued By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_issued",
+                    "type": "number",
+                    "label": "Was Issued",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_report_json",
+                    "type": "long_text",
+                    "label": "Sealed Report Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_pack_ref",
+                    "type": "short_text",
+                    "label": "Organiser Pack Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_bundle_url",
+                    "type": "url",
+                    "label": "Evidence Bundle URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reports",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reports",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reports by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reports",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reports",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reports",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-429-event-waste-diversion-reports-app",
+            "name": "Event Waste Diversion Reports",
+            "description": "Combine weighbridge and collection tickets by waste stream and venue, deduct facility rejections from confirmed diverted totals, flag double-counted transfers without adding duplicate mass, keep unverified weights explicit, and issue SHA-256 sealed evidence-linked organiser reports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#14532D",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-429-event-waste-diversion-reports-forms",
+            "name": "Event Waste Diversion Reports Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Event Waste Diversion Reports's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-429-event-waste-diversion-reports-app",
+                "linkedSoftnAppId": "@packApp:fl-429-event-waste-diversion-reports-app"
+            },
+            "theme": {
+                "primaryColor": "#14532D",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "events",
+                    "displayName": "Events",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "streams",
+                    "displayName": "Streams",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "destinations",
+                    "displayName": "Destinations",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "tickets",
+                    "displayName": "Tickets",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rejections",
+                    "displayName": "Rejections",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reports",
+                    "displayName": "Reports",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_events",
+                    "kind": "chart",
+                    "name": "Total Events",
+                    "spec": {
+                        "formId": "@pack:events",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_streams",
+                    "kind": "chart",
+                    "name": "Total Streams",
+                    "spec": {
+                        "formId": "@pack:streams",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_streams",
+                    "kind": "chart",
+                    "name": "Streams by Status",
+                    "spec": {
+                        "formId": "@pack:streams",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_destinations",
+                    "kind": "chart",
+                    "name": "Total Destinations",
+                    "spec": {
+                        "formId": "@pack:destinations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_tickets",
+                    "kind": "chart",
+                    "name": "Total Tickets",
+                    "spec": {
+                        "formId": "@pack:tickets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Streams",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:streams",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Streams by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:streams",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Destinations",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:destinations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Tickets",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tickets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "streams",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "streams",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "destinations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "destinations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tickets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tickets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rejections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rejections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reports",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "streams",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "streams",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "destinations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "destinations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tickets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tickets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rejections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rejections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reports",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reports",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

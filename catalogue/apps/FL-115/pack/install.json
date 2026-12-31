@@ -1,0 +1,1499 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-115-ore-stockpile-reconciliation",
+        "name": "FL-115 · Ore Stockpile Movement Reconciliation (SoftN + Reports)",
+        "description": "Production clerks post movements between source areas, stockpiles and the plant from shift dockets. Surveyors add independent closing estimates. A reconciliation sheet shows the calculated closing balance alongside the survey variance, keeping adjustments separately attributable. Includes the standalone SoftN v2 application plus 5 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.1",
+        "author": "FormLogic",
+        "tags": [
+            "fl-115",
+            "FL-115",
+            "material balance",
+            "stockpile survey",
+            "ore stockpile",
+            "movement reconciliation",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "piles",
+            "title": "Piles",
+            "icon": "Mountain",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"piles\" in FL-115 · Ore Stockpile Movement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Piles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-115-ore-stockpile-reconciliation-app",
+                    "table": "piles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pile_code": "pile_code",
+                        "name": "name",
+                        "pile_type": "pile_type",
+                        "material": "material",
+                        "opening_kg": "opening_kg",
+                        "location_note": "location_note",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "unit_cost_cents_per_tonne": "unit_cost_cents_per_tonne"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-115 · Ore Stockpile Movement Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Piles",
+                    "description": "Read-only reporting view bound to SQLite table \"piles\" in FL-115 · Ore Stockpile Movement Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pile_code",
+                    "type": "short_text",
+                    "label": "Pile Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pile_type",
+                    "type": "short_text",
+                    "label": "Pile Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material",
+                    "type": "short_text",
+                    "label": "Material",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_kg",
+                    "type": "number",
+                    "label": "Opening Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_note",
+                    "type": "short_text",
+                    "label": "Location Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents_per_tonne",
+                    "type": "number",
+                    "label": "Unit Cost (Cents) Per Tonne",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Piles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:piles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Piles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:piles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Piles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:piles",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "periods",
+            "title": "Periods",
+            "icon": "Mountain",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in FL-115 · Ore Stockpile Movement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Periods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-115-ore-stockpile-reconciliation-app",
+                    "table": "periods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "period_code": "period_code",
+                        "name": "name",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "status": "status",
+                        "closed_at": "closed_at",
+                        "closed_by": "closed_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-115 · Ore Stockpile Movement Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Periods",
+                    "description": "Read-only reporting view bound to SQLite table \"periods\" in FL-115 · Ore Stockpile Movement Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_at",
+                    "type": "short_text",
+                    "label": "Closed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_by",
+                    "type": "short_text",
+                    "label": "Closed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:periods",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "movements",
+            "title": "Movements",
+            "icon": "Mountain",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"movements\" in FL-115 · Ore Stockpile Movement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Movements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-115-ore-stockpile-reconciliation-app",
+                    "table": "movements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "movement_code": "movement_code",
+                        "period_id": "period_id",
+                        "movement_date": "movement_date",
+                        "shift": "shift",
+                        "docket_ref": "docket_ref",
+                        "from_pile_id": "from_pile_id",
+                        "to_pile_id": "to_pile_id",
+                        "qty_kg": "qty_kg",
+                        "movement_type": "movement_type",
+                        "equipment_ref": "equipment_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "recorded_by": "recorded_by",
+                        "haulage_cost_cents": "haulage_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-115 · Ore Stockpile Movement Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Movements",
+                    "description": "Read-only reporting view bound to SQLite table \"movements\" in FL-115 · Ore Stockpile Movement Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "movement_code",
+                    "type": "short_text",
+                    "label": "Movement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:periods",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "movement_date",
+                    "type": "date",
+                    "label": "Movement Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift",
+                    "type": "short_text",
+                    "label": "Shift",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_ref",
+                    "type": "short_text",
+                    "label": "Docket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "from_pile_id",
+                    "type": "short_text",
+                    "label": "From Pile",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_pile_id",
+                    "type": "short_text",
+                    "label": "To Pile",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_kg",
+                    "type": "number",
+                    "label": "Qty Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "movement_type",
+                    "type": "short_text",
+                    "label": "Movement Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_ref",
+                    "type": "short_text",
+                    "label": "Equipment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "haulage_cost_cents",
+                    "type": "number",
+                    "label": "Haulage Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Movements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:movements",
+                                "titleField": "movement_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "surveys",
+            "title": "Surveys",
+            "icon": "Mountain",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"surveys\" in FL-115 · Ore Stockpile Movement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Surveys",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-115-ore-stockpile-reconciliation-app",
+                    "table": "surveys",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "survey_code": "survey_code",
+                        "period_id": "period_id",
+                        "pile_id": "pile_id",
+                        "survey_date": "survey_date",
+                        "survey_kg": "survey_kg",
+                        "method": "method",
+                        "surveyor_name": "surveyor_name",
+                        "report_url": "report_url",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-115 · Ore Stockpile Movement Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Surveys",
+                    "description": "Read-only reporting view bound to SQLite table \"surveys\" in FL-115 · Ore Stockpile Movement Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_code",
+                    "type": "short_text",
+                    "label": "Survey Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:periods",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pile_id",
+                    "type": "linked_record",
+                    "label": "Pile",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:piles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "survey_date",
+                    "type": "date",
+                    "label": "Survey Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_kg",
+                    "type": "number",
+                    "label": "Survey Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surveyor_name",
+                    "type": "short_text",
+                    "label": "Surveyor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "report_url",
+                    "type": "url",
+                    "label": "Report URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Surveys",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:surveys",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Surveys by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:surveys",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Surveys",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:surveys",
+                                "titleField": "survey_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "adjustments",
+            "title": "Adjustments",
+            "icon": "Mountain",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"adjustments\" in FL-115 · Ore Stockpile Movement Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Adjustments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-115-ore-stockpile-reconciliation-app",
+                    "table": "adjustments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "adjustment_code": "adjustment_code",
+                        "period_id": "period_id",
+                        "pile_id": "pile_id",
+                        "survey_id": "survey_id",
+                        "adjustment_kg": "adjustment_kg",
+                        "reason_code": "reason_code",
+                        "reason": "reason",
+                        "status": "status",
+                        "proposed_by": "proposed_by",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-115 · Ore Stockpile Movement Reconciliation application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Adjustments",
+                    "description": "Read-only reporting view bound to SQLite table \"adjustments\" in FL-115 · Ore Stockpile Movement Reconciliation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_code",
+                    "type": "short_text",
+                    "label": "Adjustment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:periods",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pile_id",
+                    "type": "linked_record",
+                    "label": "Pile",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:piles",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "survey_id",
+                    "type": "linked_record",
+                    "label": "Survey",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:surveys",
+                        "displayFieldIds": [
+                            "survey_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "adjustment_kg",
+                    "type": "number",
+                    "label": "Adjustment Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_by",
+                    "type": "short_text",
+                    "label": "Proposed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Adjustments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:adjustments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Adjustments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:adjustments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Adjustments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:adjustments",
+                                "titleField": "adjustment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-115-ore-stockpile-reconciliation-app",
+            "name": "FL-115 · Ore Stockpile Movement Reconciliation",
+            "description": "Production clerks post movements between source areas, stockpiles and the plant from shift dockets. Surveyors add independent closing estimates. A reconciliation sheet shows the calculated closing balance alongside the survey variance, keeping adjustments separately attributable.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-115-ore-stockpile-reconciliation-forms",
+            "name": "FL-115 · Ore Stockpile Movement Reconciliation Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-115 · Ore Stockpile Movement Reconciliation's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-115-ore-stockpile-reconciliation-app",
+                "linkedSoftnAppId": "@packApp:fl-115-ore-stockpile-reconciliation-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "piles",
+                    "displayName": "Piles",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "periods",
+                    "displayName": "Periods",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "movements",
+                    "displayName": "Movements",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "surveys",
+                    "displayName": "Surveys",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "adjustments",
+                    "displayName": "Adjustments",
+                    "sortOrder": 4,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_piles",
+                    "kind": "chart",
+                    "name": "Total Piles",
+                    "spec": {
+                        "formId": "@pack:piles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_piles",
+                    "kind": "chart",
+                    "name": "Piles by Status",
+                    "spec": {
+                        "formId": "@pack:piles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_periods",
+                    "kind": "chart",
+                    "name": "Total Periods",
+                    "spec": {
+                        "formId": "@pack:periods",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_periods",
+                    "kind": "chart",
+                    "name": "Periods by Status",
+                    "spec": {
+                        "formId": "@pack:periods",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_movements",
+                    "kind": "chart",
+                    "name": "Total Movements",
+                    "spec": {
+                        "formId": "@pack:movements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_surveys",
+                    "kind": "chart",
+                    "name": "Total Surveys",
+                    "spec": {
+                        "formId": "@pack:surveys",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Piles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:piles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Piles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:piles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Periods",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Periods by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Movements",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Surveys",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:surveys",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "piles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "piles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "surveys",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "surveys",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "piles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "piles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "surveys",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "surveys",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,1741 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-292-website-redirect-migration-checks",
+        "name": "Website Redirect & Migration Checks (SoftN + Forms)",
+        "description": "Import old and new URL inventories with client-provided check results (no active crawling). Pair redirects to intended target pages, detect chains, loops, and intentional many-to-one targets, and issue a launch exception list with approvals.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-292",
+            "website-migration",
+            "redirects",
+            "seo-continuity",
+            "url-inventory",
+            "launch-qa"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "migrations",
+            "title": "Migrations",
+            "icon": "ArrowRightLeft",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"migrations\" in Website Redirect & Migration Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Migrations",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-292-website-redirect-migration-checks-app",
+                    "table": "migrations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "migration_code": "migration_code",
+                        "client_name": "client_name",
+                        "project_name": "project_name",
+                        "source_domain": "source_domain",
+                        "target_domain": "target_domain",
+                        "launch_date": "launch_date",
+                        "content_inventory_ref": "content_inventory_ref",
+                        "launch_risk_budget_cents": "launch_risk_budget_cents",
+                        "notes": "notes",
+                        "agency_lead": "agency_lead"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Migrations",
+                    "description": "Synced live to SQLite table \"migrations\" in Website Redirect & Migration Checks. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "migration_code",
+                    "type": "short_text",
+                    "label": "Migration Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_name",
+                    "type": "short_text",
+                    "label": "Project Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_domain",
+                    "type": "short_text",
+                    "label": "Source Domain",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_domain",
+                    "type": "short_text",
+                    "label": "Target Domain",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "launch_date",
+                    "type": "date",
+                    "label": "Launch Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "content_inventory_ref",
+                    "type": "short_text",
+                    "label": "Content Inventory Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "launch_risk_budget_cents",
+                    "type": "number",
+                    "label": "Launch Risk Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agency_lead",
+                    "type": "short_text",
+                    "label": "Agency Lead",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Migrations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:migrations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Migrations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:migrations",
+                                "titleField": "migration_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "targets",
+            "title": "Targets",
+            "icon": "ArrowRightLeft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"targets\" in Website Redirect & Migration Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Targets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-292-website-redirect-migration-checks-app",
+                    "table": "targets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "migration_id": "migration_id",
+                        "target_code": "target_code",
+                        "target_path": "target_path",
+                        "canonical_url": "canonical_url",
+                        "content_inventory_ref": "content_inventory_ref",
+                        "page_title": "page_title",
+                        "expected_http_status": "expected_http_status",
+                        "allow_many_to_one": "allow_many_to_one",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Website Redirect & Migration Checks application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Targets",
+                    "description": "Read-only reporting view bound to SQLite table \"targets\" in Website Redirect & Migration Checks. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "migration_id",
+                    "type": "linked_record",
+                    "label": "Migration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:migrations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "target_code",
+                    "type": "short_text",
+                    "label": "Target Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_path",
+                    "type": "short_text",
+                    "label": "Target Path",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "canonical_url",
+                    "type": "url",
+                    "label": "Canonical URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "content_inventory_ref",
+                    "type": "short_text",
+                    "label": "Content Inventory Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "page_title",
+                    "type": "short_text",
+                    "label": "Page Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_http_status",
+                    "type": "number",
+                    "label": "Expected Http Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_many_to_one",
+                    "type": "number",
+                    "label": "Allow Many To One",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Targets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:targets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Targets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:targets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Targets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:targets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "old-urls",
+            "title": "Old URLs",
+            "icon": "ArrowRightLeft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"old_urls\" in Website Redirect & Migration Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Old URLs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-292-website-redirect-migration-checks-app",
+                    "table": "old_urls",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "migration_id": "migration_id",
+                        "target_id": "target_id",
+                        "url_code": "url_code",
+                        "source_path": "source_path",
+                        "source_url": "source_url",
+                        "content_inventory_ref": "content_inventory_ref",
+                        "expected_redirect_code": "expected_redirect_code",
+                        "monthly_traffic_est": "monthly_traffic_est",
+                        "priority_tier": "priority_tier",
+                        "graph_status": "graph_status",
+                        "chain_group_key": "chain_group_key",
+                        "hop_count": "hop_count",
+                        "hop_trace": "hop_trace",
+                        "resolved_final_path": "resolved_final_path",
+                        "status": "status",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Website Redirect & Migration Checks application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Old URLs",
+                    "description": "Read-only reporting view bound to SQLite table \"old_urls\" in Website Redirect & Migration Checks. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "migration_id",
+                    "type": "linked_record",
+                    "label": "Migration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:migrations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "target_id",
+                    "type": "linked_record",
+                    "label": "Target",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:targets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "url_code",
+                    "type": "url",
+                    "label": "URL Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_path",
+                    "type": "short_text",
+                    "label": "Source Path",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_url",
+                    "type": "url",
+                    "label": "Source URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "content_inventory_ref",
+                    "type": "short_text",
+                    "label": "Content Inventory Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_redirect_code",
+                    "type": "number",
+                    "label": "Expected Redirect Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "monthly_traffic_est",
+                    "type": "number",
+                    "label": "Monthly Traffic Est",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_tier",
+                    "type": "short_text",
+                    "label": "Priority Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "graph_status",
+                    "type": "short_text",
+                    "label": "Graph Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chain_group_key",
+                    "type": "short_text",
+                    "label": "Chain Group Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hop_count",
+                    "type": "number",
+                    "label": "Hop Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hop_trace",
+                    "type": "short_text",
+                    "label": "Hop Trace",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_final_path",
+                    "type": "short_text",
+                    "label": "Resolved Final Path",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Old URLs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:old-urls",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Old URLs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:old-urls",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Old URLs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:old-urls",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "observed-results",
+            "title": "Observed Results",
+            "icon": "ArrowRightLeft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"observed_results\" in Website Redirect & Migration Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Observed Results",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-292-website-redirect-migration-checks-app",
+                    "table": "observed_results",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "migration_id": "migration_id",
+                        "old_url_id": "old_url_id",
+                        "check_ref": "check_ref",
+                        "observed_source_path": "observed_source_path",
+                        "observed_target_path": "observed_target_path",
+                        "observed_http_status": "observed_http_status",
+                        "observed_final_path": "observed_final_path",
+                        "checked_date": "checked_date",
+                        "check_source": "check_source",
+                        "is_latest": "is_latest",
+                        "status": "status",
+                        "notes": "notes",
+                        "checker_tool_ref": "checker_tool_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Website Redirect & Migration Checks application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Observed Results",
+                    "description": "Read-only reporting view bound to SQLite table \"observed_results\" in Website Redirect & Migration Checks. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "migration_id",
+                    "type": "linked_record",
+                    "label": "Migration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:migrations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "old_url_id",
+                    "type": "linked_record",
+                    "label": "Old URL",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:old-urls",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "check_ref",
+                    "type": "short_text",
+                    "label": "Check Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_source_path",
+                    "type": "short_text",
+                    "label": "Observed Source Path",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_target_path",
+                    "type": "short_text",
+                    "label": "Observed Target Path",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_http_status",
+                    "type": "number",
+                    "label": "Observed Http Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_final_path",
+                    "type": "short_text",
+                    "label": "Observed Final Path",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_date",
+                    "type": "date",
+                    "label": "Checked Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_source",
+                    "type": "short_text",
+                    "label": "Check Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_latest",
+                    "type": "number",
+                    "label": "Is Latest",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checker_tool_ref",
+                    "type": "short_text",
+                    "label": "Checker Tool Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Observed Results",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:observed-results",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Observed Results by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:observed-results",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Observed Results",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:observed-results",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exceptions",
+            "title": "Exceptions",
+            "icon": "ArrowRightLeft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in Website Redirect & Migration Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-292-website-redirect-migration-checks-app",
+                    "table": "exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "migration_id": "migration_id",
+                        "exception_code": "exception_code",
+                        "exception_type": "exception_type",
+                        "group_key": "group_key",
+                        "severity": "severity",
+                        "title": "title",
+                        "hop_trace": "hop_trace",
+                        "affected_paths_json": "affected_paths_json",
+                        "affected_count": "affected_count",
+                        "resolution_status": "resolution_status",
+                        "waiver_note": "waiver_note",
+                        "waived_by": "waived_by",
+                        "waived_at": "waived_at",
+                        "notes": "notes",
+                        "owner_assignee": "owner_assignee"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Website Redirect & Migration Checks application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in Website Redirect & Migration Checks. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "migration_id",
+                    "type": "linked_record",
+                    "label": "Migration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:migrations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "group_key",
+                    "type": "short_text",
+                    "label": "Group Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hop_trace",
+                    "type": "short_text",
+                    "label": "Hop Trace",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_paths_json",
+                    "type": "long_text",
+                    "label": "Affected Paths Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_count",
+                    "type": "number",
+                    "label": "Affected Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_status",
+                    "type": "short_text",
+                    "label": "Resolution Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waiver_note",
+                    "type": "short_text",
+                    "label": "Waiver Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_by",
+                    "type": "short_text",
+                    "label": "Waived By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_at",
+                    "type": "short_text",
+                    "label": "Waived At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_assignee",
+                    "type": "short_text",
+                    "label": "Owner Assignee",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exceptions",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "approvals",
+            "title": "Approvals",
+            "icon": "ArrowRightLeft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in Website Redirect & Migration Checks.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Approvals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-292-website-redirect-migration-checks-app",
+                    "table": "approvals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "workspace_code": "workspace_code",
+                        "migration_id": "migration_id",
+                        "approval_ref": "approval_ref",
+                        "approval_scope": "approval_scope",
+                        "decision": "decision",
+                        "approver_name": "approver_name",
+                        "approver_role": "approver_role",
+                        "approval_date": "approval_date",
+                        "summary_note": "summary_note",
+                        "open_blockers_snapshot": "open_blockers_snapshot",
+                        "open_warnings_snapshot": "open_warnings_snapshot",
+                        "status": "status",
+                        "status_reason": "status_reason",
+                        "notes": "notes",
+                        "release_ticket_ref": "release_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Website Redirect & Migration Checks application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Approvals",
+                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in Website Redirect & Migration Checks. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workspace_code",
+                    "type": "short_text",
+                    "label": "Workspace Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "migration_id",
+                    "type": "linked_record",
+                    "label": "Migration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:migrations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "approval_ref",
+                    "type": "short_text",
+                    "label": "Approval Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_scope",
+                    "type": "short_text",
+                    "label": "Approval Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approver_name",
+                    "type": "short_text",
+                    "label": "Approver Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approver_role",
+                    "type": "short_text",
+                    "label": "Approver Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_date",
+                    "type": "date",
+                    "label": "Approval Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_note",
+                    "type": "long_text",
+                    "label": "Summary Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_blockers_snapshot",
+                    "type": "number",
+                    "label": "Open Blockers Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_warnings_snapshot",
+                    "type": "number",
+                    "label": "Open Warnings Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status_reason",
+                    "type": "long_text",
+                    "label": "Status Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_ticket_ref",
+                    "type": "short_text",
+                    "label": "Release Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Approvals by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:approvals",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-292-website-redirect-migration-checks-app",
+            "name": "Website Redirect & Migration Checks",
+            "description": "Import old and new URL inventories with client-provided check results (no active crawling). Pair redirects to intended target pages, detect chains, loops, and intentional many-to-one targets, and issue a launch exception list with approvals.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-292-website-redirect-migration-checks-forms",
+            "name": "Website Redirect & Migration Checks Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Website Redirect & Migration Checks's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-292-website-redirect-migration-checks-app",
+                "linkedSoftnAppId": "@packApp:fl-292-website-redirect-migration-checks-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "migrations",
+                    "displayName": "Migrations",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "targets",
+                    "displayName": "Targets",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "old-urls",
+                    "displayName": "Old URLs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "observed-results",
+                    "displayName": "Observed Results",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exceptions",
+                    "displayName": "Exceptions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "approvals",
+                    "displayName": "Approvals",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_migrations",
+                    "kind": "chart",
+                    "name": "Total Migrations",
+                    "spec": {
+                        "formId": "@pack:migrations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_targets",
+                    "kind": "chart",
+                    "name": "Total Targets",
+                    "spec": {
+                        "formId": "@pack:targets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_targets",
+                    "kind": "chart",
+                    "name": "Targets by Status",
+                    "spec": {
+                        "formId": "@pack:targets",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_old_urls",
+                    "kind": "chart",
+                    "name": "Total Old URLs",
+                    "spec": {
+                        "formId": "@pack:old-urls",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_observed_results",
+                    "kind": "chart",
+                    "name": "Total Observed Results",
+                    "spec": {
+                        "formId": "@pack:observed-results",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Migrations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:migrations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Targets",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:targets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Targets by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:targets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Old URLs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:old-urls",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Observed Results",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:observed-results",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "migrations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "migrations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "migrations",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "migrations",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "targets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "targets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "old-urls",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "old-urls",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "observed-results",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "observed-results",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "migrations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "migrations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "targets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "targets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "old-urls",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "old-urls",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "observed-results",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "observed-results",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

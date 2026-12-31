@@ -1,0 +1,2057 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-339-software-feature-retirement-customer-migration",
+        "name": "Feature Retirement & Migration (SoftN + Forms)",
+        "description": "Identify customer accounts still using an outgoing API or feature, assign a replacement, record acknowledgements, verify post-claim usage imports, and track retirement readiness.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-339",
+            "feature-retirement",
+            "customer-migration",
+            "deprecation",
+            "saas"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "accounts",
+            "title": "Accounts",
+            "icon": "GitPullRequestDraft",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"accounts\" in Feature Retirement & Migration.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Accounts",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-339-software-feature-retirement-customer-migration-app",
+                    "table": "accounts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "account_code": "account_code",
+                        "account_name": "account_name",
+                        "tier": "tier",
+                        "primary_contact_name": "primary_contact_name",
+                        "primary_contact_email": "primary_contact_email",
+                        "account_manager": "account_manager",
+                        "annual_contract_cents": "annual_contract_cents",
+                        "portal_url": "portal_url",
+                        "notes": "notes",
+                        "crm_account_ref": "crm_account_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Accounts",
+                    "description": "Synced live to SQLite table \"accounts\" in Feature Retirement & Migration. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_code",
+                    "type": "short_text",
+                    "label": "Account Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_name",
+                    "type": "short_text",
+                    "label": "Account Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tier",
+                    "type": "short_text",
+                    "label": "Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_contact_name",
+                    "type": "short_text",
+                    "label": "Primary Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_contact_email",
+                    "type": "email",
+                    "label": "Primary Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_manager",
+                    "type": "short_text",
+                    "label": "Account Manager",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "annual_contract_cents",
+                    "type": "number",
+                    "label": "Annual Contract (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crm_account_ref",
+                    "type": "short_text",
+                    "label": "Crm Account Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:accounts",
+                                "titleField": "account_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "replacements",
+            "title": "Replacements",
+            "icon": "GitPullRequestDraft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"replacements\" in Feature Retirement & Migration.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Replacements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-339-software-feature-retirement-customer-migration-app",
+                    "table": "replacements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "replacement_code": "replacement_code",
+                        "replacement_name": "replacement_name",
+                        "target_version": "target_version",
+                        "parity_level": "parity_level",
+                        "migration_guide_url": "migration_guide_url",
+                        "status": "status",
+                        "notes": "notes",
+                        "release_notes_ref": "release_notes_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Feature Retirement & Migration application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Replacements",
+                    "description": "Read-only reporting view bound to SQLite table \"replacements\" in Feature Retirement & Migration. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_code",
+                    "type": "short_text",
+                    "label": "Replacement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_name",
+                    "type": "short_text",
+                    "label": "Replacement Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_version",
+                    "type": "short_text",
+                    "label": "Target Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parity_level",
+                    "type": "short_text",
+                    "label": "Parity Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "migration_guide_url",
+                    "type": "url",
+                    "label": "Migration Guide URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_notes_ref",
+                    "type": "long_text",
+                    "label": "Release Notes Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Replacements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Replacements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Replacements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:replacements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "features",
+            "title": "Features",
+            "icon": "GitPullRequestDraft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"features\" in Feature Retirement & Migration.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Features",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-339-software-feature-retirement-customer-migration-app",
+                    "table": "features",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "feature_code": "feature_code",
+                        "feature_name": "feature_name",
+                        "component_area": "component_area",
+                        "replacement_id": "replacement_id",
+                        "announce_date": "announce_date",
+                        "target_sunset_date": "target_sunset_date",
+                        "final_cutoff_date": "final_cutoff_date",
+                        "status": "status",
+                        "total_active_accounts": "total_active_accounts",
+                        "reported_migrated_count": "reported_migrated_count",
+                        "verified_migrated_count": "verified_migrated_count",
+                        "still_using_old_count": "still_using_old_count",
+                        "awaiting_followup_count": "awaiting_followup_count",
+                        "not_reported_count": "not_reported_count",
+                        "exempted_count": "exempted_count",
+                        "needs_attention_count": "needs_attention_count",
+                        "retired_date": "retired_date",
+                        "cancel_reason": "cancel_reason",
+                        "sunset_snapshot_json": "sunset_snapshot_json",
+                        "notes": "notes",
+                        "deprecation_ticket_ref": "deprecation_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Feature Retirement & Migration application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Features",
+                    "description": "Read-only reporting view bound to SQLite table \"features\" in Feature Retirement & Migration. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feature_code",
+                    "type": "short_text",
+                    "label": "Feature Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "feature_name",
+                    "type": "short_text",
+                    "label": "Feature Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "component_area",
+                    "type": "short_text",
+                    "label": "Component Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_id",
+                    "type": "linked_record",
+                    "label": "Replacement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:replacements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "announce_date",
+                    "type": "date",
+                    "label": "Announce Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_sunset_date",
+                    "type": "date",
+                    "label": "Target Sunset Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "final_cutoff_date",
+                    "type": "date",
+                    "label": "Final Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_active_accounts",
+                    "type": "number",
+                    "label": "Total Active Accounts",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_migrated_count",
+                    "type": "number",
+                    "label": "Reported Migrated Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_migrated_count",
+                    "type": "number",
+                    "label": "Verified Migrated Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "still_using_old_count",
+                    "type": "number",
+                    "label": "Still Using Old Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "awaiting_followup_count",
+                    "type": "number",
+                    "label": "Awaiting Followup Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "not_reported_count",
+                    "type": "number",
+                    "label": "Not Reported Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exempted_count",
+                    "type": "number",
+                    "label": "Exempted Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_attention_count",
+                    "type": "number",
+                    "label": "Needs Attention Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retired_date",
+                    "type": "date",
+                    "label": "Retired Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sunset_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sunset Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deprecation_ticket_ref",
+                    "type": "short_text",
+                    "label": "Deprecation Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Features",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:features",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Features by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:features",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Features",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:features",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "account-migrations",
+            "title": "Account Migrations",
+            "icon": "GitPullRequestDraft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"account_migrations\" in Feature Retirement & Migration.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Account Migrations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-339-software-feature-retirement-customer-migration-app",
+                    "table": "account_migrations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "migration_code": "migration_code",
+                        "feature_id": "feature_id",
+                        "account_id": "account_id",
+                        "replacement_id": "replacement_id",
+                        "cohort_status": "cohort_status",
+                        "baseline_old_calls": "baseline_old_calls",
+                        "acknowledged": "acknowledged",
+                        "acknowledged_date": "acknowledged_date",
+                        "acknowledged_by": "acknowledged_by",
+                        "claimed_migrated": "claimed_migrated",
+                        "claimed_migrated_date": "claimed_migrated_date",
+                        "claimed_by": "claimed_by",
+                        "claimed_notes": "claimed_notes",
+                        "latest_sample_date": "latest_sample_date",
+                        "latest_old_calls": "latest_old_calls",
+                        "latest_new_calls": "latest_new_calls",
+                        "has_followup_after_claim": "has_followup_after_claim",
+                        "verification_state": "verification_state",
+                        "closed": "closed",
+                        "closed_date": "closed_date",
+                        "notes": "notes",
+                        "migration_ticket_ref": "migration_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Feature Retirement & Migration application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Account Migrations",
+                    "description": "Read-only reporting view bound to SQLite table \"account_migrations\" in Feature Retirement & Migration. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "migration_code",
+                    "type": "short_text",
+                    "label": "Migration Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "feature_id",
+                    "type": "linked_record",
+                    "label": "Feature",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:features",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "replacement_id",
+                    "type": "linked_record",
+                    "label": "Replacement",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:replacements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cohort_status",
+                    "type": "short_text",
+                    "label": "Cohort Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "baseline_old_calls",
+                    "type": "number",
+                    "label": "Baseline Old Calls",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged",
+                    "type": "number",
+                    "label": "Acknowledged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_date",
+                    "type": "date",
+                    "label": "Acknowledged Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_by",
+                    "type": "short_text",
+                    "label": "Acknowledged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claimed_migrated",
+                    "type": "number",
+                    "label": "Claimed Migrated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claimed_migrated_date",
+                    "type": "date",
+                    "label": "Claimed Migrated Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claimed_by",
+                    "type": "short_text",
+                    "label": "Claimed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claimed_notes",
+                    "type": "long_text",
+                    "label": "Claimed Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_sample_date",
+                    "type": "date",
+                    "label": "Latest Sample Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_old_calls",
+                    "type": "number",
+                    "label": "Latest Old Calls",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_new_calls",
+                    "type": "number",
+                    "label": "Latest New Calls",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_followup_after_claim",
+                    "type": "number",
+                    "label": "Has Followup After Claim",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_state",
+                    "type": "short_text",
+                    "label": "Verification State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed",
+                    "type": "number",
+                    "label": "Closed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_date",
+                    "type": "date",
+                    "label": "Closed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "migration_ticket_ref",
+                    "type": "short_text",
+                    "label": "Migration Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Account Migrations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:account-migrations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Account Migrations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:account-migrations",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "migration_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "usage-samples",
+            "title": "Usage Samples",
+            "icon": "GitPullRequestDraft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"usage_samples\" in Feature Retirement & Migration.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Usage Samples",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-339-software-feature-retirement-customer-migration-app",
+                    "table": "usage_samples",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sample_code": "sample_code",
+                        "feature_id": "feature_id",
+                        "account_id": "account_id",
+                        "migration_id": "migration_id",
+                        "sample_date": "sample_date",
+                        "window_days": "window_days",
+                        "old_feature_calls": "old_feature_calls",
+                        "new_replacement_calls": "new_replacement_calls",
+                        "import_batch_code": "import_batch_code",
+                        "source_system": "source_system",
+                        "notes": "notes",
+                        "telemetry_job_ref": "telemetry_job_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Feature Retirement & Migration application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Usage Samples",
+                    "description": "Read-only reporting view bound to SQLite table \"usage_samples\" in Feature Retirement & Migration. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_code",
+                    "type": "short_text",
+                    "label": "Sample Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "feature_id",
+                    "type": "linked_record",
+                    "label": "Feature",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:features",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "migration_id",
+                    "type": "linked_record",
+                    "label": "Migration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:account-migrations",
+                        "displayFieldIds": [
+                            "business_code",
+                            "migration_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "sample_date",
+                    "type": "date",
+                    "label": "Sample Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_days",
+                    "type": "number",
+                    "label": "Window Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "old_feature_calls",
+                    "type": "number",
+                    "label": "Old Feature Calls",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_replacement_calls",
+                    "type": "number",
+                    "label": "New Replacement Calls",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_code",
+                    "type": "short_text",
+                    "label": "Import Batch Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_system",
+                    "type": "short_text",
+                    "label": "Source System",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "telemetry_job_ref",
+                    "type": "short_text",
+                    "label": "Telemetry Job Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Usage Samples",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:usage-samples",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Usage Samples",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:usage-samples",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "sample_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "milestones",
+            "title": "Milestones",
+            "icon": "GitPullRequestDraft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"milestones\" in Feature Retirement & Migration.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Milestones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-339-software-feature-retirement-customer-migration-app",
+                    "table": "milestones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "milestone_code": "milestone_code",
+                        "feature_id": "feature_id",
+                        "milestone_title": "milestone_title",
+                        "milestone_stage": "milestone_stage",
+                        "target_date": "target_date",
+                        "completed_date": "completed_date",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "notice_snapshot_json": "notice_snapshot_json",
+                        "notes": "notes",
+                        "comms_campaign_ref": "comms_campaign_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Feature Retirement & Migration application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Milestones",
+                    "description": "Read-only reporting view bound to SQLite table \"milestones\" in Feature Retirement & Migration. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "milestone_code",
+                    "type": "short_text",
+                    "label": "Milestone Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "feature_id",
+                    "type": "linked_record",
+                    "label": "Feature",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:features",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "milestone_title",
+                    "type": "short_text",
+                    "label": "Milestone Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "milestone_stage",
+                    "type": "short_text",
+                    "label": "Milestone Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_date",
+                    "type": "date",
+                    "label": "Target Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notice_snapshot_json",
+                    "type": "long_text",
+                    "label": "Notice Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comms_campaign_ref",
+                    "type": "short_text",
+                    "label": "Comms Campaign Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Milestones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Milestones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Milestones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:milestones",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exceptions",
+            "title": "Exceptions",
+            "icon": "GitPullRequestDraft",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in Feature Retirement & Migration.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-339-software-feature-retirement-customer-migration-app",
+                    "table": "exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exception_code": "exception_code",
+                        "feature_id": "feature_id",
+                        "account_id": "account_id",
+                        "migration_id": "migration_id",
+                        "reason": "reason",
+                        "requested_date": "requested_date",
+                        "requested_until_date": "requested_until_date",
+                        "approved_until_date": "approved_until_date",
+                        "mitigation_plan": "mitigation_plan",
+                        "support_credit_cents": "support_credit_cents",
+                        "status": "status",
+                        "decided_by_id": "decided_by_id",
+                        "decided_by_name": "decided_by_name",
+                        "decided_date": "decided_date",
+                        "decision_notes": "decision_notes",
+                        "notes": "notes",
+                        "approval_ref": "approval_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Feature Retirement & Migration application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in Feature Retirement & Migration. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "feature_id",
+                    "type": "linked_record",
+                    "label": "Feature",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:features",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "migration_id",
+                    "type": "linked_record",
+                    "label": "Migration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:account-migrations",
+                        "displayFieldIds": [
+                            "business_code",
+                            "migration_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_until_date",
+                    "type": "date",
+                    "label": "Requested Until Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_until_date",
+                    "type": "date",
+                    "label": "Approved Until Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mitigation_plan",
+                    "type": "short_text",
+                    "label": "Mitigation Plan",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "support_credit_cents",
+                    "type": "number",
+                    "label": "Support Credit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_id",
+                    "type": "short_text",
+                    "label": "Decided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_name",
+                    "type": "short_text",
+                    "label": "Decided By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_date",
+                    "type": "date",
+                    "label": "Decided Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_ref",
+                    "type": "short_text",
+                    "label": "Approval Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exceptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-339-software-feature-retirement-customer-migration-app",
+            "name": "Feature Retirement & Migration",
+            "description": "Identify customer accounts still using an outgoing API or feature, assign a replacement, record acknowledgements, verify post-claim usage imports, and track retirement readiness.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-339-software-feature-retirement-customer-migration-forms",
+            "name": "Feature Retirement & Migration Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Feature Retirement & Migration's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-339-software-feature-retirement-customer-migration-app",
+                "linkedSoftnAppId": "@packApp:fl-339-software-feature-retirement-customer-migration-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "accounts",
+                    "displayName": "Accounts",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "replacements",
+                    "displayName": "Replacements",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "features",
+                    "displayName": "Features",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "account-migrations",
+                    "displayName": "Account Migrations",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "usage-samples",
+                    "displayName": "Usage Samples",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "milestones",
+                    "displayName": "Milestones",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exceptions",
+                    "displayName": "Exceptions",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_accounts",
+                    "kind": "chart",
+                    "name": "Total Accounts",
+                    "spec": {
+                        "formId": "@pack:accounts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_replacements",
+                    "kind": "chart",
+                    "name": "Total Replacements",
+                    "spec": {
+                        "formId": "@pack:replacements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_replacements",
+                    "kind": "chart",
+                    "name": "Replacements by Status",
+                    "spec": {
+                        "formId": "@pack:replacements",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_features",
+                    "kind": "chart",
+                    "name": "Total Features",
+                    "spec": {
+                        "formId": "@pack:features",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_account_migrations",
+                    "kind": "chart",
+                    "name": "Total Account Migrations",
+                    "spec": {
+                        "formId": "@pack:account-migrations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Replacements",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:replacements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Replacements by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:replacements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Features",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:features",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Account Migrations",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:account-migrations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "features",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "features",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "account-migrations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "account-migrations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "usage-samples",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "usage-samples",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "features",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "features",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "account-migrations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "account-migrations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "usage-samples",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "usage-samples",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

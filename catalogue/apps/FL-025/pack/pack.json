@@ -1,0 +1,43 @@
+{
+  "id": "fl-025-cabinetmaking-cut-lists",
+  "slug": "fl-025-cabinetmaking-cut-lists",
+  "catalogueId": "FL-025",
+  "name": "Cabinetmaking Cut Lists & Workshop Jobs",
+  "shortName": "Cabinetmaking Cut Lists & Workshop Jobs",
+  "description": "Australian custom joinery & cabinetmaking cut-list consolidation, grain-direction separation (length vs width), 4-edge ABS/veneer banding takeoff, sheet yield & waste estimation, cabinet template expansion, workshop cutting/edging progress, room-by-room packing & installer readiness tracker, manual progress payments, printable workshop sheets, and CSV exports.",
+  "icon": "Hammer",
+  "category": "Building, design & construction",
+  "tags": [
+    "joinery",
+    "kitchen cabinets"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-025-cabinetmaking-cut-lists.softn",
+  "softnArchiveSha256": "6afa3e50eef1771dc1fc02e4a52aed9cb81f9bc1bf6fa3c9e864344a3286f543",
+  "softnPackAppId": "fl-025-cabinetmaking-cut-lists-app",
+  "formsPackAppId": "fl-025-cabinetmaking-cut-lists-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "board_finishes",
+    "edges",
+    "cabinet_templates",
+    "jobs",
+    "cabinets",
+    "batches",
+    "packs",
+    "panels",
+    "batch_lines",
+    "hardware_items",
+    "job_charges",
+    "job_payments"
+  ],
+  "formCount": 12,
+  "appCount": 2,
+  "screenshots": []
+}

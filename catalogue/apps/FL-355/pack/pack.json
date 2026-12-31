@@ -1,0 +1,58 @@
+{
+    "id": "fl-355-tender-win-loss-debriefs",
+    "slug": "fl-355-tender-win-loss-debriefs",
+    "catalogueId": "FL-355",
+    "name": "Tender Win & Loss Debriefs",
+    "shortName": "Tender Win & Loss Debriefs",
+    "description": "Capture bid effort, decision dates and buyer feedback after submission. Compare wins, losses and bid cost by service line with a separate view for withdrawn responses.",
+    "icon": "Award",
+    "category": "Sales and estimating",
+    "tags": [
+        "fl-355"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-355-tender-win-loss-debriefs.softn",
+    "softnArchiveSha256": "6d886dba1eae606251aef4989596c2e68432acc09e461f7033d6544062f43554",
+    "softnPackAppId": "fl-355-tender-win-loss-debriefs-app",
+    "formsPackAppId": "fl-355-tender-win-loss-debriefs-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "bids": 10,
+            "bid_hours": 10,
+            "bid_costs": 6,
+            "bid_outcomes": 9,
+            "bid_feedback": 6,
+            "debrief_actions": 4,
+            "debrief_reports": 1
+        }
+    },
+    "tables": [
+        "bids",
+        "bid_hours",
+        "bid_costs",
+        "bid_outcomes",
+        "bid_feedback",
+        "debrief_actions",
+        "debrief_reports"
+    ],
+    "writableTables": [
+        "bids"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

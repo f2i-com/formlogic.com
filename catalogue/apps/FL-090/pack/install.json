@@ -1,0 +1,1698 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-090-local-shop-layby",
+        "name": "FL-090 · Local Shop Lay-by & Instalment Tracking (SoftN + Reports)",
+        "description": "Local retail lay-by and instalment workbench reserving individually identified goods, blocking repeated receipt references from reducing balances twice, printing updated receipts, managing overdue plans and adjustments, and authorising final collection releases. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-090",
+            "FL-090",
+            "layaway",
+            "part payments",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "goods",
+            "title": "Goods",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"goods\" in FL-090 · Local Shop Lay-by & Instalment Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Goods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-090-local-shop-layby-app",
+                    "table": "goods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sku": "sku",
+                        "serial_or_tag": "serial_or_tag",
+                        "name": "name",
+                        "category": "category",
+                        "shelf_bin_code": "shelf_bin_code",
+                        "retail_price_cents": "retail_price_cents",
+                        "wholesale_cost_cents": "wholesale_cost_cents",
+                        "photo_url": "photo_url",
+                        "internal_notes": "internal_notes",
+                        "inventory_status": "inventory_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-090 · Local Shop Lay-by & Instalment Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Goods",
+                    "description": "Read-only reporting view bound to SQLite table \"goods\" in FL-090 · Local Shop Lay-by & Instalment Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_or_tag",
+                    "type": "short_text",
+                    "label": "Serial Or Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_bin_code",
+                    "type": "short_text",
+                    "label": "Shelf Bin Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retail_price_cents",
+                    "type": "number",
+                    "label": "Retail Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_cost_cents",
+                    "type": "number",
+                    "label": "Wholesale Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inventory_status",
+                    "type": "short_text",
+                    "label": "Inventory Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Goods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:goods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Goods by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:goods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Goods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:goods",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "sku"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "plans",
+            "title": "Plans",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"plans\" in FL-090 · Local Shop Lay-by & Instalment Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-090-local-shop-layby-app",
+                    "table": "plans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_ref": "plan_ref",
+                        "owner_user_id": "owner_user_id",
+                        "customer_name": "customer_name",
+                        "customer_phone": "customer_phone",
+                        "customer_email": "customer_email",
+                        "start_date": "start_date",
+                        "due_date": "due_date",
+                        "payment_interval_days": "payment_interval_days",
+                        "deposit_required_cents": "deposit_required_cents",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_percent_snapshot": "gst_percent_snapshot",
+                        "gst_cents": "gst_cents",
+                        "adjustments_net_cents": "adjustments_net_cents",
+                        "total_cents": "total_cents",
+                        "cancellation_fee_cents_snapshot": "cancellation_fee_cents_snapshot",
+                        "terms_snapshot": "terms_snapshot",
+                        "internal_manager_notes": "internal_manager_notes",
+                        "status": "status",
+                        "cancelled_reason": "cancelled_reason",
+                        "external_pos_ref": "external_pos_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-090 · Local Shop Lay-by & Instalment Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plans",
+                    "description": "Read-only reporting view bound to SQLite table \"plans\" in FL-090 · Local Shop Lay-by & Instalment Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_ref",
+                    "type": "short_text",
+                    "label": "Plan Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_phone",
+                    "type": "phone",
+                    "label": "Customer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_interval_days",
+                    "type": "number",
+                    "label": "Payment Interval Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_required_cents",
+                    "type": "number",
+                    "label": "Deposit Required (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_percent_snapshot",
+                    "type": "number",
+                    "label": "GST Percent Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustments_net_cents",
+                    "type": "number",
+                    "label": "Adjustments Net (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_fee_cents_snapshot",
+                    "type": "number",
+                    "label": "Cancellation Fee (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "terms_snapshot",
+                    "type": "short_text",
+                    "label": "Terms Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_manager_notes",
+                    "type": "long_text",
+                    "label": "Internal Manager Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_reason",
+                    "type": "long_text",
+                    "label": "Cancelled Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_pos_ref",
+                    "type": "short_text",
+                    "label": "External Pos Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Plans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plans",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reservations",
+            "title": "Reservations",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in FL-090 · Local Shop Lay-by & Instalment Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-090-local-shop-layby-app",
+                    "table": "reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_id": "plan_id",
+                        "good_id": "good_id",
+                        "owner_user_id": "owner_user_id",
+                        "sku_snapshot": "sku_snapshot",
+                        "serial_or_tag_snapshot": "serial_or_tag_snapshot",
+                        "item_name_snapshot": "item_name_snapshot",
+                        "shelf_bin_snapshot": "shelf_bin_snapshot",
+                        "retail_price_cents_snapshot": "retail_price_cents_snapshot",
+                        "wholesale_cost_cents_snapshot": "wholesale_cost_cents_snapshot",
+                        "status": "status",
+                        "reserved_at": "reserved_at",
+                        "released_at": "released_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-090 · Local Shop Lay-by & Instalment Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in FL-090 · Local Shop Lay-by & Instalment Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plans",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "good_id",
+                    "type": "linked_record",
+                    "label": "Good",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:goods",
+                        "displayFieldIds": [
+                            "name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_snapshot",
+                    "type": "short_text",
+                    "label": "SKU Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_or_tag_snapshot",
+                    "type": "short_text",
+                    "label": "Serial Or Tag Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name_snapshot",
+                    "type": "short_text",
+                    "label": "Item Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_bin_snapshot",
+                    "type": "short_text",
+                    "label": "Shelf Bin Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retail_price_cents_snapshot",
+                    "type": "number",
+                    "label": "Retail Price (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_cost_cents_snapshot",
+                    "type": "number",
+                    "label": "Wholesale Cost (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reserved_at",
+                    "type": "short_text",
+                    "label": "Reserved At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reservations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reservations",
+                                "titleField": "reserved_at",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-090 · Local Shop Lay-by & Instalment Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-090-local-shop-layby-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_id": "plan_id",
+                        "owner_user_id": "owner_user_id",
+                        "receipt_reference": "receipt_reference",
+                        "receipt_ref_norm": "receipt_ref_norm",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "payment_type": "payment_type",
+                        "method": "method",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-090 · Local Shop Lay-by & Instalment Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-090 · Local Shop Lay-by & Instalment Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plans",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_reference",
+                    "type": "short_text",
+                    "label": "Receipt Reference",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_ref_norm",
+                    "type": "short_text",
+                    "label": "Receipt Ref Norm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_type",
+                    "type": "short_text",
+                    "label": "Payment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "receipt_reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "adjustments",
+            "title": "Adjustments",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"adjustments\" in FL-090 · Local Shop Lay-by & Instalment Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Adjustments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-090-local-shop-layby-app",
+                    "table": "adjustments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_id": "plan_id",
+                        "owner_user_id": "owner_user_id",
+                        "adjustment_date": "adjustment_date",
+                        "adjustment_type": "adjustment_type",
+                        "amount_cents": "amount_cents",
+                        "reason": "reason",
+                        "approved_by": "approved_by",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-090 · Local Shop Lay-by & Instalment Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Adjustments",
+                    "description": "Read-only reporting view bound to SQLite table \"adjustments\" in FL-090 · Local Shop Lay-by & Instalment Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plans",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_date",
+                    "type": "date",
+                    "label": "Adjustment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_type",
+                    "type": "short_text",
+                    "label": "Adjustment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Adjustments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:adjustments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Adjustments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:adjustments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Adjustments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:adjustments",
+                                "titleField": "adjustment_date",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "releases",
+            "title": "Releases",
+            "icon": "Receipt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in FL-090 · Local Shop Lay-by & Instalment Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-090-local-shop-layby-app",
+                    "table": "releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plan_id": "plan_id",
+                        "owner_user_id": "owner_user_id",
+                        "authorised_by": "authorised_by",
+                        "collector_name": "collector_name",
+                        "id_check_method": "id_check_method",
+                        "id_last4": "id_last4",
+                        "release_notes": "release_notes",
+                        "released_at": "released_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-090 · Local Shop Lay-by & Instalment Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"releases\" in FL-090 · Local Shop Lay-by & Instalment Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_id",
+                    "type": "linked_record",
+                    "label": "Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plans",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_by",
+                    "type": "short_text",
+                    "label": "Authorised By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collector_name",
+                    "type": "short_text",
+                    "label": "Collector Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "id_check_method",
+                    "type": "short_text",
+                    "label": "Id Check Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "id_last4",
+                    "type": "short_text",
+                    "label": "Id Last4",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_notes",
+                    "type": "long_text",
+                    "label": "Release Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:releases",
+                                "titleField": "authorised_by",
+                                "limit": 10,
+                                "subtitleField": "collector_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-090-local-shop-layby-app",
+            "name": "FL-090 · Local Shop Lay-by & Instalment Tracking",
+            "description": "Local retail lay-by and instalment workbench reserving individually identified goods, blocking repeated receipt references from reducing balances twice, printing updated receipts, managing overdue plans and adjustments, and authorising final collection releases.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-090-local-shop-layby-forms",
+            "name": "FL-090 · Local Shop Lay-by & Instalment Tracking Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-090 · Local Shop Lay-by & Instalment Tracking's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-090-local-shop-layby-app",
+                "linkedSoftnAppId": "@packApp:fl-090-local-shop-layby-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "goods",
+                    "displayName": "Goods",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "plans",
+                    "displayName": "Plans",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reservations",
+                    "displayName": "Reservations",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "adjustments",
+                    "displayName": "Adjustments",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "releases",
+                    "displayName": "Releases",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_goods",
+                    "kind": "chart",
+                    "name": "Total Goods",
+                    "spec": {
+                        "formId": "@pack:goods",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_goods",
+                    "kind": "chart",
+                    "name": "Goods by Category",
+                    "spec": {
+                        "formId": "@pack:goods",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_plans",
+                    "kind": "chart",
+                    "name": "Total Plans",
+                    "spec": {
+                        "formId": "@pack:plans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_plans",
+                    "kind": "chart",
+                    "name": "Plans by Status",
+                    "spec": {
+                        "formId": "@pack:plans",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_reservations",
+                    "kind": "chart",
+                    "name": "Total Reservations",
+                    "spec": {
+                        "formId": "@pack:reservations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_payments",
+                    "kind": "chart",
+                    "name": "Total Payments",
+                    "spec": {
+                        "formId": "@pack:payments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Goods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:goods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Goods by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:goods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Plans",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Plans by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:plans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Reservations",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "goods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "goods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "goods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "goods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

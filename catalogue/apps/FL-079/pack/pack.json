@@ -1,0 +1,40 @@
+{
+  "id": "fl-079-food-truck-pitch-prep",
+  "slug": "fl-079-food-truck-pitch-prep",
+  "catalogueId": "FL-079",
+  "name": "Food Truck Pitch & Prep Planning",
+  "shortName": "Food Truck Pitch & Prep Planning",
+  "description": "Plan food truck trading locations, forecast covers into prep-sheet ingredient quantities, track actual sales and leftover stock transfers, and keep margins strictly separate across multiple pitches on the same day.",
+  "icon": "Truck",
+  "category": "Food production & hospitality",
+  "tags": [
+    "mobile catering",
+    "food van"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-079-food-truck-pitch-prep.softn",
+  "softnArchiveSha256": "f681f1109a36cac0dec1744f90114c3310a4589f480a984043639330cf2be2d2",
+  "softnPackAppId": "fl-079-food-truck-pitch-prep-app",
+  "formsPackAppId": "fl-079-food-truck-pitch-prep-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "trucks",
+    "pitches",
+    "menu_items",
+    "recipes",
+    "shifts",
+    "forecasts",
+    "sales",
+    "leftovers",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

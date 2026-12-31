@@ -1,0 +1,41 @@
+{
+  "id": "fl-094-product-batch-traceability",
+  "slug": "fl-094-product-batch-traceability",
+  "catalogueId": "FL-094",
+  "name": "Product Batch & Lot Traceability",
+  "shortName": "Product Batch & Lot Traceability",
+  "description": "Small producers record which supplier input lots enter each production run, track finished batches through packing and dispatch, trace forward from any supplier lot to affected shipments, and work backwards from any mixed batch code to every contributing lot and only linked shipments.",
+  "icon": "GitBranch",
+  "category": "Manufacturing & supply",
+  "tags": [
+    "lot tracking",
+    "batch genealogy",
+    "batch traceability",
+    "recall"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-094-product-batch-traceability.softn",
+  "softnArchiveSha256": "4c93ad0306b3144141d65bbc52bd9e2b903ddaabbbd1e529fa3f5627ebca6a04",
+  "softnPackAppId": "fl-094-product-batch-traceability-app",
+  "formsPackAppId": "fl-094-product-batch-traceability-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "customers",
+    "lots",
+    "runs",
+    "outputs",
+    "inputs",
+    "shipments",
+    "shipment_lines",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

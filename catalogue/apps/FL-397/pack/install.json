@@ -1,0 +1,2173 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-397-marine-canvas-measurement-refit-jobs",
+        "name": "Marine Canvas Measurement & Refit Jobs (SoftN + Forms)",
+        "description": "Record boat canopy sections, inter-panel joins, fastener locations, and template versions against one vessel; flag affected panels and adjoining joins on revision while retaining untouched outer panels, bundle materials by panel, and seal dockside refit checklists.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-397",
+            "marine-canvas",
+            "boat-canopy",
+            "upholstery",
+            "template-versions",
+            "panel-joins",
+            "dockside-refit"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "vessels",
+            "title": "Vessels",
+            "icon": "Anchor",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"vessels\" in Marine Canvas Measurement & Refit Jobs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vessels",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-397-marine-canvas-measurement-refit-jobs-app",
+                    "table": "vessels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "vessel_code": "vessel_code",
+                        "vessel_name": "vessel_name",
+                        "hull_registration": "hull_registration",
+                        "make_model": "make_model",
+                        "vessel_type": "vessel_type",
+                        "loa_mm": "loa_mm",
+                        "beam_mm": "beam_mm",
+                        "marina_berth_ref": "marina_berth_ref",
+                        "owner_display_name": "owner_display_name",
+                        "contact_email": "contact_email",
+                        "vessel_spec_url": "vessel_spec_url",
+                        "public_notes": "public_notes",
+                        "loft_file_ref": "loft_file_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vessels",
+                    "description": "Synced live to SQLite table \"vessels\" in Marine Canvas Measurement & Refit Jobs. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_code",
+                    "type": "short_text",
+                    "label": "Vessel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_name",
+                    "type": "short_text",
+                    "label": "Vessel Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hull_registration",
+                    "type": "short_text",
+                    "label": "Hull Registration",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "make_model",
+                    "type": "short_text",
+                    "label": "Make Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_type",
+                    "type": "short_text",
+                    "label": "Vessel Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loa_mm",
+                    "type": "number",
+                    "label": "Loa Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "beam_mm",
+                    "type": "number",
+                    "label": "Beam Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "marina_berth_ref",
+                    "type": "short_text",
+                    "label": "Marina Berth Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_display_name",
+                    "type": "short_text",
+                    "label": "Owner Display Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_spec_url",
+                    "type": "url",
+                    "label": "Vessel Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loft_file_ref",
+                    "type": "short_text",
+                    "label": "Loft File Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vessels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vessels",
+                                "titleField": "vessel_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "panels",
+            "title": "Panels",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"panels\" in Marine Canvas Measurement & Refit Jobs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Panels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-397-marine-canvas-measurement-refit-jobs-app",
+                    "table": "panels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "panel_code": "panel_code",
+                        "enclosure_group": "enclosure_group",
+                        "panel_order": "panel_order",
+                        "panel_name": "panel_name",
+                        "panel_role": "panel_role",
+                        "width_mm": "width_mm",
+                        "height_mm": "height_mm",
+                        "area_cm2": "area_cm2",
+                        "fabric_spec": "fabric_spec",
+                        "fabric_length_mm": "fabric_length_mm",
+                        "clear_spec": "clear_spec",
+                        "clear_length_mm": "clear_length_mm",
+                        "zipper_spec": "zipper_spec",
+                        "zipper_length_mm": "zipper_length_mm",
+                        "binding_length_mm": "binding_length_mm",
+                        "thread_spec": "thread_spec",
+                        "material_cost_cents": "material_cost_cents",
+                        "hardware_allowance_cents": "hardware_allowance_cents",
+                        "labour_cost_cents": "labour_cost_cents",
+                        "panel_total_cents": "panel_total_cents",
+                        "currency": "currency",
+                        "current_template_id": "current_template_id",
+                        "revision_flag": "revision_flag",
+                        "active_revision_id": "active_revision_id",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "fabric_batch_lot": "fabric_batch_lot"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Marine Canvas Measurement & Refit Jobs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Panels",
+                    "description": "Read-only reporting view bound to SQLite table \"panels\" in Marine Canvas Measurement & Refit Jobs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "panel_code",
+                    "type": "short_text",
+                    "label": "Panel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "enclosure_group",
+                    "type": "short_text",
+                    "label": "Enclosure Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_order",
+                    "type": "number",
+                    "label": "Panel Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_name",
+                    "type": "short_text",
+                    "label": "Panel Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_role",
+                    "type": "short_text",
+                    "label": "Panel Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "area_cm2",
+                    "type": "number",
+                    "label": "Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_spec",
+                    "type": "short_text",
+                    "label": "Fabric Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_length_mm",
+                    "type": "number",
+                    "label": "Fabric Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clear_spec",
+                    "type": "short_text",
+                    "label": "Clear Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clear_length_mm",
+                    "type": "number",
+                    "label": "Clear Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zipper_spec",
+                    "type": "short_text",
+                    "label": "Zipper Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zipper_length_mm",
+                    "type": "number",
+                    "label": "Zipper Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "binding_length_mm",
+                    "type": "number",
+                    "label": "Binding Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "thread_spec",
+                    "type": "short_text",
+                    "label": "Thread Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_cost_cents",
+                    "type": "number",
+                    "label": "Material Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hardware_allowance_cents",
+                    "type": "number",
+                    "label": "Hardware Allowance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_cost_cents",
+                    "type": "number",
+                    "label": "Labour Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_total_cents",
+                    "type": "number",
+                    "label": "Panel Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_template_id",
+                    "type": "number",
+                    "label": "Current Template",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_flag",
+                    "type": "short_text",
+                    "label": "Revision Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_revision_id",
+                    "type": "number",
+                    "label": "Active Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_batch_lot",
+                    "type": "short_text",
+                    "label": "Fabric Batch Lot",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Panels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:panels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Panels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:panels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Panels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:panels",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "templates",
+            "title": "Templates",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"templates\" in Marine Canvas Measurement & Refit Jobs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Templates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-397-marine-canvas-measurement-refit-jobs-app",
+                    "table": "templates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "panel_id": "panel_id",
+                        "template_code": "template_code",
+                        "version_number": "version_number",
+                        "capture_method": "capture_method",
+                        "capture_date": "capture_date",
+                        "measured_by": "measured_by",
+                        "width_mm": "width_mm",
+                        "height_mm": "height_mm",
+                        "shrinkage_allowance_mm": "shrinkage_allowance_mm",
+                        "seam_allowance_mm": "seam_allowance_mm",
+                        "pattern_ref": "pattern_ref",
+                        "supersedes_template_id": "supersedes_template_id",
+                        "public_notes": "public_notes",
+                        "template_status": "template_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "cad_export_ref": "cad_export_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Marine Canvas Measurement & Refit Jobs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Templates",
+                    "description": "Read-only reporting view bound to SQLite table \"templates\" in Marine Canvas Measurement & Refit Jobs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "panel_id",
+                    "type": "linked_record",
+                    "label": "Panel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:panels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "template_code",
+                    "type": "short_text",
+                    "label": "Template Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "version_number",
+                    "type": "number",
+                    "label": "Version Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "capture_method",
+                    "type": "short_text",
+                    "label": "Capture Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capture_date",
+                    "type": "date",
+                    "label": "Capture Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_by",
+                    "type": "short_text",
+                    "label": "Measured By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shrinkage_allowance_mm",
+                    "type": "number",
+                    "label": "Shrinkage Allowance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seam_allowance_mm",
+                    "type": "number",
+                    "label": "Seam Allowance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_ref",
+                    "type": "short_text",
+                    "label": "Pattern Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_template_id",
+                    "type": "number",
+                    "label": "Supersedes Template",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "template_status",
+                    "type": "short_text",
+                    "label": "Template Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cad_export_ref",
+                    "type": "short_text",
+                    "label": "Cad Export Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Templates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:templates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Templates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:templates",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "template_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fitting-points",
+            "title": "Fitting Points",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fitting_points\" in Marine Canvas Measurement & Refit Jobs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fitting Points",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-397-marine-canvas-measurement-refit-jobs-app",
+                    "table": "fitting_points",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "panel_id": "panel_id",
+                        "adjoining_panel_id": "adjoining_panel_id",
+                        "point_code": "point_code",
+                        "point_kind": "point_kind",
+                        "location_label": "location_label",
+                        "edge_side": "edge_side",
+                        "hardware_type": "hardware_type",
+                        "fastener_count": "fastener_count",
+                        "spacing_mm": "spacing_mm",
+                        "offset_from_datum_mm": "offset_from_datum_mm",
+                        "join_length_mm": "join_length_mm",
+                        "alignment_status": "alignment_status",
+                        "flagged_by_revision_id": "flagged_by_revision_id",
+                        "public_notes": "public_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "hardware_sku": "hardware_sku"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Marine Canvas Measurement & Refit Jobs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fitting Points",
+                    "description": "Read-only reporting view bound to SQLite table \"fitting_points\" in Marine Canvas Measurement & Refit Jobs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "panel_id",
+                    "type": "linked_record",
+                    "label": "Panel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:panels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "adjoining_panel_id",
+                    "type": "number",
+                    "label": "Adjoining Panel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "point_code",
+                    "type": "short_text",
+                    "label": "Point Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "point_kind",
+                    "type": "short_text",
+                    "label": "Point Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location_label",
+                    "type": "short_text",
+                    "label": "Location Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "edge_side",
+                    "type": "short_text",
+                    "label": "Edge Side",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hardware_type",
+                    "type": "short_text",
+                    "label": "Hardware Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fastener_count",
+                    "type": "number",
+                    "label": "Fastener Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spacing_mm",
+                    "type": "number",
+                    "label": "Spacing Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offset_from_datum_mm",
+                    "type": "number",
+                    "label": "Offset From Datum Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "join_length_mm",
+                    "type": "number",
+                    "label": "Join Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "alignment_status",
+                    "type": "short_text",
+                    "label": "Alignment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_by_revision_id",
+                    "type": "number",
+                    "label": "Flagged By Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hardware_sku",
+                    "type": "short_text",
+                    "label": "Hardware SKU",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fitting Points",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fitting-points",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fitting Points",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fitting-points",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "point_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "revisions",
+            "title": "Revisions",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in Marine Canvas Measurement & Refit Jobs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-397-marine-canvas-measurement-refit-jobs-app",
+                    "table": "revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "target_panel_id": "target_panel_id",
+                        "revision_code": "revision_code",
+                        "enclosure_group": "enclosure_group",
+                        "revision_title": "revision_title",
+                        "revision_type": "revision_type",
+                        "requested_date": "requested_date",
+                        "approved_date": "approved_date",
+                        "completed_date": "completed_date",
+                        "requested_by": "requested_by",
+                        "approved_by": "approved_by",
+                        "description": "description",
+                        "new_width_mm": "new_width_mm",
+                        "new_height_mm": "new_height_mm",
+                        "additional_material_cents": "additional_material_cents",
+                        "currency": "currency",
+                        "flagged_primary_count": "flagged_primary_count",
+                        "flagged_joins_count": "flagged_joins_count",
+                        "adjoining_panels_count": "adjoining_panels_count",
+                        "retained_outer_count": "retained_outer_count",
+                        "impact_summary_json": "impact_summary_json",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_cancelled": "was_cancelled",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "loft_sheet_ref": "loft_sheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Marine Canvas Measurement & Refit Jobs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"revisions\" in Marine Canvas Measurement & Refit Jobs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "target_panel_id",
+                    "type": "number",
+                    "label": "Target Panel",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "enclosure_group",
+                    "type": "short_text",
+                    "label": "Enclosure Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_title",
+                    "type": "short_text",
+                    "label": "Revision Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_type",
+                    "type": "short_text",
+                    "label": "Revision Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_by",
+                    "type": "short_text",
+                    "label": "Requested By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_width_mm",
+                    "type": "number",
+                    "label": "New Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_height_mm",
+                    "type": "number",
+                    "label": "New Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "additional_material_cents",
+                    "type": "number",
+                    "label": "Additional Material (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_primary_count",
+                    "type": "number",
+                    "label": "Flagged Primary Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_joins_count",
+                    "type": "number",
+                    "label": "Flagged Joins Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjoining_panels_count",
+                    "type": "number",
+                    "label": "Adjoining Panels Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retained_outer_count",
+                    "type": "number",
+                    "label": "Retained Outer Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "impact_summary_json",
+                    "type": "long_text",
+                    "label": "Impact Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loft_sheet_ref",
+                    "type": "short_text",
+                    "label": "Loft Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Revisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:revisions",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "refits",
+            "title": "Refits",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"refits\" in Marine Canvas Measurement & Refit Jobs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Refits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-397-marine-canvas-measurement-refit-jobs-app",
+                    "table": "refits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "revision_id": "revision_id",
+                        "refit_code": "refit_code",
+                        "enclosure_group": "enclosure_group",
+                        "job_title": "job_title",
+                        "scheduled_date": "scheduled_date",
+                        "completed_date": "completed_date",
+                        "dock_berth_note": "dock_berth_note",
+                        "lead_trimmer_name": "lead_trimmer_name",
+                        "bundled_materials_json": "bundled_materials_json",
+                        "checklist_json": "checklist_json",
+                        "checklist_total_count": "checklist_total_count",
+                        "checklist_completed_count": "checklist_completed_count",
+                        "estimated_materials_cents": "estimated_materials_cents",
+                        "estimated_labour_cents": "estimated_labour_cents",
+                        "estimated_total_cents": "estimated_total_cents",
+                        "currency": "currency",
+                        "public_notes": "public_notes",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "frozen_snapshot_sha256": "frozen_snapshot_sha256",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_cancelled": "was_cancelled",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "dock_signoff_ref": "dock_signoff_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Marine Canvas Measurement & Refit Jobs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Refits",
+                    "description": "Read-only reporting view bound to SQLite table \"refits\" in Marine Canvas Measurement & Refit Jobs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:revisions",
+                        "displayFieldIds": [
+                            "status",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "refit_code",
+                    "type": "short_text",
+                    "label": "Refit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "enclosure_group",
+                    "type": "short_text",
+                    "label": "Enclosure Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_title",
+                    "type": "short_text",
+                    "label": "Job Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dock_berth_note",
+                    "type": "short_text",
+                    "label": "Dock Berth Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_trimmer_name",
+                    "type": "short_text",
+                    "label": "Lead Trimmer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bundled_materials_json",
+                    "type": "long_text",
+                    "label": "Bundled Materials Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_json",
+                    "type": "long_text",
+                    "label": "Checklist Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_total_count",
+                    "type": "number",
+                    "label": "Checklist Total Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checklist_completed_count",
+                    "type": "number",
+                    "label": "Checklist Completed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_materials_cents",
+                    "type": "number",
+                    "label": "Estimated Materials (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_labour_cents",
+                    "type": "number",
+                    "label": "Estimated Labour (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_total_cents",
+                    "type": "number",
+                    "label": "Estimated Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Frozen Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dock_signoff_ref",
+                    "type": "short_text",
+                    "label": "Dock Signoff Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Refits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Refits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Refits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:refits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-397-marine-canvas-measurement-refit-jobs-app",
+            "name": "Marine Canvas Measurement & Refit Jobs",
+            "description": "Record boat canopy sections, inter-panel joins, fastener locations, and template versions against one vessel; flag affected panels and adjoining joins on revision while retaining untouched outer panels, bundle materials by panel, and seal dockside refit checklists.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-397-marine-canvas-measurement-refit-jobs-forms",
+            "name": "Marine Canvas Measurement & Refit Jobs Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Marine Canvas Measurement & Refit Jobs's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-397-marine-canvas-measurement-refit-jobs-app",
+                "linkedSoftnAppId": "@packApp:fl-397-marine-canvas-measurement-refit-jobs-app"
+            },
+            "theme": {
+                "primaryColor": "#0f3557",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "vessels",
+                    "displayName": "Vessels",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "panels",
+                    "displayName": "Panels",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "templates",
+                    "displayName": "Templates",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fitting-points",
+                    "displayName": "Fitting Points",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "revisions",
+                    "displayName": "Revisions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "refits",
+                    "displayName": "Refits",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_vessels",
+                    "kind": "chart",
+                    "name": "Total Vessels",
+                    "spec": {
+                        "formId": "@pack:vessels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_panels",
+                    "kind": "chart",
+                    "name": "Total Panels",
+                    "spec": {
+                        "formId": "@pack:panels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_panels",
+                    "kind": "chart",
+                    "name": "Panels by Status",
+                    "spec": {
+                        "formId": "@pack:panels",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_templates",
+                    "kind": "chart",
+                    "name": "Total Templates",
+                    "spec": {
+                        "formId": "@pack:templates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_fitting_points",
+                    "kind": "chart",
+                    "name": "Total Fitting Points",
+                    "spec": {
+                        "formId": "@pack:fitting-points",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vessels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Panels",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:panels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Panels by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:panels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Templates",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:templates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Fitting Points",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fitting-points",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "panels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "panels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "templates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "templates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fitting-points",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fitting-points",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refits",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "panels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "panels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "templates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "templates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fitting-points",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fitting-points",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refits",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

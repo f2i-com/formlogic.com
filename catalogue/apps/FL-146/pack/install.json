@@ -1,0 +1,2232 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-146-interpreter-health-bookings",
+    "name": "FL-146 · Interpreter Bookings for Health Services (SoftN + Reports)",
+    "description": "Health service language interpreting manager featuring a Language Matching and Diary screen, strict overlap prevention ensuring a remote assignment can never overlap an on-site session (including configurable on-site travel buffer) for the same interpreter, logistical-only interpreter portal isolation hiding private clinical context and financials, actual duration time recording and officer approval for finance, manual payment tracking, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-146",
+      "FL-146",
+      "language services",
+      "interpreter agency",
+      "health interpreting",
+      "naati",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "languages",
+      "title": "Languages",
+      "icon": "Languages",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"languages\" in FL-146 · Interpreter Bookings for Health Services.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Languages",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-146-interpreter-health-bookings-app",
+          "table": "languages",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "language_code": "language_code",
+            "name": "name",
+            "iso_code": "iso_code",
+            "tier": "tier",
+            "requires_naati_certified": "requires_naati_certified",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-146 · Interpreter Bookings for Health Services application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Languages",
+          "description": "Read-only reporting view bound to SQLite table \"languages\" in FL-146 · Interpreter Bookings for Health Services. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "language_code",
+          "type": "short_text",
+          "label": "Language Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "iso_code",
+          "type": "short_text",
+          "label": "Iso Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tier",
+          "type": "short_text",
+          "label": "Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requires_naati_certified",
+          "type": "number",
+          "label": "Requires Naati Certified",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Languages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:languages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Languages by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:languages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Languages",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:languages",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "interpreters",
+      "title": "Interpreters",
+      "icon": "Languages",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"interpreters\" in FL-146 · Interpreter Bookings for Health Services.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Interpreters",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-146-interpreter-health-bookings-app",
+          "table": "interpreters",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "interpreter_code": "interpreter_code",
+            "full_name": "full_name",
+            "naati_level": "naati_level",
+            "naati_number": "naati_number",
+            "home_suburb": "home_suburb",
+            "max_travel_km": "max_travel_km",
+            "supports_onsite": "supports_onsite",
+            "supports_video": "supports_video",
+            "supports_phone": "supports_phone",
+            "availability_days_json": "availability_days_json",
+            "avail_start_min": "avail_start_min",
+            "avail_end_min": "avail_end_min",
+            "owner_user_id": "owner_user_id",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "hourly_pay_cents": "hourly_pay_cents",
+            "internal_hr_notes": "internal_hr_notes",
+            "profile_url": "profile_url",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-146 · Interpreter Bookings for Health Services application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Interpreters",
+          "description": "Read-only reporting view bound to SQLite table \"interpreters\" in FL-146 · Interpreter Bookings for Health Services. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interpreter_code",
+          "type": "short_text",
+          "label": "Interpreter Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "naati_level",
+          "type": "short_text",
+          "label": "Naati Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "naati_number",
+          "type": "short_text",
+          "label": "Naati Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "home_suburb",
+          "type": "short_text",
+          "label": "Home Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_travel_km",
+          "type": "number",
+          "label": "Max Travel Km",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supports_onsite",
+          "type": "number",
+          "label": "Supports Onsite",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supports_video",
+          "type": "number",
+          "label": "Supports Video",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supports_phone",
+          "type": "number",
+          "label": "Supports Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "availability_days_json",
+          "type": "long_text",
+          "label": "Availability Days Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "avail_start_min",
+          "type": "number",
+          "label": "Avail Start Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "avail_end_min",
+          "type": "number",
+          "label": "Avail End Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_pay_cents",
+          "type": "number",
+          "label": "Hourly Pay (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_hr_notes",
+          "type": "long_text",
+          "label": "Internal Hr Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Interpreters",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:interpreters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Interpreters by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:interpreters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Interpreters",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:interpreters",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "skills",
+      "title": "Skills",
+      "icon": "Languages",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"skills\" in FL-146 · Interpreter Bookings for Health Services.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Skills",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-146-interpreter-health-bookings-app",
+          "table": "skills",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "skill_code": "skill_code",
+            "interpreter_id": "interpreter_id",
+            "language_id": "language_id",
+            "owner_user_id": "owner_user_id",
+            "setting_specialty": "setting_specialty",
+            "proficiency_level": "proficiency_level",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-146 · Interpreter Bookings for Health Services application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Skills",
+          "description": "Read-only reporting view bound to SQLite table \"skills\" in FL-146 · Interpreter Bookings for Health Services. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "skill_code",
+          "type": "short_text",
+          "label": "Skill Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "interpreter_id",
+          "type": "linked_record",
+          "label": "Interpreter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:interpreters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "language_id",
+          "type": "linked_record",
+          "label": "Language",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:languages",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "setting_specialty",
+          "type": "short_text",
+          "label": "Setting Specialty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proficiency_level",
+          "type": "short_text",
+          "label": "Proficiency Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Skills",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:skills",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Skills by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:skills",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Skills",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:skills",
+                "titleField": "skill_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "clinics",
+      "title": "Clinics",
+      "icon": "Languages",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"clinics\" in FL-146 · Interpreter Bookings for Health Services.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Clinics",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-146-interpreter-health-bookings-app",
+          "table": "clinics",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "clinic_code": "clinic_code",
+            "clinic_name": "clinic_name",
+            "department": "department",
+            "suburb": "suburb",
+            "street_address": "street_address",
+            "access_instructions": "access_instructions",
+            "billing_ref": "billing_ref",
+            "contact_name": "contact_name",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "hourly_bill_cents": "hourly_bill_cents",
+            "internal_clinic_notes": "internal_clinic_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-146 · Interpreter Bookings for Health Services application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Clinics",
+          "description": "Read-only reporting view bound to SQLite table \"clinics\" in FL-146 · Interpreter Bookings for Health Services. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "clinic_code",
+          "type": "short_text",
+          "label": "Clinic Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "clinic_name",
+          "type": "short_text",
+          "label": "Clinic Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "street_address",
+          "type": "long_text",
+          "label": "Street Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_instructions",
+          "type": "short_text",
+          "label": "Access Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_ref",
+          "type": "short_text",
+          "label": "Billing Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_bill_cents",
+          "type": "number",
+          "label": "Hourly Bill (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_clinic_notes",
+          "type": "long_text",
+          "label": "Internal Clinic Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Clinics",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clinics",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Clinics by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clinics",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Clinics",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:clinics",
+                "titleField": "clinic_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "Languages",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-146 · Interpreter Bookings for Health Services.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-146-interpreter-health-bookings-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "request_code": "request_code",
+            "clinic_id": "clinic_id",
+            "language_id": "language_id",
+            "setting_type": "setting_type",
+            "mode": "mode",
+            "session_date": "session_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "duration_min": "duration_min",
+            "location_room": "location_room",
+            "video_link_url": "video_link_url",
+            "patient_gender_pref": "patient_gender_pref",
+            "clinical_context_private": "clinical_context_private",
+            "request_date": "request_date",
+            "status": "status",
+            "cancel_reason": "cancel_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-146 · Interpreter Bookings for Health Services application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-146 · Interpreter Bookings for Health Services. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_code",
+          "type": "short_text",
+          "label": "Request Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "clinic_id",
+          "type": "linked_record",
+          "label": "Clinic",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clinics",
+            "displayFieldIds": [
+              "clinic_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "language_id",
+          "type": "linked_record",
+          "label": "Language",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:languages",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "setting_type",
+          "type": "short_text",
+          "label": "Setting Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mode",
+          "type": "short_text",
+          "label": "Mode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_date",
+          "type": "date",
+          "label": "Session Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_min",
+          "type": "number",
+          "label": "Duration Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "location_room",
+          "type": "short_text",
+          "label": "Location Room",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "video_link_url",
+          "type": "url",
+          "label": "Video Link URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "patient_gender_pref",
+          "type": "short_text",
+          "label": "Patient Gender Pref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "clinical_context_private",
+          "type": "short_text",
+          "label": "Clinical Context Private",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_date",
+          "type": "date",
+          "label": "Request Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "request_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bookings",
+      "title": "Bookings",
+      "icon": "Languages",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-146 · Interpreter Bookings for Health Services.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bookings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-146-interpreter-health-bookings-app",
+          "table": "bookings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_code": "booking_code",
+            "request_id": "request_id",
+            "clinic_id": "clinic_id",
+            "language_id": "language_id",
+            "interpreter_id": "interpreter_id",
+            "owner_user_id": "owner_user_id",
+            "mode": "mode",
+            "session_date": "session_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "travel_buffer_min": "travel_buffer_min",
+            "effective_start_min": "effective_start_min",
+            "effective_end_min": "effective_end_min",
+            "location_room": "location_room",
+            "video_link_url": "video_link_url",
+            "logistics_notes": "logistics_notes",
+            "status": "status",
+            "accepted_at": "accepted_at",
+            "completed_at": "completed_at",
+            "cancel_reason": "cancel_reason",
+            "billable_rate_cents": "billable_rate_cents",
+            "pay_rate_cents": "pay_rate_cents",
+            "total_bill_cents": "total_bill_cents",
+            "total_pay_cents": "total_pay_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "internal_booking_notes": "internal_booking_notes",
+            "actual_minutes": "actual_minutes",
+            "approved_time_status": "approved_time_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-146 · Interpreter Bookings for Health Services application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bookings",
+          "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-146 · Interpreter Bookings for Health Services. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_code",
+          "type": "short_text",
+          "label": "Booking Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "request_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "clinic_id",
+          "type": "linked_record",
+          "label": "Clinic",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clinics",
+            "displayFieldIds": [
+              "clinic_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "language_id",
+          "type": "linked_record",
+          "label": "Language",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:languages",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "interpreter_id",
+          "type": "linked_record",
+          "label": "Interpreter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:interpreters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mode",
+          "type": "short_text",
+          "label": "Mode",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_date",
+          "type": "date",
+          "label": "Session Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "travel_buffer_min",
+          "type": "number",
+          "label": "Travel Buffer Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "effective_start_min",
+          "type": "number",
+          "label": "Effective Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "effective_end_min",
+          "type": "number",
+          "label": "Effective End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "location_room",
+          "type": "short_text",
+          "label": "Location Room",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "video_link_url",
+          "type": "url",
+          "label": "Video Link URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "logistics_notes",
+          "type": "long_text",
+          "label": "Logistics Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_at",
+          "type": "short_text",
+          "label": "Accepted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billable_rate_cents",
+          "type": "number",
+          "label": "Billable Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pay_rate_cents",
+          "type": "number",
+          "label": "Pay Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_bill_cents",
+          "type": "number",
+          "label": "Total Bill (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_pay_cents",
+          "type": "number",
+          "label": "Total Pay (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_booking_notes",
+          "type": "long_text",
+          "label": "Internal Booking Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actual_minutes",
+          "type": "number",
+          "label": "Actual Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_time_status",
+          "type": "short_text",
+          "label": "Approved Time Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bookings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bookings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bookings",
+                "titleField": "booking_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "times",
+      "title": "Times",
+      "icon": "Languages",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"times\" in FL-146 · Interpreter Bookings for Health Services.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Times",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-146-interpreter-health-bookings-app",
+          "table": "times",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "time_code": "time_code",
+            "booking_id": "booking_id",
+            "interpreter_id": "interpreter_id",
+            "clinic_id": "clinic_id",
+            "owner_user_id": "owner_user_id",
+            "work_date": "work_date",
+            "actual_start_time": "actual_start_time",
+            "actual_end_time": "actual_end_time",
+            "actual_minutes": "actual_minutes",
+            "billable_minutes": "billable_minutes",
+            "bill_amount_cents": "bill_amount_cents",
+            "pay_amount_cents": "pay_amount_cents",
+            "gross_margin_cents": "gross_margin_cents",
+            "approval_status": "approval_status",
+            "approved_date": "approved_date",
+            "approved_by": "approved_by",
+            "officer_notes": "officer_notes",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-146 · Interpreter Bookings for Health Services application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Times",
+          "description": "Read-only reporting view bound to SQLite table \"times\" in FL-146 · Interpreter Bookings for Health Services. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "time_code",
+          "type": "short_text",
+          "label": "Time Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "interpreter_id",
+          "type": "linked_record",
+          "label": "Interpreter",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:interpreters",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "clinic_id",
+          "type": "linked_record",
+          "label": "Clinic",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clinics",
+            "displayFieldIds": [
+              "clinic_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_date",
+          "type": "date",
+          "label": "Work Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actual_start_time",
+          "type": "time",
+          "label": "Actual Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actual_end_time",
+          "type": "time",
+          "label": "Actual End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actual_minutes",
+          "type": "number",
+          "label": "Actual Minutes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "billable_minutes",
+          "type": "number",
+          "label": "Billable Minutes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bill_amount_cents",
+          "type": "number",
+          "label": "Bill Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pay_amount_cents",
+          "type": "number",
+          "label": "Pay Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gross_margin_cents",
+          "type": "number",
+          "label": "Gross Margin (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approval_status",
+          "type": "short_text",
+          "label": "Approval Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_date",
+          "type": "date",
+          "label": "Approved Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "officer_notes",
+          "type": "long_text",
+          "label": "Officer Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Times",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:times",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Times",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:times",
+                "titleField": "time_code",
+                "limit": 10,
+                "subtitleField": "work_date"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-146-interpreter-health-bookings-app",
+      "name": "FL-146 · Interpreter Bookings for Health Services",
+      "description": "Health service language interpreting manager featuring a Language Matching and Diary screen, strict overlap prevention ensuring a remote assignment can never overlap an on-site session (including configurable on-site travel buffer) for the same interpreter, logistical-only interpreter portal isolation hiding private clinical context and financials, actual duration time recording and officer approval for finance, manual payment tracking, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-146-interpreter-health-bookings-forms",
+      "name": "FL-146 · Interpreter Bookings for Health Services Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-146 · Interpreter Bookings for Health Services's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-146-interpreter-health-bookings-app",
+        "linkedSoftnAppId": "@packApp:fl-146-interpreter-health-bookings-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "languages",
+          "displayName": "Languages",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "interpreters",
+          "displayName": "Interpreters",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "skills",
+          "displayName": "Skills",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "clinics",
+          "displayName": "Clinics",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bookings",
+          "displayName": "Bookings",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "times",
+          "displayName": "Times",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_languages",
+          "kind": "chart",
+          "name": "Total Languages",
+          "spec": {
+            "formId": "@pack:languages",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_languages",
+          "kind": "chart",
+          "name": "Languages by Status",
+          "spec": {
+            "formId": "@pack:languages",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_interpreters",
+          "kind": "chart",
+          "name": "Total Interpreters",
+          "spec": {
+            "formId": "@pack:interpreters",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_interpreters",
+          "kind": "chart",
+          "name": "Interpreters by Status",
+          "spec": {
+            "formId": "@pack:interpreters",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_skills",
+          "kind": "chart",
+          "name": "Total Skills",
+          "spec": {
+            "formId": "@pack:skills",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_clinics",
+          "kind": "chart",
+          "name": "Total Clinics",
+          "spec": {
+            "formId": "@pack:clinics",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Languages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:languages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Languages by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:languages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Interpreters",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:interpreters",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Interpreters by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:interpreters",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Skills",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:skills",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Clinics",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:clinics",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "languages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "languages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "interpreters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "interpreters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "clinics",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clinics",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "times",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "times",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "languages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "languages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "interpreters",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "interpreters",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "clinics",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clinics",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "times",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "times",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+    "id": "fl-280-product-recall-response-recovery",
+    "slug": "fl-280-product-recall-response-recovery",
+    "catalogueId": "FL-280",
+    "name": "Product Recall Response & Recovery",
+    "shortName": "Product Recall Response & Recovery",
+    "description": "Coordinate product withdrawals from a reviewed affected-shipment list. Assign contact owners, keep recall notices as drafts until human sign-off, record acknowledgements without altering unit balances, track returned units and confirmed dispositions, and print outstanding actions by account.",
+    "icon": "ShieldAlert",
+    "category": "Workshops and production",
+    "tags": [
+        "fl-280",
+        "product-recall",
+        "withdrawal",
+        "quality-recovery",
+        "dispositions",
+        "wholesale"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-280-product-recall-response-recovery.softn",
+    "softnArchiveSha256": "ac36fa87b40664c590a7cf0221143f30007ec933ae33f9f4c30d3e1143337545",
+    "softnPackAppId": "fl-280-product-recall-response-recovery-app",
+    "formsPackAppId": "fl-280-product-recall-response-recovery-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "recipients": 4,
+            "recall_cases": 2,
+            "shipments": 5,
+            "notices": 5,
+            "acknowledgements": 3,
+            "recall_returns": 3,
+            "dispositions": 2
+        }
+    },
+    "tables": [
+        "recipients",
+        "recall_cases",
+        "shipments",
+        "notices",
+        "acknowledgements",
+        "recall_returns",
+        "dispositions"
+    ],
+    "writableTables": [
+        "recipients"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

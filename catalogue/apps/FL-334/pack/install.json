@@ -1,0 +1,1894 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-334-sports-ground-closures-fixture-relocation",
+        "name": "Sports Ground Closures & Fixture Relocation (SoftN + Forms)",
+        "description": "Flag fixtures affected by an operator-entered field closure, compare backup grounds by surface, time and recorded availability, draft a revised fixture sheet with clash protection, and track team acknowledgements across the district.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-334"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "grounds",
+            "title": "Grounds",
+            "icon": "MapPin",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"grounds\" in Sports Ground Closures & Fixture Relocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Grounds",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-334-sports-ground-closures-fixture-relocation-app",
+                    "table": "grounds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "ground_code": "ground_code",
+                        "ground_name": "ground_name",
+                        "suburb": "suburb",
+                        "address": "address",
+                        "council_authority": "council_authority",
+                        "parking_notes": "parking_notes",
+                        "wet_weather_hotline": "wet_weather_hotline",
+                        "council_portal_url": "council_portal_url",
+                        "default_relocation_fee_cents": "default_relocation_fee_cents",
+                        "notes": "notes",
+                        "entry_gate_label": "entry_gate_label"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Grounds",
+                    "description": "Synced live to SQLite table \"grounds\" in Sports Ground Closures & Fixture Relocation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ground_code",
+                    "type": "short_text",
+                    "label": "Ground Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ground_name",
+                    "type": "short_text",
+                    "label": "Ground Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "address",
+                    "type": "long_text",
+                    "label": "Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "council_authority",
+                    "type": "short_text",
+                    "label": "Council Authority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parking_notes",
+                    "type": "long_text",
+                    "label": "Parking Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wet_weather_hotline",
+                    "type": "short_text",
+                    "label": "Wet Weather Hotline",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "council_portal_url",
+                    "type": "url",
+                    "label": "Council Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_relocation_fee_cents",
+                    "type": "number",
+                    "label": "Default Relocation Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_gate_label",
+                    "type": "short_text",
+                    "label": "Entry Gate Label",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Grounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grounds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Grounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:grounds",
+                                "titleField": "ground_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fields",
+            "title": "Fields",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fields\" in Sports Ground Closures & Fixture Relocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fields",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-334-sports-ground-closures-fixture-relocation-app",
+                    "table": "fields",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "field_code": "field_code",
+                        "ground_id": "ground_id",
+                        "field_name": "field_name",
+                        "sport_code": "sport_code",
+                        "surface_type": "surface_type",
+                        "has_floodlights": "has_floodlights",
+                        "curfew_time": "curfew_time",
+                        "change_rooms_count": "change_rooms_count",
+                        "hire_fee_cents": "hire_fee_cents",
+                        "availability_status": "availability_status",
+                        "active_closures_count": "active_closures_count",
+                        "scheduled_fixtures_count": "scheduled_fixtures_count",
+                        "affected_fixtures_count": "affected_fixtures_count",
+                        "notes": "notes",
+                        "drainage_grade": "drainage_grade"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Sports Ground Closures & Fixture Relocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fields",
+                    "description": "Read-only reporting view bound to SQLite table \"fields\" in Sports Ground Closures & Fixture Relocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "field_code",
+                    "type": "short_text",
+                    "label": "Field Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ground_id",
+                    "type": "linked_record",
+                    "label": "Ground",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grounds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "field_name",
+                    "type": "short_text",
+                    "label": "Field Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sport_code",
+                    "type": "short_text",
+                    "label": "Sport Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surface_type",
+                    "type": "short_text",
+                    "label": "Surface Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_floodlights",
+                    "type": "number",
+                    "label": "Has Floodlights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "curfew_time",
+                    "type": "time",
+                    "label": "Curfew Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_rooms_count",
+                    "type": "number",
+                    "label": "Change Rooms Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_fee_cents",
+                    "type": "number",
+                    "label": "Hire Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "availability_status",
+                    "type": "short_text",
+                    "label": "Availability Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_closures_count",
+                    "type": "number",
+                    "label": "Active Closures Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_fixtures_count",
+                    "type": "number",
+                    "label": "Scheduled Fixtures Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_fixtures_count",
+                    "type": "number",
+                    "label": "Affected Fixtures Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drainage_grade",
+                    "type": "short_text",
+                    "label": "Drainage Grade",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fields",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fields",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fields",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fields",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "field_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "closures",
+            "title": "Closures",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"closures\" in Sports Ground Closures & Fixture Relocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Closures",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-334-sports-ground-closures-fixture-relocation-app",
+                    "table": "closures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "closure_code": "closure_code",
+                        "ground_id": "ground_id",
+                        "field_id": "field_id",
+                        "closure_date": "closure_date",
+                        "reopen_date": "reopen_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "reason_category": "reason_category",
+                        "issued_by_name": "issued_by_name",
+                        "council_notice_ref": "council_notice_ref",
+                        "closure_status": "closure_status",
+                        "reopened_at": "reopened_at",
+                        "reopen_notes": "reopen_notes",
+                        "affected_fixtures_count": "affected_fixtures_count",
+                        "drafted_fixtures_count": "drafted_fixtures_count",
+                        "relocated_fixtures_count": "relocated_fixtures_count",
+                        "unplaced_fixtures_count": "unplaced_fixtures_count",
+                        "clash_fixtures_count": "clash_fixtures_count",
+                        "pending_acknowledgements_count": "pending_acknowledgements_count",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "inspection_ref": "inspection_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Sports Ground Closures & Fixture Relocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Closures",
+                    "description": "Read-only reporting view bound to SQLite table \"closures\" in Sports Ground Closures & Fixture Relocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_code",
+                    "type": "short_text",
+                    "label": "Closure Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ground_id",
+                    "type": "linked_record",
+                    "label": "Ground",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grounds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "field_id",
+                    "type": "linked_record",
+                    "label": "Field",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fields",
+                        "displayFieldIds": [
+                            "business_code",
+                            "field_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "closure_date",
+                    "type": "date",
+                    "label": "Closure Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reopen_date",
+                    "type": "date",
+                    "label": "Reopen Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_category",
+                    "type": "long_text",
+                    "label": "Reason Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_name",
+                    "type": "short_text",
+                    "label": "Issued By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "council_notice_ref",
+                    "type": "short_text",
+                    "label": "Council Notice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_status",
+                    "type": "short_text",
+                    "label": "Closure Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reopened_at",
+                    "type": "short_text",
+                    "label": "Reopened At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reopen_notes",
+                    "type": "long_text",
+                    "label": "Reopen Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_fixtures_count",
+                    "type": "number",
+                    "label": "Affected Fixtures Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drafted_fixtures_count",
+                    "type": "number",
+                    "label": "Drafted Fixtures Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "relocated_fixtures_count",
+                    "type": "number",
+                    "label": "Relocated Fixtures Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unplaced_fixtures_count",
+                    "type": "number",
+                    "label": "Unplaced Fixtures Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clash_fixtures_count",
+                    "type": "number",
+                    "label": "Clash Fixtures Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_acknowledgements_count",
+                    "type": "number",
+                    "label": "Pending Acknowledgements Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_ref",
+                    "type": "short_text",
+                    "label": "Inspection Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Closures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:closures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Closures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:closures",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "closure_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fixtures",
+            "title": "Fixtures",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fixtures\" in Sports Ground Closures & Fixture Relocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fixtures",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-334-sports-ground-closures-fixture-relocation-app",
+                    "table": "fixtures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "fixture_code": "fixture_code",
+                        "round_label": "round_label",
+                        "competition_name": "competition_name",
+                        "sport_code": "sport_code",
+                        "required_surface": "required_surface",
+                        "requires_floodlights": "requires_floodlights",
+                        "home_team": "home_team",
+                        "away_team": "away_team",
+                        "home_club_user_id": "home_club_user_id",
+                        "away_club_user_id": "away_club_user_id",
+                        "original_ground_id": "original_ground_id",
+                        "original_field_id": "original_field_id",
+                        "original_date": "original_date",
+                        "original_start_time": "original_start_time",
+                        "original_end_time": "original_end_time",
+                        "published_ground_id": "published_ground_id",
+                        "published_field_id": "published_field_id",
+                        "published_date": "published_date",
+                        "published_start_time": "published_start_time",
+                        "published_end_time": "published_end_time",
+                        "published_revision": "published_revision",
+                        "duration_minutes": "duration_minutes",
+                        "closure_id": "closure_id",
+                        "draft_alternative_id": "draft_alternative_id",
+                        "draft_ground_id": "draft_ground_id",
+                        "draft_field_id": "draft_field_id",
+                        "draft_date": "draft_date",
+                        "draft_start_time": "draft_start_time",
+                        "draft_end_time": "draft_end_time",
+                        "fixture_status": "fixture_status",
+                        "clash_reason": "clash_reason",
+                        "relocation_fee_cents": "relocation_fee_cents",
+                        "notes": "notes",
+                        "broadcast_channel_ref": "broadcast_channel_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Sports Ground Closures & Fixture Relocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fixtures",
+                    "description": "Read-only reporting view bound to SQLite table \"fixtures\" in Sports Ground Closures & Fixture Relocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fixture_code",
+                    "type": "short_text",
+                    "label": "Fixture Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "round_label",
+                    "type": "short_text",
+                    "label": "Round Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "competition_name",
+                    "type": "short_text",
+                    "label": "Competition Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sport_code",
+                    "type": "short_text",
+                    "label": "Sport Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_surface",
+                    "type": "short_text",
+                    "label": "Required Surface",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_floodlights",
+                    "type": "number",
+                    "label": "Requires Floodlights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_team",
+                    "type": "short_text",
+                    "label": "Home Team",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "away_team",
+                    "type": "short_text",
+                    "label": "Away Team",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "home_club_user_id",
+                    "type": "short_text",
+                    "label": "Home Club User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "away_club_user_id",
+                    "type": "short_text",
+                    "label": "Away Club User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_ground_id",
+                    "type": "number",
+                    "label": "Original Ground",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_field_id",
+                    "type": "number",
+                    "label": "Original Field",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_date",
+                    "type": "date",
+                    "label": "Original Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_start_time",
+                    "type": "time",
+                    "label": "Original Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_end_time",
+                    "type": "time",
+                    "label": "Original End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_ground_id",
+                    "type": "number",
+                    "label": "Published Ground",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_field_id",
+                    "type": "number",
+                    "label": "Published Field",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_date",
+                    "type": "date",
+                    "label": "Published Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_start_time",
+                    "type": "time",
+                    "label": "Published Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_end_time",
+                    "type": "time",
+                    "label": "Published End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_revision",
+                    "type": "number",
+                    "label": "Published Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_id",
+                    "type": "linked_record",
+                    "label": "Closure",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:closures",
+                        "displayFieldIds": [
+                            "business_code",
+                            "closure_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "draft_alternative_id",
+                    "type": "number",
+                    "label": "Draft Alternative",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "draft_ground_id",
+                    "type": "number",
+                    "label": "Draft Ground",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "draft_field_id",
+                    "type": "number",
+                    "label": "Draft Field",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "draft_date",
+                    "type": "date",
+                    "label": "Draft Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "draft_start_time",
+                    "type": "time",
+                    "label": "Draft Start Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "draft_end_time",
+                    "type": "time",
+                    "label": "Draft End Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fixture_status",
+                    "type": "short_text",
+                    "label": "Fixture Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clash_reason",
+                    "type": "long_text",
+                    "label": "Clash Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "relocation_fee_cents",
+                    "type": "number",
+                    "label": "Relocation Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "broadcast_channel_ref",
+                    "type": "short_text",
+                    "label": "Broadcast Channel Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fixtures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fixtures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fixtures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fixtures",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "fixture_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "alternatives",
+            "title": "Alternatives",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"alternatives\" in Sports Ground Closures & Fixture Relocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Alternatives",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-334-sports-ground-closures-fixture-relocation-app",
+                    "table": "alternatives",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "alt_code": "alt_code",
+                        "ground_id": "ground_id",
+                        "field_id": "field_id",
+                        "fixture_id": "fixture_id",
+                        "slot_date": "slot_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "duration_minutes": "duration_minutes",
+                        "surface_type": "surface_type",
+                        "has_floodlights": "has_floodlights",
+                        "hire_fee_cents": "hire_fee_cents",
+                        "availability_source": "availability_source",
+                        "alternative_status": "alternative_status",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "slot_permit_ref": "slot_permit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Sports Ground Closures & Fixture Relocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Alternatives",
+                    "description": "Read-only reporting view bound to SQLite table \"alternatives\" in Sports Ground Closures & Fixture Relocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "alt_code",
+                    "type": "short_text",
+                    "label": "Alt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ground_id",
+                    "type": "linked_record",
+                    "label": "Ground",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grounds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "field_id",
+                    "type": "linked_record",
+                    "label": "Field",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fields",
+                        "displayFieldIds": [
+                            "business_code",
+                            "field_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "fixture_id",
+                    "type": "linked_record",
+                    "label": "Fixture",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:fixtures",
+                        "displayFieldIds": [
+                            "business_code",
+                            "fixture_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_date",
+                    "type": "date",
+                    "label": "Slot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surface_type",
+                    "type": "short_text",
+                    "label": "Surface Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_floodlights",
+                    "type": "number",
+                    "label": "Has Floodlights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_fee_cents",
+                    "type": "number",
+                    "label": "Hire Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "availability_source",
+                    "type": "short_text",
+                    "label": "Availability Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "alternative_status",
+                    "type": "short_text",
+                    "label": "Alternative Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_permit_ref",
+                    "type": "short_text",
+                    "label": "Slot Permit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Alternatives",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:alternatives",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Alternatives",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:alternatives",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "alt_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "acknowledgements",
+            "title": "Acknowledgements",
+            "icon": "MapPin",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"acknowledgements\" in Sports Ground Closures & Fixture Relocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Acknowledgements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-334-sports-ground-closures-fixture-relocation-app",
+                    "table": "acknowledgements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "ack_code": "ack_code",
+                        "fixture_id": "fixture_id",
+                        "closure_id": "closure_id",
+                        "published_revision": "published_revision",
+                        "team_side": "team_side",
+                        "team_name": "team_name",
+                        "club_contact_name": "club_contact_name",
+                        "club_contact_email": "club_contact_email",
+                        "club_user_id": "club_user_id",
+                        "ack_status": "ack_status",
+                        "notified_date": "notified_date",
+                        "response_date": "response_date",
+                        "responded_by": "responded_by",
+                        "response_notes": "response_notes",
+                        "void_reason": "void_reason",
+                        "channel_ref": "channel_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Sports Ground Closures & Fixture Relocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Acknowledgements",
+                    "description": "Read-only reporting view bound to SQLite table \"acknowledgements\" in Sports Ground Closures & Fixture Relocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_code",
+                    "type": "short_text",
+                    "label": "Ack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fixture_id",
+                    "type": "linked_record",
+                    "label": "Fixture",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:fixtures",
+                        "displayFieldIds": [
+                            "business_code",
+                            "fixture_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "closure_id",
+                    "type": "linked_record",
+                    "label": "Closure",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:closures",
+                        "displayFieldIds": [
+                            "business_code",
+                            "closure_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "published_revision",
+                    "type": "number",
+                    "label": "Published Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "team_side",
+                    "type": "short_text",
+                    "label": "Team Side",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "team_name",
+                    "type": "short_text",
+                    "label": "Team Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "club_contact_name",
+                    "type": "short_text",
+                    "label": "Club Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "club_contact_email",
+                    "type": "email",
+                    "label": "Club Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "club_user_id",
+                    "type": "short_text",
+                    "label": "Club User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_status",
+                    "type": "short_text",
+                    "label": "Ack Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notified_date",
+                    "type": "date",
+                    "label": "Notified Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_date",
+                    "type": "date",
+                    "label": "Response Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responded_by",
+                    "type": "short_text",
+                    "label": "Responded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_notes",
+                    "type": "long_text",
+                    "label": "Response Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_ref",
+                    "type": "short_text",
+                    "label": "Channel Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:acknowledgements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:acknowledgements",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "ack_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-334-sports-ground-closures-fixture-relocation-app",
+            "name": "Sports Ground Closures & Fixture Relocation",
+            "description": "Flag fixtures affected by an operator-entered field closure, compare backup grounds by surface, time and recorded availability, draft a revised fixture sheet with clash protection, and track team acknowledgements across the district.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-334-sports-ground-closures-fixture-relocation-forms",
+            "name": "Sports Ground Closures & Fixture Relocation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Sports Ground Closures & Fixture Relocation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-334-sports-ground-closures-fixture-relocation-app",
+                "linkedSoftnAppId": "@packApp:fl-334-sports-ground-closures-fixture-relocation-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "grounds",
+                    "displayName": "Grounds",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fields",
+                    "displayName": "Fields",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "closures",
+                    "displayName": "Closures",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fixtures",
+                    "displayName": "Fixtures",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "alternatives",
+                    "displayName": "Alternatives",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "acknowledgements",
+                    "displayName": "Acknowledgements",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_grounds",
+                    "kind": "chart",
+                    "name": "Total Grounds",
+                    "spec": {
+                        "formId": "@pack:grounds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_fields",
+                    "kind": "chart",
+                    "name": "Total Fields",
+                    "spec": {
+                        "formId": "@pack:fields",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_closures",
+                    "kind": "chart",
+                    "name": "Total Closures",
+                    "spec": {
+                        "formId": "@pack:closures",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_fixtures",
+                    "kind": "chart",
+                    "name": "Total Fixtures",
+                    "spec": {
+                        "formId": "@pack:fixtures",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Grounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:grounds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Fields",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fields",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Closures",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:closures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Fixtures",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:fixtures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "grounds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grounds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "grounds",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "grounds",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "fields",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fields",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fixtures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fixtures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "alternatives",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "alternatives",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "grounds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grounds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fields",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fields",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fixtures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fixtures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "alternatives",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "alternatives",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

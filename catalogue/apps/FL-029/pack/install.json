@@ -1,0 +1,1902 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-029-survey-field-records",
+        "name": "FL-029 · Survey Field Records & Deliverable Tracking (SoftN + Reports)",
+        "description": "Land surveying parcel worksheet and observation file tracker with field crew and instrument assignments, strict required-observation-file gating before ready-for-drafting, drafting missing-material requests, immutable SHA-256 sealed plan revision releases, manual fee tracking, and CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-029",
+            "FL-029",
+            "land survey",
+            "survey bookings",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "crews",
+            "title": "Crews",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"crews\" in FL-029 · Survey Field Records & Deliverable Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Crews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-029-survey-field-records-app",
+                    "table": "crews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "crew_code": "crew_code",
+                        "name": "name",
+                        "lead_surveyor": "lead_surveyor",
+                        "vehicle_rego": "vehicle_rego",
+                        "active": "active"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-029 · Survey Field Records & Deliverable Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Crews",
+                    "description": "Read-only reporting view bound to SQLite table \"crews\" in FL-029 · Survey Field Records & Deliverable Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_code",
+                    "type": "short_text",
+                    "label": "Crew Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_surveyor",
+                    "type": "short_text",
+                    "label": "Lead Surveyor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_rego",
+                    "type": "short_text",
+                    "label": "Vehicle Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active",
+                    "type": "number",
+                    "label": "Active",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Crews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:crews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Crews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:crews",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "instruments",
+            "title": "Instruments",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"instruments\" in FL-029 · Survey Field Records & Deliverable Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Instruments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-029-survey-field-records-app",
+                    "table": "instruments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "asset_code": "asset_code",
+                        "model_name": "model_name",
+                        "instrument_type": "instrument_type",
+                        "serial_number": "serial_number",
+                        "last_calibration_date": "last_calibration_date",
+                        "next_calibration_due": "next_calibration_due",
+                        "active": "active"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-029 · Survey Field Records & Deliverable Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Instruments",
+                    "description": "Read-only reporting view bound to SQLite table \"instruments\" in FL-029 · Survey Field Records & Deliverable Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_code",
+                    "type": "short_text",
+                    "label": "Asset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model_name",
+                    "type": "short_text",
+                    "label": "Model Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "instrument_type",
+                    "type": "short_text",
+                    "label": "Instrument Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_calibration_date",
+                    "type": "date",
+                    "label": "Last Calibration Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "next_calibration_due",
+                    "type": "short_text",
+                    "label": "Next Calibration Due",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active",
+                    "type": "number",
+                    "label": "Active",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Instruments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:instruments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Instruments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:instruments",
+                                "titleField": "serial_number",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "parcels",
+            "title": "Parcels",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"parcels\" in FL-029 · Survey Field Records & Deliverable Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Parcels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-029-survey-field-records-app",
+                    "table": "parcels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_ref": "job_ref",
+                        "external_ref_id": "external_ref_id",
+                        "owner_user_id": "owner_user_id",
+                        "client_name": "client_name",
+                        "lot_plan_ref": "lot_plan_ref",
+                        "site_address": "site_address",
+                        "suburb": "suburb",
+                        "survey_type": "survey_type",
+                        "datum_note": "datum_note",
+                        "access_notes": "access_notes",
+                        "quoted_fee_cents": "quoted_fee_cents",
+                        "due_date": "due_date",
+                        "status": "status",
+                        "ready_for_drafting_at": "ready_for_drafting_at",
+                        "latest_revision_code": "latest_revision_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-029 · Survey Field Records & Deliverable Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Parcels",
+                    "description": "Read-only reporting view bound to SQLite table \"parcels\" in FL-029 · Survey Field Records & Deliverable Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_ref",
+                    "type": "short_text",
+                    "label": "Job Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_plan_ref",
+                    "type": "short_text",
+                    "label": "Lot Plan Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_type",
+                    "type": "short_text",
+                    "label": "Survey Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "datum_note",
+                    "type": "short_text",
+                    "label": "Datum Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_fee_cents",
+                    "type": "number",
+                    "label": "Quoted Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ready_for_drafting_at",
+                    "type": "short_text",
+                    "label": "Ready For Drafting At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_revision_code",
+                    "type": "short_text",
+                    "label": "Latest Revision Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Parcels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parcels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Parcels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parcels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Parcels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:parcels",
+                                "titleField": "job_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-029 · Survey Field Records & Deliverable Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-029-survey-field-records-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "visit_ref": "visit_ref",
+                        "parcel_id": "parcel_id",
+                        "crew_id": "crew_id",
+                        "instrument_id": "instrument_id",
+                        "visit_date": "visit_date",
+                        "weather_note": "weather_note",
+                        "access_notes": "access_notes",
+                        "field_notes": "field_notes",
+                        "control_marks_found": "control_marks_found",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-029 · Survey Field Records & Deliverable Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-029 · Survey Field Records & Deliverable Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_ref",
+                    "type": "short_text",
+                    "label": "Visit Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "parcel_id",
+                    "type": "linked_record",
+                    "label": "Parcel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:parcels",
+                        "displayFieldIds": [
+                            "job_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "crew_id",
+                    "type": "linked_record",
+                    "label": "Crew",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:crews",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "instrument_id",
+                    "type": "linked_record",
+                    "label": "Instrument",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:instruments",
+                        "displayFieldIds": [
+                            "serial_number"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_note",
+                    "type": "short_text",
+                    "label": "Weather Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "field_notes",
+                    "type": "long_text",
+                    "label": "Field Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "control_marks_found",
+                    "type": "short_text",
+                    "label": "Control Marks Found",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "visit_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "files",
+            "title": "Files",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"files\" in FL-029 · Survey Field Records & Deliverable Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Files",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-029-survey-field-records-app",
+                    "table": "files",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "parcel_id": "parcel_id",
+                        "visit_id": "visit_id",
+                        "file_type_code": "file_type_code",
+                        "file_label": "file_label",
+                        "is_required": "is_required",
+                        "status": "status",
+                        "filename": "filename",
+                        "file_size_kb": "file_size_kb",
+                        "notes": "notes",
+                        "uploaded_by": "uploaded_by",
+                        "uploaded_at": "uploaded_at",
+                        "verified_by": "verified_by",
+                        "verified_at": "verified_at",
+                        "checksum_or_note": "checksum_or_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-029 · Survey Field Records & Deliverable Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Files",
+                    "description": "Read-only reporting view bound to SQLite table \"files\" in FL-029 · Survey Field Records & Deliverable Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parcel_id",
+                    "type": "linked_record",
+                    "label": "Parcel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:parcels",
+                        "displayFieldIds": [
+                            "job_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "visit_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "file_type_code",
+                    "type": "short_text",
+                    "label": "File Type Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_label",
+                    "type": "short_text",
+                    "label": "File Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required",
+                    "type": "number",
+                    "label": "Is Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "filename",
+                    "type": "short_text",
+                    "label": "Filename",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_size_kb",
+                    "type": "number",
+                    "label": "File Size Kb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uploaded_by",
+                    "type": "short_text",
+                    "label": "Uploaded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uploaded_at",
+                    "type": "short_text",
+                    "label": "Uploaded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_at",
+                    "type": "short_text",
+                    "label": "Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checksum_or_note",
+                    "type": "short_text",
+                    "label": "Checksum Or Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Files",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:files",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Files by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:files",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Files",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:files",
+                                "titleField": "file_type_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "issues",
+            "title": "Issues",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-029 · Survey Field Records & Deliverable Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Issues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-029-survey-field-records-app",
+                    "table": "issues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "issue_ref": "issue_ref",
+                        "parcel_id": "parcel_id",
+                        "file_id": "file_id",
+                        "issue_type": "issue_type",
+                        "summary": "summary",
+                        "requested_by": "requested_by",
+                        "status": "status",
+                        "resolution_notes": "resolution_notes",
+                        "resolved_at": "resolved_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-029 · Survey Field Records & Deliverable Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Issues",
+                    "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-029 · Survey Field Records & Deliverable Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_ref",
+                    "type": "short_text",
+                    "label": "Issue Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "parcel_id",
+                    "type": "linked_record",
+                    "label": "Parcel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:parcels",
+                        "displayFieldIds": [
+                            "job_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "file_id",
+                    "type": "linked_record",
+                    "label": "File",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:files",
+                        "displayFieldIds": [
+                            "file_type_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "issue_type",
+                    "type": "short_text",
+                    "label": "Issue Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_by",
+                    "type": "short_text",
+                    "label": "Requested By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:issues",
+                                "titleField": "issue_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "deliverables",
+            "title": "Deliverables",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"deliverables\" in FL-029 · Survey Field Records & Deliverable Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Deliverables",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-029-survey-field-records-app",
+                    "table": "deliverables",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "deliverable_ref": "deliverable_ref",
+                        "parcel_id": "parcel_id",
+                        "owner_user_id": "owner_user_id",
+                        "revision_code": "revision_code",
+                        "plan_title": "plan_title",
+                        "deliverable_format": "deliverable_format",
+                        "file_ref": "file_ref",
+                        "issued_by": "issued_by",
+                        "notes": "notes",
+                        "file_manifest_snapshot_json": "file_manifest_snapshot_json",
+                        "issued_at": "issued_at",
+                        "manifest_seal_sha256": "manifest_seal_sha256"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-029 · Survey Field Records & Deliverable Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Deliverables",
+                    "description": "Read-only reporting view bound to SQLite table \"deliverables\" in FL-029 · Survey Field Records & Deliverable Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deliverable_ref",
+                    "type": "short_text",
+                    "label": "Deliverable Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "parcel_id",
+                    "type": "linked_record",
+                    "label": "Parcel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:parcels",
+                        "displayFieldIds": [
+                            "job_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_title",
+                    "type": "short_text",
+                    "label": "Plan Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "deliverable_format",
+                    "type": "short_text",
+                    "label": "Deliverable Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_ref",
+                    "type": "short_text",
+                    "label": "File Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_manifest_snapshot_json",
+                    "type": "long_text",
+                    "label": "File Manifest Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_seal_sha256",
+                    "type": "short_text",
+                    "label": "Manifest Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Deliverables",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deliverables",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Deliverables",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:deliverables",
+                                "titleField": "deliverable_ref",
+                                "limit": 10,
+                                "subtitleField": "revision_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-029 · Survey Field Records & Deliverable Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-029-survey-field-records-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "parcel_id": "parcel_id",
+                        "owner_user_id": "owner_user_id",
+                        "method": "method",
+                        "amount_cents": "amount_cents",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by",
+                        "received_at": "received_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-029 · Survey Field Records & Deliverable Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-029 · Survey Field Records & Deliverable Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parcel_id",
+                    "type": "linked_record",
+                    "label": "Parcel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:parcels",
+                        "displayFieldIds": [
+                            "job_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_at",
+                    "type": "short_text",
+                    "label": "Received At",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-029-survey-field-records-app",
+            "name": "FL-029 · Survey Field Records & Deliverable Tracking",
+            "description": "Land surveying parcel worksheet and observation file tracker with field crew and instrument assignments, strict required-observation-file gating before ready-for-drafting, drafting missing-material requests, immutable SHA-256 sealed plan revision releases, manual fee tracking, and CSV exports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-029-survey-field-records-forms",
+            "name": "FL-029 · Survey Field Records & Deliverable Tracking Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-029 · Survey Field Records & Deliverable Tracking's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-029-survey-field-records-app",
+                "linkedSoftnAppId": "@packApp:fl-029-survey-field-records-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "crews",
+                    "displayName": "Crews",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "instruments",
+                    "displayName": "Instruments",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "parcels",
+                    "displayName": "Parcels",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "files",
+                    "displayName": "Files",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "issues",
+                    "displayName": "Issues",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "deliverables",
+                    "displayName": "Deliverables",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_crews",
+                    "kind": "chart",
+                    "name": "Total Crews",
+                    "spec": {
+                        "formId": "@pack:crews",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_instruments",
+                    "kind": "chart",
+                    "name": "Total Instruments",
+                    "spec": {
+                        "formId": "@pack:instruments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_parcels",
+                    "kind": "chart",
+                    "name": "Total Parcels",
+                    "spec": {
+                        "formId": "@pack:parcels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_visits",
+                    "kind": "chart",
+                    "name": "Total Visits",
+                    "spec": {
+                        "formId": "@pack:visits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Crews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:crews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Instruments",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:instruments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Parcels",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:parcels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "crews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "crews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "instruments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "instruments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parcels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parcels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "files",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "files",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliverables",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliverables",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "crews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "crews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "instruments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "instruments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parcels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parcels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "files",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "files",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deliverables",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deliverables",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

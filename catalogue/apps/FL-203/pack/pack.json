@@ -1,0 +1,42 @@
+{
+  "id": "fl-203-video-editing-review",
+  "slug": "fl-203-video-editing-review",
+  "catalogueId": "FL-203",
+  "name": "Video Editing Review & Timecoded Feedback",
+  "shortName": "Video Editing Review & Timecoded Feedback",
+  "description": "Share video review cuts, capture immutable frame-accurate timecoded comments and markers that preserve their original Cut 1 timestamps after Cut 2 is uploaded, assign producer revision tasks, track unresolved notes before client sign-off and final delivery issuance, and manage Owner-only post-production invoices.",
+  "icon": "Film",
+  "category": "Creative production & media",
+  "tags": [
+    "post-production",
+    "video annotations",
+    "timecoded feedback",
+    "video review",
+    "cut approvals",
+    "delivery sign-off"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-203-video-editing-review.softn",
+  "softnArchiveSha256": "ce335c61da3774a45cc8464fec2293d7c75e021a9ab46697385ea4a80732552a",
+  "softnPackAppId": "fl-203-video-editing-review-app",
+  "formsPackAppId": "fl-203-video-editing-review-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "projects",
+    "cuts",
+    "markers",
+    "comments",
+    "tasks",
+    "approvals",
+    "invoices"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,56 @@
+{
+    "id": "fl-300-grant-spending-acquittal-reports",
+    "slug": "fl-300-grant-spending-acquittal-reports",
+    "catalogueId": "FL-300",
+    "name": "Grant Spending & Acquittal Reports",
+    "shortName": "Grant Spending & Acquittal Reports",
+    "description": "Built for community organisations managing awarded grants. Track approved budget categories, record dated expenses, split invoices cleanly across grants with strict hard caps, keep missing-proof amounts visible yet excluded from evidenced subtotals, and prepare printable draft end-of-grant acquittal reports for manual lodgement.",
+    "icon": "Layers",
+    "category": "Agriculture and community",
+    "tags": [
+        "fl-300"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-300-grant-spending-acquittal-reports.softn",
+    "softnArchiveSha256": "dd86f807422ab72b65aa16f3bc6c859895420a6edece7105bc6ef032da05e6e0",
+    "softnPackAppId": "fl-300-grant-spending-acquittal-reports-app",
+    "formsPackAppId": "fl-300-grant-spending-acquittal-reports-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/sample/load",
+        "resetEndpoint": "/api/sample/reset",
+        "expectedRows": {
+            "awards": 3,
+            "categories": 6,
+            "expenses": 5,
+            "allocations": 6,
+            "evidence": 4,
+            "reports": 2
+        }
+    },
+    "tables": [
+        "awards",
+        "categories",
+        "expenses",
+        "allocations",
+        "evidence",
+        "reports"
+    ],
+    "writableTables": [
+        "awards"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "fl-047-marina-berth-allocation",
+  "slug": "fl-047-marina-berth-allocation",
+  "catalogueId": "FL-047",
+  "name": "Marina Berth Allocation & Visitor Stays",
+  "shortName": "Marina Berth Allocation & Visitor Stays",
+  "description": "Interactive marina berth plan, vessel dimension matching (excluding berths narrower, shorter, or shallower than the vessel), permanent tenant allocations with temporary berth moves preserving home berths, visitor arrival instructions, overstay tracking, and separated berthage vs utility billing.",
+  "icon": "Anchor",
+  "category": "Automotive & marine services",
+  "tags": [
+    "boat mooring",
+    "slip rental"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-047-marina-berth-allocation.softn",
+  "softnArchiveSha256": "d15d09fcd09f7175885377cd3def6f7fea7ce2848948390a91e73920f46be261",
+  "softnPackAppId": "fl-047-marina-berth-allocation-app",
+  "formsPackAppId": "fl-047-marina-berth-allocation-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "berths",
+    "vessels",
+    "occupants",
+    "reservations",
+    "moves",
+    "services",
+    "stay_payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

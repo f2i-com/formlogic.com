@@ -1,0 +1,41 @@
+{
+  "id": "fl-075-butcher-cut-sheets",
+  "slug": "fl-075-butcher-cut-sheets",
+  "catalogueId": "FL-075",
+  "name": "Butcher Cut Sheets & Customer Collections",
+  "shortName": "Butcher Cut Sheets & Customer Collections",
+  "description": "Butchers record customer cut preferences, pack sizes and collection dates, weigh portions on the block-room scale, lock chiller and freezer bay labels, and calculate final pricing strictly from recorded scale weight even when the estimate differs.",
+  "icon": "Utensils",
+  "category": "Food production & hospitality",
+  "tags": [
+    "meat orders",
+    "custom butchery",
+    "butcher cut sheets",
+    "weigh-out"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-075-butcher-cut-sheets.softn",
+  "softnArchiveSha256": "fb0af3632f2c75c811cfb385c252e44d81a11d71dcbc2f7b2732efd92216bba0",
+  "softnPackAppId": "fl-075-butcher-cut-sheets-app",
+  "formsPackAppId": "fl-075-butcher-cut-sheets-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "customers",
+    "cuts",
+    "orders",
+    "preferences",
+    "weights",
+    "packs",
+    "collections",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

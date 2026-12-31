@@ -1,0 +1,66 @@
+{
+    "id": "fl-318-commercial-kitchen-station-reservations",
+    "slug": "fl-318-commercial-kitchen-station-reservations",
+    "catalogueId": "FL-318",
+    "name": "Commercial Kitchen Station Reservations",
+    "shortName": "Commercial Kitchen Station Reservations",
+    "description": "Reserve shared commercial kitchen preparation benches, ovens, and packing areas as an atomic timed sequence with setup and cleanup buffers. Print a private plan for each tenant and a master kitchen room schedule.",
+    "icon": "Flame",
+    "category": "Food and hospitality",
+    "tags": [
+        "fl-318",
+        "commercial-kitchen",
+        "shared-kitchen",
+        "commissary",
+        "station-reservations",
+        "timed-sequence",
+        "cleaning-buffers"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-318-commercial-kitchen-station-reservations.softn",
+    "softnArchiveSha256": "2eebc7174d59b8bbfe3d3da333fdb33efdf751a5a5254c2c36c036e9bbdf09b9",
+    "softnPackAppId": "fl-318-commercial-kitchen-station-reservations-app",
+    "formsPackAppId": "fl-318-commercial-kitchen-station-reservations-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "tenants": 3,
+            "stations": 4,
+            "buffers": 3,
+            "closures": 1,
+            "bookings": 2,
+            "phases": 4
+        }
+    },
+    "tables": [
+        "tenants",
+        "stations",
+        "buffers",
+        "closures",
+        "bookings",
+        "phases"
+    ],
+    "writableTables": [
+        "tenants"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

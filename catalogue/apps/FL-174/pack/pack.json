@@ -1,0 +1,42 @@
+{
+  "id": "fl-174-swimming-school-progression",
+  "slug": "fl-174-swimming-school-progression",
+  "catalogueId": "FL-174",
+  "name": "Swimming School Class Progression",
+  "shortName": "Swimming School Class Progression",
+  "description": "Learn-to-swim lane timetable, level milestones checklist, instructor assessments, family opening selection, and atomic level-change transfers that move future bookings without duplicating prior attendance.",
+  "icon": "Waves",
+  "category": "Sport & recreation",
+  "tags": [
+    "learn to swim",
+    "swim lessons",
+    "swimming school",
+    "class progression",
+    "lane timetable"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-174-swimming-school-progression.softn",
+  "softnArchiveSha256": "66bfc1002150ea51fa199af3cf7fa33dc6db7bf981132321282f346b71ef67f3",
+  "softnPackAppId": "fl-174-swimming-school-progression-app",
+  "formsPackAppId": "fl-174-swimming-school-progression-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "levels",
+    "milestones",
+    "learners",
+    "classes",
+    "bookings",
+    "learner_milestones",
+    "assessments",
+    "transfers"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

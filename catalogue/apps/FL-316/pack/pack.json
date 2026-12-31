@@ -1,0 +1,56 @@
+{
+    "id": "fl-316-kitchen-waste-portion-yield-review",
+    "slug": "fl-316-kitchen-waste-portion-yield-review",
+    "catalogueId": "FL-316",
+    "name": "Kitchen Waste & Portion Yield Review",
+    "shortName": "Kitchen Waste & Portion Yield Review",
+    "description": "Record prepared quantity, served portions, chilled carryovers, and discarded stock by reason to review each shift waterfall, unexplained gram losses, and recorded waste cost.",
+    "icon": "ChefHat",
+    "category": "Cafés and commercial kitchens",
+    "tags": [
+        "fl-316"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-316-kitchen-waste-portion-yield-review.softn",
+    "softnArchiveSha256": "e4827a5f226c0e935ea07fcfa3d665c967064789b3d2a60c6e49532292537cc8",
+    "softnPackAppId": "fl-316-kitchen-waste-portion-yield-review-app",
+    "formsPackAppId": "fl-316-kitchen-waste-portion-yield-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "items": 3,
+            "portion_sizes": 4,
+            "prep_runs": 3,
+            "service_counts": 3,
+            "carryovers": 3,
+            "discards": 3
+        }
+    },
+    "tables": [
+        "items",
+        "portion_sizes",
+        "prep_runs",
+        "service_counts",
+        "carryovers",
+        "discards"
+    ],
+    "writableTables": [
+        "items"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

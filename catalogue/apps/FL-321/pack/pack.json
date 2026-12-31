@@ -1,0 +1,64 @@
+{
+    "id": "fl-321-retail-gift-registry-group-contributions",
+    "slug": "fl-321-retail-gift-registry-group-contributions",
+    "catalogueId": "FL-321",
+    "name": "Retail Gift Registry & Group Contributions",
+    "shortName": "Retail Gift Registry & Group Contributions",
+    "description": "Coordinate gift registries, item reservations, and manual group part-contributions with strict anti-overfunding guards, explicit reduced-amount confirmation, fulfilment tracking, and a privacy-safe shareable shopping list that hides contributor names and contact details.",
+    "icon": "Gift",
+    "category": "Independent retail",
+    "tags": [
+        "fl-321",
+        "gift-registry",
+        "group-contributions",
+        "homeware-retail",
+        "independent-retail"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-321-retail-gift-registry-group-contributions.softn",
+    "softnArchiveSha256": "54c1c800463f3f0c42286d046ddd79eec7c230bd5745840485afdbcaa8ff7025",
+    "softnPackAppId": "fl-321-retail-gift-registry-group-contributions-app",
+    "formsPackAppId": "fl-321-retail-gift-registry-group-contributions-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "registries": 2,
+            "requested_items": 5,
+            "holds": 1,
+            "contributions": 3,
+            "purchases": 2,
+            "fulfilments": 1
+        }
+    },
+    "tables": [
+        "registries",
+        "requested_items",
+        "holds",
+        "contributions",
+        "purchases",
+        "fulfilments"
+    ],
+    "writableTables": [
+        "registries"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

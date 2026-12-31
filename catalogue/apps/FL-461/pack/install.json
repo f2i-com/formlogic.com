@@ -1,0 +1,2420 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-461-cross-hire-availability-margin-planner",
+        "name": "Cross-Hire Availability & Margin Planner (SoftN + Forms)",
+        "description": "Match customer equipment shortfalls to dated external supplier offers, reconcile customer and supplier rental windows, include outbound and return transport, prevent overlapping confirmed holds on the same external unit, preview net contribution before human confirmation, and keep supplier costs strictly off customer paperwork.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-461",
+            "equipment-hire",
+            "cross-hire",
+            "subhire",
+            "availability-holds",
+            "margin-planner",
+            "freight-reconciliation"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "external-suppliers",
+            "title": "External Suppliers",
+            "icon": "CalendarRange",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"external_suppliers\" in Cross-Hire Availability & Margin Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save External Suppliers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-461-cross-hire-availability-margin-planner-app",
+                    "table": "external_suppliers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "supplier_code": "supplier_code",
+                        "supplier_name": "supplier_name",
+                        "contact_name": "contact_name",
+                        "depot_region": "depot_region",
+                        "contact_email": "contact_email",
+                        "dispatch_phone": "dispatch_phone",
+                        "portal_url": "portal_url",
+                        "payment_terms_days": "payment_terms_days",
+                        "default_delivery_cents": "default_delivery_cents",
+                        "currency": "currency",
+                        "onboarded_date": "onboarded_date",
+                        "notes": "notes",
+                        "abn_licence_ref": "abn_licence_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "External Suppliers",
+                    "description": "Synced live to SQLite table \"external_suppliers\" in Cross-Hire Availability & Margin Planner. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_region",
+                    "type": "short_text",
+                    "label": "Depot Region",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_phone",
+                    "type": "phone",
+                    "label": "Dispatch Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_terms_days",
+                    "type": "number",
+                    "label": "Payment Terms Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_delivery_cents",
+                    "type": "number",
+                    "label": "Default Delivery (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "onboarded_date",
+                    "type": "date",
+                    "label": "Onboarded Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn_licence_ref",
+                    "type": "short_text",
+                    "label": "ABN Licence Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total External Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:external-suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent External Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:external-suppliers",
+                                "titleField": "supplier_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "customer-lines",
+            "title": "Customer Lines",
+            "icon": "CalendarRange",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"customer_lines\" in Cross-Hire Availability & Margin Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Customer Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-461-cross-hire-availability-margin-planner-app",
+                    "table": "customer_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "line_code": "line_code",
+                        "job_ref": "job_ref",
+                        "customer_name": "customer_name",
+                        "customer_email": "customer_email",
+                        "customer_phone": "customer_phone",
+                        "site_location": "site_location",
+                        "equipment_class": "equipment_class",
+                        "quantity_required": "quantity_required",
+                        "hire_start_day": "hire_start_day",
+                        "hire_end_day": "hire_end_day",
+                        "hire_start_date": "hire_start_date",
+                        "hire_end_date": "hire_end_date",
+                        "customer_charge_cents": "customer_charge_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "customer_viewer_user_id": "customer_viewer_user_id",
+                        "confirmed_holds_count": "confirmed_holds_count",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "customer_po_ref": "customer_po_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Hire Availability & Margin Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Customer Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"customer_lines\" in Cross-Hire Availability & Margin Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "job_ref",
+                    "type": "short_text",
+                    "label": "Job Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_phone",
+                    "type": "phone",
+                    "label": "Customer Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_location",
+                    "type": "short_text",
+                    "label": "Site Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_class",
+                    "type": "short_text",
+                    "label": "Equipment Class",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_required",
+                    "type": "number",
+                    "label": "Quantity Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_start_day",
+                    "type": "number",
+                    "label": "Hire Start Day",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_end_day",
+                    "type": "number",
+                    "label": "Hire End Day",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_start_date",
+                    "type": "date",
+                    "label": "Hire Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_end_date",
+                    "type": "date",
+                    "label": "Hire End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_charge_cents",
+                    "type": "number",
+                    "label": "Customer Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_viewer_user_id",
+                    "type": "short_text",
+                    "label": "Customer Viewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_holds_count",
+                    "type": "number",
+                    "label": "Confirmed Holds Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_po_ref",
+                    "type": "short_text",
+                    "label": "Customer PO Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Customer Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customer-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Customer Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customer-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Customer Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:customer-lines",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "supplier-offers",
+            "title": "Supplier Offers",
+            "icon": "CalendarRange",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"supplier_offers\" in Cross-Hire Availability & Margin Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supplier Offers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-461-cross-hire-availability-margin-planner-app",
+                    "table": "supplier_offers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "offer_code": "offer_code",
+                        "supplier_id": "supplier_id",
+                        "equipment_class": "equipment_class",
+                        "offer_title": "offer_title",
+                        "valid_from": "valid_from",
+                        "valid_to": "valid_to",
+                        "supplier_cost_cents": "supplier_cost_cents",
+                        "quoted_outbound_freight_cents": "quoted_outbound_freight_cents",
+                        "quoted_return_freight_cents": "quoted_return_freight_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "min_hire_days": "min_hire_days",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rate_schedule_ref": "rate_schedule_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Hire Availability & Margin Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supplier Offers",
+                    "description": "Read-only reporting view bound to SQLite table \"supplier_offers\" in Cross-Hire Availability & Margin Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_code",
+                    "type": "short_text",
+                    "label": "Offer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:external-suppliers",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "equipment_class",
+                    "type": "short_text",
+                    "label": "Equipment Class",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_title",
+                    "type": "short_text",
+                    "label": "Offer Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_from",
+                    "type": "short_text",
+                    "label": "Valid From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_to",
+                    "type": "short_text",
+                    "label": "Valid To",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_cost_cents",
+                    "type": "number",
+                    "label": "Supplier Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_outbound_freight_cents",
+                    "type": "number",
+                    "label": "Quoted Outbound Freight (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_return_freight_cents",
+                    "type": "number",
+                    "label": "Quoted Return Freight (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_hire_days",
+                    "type": "number",
+                    "label": "Min Hire Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_schedule_ref",
+                    "type": "short_text",
+                    "label": "Rate Schedule Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supplier Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supplier-offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supplier Offers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supplier-offers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supplier Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supplier-offers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "external-units",
+            "title": "External Units",
+            "icon": "CalendarRange",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"external_units\" in Cross-Hire Availability & Margin Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save External Units",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-461-cross-hire-availability-margin-planner-app",
+                    "table": "external_units",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "unit_code": "unit_code",
+                        "supplier_id": "supplier_id",
+                        "offer_id": "offer_id",
+                        "serial_number": "serial_number",
+                        "equipment_class": "equipment_class",
+                        "make_model": "make_model",
+                        "depot_location": "depot_location",
+                        "available_from": "available_from",
+                        "available_to": "available_to",
+                        "confirmed_holds_count": "confirmed_holds_count",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "inspection_cert_ref": "inspection_cert_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Hire Availability & Margin Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "External Units",
+                    "description": "Read-only reporting view bound to SQLite table \"external_units\" in Cross-Hire Availability & Margin Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_code",
+                    "type": "short_text",
+                    "label": "Unit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:external-suppliers",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "offer_id",
+                    "type": "linked_record",
+                    "label": "Offer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supplier-offers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_class",
+                    "type": "short_text",
+                    "label": "Equipment Class",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "make_model",
+                    "type": "short_text",
+                    "label": "Make Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_location",
+                    "type": "short_text",
+                    "label": "Depot Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_from",
+                    "type": "short_text",
+                    "label": "Available From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "available_to",
+                    "type": "short_text",
+                    "label": "Available To",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_holds_count",
+                    "type": "number",
+                    "label": "Confirmed Holds Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_cert_ref",
+                    "type": "short_text",
+                    "label": "Inspection Cert Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total External Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:external-units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "External Units by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:external-units",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent External Units",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:external-units",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cross-hire-holds",
+            "title": "Cross Hire Holds",
+            "icon": "CalendarRange",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cross_hire_holds\" in Cross-Hire Availability & Margin Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cross Hire Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-461-cross-hire-availability-margin-planner-app",
+                    "table": "cross_hire_holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "hold_code": "hold_code",
+                        "customer_line_id": "customer_line_id",
+                        "supplier_id": "supplier_id",
+                        "offer_id": "offer_id",
+                        "unit_id": "unit_id",
+                        "start_day": "start_day",
+                        "end_day": "end_day",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "supplier_start_day": "supplier_start_day",
+                        "supplier_end_day": "supplier_end_day",
+                        "supplier_start_date": "supplier_start_date",
+                        "supplier_end_date": "supplier_end_date",
+                        "customer_hire_days": "customer_hire_days",
+                        "supplier_hire_days": "supplier_hire_days",
+                        "buffer_days": "buffer_days",
+                        "period_reconciled": "period_reconciled",
+                        "customer_cents_snapshot": "customer_cents_snapshot",
+                        "supplier_cents_snapshot": "supplier_cents_snapshot",
+                        "freight_total_cents": "freight_total_cents",
+                        "contribution_cents": "contribution_cents",
+                        "margin_bps": "margin_bps",
+                        "currency_snapshot": "currency_snapshot",
+                        "hold_state": "hold_state",
+                        "overlap_flagged": "overlap_flagged",
+                        "overlap_conflict_code": "overlap_conflict_code",
+                        "manual_order_ref": "manual_order_ref",
+                        "confirmed_by": "confirmed_by",
+                        "confirmed_at": "confirmed_at",
+                        "sealed_summary_json": "sealed_summary_json",
+                        "sealed_summary_sha256": "sealed_summary_sha256",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "subhire_docket_ref": "subhire_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Hire Availability & Margin Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cross Hire Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"cross_hire_holds\" in Cross-Hire Availability & Margin Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_code",
+                    "type": "short_text",
+                    "label": "Hold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_line_id",
+                    "type": "linked_record",
+                    "label": "Customer Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customer-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:external-suppliers",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "offer_id",
+                    "type": "linked_record",
+                    "label": "Offer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supplier-offers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_id",
+                    "type": "linked_record",
+                    "label": "Unit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:external-units",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "start_day",
+                    "type": "number",
+                    "label": "Start Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_day",
+                    "type": "number",
+                    "label": "End Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_start_day",
+                    "type": "number",
+                    "label": "Supplier Start Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_end_day",
+                    "type": "number",
+                    "label": "Supplier End Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_start_date",
+                    "type": "date",
+                    "label": "Supplier Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_end_date",
+                    "type": "date",
+                    "label": "Supplier End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_hire_days",
+                    "type": "number",
+                    "label": "Customer Hire Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_hire_days",
+                    "type": "number",
+                    "label": "Supplier Hire Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buffer_days",
+                    "type": "number",
+                    "label": "Buffer Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_reconciled",
+                    "type": "number",
+                    "label": "Period Reconciled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_cents_snapshot",
+                    "type": "number",
+                    "label": "Customer (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_cents_snapshot",
+                    "type": "number",
+                    "label": "Supplier (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "freight_total_cents",
+                    "type": "number",
+                    "label": "Freight Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contribution_cents",
+                    "type": "number",
+                    "label": "Contribution (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_bps",
+                    "type": "number",
+                    "label": "Margin Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_state",
+                    "type": "short_text",
+                    "label": "Hold State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_flagged",
+                    "type": "number",
+                    "label": "Overlap Flagged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_conflict_code",
+                    "type": "short_text",
+                    "label": "Overlap Conflict Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manual_order_ref",
+                    "type": "short_text",
+                    "label": "Manual Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by",
+                    "type": "short_text",
+                    "label": "Confirmed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_summary_json",
+                    "type": "long_text",
+                    "label": "Sealed Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_summary_sha256",
+                    "type": "long_text",
+                    "label": "Sealed Summary Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subhire_docket_ref",
+                    "type": "short_text",
+                    "label": "Subhire Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cross Hire Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cross-hire-holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cross Hire Holds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cross-hire-holds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cross Hire Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cross-hire-holds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "freight-legs",
+            "title": "Freight Legs",
+            "icon": "CalendarRange",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"freight_legs\" in Cross-Hire Availability & Margin Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Freight Legs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-461-cross-hire-availability-margin-planner-app",
+                    "table": "freight_legs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "leg_code": "leg_code",
+                        "hold_id": "hold_id",
+                        "leg_type": "leg_type",
+                        "carrier_name": "carrier_name",
+                        "from_location": "from_location",
+                        "to_location": "to_location",
+                        "scheduled_date": "scheduled_date",
+                        "trip_cents": "trip_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "consignment_note_ref": "consignment_note_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Hire Availability & Margin Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Freight Legs",
+                    "description": "Read-only reporting view bound to SQLite table \"freight_legs\" in Cross-Hire Availability & Margin Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "leg_code",
+                    "type": "short_text",
+                    "label": "Leg Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cross-hire-holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "leg_type",
+                    "type": "short_text",
+                    "label": "Leg Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_name",
+                    "type": "short_text",
+                    "label": "Carrier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "from_location",
+                    "type": "short_text",
+                    "label": "From Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_location",
+                    "type": "short_text",
+                    "label": "To Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trip_cents",
+                    "type": "number",
+                    "label": "Trip (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consignment_note_ref",
+                    "type": "short_text",
+                    "label": "Consignment Note Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Freight Legs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:freight-legs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Freight Legs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:freight-legs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Freight Legs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:freight-legs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "margin-snapshots",
+            "title": "Margin Snapshots",
+            "icon": "CalendarRange",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"margin_snapshots\" in Cross-Hire Availability & Margin Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Margin Snapshots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-461-cross-hire-availability-margin-planner-app",
+                    "table": "margin_snapshots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "snapshot_code": "snapshot_code",
+                        "hold_id": "hold_id",
+                        "snapshot_type": "snapshot_type",
+                        "customer_cents": "customer_cents",
+                        "supplier_cents": "supplier_cents",
+                        "outbound_freight_cents": "outbound_freight_cents",
+                        "return_freight_cents": "return_freight_cents",
+                        "other_freight_cents": "other_freight_cents",
+                        "total_freight_cents": "total_freight_cents",
+                        "contribution_cents": "contribution_cents",
+                        "margin_bps": "margin_bps",
+                        "currency_snapshot": "currency_snapshot",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "decision_note": "decision_note",
+                        "receipt_sha256": "receipt_sha256",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "approval_docket_ref": "approval_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Cross-Hire Availability & Margin Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Margin Snapshots",
+                    "description": "Read-only reporting view bound to SQLite table \"margin_snapshots\" in Cross-Hire Availability & Margin Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cross-hire-holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "snapshot_type",
+                    "type": "short_text",
+                    "label": "Snapshot Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_cents",
+                    "type": "number",
+                    "label": "Customer (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_cents",
+                    "type": "number",
+                    "label": "Supplier (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outbound_freight_cents",
+                    "type": "number",
+                    "label": "Outbound Freight (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_freight_cents",
+                    "type": "number",
+                    "label": "Return Freight (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "other_freight_cents",
+                    "type": "number",
+                    "label": "Other Freight (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_freight_cents",
+                    "type": "number",
+                    "label": "Total Freight (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contribution_cents",
+                    "type": "number",
+                    "label": "Contribution (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_bps",
+                    "type": "number",
+                    "label": "Margin Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_note",
+                    "type": "short_text",
+                    "label": "Decision Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_sha256",
+                    "type": "short_text",
+                    "label": "Receipt Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_docket_ref",
+                    "type": "short_text",
+                    "label": "Approval Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Margin Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:margin-snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Margin Snapshots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:margin-snapshots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Margin Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:margin-snapshots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-461-cross-hire-availability-margin-planner-app",
+            "name": "Cross-Hire Availability & Margin Planner",
+            "description": "Match customer equipment shortfalls to dated external supplier offers, reconcile customer and supplier rental windows, include outbound and return transport, prevent overlapping confirmed holds on the same external unit, preview net contribution before human confirmation, and keep supplier costs strictly off customer paperwork.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-461-cross-hire-availability-margin-planner-forms",
+            "name": "Cross-Hire Availability & Margin Planner Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Cross-Hire Availability & Margin Planner's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-461-cross-hire-availability-margin-planner-app",
+                "linkedSoftnAppId": "@packApp:fl-461-cross-hire-availability-margin-planner-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "external-suppliers",
+                    "displayName": "External Suppliers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "customer-lines",
+                    "displayName": "Customer Lines",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "supplier-offers",
+                    "displayName": "Supplier Offers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "external-units",
+                    "displayName": "External Units",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cross-hire-holds",
+                    "displayName": "Cross Hire Holds",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "freight-legs",
+                    "displayName": "Freight Legs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "margin-snapshots",
+                    "displayName": "Margin Snapshots",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_external_suppliers",
+                    "kind": "chart",
+                    "name": "Total External Suppliers",
+                    "spec": {
+                        "formId": "@pack:external-suppliers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_customer_lines",
+                    "kind": "chart",
+                    "name": "Total Customer Lines",
+                    "spec": {
+                        "formId": "@pack:customer-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_customer_lines",
+                    "kind": "chart",
+                    "name": "Customer Lines by Status",
+                    "spec": {
+                        "formId": "@pack:customer-lines",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_supplier_offers",
+                    "kind": "chart",
+                    "name": "Total Supplier Offers",
+                    "spec": {
+                        "formId": "@pack:supplier-offers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_external_units",
+                    "kind": "chart",
+                    "name": "Total External Units",
+                    "spec": {
+                        "formId": "@pack:external-units",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total External Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:external-suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Customer Lines",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:customer-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Customer Lines by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:customer-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Supplier Offers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:supplier-offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total External Units",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:external-units",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "external-suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "external-suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "external-suppliers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "external-suppliers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "customer-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customer-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supplier-offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supplier-offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "external-units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "external-units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cross-hire-holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cross-hire-holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "freight-legs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "freight-legs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "margin-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "margin-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "external-suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "external-suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "customer-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customer-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supplier-offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supplier-offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "external-units",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "external-units",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cross-hire-holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cross-hire-holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "freight-legs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "freight-legs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "margin-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "margin-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

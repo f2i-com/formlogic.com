@@ -1,0 +1,1965 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-430-reusable-packaging-refill-station-sales",
+        "name": "Reusable Packaging Refill Station Sales (SoftN + Forms)",
+        "description": "Save customer-owned container tares, record bulk grocery and refill products dispensed by exact net weight, block lighter-than-tare scale readings, and issue SHA-256 sealed itemised receipts with a full manual tare override history.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-430"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "customer-containers",
+            "title": "Customer Containers",
+            "icon": "Scale",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"customer_containers\" in Reusable Packaging Refill Station Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Customer Containers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-430-reusable-packaging-refill-station-sales-app",
+                    "table": "customer_containers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "container_code": "container_code",
+                        "container_name": "container_name",
+                        "customer_name": "customer_name",
+                        "customer_email": "customer_email",
+                        "container_material": "container_material",
+                        "capacity_ml": "capacity_ml",
+                        "lid_included_default": "lid_included_default",
+                        "registered_from_date": "registered_from_date",
+                        "registered_to_date": "registered_to_date",
+                        "tare_sticker_url": "tare_sticker_url",
+                        "public_notes": "public_notes",
+                        "container_label_ref": "container_label_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Customer Containers",
+                    "description": "Synced live to SQLite table \"customer_containers\" in Reusable Packaging Refill Station Sales. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_code",
+                    "type": "short_text",
+                    "label": "Container Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "container_name",
+                    "type": "short_text",
+                    "label": "Container Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_email",
+                    "type": "email",
+                    "label": "Customer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_material",
+                    "type": "short_text",
+                    "label": "Container Material",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_ml",
+                    "type": "number",
+                    "label": "Capacity Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lid_included_default",
+                    "type": "number",
+                    "label": "Lid Included Default",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registered_from_date",
+                    "type": "date",
+                    "label": "Registered From Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registered_to_date",
+                    "type": "date",
+                    "label": "Registered To Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_sticker_url",
+                    "type": "url",
+                    "label": "Tare Sticker URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "container_label_ref",
+                    "type": "short_text",
+                    "label": "Container Label Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Customer Containers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customer-containers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Customer Containers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:customer-containers",
+                                "titleField": "customer_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "container-tares",
+            "title": "Container Tares",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"container_tares\" in Reusable Packaging Refill Station Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Container Tares",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-430-reusable-packaging-refill-station-sales-app",
+                    "table": "container_tares",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tare_code": "tare_code",
+                        "container_id": "container_id",
+                        "tare_grams": "tare_grams",
+                        "previous_tare_grams": "previous_tare_grams",
+                        "delta_grams": "delta_grams",
+                        "weighed_date": "weighed_date",
+                        "tare_source": "tare_source",
+                        "override_reason": "override_reason",
+                        "scale_station_code": "scale_station_code",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "calibration_cert_ref": "calibration_cert_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Reusable Packaging Refill Station Sales application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Container Tares",
+                    "description": "Read-only reporting view bound to SQLite table \"container_tares\" in Reusable Packaging Refill Station Sales. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_code",
+                    "type": "short_text",
+                    "label": "Tare Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customer-containers",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tare_grams",
+                    "type": "number",
+                    "label": "Tare Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_tare_grams",
+                    "type": "number",
+                    "label": "Previous Tare Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_grams",
+                    "type": "number",
+                    "label": "Delta Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighed_date",
+                    "type": "date",
+                    "label": "Weighed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_source",
+                    "type": "short_text",
+                    "label": "Tare Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "override_reason",
+                    "type": "long_text",
+                    "label": "Override Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_station_code",
+                    "type": "short_text",
+                    "label": "Scale Station Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calibration_cert_ref",
+                    "type": "short_text",
+                    "label": "Calibration Cert Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Container Tares",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:container-tares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Container Tares by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:container-tares",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Container Tares",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:container-tares",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "refill-products",
+            "title": "Refill Products",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"refill_products\" in Reusable Packaging Refill Station Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Refill Products",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-430-reusable-packaging-refill-station-sales-app",
+                    "table": "refill_products",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "product_code": "product_code",
+                        "product_name": "product_name",
+                        "category": "category",
+                        "dispense_bay": "dispense_bay",
+                        "allergen_info": "allergen_info",
+                        "pricing_basis": "pricing_basis",
+                        "active_price_per_kg_cents": "active_price_per_kg_cents",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "organic_batch_ref": "organic_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Reusable Packaging Refill Station Sales application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Refill Products",
+                    "description": "Read-only reporting view bound to SQLite table \"refill_products\" in Reusable Packaging Refill Station Sales. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_code",
+                    "type": "short_text",
+                    "label": "Product Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispense_bay",
+                    "type": "short_text",
+                    "label": "Dispense Bay",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allergen_info",
+                    "type": "short_text",
+                    "label": "Allergen Info",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pricing_basis",
+                    "type": "short_text",
+                    "label": "Pricing Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_price_per_kg_cents",
+                    "type": "number",
+                    "label": "Active Price Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organic_batch_ref",
+                    "type": "short_text",
+                    "label": "Organic Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Refill Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refill-products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Refill Products by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refill-products",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Refill Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:refill-products",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "unit-prices",
+            "title": "Unit Prices",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"unit_prices\" in Reusable Packaging Refill Station Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Unit Prices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-430-reusable-packaging-refill-station-sales-app",
+                    "table": "unit_prices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "price_code": "price_code",
+                        "product_id": "product_id",
+                        "price_per_kg_cents": "price_per_kg_cents",
+                        "effective_from_date": "effective_from_date",
+                        "effective_to_date": "effective_to_date",
+                        "pricing_note": "pricing_note",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "price_board_ref": "price_board_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Reusable Packaging Refill Station Sales application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Unit Prices",
+                    "description": "Read-only reporting view bound to SQLite table \"unit_prices\" in Reusable Packaging Refill Station Sales. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "price_code",
+                    "type": "short_text",
+                    "label": "Price Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:refill-products",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "price_per_kg_cents",
+                    "type": "number",
+                    "label": "Price Per Kg (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from_date",
+                    "type": "date",
+                    "label": "Effective From Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to_date",
+                    "type": "date",
+                    "label": "Effective To Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pricing_note",
+                    "type": "short_text",
+                    "label": "Pricing Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_board_ref",
+                    "type": "short_text",
+                    "label": "Price Board Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Unit Prices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:unit-prices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Unit Prices by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:unit-prices",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Unit Prices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:unit-prices",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "refill-receipts",
+            "title": "Refill Receipts",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"refill_receipts\" in Reusable Packaging Refill Station Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Refill Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-430-reusable-packaging-refill-station-sales-app",
+                    "table": "refill_receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "receipt_code": "receipt_code",
+                        "customer_name": "customer_name",
+                        "receipt_date": "receipt_date",
+                        "line_count": "line_count",
+                        "total_gross_grams": "total_gross_grams",
+                        "total_tare_grams": "total_tare_grams",
+                        "total_net_grams": "total_net_grams",
+                        "override_count": "override_count",
+                        "subtotal_cents": "subtotal_cents",
+                        "total_cents": "total_cents",
+                        "currency": "currency",
+                        "summary_text": "summary_text",
+                        "receipt_snapshot_json": "receipt_snapshot_json",
+                        "receipt_seal_json": "receipt_seal_json",
+                        "receipt_seal_sha256": "receipt_seal_sha256",
+                        "issued_by": "issued_by",
+                        "issued_at": "issued_at",
+                        "void_reason": "void_reason",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_issued": "was_issued",
+                        "was_voided": "was_voided",
+                        "was_superseded": "was_superseded",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "receipt_pos_ref": "receipt_pos_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Reusable Packaging Refill Station Sales application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Refill Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"refill_receipts\" in Reusable Packaging Refill Station Sales. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_date",
+                    "type": "date",
+                    "label": "Receipt Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_count",
+                    "type": "number",
+                    "label": "Line Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_gross_grams",
+                    "type": "number",
+                    "label": "Total Gross Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_tare_grams",
+                    "type": "number",
+                    "label": "Total Tare Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_net_grams",
+                    "type": "number",
+                    "label": "Total Net Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "override_count",
+                    "type": "number",
+                    "label": "Override Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_text",
+                    "type": "long_text",
+                    "label": "Summary Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_snapshot_json",
+                    "type": "long_text",
+                    "label": "Receipt Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_seal_json",
+                    "type": "long_text",
+                    "label": "Receipt Seal Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_seal_sha256",
+                    "type": "short_text",
+                    "label": "Receipt Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_issued",
+                    "type": "number",
+                    "label": "Was Issued",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_pos_ref",
+                    "type": "short_text",
+                    "label": "Receipt Pos Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Refill Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refill-receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Refill Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refill-receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Refill Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:refill-receipts",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scale-readings",
+            "title": "Scale Readings",
+            "icon": "Scale",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scale_readings\" in Reusable Packaging Refill Station Sales.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scale Readings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-430-reusable-packaging-refill-station-sales-app",
+                    "table": "scale_readings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reading_code": "reading_code",
+                        "container_id": "container_id",
+                        "tare_id": "tare_id",
+                        "product_id": "product_id",
+                        "unit_price_id": "unit_price_id",
+                        "receipt_id": "receipt_id",
+                        "reading_date": "reading_date",
+                        "gross_weight_grams": "gross_weight_grams",
+                        "tare_grams_applied": "tare_grams_applied",
+                        "net_weight_grams": "net_weight_grams",
+                        "price_per_kg_cents_snapshot": "price_per_kg_cents_snapshot",
+                        "line_total_cents": "line_total_cents",
+                        "is_manual_override": "is_manual_override",
+                        "override_reason": "override_reason",
+                        "scale_station_code": "scale_station_code",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "scale_ticket_ref": "scale_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Reusable Packaging Refill Station Sales application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scale Readings",
+                    "description": "Read-only reporting view bound to SQLite table \"scale_readings\" in Reusable Packaging Refill Station Sales. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_code",
+                    "type": "short_text",
+                    "label": "Reading Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "container_id",
+                    "type": "linked_record",
+                    "label": "Container",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customer-containers",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tare_id",
+                    "type": "linked_record",
+                    "label": "Tare",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:container-tares",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:refill-products",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "unit_price_id",
+                    "type": "linked_record",
+                    "label": "Unit Price",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:unit-prices",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:refill-receipts",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reading_date",
+                    "type": "date",
+                    "label": "Reading Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_weight_grams",
+                    "type": "number",
+                    "label": "Gross Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_grams_applied",
+                    "type": "number",
+                    "label": "Tare Grams Applied",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_weight_grams",
+                    "type": "number",
+                    "label": "Net Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "price_per_kg_cents_snapshot",
+                    "type": "number",
+                    "label": "Price Per Kg (Cents) Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_manual_override",
+                    "type": "number",
+                    "label": "Is Manual Override",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "override_reason",
+                    "type": "long_text",
+                    "label": "Override Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_station_code",
+                    "type": "short_text",
+                    "label": "Scale Station Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_ticket_ref",
+                    "type": "short_text",
+                    "label": "Scale Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scale Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scale-readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scale Readings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scale-readings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scale Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scale-readings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-430-reusable-packaging-refill-station-sales-app",
+            "name": "Reusable Packaging Refill Station Sales",
+            "description": "Save customer-owned container tares, record bulk grocery and refill products dispensed by exact net weight, block lighter-than-tare scale readings, and issue SHA-256 sealed itemised receipts with a full manual tare override history.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-430-reusable-packaging-refill-station-sales-forms",
+            "name": "Reusable Packaging Refill Station Sales Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Reusable Packaging Refill Station Sales's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-430-reusable-packaging-refill-station-sales-app",
+                "linkedSoftnAppId": "@packApp:fl-430-reusable-packaging-refill-station-sales-app"
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "customer-containers",
+                    "displayName": "Customer Containers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "container-tares",
+                    "displayName": "Container Tares",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "refill-products",
+                    "displayName": "Refill Products",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "unit-prices",
+                    "displayName": "Unit Prices",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "refill-receipts",
+                    "displayName": "Refill Receipts",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scale-readings",
+                    "displayName": "Scale Readings",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_customer_containers",
+                    "kind": "chart",
+                    "name": "Total Customer Containers",
+                    "spec": {
+                        "formId": "@pack:customer-containers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_container_tares",
+                    "kind": "chart",
+                    "name": "Total Container Tares",
+                    "spec": {
+                        "formId": "@pack:container-tares",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_container_tares",
+                    "kind": "chart",
+                    "name": "Container Tares by Status",
+                    "spec": {
+                        "formId": "@pack:container-tares",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_refill_products",
+                    "kind": "chart",
+                    "name": "Total Refill Products",
+                    "spec": {
+                        "formId": "@pack:refill-products",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_unit_prices",
+                    "kind": "chart",
+                    "name": "Total Unit Prices",
+                    "spec": {
+                        "formId": "@pack:unit-prices",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Customer Containers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:customer-containers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Container Tares",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:container-tares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Container Tares by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:container-tares",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Refill Products",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:refill-products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Unit Prices",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:unit-prices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customer-containers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customer-containers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "customer-containers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "customer-containers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "container-tares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "container-tares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refill-products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refill-products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "unit-prices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "unit-prices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refill-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refill-receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scale-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scale-readings",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customer-containers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customer-containers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "container-tares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "container-tares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refill-products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refill-products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "unit-prices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "unit-prices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refill-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refill-receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scale-readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scale-readings",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

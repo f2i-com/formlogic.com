@@ -1,0 +1,43 @@
+{
+  "id": "fl-140-livestock-show-judging",
+  "slug": "fl-140-livestock-show-judging",
+  "catalogueId": "FL-140",
+  "name": "Livestock Show Entries & Judging",
+  "shortName": "Livestock Show Entries & Judging",
+  "description": "Show secretaries register exhibitors and animals, check entry classes and prepare numbered ring lists. Judges enter placings separately from entrant details. Officials approve corrections before publication and print a results sheet by class and exhibitor.",
+  "icon": "Award",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "agricultural show",
+    "show ring",
+    "livestock judging",
+    "ring list",
+    "placings"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-140-livestock-show-judging.softn",
+  "softnArchiveSha256": "90586cf5c23cb9a5c5439c9c3e294eda0d52ce0a022af8f350aa27504a585fa8",
+  "softnPackAppId": "fl-140-livestock-show-judging-app",
+  "formsPackAppId": "fl-140-livestock-show-judging-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "officials",
+    "exhibitors",
+    "animals",
+    "classes",
+    "entries",
+    "placings",
+    "approvals",
+    "championship_awards",
+    "ring_steward_notes"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

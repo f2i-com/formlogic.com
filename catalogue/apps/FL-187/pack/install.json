@@ -1,0 +1,2769 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-187-charity-donation-sorting",
+        "name": "FL-187 · Charity Donation Sorting & Distribution (SoftN + Reports)",
+        "description": "Warehouse volunteers sort donated goods into usable lots, label storage locations, match partner organisation requests, prepare collection manifests, and record partial pickups while keeping remaining demand separate from stock awaiting assessment. Includes the standalone SoftN v2 application plus 10 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-187",
+            "FL-187",
+            "donated goods",
+            "relief supplies",
+            "charity",
+            "warehouse sorting",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "grades",
+            "title": "Grades",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"grades\" in FL-187 · Charity Donation Sorting & Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Grades",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-187-charity-donation-sorting-app",
+                    "table": "grades",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "grade_code": "grade_code",
+                        "name": "name",
+                        "is_distributable": "is_distributable",
+                        "description": "description",
+                        "sort_order": "sort_order",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-187 · Charity Donation Sorting & Distribution application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Grades",
+                    "description": "Read-only reporting view bound to SQLite table \"grades\" in FL-187 · Charity Donation Sorting & Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_code",
+                    "type": "short_text",
+                    "label": "Grade Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_distributable",
+                    "type": "number",
+                    "label": "Is Distributable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Grades by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:grades",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "locations",
+            "title": "Locations",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"locations\" in FL-187 · Charity Donation Sorting & Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Locations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-187-charity-donation-sorting-app",
+                    "table": "locations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "location_code": "location_code",
+                        "name": "name",
+                        "zone": "zone",
+                        "capacity_units": "capacity_units",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-187 · Charity Donation Sorting & Distribution application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Locations",
+                    "description": "Read-only reporting view bound to SQLite table \"locations\" in FL-187 · Charity Donation Sorting & Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_code",
+                    "type": "short_text",
+                    "label": "Location Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone",
+                    "type": "short_text",
+                    "label": "Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_units",
+                    "type": "number",
+                    "label": "Capacity Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:locations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Locations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:locations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:locations",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "partners",
+            "title": "Partners",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"partners\" in FL-187 · Charity Donation Sorting & Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Partners",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-187-charity-donation-sorting-app",
+                    "table": "partners",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "partner_code": "partner_code",
+                        "owner_user_id": "owner_user_id",
+                        "name": "name",
+                        "service_type": "service_type",
+                        "suburb": "suburb",
+                        "contact_name": "contact_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "delivery_address": "delivery_address",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-187 · Charity Donation Sorting & Distribution application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Partners",
+                    "description": "Read-only reporting view bound to SQLite table \"partners\" in FL-187 · Charity Donation Sorting & Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "partner_code",
+                    "type": "short_text",
+                    "label": "Partner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_type",
+                    "type": "short_text",
+                    "label": "Service Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_address",
+                    "type": "long_text",
+                    "label": "Delivery Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Partners",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:partners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Partners by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:partners",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Partners",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:partners",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "donations",
+            "title": "Donations",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"donations\" in FL-187 · Charity Donation Sorting & Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Donations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-187-charity-donation-sorting-app",
+                    "table": "donations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "donation_code": "donation_code",
+                        "donor_label": "donor_label",
+                        "donor_contact_name": "donor_contact_name",
+                        "donor_phone": "donor_phone",
+                        "donor_email": "donor_email",
+                        "received_date": "received_date",
+                        "intake_notes": "intake_notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-187 · Charity Donation Sorting & Distribution application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Donations",
+                    "description": "Read-only reporting view bound to SQLite table \"donations\" in FL-187 · Charity Donation Sorting & Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "donation_code",
+                    "type": "short_text",
+                    "label": "Donation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_label",
+                    "type": "short_text",
+                    "label": "Donor Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_contact_name",
+                    "type": "short_text",
+                    "label": "Donor Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_phone",
+                    "type": "phone",
+                    "label": "Donor Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_email",
+                    "type": "email",
+                    "label": "Donor Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_notes",
+                    "type": "long_text",
+                    "label": "Intake Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Donations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:donations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Donations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:donations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Donations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:donations",
+                                "titleField": "donation_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lots",
+            "title": "Lots",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lots\" in FL-187 · Charity Donation Sorting & Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-187-charity-donation-sorting-app",
+                    "table": "lots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lot_code": "lot_code",
+                        "donation_id": "donation_id",
+                        "category": "category",
+                        "item_name": "item_name",
+                        "unit_label": "unit_label",
+                        "qty_total": "qty_total",
+                        "qty_allocated": "qty_allocated",
+                        "qty_picked_up": "qty_picked_up",
+                        "weight_g": "weight_g",
+                        "grade_id": "grade_id",
+                        "location_id": "location_id",
+                        "expiry_date": "expiry_date",
+                        "assessment_status": "assessment_status",
+                        "assessed_at": "assessed_at",
+                        "assessed_by": "assessed_by",
+                        "assessment_notes": "assessment_notes",
+                        "internal_notes": "internal_notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-187 · Charity Donation Sorting & Distribution application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lots",
+                    "description": "Read-only reporting view bound to SQLite table \"lots\" in FL-187 · Charity Donation Sorting & Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_code",
+                    "type": "short_text",
+                    "label": "Lot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donation_id",
+                    "type": "linked_record",
+                    "label": "Donation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:donations",
+                        "displayFieldIds": [
+                            "donation_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_total",
+                    "type": "number",
+                    "label": "Qty Total",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_allocated",
+                    "type": "number",
+                    "label": "Qty Allocated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_picked_up",
+                    "type": "number",
+                    "label": "Qty Picked Up",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_g",
+                    "type": "number",
+                    "label": "Weight G",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_id",
+                    "type": "linked_record",
+                    "label": "Grade",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:grades",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "location_id",
+                    "type": "linked_record",
+                    "label": "Location",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:locations",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessment_status",
+                    "type": "short_text",
+                    "label": "Assessment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessed_at",
+                    "type": "short_text",
+                    "label": "Assessed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessed_by",
+                    "type": "short_text",
+                    "label": "Assessed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessment_notes",
+                    "type": "long_text",
+                    "label": "Assessment Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lots by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lots",
+                                "titleField": "lot_code",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requests",
+            "title": "Requests",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-187 · Charity Donation Sorting & Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-187-charity-donation-sorting-app",
+                    "table": "requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_code": "request_code",
+                        "partner_id": "partner_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "category": "category",
+                        "item_summary": "item_summary",
+                        "unit_label": "unit_label",
+                        "qty_requested": "qty_requested",
+                        "qty_allocated": "qty_allocated",
+                        "qty_fulfilled": "qty_fulfilled",
+                        "needed_by_date": "needed_by_date",
+                        "priority": "priority",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-187 · Charity Donation Sorting & Distribution application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-187 · Charity Donation Sorting & Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "partner_id",
+                    "type": "linked_record",
+                    "label": "Partner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:partners",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_summary",
+                    "type": "long_text",
+                    "label": "Item Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_requested",
+                    "type": "number",
+                    "label": "Qty Requested",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_allocated",
+                    "type": "number",
+                    "label": "Qty Allocated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_fulfilled",
+                    "type": "number",
+                    "label": "Qty Fulfilled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needed_by_date",
+                    "type": "date",
+                    "label": "Needed By Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requests by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requests",
+                                "titleField": "request_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-187 · Charity Donation Sorting & Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-187-charity-donation-sorting-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "allocation_code": "allocation_code",
+                        "manifest_id": "manifest_id",
+                        "request_id": "request_id",
+                        "lot_id": "lot_id",
+                        "partner_id": "partner_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "qty_promised": "qty_promised",
+                        "qty_picked_up": "qty_picked_up",
+                        "promised_date": "promised_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "released_reason": "released_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-187 · Charity Donation Sorting & Distribution application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-187 · Charity Donation Sorting & Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_code",
+                    "type": "short_text",
+                    "label": "Allocation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_id",
+                    "type": "linked_record",
+                    "label": "Manifest",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:collection-manifests",
+                        "displayFieldIds": [
+                            "manifest_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lot_id",
+                    "type": "linked_record",
+                    "label": "Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lots",
+                        "displayFieldIds": [
+                            "lot_code",
+                            "category"
+                        ]
+                    }
+                },
+                {
+                    "id": "partner_id",
+                    "type": "linked_record",
+                    "label": "Partner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:partners",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_promised",
+                    "type": "number",
+                    "label": "Qty Promised",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_picked_up",
+                    "type": "number",
+                    "label": "Qty Picked Up",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_date",
+                    "type": "date",
+                    "label": "Promised Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_reason",
+                    "type": "long_text",
+                    "label": "Released Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "allocation_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pickups",
+            "title": "Pickups",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pickups\" in FL-187 · Charity Donation Sorting & Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pickups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-187-charity-donation-sorting-app",
+                    "table": "pickups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pickup_code": "pickup_code",
+                        "allocation_id": "allocation_id",
+                        "lot_id": "lot_id",
+                        "request_id": "request_id",
+                        "partner_id": "partner_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "qty_collected": "qty_collected",
+                        "pickup_date": "pickup_date",
+                        "collector_name": "collector_name",
+                        "vehicle_ref": "vehicle_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-187 · Charity Donation Sorting & Distribution application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pickups",
+                    "description": "Read-only reporting view bound to SQLite table \"pickups\" in FL-187 · Charity Donation Sorting & Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_code",
+                    "type": "short_text",
+                    "label": "Pickup Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_id",
+                    "type": "linked_record",
+                    "label": "Allocation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:allocations",
+                        "displayFieldIds": [
+                            "allocation_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lot_id",
+                    "type": "linked_record",
+                    "label": "Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lots",
+                        "displayFieldIds": [
+                            "lot_code",
+                            "category"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "partner_id",
+                    "type": "linked_record",
+                    "label": "Partner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:partners",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_collected",
+                    "type": "number",
+                    "label": "Qty Collected",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_date",
+                    "type": "date",
+                    "label": "Pickup Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collector_name",
+                    "type": "short_text",
+                    "label": "Collector Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_ref",
+                    "type": "short_text",
+                    "label": "Vehicle Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pickups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pickups",
+                                "titleField": "pickup_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collection-manifests",
+            "title": "Collection Manifests",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collection_manifests\" in FL-187 · Charity Donation Sorting & Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collection Manifests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-187-charity-donation-sorting-app",
+                    "table": "collection_manifests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "manifest_code": "manifest_code",
+                        "partner_id": "partner_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "scheduled_date": "scheduled_date",
+                        "dock_location": "dock_location",
+                        "driver_name": "driver_name",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "item_count": "item_count",
+                        "total_units_promised": "total_units_promised",
+                        "total_units_collected": "total_units_collected",
+                        "status": "status",
+                        "archived_from_status": "archived_from_status",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-187 · Charity Donation Sorting & Distribution application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collection Manifests",
+                    "description": "Read-only reporting view bound to SQLite table \"collection_manifests\" in FL-187 · Charity Donation Sorting & Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_code",
+                    "type": "short_text",
+                    "label": "Manifest Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "partner_id",
+                    "type": "linked_record",
+                    "label": "Partner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:partners",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dock_location",
+                    "type": "short_text",
+                    "label": "Dock Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_count",
+                    "type": "number",
+                    "label": "Item Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units_promised",
+                    "type": "number",
+                    "label": "Total Units Promised",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units_collected",
+                    "type": "number",
+                    "label": "Total Units Collected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_from_status",
+                    "type": "short_text",
+                    "label": "Archived From Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collection Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collection-manifests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Collection Manifests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collection-manifests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collection Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collection-manifests",
+                                "titleField": "manifest_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "logistics-costs",
+            "title": "Logistics Costs",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"logistics_costs\" in FL-187 · Charity Donation Sorting & Distribution.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Logistics Costs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-187-charity-donation-sorting-app",
+                    "table": "logistics_costs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "cost_code": "cost_code",
+                        "manifest_id": "manifest_id",
+                        "partner_id": "partner_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "cost_type": "cost_type",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "notes": "notes",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "voided_by": "voided_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-187 · Charity Donation Sorting & Distribution application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Logistics Costs",
+                    "description": "Read-only reporting view bound to SQLite table \"logistics_costs\" in FL-187 · Charity Donation Sorting & Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_code",
+                    "type": "short_text",
+                    "label": "Cost Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_id",
+                    "type": "linked_record",
+                    "label": "Manifest",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:collection-manifests",
+                        "displayFieldIds": [
+                            "manifest_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "partner_id",
+                    "type": "linked_record",
+                    "label": "Partner",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:partners",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_type",
+                    "type": "short_text",
+                    "label": "Cost Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Logistics Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:logistics-costs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Logistics Costs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:logistics-costs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Logistics Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:logistics-costs",
+                                "titleField": "cost_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-187-charity-donation-sorting-app",
+            "name": "FL-187 · Charity Donation Sorting & Distribution",
+            "description": "Warehouse volunteers sort donated goods into usable lots, label storage locations, match partner organisation requests, prepare collection manifests, and record partial pickups while keeping remaining demand separate from stock awaiting assessment.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-187-charity-donation-sorting-forms",
+            "name": "FL-187 · Charity Donation Sorting & Distribution Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-187 · Charity Donation Sorting & Distribution's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-187-charity-donation-sorting-app",
+                "linkedSoftnAppId": "@packApp:fl-187-charity-donation-sorting-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "grades",
+                    "displayName": "Grades",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "locations",
+                    "displayName": "Locations",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "partners",
+                    "displayName": "Partners",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "donations",
+                    "displayName": "Donations",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lots",
+                    "displayName": "Lots",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requests",
+                    "displayName": "Requests",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pickups",
+                    "displayName": "Pickups",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collection-manifests",
+                    "displayName": "Collection Manifests",
+                    "sortOrder": 8,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "logistics-costs",
+                    "displayName": "Logistics Costs",
+                    "sortOrder": 9,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_grades",
+                    "kind": "chart",
+                    "name": "Total Grades",
+                    "spec": {
+                        "formId": "@pack:grades",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_grades",
+                    "kind": "chart",
+                    "name": "Grades by Status",
+                    "spec": {
+                        "formId": "@pack:grades",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_locations",
+                    "kind": "chart",
+                    "name": "Total Locations",
+                    "spec": {
+                        "formId": "@pack:locations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_locations",
+                    "kind": "chart",
+                    "name": "Locations by Status",
+                    "spec": {
+                        "formId": "@pack:locations",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_partners",
+                    "kind": "chart",
+                    "name": "Total Partners",
+                    "spec": {
+                        "formId": "@pack:partners",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_donations",
+                    "kind": "chart",
+                    "name": "Total Donations",
+                    "spec": {
+                        "formId": "@pack:donations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Grades by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Locations",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:locations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Locations by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:locations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Partners",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:partners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Donations",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:donations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "partners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "partners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "donations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "donations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collection-manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collection-manifests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "logistics-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "logistics-costs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "partners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "partners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "donations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "donations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collection-manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collection-manifests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "logistics-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "logistics-costs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

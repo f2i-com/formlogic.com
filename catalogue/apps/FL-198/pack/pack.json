@@ -1,0 +1,38 @@
+{
+  "id": "fl-198-exhibition-stand-orders",
+  "slug": "fl-198-exhibition-stand-orders",
+  "catalogueId": "FL-198",
+  "name": "Exhibition Stand Orders & Contractor Access",
+  "shortName": "Exhibition Stand Orders & Contractor Access",
+  "description": "Issue stand-specific exhibition order forms for furniture, signage, power and AV extras, coordinate contractor loading-dock arrival windows, generate supplier work lists where cancelling one exhibitor's furniture removes only their units, and give exhibitors private visibility of their own accepted extras and delivery times.",
+  "icon": "LayoutGrid",
+  "category": "Events & entertainment",
+  "tags": [
+    "trade show",
+    "exhibitor services"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-198-exhibition-stand-orders.softn",
+  "softnArchiveSha256": "f02a910561332f4c8e43a0e01abf91082ac442cf6f1ad300c61bd1986bc96a07",
+  "softnPackAppId": "fl-198-exhibition-stand-orders-app",
+  "formsPackAppId": "fl-198-exhibition-stand-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "exhibitors",
+    "stands",
+    "services",
+    "orders",
+    "contractors",
+    "access_slots",
+    "supplier_dispatches"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "fl-212-domain-hosting-renewals",
+  "slug": "fl-212-domain-hosting-renewals",
+  "catalogueId": "FL-212",
+  "name": "Domain Name & Hosting Renewal Register",
+  "shortName": "Domain Name & Hosting Renewal Register",
+  "description": "Web agencies track domain registrations, hosting plans and client ownership across providers. A renewal calendar identifies decisions needed before the provider's renewal date. Staff record approval, actual renewal and the next due date without storing registrar credentials.",
+  "icon": "Globe",
+  "category": "IT & digital services",
+  "tags": [
+    "web hosting",
+    "domain expiry"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-212-domain-hosting-renewals.softn",
+  "softnArchiveSha256": "66fe6c3e6b571bdc2800b3ef97b8eb8ab71f821b57dae18603ccb0a7a3734995",
+  "softnPackAppId": "fl-212-domain-hosting-renewals-app",
+  "formsPackAppId": "fl-212-domain-hosting-renewals-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "providers",
+    "clients",
+    "domains",
+    "services",
+    "decisions",
+    "renewals",
+    "renewal_payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

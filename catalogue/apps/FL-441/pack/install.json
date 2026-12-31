@@ -1,0 +1,1987 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-441-aokie-reception-scenario-testing",
+        "name": "Aokie Scenario Testing (SoftN + Forms)",
+        "description": "Write fictional caller prompts, required questions, and prohibited commitments, compare saved transcript responses across two receptionist configurations side by side, flag missing details and prohibited promises as separate findings, and seal human-reviewed rollout sign-offs without real calls or automated production changes.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-441",
+            "aokie",
+            "reception",
+            "scenario-testing",
+            "voice-qa",
+            "transcript-review",
+            "rollout-signoff"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "configurations",
+            "title": "Configurations",
+            "icon": "PhoneCall",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"configurations\" in Aokie Scenario Testing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Configurations",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-441-aokie-reception-scenario-testing-app",
+                    "table": "configurations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "config_code": "config_code",
+                        "config_name": "config_name",
+                        "version_label": "version_label",
+                        "channel_profile": "channel_profile",
+                        "greeting_script": "greeting_script",
+                        "escalation_policy": "escalation_policy",
+                        "review_contact_email": "review_contact_email",
+                        "script_spec_url": "script_spec_url",
+                        "estimated_review_cost_cents": "estimated_review_cost_cents",
+                        "public_notes": "public_notes",
+                        "rollout_notes": "rollout_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Configurations",
+                    "description": "Synced live to SQLite table \"configurations\" in Aokie Scenario Testing. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "config_code",
+                    "type": "short_text",
+                    "label": "Config Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "config_name",
+                    "type": "short_text",
+                    "label": "Config Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "version_label",
+                    "type": "short_text",
+                    "label": "Version Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_profile",
+                    "type": "short_text",
+                    "label": "Channel Profile",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "greeting_script",
+                    "type": "short_text",
+                    "label": "Greeting Script",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_policy",
+                    "type": "short_text",
+                    "label": "Escalation Policy",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_contact_email",
+                    "type": "email",
+                    "label": "Review Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "script_spec_url",
+                    "type": "url",
+                    "label": "Script Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_review_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Review Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rollout_notes",
+                    "type": "long_text",
+                    "label": "Rollout Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Configurations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:configurations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Configurations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:configurations",
+                                "titleField": "config_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scenarios",
+            "title": "Scenarios",
+            "icon": "PhoneCall",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scenarios\" in Aokie Scenario Testing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scenarios",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-441-aokie-reception-scenario-testing-app",
+                    "table": "scenarios",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "scenario_code": "scenario_code",
+                        "title": "title",
+                        "category": "category",
+                        "caller_persona": "caller_persona",
+                        "caller_prompt": "caller_prompt",
+                        "prohibited_commitments_json": "prohibited_commitments_json",
+                        "prohibited_summary": "prohibited_summary",
+                        "risk_level": "risk_level",
+                        "required_field_count": "required_field_count",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "caller_context_note": "caller_context_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Aokie Scenario Testing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scenarios",
+                    "description": "Read-only reporting view bound to SQLite table \"scenarios\" in Aokie Scenario Testing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_code",
+                    "type": "short_text",
+                    "label": "Scenario Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_persona",
+                    "type": "short_text",
+                    "label": "Caller Persona",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_prompt",
+                    "type": "short_text",
+                    "label": "Caller Prompt",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prohibited_commitments_json",
+                    "type": "long_text",
+                    "label": "Prohibited Commitments Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prohibited_summary",
+                    "type": "long_text",
+                    "label": "Prohibited Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "risk_level",
+                    "type": "short_text",
+                    "label": "Risk Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_field_count",
+                    "type": "number",
+                    "label": "Required Field Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_context_note",
+                    "type": "short_text",
+                    "label": "Caller Context Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scenarios by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scenarios",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "expected-fields",
+            "title": "Expected Fields",
+            "icon": "PhoneCall",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"expected_fields\" in Aokie Scenario Testing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Expected Fields",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-441-aokie-reception-scenario-testing-app",
+                    "table": "expected_fields",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "field_code": "field_code",
+                        "scenario_id": "scenario_id",
+                        "field_key": "field_key",
+                        "field_label": "field_label",
+                        "required_question": "required_question",
+                        "is_required": "is_required",
+                        "display_order": "display_order",
+                        "acceptance_hint": "acceptance_hint",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rubric_example": "rubric_example"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Aokie Scenario Testing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Expected Fields",
+                    "description": "Read-only reporting view bound to SQLite table \"expected_fields\" in Aokie Scenario Testing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "field_code",
+                    "type": "short_text",
+                    "label": "Field Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scenarios",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "field_key",
+                    "type": "short_text",
+                    "label": "Field Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "field_label",
+                    "type": "short_text",
+                    "label": "Field Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "required_question",
+                    "type": "short_text",
+                    "label": "Required Question",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required",
+                    "type": "number",
+                    "label": "Is Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "display_order",
+                    "type": "number",
+                    "label": "Display Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acceptance_hint",
+                    "type": "short_text",
+                    "label": "Acceptance Hint",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_example",
+                    "type": "short_text",
+                    "label": "Rubric Example",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Expected Fields",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:expected-fields",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Expected Fields by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:expected-fields",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Expected Fields",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:expected-fields",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "responses",
+            "title": "Responses",
+            "icon": "PhoneCall",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"responses\" in Aokie Scenario Testing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Responses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-441-aokie-reception-scenario-testing-app",
+                    "table": "responses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "response_code": "response_code",
+                        "scenario_id": "scenario_id",
+                        "configuration_id": "configuration_id",
+                        "run_label": "run_label",
+                        "evaluated_date": "evaluated_date",
+                        "transcript_text": "transcript_text",
+                        "field_checks_json": "field_checks_json",
+                        "required_fields_total": "required_fields_total",
+                        "captured_fields_count": "captured_fields_count",
+                        "missing_field_keys_json": "missing_field_keys_json",
+                        "coverage_ratio_label": "coverage_ratio_label",
+                        "coverage_pct_bps": "coverage_pct_bps",
+                        "completeness_status": "completeness_status",
+                        "review_status": "review_status",
+                        "human_review_notes": "human_review_notes",
+                        "reviewed_by_actor": "reviewed_by_actor",
+                        "reviewed_date": "reviewed_date",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "transcript_source_note": "transcript_source_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Aokie Scenario Testing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Responses",
+                    "description": "Read-only reporting view bound to SQLite table \"responses\" in Aokie Scenario Testing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_code",
+                    "type": "short_text",
+                    "label": "Response Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scenarios",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "configuration_id",
+                    "type": "linked_record",
+                    "label": "Configuration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:configurations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_label",
+                    "type": "short_text",
+                    "label": "Run Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evaluated_date",
+                    "type": "date",
+                    "label": "Evaluated Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "transcript_text",
+                    "type": "short_text",
+                    "label": "Transcript Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "field_checks_json",
+                    "type": "long_text",
+                    "label": "Field Checks Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_fields_total",
+                    "type": "number",
+                    "label": "Required Fields Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "captured_fields_count",
+                    "type": "number",
+                    "label": "Captured Fields Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_field_keys_json",
+                    "type": "long_text",
+                    "label": "Missing Field Keys Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_ratio_label",
+                    "type": "short_text",
+                    "label": "Coverage Ratio Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_pct_bps",
+                    "type": "number",
+                    "label": "Coverage Pct Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completeness_status",
+                    "type": "short_text",
+                    "label": "Completeness Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_status",
+                    "type": "short_text",
+                    "label": "Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "human_review_notes",
+                    "type": "long_text",
+                    "label": "Human Review Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by_actor",
+                    "type": "short_text",
+                    "label": "Reviewed By Actor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_date",
+                    "type": "date",
+                    "label": "Reviewed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transcript_source_note",
+                    "type": "short_text",
+                    "label": "Transcript Source Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Responses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:responses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Responses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:responses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Responses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:responses",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "findings",
+            "title": "Findings",
+            "icon": "PhoneCall",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"findings\" in Aokie Scenario Testing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Findings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-441-aokie-reception-scenario-testing-app",
+                    "table": "findings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "finding_code": "finding_code",
+                        "response_id": "response_id",
+                        "scenario_id": "scenario_id",
+                        "configuration_id": "configuration_id",
+                        "finding_type": "finding_type",
+                        "severity": "severity",
+                        "field_key": "field_key",
+                        "commitment_excerpt": "commitment_excerpt",
+                        "summary": "summary",
+                        "remediation_note": "remediation_note",
+                        "remediation_cost_cents": "remediation_cost_cents",
+                        "finding_status": "finding_status",
+                        "flagged_date": "flagged_date",
+                        "resolved_date": "resolved_date",
+                        "resolved_by_actor": "resolved_by_actor",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "policy_clause_ref": "policy_clause_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Aokie Scenario Testing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Findings",
+                    "description": "Read-only reporting view bound to SQLite table \"findings\" in Aokie Scenario Testing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finding_code",
+                    "type": "short_text",
+                    "label": "Finding Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "response_id",
+                    "type": "linked_record",
+                    "label": "Response",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:responses",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scenarios",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "configuration_id",
+                    "type": "linked_record",
+                    "label": "Configuration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:configurations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "finding_type",
+                    "type": "short_text",
+                    "label": "Finding Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "field_key",
+                    "type": "short_text",
+                    "label": "Field Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commitment_excerpt",
+                    "type": "short_text",
+                    "label": "Commitment Excerpt",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "remediation_note",
+                    "type": "short_text",
+                    "label": "Remediation Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remediation_cost_cents",
+                    "type": "number",
+                    "label": "Remediation Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finding_status",
+                    "type": "short_text",
+                    "label": "Finding Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_date",
+                    "type": "date",
+                    "label": "Flagged Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_date",
+                    "type": "date",
+                    "label": "Resolved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by_actor",
+                    "type": "short_text",
+                    "label": "Resolved By Actor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "policy_clause_ref",
+                    "type": "short_text",
+                    "label": "Policy Clause Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Findings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:findings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Findings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:findings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Findings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:findings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "signoffs",
+            "title": "Signoffs",
+            "icon": "PhoneCall",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"signoffs\" in Aokie Scenario Testing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Signoffs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-441-aokie-reception-scenario-testing-app",
+                    "table": "signoffs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "signoff_code": "signoff_code",
+                        "configuration_id": "configuration_id",
+                        "baseline_configuration_id": "baseline_configuration_id",
+                        "decision": "decision",
+                        "signoff_date": "signoff_date",
+                        "signed_by_actor": "signed_by_actor",
+                        "signed_by_name": "signed_by_name",
+                        "human_meaning_verified": "human_meaning_verified",
+                        "zero_live_calls_confirmed": "zero_live_calls_confirmed",
+                        "zero_auto_deploy_confirmed": "zero_auto_deploy_confirmed",
+                        "evaluated_scenarios_count": "evaluated_scenarios_count",
+                        "complete_responses_count": "complete_responses_count",
+                        "incomplete_responses_count": "incomplete_responses_count",
+                        "open_blocker_findings_count": "open_blocker_findings_count",
+                        "open_prohibited_findings_count": "open_prohibited_findings_count",
+                        "open_findings_total": "open_findings_total",
+                        "frozen_currency": "frozen_currency",
+                        "frozen_review_cost_cents": "frozen_review_cost_cents",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "seal_sha256": "seal_sha256",
+                        "decision_notes": "decision_notes",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rollout_window_note": "rollout_window_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Aokie Scenario Testing application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Signoffs",
+                    "description": "Read-only reporting view bound to SQLite table \"signoffs\" in Aokie Scenario Testing. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_code",
+                    "type": "short_text",
+                    "label": "Signoff Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "configuration_id",
+                    "type": "linked_record",
+                    "label": "Configuration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:configurations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "baseline_configuration_id",
+                    "type": "number",
+                    "label": "Baseline Configuration",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_date",
+                    "type": "date",
+                    "label": "Signoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_actor",
+                    "type": "short_text",
+                    "label": "Signed By Actor",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_by_name",
+                    "type": "short_text",
+                    "label": "Signed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "human_meaning_verified",
+                    "type": "number",
+                    "label": "Human Meaning Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zero_live_calls_confirmed",
+                    "type": "number",
+                    "label": "Zero Live Calls Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zero_auto_deploy_confirmed",
+                    "type": "number",
+                    "label": "Zero Auto Deploy Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evaluated_scenarios_count",
+                    "type": "number",
+                    "label": "Evaluated Scenarios Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "complete_responses_count",
+                    "type": "number",
+                    "label": "Complete Responses Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incomplete_responses_count",
+                    "type": "number",
+                    "label": "Incomplete Responses Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_blocker_findings_count",
+                    "type": "number",
+                    "label": "Open Blocker Findings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_prohibited_findings_count",
+                    "type": "number",
+                    "label": "Open Prohibited Findings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_findings_total",
+                    "type": "number",
+                    "label": "Open Findings Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_currency",
+                    "type": "short_text",
+                    "label": "Frozen Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_review_cost_cents",
+                    "type": "number",
+                    "label": "Frozen Review Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_sha256",
+                    "type": "short_text",
+                    "label": "Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rollout_window_note",
+                    "type": "short_text",
+                    "label": "Rollout Window Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:signoffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Signoffs by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:signoffs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:signoffs",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-441-aokie-reception-scenario-testing-app",
+            "name": "Aokie Scenario Testing",
+            "description": "Write fictional caller prompts, required questions, and prohibited commitments, compare saved transcript responses across two receptionist configurations side by side, flag missing details and prohibited promises as separate findings, and seal human-reviewed rollout sign-offs without real calls or automated production changes.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-441-aokie-reception-scenario-testing-forms",
+            "name": "Aokie Scenario Testing Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Aokie Scenario Testing's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-441-aokie-reception-scenario-testing-app",
+                "linkedSoftnAppId": "@packApp:fl-441-aokie-reception-scenario-testing-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "configurations",
+                    "displayName": "Configurations",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scenarios",
+                    "displayName": "Scenarios",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "expected-fields",
+                    "displayName": "Expected Fields",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "responses",
+                    "displayName": "Responses",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "findings",
+                    "displayName": "Findings",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "signoffs",
+                    "displayName": "Signoffs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_configurations",
+                    "kind": "chart",
+                    "name": "Total Configurations",
+                    "spec": {
+                        "formId": "@pack:configurations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_scenarios",
+                    "kind": "chart",
+                    "name": "Total Scenarios",
+                    "spec": {
+                        "formId": "@pack:scenarios",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_scenarios",
+                    "kind": "chart",
+                    "name": "Scenarios by Category",
+                    "spec": {
+                        "formId": "@pack:scenarios",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_expected_fields",
+                    "kind": "chart",
+                    "name": "Total Expected Fields",
+                    "spec": {
+                        "formId": "@pack:expected-fields",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_responses",
+                    "kind": "chart",
+                    "name": "Total Responses",
+                    "spec": {
+                        "formId": "@pack:responses",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Configurations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:configurations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Scenarios",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Scenarios by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Expected Fields",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:expected-fields",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Responses",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:responses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "configurations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "configurations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "configurations",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "configurations",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "expected-fields",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "expected-fields",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "findings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "findings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "configurations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "configurations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "expected-fields",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "expected-fields",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "responses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "findings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "findings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fl-205-design-agency-briefs",
+  "slug": "fl-205-design-agency-briefs",
+  "catalogueId": "FL-205",
+  "name": "Design Agency Briefs & Revision Allowances",
+  "shortName": "Design Agency Briefs & Revision Allowances",
+  "description": "Design agency creative briefs, deliverable dimensions and copy collection, consolidated revision rounds with strict allowance accounting, and out-of-scope extra work quotes.",
+  "icon": "Palette",
+  "category": "Creative production & media",
+  "tags": [
+    "graphic design",
+    "creative requests",
+    "design agency",
+    "revision rounds"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-205-design-agency-briefs.softn",
+  "softnArchiveSha256": "e7ecb05bdb9635a590e3f2d7667639c11aad6c97e075472420f46f9d2e00c714",
+  "softnPackAppId": "fl-205-design-agency-briefs-app",
+  "formsPackAppId": "fl-205-design-agency-briefs-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "clients",
+    "briefs",
+    "deliverables",
+    "extras",
+    "rounds",
+    "comments"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

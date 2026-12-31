@@ -1,0 +1,66 @@
+{
+    "id": "fl-403-farm-gate-pick-your-own-visits",
+    "slug": "fl-403-farm-gate-pick-your-own-visits",
+    "catalogueId": "FL-403",
+    "name": "Farm Gate Pick-Your-Own Visits",
+    "shortName": "Farm Gate Pick-Your-Own Visits",
+    "description": "Allocate visitor parties across orchard and berry picking blocks, reserve containers with certified tare weights, record and reweigh variable-weight harvests, and issue sealed actual-weight checkout summaries.",
+    "icon": "Sprout",
+    "category": "Rural contractors and growers",
+    "tags": [
+        "fl-403",
+        "farm-gate",
+        "pick-your-own",
+        "orchard",
+        "berry-farm",
+        "tare-weight",
+        "weigh-out"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-403-farm-gate-pick-your-own-visits.softn",
+    "softnArchiveSha256": "77bca1ec5bc06708f585dc8e632ece943f883584ffae623eabf830ef07d5e23b",
+    "softnPackAppId": "fl-403-farm-gate-pick-your-own-visits-app",
+    "formsPackAppId": "fl-403-farm-gate-pick-your-own-visits-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "picking_blocks": 3,
+            "basket_tares": 3,
+            "visit_sessions": 3,
+            "visitor_parties": 5,
+            "basket_reservations": 5,
+            "weigh_outs": 4
+        }
+    },
+    "tables": [
+        "picking_blocks",
+        "basket_tares",
+        "visit_sessions",
+        "visitor_parties",
+        "basket_reservations",
+        "weigh_outs"
+    ],
+    "writableTables": [
+        "picking_blocks"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

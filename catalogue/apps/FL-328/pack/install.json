@@ -1,0 +1,1933 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-328-personalised-print-data-preflight",
+        "name": "Personalised Print Data Preflight (SoftN + Forms)",
+        "description": "Join a recipient data file to a fixed print template revision. Preview missing fields, duplicate record keys, text overflow and the longest entries before producing a press-ready print manifest.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-328"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "templates",
+            "title": "Templates",
+            "icon": "Printer",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"templates\" in Personalised Print Data Preflight.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Templates",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-328-personalised-print-data-preflight-app",
+                    "table": "templates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "template_code": "template_code",
+                        "template_name": "template_name",
+                        "product_type": "product_type",
+                        "sheet_dimensions": "sheet_dimensions",
+                        "template_revision": "template_revision",
+                        "record_key_field": "record_key_field",
+                        "spec_url": "spec_url",
+                        "notes": "notes",
+                        "billing_account_ref": "billing_account_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Templates",
+                    "description": "Synced live to SQLite table \"templates\" in Personalised Print Data Preflight. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "template_code",
+                    "type": "short_text",
+                    "label": "Template Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "template_name",
+                    "type": "short_text",
+                    "label": "Template Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_type",
+                    "type": "short_text",
+                    "label": "Product Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_dimensions",
+                    "type": "short_text",
+                    "label": "Sheet Dimensions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "template_revision",
+                    "type": "short_text",
+                    "label": "Template Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "record_key_field",
+                    "type": "short_text",
+                    "label": "Record Key Field",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_account_ref",
+                    "type": "short_text",
+                    "label": "Billing Account Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Templates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:templates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Templates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:templates",
+                                "titleField": "template_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "template-fields",
+            "title": "Template Fields",
+            "icon": "Printer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"template_fields\" in Personalised Print Data Preflight.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Template Fields",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-328-personalised-print-data-preflight-app",
+                    "table": "template_fields",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "template_id": "template_id",
+                        "field_code": "field_code",
+                        "field_key": "field_key",
+                        "field_label": "field_label",
+                        "field_type": "field_type",
+                        "is_required": "is_required",
+                        "max_chars": "max_chars",
+                        "max_lines": "max_lines",
+                        "allow_multiline": "allow_multiline",
+                        "sample_value": "sample_value",
+                        "display_order": "display_order",
+                        "status": "status",
+                        "notes": "notes",
+                        "font_slot_ref": "font_slot_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Personalised Print Data Preflight application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Template Fields",
+                    "description": "Read-only reporting view bound to SQLite table \"template_fields\" in Personalised Print Data Preflight. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "template_id",
+                    "type": "linked_record",
+                    "label": "Template",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:templates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "field_code",
+                    "type": "short_text",
+                    "label": "Field Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "field_key",
+                    "type": "short_text",
+                    "label": "Field Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "field_label",
+                    "type": "short_text",
+                    "label": "Field Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "field_type",
+                    "type": "short_text",
+                    "label": "Field Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required",
+                    "type": "number",
+                    "label": "Is Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_chars",
+                    "type": "number",
+                    "label": "Max Chars",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_lines",
+                    "type": "number",
+                    "label": "Max Lines",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_multiline",
+                    "type": "number",
+                    "label": "Allow Multiline",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_value",
+                    "type": "short_text",
+                    "label": "Sample Value",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "display_order",
+                    "type": "number",
+                    "label": "Display Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "font_slot_ref",
+                    "type": "short_text",
+                    "label": "Font Slot Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Template Fields",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:template-fields",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Template Fields by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:template-fields",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Template Fields",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:template-fields",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "preflight-rules",
+            "title": "Preflight Rules",
+            "icon": "Printer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"preflight_rules\" in Personalised Print Data Preflight.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Preflight Rules",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-328-personalised-print-data-preflight-app",
+                    "table": "preflight_rules",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "template_id": "template_id",
+                        "field_id": "field_id",
+                        "rule_code": "rule_code",
+                        "rule_name": "rule_name",
+                        "rule_type": "rule_type",
+                        "target_field_key": "target_field_key",
+                        "threshold_int": "threshold_int",
+                        "pattern_value": "pattern_value",
+                        "severity": "severity",
+                        "is_enabled": "is_enabled",
+                        "status": "status",
+                        "notes": "notes",
+                        "rule_group_ref": "rule_group_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Personalised Print Data Preflight application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Preflight Rules",
+                    "description": "Read-only reporting view bound to SQLite table \"preflight_rules\" in Personalised Print Data Preflight. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "template_id",
+                    "type": "linked_record",
+                    "label": "Template",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:templates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "field_id",
+                    "type": "linked_record",
+                    "label": "Field",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:template-fields",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rule_code",
+                    "type": "short_text",
+                    "label": "Rule Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_name",
+                    "type": "short_text",
+                    "label": "Rule Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_type",
+                    "type": "short_text",
+                    "label": "Rule Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_field_key",
+                    "type": "short_text",
+                    "label": "Target Field Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "threshold_int",
+                    "type": "number",
+                    "label": "Threshold Int",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pattern_value",
+                    "type": "short_text",
+                    "label": "Pattern Value",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_enabled",
+                    "type": "number",
+                    "label": "Is Enabled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_group_ref",
+                    "type": "short_text",
+                    "label": "Rule Group Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Preflight Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preflight-rules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Preflight Rules by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preflight-rules",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Preflight Rules",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:preflight-rules",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "proof-versions",
+            "title": "Proof Versions",
+            "icon": "Printer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"proof_versions\" in Personalised Print Data Preflight.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Proof Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-328-personalised-print-data-preflight-app",
+                    "table": "proof_versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "proof_code": "proof_code",
+                        "template_id": "template_id",
+                        "template_revision_snapshot": "template_revision_snapshot",
+                        "version_number": "version_number",
+                        "batch_label": "batch_label",
+                        "source_file_name": "source_file_name",
+                        "preflight_date": "preflight_date",
+                        "status": "status",
+                        "total_rows_count": "total_rows_count",
+                        "ready_rows_count": "ready_rows_count",
+                        "blocked_rows_count": "blocked_rows_count",
+                        "warning_rows_count": "warning_rows_count",
+                        "excluded_rows_count": "excluded_rows_count",
+                        "total_issues_count": "total_issues_count",
+                        "missing_field_issues_count": "missing_field_issues_count",
+                        "duplicate_key_issues_count": "duplicate_key_issues_count",
+                        "overflow_issues_count": "overflow_issues_count",
+                        "other_issues_count": "other_issues_count",
+                        "longest_entry_summary_json": "longest_entry_summary_json",
+                        "estimated_print_cost_cents": "estimated_print_cost_cents",
+                        "approved_at": "approved_at",
+                        "approved_by_id": "approved_by_id",
+                        "approved_by_name": "approved_by_name",
+                        "closed_reason": "closed_reason",
+                        "notes": "notes",
+                        "data_checksum_ref": "data_checksum_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Personalised Print Data Preflight application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Proof Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"proof_versions\" in Personalised Print Data Preflight. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_code",
+                    "type": "short_text",
+                    "label": "Proof Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "template_id",
+                    "type": "linked_record",
+                    "label": "Template",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:templates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "template_revision_snapshot",
+                    "type": "short_text",
+                    "label": "Template Revision Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "version_number",
+                    "type": "number",
+                    "label": "Version Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_label",
+                    "type": "short_text",
+                    "label": "Batch Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_file_name",
+                    "type": "short_text",
+                    "label": "Source File Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preflight_date",
+                    "type": "date",
+                    "label": "Preflight Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_rows_count",
+                    "type": "number",
+                    "label": "Total Rows Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ready_rows_count",
+                    "type": "number",
+                    "label": "Ready Rows Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocked_rows_count",
+                    "type": "number",
+                    "label": "Blocked Rows Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warning_rows_count",
+                    "type": "number",
+                    "label": "Warning Rows Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_rows_count",
+                    "type": "number",
+                    "label": "Excluded Rows Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_issues_count",
+                    "type": "number",
+                    "label": "Total Issues Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_field_issues_count",
+                    "type": "number",
+                    "label": "Missing Field Issues Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_key_issues_count",
+                    "type": "number",
+                    "label": "Duplicate Key Issues Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overflow_issues_count",
+                    "type": "number",
+                    "label": "Overflow Issues Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "other_issues_count",
+                    "type": "number",
+                    "label": "Other Issues Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "longest_entry_summary_json",
+                    "type": "long_text",
+                    "label": "Longest Entry Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_print_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Print Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_id",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_reason",
+                    "type": "long_text",
+                    "label": "Closed Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "data_checksum_ref",
+                    "type": "short_text",
+                    "label": "Data Checksum Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Proof Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proof-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Proof Versions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proof-versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Proof Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:proof-versions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "input-rows",
+            "title": "Input Rows",
+            "icon": "Printer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"input_rows\" in Personalised Print Data Preflight.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Input Rows",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-328-personalised-print-data-preflight-app",
+                    "table": "input_rows",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "row_code": "row_code",
+                        "proof_version_id": "proof_version_id",
+                        "template_id": "template_id",
+                        "row_number": "row_number",
+                        "record_key": "record_key",
+                        "recipient_name": "recipient_name",
+                        "row_data_json": "row_data_json",
+                        "row_status": "row_status",
+                        "issue_count": "issue_count",
+                        "blocker_count": "blocker_count",
+                        "warning_count": "warning_count",
+                        "issues_json": "issues_json",
+                        "longest_field_key": "longest_field_key",
+                        "longest_field_chars": "longest_field_chars",
+                        "excluded_reason": "excluded_reason",
+                        "notes": "notes",
+                        "source_line_ref": "source_line_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Personalised Print Data Preflight application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Input Rows",
+                    "description": "Read-only reporting view bound to SQLite table \"input_rows\" in Personalised Print Data Preflight. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "row_code",
+                    "type": "short_text",
+                    "label": "Row Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_version_id",
+                    "type": "linked_record",
+                    "label": "Proof Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:proof-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "template_id",
+                    "type": "linked_record",
+                    "label": "Template",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:templates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "row_number",
+                    "type": "number",
+                    "label": "Row Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "record_key",
+                    "type": "short_text",
+                    "label": "Record Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_name",
+                    "type": "short_text",
+                    "label": "Recipient Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "row_data_json",
+                    "type": "long_text",
+                    "label": "Row Data Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "row_status",
+                    "type": "short_text",
+                    "label": "Row Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_count",
+                    "type": "number",
+                    "label": "Issue Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocker_count",
+                    "type": "number",
+                    "label": "Blocker Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warning_count",
+                    "type": "number",
+                    "label": "Warning Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issues_json",
+                    "type": "long_text",
+                    "label": "Issues Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "longest_field_key",
+                    "type": "short_text",
+                    "label": "Longest Field Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "longest_field_chars",
+                    "type": "number",
+                    "label": "Longest Field Chars",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_reason",
+                    "type": "long_text",
+                    "label": "Excluded Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_line_ref",
+                    "type": "short_text",
+                    "label": "Source Line Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Input Rows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:input-rows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Input Rows",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:input-rows",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "row_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "print-manifests",
+            "title": "Print Manifests",
+            "icon": "Printer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"print_manifests\" in Personalised Print Data Preflight.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Print Manifests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-328-personalised-print-data-preflight-app",
+                    "table": "print_manifests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "manifest_code": "manifest_code",
+                        "proof_version_id": "proof_version_id",
+                        "template_id": "template_id",
+                        "template_revision_snapshot": "template_revision_snapshot",
+                        "manifest_name": "manifest_name",
+                        "manifest_mode": "manifest_mode",
+                        "manifest_date": "manifest_date",
+                        "included_rows_count": "included_rows_count",
+                        "excluded_blocked_count": "excluded_blocked_count",
+                        "excluded_manual_count": "excluded_manual_count",
+                        "total_source_rows_count": "total_source_rows_count",
+                        "unit_print_cost_cents": "unit_print_cost_cents",
+                        "estimated_print_cost_cents": "estimated_print_cost_cents",
+                        "manifest_checksum": "manifest_checksum",
+                        "snapshot_fields_json": "snapshot_fields_json",
+                        "snapshot_rows_json": "snapshot_rows_json",
+                        "status": "status",
+                        "issued_by_id": "issued_by_id",
+                        "issued_by_name": "issued_by_name",
+                        "dispatched_at": "dispatched_at",
+                        "voided_at": "voided_at",
+                        "voided_reason": "voided_reason",
+                        "notes": "notes",
+                        "press_job_ref": "press_job_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Personalised Print Data Preflight application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Print Manifests",
+                    "description": "Read-only reporting view bound to SQLite table \"print_manifests\" in Personalised Print Data Preflight. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_code",
+                    "type": "short_text",
+                    "label": "Manifest Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_version_id",
+                    "type": "linked_record",
+                    "label": "Proof Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:proof-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "template_id",
+                    "type": "linked_record",
+                    "label": "Template",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:templates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "template_revision_snapshot",
+                    "type": "short_text",
+                    "label": "Template Revision Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_name",
+                    "type": "short_text",
+                    "label": "Manifest Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_mode",
+                    "type": "short_text",
+                    "label": "Manifest Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_date",
+                    "type": "date",
+                    "label": "Manifest Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "included_rows_count",
+                    "type": "number",
+                    "label": "Included Rows Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_blocked_count",
+                    "type": "number",
+                    "label": "Excluded Blocked Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_manual_count",
+                    "type": "number",
+                    "label": "Excluded Manual Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_source_rows_count",
+                    "type": "number",
+                    "label": "Total Source Rows Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_print_cost_cents",
+                    "type": "number",
+                    "label": "Unit Print Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_print_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Print Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_checksum",
+                    "type": "short_text",
+                    "label": "Manifest Checksum",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_fields_json",
+                    "type": "long_text",
+                    "label": "Snapshot Fields Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_rows_json",
+                    "type": "long_text",
+                    "label": "Snapshot Rows Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_id",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_name",
+                    "type": "short_text",
+                    "label": "Issued By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_at",
+                    "type": "short_text",
+                    "label": "Dispatched At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_reason",
+                    "type": "long_text",
+                    "label": "Voided Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "press_job_ref",
+                    "type": "short_text",
+                    "label": "Press Job Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Print Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:print-manifests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Print Manifests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:print-manifests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Print Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:print-manifests",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-328-personalised-print-data-preflight-app",
+            "name": "Personalised Print Data Preflight",
+            "description": "Join a recipient data file to a fixed print template revision. Preview missing fields, duplicate record keys, text overflow and the longest entries before producing a press-ready print manifest.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-328-personalised-print-data-preflight-forms",
+            "name": "Personalised Print Data Preflight Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Personalised Print Data Preflight's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-328-personalised-print-data-preflight-app",
+                "linkedSoftnAppId": "@packApp:fl-328-personalised-print-data-preflight-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "templates",
+                    "displayName": "Templates",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "template-fields",
+                    "displayName": "Template Fields",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "preflight-rules",
+                    "displayName": "Preflight Rules",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "proof-versions",
+                    "displayName": "Proof Versions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "input-rows",
+                    "displayName": "Input Rows",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "print-manifests",
+                    "displayName": "Print Manifests",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_templates",
+                    "kind": "chart",
+                    "name": "Total Templates",
+                    "spec": {
+                        "formId": "@pack:templates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_template_fields",
+                    "kind": "chart",
+                    "name": "Total Template Fields",
+                    "spec": {
+                        "formId": "@pack:template-fields",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_template_fields",
+                    "kind": "chart",
+                    "name": "Template Fields by Status",
+                    "spec": {
+                        "formId": "@pack:template-fields",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_preflight_rules",
+                    "kind": "chart",
+                    "name": "Total Preflight Rules",
+                    "spec": {
+                        "formId": "@pack:preflight-rules",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_proof_versions",
+                    "kind": "chart",
+                    "name": "Total Proof Versions",
+                    "spec": {
+                        "formId": "@pack:proof-versions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Templates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:templates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Template Fields",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:template-fields",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Template Fields by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:template-fields",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Preflight Rules",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:preflight-rules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Proof Versions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:proof-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "templates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "templates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "templates",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "templates",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "template-fields",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "template-fields",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preflight-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preflight-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proof-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proof-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "input-rows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "input-rows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "print-manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "print-manifests",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "templates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "templates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "template-fields",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "template-fields",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preflight-rules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preflight-rules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proof-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proof-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "input-rows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "input-rows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "print-manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "print-manifests",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

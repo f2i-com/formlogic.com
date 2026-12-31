@@ -1,0 +1,2110 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-431-electronics-trade-in-grading-offers",
+        "name": "Electronics Trade-In Grading & Offers (SoftN + Forms)",
+        "description": "Apply versioned inspection rubrics to incoming second-hand electronics, calculate transparent deduplicated deductions against a staff-entered base price, assign device grades, and freeze time-limited acquisition offers until accepted or expired without accessing personal device contents.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-431",
+            "electronics-trade-in",
+            "device-grading",
+            "inspection-rubric",
+            "deductions",
+            "trade-in-offers",
+            "offer-expiry"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "grading-rubrics",
+            "title": "Grading Rubrics",
+            "icon": "Smartphone",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"grading_rubrics\" in Electronics Trade-In Grading & Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Grading Rubrics",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-431-electronics-trade-in-grading-offers-app",
+                    "table": "grading_rubrics",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rubric_code": "rubric_code",
+                        "rubric_family": "rubric_family",
+                        "version_number": "version_number",
+                        "title": "title",
+                        "device_category": "device_category",
+                        "currency": "currency",
+                        "grade_a_max_deduction_cents": "grade_a_max_deduction_cents",
+                        "grade_b_max_deduction_cents": "grade_b_max_deduction_cents",
+                        "grade_c_max_deduction_cents": "grade_c_max_deduction_cents",
+                        "default_expiry_hours": "default_expiry_hours",
+                        "effective_from": "effective_from",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "published_at": "published_at",
+                        "retired_at": "retired_at",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "benchmark_source_ref": "benchmark_source_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Electronics Trade-In Grading & Offers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Grading Rubrics",
+                    "description": "Read-only reporting view bound to SQLite table \"grading_rubrics\" in Electronics Trade-In Grading & Offers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_code",
+                    "type": "short_text",
+                    "label": "Rubric Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_family",
+                    "type": "short_text",
+                    "label": "Rubric Family",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "version_number",
+                    "type": "number",
+                    "label": "Version Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "device_category",
+                    "type": "short_text",
+                    "label": "Device Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_a_max_deduction_cents",
+                    "type": "number",
+                    "label": "Grade A Max Deduction (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_b_max_deduction_cents",
+                    "type": "number",
+                    "label": "Grade B Max Deduction (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_c_max_deduction_cents",
+                    "type": "number",
+                    "label": "Grade C Max Deduction (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_expiry_hours",
+                    "type": "date",
+                    "label": "Default Expiry Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_at",
+                    "type": "short_text",
+                    "label": "Published At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retired_at",
+                    "type": "short_text",
+                    "label": "Retired At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "benchmark_source_ref",
+                    "type": "short_text",
+                    "label": "Benchmark Source Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Grading Rubrics",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grading-rubrics",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Grading Rubrics by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grading-rubrics",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Grading Rubrics",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:grading-rubrics",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rubric-deductions",
+            "title": "Rubric Deductions",
+            "icon": "Smartphone",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rubric_deductions\" in Electronics Trade-In Grading & Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rubric Deductions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-431-electronics-trade-in-grading-offers-app",
+                    "table": "rubric_deductions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "deduction_code": "deduction_code",
+                        "rubric_id": "rubric_id",
+                        "finding_code": "finding_code",
+                        "category": "category",
+                        "label": "label",
+                        "deduction_cents": "deduction_cents",
+                        "severity": "severity",
+                        "grade_cap": "grade_cap",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "repair_part_sku": "repair_part_sku"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Electronics Trade-In Grading & Offers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rubric Deductions",
+                    "description": "Read-only reporting view bound to SQLite table \"rubric_deductions\" in Electronics Trade-In Grading & Offers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deduction_code",
+                    "type": "short_text",
+                    "label": "Deduction Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_id",
+                    "type": "linked_record",
+                    "label": "Rubric",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grading-rubrics",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "finding_code",
+                    "type": "short_text",
+                    "label": "Finding Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "deduction_cents",
+                    "type": "number",
+                    "label": "Deduction (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_cap",
+                    "type": "short_text",
+                    "label": "Grade Cap",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_part_sku",
+                    "type": "short_text",
+                    "label": "Repair Part SKU",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rubric Deductions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rubric-deductions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rubric Deductions by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rubric-deductions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rubric Deductions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rubric-deductions",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trade-in-devices",
+            "title": "Trade In Devices",
+            "icon": "Smartphone",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"trade_in_devices\" in Electronics Trade-In Grading & Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trade In Devices",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-431-electronics-trade-in-grading-offers-app",
+                    "table": "trade_in_devices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "device_code": "device_code",
+                        "device_category": "device_category",
+                        "brand": "brand",
+                        "model_name": "model_name",
+                        "storage_or_spec": "storage_or_spec",
+                        "serial_last_ref": "serial_last_ref",
+                        "seller_ref": "seller_ref",
+                        "seller_email": "seller_email",
+                        "intake_date": "intake_date",
+                        "base_price_cents": "base_price_cents",
+                        "privacy_attestation": "privacy_attestation",
+                        "evidence_url": "evidence_url",
+                        "notes": "notes",
+                        "bench_intake_tag": "bench_intake_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trade In Devices",
+                    "description": "Synced live to SQLite table \"trade_in_devices\" in Electronics Trade-In Grading & Offers. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "device_code",
+                    "type": "short_text",
+                    "label": "Device Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "device_category",
+                    "type": "short_text",
+                    "label": "Device Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand",
+                    "type": "short_text",
+                    "label": "Brand",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model_name",
+                    "type": "short_text",
+                    "label": "Model Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_or_spec",
+                    "type": "short_text",
+                    "label": "Storage Or Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_last_ref",
+                    "type": "short_text",
+                    "label": "Serial Last Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seller_ref",
+                    "type": "short_text",
+                    "label": "Seller Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seller_email",
+                    "type": "email",
+                    "label": "Seller Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "base_price_cents",
+                    "type": "number",
+                    "label": "Base Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "privacy_attestation",
+                    "type": "short_text",
+                    "label": "Privacy Attestation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_url",
+                    "type": "url",
+                    "label": "Evidence URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_intake_tag",
+                    "type": "short_text",
+                    "label": "Bench Intake Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trade In Devices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trade-in-devices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trade In Devices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trade-in-devices",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inspection-findings",
+            "title": "Inspection Findings",
+            "icon": "Smartphone",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inspection_findings\" in Electronics Trade-In Grading & Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inspection Findings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-431-electronics-trade-in-grading-offers-app",
+                    "table": "inspection_findings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "finding_ref": "finding_ref",
+                        "device_id": "device_id",
+                        "rubric_id": "rubric_id",
+                        "deduction_rule_id": "deduction_rule_id",
+                        "evaluation_round": "evaluation_round",
+                        "finding_code": "finding_code",
+                        "finding_label": "finding_label",
+                        "category": "category",
+                        "severity": "severity",
+                        "rule_deduction_cents": "rule_deduction_cents",
+                        "applied_deduction_cents": "applied_deduction_cents",
+                        "is_duplicate": "is_duplicate",
+                        "duplicate_of_finding_id": "duplicate_of_finding_id",
+                        "inspected_by": "inspected_by",
+                        "inspected_date": "inspected_date",
+                        "observation_notes": "observation_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "bench_station_code": "bench_station_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Electronics Trade-In Grading & Offers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inspection Findings",
+                    "description": "Read-only reporting view bound to SQLite table \"inspection_findings\" in Electronics Trade-In Grading & Offers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finding_ref",
+                    "type": "short_text",
+                    "label": "Finding Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "device_id",
+                    "type": "linked_record",
+                    "label": "Device",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trade-in-devices",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rubric_id",
+                    "type": "linked_record",
+                    "label": "Rubric",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grading-rubrics",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "deduction_rule_id",
+                    "type": "number",
+                    "label": "Deduction Rule",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evaluation_round",
+                    "type": "number",
+                    "label": "Evaluation Round",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finding_code",
+                    "type": "short_text",
+                    "label": "Finding Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "finding_label",
+                    "type": "short_text",
+                    "label": "Finding Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_deduction_cents",
+                    "type": "number",
+                    "label": "Rule Deduction (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_deduction_cents",
+                    "type": "number",
+                    "label": "Applied Deduction (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_duplicate",
+                    "type": "number",
+                    "label": "Is Duplicate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_of_finding_id",
+                    "type": "number",
+                    "label": "Duplicate Of Finding",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_by",
+                    "type": "short_text",
+                    "label": "Inspected By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_date",
+                    "type": "date",
+                    "label": "Inspected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "observation_notes",
+                    "type": "long_text",
+                    "label": "Observation Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_station_code",
+                    "type": "short_text",
+                    "label": "Bench Station Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inspection Findings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inspection-findings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Inspection Findings by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inspection-findings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inspection Findings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inspection-findings",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "trade-in-offers",
+            "title": "Trade In Offers",
+            "icon": "Smartphone",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"trade_in_offers\" in Electronics Trade-In Grading & Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Trade In Offers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-431-electronics-trade-in-grading-offers-app",
+                    "table": "trade_in_offers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "offer_code": "offer_code",
+                        "device_id": "device_id",
+                        "rubric_id": "rubric_id",
+                        "evaluation_round": "evaluation_round",
+                        "rubric_code_snapshot": "rubric_code_snapshot",
+                        "rubric_version_snapshot": "rubric_version_snapshot",
+                        "rubric_title_snapshot": "rubric_title_snapshot",
+                        "currency_snapshot": "currency_snapshot",
+                        "base_price_cents": "base_price_cents",
+                        "total_deduction_cents": "total_deduction_cents",
+                        "net_offer_cents": "net_offer_cents",
+                        "grade_code": "grade_code",
+                        "unique_finding_count": "unique_finding_count",
+                        "duplicate_suppressed_count": "duplicate_suppressed_count",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_frozen": "was_frozen",
+                        "was_accepted": "was_accepted",
+                        "frozen_at": "frozen_at",
+                        "expires_at": "expires_at",
+                        "expiry_date": "expiry_date",
+                        "decided_at": "decided_at",
+                        "decision_date": "decision_date",
+                        "decision_by": "decision_by",
+                        "seller_decision_ref": "seller_decision_ref",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "frozen_snapshot_sha256": "frozen_snapshot_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "quote_slip_ref": "quote_slip_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Electronics Trade-In Grading & Offers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Trade In Offers",
+                    "description": "Read-only reporting view bound to SQLite table \"trade_in_offers\" in Electronics Trade-In Grading & Offers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_code",
+                    "type": "short_text",
+                    "label": "Offer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "device_id",
+                    "type": "linked_record",
+                    "label": "Device",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trade-in-devices",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rubric_id",
+                    "type": "linked_record",
+                    "label": "Rubric",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grading-rubrics",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "evaluation_round",
+                    "type": "number",
+                    "label": "Evaluation Round",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_code_snapshot",
+                    "type": "short_text",
+                    "label": "Rubric Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_version_snapshot",
+                    "type": "number",
+                    "label": "Rubric Version Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rubric_title_snapshot",
+                    "type": "short_text",
+                    "label": "Rubric Title Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_price_cents",
+                    "type": "number",
+                    "label": "Base Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_deduction_cents",
+                    "type": "number",
+                    "label": "Total Deduction (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_offer_cents",
+                    "type": "number",
+                    "label": "Net Offer (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_code",
+                    "type": "short_text",
+                    "label": "Grade Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unique_finding_count",
+                    "type": "number",
+                    "label": "Unique Finding Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_suppressed_count",
+                    "type": "number",
+                    "label": "Duplicate Suppressed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_frozen",
+                    "type": "number",
+                    "label": "Was Frozen",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_accepted",
+                    "type": "number",
+                    "label": "Was Accepted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_at",
+                    "type": "short_text",
+                    "label": "Frozen At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_at",
+                    "type": "short_text",
+                    "label": "Expires At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_by",
+                    "type": "short_text",
+                    "label": "Decision By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seller_decision_ref",
+                    "type": "short_text",
+                    "label": "Seller Decision Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Frozen Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_slip_ref",
+                    "type": "short_text",
+                    "label": "Quote Slip Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Trade In Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trade-in-offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Trade In Offers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:trade-in-offers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Trade In Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:trade-in-offers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "offer-expiries",
+            "title": "Offer Expiries",
+            "icon": "Smartphone",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"offer_expiries\" in Electronics Trade-In Grading & Offers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Offer Expiries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-431-electronics-trade-in-grading-offers-app",
+                    "table": "offer_expiries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "expiry_code": "expiry_code",
+                        "offer_id": "offer_id",
+                        "device_id": "device_id",
+                        "event_type": "event_type",
+                        "previous_expires_at": "previous_expires_at",
+                        "new_expires_at": "new_expires_at",
+                        "expiry_date": "expiry_date",
+                        "event_date": "event_date",
+                        "event_at": "event_at",
+                        "recorded_by": "recorded_by",
+                        "reason": "reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "escalation_channel": "escalation_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Electronics Trade-In Grading & Offers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Offer Expiries",
+                    "description": "Read-only reporting view bound to SQLite table \"offer_expiries\" in Electronics Trade-In Grading & Offers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_code",
+                    "type": "date",
+                    "label": "Expiry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_id",
+                    "type": "linked_record",
+                    "label": "Offer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trade-in-offers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "device_id",
+                    "type": "linked_record",
+                    "label": "Device",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:trade-in-devices",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_expires_at",
+                    "type": "short_text",
+                    "label": "Previous Expires At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_expires_at",
+                    "type": "short_text",
+                    "label": "New Expires At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_at",
+                    "type": "short_text",
+                    "label": "Event At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_channel",
+                    "type": "short_text",
+                    "label": "Escalation Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Offer Expiries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offer-expiries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Offer Expiries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offer-expiries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Offer Expiries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:offer-expiries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-431-electronics-trade-in-grading-offers-app",
+            "name": "Electronics Trade-In Grading & Offers",
+            "description": "Apply versioned inspection rubrics to incoming second-hand electronics, calculate transparent deduplicated deductions against a staff-entered base price, assign device grades, and freeze time-limited acquisition offers until accepted or expired without accessing personal device contents.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-431-electronics-trade-in-grading-offers-forms",
+            "name": "Electronics Trade-In Grading & Offers Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Electronics Trade-In Grading & Offers's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-431-electronics-trade-in-grading-offers-app",
+                "linkedSoftnAppId": "@packApp:fl-431-electronics-trade-in-grading-offers-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "grading-rubrics",
+                    "displayName": "Grading Rubrics",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rubric-deductions",
+                    "displayName": "Rubric Deductions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trade-in-devices",
+                    "displayName": "Trade In Devices",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inspection-findings",
+                    "displayName": "Inspection Findings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "trade-in-offers",
+                    "displayName": "Trade In Offers",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "offer-expiries",
+                    "displayName": "Offer Expiries",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_grading_rubrics",
+                    "kind": "chart",
+                    "name": "Total Grading Rubrics",
+                    "spec": {
+                        "formId": "@pack:grading-rubrics",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_grading_rubrics",
+                    "kind": "chart",
+                    "name": "Grading Rubrics by Status",
+                    "spec": {
+                        "formId": "@pack:grading-rubrics",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rubric_deductions",
+                    "kind": "chart",
+                    "name": "Total Rubric Deductions",
+                    "spec": {
+                        "formId": "@pack:rubric-deductions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_rubric_deductions",
+                    "kind": "chart",
+                    "name": "Rubric Deductions by Category",
+                    "spec": {
+                        "formId": "@pack:rubric-deductions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_trade_in_devices",
+                    "kind": "chart",
+                    "name": "Total Trade In Devices",
+                    "spec": {
+                        "formId": "@pack:trade-in-devices",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_inspection_findings",
+                    "kind": "chart",
+                    "name": "Total Inspection Findings",
+                    "spec": {
+                        "formId": "@pack:inspection-findings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Grading Rubrics",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:grading-rubrics",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Grading Rubrics by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:grading-rubrics",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Rubric Deductions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rubric-deductions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Rubric Deductions by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:rubric-deductions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Trade In Devices",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:trade-in-devices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Inspection Findings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:inspection-findings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "grading-rubrics",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grading-rubrics",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rubric-deductions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rubric-deductions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trade-in-devices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trade-in-devices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trade-in-devices",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "trade-in-devices",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "inspection-findings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inspection-findings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trade-in-offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trade-in-offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offer-expiries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offer-expiries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "grading-rubrics",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grading-rubrics",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rubric-deductions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rubric-deductions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trade-in-devices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trade-in-devices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inspection-findings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inspection-findings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "trade-in-offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "trade-in-offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offer-expiries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offer-expiries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

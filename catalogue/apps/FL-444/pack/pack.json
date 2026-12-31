@@ -1,0 +1,66 @@
+{
+    "id": "fl-444-radio-advertisement-play-reconciliation",
+    "slug": "fl-444-radio-advertisement-play-reconciliation",
+    "catalogueId": "FL-444",
+    "name": "Radio Advertisement Play Reconciliation",
+    "shortName": "Radio Advertisement Play Reconciliation",
+    "description": "Compare sold radio sponsorship spots by programme and time band against supplied broadcast metadata logs, deduplicate repeated log IDs, hold late or missed placements outstanding until sponsor replacements are accepted, and seal immutable sponsor proof sheets.",
+    "icon": "Radio",
+    "category": "Media and broadcasting",
+    "tags": [
+        "fl-444",
+        "community-radio",
+        "sponsorship",
+        "broadcast-logs",
+        "ad-reconciliation",
+        "make-good",
+        "proof-sheet"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-444-radio-advertisement-play-reconciliation.softn",
+    "softnArchiveSha256": "04d4561231240caa764d0390e9a686c1ce23fb2499e94adbd3125e3454b987b6",
+    "softnPackAppId": "fl-444-radio-advertisement-play-reconciliation-app",
+    "formsPackAppId": "fl-444-radio-advertisement-play-reconciliation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "time_bands": 3,
+            "campaigns": 3,
+            "spots": 15,
+            "broadcast_logs": 16,
+            "replacements": 2,
+            "statements": 2
+        }
+    },
+    "tables": [
+        "time_bands",
+        "campaigns",
+        "spots",
+        "broadcast_logs",
+        "replacements",
+        "statements"
+    ],
+    "writableTables": [
+        "campaigns"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

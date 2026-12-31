@@ -36,3 +36,8 @@ docs/suites/design/extension-designs.txt text eol=lf
 formlogic/backend/resources/suites/*.json text eol=lf
 formlogic/backend/tests/fixtures/suites/*.json text eol=lf
 scripts/suites/pickup/** text eol=lf
+
+# The app catalogue formlogic.com serves. Its index holds the SHA-256 of every package and pack.json,
+# so no byte may change on the way through Git.
+catalogue/apps/** -text
+*.softn binary

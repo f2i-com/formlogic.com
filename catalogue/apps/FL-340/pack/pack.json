@@ -1,0 +1,58 @@
+{
+    "id": "fl-340-referral-partner-commission-review",
+    "slug": "fl-340-referral-partner-commission-review",
+    "catalogueId": "FL-340",
+    "name": "Referral Partner Commission Review",
+    "shortName": "Referral Partner Commission Review",
+    "description": "Match approved referrals to new subscriptions and qualifying receipts, hold and resolve competing partner claims, calculate integer basis-point commissions under entered terms, carry post-sale refund reversals to the next statement, and publish immutable partner statements.",
+    "icon": "Handshake",
+    "category": "Software and hosting",
+    "tags": [
+        "fl-340"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-340-referral-partner-commission-review.softn",
+    "softnArchiveSha256": "b26b6a29c628c82cdc4dc1b8bf9f35404b7086b11cd83f6eceb8eb02734ba3ef",
+    "softnPackAppId": "fl-340-referral-partner-commission-review-app",
+    "formsPackAppId": "fl-340-referral-partner-commission-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "partners": 3,
+            "accounts": 3,
+            "referrals": 5,
+            "attributions": 2,
+            "receipts": 4,
+            "adjustments": 1,
+            "statements": 2
+        }
+    },
+    "tables": [
+        "partners",
+        "accounts",
+        "referrals",
+        "attributions",
+        "statements",
+        "receipts",
+        "adjustments"
+    ],
+    "writableTables": [
+        "partners"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

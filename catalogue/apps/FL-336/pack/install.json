@@ -1,0 +1,1797 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-336-software-usage-allowances-overage-review",
+        "name": "Software Usage Allowances & Overage Review (SoftN + Forms)",
+        "description": "Import metered API and SaaS usage events by customer and product, apply dated plan allowances, separate late data and duplicate replays, and review draft overage statements without automatic invoicing.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-336",
+            "saas-metering",
+            "usage-allowances",
+            "overage-review",
+            "api-billing",
+            "event-deduplication",
+            "draft-statements"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "accounts",
+            "title": "Accounts",
+            "icon": "Activity",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"accounts\" in Software Usage Allowances & Overage Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Accounts",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-336-software-usage-allowances-overage-review-app",
+                    "table": "accounts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "account_code": "account_code",
+                        "company_name": "company_name",
+                        "product_name": "product_name",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "billing_tier": "billing_tier",
+                        "account_url": "account_url",
+                        "notes": "notes",
+                        "external_tenant_ref": "external_tenant_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Accounts",
+                    "description": "Synced live to SQLite table \"accounts\" in Software Usage Allowances & Overage Review. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_code",
+                    "type": "short_text",
+                    "label": "Account Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_tier",
+                    "type": "short_text",
+                    "label": "Billing Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_url",
+                    "type": "url",
+                    "label": "Account URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_tenant_ref",
+                    "type": "short_text",
+                    "label": "External Tenant Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:accounts",
+                                "titleField": "account_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "metrics",
+            "title": "Metrics",
+            "icon": "Activity",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"metrics\" in Software Usage Allowances & Overage Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Metrics",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-336-software-usage-allowances-overage-review-app",
+                    "table": "metrics",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "metric_code": "metric_code",
+                        "product_name": "product_name",
+                        "metric_name": "metric_name",
+                        "unit_label": "unit_label",
+                        "aggregation_mode": "aggregation_mode",
+                        "status": "status",
+                        "notes": "notes",
+                        "meter_namespace": "meter_namespace"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Software Usage Allowances & Overage Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Metrics",
+                    "description": "Read-only reporting view bound to SQLite table \"metrics\" in Software Usage Allowances & Overage Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "metric_code",
+                    "type": "short_text",
+                    "label": "Metric Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "metric_name",
+                    "type": "short_text",
+                    "label": "Metric Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aggregation_mode",
+                    "type": "short_text",
+                    "label": "Aggregation Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_namespace",
+                    "type": "short_text",
+                    "label": "Meter Namespace",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Metrics",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:metrics",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Metrics by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:metrics",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Metrics",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:metrics",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "plan-versions",
+            "title": "Plan Versions",
+            "icon": "Activity",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"plan_versions\" in Software Usage Allowances & Overage Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plan Versions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-336-software-usage-allowances-overage-review-app",
+                    "table": "plan_versions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plan_code": "plan_code",
+                        "account_id": "account_id",
+                        "metric_id": "metric_id",
+                        "version_no": "version_no",
+                        "plan_name": "plan_name",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "included_units": "included_units",
+                        "overage_unit_cents": "overage_unit_cents",
+                        "overage_block_size": "overage_block_size",
+                        "status": "status",
+                        "notes": "notes",
+                        "contract_ref": "contract_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Software Usage Allowances & Overage Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plan Versions",
+                    "description": "Read-only reporting view bound to SQLite table \"plan_versions\" in Software Usage Allowances & Overage Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_code",
+                    "type": "short_text",
+                    "label": "Plan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "metric_id",
+                    "type": "linked_record",
+                    "label": "Metric",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:metrics",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_no",
+                    "type": "number",
+                    "label": "Version No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_name",
+                    "type": "short_text",
+                    "label": "Plan Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "included_units",
+                    "type": "number",
+                    "label": "Included Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overage_unit_cents",
+                    "type": "number",
+                    "label": "Overage Unit (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overage_block_size",
+                    "type": "number",
+                    "label": "Overage Block Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_ref",
+                    "type": "short_text",
+                    "label": "Contract Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plan Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plan-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Plan Versions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plan-versions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plan Versions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plan-versions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "periods",
+            "title": "Periods",
+            "icon": "Activity",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in Software Usage Allowances & Overage Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Periods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-336-software-usage-allowances-overage-review-app",
+                    "table": "periods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "period_code": "period_code",
+                        "account_id": "account_id",
+                        "metric_id": "metric_id",
+                        "plan_version_id": "plan_version_id",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "cutoff_date": "cutoff_date",
+                        "included_units_snapshot": "included_units_snapshot",
+                        "overage_unit_cents_snapshot": "overage_unit_cents_snapshot",
+                        "overage_block_size_snapshot": "overage_block_size_snapshot",
+                        "distinct_events_count": "distinct_events_count",
+                        "chargeable_units": "chargeable_units",
+                        "late_events_count": "late_events_count",
+                        "late_units": "late_units",
+                        "duplicate_events_count": "duplicate_events_count",
+                        "duplicate_units": "duplicate_units",
+                        "overage_units": "overage_units",
+                        "gross_overage_cents": "gross_overage_cents",
+                        "adjustment_net_cents": "adjustment_net_cents",
+                        "net_overage_cents": "net_overage_cents",
+                        "status": "status",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "approved_date": "approved_date",
+                        "statement_sha256": "statement_sha256",
+                        "statement_snapshot_json": "statement_snapshot_json",
+                        "notes": "notes",
+                        "review_batch_ref": "review_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Software Usage Allowances & Overage Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Periods",
+                    "description": "Read-only reporting view bound to SQLite table \"periods\" in Software Usage Allowances & Overage Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "metric_id",
+                    "type": "linked_record",
+                    "label": "Metric",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:metrics",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plan_version_id",
+                    "type": "linked_record",
+                    "label": "Plan Version",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plan-versions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_date",
+                    "type": "date",
+                    "label": "Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "included_units_snapshot",
+                    "type": "number",
+                    "label": "Included Units Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overage_unit_cents_snapshot",
+                    "type": "number",
+                    "label": "Overage Unit (Cents) Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overage_block_size_snapshot",
+                    "type": "number",
+                    "label": "Overage Block Size Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distinct_events_count",
+                    "type": "number",
+                    "label": "Distinct Events Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chargeable_units",
+                    "type": "number",
+                    "label": "Chargeable Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_events_count",
+                    "type": "number",
+                    "label": "Late Events Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "late_units",
+                    "type": "number",
+                    "label": "Late Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_events_count",
+                    "type": "number",
+                    "label": "Duplicate Events Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_units",
+                    "type": "number",
+                    "label": "Duplicate Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overage_units",
+                    "type": "number",
+                    "label": "Overage Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_overage_cents",
+                    "type": "number",
+                    "label": "Gross Overage (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_net_cents",
+                    "type": "number",
+                    "label": "Adjustment Net (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_overage_cents",
+                    "type": "number",
+                    "label": "Net Overage (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_sha256",
+                    "type": "short_text",
+                    "label": "Statement Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_snapshot_json",
+                    "type": "long_text",
+                    "label": "Statement Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_batch_ref",
+                    "type": "short_text",
+                    "label": "Review Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:periods",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "events",
+            "title": "Events",
+            "icon": "Activity",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"events\" in Software Usage Allowances & Overage Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-336-software-usage-allowances-overage-review-app",
+                    "table": "events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "event_code": "event_code",
+                        "external_event_id": "external_event_id",
+                        "account_id": "account_id",
+                        "metric_id": "metric_id",
+                        "period_id": "period_id",
+                        "quantity": "quantity",
+                        "event_date": "event_date",
+                        "received_date": "received_date",
+                        "event_status": "event_status",
+                        "late_disposition": "late_disposition",
+                        "duplicate_of_event_id": "duplicate_of_event_id",
+                        "source_ref": "source_ref",
+                        "notes": "notes",
+                        "ingest_batch_ref": "ingest_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Software Usage Allowances & Overage Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Events",
+                    "description": "Read-only reporting view bound to SQLite table \"events\" in Software Usage Allowances & Overage Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_event_id",
+                    "type": "short_text",
+                    "label": "External Event",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "metric_id",
+                    "type": "linked_record",
+                    "label": "Metric",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:metrics",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_status",
+                    "type": "short_text",
+                    "label": "Event Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "late_disposition",
+                    "type": "short_text",
+                    "label": "Late Disposition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_of_event_id",
+                    "type": "number",
+                    "label": "Duplicate Of Event",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_ref",
+                    "type": "short_text",
+                    "label": "Source Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ingest_batch_ref",
+                    "type": "short_text",
+                    "label": "Ingest Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:events",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "event_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "adjustments",
+            "title": "Adjustments",
+            "icon": "Activity",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"adjustments\" in Software Usage Allowances & Overage Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Adjustments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-336-software-usage-allowances-overage-review-app",
+                    "table": "adjustments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "adjustment_code": "adjustment_code",
+                        "account_id": "account_id",
+                        "period_id": "period_id",
+                        "adjustment_type": "adjustment_type",
+                        "units_delta": "units_delta",
+                        "amount_cents": "amount_cents",
+                        "reason": "reason",
+                        "adjustment_date": "adjustment_date",
+                        "created_by": "created_by",
+                        "status": "status",
+                        "notes": "notes",
+                        "approval_ticket_ref": "approval_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Software Usage Allowances & Overage Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Adjustments",
+                    "description": "Read-only reporting view bound to SQLite table \"adjustments\" in Software Usage Allowances & Overage Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_code",
+                    "type": "short_text",
+                    "label": "Adjustment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "adjustment_type",
+                    "type": "short_text",
+                    "label": "Adjustment Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "units_delta",
+                    "type": "number",
+                    "label": "Units Delta",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_date",
+                    "type": "date",
+                    "label": "Adjustment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_ticket_ref",
+                    "type": "short_text",
+                    "label": "Approval Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Adjustments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:adjustments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Adjustments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:adjustments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Adjustments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:adjustments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-336-software-usage-allowances-overage-review-app",
+            "name": "Software Usage Allowances & Overage Review",
+            "description": "Import metered API and SaaS usage events by customer and product, apply dated plan allowances, separate late data and duplicate replays, and review draft overage statements without automatic invoicing.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-336-software-usage-allowances-overage-review-forms",
+            "name": "Software Usage Allowances & Overage Review Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Software Usage Allowances & Overage Review's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-336-software-usage-allowances-overage-review-app",
+                "linkedSoftnAppId": "@packApp:fl-336-software-usage-allowances-overage-review-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "accounts",
+                    "displayName": "Accounts",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "metrics",
+                    "displayName": "Metrics",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "plan-versions",
+                    "displayName": "Plan Versions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "periods",
+                    "displayName": "Periods",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "events",
+                    "displayName": "Events",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "adjustments",
+                    "displayName": "Adjustments",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_accounts",
+                    "kind": "chart",
+                    "name": "Total Accounts",
+                    "spec": {
+                        "formId": "@pack:accounts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_metrics",
+                    "kind": "chart",
+                    "name": "Total Metrics",
+                    "spec": {
+                        "formId": "@pack:metrics",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_metrics",
+                    "kind": "chart",
+                    "name": "Metrics by Status",
+                    "spec": {
+                        "formId": "@pack:metrics",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_plan_versions",
+                    "kind": "chart",
+                    "name": "Total Plan Versions",
+                    "spec": {
+                        "formId": "@pack:plan-versions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_periods",
+                    "kind": "chart",
+                    "name": "Total Periods",
+                    "spec": {
+                        "formId": "@pack:periods",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Metrics",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:metrics",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Metrics by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:metrics",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Plan Versions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:plan-versions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Periods",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "metrics",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "metrics",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plan-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plan-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "metrics",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "metrics",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plan-versions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plan-versions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "adjustments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

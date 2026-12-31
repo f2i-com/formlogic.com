@@ -1,0 +1,1994 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-357-after-hours-duty-handover",
+        "name": "After-Hours Duty Handover (SoftN + Forms)",
+        "description": "Overlay primary and backup after-hours duty assignments across midnight shift boundaries. Match non-emergency property and IT requests to the current internal duty contact, track explicit acknowledgements, and lock immutable shift handover packs for morning follow-up.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-357",
+            "after-hours",
+            "duty-handover",
+            "on-call-roster",
+            "service-desk",
+            "shift-handover"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "duty-teams",
+            "title": "Duty Teams",
+            "icon": "Clock",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"duty_teams\" in After-Hours Duty Handover.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Duty Teams",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-357-after-hours-duty-handover-app",
+                    "table": "duty_teams",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "team_code": "team_code",
+                        "team_name": "team_name",
+                        "desk_type": "desk_type",
+                        "primary_contact_name": "primary_contact_name",
+                        "internal_extension": "internal_extension",
+                        "escalation_channel": "escalation_channel",
+                        "escalation_tier": "escalation_tier",
+                        "service_scope": "service_scope",
+                        "status": "status",
+                        "notes": "notes",
+                        "runbook_url": "runbook_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Duty Teams",
+                    "description": "Synced live to SQLite table \"duty_teams\" in After-Hours Duty Handover. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "team_code",
+                    "type": "short_text",
+                    "label": "Team Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "team_name",
+                    "type": "short_text",
+                    "label": "Team Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "desk_type",
+                    "type": "short_text",
+                    "label": "Desk Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_contact_name",
+                    "type": "short_text",
+                    "label": "Primary Contact Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_extension",
+                    "type": "short_text",
+                    "label": "Internal Extension",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_channel",
+                    "type": "short_text",
+                    "label": "Escalation Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_tier",
+                    "type": "short_text",
+                    "label": "Escalation Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_scope",
+                    "type": "short_text",
+                    "label": "Service Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "runbook_url",
+                    "type": "url",
+                    "label": "Runbook URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Duty Teams",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duty-teams",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Duty Teams by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duty-teams",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Duty Teams",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:duty-teams",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "duty-periods",
+            "title": "Duty Periods",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"duty_periods\" in After-Hours Duty Handover.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Duty Periods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-357-after-hours-duty-handover-app",
+                    "table": "duty_periods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "period_code": "period_code",
+                        "team_id": "team_id",
+                        "desk_scope": "desk_scope",
+                        "shift_label": "shift_label",
+                        "primary_officer_name": "primary_officer_name",
+                        "primary_directory_ref": "primary_directory_ref",
+                        "primary_status": "primary_status",
+                        "start_at": "start_at",
+                        "end_at": "end_at",
+                        "crosses_midnight": "crosses_midnight",
+                        "status": "status",
+                        "notes": "notes",
+                        "callout_allowance_cents": "callout_allowance_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the After-Hours Duty Handover application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Duty Periods",
+                    "description": "Read-only reporting view bound to SQLite table \"duty_periods\" in After-Hours Duty Handover. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "team_id",
+                    "type": "linked_record",
+                    "label": "Team",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:duty-teams",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "desk_scope",
+                    "type": "short_text",
+                    "label": "Desk Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_label",
+                    "type": "short_text",
+                    "label": "Shift Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_officer_name",
+                    "type": "short_text",
+                    "label": "Primary Officer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_directory_ref",
+                    "type": "short_text",
+                    "label": "Primary Directory Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_status",
+                    "type": "short_text",
+                    "label": "Primary Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_at",
+                    "type": "short_text",
+                    "label": "Start At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_at",
+                    "type": "short_text",
+                    "label": "End At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crosses_midnight",
+                    "type": "number",
+                    "label": "Crosses Midnight",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "callout_allowance_cents",
+                    "type": "number",
+                    "label": "Callout Allowance (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Duty Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duty-periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Duty Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duty-periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Duty Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:duty-periods",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "backup-assignments",
+            "title": "Backup Assignments",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"backup_assignments\" in After-Hours Duty Handover.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Backup Assignments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-357-after-hours-duty-handover-app",
+                    "table": "backup_assignments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "backup_code": "backup_code",
+                        "duty_period_id": "duty_period_id",
+                        "backup_team_id": "backup_team_id",
+                        "backup_officer_name": "backup_officer_name",
+                        "backup_directory_ref": "backup_directory_ref",
+                        "cover_start_at": "cover_start_at",
+                        "cover_end_at": "cover_end_at",
+                        "priority_rank": "priority_rank",
+                        "trigger_reason": "trigger_reason",
+                        "activation_mode": "activation_mode",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the After-Hours Duty Handover application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Backup Assignments",
+                    "description": "Read-only reporting view bound to SQLite table \"backup_assignments\" in After-Hours Duty Handover. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "backup_code",
+                    "type": "short_text",
+                    "label": "Backup Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duty_period_id",
+                    "type": "linked_record",
+                    "label": "Duty Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:duty-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "backup_team_id",
+                    "type": "number",
+                    "label": "Backup Team",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "backup_officer_name",
+                    "type": "short_text",
+                    "label": "Backup Officer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "backup_directory_ref",
+                    "type": "short_text",
+                    "label": "Backup Directory Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cover_start_at",
+                    "type": "short_text",
+                    "label": "Cover Start At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cover_end_at",
+                    "type": "short_text",
+                    "label": "Cover End At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_rank",
+                    "type": "number",
+                    "label": "Priority Rank",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trigger_reason",
+                    "type": "long_text",
+                    "label": "Trigger Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "activation_mode",
+                    "type": "short_text",
+                    "label": "Activation Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Backup Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:backup-assignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Backup Assignments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:backup-assignments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Backup Assignments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:backup-assignments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "duty-requests",
+            "title": "Duty Requests",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"duty_requests\" in After-Hours Duty Handover.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Duty Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-357-after-hours-duty-handover-app",
+                    "table": "duty_requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "request_code": "request_code",
+                        "external_ref": "external_ref",
+                        "desk_scope": "desk_scope",
+                        "category": "category",
+                        "priority": "priority",
+                        "subject": "subject",
+                        "caller_name": "caller_name",
+                        "site_or_system": "site_or_system",
+                        "internal_callback_ref": "internal_callback_ref",
+                        "reported_at": "reported_at",
+                        "duty_period_id": "duty_period_id",
+                        "matched_backup_id": "matched_backup_id",
+                        "assigned_team_id": "assigned_team_id",
+                        "assigned_officer_name": "assigned_officer_name",
+                        "assigned_directory_ref": "assigned_directory_ref",
+                        "assigned_role_tier": "assigned_role_tier",
+                        "routing_explanation": "routing_explanation",
+                        "ack_status": "ack_status",
+                        "latest_ack_id": "latest_ack_id",
+                        "acknowledged_at": "acknowledged_at",
+                        "acknowledged_by": "acknowledged_by",
+                        "workflow_status": "workflow_status",
+                        "morning_followup_required": "morning_followup_required",
+                        "escalation_flag": "escalation_flag",
+                        "escalation_notes": "escalation_notes",
+                        "resolved_at": "resolved_at",
+                        "resolution_summary": "resolution_summary",
+                        "handover_pack_id": "handover_pack_id",
+                        "import_batch_ref": "import_batch_ref",
+                        "morning_followup_notes": "morning_followup_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the After-Hours Duty Handover application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Duty Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"duty_requests\" in After-Hours Duty Handover. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "desk_scope",
+                    "type": "short_text",
+                    "label": "Desk Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subject",
+                    "type": "short_text",
+                    "label": "Subject",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_name",
+                    "type": "short_text",
+                    "label": "Caller Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_or_system",
+                    "type": "short_text",
+                    "label": "Site Or System",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_callback_ref",
+                    "type": "short_text",
+                    "label": "Internal Callback Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_at",
+                    "type": "short_text",
+                    "label": "Reported At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duty_period_id",
+                    "type": "linked_record",
+                    "label": "Duty Period",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:duty-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "matched_backup_id",
+                    "type": "number",
+                    "label": "Matched Backup",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_team_id",
+                    "type": "number",
+                    "label": "Assigned Team",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_officer_name",
+                    "type": "short_text",
+                    "label": "Assigned Officer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_directory_ref",
+                    "type": "short_text",
+                    "label": "Assigned Directory Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_role_tier",
+                    "type": "short_text",
+                    "label": "Assigned Role Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "routing_explanation",
+                    "type": "short_text",
+                    "label": "Routing Explanation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_status",
+                    "type": "short_text",
+                    "label": "Ack Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_ack_id",
+                    "type": "number",
+                    "label": "Latest Ack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_at",
+                    "type": "short_text",
+                    "label": "Acknowledged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_by",
+                    "type": "short_text",
+                    "label": "Acknowledged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workflow_status",
+                    "type": "short_text",
+                    "label": "Workflow Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "morning_followup_required",
+                    "type": "number",
+                    "label": "Morning Followup Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_flag",
+                    "type": "number",
+                    "label": "Escalation Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_notes",
+                    "type": "long_text",
+                    "label": "Escalation Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_summary",
+                    "type": "long_text",
+                    "label": "Resolution Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_pack_id",
+                    "type": "linked_record",
+                    "label": "Handover Pack",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:handover-packs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "morning_followup_notes",
+                    "type": "long_text",
+                    "label": "Morning Followup Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Duty Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duty-requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Duty Requests by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:duty-requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Duty Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:duty-requests",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "request_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "acknowledgements",
+            "title": "Acknowledgements",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"acknowledgements\" in After-Hours Duty Handover.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Acknowledgements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-357-after-hours-duty-handover-app",
+                    "table": "acknowledgements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "ack_code": "ack_code",
+                        "request_id": "request_id",
+                        "duty_period_id": "duty_period_id",
+                        "team_id": "team_id",
+                        "ack_type": "ack_type",
+                        "acknowledged_by_name": "acknowledged_by_name",
+                        "acknowledged_by_user_id": "acknowledged_by_user_id",
+                        "directory_ref": "directory_ref",
+                        "acknowledged_at": "acknowledged_at",
+                        "action_plan": "action_plan",
+                        "requires_morning_followup": "requires_morning_followup",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the After-Hours Duty Handover application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Acknowledgements",
+                    "description": "Read-only reporting view bound to SQLite table \"acknowledgements\" in After-Hours Duty Handover. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_code",
+                    "type": "short_text",
+                    "label": "Ack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:duty-requests",
+                        "displayFieldIds": [
+                            "business_code",
+                            "request_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "duty_period_id",
+                    "type": "linked_record",
+                    "label": "Duty Period",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:duty-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "team_id",
+                    "type": "linked_record",
+                    "label": "Team",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:duty-teams",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "ack_type",
+                    "type": "short_text",
+                    "label": "Ack Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_by_name",
+                    "type": "short_text",
+                    "label": "Acknowledged By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_by_user_id",
+                    "type": "short_text",
+                    "label": "Acknowledged By User",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "directory_ref",
+                    "type": "short_text",
+                    "label": "Directory Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_at",
+                    "type": "short_text",
+                    "label": "Acknowledged At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "action_plan",
+                    "type": "short_text",
+                    "label": "Action Plan",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_morning_followup",
+                    "type": "number",
+                    "label": "Requires Morning Followup",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:acknowledgements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Acknowledgements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:acknowledgements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Acknowledgements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:acknowledgements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handover-packs",
+            "title": "Handover Packs",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handover_packs\" in After-Hours Duty Handover.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handover Packs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-357-after-hours-duty-handover-app",
+                    "table": "handover_packs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "handover_code": "handover_code",
+                        "outgoing_period_id": "outgoing_period_id",
+                        "incoming_period_id": "incoming_period_id",
+                        "handover_at": "handover_at",
+                        "outgoing_officer_name": "outgoing_officer_name",
+                        "incoming_officer_name": "incoming_officer_name",
+                        "status": "status",
+                        "outgoing_summary": "outgoing_summary",
+                        "open_items_count": "open_items_count",
+                        "unacknowledged_items_count": "unacknowledged_items_count",
+                        "acknowledged_items_count": "acknowledged_items_count",
+                        "morning_followup_count": "morning_followup_count",
+                        "incoming_ack_confirmed": "incoming_ack_confirmed",
+                        "incoming_ack_by": "incoming_ack_by",
+                        "incoming_ack_at": "incoming_ack_at",
+                        "signed_off_by": "signed_off_by",
+                        "signed_off_at": "signed_off_at",
+                        "pack_sha256": "pack_sha256",
+                        "snapshot_json": "snapshot_json",
+                        "escalation_highlights": "escalation_highlights"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the After-Hours Duty Handover application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handover Packs",
+                    "description": "Read-only reporting view bound to SQLite table \"handover_packs\" in After-Hours Duty Handover. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_code",
+                    "type": "short_text",
+                    "label": "Handover Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_period_id",
+                    "type": "number",
+                    "label": "Outgoing Period",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_period_id",
+                    "type": "number",
+                    "label": "Incoming Period",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_at",
+                    "type": "short_text",
+                    "label": "Handover At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_officer_name",
+                    "type": "short_text",
+                    "label": "Outgoing Officer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_officer_name",
+                    "type": "short_text",
+                    "label": "Incoming Officer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_summary",
+                    "type": "long_text",
+                    "label": "Outgoing Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_items_count",
+                    "type": "number",
+                    "label": "Open Items Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unacknowledged_items_count",
+                    "type": "number",
+                    "label": "Unacknowledged Items Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_items_count",
+                    "type": "number",
+                    "label": "Acknowledged Items Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "morning_followup_count",
+                    "type": "number",
+                    "label": "Morning Followup Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_ack_confirmed",
+                    "type": "number",
+                    "label": "Incoming Ack Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_ack_by",
+                    "type": "short_text",
+                    "label": "Incoming Ack By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_ack_at",
+                    "type": "short_text",
+                    "label": "Incoming Ack At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_by",
+                    "type": "short_text",
+                    "label": "Signed Off By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_at",
+                    "type": "short_text",
+                    "label": "Signed Off At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_sha256",
+                    "type": "short_text",
+                    "label": "Pack Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_highlights",
+                    "type": "short_text",
+                    "label": "Escalation Highlights",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handover Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handover-packs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Handover Packs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handover-packs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handover Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handover-packs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-357-after-hours-duty-handover-app",
+            "name": "After-Hours Duty Handover",
+            "description": "Overlay primary and backup after-hours duty assignments across midnight shift boundaries. Match non-emergency property and IT requests to the current internal duty contact, track explicit acknowledgements, and lock immutable shift handover packs for morning follow-up.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-357-after-hours-duty-handover-forms",
+            "name": "After-Hours Duty Handover Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to After-Hours Duty Handover's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-357-after-hours-duty-handover-app",
+                "linkedSoftnAppId": "@packApp:fl-357-after-hours-duty-handover-app"
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "duty-teams",
+                    "displayName": "Duty Teams",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "duty-periods",
+                    "displayName": "Duty Periods",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "backup-assignments",
+                    "displayName": "Backup Assignments",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "duty-requests",
+                    "displayName": "Duty Requests",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "acknowledgements",
+                    "displayName": "Acknowledgements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handover-packs",
+                    "displayName": "Handover Packs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_duty_teams",
+                    "kind": "chart",
+                    "name": "Total Duty Teams",
+                    "spec": {
+                        "formId": "@pack:duty-teams",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_duty_teams",
+                    "kind": "chart",
+                    "name": "Duty Teams by Status",
+                    "spec": {
+                        "formId": "@pack:duty-teams",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_duty_periods",
+                    "kind": "chart",
+                    "name": "Total Duty Periods",
+                    "spec": {
+                        "formId": "@pack:duty-periods",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_duty_periods",
+                    "kind": "chart",
+                    "name": "Duty Periods by Status",
+                    "spec": {
+                        "formId": "@pack:duty-periods",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_backup_assignments",
+                    "kind": "chart",
+                    "name": "Total Backup Assignments",
+                    "spec": {
+                        "formId": "@pack:backup-assignments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_duty_requests",
+                    "kind": "chart",
+                    "name": "Total Duty Requests",
+                    "spec": {
+                        "formId": "@pack:duty-requests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Duty Teams",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:duty-teams",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Duty Teams by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:duty-teams",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Duty Periods",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:duty-periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Duty Periods by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:duty-periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Backup Assignments",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:backup-assignments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Duty Requests",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:duty-requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "duty-teams",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duty-teams",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "duty-teams",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "duty-teams",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "duty-periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duty-periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "backup-assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "backup-assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "duty-requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duty-requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handover-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handover-packs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "duty-teams",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duty-teams",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "duty-periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duty-periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "backup-assignments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "backup-assignments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "duty-requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "duty-requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "acknowledgements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handover-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handover-packs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

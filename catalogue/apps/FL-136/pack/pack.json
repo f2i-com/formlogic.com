@@ -1,0 +1,40 @@
+{
+  "id": "fl-136-equestrian-stable-boarding",
+  "slug": "fl-136-equestrian-stable-boarding",
+  "catalogueId": "FL-136",
+  "name": "Equestrian Stable Boarding & Extras",
+  "shortName": "Equestrian Stable Boarding & Extras",
+  "description": "Equestrian stable livery and agistment workspace managing stalls and paddocks, horse boarding packages with authoritative zero-fee enforcement for included services, continuous stall transfer logs without restarting agreements, daily owner-requested extras ledger, monthly statements separating included care from billable extras, and formula-safe CSV exports.",
+  "icon": "Warehouse",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "horse livery",
+    "stable management"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-136-equestrian-stable-boarding.softn",
+  "softnArchiveSha256": "a3004aa271416bd8a1dee2632a26d3c1cf664527095695ddb072bcac38151ea1",
+  "softnPackAppId": "fl-136-equestrian-stable-boarding-app",
+  "formsPackAppId": "fl-136-equestrian-stable-boarding-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "board_packages",
+    "stalls",
+    "owners",
+    "horses",
+    "agreements",
+    "moves",
+    "extras",
+    "statements",
+    "agreement_events"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

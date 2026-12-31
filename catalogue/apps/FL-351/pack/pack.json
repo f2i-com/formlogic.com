@@ -1,0 +1,64 @@
+{
+    "id": "fl-351-customer-remittance-matching",
+    "slug": "fl-351-customer-remittance-matching",
+    "catalogueId": "FL-351",
+    "name": "Customer Remittance Matching",
+    "shortName": "Customer Remittance Matching",
+    "description": "Match combined customer receipts against open receivables in a split-screen accounts worksheet with exact deterministic remittance suggestions, short-payment flags, unapplied cash tracking, reviewer-only linked reversals, and reconciliation reporting.",
+    "icon": "Receipt",
+    "category": "Finance & Accounts Receivable",
+    "tags": [
+        "fl-351",
+        "remittance-matching",
+        "accounts-receivable",
+        "cash-application",
+        "unapplied-cash",
+        "short-payment",
+        "reconciliation"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-351-customer-remittance-matching.softn",
+    "softnArchiveSha256": "c66c493aa57e65247d2f5f2f70bb499449e959e94f7ae3e16f1fb5a48f655984",
+    "softnPackAppId": "fl-351-customer-remittance-matching-app",
+    "formsPackAppId": "fl-351-customer-remittance-matching-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "customers": 3,
+            "invoices": 5,
+            "receipts": 3,
+            "allocations": 4,
+            "reversals": 1
+        }
+    },
+    "tables": [
+        "customers",
+        "invoices",
+        "receipts",
+        "allocations",
+        "reversals"
+    ],
+    "writableTables": [
+        "customers"
+    ],
+    "formCount": 5,
+    "appCount": 2,
+    "screenshots": []
+}

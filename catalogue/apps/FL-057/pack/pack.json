@@ -1,0 +1,37 @@
+{
+  "id": "fl-057-commercial-lease-milestones",
+  "slug": "fl-057-commercial-lease-milestones",
+  "catalogueId": "FL-057",
+  "name": "Commercial Lease Milestone Register",
+  "shortName": "Commercial Lease Milestone Register",
+  "description": "Commercial property lease diary, rent review and option notice critical-date timeline, isolated draft renewal workspace, responsibility preparation tasks, document references, and printable quarterly obligations.",
+  "icon": "Layers",
+  "category": "Property, strata & storage",
+  "tags": [
+    "rent review",
+    "lease diary"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-057-commercial-lease-milestones.softn",
+  "softnArchiveSha256": "787e363646893fed95ff1a07a2bf27a4a9f8bb08161d509041072f90d24def0d",
+  "softnPackAppId": "fl-057-commercial-lease-milestones-app",
+  "formsPackAppId": "fl-057-commercial-lease-milestones-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "premises",
+    "responsibilities",
+    "leases",
+    "milestones",
+    "tasks",
+    "files"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

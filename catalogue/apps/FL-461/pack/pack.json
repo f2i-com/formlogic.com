@@ -1,0 +1,68 @@
+{
+    "id": "fl-461-cross-hire-availability-margin-planner",
+    "slug": "fl-461-cross-hire-availability-margin-planner",
+    "catalogueId": "FL-461",
+    "name": "Cross-Hire Availability & Margin Planner",
+    "shortName": "Cross-Hire Availability & Margin Planner",
+    "description": "Match customer equipment shortfalls to dated external supplier offers, reconcile customer and supplier rental windows, include outbound and return transport, prevent overlapping confirmed holds on the same external unit, preview net contribution before human confirmation, and keep supplier costs strictly off customer paperwork.",
+    "icon": "CalendarRange",
+    "category": "Equipment hire and rental yards",
+    "tags": [
+        "fl-461",
+        "equipment-hire",
+        "cross-hire",
+        "subhire",
+        "availability-holds",
+        "margin-planner",
+        "freight-reconciliation"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-461-cross-hire-availability-margin-planner.softn",
+    "softnArchiveSha256": "50366d6dcbbba027a9dcd85cd3a22ae7fbe99154a494ab00f321ce7bc24434b9",
+    "softnPackAppId": "fl-461-cross-hire-availability-margin-planner-app",
+    "formsPackAppId": "fl-461-cross-hire-availability-margin-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "external_suppliers": 3,
+            "customer_lines": 4,
+            "supplier_offers": 3,
+            "external_units": 3,
+            "cross_hire_holds": 4,
+            "freight_legs": 8,
+            "margin_snapshots": 3
+        }
+    },
+    "tables": [
+        "external_suppliers",
+        "customer_lines",
+        "supplier_offers",
+        "external_units",
+        "cross_hire_holds",
+        "freight_legs",
+        "margin_snapshots"
+    ],
+    "writableTables": [
+        "external_suppliers"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

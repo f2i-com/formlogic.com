@@ -1,0 +1,1866 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-240-employee-leave-planning",
+    "name": "FL-240 · Employee Availability & Seasonal Leave Planning (SoftN + Reports)",
+    "description": "Seasonal leave planning with team minimum coverage rules, ranked employee time-off preferences, non-destructive trial approval previews, explicit manager publish with coverage gates, and a privacy-limited shared absence calendar. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-240",
+      "FL-240",
+      "holiday rota",
+      "leave coverage",
+      "seasonal leave",
+      "employee availability",
+      "time off",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "teams",
+      "title": "Teams",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"teams\" in FL-240 · Employee Availability & Seasonal Leave Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Teams",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-240-employee-leave-planning-app",
+          "table": "teams",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "team_code": "team_code",
+            "team_name": "team_name",
+            "department": "department",
+            "default_min_coverage": "default_min_coverage",
+            "manager_name": "manager_name",
+            "manager_email": "manager_email",
+            "policy_url": "policy_url",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "coverage_note": "coverage_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-240 · Employee Availability & Seasonal Leave Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Teams",
+          "description": "Read-only reporting view bound to SQLite table \"teams\" in FL-240 · Employee Availability & Seasonal Leave Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "team_code",
+          "type": "short_text",
+          "label": "Team Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_name",
+          "type": "short_text",
+          "label": "Team Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_min_coverage",
+          "type": "number",
+          "label": "Default Min Coverage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manager_name",
+          "type": "short_text",
+          "label": "Manager Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manager_email",
+          "type": "email",
+          "label": "Manager Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "policy_url",
+          "type": "url",
+          "label": "Policy URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "coverage_note",
+          "type": "short_text",
+          "label": "Coverage Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Teams",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Teams by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Teams",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:teams",
+                "titleField": "team_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "members",
+      "title": "Members",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"members\" in FL-240 · Employee Availability & Seasonal Leave Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Members",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-240-employee-leave-planning-app",
+          "table": "members",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "member_code": "member_code",
+            "team_id": "team_id",
+            "full_name": "full_name",
+            "calendar_display_name": "calendar_display_name",
+            "role_title": "role_title",
+            "email": "email",
+            "phone": "phone",
+            "leave_balance_tenths": "leave_balance_tenths",
+            "daily_rate_cents": "daily_rate_cents",
+            "owner_user_id": "owner_user_id",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "skills_tag": "skills_tag"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-240 · Employee Availability & Seasonal Leave Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Members",
+          "description": "Read-only reporting view bound to SQLite table \"members\" in FL-240 · Employee Availability & Seasonal Leave Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "member_code",
+          "type": "short_text",
+          "label": "Member Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "team_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "calendar_display_name",
+          "type": "short_text",
+          "label": "Calendar Display Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "leave_balance_tenths",
+          "type": "number",
+          "label": "Leave Balance Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_rate_cents",
+          "type": "number",
+          "label": "Daily Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "skills_tag",
+          "type": "short_text",
+          "label": "Skills Tag",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Members",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Members by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Members",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:members",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "periods",
+      "title": "Periods",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in FL-240 · Employee Availability & Seasonal Leave Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Periods",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-240-employee-leave-planning-app",
+          "table": "periods",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "period_code": "period_code",
+            "title": "title",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "submission_deadline": "submission_deadline",
+            "published_at": "published_at",
+            "published_by": "published_by",
+            "publish_count": "publish_count",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "publish_summary": "publish_summary"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-240 · Employee Availability & Seasonal Leave Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Periods",
+          "description": "Read-only reporting view bound to SQLite table \"periods\" in FL-240 · Employee Availability & Seasonal Leave Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_code",
+          "type": "short_text",
+          "label": "Period Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "submission_deadline",
+          "type": "short_text",
+          "label": "Submission Deadline",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "published_at",
+          "type": "short_text",
+          "label": "Published At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_by",
+          "type": "short_text",
+          "label": "Published By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "publish_count",
+          "type": "number",
+          "label": "Publish Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "publish_summary",
+          "type": "long_text",
+          "label": "Publish Summary",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Periods",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Periods by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Periods",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:periods",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "minimums",
+      "title": "Minimums",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"minimums\" in FL-240 · Employee Availability & Seasonal Leave Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Minimums",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-240-employee-leave-planning-app",
+          "table": "minimums",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "minimum_code": "minimum_code",
+            "period_id": "period_id",
+            "team_id": "team_id",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "min_staff_required": "min_staff_required",
+            "is_blackout": "is_blackout",
+            "is_mandatory": "is_mandatory",
+            "reason": "reason",
+            "is_internal": "is_internal",
+            "status": "status",
+            "shift_note": "shift_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-240 · Employee Availability & Seasonal Leave Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Minimums",
+          "description": "Read-only reporting view bound to SQLite table \"minimums\" in FL-240 · Employee Availability & Seasonal Leave Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "minimum_code",
+          "type": "short_text",
+          "label": "Minimum Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "team_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "min_staff_required",
+          "type": "number",
+          "label": "Min Staff Required",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_blackout",
+          "type": "number",
+          "label": "Is Blackout",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_note",
+          "type": "short_text",
+          "label": "Shift Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Minimums",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:minimums",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Minimums by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:minimums",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Minimums",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:minimums",
+                "titleField": "minimum_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "preferences",
+      "title": "Preferences",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"preferences\" in FL-240 · Employee Availability & Seasonal Leave Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Preferences",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-240-employee-leave-planning-app",
+          "table": "preferences",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "preference_code": "preference_code",
+            "period_id": "period_id",
+            "team_id": "team_id",
+            "member_id": "member_id",
+            "owner_user_id": "owner_user_id",
+            "rank_priority": "rank_priority",
+            "leave_type": "leave_type",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "leave_days_tenths": "leave_days_tenths",
+            "reason": "reason",
+            "published_status": "published_status",
+            "published_decision_id": "published_decision_id",
+            "published_at": "published_at",
+            "published_by": "published_by",
+            "payout_cents": "payout_cents",
+            "payout_status": "payout_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "handover_contact": "handover_contact"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-240 · Employee Availability & Seasonal Leave Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Preferences",
+          "description": "Read-only reporting view bound to SQLite table \"preferences\" in FL-240 · Employee Availability & Seasonal Leave Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preference_code",
+          "type": "short_text",
+          "label": "Preference Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "team_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "member_id",
+          "type": "linked_record",
+          "label": "Member",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:members",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rank_priority",
+          "type": "number",
+          "label": "Rank Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "leave_type",
+          "type": "short_text",
+          "label": "Leave Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "leave_days_tenths",
+          "type": "number",
+          "label": "Leave Days Tenths",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_status",
+          "type": "short_text",
+          "label": "Published Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_decision_id",
+          "type": "short_text",
+          "label": "Published Decision",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_at",
+          "type": "short_text",
+          "label": "Published At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_by",
+          "type": "short_text",
+          "label": "Published By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payout_cents",
+          "type": "number",
+          "label": "Payout (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payout_status",
+          "type": "short_text",
+          "label": "Payout Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_contact",
+          "type": "short_text",
+          "label": "Handover Contact",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Preferences",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:preferences",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Preferences",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:preferences",
+                "titleField": "preference_code",
+                "limit": 10,
+                "subtitleField": "rank_priority"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "decisions",
+      "title": "Decisions",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-240 · Employee Availability & Seasonal Leave Planning.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Decisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-240-employee-leave-planning-app",
+          "table": "decisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "decision_code": "decision_code",
+            "period_id": "period_id",
+            "team_id": "team_id",
+            "member_id": "member_id",
+            "preference_id": "preference_id",
+            "owner_user_id": "owner_user_id",
+            "scenario_name": "scenario_name",
+            "proposed_outcome": "proposed_outcome",
+            "decision_stage": "decision_stage",
+            "decided_by": "decided_by",
+            "decision_note": "decision_note",
+            "published_at": "published_at",
+            "published_by": "published_by",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "coverage_snapshot_json": "coverage_snapshot_json"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-240 · Employee Availability & Seasonal Leave Planning application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Decisions",
+          "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-240 · Employee Availability & Seasonal Leave Planning. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_code",
+          "type": "short_text",
+          "label": "Decision Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_id",
+          "type": "linked_record",
+          "label": "Period",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:periods",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "team_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "member_id",
+          "type": "linked_record",
+          "label": "Member",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:members",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "preference_id",
+          "type": "linked_record",
+          "label": "Preference",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:preferences",
+            "displayFieldIds": [
+              "preference_code",
+              "rank_priority"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scenario_name",
+          "type": "short_text",
+          "label": "Scenario Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proposed_outcome",
+          "type": "short_text",
+          "label": "Proposed Outcome",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decision_stage",
+          "type": "short_text",
+          "label": "Decision Stage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_by",
+          "type": "short_text",
+          "label": "Decided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_note",
+          "type": "short_text",
+          "label": "Decision Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_at",
+          "type": "short_text",
+          "label": "Published At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_by",
+          "type": "short_text",
+          "label": "Published By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "coverage_snapshot_json",
+          "type": "long_text",
+          "label": "Coverage Snapshot Json",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Decisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:decisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Decisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:decisions",
+                "titleField": "decision_code",
+                "limit": 10,
+                "subtitleField": "scenario_name"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-240-employee-leave-planning-app",
+      "name": "FL-240 · Employee Availability & Seasonal Leave Planning",
+      "description": "Seasonal leave planning with team minimum coverage rules, ranked employee time-off preferences, non-destructive trial approval previews, explicit manager publish with coverage gates, and a privacy-limited shared absence calendar.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-240-employee-leave-planning-forms",
+      "name": "FL-240 · Employee Availability & Seasonal Leave Planning Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-240 · Employee Availability & Seasonal Leave Planning's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-240-employee-leave-planning-app",
+        "linkedSoftnAppId": "@packApp:fl-240-employee-leave-planning-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "teams",
+          "displayName": "Teams",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "members",
+          "displayName": "Members",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "periods",
+          "displayName": "Periods",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "minimums",
+          "displayName": "Minimums",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "preferences",
+          "displayName": "Preferences",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "decisions",
+          "displayName": "Decisions",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_teams",
+          "kind": "chart",
+          "name": "Total Teams",
+          "spec": {
+            "formId": "@pack:teams",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_teams",
+          "kind": "chart",
+          "name": "Teams by Status",
+          "spec": {
+            "formId": "@pack:teams",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_members",
+          "kind": "chart",
+          "name": "Total Members",
+          "spec": {
+            "formId": "@pack:members",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_members",
+          "kind": "chart",
+          "name": "Members by Status",
+          "spec": {
+            "formId": "@pack:members",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_periods",
+          "kind": "chart",
+          "name": "Total Periods",
+          "spec": {
+            "formId": "@pack:periods",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_minimums",
+          "kind": "chart",
+          "name": "Total Minimums",
+          "spec": {
+            "formId": "@pack:minimums",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Teams",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Teams by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Members",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Members by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Periods",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:periods",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Minimums",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:minimums",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "minimums",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "minimums",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "preferences",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "preferences",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "periods",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "minimums",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "minimums",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "preferences",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "preferences",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

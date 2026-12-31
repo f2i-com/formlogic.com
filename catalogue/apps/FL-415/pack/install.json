@@ -1,0 +1,2078 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-415-temporary-site-facilities-cost-allocation",
+        "name": "Temporary Site Facilities Cost Allocation (SoftN + Forms)",
+        "description": "Allocate entered supplier costs for sheds, cleaning, and shared construction site amenities across trade contractors using agreed occupation periods and headcounts, highlighting missing periods and holding disputed days out of approved allocations until reviewed. Excludes equipment hire availability and payment collection.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-415",
+            "site-facilities",
+            "cost-allocation",
+            "construction",
+            "subcontractors",
+            "amenities",
+            "disputed-headcounts"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "facilities",
+            "title": "Facilities",
+            "icon": "Building2",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"facilities\" in Temporary Site Facilities Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Facilities",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-415-temporary-site-facilities-cost-allocation-app",
+                    "table": "facilities",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "facility_code": "facility_code",
+                        "facility_name": "facility_name",
+                        "site_zone": "site_zone",
+                        "facility_type": "facility_type",
+                        "supplier_name": "supplier_name",
+                        "billing_basis": "billing_basis",
+                        "site_contact_email": "site_contact_email",
+                        "compound_map_url": "compound_map_url",
+                        "notes": "notes",
+                        "cost_centre_ref": "cost_centre_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Facilities",
+                    "description": "Synced live to SQLite table \"facilities\" in Temporary Site Facilities Cost Allocation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_code",
+                    "type": "short_text",
+                    "label": "Facility Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_name",
+                    "type": "short_text",
+                    "label": "Facility Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_zone",
+                    "type": "short_text",
+                    "label": "Site Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_type",
+                    "type": "short_text",
+                    "label": "Facility Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_basis",
+                    "type": "short_text",
+                    "label": "Billing Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_contact_email",
+                    "type": "email",
+                    "label": "Site Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compound_map_url",
+                    "type": "url",
+                    "label": "Compound Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_ref",
+                    "type": "short_text",
+                    "label": "Cost Centre Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Facilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:facilities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Facilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:facilities",
+                                "titleField": "supplier_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contractors",
+            "title": "Contractors",
+            "icon": "Building2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contractors\" in Temporary Site Facilities Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contractors",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-415-temporary-site-facilities-cost-allocation-app",
+                    "table": "contractors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "contractor_code": "contractor_code",
+                        "contractor_name": "contractor_name",
+                        "trade_package": "trade_package",
+                        "abn_ref": "abn_ref",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "contractor_user_id": "contractor_user_id",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "subcontract_ref": "subcontract_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Temporary Site Facilities Cost Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contractors",
+                    "description": "Read-only reporting view bound to SQLite table \"contractors\" in Temporary Site Facilities Cost Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_code",
+                    "type": "short_text",
+                    "label": "Contractor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_name",
+                    "type": "short_text",
+                    "label": "Contractor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_package",
+                    "type": "short_text",
+                    "label": "Trade Package",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn_ref",
+                    "type": "short_text",
+                    "label": "ABN Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_user_id",
+                    "type": "short_text",
+                    "label": "Contractor User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subcontract_ref",
+                    "type": "short_text",
+                    "label": "Subcontract Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contractors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contractors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Contractors by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contractors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contractors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contractors",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "billing-periods",
+            "title": "Billing Periods",
+            "icon": "Building2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"billing_periods\" in Temporary Site Facilities Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Billing Periods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-415-temporary-site-facilities-cost-allocation-app",
+                    "table": "billing_periods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "period_code": "period_code",
+                        "facility_id": "facility_id",
+                        "period_label": "period_label",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "period_days": "period_days",
+                        "supplier_invoice_ref": "supplier_invoice_ref",
+                        "total_cost_cents": "total_cost_cents",
+                        "currency": "currency",
+                        "allocation_run": "allocation_run",
+                        "approved_contractor_days": "approved_contractor_days",
+                        "disputed_contractor_days": "disputed_contractor_days",
+                        "approved_allocated_cents": "approved_allocated_cents",
+                        "pending_dispute_cents": "pending_dispute_cents",
+                        "open_exception_count": "open_exception_count",
+                        "status": "status",
+                        "was_approved": "was_approved",
+                        "was_cancelled": "was_cancelled",
+                        "was_locked": "was_locked",
+                        "approved_date": "approved_date",
+                        "approved_by_name": "approved_by_name",
+                        "approved_by_user_id": "approved_by_user_id",
+                        "approval_notes": "approval_notes",
+                        "sealed_allocation_json": "sealed_allocation_json",
+                        "sealed_allocation_sha256": "sealed_allocation_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "gl_account_code": "gl_account_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Temporary Site Facilities Cost Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Billing Periods",
+                    "description": "Read-only reporting view bound to SQLite table \"billing_periods\" in Temporary Site Facilities Cost Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_id",
+                    "type": "linked_record",
+                    "label": "Facility",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:facilities",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_label",
+                    "type": "short_text",
+                    "label": "Period Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_days",
+                    "type": "number",
+                    "label": "Period Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_invoice_ref",
+                    "type": "short_text",
+                    "label": "Supplier Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_run",
+                    "type": "number",
+                    "label": "Allocation Run",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_contractor_days",
+                    "type": "number",
+                    "label": "Approved Contractor Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_contractor_days",
+                    "type": "number",
+                    "label": "Disputed Contractor Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_allocated_cents",
+                    "type": "number",
+                    "label": "Approved Allocated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_dispute_cents",
+                    "type": "number",
+                    "label": "Pending Dispute (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exception_count",
+                    "type": "number",
+                    "label": "Open Exception Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_user_id",
+                    "type": "short_text",
+                    "label": "Approved By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_notes",
+                    "type": "long_text",
+                    "label": "Approval Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_allocation_json",
+                    "type": "long_text",
+                    "label": "Sealed Allocation Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_allocation_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Allocation Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gl_account_code",
+                    "type": "short_text",
+                    "label": "Gl Account Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Billing Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:billing-periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Billing Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:billing-periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Billing Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:billing-periods",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "facility-usages",
+            "title": "Facility Usages",
+            "icon": "Building2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"facility_usages\" in Temporary Site Facilities Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Facility Usages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-415-temporary-site-facilities-cost-allocation-app",
+                    "table": "facility_usages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "usage_code": "usage_code",
+                        "period_id": "period_id",
+                        "facility_id": "facility_id",
+                        "contractor_id": "contractor_id",
+                        "usage_start": "usage_start",
+                        "usage_end": "usage_end",
+                        "occupation_days": "occupation_days",
+                        "headcount": "headcount",
+                        "contractor_days": "contractor_days",
+                        "dispute_reason": "dispute_reason",
+                        "deferred_to_next_period": "deferred_to_next_period",
+                        "status": "status",
+                        "was_approved": "was_approved",
+                        "was_disputed": "was_disputed",
+                        "was_voided": "was_voided",
+                        "was_locked": "was_locked",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Temporary Site Facilities Cost Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Facility Usages",
+                    "description": "Read-only reporting view bound to SQLite table \"facility_usages\" in Temporary Site Facilities Cost Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usage_code",
+                    "type": "short_text",
+                    "label": "Usage Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:billing-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "facility_id",
+                    "type": "linked_record",
+                    "label": "Facility",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:facilities",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contractor_id",
+                    "type": "linked_record",
+                    "label": "Contractor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contractors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "usage_start",
+                    "type": "short_text",
+                    "label": "Usage Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "usage_end",
+                    "type": "short_text",
+                    "label": "Usage End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "occupation_days",
+                    "type": "number",
+                    "label": "Occupation Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "headcount",
+                    "type": "number",
+                    "label": "Headcount",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_days",
+                    "type": "number",
+                    "label": "Contractor Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_reason",
+                    "type": "long_text",
+                    "label": "Dispute Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deferred_to_next_period",
+                    "type": "number",
+                    "label": "Deferred To Next Period",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_disputed",
+                    "type": "number",
+                    "label": "Was Disputed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Facility Usages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:facility-usages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Facility Usages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:facility-usages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Facility Usages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:facility-usages",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocation-charges",
+            "title": "Allocation Charges",
+            "icon": "Building2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocation_charges\" in Temporary Site Facilities Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocation Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-415-temporary-site-facilities-cost-allocation-app",
+                    "table": "allocation_charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "charge_code": "charge_code",
+                        "period_id": "period_id",
+                        "facility_id": "facility_id",
+                        "contractor_id": "contractor_id",
+                        "allocation_run": "allocation_run",
+                        "contractor_days": "contractor_days",
+                        "total_approved_days": "total_approved_days",
+                        "share_bps": "share_bps",
+                        "allocated_cents": "allocated_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "was_approved": "was_approved",
+                        "was_superseded": "was_superseded",
+                        "sealed_charge_json": "sealed_charge_json",
+                        "sealed_charge_sha256": "sealed_charge_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Temporary Site Facilities Cost Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocation Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"allocation_charges\" in Temporary Site Facilities Cost Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_code",
+                    "type": "short_text",
+                    "label": "Charge Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:billing-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "facility_id",
+                    "type": "linked_record",
+                    "label": "Facility",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:facilities",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contractor_id",
+                    "type": "linked_record",
+                    "label": "Contractor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contractors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocation_run",
+                    "type": "number",
+                    "label": "Allocation Run",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contractor_days",
+                    "type": "number",
+                    "label": "Contractor Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_approved_days",
+                    "type": "number",
+                    "label": "Total Approved Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "share_bps",
+                    "type": "number",
+                    "label": "Share Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cents",
+                    "type": "number",
+                    "label": "Allocated (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_charge_json",
+                    "type": "long_text",
+                    "label": "Sealed Charge Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_charge_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Charge Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocation Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocation-charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocation Charges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocation-charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocation Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocation-charges",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocation-exceptions",
+            "title": "Allocation Exceptions",
+            "icon": "Building2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocation_exceptions\" in Temporary Site Facilities Cost Allocation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocation Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-415-temporary-site-facilities-cost-allocation-app",
+                    "table": "allocation_exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exception_code": "exception_code",
+                        "period_id": "period_id",
+                        "facility_id": "facility_id",
+                        "contractor_id": "contractor_id",
+                        "usage_id": "usage_id",
+                        "exception_type": "exception_type",
+                        "flagged_days": "flagged_days",
+                        "flagged_headcount": "flagged_headcount",
+                        "flagged_date": "flagged_date",
+                        "summary": "summary",
+                        "status": "status",
+                        "resolution_action": "resolution_action",
+                        "resolved_date": "resolved_date",
+                        "resolved_by_name": "resolved_by_name",
+                        "resolved_by_user_id": "resolved_by_user_id",
+                        "resolution_notes": "resolution_notes",
+                        "was_resolved": "was_resolved",
+                        "was_dismissed": "was_dismissed",
+                        "sealed_exception_json": "sealed_exception_json",
+                        "sealed_exception_sha256": "sealed_exception_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Temporary Site Facilities Cost Allocation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocation Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"allocation_exceptions\" in Temporary Site Facilities Cost Allocation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:billing-periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "facility_id",
+                    "type": "linked_record",
+                    "label": "Facility",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:facilities",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contractor_id",
+                    "type": "linked_record",
+                    "label": "Contractor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contractors",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "usage_id",
+                    "type": "linked_record",
+                    "label": "Usage",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:facility-usages",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_days",
+                    "type": "number",
+                    "label": "Flagged Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_headcount",
+                    "type": "number",
+                    "label": "Flagged Headcount",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flagged_date",
+                    "type": "date",
+                    "label": "Flagged Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_action",
+                    "type": "short_text",
+                    "label": "Resolution Action",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_date",
+                    "type": "date",
+                    "label": "Resolved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by_name",
+                    "type": "short_text",
+                    "label": "Resolved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by_user_id",
+                    "type": "short_text",
+                    "label": "Resolved By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_resolved",
+                    "type": "number",
+                    "label": "Was Resolved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_dismissed",
+                    "type": "number",
+                    "label": "Was Dismissed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_exception_json",
+                    "type": "long_text",
+                    "label": "Sealed Exception Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_exception_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Exception Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocation Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocation-exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocation Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocation-exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocation Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocation-exceptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-415-temporary-site-facilities-cost-allocation-app",
+            "name": "Temporary Site Facilities Cost Allocation",
+            "description": "Allocate entered supplier costs for sheds, cleaning, and shared construction site amenities across trade contractors using agreed occupation periods and headcounts, highlighting missing periods and holding disputed days out of approved allocations until reviewed. Excludes equipment hire availability and payment collection.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-415-temporary-site-facilities-cost-allocation-forms",
+            "name": "Temporary Site Facilities Cost Allocation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Temporary Site Facilities Cost Allocation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-415-temporary-site-facilities-cost-allocation-app",
+                "linkedSoftnAppId": "@packApp:fl-415-temporary-site-facilities-cost-allocation-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "facilities",
+                    "displayName": "Facilities",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contractors",
+                    "displayName": "Contractors",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "billing-periods",
+                    "displayName": "Billing Periods",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "facility-usages",
+                    "displayName": "Facility Usages",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocation-charges",
+                    "displayName": "Allocation Charges",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocation-exceptions",
+                    "displayName": "Allocation Exceptions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_facilities",
+                    "kind": "chart",
+                    "name": "Total Facilities",
+                    "spec": {
+                        "formId": "@pack:facilities",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_contractors",
+                    "kind": "chart",
+                    "name": "Total Contractors",
+                    "spec": {
+                        "formId": "@pack:contractors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_contractors",
+                    "kind": "chart",
+                    "name": "Contractors by Status",
+                    "spec": {
+                        "formId": "@pack:contractors",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_billing_periods",
+                    "kind": "chart",
+                    "name": "Total Billing Periods",
+                    "spec": {
+                        "formId": "@pack:billing-periods",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_facility_usages",
+                    "kind": "chart",
+                    "name": "Total Facility Usages",
+                    "spec": {
+                        "formId": "@pack:facility-usages",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Facilities",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:facilities",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Contractors",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:contractors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Contractors by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:contractors",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Billing Periods",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:billing-periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Facility Usages",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:facility-usages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "facilities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "facilities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "facilities",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "facilities",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "facility-usages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "facility-usages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocation-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocation-charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocation-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocation-exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "facilities",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "facilities",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contractors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "billing-periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "facility-usages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "facility-usages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocation-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocation-charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocation-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocation-exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

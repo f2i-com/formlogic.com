@@ -1,0 +1,2261 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-467-support-response-deadline-calculator",
+        "name": "Support Response Deadline Calculator (SoftN + Forms)",
+        "description": "Calculate auditable acknowledgement and resolution deadlines from priority targets, local IANA support hours, entered closures, and ticket pauses. Inspect counted, paused, closure, and outside-hours segments and simulate deadlines without contacting customers.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-467",
+            "service-desk",
+            "sla-calculator",
+            "response-deadlines",
+            "business-hours",
+            "holiday-closures",
+            "support-clocks"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "business-calendars",
+            "title": "Business Calendars",
+            "icon": "Clock",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"business_calendars\" in Support Response Deadline Calculator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Business Calendars",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-467-support-response-deadline-calculator-app",
+                    "table": "business_calendars",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "calendar_code": "calendar_code",
+                        "calendar_name": "calendar_name",
+                        "agreement_name": "agreement_name",
+                        "support_email": "support_email",
+                        "portal_url": "portal_url",
+                        "timezone": "timezone",
+                        "business_days_csv": "business_days_csv",
+                        "window_start": "window_start",
+                        "window_end": "window_end",
+                        "effective_date": "effective_date",
+                        "notes": "notes",
+                        "agreement_ref": "agreement_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Business Calendars",
+                    "description": "Synced live to SQLite table \"business_calendars\" in Support Response Deadline Calculator. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_code",
+                    "type": "short_text",
+                    "label": "Calendar Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_name",
+                    "type": "short_text",
+                    "label": "Calendar Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_name",
+                    "type": "short_text",
+                    "label": "Agreement Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "support_email",
+                    "type": "email",
+                    "label": "Support Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timezone",
+                    "type": "short_text",
+                    "label": "Timezone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_days_csv",
+                    "type": "short_text",
+                    "label": "Business Days CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_start",
+                    "type": "short_text",
+                    "label": "Window Start",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_end",
+                    "type": "short_text",
+                    "label": "Window End",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_ref",
+                    "type": "short_text",
+                    "label": "Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Business Calendars",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:business-calendars",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Business Calendars",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:business-calendars",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "calendar-closures",
+            "title": "Calendar Closures",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"calendar_closures\" in Support Response Deadline Calculator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Calendar Closures",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-467-support-response-deadline-calculator-app",
+                    "table": "calendar_closures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "closure_code": "closure_code",
+                        "calendar_id": "calendar_id",
+                        "closure_date": "closure_date",
+                        "closure_name": "closure_name",
+                        "is_full_day": "is_full_day",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "gazette_ref": "gazette_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Support Response Deadline Calculator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Calendar Closures",
+                    "description": "Read-only reporting view bound to SQLite table \"calendar_closures\" in Support Response Deadline Calculator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_code",
+                    "type": "short_text",
+                    "label": "Closure Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_id",
+                    "type": "linked_record",
+                    "label": "Calendar",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:business-calendars",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "closure_date",
+                    "type": "date",
+                    "label": "Closure Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_name",
+                    "type": "short_text",
+                    "label": "Closure Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_full_day",
+                    "type": "number",
+                    "label": "Is Full Day",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gazette_ref",
+                    "type": "short_text",
+                    "label": "Gazette Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Calendar Closures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:calendar-closures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Calendar Closures by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:calendar-closures",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Calendar Closures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:calendar-closures",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sla-targets",
+            "title": "Sla Targets",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sla_targets\" in Support Response Deadline Calculator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sla Targets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-467-support-response-deadline-calculator-app",
+                    "table": "sla_targets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "target_code": "target_code",
+                        "calendar_id": "calendar_id",
+                        "priority_code": "priority_code",
+                        "priority_label": "priority_label",
+                        "ack_target_minutes": "ack_target_minutes",
+                        "res_target_minutes": "res_target_minutes",
+                        "allow_pause_ack": "allow_pause_ack",
+                        "allow_pause_res": "allow_pause_res",
+                        "escalation_lead_minutes": "escalation_lead_minutes",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "policy_doc_ref": "policy_doc_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Support Response Deadline Calculator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sla Targets",
+                    "description": "Read-only reporting view bound to SQLite table \"sla_targets\" in Support Response Deadline Calculator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_code",
+                    "type": "short_text",
+                    "label": "Target Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_id",
+                    "type": "linked_record",
+                    "label": "Calendar",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:business-calendars",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "priority_code",
+                    "type": "short_text",
+                    "label": "Priority Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_label",
+                    "type": "short_text",
+                    "label": "Priority Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_target_minutes",
+                    "type": "number",
+                    "label": "Ack Target Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "res_target_minutes",
+                    "type": "number",
+                    "label": "Res Target Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_pause_ack",
+                    "type": "number",
+                    "label": "Allow Pause Ack",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_pause_res",
+                    "type": "number",
+                    "label": "Allow Pause Res",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_lead_minutes",
+                    "type": "number",
+                    "label": "Escalation Lead Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "policy_doc_ref",
+                    "type": "short_text",
+                    "label": "Policy Doc Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sla Targets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sla-targets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sla Targets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sla-targets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sla Targets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sla-targets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "support-tickets",
+            "title": "Support Tickets",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"support_tickets\" in Support Response Deadline Calculator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Support Tickets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-467-support-response-deadline-calculator-app",
+                    "table": "support_tickets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "ticket_code": "ticket_code",
+                        "external_ticket_ref": "external_ticket_ref",
+                        "subject": "subject",
+                        "requester_name": "requester_name",
+                        "requester_email": "requester_email",
+                        "account_name": "account_name",
+                        "calendar_id": "calendar_id",
+                        "target_id": "target_id",
+                        "priority_code": "priority_code",
+                        "timezone_snapshot": "timezone_snapshot",
+                        "opened_at_iso": "opened_at_iso",
+                        "opened_at_utc_min": "opened_at_utc_min",
+                        "ack_target_minutes": "ack_target_minutes",
+                        "res_target_minutes": "res_target_minutes",
+                        "ack_due_iso": "ack_due_iso",
+                        "ack_due_utc_min": "ack_due_utc_min",
+                        "res_due_iso": "res_due_iso",
+                        "res_due_utc_min": "res_due_utc_min",
+                        "ack_counted_minutes": "ack_counted_minutes",
+                        "ack_paused_minutes": "ack_paused_minutes",
+                        "ack_outside_minutes": "ack_outside_minutes",
+                        "ack_closure_minutes": "ack_closure_minutes",
+                        "res_counted_minutes": "res_counted_minutes",
+                        "res_paused_minutes": "res_paused_minutes",
+                        "res_outside_minutes": "res_outside_minutes",
+                        "res_closure_minutes": "res_closure_minutes",
+                        "ack_status": "ack_status",
+                        "res_status": "res_status",
+                        "ack_recorded_at_iso": "ack_recorded_at_iso",
+                        "res_recorded_at_iso": "res_recorded_at_iso",
+                        "sealed_digest_json": "sealed_digest_json",
+                        "sealed_digest_sha256": "sealed_digest_sha256",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "cmdb_service_ref": "cmdb_service_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Support Response Deadline Calculator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Support Tickets",
+                    "description": "Read-only reporting view bound to SQLite table \"support_tickets\" in Support Response Deadline Calculator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_code",
+                    "type": "short_text",
+                    "label": "Ticket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ticket_ref",
+                    "type": "short_text",
+                    "label": "External Ticket Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subject",
+                    "type": "short_text",
+                    "label": "Subject",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requester_name",
+                    "type": "short_text",
+                    "label": "Requester Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requester_email",
+                    "type": "email",
+                    "label": "Requester Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_name",
+                    "type": "short_text",
+                    "label": "Account Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "calendar_id",
+                    "type": "linked_record",
+                    "label": "Calendar",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:business-calendars",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "target_id",
+                    "type": "linked_record",
+                    "label": "Target",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sla-targets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "priority_code",
+                    "type": "short_text",
+                    "label": "Priority Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "timezone_snapshot",
+                    "type": "short_text",
+                    "label": "Timezone Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_at_iso",
+                    "type": "short_text",
+                    "label": "Opened At Iso",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_at_utc_min",
+                    "type": "number",
+                    "label": "Opened At Utc Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_target_minutes",
+                    "type": "number",
+                    "label": "Ack Target Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "res_target_minutes",
+                    "type": "number",
+                    "label": "Res Target Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_due_iso",
+                    "type": "short_text",
+                    "label": "Ack Due Iso",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_due_utc_min",
+                    "type": "number",
+                    "label": "Ack Due Utc Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "res_due_iso",
+                    "type": "short_text",
+                    "label": "Res Due Iso",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "res_due_utc_min",
+                    "type": "number",
+                    "label": "Res Due Utc Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_counted_minutes",
+                    "type": "number",
+                    "label": "Ack Counted Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_paused_minutes",
+                    "type": "number",
+                    "label": "Ack Paused Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_outside_minutes",
+                    "type": "number",
+                    "label": "Ack Outside Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_closure_minutes",
+                    "type": "number",
+                    "label": "Ack Closure Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "res_counted_minutes",
+                    "type": "number",
+                    "label": "Res Counted Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "res_paused_minutes",
+                    "type": "number",
+                    "label": "Res Paused Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "res_outside_minutes",
+                    "type": "number",
+                    "label": "Res Outside Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "res_closure_minutes",
+                    "type": "number",
+                    "label": "Res Closure Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_status",
+                    "type": "short_text",
+                    "label": "Ack Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "res_status",
+                    "type": "short_text",
+                    "label": "Res Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ack_recorded_at_iso",
+                    "type": "short_text",
+                    "label": "Ack Recorded At Iso",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "res_recorded_at_iso",
+                    "type": "short_text",
+                    "label": "Res Recorded At Iso",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_digest_json",
+                    "type": "long_text",
+                    "label": "Sealed Digest Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_digest_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Digest Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cmdb_service_ref",
+                    "type": "short_text",
+                    "label": "Cmdb Service Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Support Tickets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:support-tickets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Support Tickets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:support-tickets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Support Tickets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:support-tickets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "clock-pauses",
+            "title": "Clock Pauses",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"clock_pauses\" in Support Response Deadline Calculator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Clock Pauses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-467-support-response-deadline-calculator-app",
+                    "table": "clock_pauses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pause_code": "pause_code",
+                        "ticket_id": "ticket_id",
+                        "pause_reason": "pause_reason",
+                        "applies_to": "applies_to",
+                        "paused_from_iso": "paused_from_iso",
+                        "paused_until_iso": "paused_until_iso",
+                        "paused_business_minutes": "paused_business_minutes",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "approval_ticket_ref": "approval_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Support Response Deadline Calculator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Clock Pauses",
+                    "description": "Read-only reporting view bound to SQLite table \"clock_pauses\" in Support Response Deadline Calculator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pause_code",
+                    "type": "short_text",
+                    "label": "Pause Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_id",
+                    "type": "linked_record",
+                    "label": "Ticket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:support-tickets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pause_reason",
+                    "type": "long_text",
+                    "label": "Pause Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "applies_to",
+                    "type": "short_text",
+                    "label": "Applies To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paused_from_iso",
+                    "type": "short_text",
+                    "label": "Paused From Iso",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paused_until_iso",
+                    "type": "short_text",
+                    "label": "Paused Until Iso",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paused_business_minutes",
+                    "type": "number",
+                    "label": "Paused Business Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_ticket_ref",
+                    "type": "short_text",
+                    "label": "Approval Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Clock Pauses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clock-pauses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Clock Pauses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clock-pauses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Clock Pauses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:clock-pauses",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "ticket-responses",
+            "title": "Ticket Responses",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"ticket_responses\" in Support Response Deadline Calculator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Ticket Responses",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-467-support-response-deadline-calculator-app",
+                    "table": "ticket_responses",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "response_code": "response_code",
+                        "ticket_id": "ticket_id",
+                        "response_type": "response_type",
+                        "responded_at_iso": "responded_at_iso",
+                        "responded_at_utc_min": "responded_at_utc_min",
+                        "elapsed_business_minutes": "elapsed_business_minutes",
+                        "target_minutes": "target_minutes",
+                        "within_target": "within_target",
+                        "responder_name": "responder_name",
+                        "customer_contacted": "customer_contacted",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "responder_ref": "responder_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Support Response Deadline Calculator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Ticket Responses",
+                    "description": "Read-only reporting view bound to SQLite table \"ticket_responses\" in Support Response Deadline Calculator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_code",
+                    "type": "short_text",
+                    "label": "Response Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_id",
+                    "type": "linked_record",
+                    "label": "Ticket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:support-tickets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "response_type",
+                    "type": "short_text",
+                    "label": "Response Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responded_at_iso",
+                    "type": "short_text",
+                    "label": "Responded At Iso",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "responded_at_utc_min",
+                    "type": "number",
+                    "label": "Responded At Utc Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "elapsed_business_minutes",
+                    "type": "number",
+                    "label": "Elapsed Business Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_minutes",
+                    "type": "number",
+                    "label": "Target Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "within_target",
+                    "type": "number",
+                    "label": "Within Target",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responder_name",
+                    "type": "short_text",
+                    "label": "Responder Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_contacted",
+                    "type": "number",
+                    "label": "Customer Contacted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "responder_ref",
+                    "type": "short_text",
+                    "label": "Responder Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Ticket Responses",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:ticket-responses",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Ticket Responses by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:ticket-responses",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Ticket Responses",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:ticket-responses",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "timeline-segments",
+            "title": "Timeline Segments",
+            "icon": "Clock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"timeline_segments\" in Support Response Deadline Calculator.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Timeline Segments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-467-support-response-deadline-calculator-app",
+                    "table": "timeline_segments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "segment_code": "segment_code",
+                        "ticket_id": "ticket_id",
+                        "clock_type": "clock_type",
+                        "seq_no": "seq_no",
+                        "segment_kind": "segment_kind",
+                        "start_iso": "start_iso",
+                        "end_iso": "end_iso",
+                        "duration_minutes": "duration_minutes",
+                        "counted_minutes": "counted_minutes",
+                        "label": "label",
+                        "receipt_sha256": "receipt_sha256",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "audit_batch_ref": "audit_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Support Response Deadline Calculator application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Timeline Segments",
+                    "description": "Read-only reporting view bound to SQLite table \"timeline_segments\" in Support Response Deadline Calculator. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "segment_code",
+                    "type": "short_text",
+                    "label": "Segment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_id",
+                    "type": "linked_record",
+                    "label": "Ticket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:support-tickets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "clock_type",
+                    "type": "short_text",
+                    "label": "Clock Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seq_no",
+                    "type": "number",
+                    "label": "Seq No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "segment_kind",
+                    "type": "short_text",
+                    "label": "Segment Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_iso",
+                    "type": "short_text",
+                    "label": "Start Iso",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_iso",
+                    "type": "short_text",
+                    "label": "End Iso",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_minutes",
+                    "type": "number",
+                    "label": "Counted Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_sha256",
+                    "type": "short_text",
+                    "label": "Receipt Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "audit_batch_ref",
+                    "type": "short_text",
+                    "label": "AUDit Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Timeline Segments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:timeline-segments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Timeline Segments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:timeline-segments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Timeline Segments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:timeline-segments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-467-support-response-deadline-calculator-app",
+            "name": "Support Response Deadline Calculator",
+            "description": "Calculate auditable acknowledgement and resolution deadlines from priority targets, local IANA support hours, entered closures, and ticket pauses. Inspect counted, paused, closure, and outside-hours segments and simulate deadlines without contacting customers.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-467-support-response-deadline-calculator-forms",
+            "name": "Support Response Deadline Calculator Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Support Response Deadline Calculator's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-467-support-response-deadline-calculator-app",
+                "linkedSoftnAppId": "@packApp:fl-467-support-response-deadline-calculator-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "business-calendars",
+                    "displayName": "Business Calendars",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "calendar-closures",
+                    "displayName": "Calendar Closures",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sla-targets",
+                    "displayName": "Sla Targets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "support-tickets",
+                    "displayName": "Support Tickets",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "clock-pauses",
+                    "displayName": "Clock Pauses",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "ticket-responses",
+                    "displayName": "Ticket Responses",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "timeline-segments",
+                    "displayName": "Timeline Segments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_business_calendars",
+                    "kind": "chart",
+                    "name": "Total Business Calendars",
+                    "spec": {
+                        "formId": "@pack:business-calendars",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_calendar_closures",
+                    "kind": "chart",
+                    "name": "Total Calendar Closures",
+                    "spec": {
+                        "formId": "@pack:calendar-closures",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_calendar_closures",
+                    "kind": "chart",
+                    "name": "Calendar Closures by Status",
+                    "spec": {
+                        "formId": "@pack:calendar-closures",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_sla_targets",
+                    "kind": "chart",
+                    "name": "Total Sla Targets",
+                    "spec": {
+                        "formId": "@pack:sla-targets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_support_tickets",
+                    "kind": "chart",
+                    "name": "Total Support Tickets",
+                    "spec": {
+                        "formId": "@pack:support-tickets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Business Calendars",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:business-calendars",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Calendar Closures",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:calendar-closures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Calendar Closures by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:calendar-closures",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Sla Targets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sla-targets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Support Tickets",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:support-tickets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "business-calendars",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "business-calendars",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "business-calendars",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "business-calendars",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "calendar-closures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "calendar-closures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sla-targets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sla-targets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "support-tickets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "support-tickets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clock-pauses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clock-pauses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ticket-responses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ticket-responses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "timeline-segments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "timeline-segments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "business-calendars",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "business-calendars",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "calendar-closures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "calendar-closures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sla-targets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sla-targets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "support-tickets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "support-tickets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clock-pauses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clock-pauses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ticket-responses",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ticket-responses",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "timeline-segments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "timeline-segments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

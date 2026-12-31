@@ -1,0 +1,1782 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-176-community-race-timing",
+        "name": "FL-176 · Community Race Entries & Timing (SoftN + Reports)",
+        "description": "Assign race bibs, configure staggered wave gun starts, import local finish timestamps, resolve unmatched bibs and reversible timing corrections, and publish grouped race results with exact wave-adjusted elapsed times. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-176",
+            "FL-176",
+            "fun run",
+            "race results",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "events",
+            "title": "Events",
+            "icon": "Timer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"events\" in FL-176 · Community Race Entries & Timing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-176-community-race-timing-app",
+                    "table": "events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "event_code": "event_code",
+                        "name": "name",
+                        "event_date": "event_date",
+                        "location": "location",
+                        "distance_m": "distance_m",
+                        "distance_label": "distance_label",
+                        "entry_fee_cents": "entry_fee_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "course_map_url": "course_map_url",
+                        "published_at": "published_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-176 · Community Race Entries & Timing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Events",
+                    "description": "Read-only reporting view bound to SQLite table \"events\" in FL-176 · Community Race Entries & Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location",
+                    "type": "short_text",
+                    "label": "Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distance_m",
+                    "type": "number",
+                    "label": "Distance M",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "distance_label",
+                    "type": "short_text",
+                    "label": "Distance Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_fee_cents",
+                    "type": "number",
+                    "label": "Entry Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "course_map_url",
+                    "type": "url",
+                    "label": "Course Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_at",
+                    "type": "short_text",
+                    "label": "Published At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Events by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:events",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "waves",
+            "title": "Waves",
+            "icon": "Timer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"waves\" in FL-176 · Community Race Entries & Timing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Waves",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-176-community-race-timing-app",
+                    "table": "waves",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "event_id": "event_id",
+                        "wave_code": "wave_code",
+                        "name": "name",
+                        "gun_start_time": "gun_start_time",
+                        "gun_start_sec": "gun_start_sec",
+                        "max_runners": "max_runners",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-176 · Community Race Entries & Timing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Waves",
+                    "description": "Read-only reporting view bound to SQLite table \"waves\" in FL-176 · Community Race Entries & Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "wave_code",
+                    "type": "short_text",
+                    "label": "Wave Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gun_start_time",
+                    "type": "time",
+                    "label": "Gun Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gun_start_sec",
+                    "type": "number",
+                    "label": "Gun Start Sec",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_runners",
+                    "type": "number",
+                    "label": "Max Runners",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Waves",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:waves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Waves by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:waves",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Waves",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:waves",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "entries",
+            "title": "Entries",
+            "icon": "Timer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"entries\" in FL-176 · Community Race Entries & Timing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-176-community-race-timing-app",
+                    "table": "entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "entry_code": "entry_code",
+                        "event_id": "event_id",
+                        "wave_id": "wave_id",
+                        "runner_name": "runner_name",
+                        "category": "category",
+                        "club_name": "club_name",
+                        "age_group": "age_group",
+                        "emergency_contact": "emergency_contact",
+                        "email": "email",
+                        "entry_fee_cents": "entry_fee_cents",
+                        "paid_cents": "paid_cents",
+                        "payment_status": "payment_status",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "paid_date": "paid_date",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "recorded_by": "recorded_by",
+                        "chip_tag": "chip_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-176 · Community Race Entries & Timing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"entries\" in FL-176 · Community Race Entries & Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_code",
+                    "type": "short_text",
+                    "label": "Entry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "wave_id",
+                    "type": "linked_record",
+                    "label": "Wave",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:waves",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "runner_name",
+                    "type": "short_text",
+                    "label": "Runner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "club_name",
+                    "type": "short_text",
+                    "label": "Club Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "age_group",
+                    "type": "short_text",
+                    "label": "Age Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "emergency_contact",
+                    "type": "short_text",
+                    "label": "Emergency Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_fee_cents",
+                    "type": "number",
+                    "label": "Entry Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chip_tag",
+                    "type": "short_text",
+                    "label": "Chip Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Entries by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:entries",
+                                "titleField": "payment_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bibs",
+            "title": "Bibs",
+            "icon": "Timer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bibs\" in FL-176 · Community Race Entries & Timing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bibs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-176-community-race-timing-app",
+                    "table": "bibs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "event_id": "event_id",
+                        "entry_id": "entry_id",
+                        "bib_number": "bib_number",
+                        "status": "status",
+                        "assigned_at": "assigned_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-176 · Community Race Entries & Timing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bibs",
+                    "description": "Read-only reporting view bound to SQLite table \"bibs\" in FL-176 · Community Race Entries & Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_id",
+                    "type": "linked_record",
+                    "label": "Entry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:entries",
+                        "displayFieldIds": [
+                            "payment_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bib_number",
+                    "type": "short_text",
+                    "label": "Bib Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_at",
+                    "type": "short_text",
+                    "label": "Assigned At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bibs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bibs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bibs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bibs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bibs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bibs",
+                                "titleField": "bib_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "timestamps",
+            "title": "Timestamps",
+            "icon": "Timer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"timestamps\" in FL-176 · Community Race Entries & Timing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Timestamps",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-176-community-race-timing-app",
+                    "table": "timestamps",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "event_id": "event_id",
+                        "bib_number": "bib_number",
+                        "entry_id": "entry_id",
+                        "wave_id": "wave_id",
+                        "finish_clock_time": "finish_clock_time",
+                        "finish_clock_sec": "finish_clock_sec",
+                        "wave_start_sec": "wave_start_sec",
+                        "elapsed_sec": "elapsed_sec",
+                        "gun_elapsed_sec": "gun_elapsed_sec",
+                        "source_type": "source_type",
+                        "import_batch": "import_batch",
+                        "match_status": "match_status",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by",
+                        "split_halfway_sec": "split_halfway_sec"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-176 · Community Race Entries & Timing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Timestamps",
+                    "description": "Read-only reporting view bound to SQLite table \"timestamps\" in FL-176 · Community Race Entries & Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bib_number",
+                    "type": "short_text",
+                    "label": "Bib Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_id",
+                    "type": "linked_record",
+                    "label": "Entry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:entries",
+                        "displayFieldIds": [
+                            "payment_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "wave_id",
+                    "type": "linked_record",
+                    "label": "Wave",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:waves",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "finish_clock_time",
+                    "type": "time",
+                    "label": "Finish Clock Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "finish_clock_sec",
+                    "type": "number",
+                    "label": "Finish Clock Sec",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wave_start_sec",
+                    "type": "number",
+                    "label": "Wave Start Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "elapsed_sec",
+                    "type": "number",
+                    "label": "Elapsed Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gun_elapsed_sec",
+                    "type": "number",
+                    "label": "Gun Elapsed Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_type",
+                    "type": "short_text",
+                    "label": "Source Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch",
+                    "type": "short_text",
+                    "label": "Import Batch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "match_status",
+                    "type": "short_text",
+                    "label": "Match Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "split_halfway_sec",
+                    "type": "number",
+                    "label": "Split Halfway Sec",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Timestamps",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:timestamps",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Timestamps",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:timestamps",
+                                "titleField": "bib_number",
+                                "limit": 10,
+                                "subtitleField": "finish_clock_time"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "corrections",
+            "title": "Corrections",
+            "icon": "Timer",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"corrections\" in FL-176 · Community Race Entries & Timing.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Corrections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-176-community-race-timing-app",
+                    "table": "corrections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "event_id": "event_id",
+                        "timestamp_id": "timestamp_id",
+                        "entry_id": "entry_id",
+                        "correction_type": "correction_type",
+                        "old_finish_clock_sec": "old_finish_clock_sec",
+                        "new_finish_clock_sec": "new_finish_clock_sec",
+                        "old_elapsed_sec": "old_elapsed_sec",
+                        "new_elapsed_sec": "new_elapsed_sec",
+                        "old_wave_id": "old_wave_id",
+                        "new_wave_id": "new_wave_id",
+                        "reason": "reason",
+                        "status": "status",
+                        "applied_by": "applied_by",
+                        "reverted_at": "reverted_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-176 · Community Race Entries & Timing application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Corrections",
+                    "description": "Read-only reporting view bound to SQLite table \"corrections\" in FL-176 · Community Race Entries & Timing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "timestamp_id",
+                    "type": "linked_record",
+                    "label": "Timestamp",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:timestamps",
+                        "displayFieldIds": [
+                            "bib_number",
+                            "finish_clock_time"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_id",
+                    "type": "linked_record",
+                    "label": "Entry",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:entries",
+                        "displayFieldIds": [
+                            "payment_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "correction_type",
+                    "type": "short_text",
+                    "label": "Correction Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "old_finish_clock_sec",
+                    "type": "number",
+                    "label": "Old Finish Clock Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_finish_clock_sec",
+                    "type": "number",
+                    "label": "New Finish Clock Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "old_elapsed_sec",
+                    "type": "number",
+                    "label": "Old Elapsed Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_elapsed_sec",
+                    "type": "number",
+                    "label": "New Elapsed Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "old_wave_id",
+                    "type": "short_text",
+                    "label": "Old Wave",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_wave_id",
+                    "type": "short_text",
+                    "label": "New Wave",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_by",
+                    "type": "short_text",
+                    "label": "Applied By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reverted_at",
+                    "type": "short_text",
+                    "label": "Reverted At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Corrections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:corrections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Corrections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:corrections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Corrections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:corrections",
+                                "titleField": "correction_type",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-176-community-race-timing-app",
+            "name": "FL-176 · Community Race Entries & Timing",
+            "description": "Assign race bibs, configure staggered wave gun starts, import local finish timestamps, resolve unmatched bibs and reversible timing corrections, and publish grouped race results with exact wave-adjusted elapsed times.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-176-community-race-timing-forms",
+            "name": "FL-176 · Community Race Entries & Timing Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-176 · Community Race Entries & Timing's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-176-community-race-timing-app",
+                "linkedSoftnAppId": "@packApp:fl-176-community-race-timing-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "events",
+                    "displayName": "Events",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "waves",
+                    "displayName": "Waves",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "entries",
+                    "displayName": "Entries",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bibs",
+                    "displayName": "Bibs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "timestamps",
+                    "displayName": "Timestamps",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "corrections",
+                    "displayName": "Corrections",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_events",
+                    "kind": "chart",
+                    "name": "Total Events",
+                    "spec": {
+                        "formId": "@pack:events",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_events",
+                    "kind": "chart",
+                    "name": "Events by Status",
+                    "spec": {
+                        "formId": "@pack:events",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_waves",
+                    "kind": "chart",
+                    "name": "Total Waves",
+                    "spec": {
+                        "formId": "@pack:waves",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_waves",
+                    "kind": "chart",
+                    "name": "Waves by Status",
+                    "spec": {
+                        "formId": "@pack:waves",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_entries",
+                    "kind": "chart",
+                    "name": "Total Entries",
+                    "spec": {
+                        "formId": "@pack:entries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_bibs",
+                    "kind": "chart",
+                    "name": "Total Bibs",
+                    "spec": {
+                        "formId": "@pack:bibs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Events by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Waves",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:waves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Waves by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:waves",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Entries",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Bibs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bibs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "waves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "waves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bibs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bibs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "timestamps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "timestamps",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "corrections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "corrections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "waves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "waves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bibs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bibs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "timestamps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "timestamps",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "corrections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "corrections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

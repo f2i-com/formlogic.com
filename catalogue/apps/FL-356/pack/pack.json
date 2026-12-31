@@ -1,0 +1,60 @@
+{
+    "id": "fl-356-branch-hours-holiday-answer-directory",
+    "slug": "fl-356-branch-hours-holiday-answer-directory",
+    "catalogueId": "FL-356",
+    "name": "Branch Hours & Holiday Answer Directory",
+    "shortName": "Branch Hours & Holiday Answer Directory",
+    "description": "Resolve questions about opening hours by branch, service counter, local date and temporary closure. Preview a short caller response with its source and next confirmed opening.",
+    "icon": "Clock",
+    "category": "Reception and customer contact",
+    "tags": [
+        "fl-356"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-356-branch-hours-holiday-answer-directory.softn",
+    "softnArchiveSha256": "ac81ed59e585a5a9f5af7c85d082b831b5279c54c8a78c5b6f1ec2170528e369",
+    "softnPackAppId": "fl-356-branch-hours-holiday-answer-directory-app",
+    "formsPackAppId": "fl-356-branch-hours-holiday-answer-directory-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "branches": 4,
+            "service_counters": 8,
+            "timetables": 44,
+            "schedule_exceptions": 6,
+            "answer_versions": 2
+        }
+    },
+    "tables": [
+        "branches",
+        "service_counters",
+        "timetables",
+        "schedule_exceptions",
+        "answer_versions"
+    ],
+    "writableTables": [
+        "branches"
+    ],
+    "formCount": 5,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "fl-015-window-cleaning-quotes",
+  "slug": "fl-015-window-cleaning-quotes",
+  "catalogueId": "FL-015",
+  "name": "Window Cleaning Quotes & Recurring Jobs",
+  "shortName": "Window Cleaning Quotes & Recurring Jobs",
+  "description": "Window cleaning elevation pane counter, multi-option external vs internal quote builder, recurring storefront round scheduler with automatic exterior-only internal-labour removal across repeat visits, actual-vs-estimated time tracking, and manual payment management.",
+  "icon": "Sparkles",
+  "category": "Trades & home services",
+  "tags": [
+    "glass cleaning",
+    "storefront rounds"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-015-window-cleaning-quotes.softn",
+  "softnArchiveSha256": "0fc5d62690b6e698ae85838148348537c694bae088a4e445033c37567af12443",
+  "softnPackAppId": "fl-015-window-cleaning-quotes-app",
+  "formsPackAppId": "fl-015-window-cleaning-quotes-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "properties",
+    "elevations",
+    "panes",
+    "quotes",
+    "rounds",
+    "visits",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

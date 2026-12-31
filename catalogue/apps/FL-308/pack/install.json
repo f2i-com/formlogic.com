@@ -1,0 +1,2005 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-308-classic-vehicle-restoration-parts-photo-diary",
+        "name": "Classic Vehicle Restoration Parts & Photo Diary (SoftN + Forms)",
+        "description": "Photograph each assembly before dismantling, label bags of fittings, record items sent to specialist workshops, track verified refits, and assemble a client-safe before-and-after portfolio with a missing-parts checklist.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-308"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "restorations",
+            "title": "Restorations",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"restorations\" in Classic Vehicle Restoration Parts & Photo Diary.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Restorations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-308-classic-vehicle-restoration-parts-photo-diary-app",
+                    "table": "restorations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "restoration_code": "restoration_code",
+                        "vehicle_title": "vehicle_title",
+                        "make": "make",
+                        "model": "model",
+                        "model_year": "model_year",
+                        "vin_or_frame_no": "vin_or_frame_no",
+                        "engine_no": "engine_no",
+                        "client_name": "client_name",
+                        "client_contact": "client_contact",
+                        "intake_date": "intake_date",
+                        "target_completion_date": "target_completion_date",
+                        "completed_date": "completed_date",
+                        "status": "status",
+                        "assemblies_count": "assemblies_count",
+                        "total_bags_count": "total_bags_count",
+                        "in_storage_bags_count": "in_storage_bags_count",
+                        "at_vendor_bags_count": "at_vendor_bags_count",
+                        "missing_bags_count": "missing_bags_count",
+                        "refitted_bags_count": "refitted_bags_count",
+                        "outstanding_bags_count": "outstanding_bags_count",
+                        "before_photos_count": "before_photos_count",
+                        "after_photos_count": "after_photos_count",
+                        "notes": "notes",
+                        "registration_plate": "registration_plate"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Classic Vehicle Restoration Parts & Photo Diary application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b3448",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Restorations",
+                    "description": "Read-only reporting view bound to SQLite table \"restorations\" in Classic Vehicle Restoration Parts & Photo Diary. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "restoration_code",
+                    "type": "short_text",
+                    "label": "Restoration Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_title",
+                    "type": "short_text",
+                    "label": "Vehicle Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "make",
+                    "type": "short_text",
+                    "label": "Make",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model",
+                    "type": "short_text",
+                    "label": "Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model_year",
+                    "type": "number",
+                    "label": "Model Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vin_or_frame_no",
+                    "type": "short_text",
+                    "label": "Vin Or Frame No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "engine_no",
+                    "type": "short_text",
+                    "label": "Engine No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_contact",
+                    "type": "short_text",
+                    "label": "Client Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_completion_date",
+                    "type": "date",
+                    "label": "Target Completion Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assemblies_count",
+                    "type": "number",
+                    "label": "Assemblies Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_bags_count",
+                    "type": "number",
+                    "label": "Total Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "in_storage_bags_count",
+                    "type": "number",
+                    "label": "In Storage Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "at_vendor_bags_count",
+                    "type": "number",
+                    "label": "At Vendor Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_bags_count",
+                    "type": "number",
+                    "label": "Missing Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refitted_bags_count",
+                    "type": "number",
+                    "label": "Refitted Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_bags_count",
+                    "type": "number",
+                    "label": "Outstanding Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "before_photos_count",
+                    "type": "number",
+                    "label": "Before Photos Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "after_photos_count",
+                    "type": "number",
+                    "label": "After Photos Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registration_plate",
+                    "type": "short_text",
+                    "label": "Registration Plate",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Restorations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:restorations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Restorations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:restorations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Restorations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:restorations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assemblies",
+            "title": "Assemblies",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assemblies\" in Classic Vehicle Restoration Parts & Photo Diary.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assemblies",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-308-classic-vehicle-restoration-parts-photo-diary-app",
+                    "table": "assemblies",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "assembly_code": "assembly_code",
+                        "restoration_id": "restoration_id",
+                        "assembly_name": "assembly_name",
+                        "zone": "zone",
+                        "disassembly_date": "disassembly_date",
+                        "reassembly_order": "reassembly_order",
+                        "status": "status",
+                        "total_bags_count": "total_bags_count",
+                        "in_storage_bags_count": "in_storage_bags_count",
+                        "at_vendor_bags_count": "at_vendor_bags_count",
+                        "missing_bags_count": "missing_bags_count",
+                        "refitted_bags_count": "refitted_bags_count",
+                        "outstanding_bags_count": "outstanding_bags_count",
+                        "before_photos_count": "before_photos_count",
+                        "during_photos_count": "during_photos_count",
+                        "after_photos_count": "after_photos_count",
+                        "notes": "notes",
+                        "workshop_manual_ref": "workshop_manual_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Classic Vehicle Restoration Parts & Photo Diary application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b3448",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assemblies",
+                    "description": "Read-only reporting view bound to SQLite table \"assemblies\" in Classic Vehicle Restoration Parts & Photo Diary. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assembly_code",
+                    "type": "short_text",
+                    "label": "Assembly Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "restoration_id",
+                    "type": "linked_record",
+                    "label": "Restoration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:restorations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assembly_name",
+                    "type": "short_text",
+                    "label": "Assembly Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone",
+                    "type": "short_text",
+                    "label": "Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disassembly_date",
+                    "type": "date",
+                    "label": "Disassembly Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reassembly_order",
+                    "type": "number",
+                    "label": "Reassembly Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_bags_count",
+                    "type": "number",
+                    "label": "Total Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "in_storage_bags_count",
+                    "type": "number",
+                    "label": "In Storage Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "at_vendor_bags_count",
+                    "type": "number",
+                    "label": "At Vendor Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_bags_count",
+                    "type": "number",
+                    "label": "Missing Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refitted_bags_count",
+                    "type": "number",
+                    "label": "Refitted Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_bags_count",
+                    "type": "number",
+                    "label": "Outstanding Bags Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "before_photos_count",
+                    "type": "number",
+                    "label": "Before Photos Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "during_photos_count",
+                    "type": "number",
+                    "label": "During Photos Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "after_photos_count",
+                    "type": "number",
+                    "label": "After Photos Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "workshop_manual_ref",
+                    "type": "short_text",
+                    "label": "Workshop Manual Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assemblies",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assemblies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Assemblies by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assemblies",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assemblies",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assemblies",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "vendors",
+            "title": "Vendors",
+            "icon": "Wrench",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"vendors\" in Classic Vehicle Restoration Parts & Photo Diary.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vendors",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-308-classic-vehicle-restoration-parts-photo-diary-app",
+                    "table": "vendors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "vendor_code": "vendor_code",
+                        "vendor_name": "vendor_name",
+                        "specialty": "specialty",
+                        "contact_name": "contact_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "suburb_state": "suburb_state",
+                        "website_url": "website_url",
+                        "typical_lead_days": "typical_lead_days",
+                        "notes": "notes",
+                        "abn_ref": "abn_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1b3448",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vendors",
+                    "description": "Synced live to SQLite table \"vendors\" in Classic Vehicle Restoration Parts & Photo Diary. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_code",
+                    "type": "short_text",
+                    "label": "Vendor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_name",
+                    "type": "short_text",
+                    "label": "Vendor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "specialty",
+                    "type": "short_text",
+                    "label": "Specialty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_state",
+                    "type": "short_text",
+                    "label": "Suburb State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "typical_lead_days",
+                    "type": "number",
+                    "label": "Typical Lead Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn_ref",
+                    "type": "short_text",
+                    "label": "ABN Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vendors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vendors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vendors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vendors",
+                                "titleField": "email",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bags",
+            "title": "Bags",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bags\" in Classic Vehicle Restoration Parts & Photo Diary.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bags",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-308-classic-vehicle-restoration-parts-photo-diary-app",
+                    "table": "bags",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "bag_code": "bag_code",
+                        "restoration_id": "restoration_id",
+                        "assembly_id": "assembly_id",
+                        "bag_label": "bag_label",
+                        "fastener_summary": "fastener_summary",
+                        "item_count": "item_count",
+                        "weight_grams": "weight_grams",
+                        "condition_grade": "condition_grade",
+                        "bag_status": "bag_status",
+                        "tagged_date": "tagged_date",
+                        "shelf_location": "shelf_location",
+                        "shelf_notes": "shelf_notes",
+                        "vendor_id": "vendor_id",
+                        "vendor_work_scope": "vendor_work_scope",
+                        "vendor_job_ref": "vendor_job_ref",
+                        "sent_to_vendor_date": "sent_to_vendor_date",
+                        "expected_return_date": "expected_return_date",
+                        "returned_from_vendor_date": "returned_from_vendor_date",
+                        "internal_parts_cost_cents": "internal_parts_cost_cents",
+                        "internal_vendor_cost_cents": "internal_vendor_cost_cents",
+                        "refitted_date": "refitted_date",
+                        "missing_reason": "missing_reason",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "part_number_ref": "part_number_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Classic Vehicle Restoration Parts & Photo Diary application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b3448",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bags",
+                    "description": "Read-only reporting view bound to SQLite table \"bags\" in Classic Vehicle Restoration Parts & Photo Diary. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_code",
+                    "type": "short_text",
+                    "label": "Bag Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "restoration_id",
+                    "type": "linked_record",
+                    "label": "Restoration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:restorations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assembly_id",
+                    "type": "linked_record",
+                    "label": "Assembly",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assemblies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bag_label",
+                    "type": "short_text",
+                    "label": "Bag Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fastener_summary",
+                    "type": "long_text",
+                    "label": "Fastener Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_count",
+                    "type": "number",
+                    "label": "Item Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_status",
+                    "type": "short_text",
+                    "label": "Bag Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tagged_date",
+                    "type": "date",
+                    "label": "Tagged Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_location",
+                    "type": "short_text",
+                    "label": "Shelf Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_notes",
+                    "type": "long_text",
+                    "label": "Shelf Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_id",
+                    "type": "linked_record",
+                    "label": "Vendor",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:vendors",
+                        "displayFieldIds": [
+                            "status",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "vendor_work_scope",
+                    "type": "short_text",
+                    "label": "Vendor Work Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vendor_job_ref",
+                    "type": "short_text",
+                    "label": "Vendor Job Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_to_vendor_date",
+                    "type": "date",
+                    "label": "Sent To Vendor Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_return_date",
+                    "type": "date",
+                    "label": "Expected Return Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_from_vendor_date",
+                    "type": "date",
+                    "label": "Returned From Vendor Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_parts_cost_cents",
+                    "type": "number",
+                    "label": "Internal Parts Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_vendor_cost_cents",
+                    "type": "number",
+                    "label": "Internal Vendor Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refitted_date",
+                    "type": "date",
+                    "label": "Refitted Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_reason",
+                    "type": "long_text",
+                    "label": "Missing Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "part_number_ref",
+                    "type": "short_text",
+                    "label": "Part Number Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bags",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "bag_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "photos",
+            "title": "Photos",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"photos\" in Classic Vehicle Restoration Parts & Photo Diary.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Photos",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-308-classic-vehicle-restoration-parts-photo-diary-app",
+                    "table": "photos",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "photo_code": "photo_code",
+                        "restoration_id": "restoration_id",
+                        "assembly_id": "assembly_id",
+                        "bag_id": "bag_id",
+                        "stage": "stage",
+                        "title": "title",
+                        "caption": "caption",
+                        "shot_angle": "shot_angle",
+                        "taken_date": "taken_date",
+                        "photographer_name": "photographer_name",
+                        "image_url": "image_url",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "camera_roll_ref": "camera_roll_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the Classic Vehicle Restoration Parts & Photo Diary application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b3448",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Photos",
+                    "description": "Read-only reporting view bound to SQLite table \"photos\" in Classic Vehicle Restoration Parts & Photo Diary. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_code",
+                    "type": "short_text",
+                    "label": "Photo Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "restoration_id",
+                    "type": "linked_record",
+                    "label": "Restoration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:restorations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assembly_id",
+                    "type": "linked_record",
+                    "label": "Assembly",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assemblies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bag_id",
+                    "type": "linked_record",
+                    "label": "Bag",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:bags",
+                        "displayFieldIds": [
+                            "business_code",
+                            "bag_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "caption",
+                    "type": "short_text",
+                    "label": "Caption",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shot_angle",
+                    "type": "short_text",
+                    "label": "Shot Angle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "taken_date",
+                    "type": "date",
+                    "label": "Taken Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "photographer_name",
+                    "type": "short_text",
+                    "label": "Photographer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "image_url",
+                    "type": "url",
+                    "label": "Image URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "camera_roll_ref",
+                    "type": "short_text",
+                    "label": "Camera Roll Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Photos",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:photos",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Photos by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:photos",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Photos",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:photos",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "refits",
+            "title": "Refits",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"refits\" in Classic Vehicle Restoration Parts & Photo Diary.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Refits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-308-classic-vehicle-restoration-parts-photo-diary-app",
+                    "table": "refits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "refit_code": "refit_code",
+                        "restoration_id": "restoration_id",
+                        "assembly_id": "assembly_id",
+                        "bag_id": "bag_id",
+                        "after_photo_id": "after_photo_id",
+                        "refit_date": "refit_date",
+                        "fitter_name": "fitter_name",
+                        "torque_spec_nm": "torque_spec_nm",
+                        "fitment_check": "fitment_check",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "inspection_signoff_ref": "inspection_signoff_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Classic Vehicle Restoration Parts & Photo Diary application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1b3448",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Refits",
+                    "description": "Read-only reporting view bound to SQLite table \"refits\" in Classic Vehicle Restoration Parts & Photo Diary. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refit_code",
+                    "type": "short_text",
+                    "label": "Refit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "restoration_id",
+                    "type": "linked_record",
+                    "label": "Restoration",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:restorations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assembly_id",
+                    "type": "linked_record",
+                    "label": "Assembly",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assemblies",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bag_id",
+                    "type": "linked_record",
+                    "label": "Bag",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bags",
+                        "displayFieldIds": [
+                            "business_code",
+                            "bag_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "after_photo_id",
+                    "type": "number",
+                    "label": "After Photo",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refit_date",
+                    "type": "date",
+                    "label": "Refit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fitter_name",
+                    "type": "short_text",
+                    "label": "Fitter Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "torque_spec_nm",
+                    "type": "short_text",
+                    "label": "Torque Spec Nm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitment_check",
+                    "type": "short_text",
+                    "label": "Fitment Check",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_signoff_ref",
+                    "type": "short_text",
+                    "label": "Inspection Signoff Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Refits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Refits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Refits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:refits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-308-classic-vehicle-restoration-parts-photo-diary-app",
+            "name": "Classic Vehicle Restoration Parts & Photo Diary",
+            "description": "Photograph each assembly before dismantling, label bags of fittings, record items sent to specialist workshops, track verified refits, and assemble a client-safe before-and-after portfolio with a missing-parts checklist.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1b3448",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-308-classic-vehicle-restoration-parts-photo-diary-forms",
+            "name": "Classic Vehicle Restoration Parts & Photo Diary Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Classic Vehicle Restoration Parts & Photo Diary's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-308-classic-vehicle-restoration-parts-photo-diary-app",
+                "linkedSoftnAppId": "@packApp:fl-308-classic-vehicle-restoration-parts-photo-diary-app"
+            },
+            "theme": {
+                "primaryColor": "#1b3448",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "restorations",
+                    "displayName": "Restorations",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assemblies",
+                    "displayName": "Assemblies",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "vendors",
+                    "displayName": "Vendors",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bags",
+                    "displayName": "Bags",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "photos",
+                    "displayName": "Photos",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "refits",
+                    "displayName": "Refits",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_restorations",
+                    "kind": "chart",
+                    "name": "Total Restorations",
+                    "spec": {
+                        "formId": "@pack:restorations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_restorations",
+                    "kind": "chart",
+                    "name": "Restorations by Status",
+                    "spec": {
+                        "formId": "@pack:restorations",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_assemblies",
+                    "kind": "chart",
+                    "name": "Total Assemblies",
+                    "spec": {
+                        "formId": "@pack:assemblies",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_assemblies",
+                    "kind": "chart",
+                    "name": "Assemblies by Status",
+                    "spec": {
+                        "formId": "@pack:assemblies",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_vendors",
+                    "kind": "chart",
+                    "name": "Total Vendors",
+                    "spec": {
+                        "formId": "@pack:vendors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_bags",
+                    "kind": "chart",
+                    "name": "Total Bags",
+                    "spec": {
+                        "formId": "@pack:bags",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Restorations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:restorations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Restorations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:restorations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Assemblies",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:assemblies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Assemblies by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:assemblies",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Vendors",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vendors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Bags",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "restorations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "restorations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assemblies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assemblies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refits",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "restorations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "restorations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assemblies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assemblies",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vendors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refits",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

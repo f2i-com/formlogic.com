@@ -1,0 +1,56 @@
+{
+    "id": "fl-295-website-content-expiry-scheduled-removal",
+    "slug": "fl-295-website-content-expiry-scheduled-removal",
+    "catalogueId": "FL-295",
+    "name": "Website Content Expiry & Scheduled Removal",
+    "shortName": "Website Content Expiry & Scheduled Removal",
+    "description": "Built for teams managing promotional websites. Track every live placement of an offer or seasonal asset, store approved replacement copy, schedule expiry milestones, assign human page verification checks, and generate redacted remaining-placement removal checklists without editing a CMS.",
+    "icon": "Layers",
+    "category": "Technology and agencies",
+    "tags": [
+        "fl-295"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-295-website-content-expiry-scheduled-removal.softn",
+    "softnArchiveSha256": "4642499fef5ee9dd319a34b418405ef88db9a0557e03f57940bc79041672566a",
+    "softnPackAppId": "fl-295-website-content-expiry-scheduled-removal-app",
+    "formsPackAppId": "fl-295-website-content-expiry-scheduled-removal-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/sample/load",
+        "resetEndpoint": "/api/sample/reset",
+        "expectedRows": {
+            "content_owners": 3,
+            "campaigns": 3,
+            "placements": 5,
+            "revisions": 4,
+            "expiry_schedules": 3,
+            "page_checks": 4
+        }
+    },
+    "tables": [
+        "content_owners",
+        "campaigns",
+        "placements",
+        "revisions",
+        "expiry_schedules",
+        "page_checks"
+    ],
+    "writableTables": [
+        "content_owners"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

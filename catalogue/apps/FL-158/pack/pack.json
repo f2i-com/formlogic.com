@@ -1,0 +1,39 @@
+{
+  "id": "fl-158-beauty-chair-rentals",
+  "slug": "fl-158-beauty-chair-rentals",
+  "catalogueId": "FL-158",
+  "name": "Beauty Chair & Treatment Room Rentals",
+  "shortName": "Beauty Chair & Treatment Room Rentals",
+  "description": "Salon suite, styling chair, and treatment room rental coordinator featuring a Practitioner Calendar and Statement Preview screen, strict single-week room release protection ensuring a room released for one week remains booked for the rest of the series while opening that single slot for casual rebooking, utilities and equipment display, extra supplies and backbar ledger, manual payments, and formula-safe CSV exports.",
+  "icon": "Sparkles",
+  "category": "Beauty, fashion & personal care",
+  "tags": [
+    "salon suites",
+    "booth rental",
+    "chair rental",
+    "beauty studio"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-158-beauty-chair-rentals.softn",
+  "softnArchiveSha256": "b8d0ec0f08b8c06900a084bc54cca5b06ff4d891178e5f0e9e095cdbcd1b2bc3",
+  "softnPackAppId": "fl-158-beauty-chair-rentals-app",
+  "formsPackAppId": "fl-158-beauty-chair-rentals-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "spaces",
+    "renters",
+    "agreements",
+    "blocks",
+    "extras",
+    "payments"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

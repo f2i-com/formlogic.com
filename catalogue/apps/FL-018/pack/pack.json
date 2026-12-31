@@ -1,0 +1,39 @@
+{
+  "id": "fl-018-house-painting-estimates",
+  "slug": "fl-018-house-painting-estimates",
+  "catalogueId": "FL-018",
+  "name": "House Painting Estimates & Colour Schedules",
+  "shortName": "House Painting Estimates & Colour Schedules",
+  "description": "Australian residential painting takeoff, room estimator, opening deductions, surface preparation, paint coverage & litre calculator, room-by-room colour & sheen finish schedules with selective per-line revision approval diffs, immutable version history, manual deposit/stage payments, printable crew schedules, and CSV exports.",
+  "icon": "Paintbrush",
+  "category": "Trades & home services",
+  "tags": [
+    "decorator",
+    "paint takeoff"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-018-house-painting-estimates.softn",
+  "softnArchiveSha256": "f00e76891b42781d5f5977ab40357a29c02255871ca068bba1240491c98991b1",
+  "softnPackAppId": "fl-018-house-painting-estimates-app",
+  "formsPackAppId": "fl-018-house-painting-estimates-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "finishes",
+    "estimates",
+    "rooms",
+    "surfaces",
+    "openings",
+    "selections",
+    "versions",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,2173 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-169-short-course-waitlists",
+    "name": "FL-169 · Short Course Waitlists & Attendance Certificates (SoftN + Reports)",
+    "description": "Short course & workshop cohort waitlists, timed seat offers, session attendance rolls with threshold tracking, human review queue for below-threshold participants, and numbered participation certificates. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-169",
+      "FL-169",
+      "workshops",
+      "adult education",
+      "short courses",
+      "waitlists",
+      "attendance certificates",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "participants",
+      "title": "Participants",
+      "icon": "GraduationCap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"participants\" in FL-169 · Short Course Waitlists & Attendance Certificates.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Participants",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-169-short-course-waitlists-app",
+          "table": "participants",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "participant_code": "participant_code",
+            "full_name": "full_name",
+            "email": "email",
+            "phone": "phone",
+            "organisation": "organisation",
+            "access_notes": "access_notes",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-169 · Short Course Waitlists & Attendance Certificates application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Participants",
+          "description": "Read-only reporting view bound to SQLite table \"participants\" in FL-169 · Short Course Waitlists & Attendance Certificates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "participant_code",
+          "type": "short_text",
+          "label": "Participant Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "organisation",
+          "type": "short_text",
+          "label": "Organisation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_notes",
+          "type": "long_text",
+          "label": "Access Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Participants",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:participants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Participants by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:participants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Participants",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:participants",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "courses",
+      "title": "Courses",
+      "icon": "GraduationCap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"courses\" in FL-169 · Short Course Waitlists & Attendance Certificates.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Courses",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-169-short-course-waitlists-app",
+          "table": "courses",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "course_code": "course_code",
+            "title": "title",
+            "category": "category",
+            "trainer_name": "trainer_name",
+            "venue_name": "venue_name",
+            "venue_room": "venue_room",
+            "delivery_mode": "delivery_mode",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "max_seats": "max_seats",
+            "attendance_threshold_pct": "attendance_threshold_pct",
+            "offer_window_hours": "offer_window_hours",
+            "syllabus_url": "syllabus_url",
+            "fee_cents": "fee_cents",
+            "venue_cost_cents": "venue_cost_cents",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "cpd_hours": "cpd_hours"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-169 · Short Course Waitlists & Attendance Certificates application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Courses",
+          "description": "Read-only reporting view bound to SQLite table \"courses\" in FL-169 · Short Course Waitlists & Attendance Certificates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "course_code",
+          "type": "short_text",
+          "label": "Course Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trainer_name",
+          "type": "short_text",
+          "label": "Trainer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_name",
+          "type": "short_text",
+          "label": "Venue Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_room",
+          "type": "short_text",
+          "label": "Venue Room",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_mode",
+          "type": "short_text",
+          "label": "Delivery Mode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "max_seats",
+          "type": "number",
+          "label": "Max Seats",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_threshold_pct",
+          "type": "number",
+          "label": "Attendance Threshold Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offer_window_hours",
+          "type": "number",
+          "label": "Offer Window Hours",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "syllabus_url",
+          "type": "url",
+          "label": "Syllabus URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_cents",
+          "type": "number",
+          "label": "Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_cost_cents",
+          "type": "number",
+          "label": "Venue Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cpd_hours",
+          "type": "number",
+          "label": "Cpd Hours",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Courses",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:courses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Courses by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:courses",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Courses",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:courses",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sessions",
+      "title": "Sessions",
+      "icon": "GraduationCap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-169 · Short Course Waitlists & Attendance Certificates.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sessions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-169-short-course-waitlists-app",
+          "table": "sessions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_code": "session_code",
+            "course_id": "course_id",
+            "session_number": "session_number",
+            "title": "title",
+            "session_date": "session_date",
+            "start_time": "start_time",
+            "duration_min": "duration_min",
+            "room_location": "room_location",
+            "facilitator_name": "facilitator_name",
+            "notes": "notes",
+            "status": "status",
+            "is_makeup": "is_makeup"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-169 · Short Course Waitlists & Attendance Certificates application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sessions",
+          "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-169 · Short Course Waitlists & Attendance Certificates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_code",
+          "type": "short_text",
+          "label": "Session Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "course_id",
+          "type": "linked_record",
+          "label": "Course",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:courses",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_number",
+          "type": "number",
+          "label": "Session Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_date",
+          "type": "date",
+          "label": "Session Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_min",
+          "type": "number",
+          "label": "Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_location",
+          "type": "short_text",
+          "label": "Room Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "facilitator_name",
+          "type": "short_text",
+          "label": "Facilitator Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_makeup",
+          "type": "number",
+          "label": "Is Makeup",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sessions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sessions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "registrations",
+      "title": "Registrations",
+      "icon": "GraduationCap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"registrations\" in FL-169 · Short Course Waitlists & Attendance Certificates.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Registrations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-169-short-course-waitlists-app",
+          "table": "registrations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "registration_code": "registration_code",
+            "course_id": "course_id",
+            "participant_id": "participant_id",
+            "owner_user_id": "owner_user_id",
+            "status": "status",
+            "waitlist_position": "waitlist_position",
+            "enrolled_at": "enrolled_at",
+            "withdrawn_at": "withdrawn_at",
+            "withdraw_reason": "withdraw_reason",
+            "attended_sessions": "attended_sessions",
+            "total_sessions": "total_sessions",
+            "attendance_bps": "attendance_bps",
+            "review_status": "review_status",
+            "exception_approved_at": "exception_approved_at",
+            "exception_approved_by": "exception_approved_by",
+            "exception_reason": "exception_reason",
+            "fee_cents": "fee_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "cert_name_override": "cert_name_override"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-169 · Short Course Waitlists & Attendance Certificates application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Registrations",
+          "description": "Read-only reporting view bound to SQLite table \"registrations\" in FL-169 · Short Course Waitlists & Attendance Certificates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "registration_code",
+          "type": "short_text",
+          "label": "Registration Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "course_id",
+          "type": "linked_record",
+          "label": "Course",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:courses",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_id",
+          "type": "linked_record",
+          "label": "Participant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:participants",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waitlist_position",
+          "type": "number",
+          "label": "Waitlist Position",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "enrolled_at",
+          "type": "short_text",
+          "label": "Enrolled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "withdrawn_at",
+          "type": "short_text",
+          "label": "Withdrawn At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "withdraw_reason",
+          "type": "long_text",
+          "label": "Withdraw Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attended_sessions",
+          "type": "number",
+          "label": "Attended Sessions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_sessions",
+          "type": "number",
+          "label": "Total Sessions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_bps",
+          "type": "number",
+          "label": "Attendance Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_status",
+          "type": "short_text",
+          "label": "Review Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_approved_at",
+          "type": "short_text",
+          "label": "Exception Approved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_approved_by",
+          "type": "short_text",
+          "label": "Exception Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_reason",
+          "type": "long_text",
+          "label": "Exception Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_cents",
+          "type": "number",
+          "label": "Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cert_name_override",
+          "type": "short_text",
+          "label": "Cert Name Override",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Registrations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:registrations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Registrations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:registrations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Registrations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:registrations",
+                "titleField": "registration_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "offers",
+      "title": "Offers",
+      "icon": "GraduationCap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in FL-169 · Short Course Waitlists & Attendance Certificates.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Offers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-169-short-course-waitlists-app",
+          "table": "offers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "offer_code": "offer_code",
+            "course_id": "course_id",
+            "registration_id": "registration_id",
+            "participant_id": "participant_id",
+            "owner_user_id": "owner_user_id",
+            "waitlist_position_snapshot": "waitlist_position_snapshot",
+            "offered_at": "offered_at",
+            "expires_at": "expires_at",
+            "expires_date": "expires_date",
+            "status": "status",
+            "responded_at": "responded_at",
+            "decision_note": "decision_note",
+            "issued_by": "issued_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-169 · Short Course Waitlists & Attendance Certificates application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Offers",
+          "description": "Read-only reporting view bound to SQLite table \"offers\" in FL-169 · Short Course Waitlists & Attendance Certificates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offer_code",
+          "type": "short_text",
+          "label": "Offer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "course_id",
+          "type": "linked_record",
+          "label": "Course",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:courses",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "registration_id",
+          "type": "linked_record",
+          "label": "Registration",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:registrations",
+            "displayFieldIds": [
+              "registration_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_id",
+          "type": "linked_record",
+          "label": "Participant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:participants",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waitlist_position_snapshot",
+          "type": "number",
+          "label": "Waitlist Position Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offered_at",
+          "type": "short_text",
+          "label": "Offered At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expires_at",
+          "type": "short_text",
+          "label": "Expires At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expires_date",
+          "type": "date",
+          "label": "Expires Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "responded_at",
+          "type": "short_text",
+          "label": "Responded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_note",
+          "type": "short_text",
+          "label": "Decision Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_by",
+          "type": "short_text",
+          "label": "Issued By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Offers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:offers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Offers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:offers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Offers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:offers",
+                "titleField": "offer_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "attendance",
+      "title": "Attendance",
+      "icon": "GraduationCap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"attendance\" in FL-169 · Short Course Waitlists & Attendance Certificates.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Attendance",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-169-short-course-waitlists-app",
+          "table": "attendance",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "course_id": "course_id",
+            "session_id": "session_id",
+            "registration_id": "registration_id",
+            "participant_id": "participant_id",
+            "owner_user_id": "owner_user_id",
+            "mark": "mark",
+            "minutes_attended": "minutes_attended",
+            "recorded_by": "recorded_by",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-169 · Short Course Waitlists & Attendance Certificates application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Attendance",
+          "description": "Read-only reporting view bound to SQLite table \"attendance\" in FL-169 · Short Course Waitlists & Attendance Certificates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "course_id",
+          "type": "linked_record",
+          "label": "Course",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:courses",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "registration_id",
+          "type": "linked_record",
+          "label": "Registration",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:registrations",
+            "displayFieldIds": [
+              "registration_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_id",
+          "type": "linked_record",
+          "label": "Participant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:participants",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mark",
+          "type": "short_text",
+          "label": "Mark",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "minutes_attended",
+          "type": "number",
+          "label": "Minutes Attended",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Attendance",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:attendance",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Attendance",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:attendance",
+                "titleField": "mark",
+                "limit": 10,
+                "subtitleField": "minutes_attended"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "certificates",
+      "title": "Certificates",
+      "icon": "GraduationCap",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"certificates\" in FL-169 · Short Course Waitlists & Attendance Certificates.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Certificates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-169-short-course-waitlists-app",
+          "table": "certificates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "certificate_number": "certificate_number",
+            "course_id": "course_id",
+            "registration_id": "registration_id",
+            "participant_id": "participant_id",
+            "owner_user_id": "owner_user_id",
+            "recipient_name": "recipient_name",
+            "course_title_snapshot": "course_title_snapshot",
+            "attended_sessions_snapshot": "attended_sessions_snapshot",
+            "total_sessions_snapshot": "total_sessions_snapshot",
+            "attendance_bps_snapshot": "attendance_bps_snapshot",
+            "threshold_pct_snapshot": "threshold_pct_snapshot",
+            "issuance_basis": "issuance_basis",
+            "exception_reason_snapshot": "exception_reason_snapshot",
+            "issued_date": "issued_date",
+            "issued_by": "issued_by",
+            "signatory_name": "signatory_name",
+            "signatory_title": "signatory_title",
+            "status": "status",
+            "revoked_at": "revoked_at",
+            "revoked_reason": "revoked_reason",
+            "verification_code": "verification_code"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-169 · Short Course Waitlists & Attendance Certificates application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Certificates",
+          "description": "Read-only reporting view bound to SQLite table \"certificates\" in FL-169 · Short Course Waitlists & Attendance Certificates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "certificate_number",
+          "type": "short_text",
+          "label": "Certificate Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "course_id",
+          "type": "linked_record",
+          "label": "Course",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:courses",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "registration_id",
+          "type": "linked_record",
+          "label": "Registration",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:registrations",
+            "displayFieldIds": [
+              "registration_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_id",
+          "type": "linked_record",
+          "label": "Participant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:participants",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recipient_name",
+          "type": "short_text",
+          "label": "Recipient Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "course_title_snapshot",
+          "type": "short_text",
+          "label": "Course Title Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "attended_sessions_snapshot",
+          "type": "number",
+          "label": "Attended Sessions Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_sessions_snapshot",
+          "type": "number",
+          "label": "Total Sessions Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_bps_snapshot",
+          "type": "number",
+          "label": "Attendance Bps Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "threshold_pct_snapshot",
+          "type": "number",
+          "label": "Threshold Pct Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issuance_basis",
+          "type": "short_text",
+          "label": "Issuance Basis",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_reason_snapshot",
+          "type": "long_text",
+          "label": "Exception Reason Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_date",
+          "type": "date",
+          "label": "Issued Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issued_by",
+          "type": "short_text",
+          "label": "Issued By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "signatory_name",
+          "type": "short_text",
+          "label": "Signatory Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "signatory_title",
+          "type": "short_text",
+          "label": "Signatory Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revoked_at",
+          "type": "short_text",
+          "label": "Revoked At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revoked_reason",
+          "type": "long_text",
+          "label": "Revoked Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "verification_code",
+          "type": "short_text",
+          "label": "Verification Code",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Certificates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:certificates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Certificates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:certificates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Certificates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:certificates",
+                "titleField": "certificate_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-169-short-course-waitlists-app",
+      "name": "FL-169 · Short Course Waitlists & Attendance Certificates",
+      "description": "Short course & workshop cohort waitlists, timed seat offers, session attendance rolls with threshold tracking, human review queue for below-threshold participants, and numbered participation certificates.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-169-short-course-waitlists-forms",
+      "name": "FL-169 · Short Course Waitlists & Attendance Certificates Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-169 · Short Course Waitlists & Attendance Certificates's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-169-short-course-waitlists-app",
+        "linkedSoftnAppId": "@packApp:fl-169-short-course-waitlists-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "participants",
+          "displayName": "Participants",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "courses",
+          "displayName": "Courses",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sessions",
+          "displayName": "Sessions",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "registrations",
+          "displayName": "Registrations",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "offers",
+          "displayName": "Offers",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "attendance",
+          "displayName": "Attendance",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "certificates",
+          "displayName": "Certificates",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_participants",
+          "kind": "chart",
+          "name": "Total Participants",
+          "spec": {
+            "formId": "@pack:participants",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_participants",
+          "kind": "chart",
+          "name": "Participants by Status",
+          "spec": {
+            "formId": "@pack:participants",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_courses",
+          "kind": "chart",
+          "name": "Total Courses",
+          "spec": {
+            "formId": "@pack:courses",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_courses",
+          "kind": "chart",
+          "name": "Courses by Category",
+          "spec": {
+            "formId": "@pack:courses",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_sessions",
+          "kind": "chart",
+          "name": "Total Sessions",
+          "spec": {
+            "formId": "@pack:sessions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_registrations",
+          "kind": "chart",
+          "name": "Total Registrations",
+          "spec": {
+            "formId": "@pack:registrations",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Participants",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:participants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Participants by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:participants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Courses",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:courses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Courses by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:courses",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Registrations",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:registrations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "participants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "participants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "courses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "courses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "registrations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "registrations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "attendance",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "attendance",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "certificates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "certificates",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "participants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "participants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "courses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "courses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "registrations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "registrations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "attendance",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "attendance",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "certificates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "certificates",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

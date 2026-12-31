@@ -1,0 +1,2366 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-249-supplier-reorder-comparison",
+        "name": "FL-249 · Supplier Catalogue & Reorder Comparison (SoftN + Reports)",
+        "description": "Import and compare supplier price sheets across mismatched product codes, normalise carton and pack sizes to exact per-unit pricing before delivery, factor delivery fees and minimum orders, and split proposed reorder baskets into separate per-supplier purchase requests. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-249",
+            "FL-249",
+            "supplier pricing",
+            "purchasing comparison",
+            "reorder",
+            "suppliers",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "suppliers",
+            "title": "Suppliers",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"suppliers\" in FL-249 · Supplier Catalogue & Reorder Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Suppliers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-249-supplier-reorder-comparison-app",
+                    "table": "suppliers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "supplier_code": "supplier_code",
+                        "name": "name",
+                        "trading_name": "trading_name",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "abn": "abn",
+                        "bank_ref": "bank_ref",
+                        "catalogue_url": "catalogue_url",
+                        "default_delivery_fee_cents": "default_delivery_fee_cents",
+                        "free_delivery_threshold_cents": "free_delivery_threshold_cents",
+                        "min_order_cents": "min_order_cents",
+                        "payment_terms_days": "payment_terms_days",
+                        "lead_time_days": "lead_time_days",
+                        "status": "status",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "is_internal": "is_internal"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-249 · Supplier Catalogue & Reorder Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Suppliers",
+                    "description": "Read-only reporting view bound to SQLite table \"suppliers\" in FL-249 · Supplier Catalogue & Reorder Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trading_name",
+                    "type": "short_text",
+                    "label": "Trading Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bank_ref",
+                    "type": "short_text",
+                    "label": "Bank Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogue_url",
+                    "type": "url",
+                    "label": "Catalogue URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_delivery_fee_cents",
+                    "type": "number",
+                    "label": "Default Delivery Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "free_delivery_threshold_cents",
+                    "type": "number",
+                    "label": "Free Delivery Threshold (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_order_cents",
+                    "type": "number",
+                    "label": "Min Order (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_terms_days",
+                    "type": "number",
+                    "label": "Payment Terms Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_time_days",
+                    "type": "number",
+                    "label": "Lead Time Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Suppliers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:suppliers",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "items",
+            "title": "Items",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"items\" in FL-249 · Supplier Catalogue & Reorder Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-249-supplier-reorder-comparison-app",
+                    "table": "items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "item_code": "item_code",
+                        "name": "name",
+                        "category": "category",
+                        "base_unit": "base_unit",
+                        "reorder_point_qty": "reorder_point_qty",
+                        "default_reorder_qty": "default_reorder_qty",
+                        "target_resale_cents": "target_resale_cents",
+                        "status": "status",
+                        "internal_notes": "internal_notes",
+                        "is_internal": "is_internal"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-249 · Supplier Catalogue & Reorder Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Items",
+                    "description": "Read-only reporting view bound to SQLite table \"items\" in FL-249 · Supplier Catalogue & Reorder Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_code",
+                    "type": "short_text",
+                    "label": "Item Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_unit",
+                    "type": "short_text",
+                    "label": "Base Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reorder_point_qty",
+                    "type": "number",
+                    "label": "Reorder Point Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_reorder_qty",
+                    "type": "number",
+                    "label": "Default Reorder Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_resale_cents",
+                    "type": "number",
+                    "label": "Target Resale (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Items by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:items",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "aliases",
+            "title": "Aliases",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"aliases\" in FL-249 · Supplier Catalogue & Reorder Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Aliases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-249-supplier-reorder-comparison-app",
+                    "table": "aliases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "item_id": "item_id",
+                        "supplier_id": "supplier_id",
+                        "supplier_sku": "supplier_sku",
+                        "supplier_product_name": "supplier_product_name",
+                        "status": "status",
+                        "internal_notes": "internal_notes",
+                        "is_internal": "is_internal"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-249 · Supplier Catalogue & Reorder Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Aliases",
+                    "description": "Read-only reporting view bound to SQLite table \"aliases\" in FL-249 · Supplier Catalogue & Reorder Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_sku",
+                    "type": "short_text",
+                    "label": "Supplier SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_product_name",
+                    "type": "short_text",
+                    "label": "Supplier Product Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Aliases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:aliases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Aliases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:aliases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Aliases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:aliases",
+                                "titleField": "supplier_sku",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "packs",
+            "title": "Packs",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"packs\" in FL-249 · Supplier Catalogue & Reorder Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Packs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-249-supplier-reorder-comparison-app",
+                    "table": "packs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pack_code": "pack_code",
+                        "label": "label",
+                        "unit_count": "unit_count",
+                        "base_unit": "base_unit",
+                        "status": "status",
+                        "internal_notes": "internal_notes",
+                        "is_internal": "is_internal"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-249 · Supplier Catalogue & Reorder Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Packs",
+                    "description": "Read-only reporting view bound to SQLite table \"packs\" in FL-249 · Supplier Catalogue & Reorder Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_code",
+                    "type": "short_text",
+                    "label": "Pack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_count",
+                    "type": "number",
+                    "label": "Unit Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "base_unit",
+                    "type": "short_text",
+                    "label": "Base Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Packs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:packs",
+                                "titleField": "pack_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "offers",
+            "title": "Offers",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in FL-249 · Supplier Catalogue & Reorder Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Offers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-249-supplier-reorder-comparison-app",
+                    "table": "offers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "offer_code": "offer_code",
+                        "item_id": "item_id",
+                        "supplier_id": "supplier_id",
+                        "alias_id": "alias_id",
+                        "pack_id": "pack_id",
+                        "pack_label": "pack_label",
+                        "pack_size": "pack_size",
+                        "pack_price_cents": "pack_price_cents",
+                        "unit_price_cents": "unit_price_cents",
+                        "unit_price_micro_cents": "unit_price_micro_cents",
+                        "delivery_fee_cents": "delivery_fee_cents",
+                        "min_order_qty": "min_order_qty",
+                        "lead_time_days": "lead_time_days",
+                        "valid_until": "valid_until",
+                        "taxable": "taxable",
+                        "is_preferred": "is_preferred",
+                        "status": "status",
+                        "internal_notes": "internal_notes",
+                        "is_internal": "is_internal"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-249 · Supplier Catalogue & Reorder Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Offers",
+                    "description": "Read-only reporting view bound to SQLite table \"offers\" in FL-249 · Supplier Catalogue & Reorder Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_code",
+                    "type": "short_text",
+                    "label": "Offer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "alias_id",
+                    "type": "linked_record",
+                    "label": "Alias",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:aliases",
+                        "displayFieldIds": [
+                            "supplier_sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pack_id",
+                    "type": "linked_record",
+                    "label": "Pack",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:packs",
+                        "displayFieldIds": [
+                            "pack_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pack_label",
+                    "type": "short_text",
+                    "label": "Pack Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_size",
+                    "type": "number",
+                    "label": "Pack Size",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_price_cents",
+                    "type": "number",
+                    "label": "Pack Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_micro_cents",
+                    "type": "number",
+                    "label": "Unit Price Micro (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_order_qty",
+                    "type": "number",
+                    "label": "Min Order Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_time_days",
+                    "type": "number",
+                    "label": "Lead Time Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_until",
+                    "type": "short_text",
+                    "label": "Valid Until",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "taxable",
+                    "type": "number",
+                    "label": "Taxable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_preferred",
+                    "type": "number",
+                    "label": "Is Preferred",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Offers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:offers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:offers",
+                                "titleField": "offer_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "baskets",
+            "title": "Baskets",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"baskets\" in FL-249 · Supplier Catalogue & Reorder Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Baskets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-249-supplier-reorder-comparison-app",
+                    "table": "baskets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "basket_code": "basket_code",
+                        "title": "title",
+                        "reference_url": "reference_url",
+                        "requested_by_name": "requested_by_name",
+                        "needed_by_date": "needed_by_date",
+                        "status": "status",
+                        "total_subtotal_cents": "total_subtotal_cents",
+                        "total_delivery_cents": "total_delivery_cents",
+                        "total_tax_cents": "total_tax_cents",
+                        "total_landed_cents": "total_landed_cents",
+                        "supplier_count": "supplier_count",
+                        "issued_at": "issued_at",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "is_internal": "is_internal",
+                        "cost_centre_ref": "cost_centre_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-249 · Supplier Catalogue & Reorder Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Baskets",
+                    "description": "Read-only reporting view bound to SQLite table \"baskets\" in FL-249 · Supplier Catalogue & Reorder Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "basket_code",
+                    "type": "short_text",
+                    "label": "Basket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_by_name",
+                    "type": "short_text",
+                    "label": "Requested By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needed_by_date",
+                    "type": "date",
+                    "label": "Needed By Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_subtotal_cents",
+                    "type": "number",
+                    "label": "Total Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_delivery_cents",
+                    "type": "number",
+                    "label": "Total Delivery (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_tax_cents",
+                    "type": "number",
+                    "label": "Total Tax (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_landed_cents",
+                    "type": "number",
+                    "label": "Total Landed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_count",
+                    "type": "number",
+                    "label": "Supplier Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_ref",
+                    "type": "short_text",
+                    "label": "Cost Centre Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Baskets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:baskets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Baskets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:baskets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Baskets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:baskets",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lines",
+            "title": "Lines",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lines\" in FL-249 · Supplier Catalogue & Reorder Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-249-supplier-reorder-comparison-app",
+                    "table": "lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "basket_id": "basket_id",
+                        "item_id": "item_id",
+                        "supplier_id": "supplier_id",
+                        "offer_id": "offer_id",
+                        "supplier_sku_snapshot": "supplier_sku_snapshot",
+                        "pack_label_snapshot": "pack_label_snapshot",
+                        "pack_size_snapshot": "pack_size_snapshot",
+                        "pack_price_cents_snapshot": "pack_price_cents_snapshot",
+                        "unit_price_cents_snapshot": "unit_price_cents_snapshot",
+                        "unit_price_micro_cents_snapshot": "unit_price_micro_cents_snapshot",
+                        "requested_qty": "requested_qty",
+                        "packs_ordered": "packs_ordered",
+                        "effective_units": "effective_units",
+                        "line_subtotal_cents": "line_subtotal_cents",
+                        "is_locked": "is_locked",
+                        "supplier_order_code": "supplier_order_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-249 · Supplier Catalogue & Reorder Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"lines\" in FL-249 · Supplier Catalogue & Reorder Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "basket_id",
+                    "type": "linked_record",
+                    "label": "Basket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:baskets",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "offer_id",
+                    "type": "linked_record",
+                    "label": "Offer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:offers",
+                        "displayFieldIds": [
+                            "offer_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_sku_snapshot",
+                    "type": "short_text",
+                    "label": "Supplier SKU Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_label_snapshot",
+                    "type": "short_text",
+                    "label": "Pack Label Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_size_snapshot",
+                    "type": "number",
+                    "label": "Pack Size Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_price_cents_snapshot",
+                    "type": "number",
+                    "label": "Pack Price (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents_snapshot",
+                    "type": "number",
+                    "label": "Unit Price (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_micro_cents_snapshot",
+                    "type": "number",
+                    "label": "Unit Price Micro (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_qty",
+                    "type": "number",
+                    "label": "Requested Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "packs_ordered",
+                    "type": "number",
+                    "label": "Packs Ordered",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_units",
+                    "type": "number",
+                    "label": "Effective Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_subtotal_cents",
+                    "type": "number",
+                    "label": "Line Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_locked",
+                    "type": "number",
+                    "label": "Is Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_order_code",
+                    "type": "short_text",
+                    "label": "Supplier Order Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lines",
+                                "titleField": "supplier_sku_snapshot",
+                                "limit": 10,
+                                "subtitleField": "pack_label_snapshot"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "supplier-orders",
+            "title": "Supplier Orders",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"supplier_orders\" in FL-249 · Supplier Catalogue & Reorder Comparison.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supplier Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-249-supplier-reorder-comparison-app",
+                    "table": "supplier_orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_code": "order_code",
+                        "basket_id": "basket_id",
+                        "supplier_id": "supplier_id",
+                        "basket_code_snapshot": "basket_code_snapshot",
+                        "supplier_code_snapshot": "supplier_code_snapshot",
+                        "supplier_name_snapshot": "supplier_name_snapshot",
+                        "cost_centre_ref_snapshot": "cost_centre_ref_snapshot",
+                        "lines_json": "lines_json",
+                        "line_count": "line_count",
+                        "subtotal_cents": "subtotal_cents",
+                        "delivery_fee_cents": "delivery_fee_cents",
+                        "tax_cents": "tax_cents",
+                        "total_cents": "total_cents",
+                        "status": "status",
+                        "payment_status": "payment_status",
+                        "paid_at": "paid_at",
+                        "payment_reference": "payment_reference",
+                        "payment_method": "payment_method",
+                        "acknowledged_by": "acknowledged_by",
+                        "acknowledged_at": "acknowledged_at",
+                        "received_at": "received_at",
+                        "issued_at": "issued_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-249 · Supplier Catalogue & Reorder Comparison application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supplier Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"supplier_orders\" in FL-249 · Supplier Catalogue & Reorder Comparison. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_code",
+                    "type": "short_text",
+                    "label": "Order Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "basket_id",
+                    "type": "linked_record",
+                    "label": "Basket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:baskets",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "basket_code_snapshot",
+                    "type": "short_text",
+                    "label": "Basket Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_code_snapshot",
+                    "type": "short_text",
+                    "label": "Supplier Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name_snapshot",
+                    "type": "short_text",
+                    "label": "Supplier Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_ref_snapshot",
+                    "type": "short_text",
+                    "label": "Cost Centre Ref Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lines_json",
+                    "type": "long_text",
+                    "label": "Lines Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_count",
+                    "type": "number",
+                    "label": "Line Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_fee_cents",
+                    "type": "number",
+                    "label": "Delivery Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tax_cents",
+                    "type": "number",
+                    "label": "Tax (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_at",
+                    "type": "short_text",
+                    "label": "Paid At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_reference",
+                    "type": "short_text",
+                    "label": "Payment Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_by",
+                    "type": "short_text",
+                    "label": "Acknowledged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_at",
+                    "type": "short_text",
+                    "label": "Acknowledged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_at",
+                    "type": "short_text",
+                    "label": "Received At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supplier Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supplier-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supplier Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supplier-orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supplier Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supplier-orders",
+                                "titleField": "order_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-249-supplier-reorder-comparison-app",
+            "name": "FL-249 · Supplier Catalogue & Reorder Comparison",
+            "description": "Import and compare supplier price sheets across mismatched product codes, normalise carton and pack sizes to exact per-unit pricing before delivery, factor delivery fees and minimum orders, and split proposed reorder baskets into separate per-supplier purchase requests.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-249-supplier-reorder-comparison-forms",
+            "name": "FL-249 · Supplier Catalogue & Reorder Comparison Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-249 · Supplier Catalogue & Reorder Comparison's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-249-supplier-reorder-comparison-app",
+                "linkedSoftnAppId": "@packApp:fl-249-supplier-reorder-comparison-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "suppliers",
+                    "displayName": "Suppliers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "items",
+                    "displayName": "Items",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "aliases",
+                    "displayName": "Aliases",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "packs",
+                    "displayName": "Packs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "offers",
+                    "displayName": "Offers",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "baskets",
+                    "displayName": "Baskets",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lines",
+                    "displayName": "Lines",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "supplier-orders",
+                    "displayName": "Supplier Orders",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_suppliers",
+                    "kind": "chart",
+                    "name": "Total Suppliers",
+                    "spec": {
+                        "formId": "@pack:suppliers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_suppliers",
+                    "kind": "chart",
+                    "name": "Suppliers by Status",
+                    "spec": {
+                        "formId": "@pack:suppliers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_items",
+                    "kind": "chart",
+                    "name": "Total Items",
+                    "spec": {
+                        "formId": "@pack:items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_items",
+                    "kind": "chart",
+                    "name": "Items by Category",
+                    "spec": {
+                        "formId": "@pack:items",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_aliases",
+                    "kind": "chart",
+                    "name": "Total Aliases",
+                    "spec": {
+                        "formId": "@pack:aliases",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_packs",
+                    "kind": "chart",
+                    "name": "Total Packs",
+                    "spec": {
+                        "formId": "@pack:packs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Suppliers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Items by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Aliases",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:aliases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Packs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:packs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "aliases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "aliases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "baskets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "baskets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supplier-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supplier-orders",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "aliases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "aliases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "baskets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "baskets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supplier-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supplier-orders",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

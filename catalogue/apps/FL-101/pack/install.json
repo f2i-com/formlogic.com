@@ -1,0 +1,2310 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-101-plant-nursery-propagation",
+        "name": "FL-101 · Plant Nursery Propagation & Bench Space (SoftN + Reports)",
+        "description": "Nursery growers record cuttings or seed trays against parent stock, forecast potting dates and reserve growing benches. Counts are updated as plants develop. Sales staff see actual saleable stock separately from plants expected to mature next month. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-101",
+            "FL-101",
+            "seedlings",
+            "nursery production",
+            "propagation",
+            "bench space",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "varieties",
+            "title": "Varieties",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"varieties\" in FL-101 · Plant Nursery Propagation & Bench Space.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Varieties",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-101-plant-nursery-propagation-app",
+                    "table": "varieties",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "variety_code": "variety_code",
+                        "botanical_name": "botanical_name",
+                        "common_name": "common_name",
+                        "parent_stock_ref": "parent_stock_ref",
+                        "propagation_method": "propagation_method",
+                        "default_pot_size_mm": "default_pot_size_mm",
+                        "tray_cells": "tray_cells",
+                        "potting_lead_days": "potting_lead_days",
+                        "maturity_lead_days": "maturity_lead_days",
+                        "wholesale_sell_cents": "wholesale_sell_cents",
+                        "propagation_cost_cents": "propagation_cost_cents",
+                        "media_pot_cost_cents": "media_pot_cost_cents",
+                        "care_sheet_url": "care_sheet_url",
+                        "supplier_or_origin": "supplier_or_origin",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-101 · Plant Nursery Propagation & Bench Space application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Varieties",
+                    "description": "Read-only reporting view bound to SQLite table \"varieties\" in FL-101 · Plant Nursery Propagation & Bench Space. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variety_code",
+                    "type": "short_text",
+                    "label": "Variety Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "botanical_name",
+                    "type": "short_text",
+                    "label": "Botanical Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "common_name",
+                    "type": "short_text",
+                    "label": "Common Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "parent_stock_ref",
+                    "type": "short_text",
+                    "label": "Parent Stock Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "propagation_method",
+                    "type": "short_text",
+                    "label": "Propagation Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_pot_size_mm",
+                    "type": "number",
+                    "label": "Default Pot Size Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tray_cells",
+                    "type": "number",
+                    "label": "Tray Cells",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "potting_lead_days",
+                    "type": "number",
+                    "label": "Potting Lead Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "maturity_lead_days",
+                    "type": "number",
+                    "label": "Maturity Lead Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_sell_cents",
+                    "type": "number",
+                    "label": "Wholesale Sell (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "propagation_cost_cents",
+                    "type": "number",
+                    "label": "Propagation Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "media_pot_cost_cents",
+                    "type": "number",
+                    "label": "Media Pot Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "care_sheet_url",
+                    "type": "url",
+                    "label": "Care Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_or_origin",
+                    "type": "short_text",
+                    "label": "Supplier Or Origin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Varieties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:varieties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Varieties by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:varieties",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Varieties",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:varieties",
+                                "titleField": "variety_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "benches",
+            "title": "Benches",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"benches\" in FL-101 · Plant Nursery Propagation & Bench Space.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Benches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-101-plant-nursery-propagation-app",
+                    "table": "benches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bench_code": "bench_code",
+                        "bench_name": "bench_name",
+                        "zone_name": "zone_name",
+                        "environment_type": "environment_type",
+                        "length_cm": "length_cm",
+                        "width_cm": "width_cm",
+                        "area_sqm_x100": "area_sqm_x100",
+                        "capacity_trays": "capacity_trays",
+                        "occupied_trays": "occupied_trays",
+                        "capacity_pots": "capacity_pots",
+                        "occupied_pots": "occupied_pots",
+                        "bench_overhead_cents_per_week": "bench_overhead_cents_per_week",
+                        "irrigation_zone": "irrigation_zone",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-101 · Plant Nursery Propagation & Bench Space application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Benches",
+                    "description": "Read-only reporting view bound to SQLite table \"benches\" in FL-101 · Plant Nursery Propagation & Bench Space. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_code",
+                    "type": "short_text",
+                    "label": "Bench Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_name",
+                    "type": "short_text",
+                    "label": "Bench Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "environment_type",
+                    "type": "short_text",
+                    "label": "Environment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "length_cm",
+                    "type": "number",
+                    "label": "Length Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_cm",
+                    "type": "number",
+                    "label": "Width Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_sqm_x100",
+                    "type": "number",
+                    "label": "Area Sqm X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_trays",
+                    "type": "number",
+                    "label": "Capacity Trays",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occupied_trays",
+                    "type": "number",
+                    "label": "Occupied Trays",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_pots",
+                    "type": "number",
+                    "label": "Capacity Pots",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occupied_pots",
+                    "type": "number",
+                    "label": "Occupied Pots",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_overhead_cents_per_week",
+                    "type": "number",
+                    "label": "Bench Overhead (Cents) Per Week",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "irrigation_zone",
+                    "type": "short_text",
+                    "label": "Irrigation Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Benches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:benches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Benches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:benches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Benches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:benches",
+                                "titleField": "bench_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "batches",
+            "title": "Batches",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"batches\" in FL-101 · Plant Nursery Propagation & Bench Space.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Batches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-101-plant-nursery-propagation-app",
+                    "table": "batches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "batch_code": "batch_code",
+                        "variety_id": "variety_id",
+                        "variety_code_snapshot": "variety_code_snapshot",
+                        "botanical_name_snapshot": "botanical_name_snapshot",
+                        "common_name_snapshot": "common_name_snapshot",
+                        "parent_stock_ref": "parent_stock_ref",
+                        "propagation_method": "propagation_method",
+                        "owner_user_id": "owner_user_id",
+                        "trade_customer_name": "trade_customer_name",
+                        "external_order_ref": "external_order_ref",
+                        "sow_date": "sow_date",
+                        "forecast_pot_date": "forecast_pot_date",
+                        "actual_pot_date": "actual_pot_date",
+                        "forecast_ready_date": "forecast_ready_date",
+                        "pot_size_mm": "pot_size_mm",
+                        "tray_count": "tray_count",
+                        "cells_per_tray": "cells_per_tray",
+                        "initial_qty": "initial_qty",
+                        "lost_qty": "lost_qty",
+                        "potted_out_qty": "potted_out_qty",
+                        "dispatched_qty": "dispatched_qty",
+                        "available_qty": "available_qty",
+                        "stage": "stage",
+                        "parent_batch_id": "parent_batch_id",
+                        "current_bench_id": "current_bench_id",
+                        "unit_sell_cents": "unit_sell_cents",
+                        "unit_prop_cost_cents": "unit_prop_cost_cents",
+                        "unit_media_pot_cost_cents": "unit_media_pot_cost_cents",
+                        "projected_revenue_cents": "projected_revenue_cents",
+                        "total_cost_cents": "total_cost_cents",
+                        "loss_writeoff_cost_cents": "loss_writeoff_cost_cents",
+                        "projected_margin_cents": "projected_margin_cents",
+                        "batch_photo_url": "batch_photo_url",
+                        "grower_notes": "grower_notes",
+                        "sales_notes": "sales_notes",
+                        "cancel_reason": "cancel_reason",
+                        "qc_root_checked": "qc_root_checked",
+                        "qc_pest_cleared": "qc_pest_cleared",
+                        "last_watered_date": "last_watered_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the FL-101 · Plant Nursery Propagation & Bench Space application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Batches",
+                    "description": "Read-only reporting view bound to SQLite table \"batches\" in FL-101 · Plant Nursery Propagation & Bench Space. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_code",
+                    "type": "short_text",
+                    "label": "Batch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variety_id",
+                    "type": "linked_record",
+                    "label": "Variety",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:varieties",
+                        "displayFieldIds": [
+                            "variety_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "variety_code_snapshot",
+                    "type": "short_text",
+                    "label": "Variety Code Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "botanical_name_snapshot",
+                    "type": "short_text",
+                    "label": "Botanical Name Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "common_name_snapshot",
+                    "type": "short_text",
+                    "label": "Common Name Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parent_stock_ref",
+                    "type": "short_text",
+                    "label": "Parent Stock Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "propagation_method",
+                    "type": "short_text",
+                    "label": "Propagation Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trade_customer_name",
+                    "type": "short_text",
+                    "label": "Trade Customer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_order_ref",
+                    "type": "short_text",
+                    "label": "External Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sow_date",
+                    "type": "date",
+                    "label": "Sow Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "forecast_pot_date",
+                    "type": "date",
+                    "label": "Forecast Pot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_pot_date",
+                    "type": "date",
+                    "label": "Actual Pot Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "forecast_ready_date",
+                    "type": "date",
+                    "label": "Forecast Ready Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pot_size_mm",
+                    "type": "number",
+                    "label": "Pot Size Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tray_count",
+                    "type": "number",
+                    "label": "Tray Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cells_per_tray",
+                    "type": "number",
+                    "label": "Cells Per Tray",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "initial_qty",
+                    "type": "number",
+                    "label": "Initial Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lost_qty",
+                    "type": "number",
+                    "label": "Lost Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "potted_out_qty",
+                    "type": "number",
+                    "label": "Potted Out Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_qty",
+                    "type": "number",
+                    "label": "Dispatched Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_qty",
+                    "type": "number",
+                    "label": "Available Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parent_batch_id",
+                    "type": "short_text",
+                    "label": "Parent Batch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_bench_id",
+                    "type": "short_text",
+                    "label": "Current Bench",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_sell_cents",
+                    "type": "number",
+                    "label": "Unit Sell (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_prop_cost_cents",
+                    "type": "number",
+                    "label": "Unit Prop Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_media_pot_cost_cents",
+                    "type": "number",
+                    "label": "Unit Media Pot Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_revenue_cents",
+                    "type": "number",
+                    "label": "Projected Revenue (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loss_writeoff_cost_cents",
+                    "type": "number",
+                    "label": "Loss Writeoff Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_margin_cents",
+                    "type": "number",
+                    "label": "Projected Margin (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_photo_url",
+                    "type": "url",
+                    "label": "Batch Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grower_notes",
+                    "type": "long_text",
+                    "label": "Grower Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sales_notes",
+                    "type": "long_text",
+                    "label": "Sales Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qc_root_checked",
+                    "type": "number",
+                    "label": "Qc Root Checked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qc_pest_cleared",
+                    "type": "number",
+                    "label": "Qc Pest Cleared",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_watered_date",
+                    "type": "date",
+                    "label": "Last Watered Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Batches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:batches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Batches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:batches",
+                                "titleField": "batch_code",
+                                "limit": 10,
+                                "subtitleField": "variety_code_snapshot"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "placements",
+            "title": "Placements",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"placements\" in FL-101 · Plant Nursery Propagation & Bench Space.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Placements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-101-plant-nursery-propagation-app",
+                    "table": "placements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "batch_id": "batch_id",
+                        "bench_id": "bench_id",
+                        "owner_user_id": "owner_user_id",
+                        "placement_date": "placement_date",
+                        "expected_release_date": "expected_release_date",
+                        "actual_release_date": "actual_release_date",
+                        "trays_reserved": "trays_reserved",
+                        "pots_reserved": "pots_reserved",
+                        "area_sqm_x100": "area_sqm_x100",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-101 · Plant Nursery Propagation & Bench Space application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Placements",
+                    "description": "Read-only reporting view bound to SQLite table \"placements\" in FL-101 · Plant Nursery Propagation & Bench Space. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_id",
+                    "type": "linked_record",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:batches",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "variety_code_snapshot"
+                        ]
+                    }
+                },
+                {
+                    "id": "bench_id",
+                    "type": "linked_record",
+                    "label": "Bench",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:benches",
+                        "displayFieldIds": [
+                            "bench_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_date",
+                    "type": "date",
+                    "label": "Placement Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_release_date",
+                    "type": "date",
+                    "label": "Expected Release Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_release_date",
+                    "type": "date",
+                    "label": "Actual Release Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trays_reserved",
+                    "type": "number",
+                    "label": "Trays Reserved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pots_reserved",
+                    "type": "number",
+                    "label": "Pots Reserved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_sqm_x100",
+                    "type": "number",
+                    "label": "Area Sqm X100",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Placements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:placements",
+                                "titleField": "placement_date",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "counts",
+            "title": "Counts",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"counts\" in FL-101 · Plant Nursery Propagation & Bench Space.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Counts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-101-plant-nursery-propagation-app",
+                    "table": "counts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "batch_id": "batch_id",
+                        "owner_user_id": "owner_user_id",
+                        "count_date": "count_date",
+                        "event_type": "event_type",
+                        "quantity_delta": "quantity_delta",
+                        "loss_qty_delta": "loss_qty_delta",
+                        "available_before": "available_before",
+                        "available_after": "available_after",
+                        "reason_code": "reason_code",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-101 · Plant Nursery Propagation & Bench Space application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Counts",
+                    "description": "Read-only reporting view bound to SQLite table \"counts\" in FL-101 · Plant Nursery Propagation & Bench Space. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_id",
+                    "type": "linked_record",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:batches",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "variety_code_snapshot"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "count_date",
+                    "type": "date",
+                    "label": "Count Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_delta",
+                    "type": "number",
+                    "label": "Quantity Delta",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loss_qty_delta",
+                    "type": "number",
+                    "label": "Loss Qty Delta",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_before",
+                    "type": "number",
+                    "label": "Available Before",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "available_after",
+                    "type": "number",
+                    "label": "Available After",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Counts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:counts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Counts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:counts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Counts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:counts",
+                                "titleField": "reason_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "forecasts",
+            "title": "Forecasts",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"forecasts\" in FL-101 · Plant Nursery Propagation & Bench Space.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Forecasts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-101-plant-nursery-propagation-app",
+                    "table": "forecasts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "batch_id": "batch_id",
+                        "variety_id": "variety_id",
+                        "owner_user_id": "owner_user_id",
+                        "milestone_type": "milestone_type",
+                        "target_date": "target_date",
+                        "target_month": "target_month",
+                        "expected_qty": "expected_qty",
+                        "pot_size_mm": "pot_size_mm",
+                        "availability_bucket": "availability_bucket",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-101 · Plant Nursery Propagation & Bench Space application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Forecasts",
+                    "description": "Read-only reporting view bound to SQLite table \"forecasts\" in FL-101 · Plant Nursery Propagation & Bench Space. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_id",
+                    "type": "linked_record",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:batches",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "variety_code_snapshot"
+                        ]
+                    }
+                },
+                {
+                    "id": "variety_id",
+                    "type": "linked_record",
+                    "label": "Variety",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:varieties",
+                        "displayFieldIds": [
+                            "variety_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "milestone_type",
+                    "type": "short_text",
+                    "label": "Milestone Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_date",
+                    "type": "date",
+                    "label": "Target Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_month",
+                    "type": "short_text",
+                    "label": "Target Month",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_qty",
+                    "type": "number",
+                    "label": "Expected Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pot_size_mm",
+                    "type": "number",
+                    "label": "Pot Size Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "availability_bucket",
+                    "type": "short_text",
+                    "label": "Availability Bucket",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Forecasts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:forecasts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Forecasts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:forecasts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Forecasts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:forecasts",
+                                "titleField": "milestone_type",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dispatches",
+            "title": "Dispatches",
+            "icon": "Sprout",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dispatches\" in FL-101 · Plant Nursery Propagation & Bench Space.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dispatches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-101-plant-nursery-propagation-app",
+                    "table": "dispatches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "dispatch_code": "dispatch_code",
+                        "batch_id": "batch_id",
+                        "variety_id": "variety_id",
+                        "owner_user_id": "owner_user_id",
+                        "buyer_name": "buyer_name",
+                        "buyer_company": "buyer_company",
+                        "dispatch_date": "dispatch_date",
+                        "quantity": "quantity",
+                        "unit_price_cents": "unit_price_cents",
+                        "subtotal_ex_gst_cents": "subtotal_ex_gst_cents",
+                        "gst_cents": "gst_cents",
+                        "total_inc_gst_cents": "total_inc_gst_cents",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "total_cost_cents": "total_cost_cents",
+                        "gross_margin_cents": "gross_margin_cents",
+                        "payment_method": "payment_method",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_ref": "payment_ref",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-101 · Plant Nursery Propagation & Bench Space application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dispatches",
+                    "description": "Read-only reporting view bound to SQLite table \"dispatches\" in FL-101 · Plant Nursery Propagation & Bench Space. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_code",
+                    "type": "short_text",
+                    "label": "Dispatch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_id",
+                    "type": "linked_record",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:batches",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "variety_code_snapshot"
+                        ]
+                    }
+                },
+                {
+                    "id": "variety_id",
+                    "type": "linked_record",
+                    "label": "Variety",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:varieties",
+                        "displayFieldIds": [
+                            "variety_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_company",
+                    "type": "short_text",
+                    "label": "Buyer Company",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_cents",
+                    "type": "number",
+                    "label": "Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_ex_gst_cents",
+                    "type": "number",
+                    "label": "Subtotal Ex GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_inc_gst_cents",
+                    "type": "number",
+                    "label": "Total Inc GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_margin_cents",
+                    "type": "number",
+                    "label": "Gross Margin (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dispatches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispatches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dispatches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispatches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dispatches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dispatches",
+                                "titleField": "dispatch_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-101-plant-nursery-propagation-app",
+            "name": "FL-101 · Plant Nursery Propagation & Bench Space",
+            "description": "Nursery growers record cuttings or seed trays against parent stock, forecast potting dates and reserve growing benches. Counts are updated as plants develop. Sales staff see actual saleable stock separately from plants expected to mature next month.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-101-plant-nursery-propagation-forms",
+            "name": "FL-101 · Plant Nursery Propagation & Bench Space Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-101 · Plant Nursery Propagation & Bench Space's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-101-plant-nursery-propagation-app",
+                "linkedSoftnAppId": "@packApp:fl-101-plant-nursery-propagation-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "varieties",
+                    "displayName": "Varieties",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "benches",
+                    "displayName": "Benches",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "batches",
+                    "displayName": "Batches",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "placements",
+                    "displayName": "Placements",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "counts",
+                    "displayName": "Counts",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "forecasts",
+                    "displayName": "Forecasts",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dispatches",
+                    "displayName": "Dispatches",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_varieties",
+                    "kind": "chart",
+                    "name": "Total Varieties",
+                    "spec": {
+                        "formId": "@pack:varieties",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_varieties",
+                    "kind": "chart",
+                    "name": "Varieties by Status",
+                    "spec": {
+                        "formId": "@pack:varieties",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_benches",
+                    "kind": "chart",
+                    "name": "Total Benches",
+                    "spec": {
+                        "formId": "@pack:benches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_benches",
+                    "kind": "chart",
+                    "name": "Benches by Status",
+                    "spec": {
+                        "formId": "@pack:benches",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_batches",
+                    "kind": "chart",
+                    "name": "Total Batches",
+                    "spec": {
+                        "formId": "@pack:batches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_placements",
+                    "kind": "chart",
+                    "name": "Total Placements",
+                    "spec": {
+                        "formId": "@pack:placements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Varieties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:varieties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Varieties by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:varieties",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Benches",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:benches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Benches by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:benches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Batches",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:batches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "varieties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "varieties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "benches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "benches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "batches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "batches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "counts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "counts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "forecasts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "forecasts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "varieties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "varieties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "benches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "benches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "batches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "batches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "counts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "counts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "forecasts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "forecasts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fl-213-website-content-portal",
+  "slug": "fl-213-website-content-portal",
+  "catalogueId": "FL-213",
+  "name": "Website Content Collection Portal",
+  "shortName": "Website Content Collection Portal",
+  "description": "Web design sitemap content collection portal with missing-content indicators, per-asset editorial acceptance/return, and page-arranged folder export.",
+  "icon": "Globe",
+  "category": "IT & digital services",
+  "tags": [
+    "web design",
+    "client content",
+    "sitemap",
+    "content portal"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-213-website-content-portal.softn",
+  "softnArchiveSha256": "e14f79319db5fd29539a3a6b80482034ee57da288df90c823c5054cabf4ded16",
+  "softnPackAppId": "fl-213-website-content-portal-app",
+  "formsPackAppId": "fl-213-website-content-portal-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "pages",
+    "sections",
+    "requests",
+    "assets",
+    "reviews"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

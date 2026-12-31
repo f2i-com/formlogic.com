@@ -1,0 +1,1960 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-424-warehouse-packaging-material-planner",
+        "name": "Warehouse Packaging Material Planner (SoftN + Forms)",
+        "description": "Assign approved packaging recipes to open order types, count cartons, inserts, sleeves, tape and labels against packing-station stock, drop cancelled orders automatically, and prepare immutable shift replenishment pick-lists.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-424"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "stations",
+            "title": "Stations",
+            "icon": "Package",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"stations\" in Warehouse Packaging Material Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stations",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-424-warehouse-packaging-material-planner-app",
+                    "table": "stations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "station_code": "station_code",
+                        "station_name": "station_name",
+                        "warehouse_zone": "warehouse_zone",
+                        "shift_pattern": "shift_pattern",
+                        "active_benches": "active_benches",
+                        "effective_from_date": "effective_from_date",
+                        "effective_to_date": "effective_to_date",
+                        "station_lead_email": "station_lead_email",
+                        "sop_url": "sop_url",
+                        "public_notes": "public_notes",
+                        "station_audit_ref": "station_audit_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#134e4a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stations",
+                    "description": "Synced live to SQLite table \"stations\" in Warehouse Packaging Material Planner. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "station_code",
+                    "type": "short_text",
+                    "label": "Station Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "station_name",
+                    "type": "short_text",
+                    "label": "Station Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_zone",
+                    "type": "short_text",
+                    "label": "Warehouse Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_pattern",
+                    "type": "short_text",
+                    "label": "Shift Pattern",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_benches",
+                    "type": "number",
+                    "label": "Active Benches",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from_date",
+                    "type": "date",
+                    "label": "Effective From Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to_date",
+                    "type": "date",
+                    "label": "Effective To Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "station_lead_email",
+                    "type": "email",
+                    "label": "Station Lead Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sop_url",
+                    "type": "url",
+                    "label": "Sop URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "station_audit_ref",
+                    "type": "short_text",
+                    "label": "Station AUDit Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stations",
+                                "titleField": "station_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "consumables",
+            "title": "Consumables",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"consumables\" in Warehouse Packaging Material Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Consumables",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-424-warehouse-packaging-material-planner-app",
+                    "table": "consumables",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "consumable_code": "consumable_code",
+                        "station_id": "station_id",
+                        "consumable_name": "consumable_name",
+                        "material_type": "material_type",
+                        "unit_label": "unit_label",
+                        "pack_size_qty": "pack_size_qty",
+                        "on_hand_qty": "on_hand_qty",
+                        "reorder_threshold_qty": "reorder_threshold_qty",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "bin_location": "bin_location",
+                        "last_counted_date": "last_counted_date",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "consumable_spec_ref": "consumable_spec_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Packaging Material Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#134e4a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Consumables",
+                    "description": "Read-only reporting view bound to SQLite table \"consumables\" in Warehouse Packaging Material Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consumable_code",
+                    "type": "short_text",
+                    "label": "Consumable Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "station_id",
+                    "type": "linked_record",
+                    "label": "Station",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "consumable_name",
+                    "type": "short_text",
+                    "label": "Consumable Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "material_type",
+                    "type": "short_text",
+                    "label": "Material Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_size_qty",
+                    "type": "number",
+                    "label": "Pack Size Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "on_hand_qty",
+                    "type": "number",
+                    "label": "On Hand Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reorder_threshold_qty",
+                    "type": "number",
+                    "label": "Reorder Threshold Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_location",
+                    "type": "short_text",
+                    "label": "Bin Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_counted_date",
+                    "type": "date",
+                    "label": "Last Counted Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consumable_spec_ref",
+                    "type": "short_text",
+                    "label": "Consumable Spec Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Consumables",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:consumables",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Consumables by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:consumables",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Consumables",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:consumables",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-types",
+            "title": "Order Types",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_types\" in Warehouse Packaging Material Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Types",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-424-warehouse-packaging-material-planner-app",
+                    "table": "order_types",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "order_type_code": "order_type_code",
+                        "station_id": "station_id",
+                        "order_type_name": "order_type_name",
+                        "channel": "channel",
+                        "fragility_class": "fragility_class",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "oms_profile_ref": "oms_profile_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Packaging Material Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#134e4a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Types",
+                    "description": "Read-only reporting view bound to SQLite table \"order_types\" in Warehouse Packaging Material Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_type_code",
+                    "type": "short_text",
+                    "label": "Order Type Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "station_id",
+                    "type": "linked_record",
+                    "label": "Station",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_type_name",
+                    "type": "short_text",
+                    "label": "Order Type Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel",
+                    "type": "short_text",
+                    "label": "Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fragility_class",
+                    "type": "short_text",
+                    "label": "Fragility Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "oms_profile_ref",
+                    "type": "short_text",
+                    "label": "Oms Profile Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Types",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-types",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Order Types by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-types",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Types",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-types",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "packaging-recipes",
+            "title": "Packaging Recipes",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"packaging_recipes\" in Warehouse Packaging Material Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Packaging Recipes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-424-warehouse-packaging-material-planner-app",
+                    "table": "packaging_recipes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "recipe_code": "recipe_code",
+                        "station_id": "station_id",
+                        "order_type_id": "order_type_id",
+                        "recipe_name": "recipe_name",
+                        "lines_json": "lines_json",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_approved": "was_approved",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "recipe_approval_ref": "recipe_approval_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Packaging Material Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#134e4a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Packaging Recipes",
+                    "description": "Read-only reporting view bound to SQLite table \"packaging_recipes\" in Warehouse Packaging Material Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recipe_code",
+                    "type": "short_text",
+                    "label": "Recipe Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "station_id",
+                    "type": "linked_record",
+                    "label": "Station",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_type_id",
+                    "type": "linked_record",
+                    "label": "Order Type",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-types",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "recipe_name",
+                    "type": "short_text",
+                    "label": "Recipe Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lines_json",
+                    "type": "long_text",
+                    "label": "Lines Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipe_approval_ref",
+                    "type": "short_text",
+                    "label": "Recipe Approval Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Packaging Recipes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packaging-recipes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Packaging Recipes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packaging-recipes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Packaging Recipes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:packaging-recipes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-demands",
+            "title": "Order Demands",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_demands\" in Warehouse Packaging Material Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Demands",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-424-warehouse-packaging-material-planner-app",
+                    "table": "order_demands",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "demand_code": "demand_code",
+                        "station_id": "station_id",
+                        "order_type_id": "order_type_id",
+                        "shift_date": "shift_date",
+                        "shift_code": "shift_code",
+                        "order_qty": "order_qty",
+                        "source_ref": "source_ref",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "demand_batch_ref": "demand_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Packaging Material Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#134e4a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Demands",
+                    "description": "Read-only reporting view bound to SQLite table \"order_demands\" in Warehouse Packaging Material Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "demand_code",
+                    "type": "short_text",
+                    "label": "Demand Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "station_id",
+                    "type": "linked_record",
+                    "label": "Station",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_type_id",
+                    "type": "linked_record",
+                    "label": "Order Type",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-types",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_code",
+                    "type": "short_text",
+                    "label": "Shift Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_qty",
+                    "type": "number",
+                    "label": "Order Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_ref",
+                    "type": "short_text",
+                    "label": "Source Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "demand_batch_ref",
+                    "type": "short_text",
+                    "label": "Demand Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Demands",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-demands",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Order Demands by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-demands",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Demands",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-demands",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "refill-plans",
+            "title": "Refill Plans",
+            "icon": "Package",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"refill_plans\" in Warehouse Packaging Material Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Refill Plans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-424-warehouse-packaging-material-planner-app",
+                    "table": "refill_plans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "plan_code": "plan_code",
+                        "station_id": "station_id",
+                        "shift_date": "shift_date",
+                        "shift_code": "shift_code",
+                        "open_demands_count": "open_demands_count",
+                        "open_orders_count": "open_orders_count",
+                        "cancelled_demands_count": "cancelled_demands_count",
+                        "cancelled_orders_excluded": "cancelled_orders_excluded",
+                        "unassigned_order_types_count": "unassigned_order_types_count",
+                        "consumables_evaluated_count": "consumables_evaluated_count",
+                        "lines_needing_refill_count": "lines_needing_refill_count",
+                        "total_gross_required_units": "total_gross_required_units",
+                        "total_requested_refill_units": "total_requested_refill_units",
+                        "estimated_refill_cost_cents": "estimated_refill_cost_cents",
+                        "replenishment_status": "replenishment_status",
+                        "summary_text": "summary_text",
+                        "plan_snapshot_json": "plan_snapshot_json",
+                        "plan_seal_json": "plan_seal_json",
+                        "plan_seal_sha256": "plan_seal_sha256",
+                        "issued_by": "issued_by",
+                        "issued_at": "issued_at",
+                        "completed_by": "completed_by",
+                        "completed_at": "completed_at",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_issued": "was_issued",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "was_superseded": "was_superseded",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "refill_ticket_ref": "refill_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Warehouse Packaging Material Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#134e4a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Refill Plans",
+                    "description": "Read-only reporting view bound to SQLite table \"refill_plans\" in Warehouse Packaging Material Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_code",
+                    "type": "short_text",
+                    "label": "Plan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "station_id",
+                    "type": "linked_record",
+                    "label": "Station",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_code",
+                    "type": "short_text",
+                    "label": "Shift Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_demands_count",
+                    "type": "number",
+                    "label": "Open Demands Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_orders_count",
+                    "type": "number",
+                    "label": "Open Orders Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_demands_count",
+                    "type": "number",
+                    "label": "Cancelled Demands Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_orders_excluded",
+                    "type": "number",
+                    "label": "Cancelled Orders Excluded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unassigned_order_types_count",
+                    "type": "number",
+                    "label": "Unassigned Order Types Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consumables_evaluated_count",
+                    "type": "number",
+                    "label": "Consumables Evaluated Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lines_needing_refill_count",
+                    "type": "number",
+                    "label": "Lines Needing Refill Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_gross_required_units",
+                    "type": "number",
+                    "label": "Total Gross Required Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_requested_refill_units",
+                    "type": "number",
+                    "label": "Total Requested Refill Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_refill_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Refill Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replenishment_status",
+                    "type": "short_text",
+                    "label": "Replenishment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_text",
+                    "type": "long_text",
+                    "label": "Summary Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_snapshot_json",
+                    "type": "long_text",
+                    "label": "Plan Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_seal_json",
+                    "type": "long_text",
+                    "label": "Plan Seal Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_seal_sha256",
+                    "type": "short_text",
+                    "label": "Plan Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_issued",
+                    "type": "number",
+                    "label": "Was Issued",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refill_ticket_ref",
+                    "type": "short_text",
+                    "label": "Refill Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Refill Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refill-plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Refill Plans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refill-plans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Refill Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:refill-plans",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-424-warehouse-packaging-material-planner-app",
+            "name": "Warehouse Packaging Material Planner",
+            "description": "Assign approved packaging recipes to open order types, count cartons, inserts, sleeves, tape and labels against packing-station stock, drop cancelled orders automatically, and prepare immutable shift replenishment pick-lists.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#134e4a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-424-warehouse-packaging-material-planner-forms",
+            "name": "Warehouse Packaging Material Planner Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Warehouse Packaging Material Planner's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-424-warehouse-packaging-material-planner-app",
+                "linkedSoftnAppId": "@packApp:fl-424-warehouse-packaging-material-planner-app"
+            },
+            "theme": {
+                "primaryColor": "#134e4a",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "stations",
+                    "displayName": "Stations",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "consumables",
+                    "displayName": "Consumables",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-types",
+                    "displayName": "Order Types",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "packaging-recipes",
+                    "displayName": "Packaging Recipes",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-demands",
+                    "displayName": "Order Demands",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "refill-plans",
+                    "displayName": "Refill Plans",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_stations",
+                    "kind": "chart",
+                    "name": "Total Stations",
+                    "spec": {
+                        "formId": "@pack:stations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_consumables",
+                    "kind": "chart",
+                    "name": "Total Consumables",
+                    "spec": {
+                        "formId": "@pack:consumables",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_consumables",
+                    "kind": "chart",
+                    "name": "Consumables by Status",
+                    "spec": {
+                        "formId": "@pack:consumables",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_order_types",
+                    "kind": "chart",
+                    "name": "Total Order Types",
+                    "spec": {
+                        "formId": "@pack:order-types",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_packaging_recipes",
+                    "kind": "chart",
+                    "name": "Total Packaging Recipes",
+                    "spec": {
+                        "formId": "@pack:packaging-recipes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Stations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Consumables",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:consumables",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Consumables by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:consumables",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Order Types",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:order-types",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Packaging Recipes",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:packaging-recipes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "consumables",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "consumables",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-types",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-types",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "packaging-recipes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packaging-recipes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-demands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-demands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refill-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refill-plans",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "consumables",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "consumables",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-types",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-types",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "packaging-recipes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packaging-recipes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-demands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-demands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refill-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refill-plans",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

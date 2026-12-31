@@ -1,0 +1,1824 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-385-household-contents-distribution-register",
+        "name": "Household Contents Distribution Register (SoftN + Forms)",
+        "description": "Catalogue room contents by tag, invite private expressions of interest, flag conflicting requests and hold contested belongings for explicit owner decisions, and record immutable handover, sale or donation receipts without deleting competing requests.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-385",
+            "household-contents",
+            "downsizing",
+            "distribution-register",
+            "expressions-of-interest",
+            "handover-receipts",
+            "organiser"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "households",
+            "title": "Households",
+            "icon": "PackageCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"households\" in Household Contents Distribution Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Households",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-385-household-contents-distribution-register-app",
+                    "table": "households",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "household_code": "household_code",
+                        "household_name": "household_name",
+                        "property_address": "property_address",
+                        "coordinator_name": "coordinator_name",
+                        "move_target_date": "move_target_date",
+                        "eoi_close_date": "eoi_close_date",
+                        "contact_email": "contact_email",
+                        "catalogue_url": "catalogue_url",
+                        "public_notes": "public_notes",
+                        "removalist_job_ref": "removalist_job_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Households",
+                    "description": "Synced live to SQLite table \"households\" in Household Contents Distribution Register. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_code",
+                    "type": "short_text",
+                    "label": "Household Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "household_name",
+                    "type": "short_text",
+                    "label": "Household Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "property_address",
+                    "type": "long_text",
+                    "label": "Property Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "coordinator_name",
+                    "type": "short_text",
+                    "label": "Coordinator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_target_date",
+                    "type": "date",
+                    "label": "Move Target Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "eoi_close_date",
+                    "type": "date",
+                    "label": "Eoi Close Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogue_url",
+                    "type": "url",
+                    "label": "Catalogue URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removalist_job_ref",
+                    "type": "short_text",
+                    "label": "Removalist Job Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:households",
+                                "titleField": "household_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "recipients",
+            "title": "Recipients",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"recipients\" in Household Contents Distribution Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Recipients",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-385-household-contents-distribution-register-app",
+                    "table": "recipients",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "recipient_code": "recipient_code",
+                        "display_name": "display_name",
+                        "recipient_type": "recipient_type",
+                        "relationship_label": "relationship_label",
+                        "portal_user_id": "portal_user_id",
+                        "private_phone": "private_phone",
+                        "private_email": "private_email",
+                        "private_address": "private_address",
+                        "open_requests_count": "open_requests_count",
+                        "receipts_count": "receipts_count",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "charity_abn_ref": "charity_abn_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Household Contents Distribution Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Recipients",
+                    "description": "Read-only reporting view bound to SQLite table \"recipients\" in Household Contents Distribution Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_code",
+                    "type": "short_text",
+                    "label": "Recipient Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_type",
+                    "type": "short_text",
+                    "label": "Recipient Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "relationship_label",
+                    "type": "short_text",
+                    "label": "Relationship Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_user_id",
+                    "type": "short_text",
+                    "label": "Portal User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_phone",
+                    "type": "phone",
+                    "label": "Private Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_email",
+                    "type": "email",
+                    "label": "Private Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_address",
+                    "type": "long_text",
+                    "label": "Private Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_requests_count",
+                    "type": "number",
+                    "label": "Open Requests Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipts_count",
+                    "type": "number",
+                    "label": "Receipts Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charity_abn_ref",
+                    "type": "short_text",
+                    "label": "Charity ABN Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Recipients",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:recipients",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Recipients by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:recipients",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Recipients",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:recipients",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "items",
+            "title": "Items",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"items\" in Household Contents Distribution Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-385-household-contents-distribution-register-app",
+                    "table": "items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "household_id": "household_id",
+                        "item_tag": "item_tag",
+                        "room_name": "room_name",
+                        "item_name": "item_name",
+                        "category": "category",
+                        "condition_grade": "condition_grade",
+                        "dimensions_note": "dimensions_note",
+                        "photo_ref": "photo_ref",
+                        "estimated_value_cents": "estimated_value_cents",
+                        "public_notes": "public_notes",
+                        "active_requests_count": "active_requests_count",
+                        "conflict_flag": "conflict_flag",
+                        "allocation_status": "allocation_status",
+                        "approved_decision_id": "approved_decision_id",
+                        "receipt_id": "receipt_id",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "box_label_ref": "box_label_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Household Contents Distribution Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Items",
+                    "description": "Read-only reporting view bound to SQLite table \"items\" in Household Contents Distribution Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_tag",
+                    "type": "short_text",
+                    "label": "Item Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_grade",
+                    "type": "short_text",
+                    "label": "Condition Grade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dimensions_note",
+                    "type": "short_text",
+                    "label": "Dimensions Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_ref",
+                    "type": "short_text",
+                    "label": "Photo Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_value_cents",
+                    "type": "number",
+                    "label": "Estimated Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_requests_count",
+                    "type": "number",
+                    "label": "Active Requests Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_flag",
+                    "type": "number",
+                    "label": "Conflict Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_status",
+                    "type": "short_text",
+                    "label": "Allocation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_decision_id",
+                    "type": "number",
+                    "label": "Approved Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:distribution-receipts",
+                        "displayFieldIds": [
+                            "business_code",
+                            "receipt_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_label_ref",
+                    "type": "short_text",
+                    "label": "Box Label Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Items by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:items",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "item_tag"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "interest-requests",
+            "title": "Interest Requests",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"interest_requests\" in Household Contents Distribution Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Interest Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-385-household-contents-distribution-register-app",
+                    "table": "interest_requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "household_id": "household_id",
+                        "item_id": "item_id",
+                        "recipient_id": "recipient_id",
+                        "request_code": "request_code",
+                        "requested_channel": "requested_channel",
+                        "priority_rank": "priority_rank",
+                        "requested_date": "requested_date",
+                        "private_reason": "private_reason",
+                        "organiser_notes": "organiser_notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "intake_batch_ref": "intake_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Household Contents Distribution Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Interest Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"interest_requests\" in Household Contents Distribution Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "business_code",
+                            "item_tag"
+                        ]
+                    }
+                },
+                {
+                    "id": "recipient_id",
+                    "type": "linked_record",
+                    "label": "Recipient",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:recipients",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_channel",
+                    "type": "short_text",
+                    "label": "Requested Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_rank",
+                    "type": "number",
+                    "label": "Priority Rank",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "private_reason",
+                    "type": "long_text",
+                    "label": "Private Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_notes",
+                    "type": "long_text",
+                    "label": "Organiser Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_batch_ref",
+                    "type": "short_text",
+                    "label": "Intake Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Interest Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interest-requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Interest Requests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interest-requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Interest Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:interest-requests",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "owner-decisions",
+            "title": "Owner Decisions",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"owner_decisions\" in Household Contents Distribution Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Owner Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-385-household-contents-distribution-register-app",
+                    "table": "owner_decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "household_id": "household_id",
+                        "item_id": "item_id",
+                        "selected_request_id": "selected_request_id",
+                        "selected_recipient_id": "selected_recipient_id",
+                        "decision_code": "decision_code",
+                        "revision_number": "revision_number",
+                        "disposition": "disposition",
+                        "approved_by_name": "approved_by_name",
+                        "decision_date": "decision_date",
+                        "agreed_price_cents": "agreed_price_cents",
+                        "decision_summary": "decision_summary",
+                        "private_rationale": "private_rationale",
+                        "decision_status": "decision_status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "signoff_witness_ref": "signoff_witness_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Household Contents Distribution Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Owner Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"owner_decisions\" in Household Contents Distribution Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "business_code",
+                            "item_tag"
+                        ]
+                    }
+                },
+                {
+                    "id": "selected_request_id",
+                    "type": "number",
+                    "label": "Selected Request",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "selected_recipient_id",
+                    "type": "number",
+                    "label": "Selected Recipient",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposition",
+                    "type": "short_text",
+                    "label": "Disposition",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_price_cents",
+                    "type": "number",
+                    "label": "Agreed Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_summary",
+                    "type": "long_text",
+                    "label": "Decision Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_rationale",
+                    "type": "short_text",
+                    "label": "Private Rationale",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_status",
+                    "type": "short_text",
+                    "label": "Decision Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_witness_ref",
+                    "type": "short_text",
+                    "label": "Signoff Witness Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Owner Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:owner-decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Owner Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:owner-decisions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "decision_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "distribution-receipts",
+            "title": "Distribution Receipts",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"distribution_receipts\" in Household Contents Distribution Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Distribution Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-385-household-contents-distribution-register-app",
+                    "table": "distribution_receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "household_id": "household_id",
+                        "item_id": "item_id",
+                        "decision_id": "decision_id",
+                        "recipient_id": "recipient_id",
+                        "receipt_code": "receipt_code",
+                        "transfer_type": "transfer_type",
+                        "collection_date": "collection_date",
+                        "collected_by_name": "collected_by_name",
+                        "witness_name": "witness_name",
+                        "sale_amount_cents": "sale_amount_cents",
+                        "currency": "currency",
+                        "condition_at_handover": "condition_at_handover",
+                        "public_notes": "public_notes",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "recorded_by": "recorded_by",
+                        "recorded_at": "recorded_at",
+                        "docket_archive_ref": "docket_archive_ref"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Household Contents Distribution Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Distribution Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"distribution_receipts\" in Household Contents Distribution Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "business_code",
+                            "item_tag"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision_id",
+                    "type": "linked_record",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:owner-decisions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "decision_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "recipient_id",
+                    "type": "linked_record",
+                    "label": "Recipient",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:recipients",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_type",
+                    "type": "short_text",
+                    "label": "Transfer Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_date",
+                    "type": "date",
+                    "label": "Collection Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "witness_name",
+                    "type": "short_text",
+                    "label": "Witness Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_amount_cents",
+                    "type": "number",
+                    "label": "Sale Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_at_handover",
+                    "type": "short_text",
+                    "label": "Condition At Handover",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_archive_ref",
+                    "type": "short_text",
+                    "label": "Docket Archive Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Distribution Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:distribution-receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Distribution Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:distribution-receipts",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "receipt_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-385-household-contents-distribution-register-app",
+            "name": "Household Contents Distribution Register",
+            "description": "Catalogue room contents by tag, invite private expressions of interest, flag conflicting requests and hold contested belongings for explicit owner decisions, and record immutable handover, sale or donation receipts without deleting competing requests.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-385-household-contents-distribution-register-forms",
+            "name": "Household Contents Distribution Register Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Household Contents Distribution Register's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-385-household-contents-distribution-register-app",
+                "linkedSoftnAppId": "@packApp:fl-385-household-contents-distribution-register-app"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "households",
+                    "displayName": "Households",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "recipients",
+                    "displayName": "Recipients",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "items",
+                    "displayName": "Items",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "interest-requests",
+                    "displayName": "Interest Requests",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "owner-decisions",
+                    "displayName": "Owner Decisions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "distribution-receipts",
+                    "displayName": "Distribution Receipts",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_households",
+                    "kind": "chart",
+                    "name": "Total Households",
+                    "spec": {
+                        "formId": "@pack:households",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_recipients",
+                    "kind": "chart",
+                    "name": "Total Recipients",
+                    "spec": {
+                        "formId": "@pack:recipients",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_recipients",
+                    "kind": "chart",
+                    "name": "Recipients by Status",
+                    "spec": {
+                        "formId": "@pack:recipients",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_items",
+                    "kind": "chart",
+                    "name": "Total Items",
+                    "spec": {
+                        "formId": "@pack:items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_interest_requests",
+                    "kind": "chart",
+                    "name": "Total Interest Requests",
+                    "spec": {
+                        "formId": "@pack:interest-requests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Recipients",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:recipients",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Recipients by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:recipients",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Interest Requests",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:interest-requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "recipients",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "recipients",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interest-requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interest-requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "owner-decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "owner-decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "distribution-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "distribution-receipts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "recipients",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "recipients",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interest-requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interest-requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "owner-decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "owner-decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "distribution-receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "distribution-receipts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

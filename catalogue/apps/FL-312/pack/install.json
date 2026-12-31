@@ -1,0 +1,1718 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-312-short-stay-double-booking-review",
+        "name": "Short-Stay Double-Booking Review (SoftN + Forms)",
+        "description": "Import short-stay booking exports from multiple channels, map listing aliases to the same physical holiday home, detect true night overlaps before housekeeping while allowing same-day turnovers, and record manual staff resolution decisions without live calendar writes.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-312",
+            "short-stay",
+            "double-booking",
+            "holiday-rentals",
+            "channel-reconciliation"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "properties",
+            "title": "Properties",
+            "icon": "Calendar",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"properties\" in Short-Stay Double-Booking Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Properties",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-312-short-stay-double-booking-review-app",
+                    "table": "properties",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "property_code": "property_code",
+                        "name": "name",
+                        "suburb": "suburb",
+                        "state_code": "state_code",
+                        "bedrooms_count": "bedrooms_count",
+                        "max_guests": "max_guests",
+                        "nightly_rate_cents": "nightly_rate_cents",
+                        "turnover_hours": "turnover_hours",
+                        "notes": "notes",
+                        "listing_hub_url": "listing_hub_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Properties",
+                    "description": "Synced live to SQLite table \"properties\" in Short-Stay Double-Booking Review. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "property_code",
+                    "type": "short_text",
+                    "label": "Property Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "state_code",
+                    "type": "short_text",
+                    "label": "State Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bedrooms_count",
+                    "type": "number",
+                    "label": "Bedrooms Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_guests",
+                    "type": "number",
+                    "label": "Max Guests",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nightly_rate_cents",
+                    "type": "number",
+                    "label": "Nightly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "turnover_hours",
+                    "type": "number",
+                    "label": "Turnover Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_hub_url",
+                    "type": "url",
+                    "label": "Listing Hub URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Properties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:properties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Properties",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:properties",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "channels",
+            "title": "Channels",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"channels\" in Short-Stay Double-Booking Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Channels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-312-short-stay-double-booking-review-app",
+                    "table": "channels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "channel_code": "channel_code",
+                        "name": "name",
+                        "channel_type": "channel_type",
+                        "commission_bps": "commission_bps",
+                        "status": "status",
+                        "notes": "notes",
+                        "portal_url": "portal_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Short-Stay Double-Booking Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Channels",
+                    "description": "Read-only reporting view bound to SQLite table \"channels\" in Short-Stay Double-Booking Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_code",
+                    "type": "short_text",
+                    "label": "Channel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_type",
+                    "type": "short_text",
+                    "label": "Channel Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commission_bps",
+                    "type": "number",
+                    "label": "Commission Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Channels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Channels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Channels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:channels",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "listing-aliases",
+            "title": "Listing Aliases",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"listing_aliases\" in Short-Stay Double-Booking Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Listing Aliases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-312-short-stay-double-booking-review-app",
+                    "table": "listing_aliases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "channel_id": "channel_id",
+                        "property_id": "property_id",
+                        "alias_code": "alias_code",
+                        "external_listing_code": "external_listing_code",
+                        "external_listing_title": "external_listing_title",
+                        "mapping_status": "mapping_status",
+                        "status": "status",
+                        "notes": "notes",
+                        "external_listing_url": "external_listing_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Short-Stay Double-Booking Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Listing Aliases",
+                    "description": "Read-only reporting view bound to SQLite table \"listing_aliases\" in Short-Stay Double-Booking Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "property_id",
+                    "type": "linked_record",
+                    "label": "Property",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:properties",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "alias_code",
+                    "type": "short_text",
+                    "label": "Alias Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_listing_code",
+                    "type": "short_text",
+                    "label": "External Listing Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_listing_title",
+                    "type": "short_text",
+                    "label": "External Listing Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "mapping_status",
+                    "type": "short_text",
+                    "label": "Mapping Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_listing_url",
+                    "type": "url",
+                    "label": "External Listing URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Listing Aliases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:listing-aliases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Listing Aliases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:listing-aliases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Listing Aliases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:listing-aliases",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "external-bookings",
+            "title": "External Bookings",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"external_bookings\" in Short-Stay Double-Booking Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save External Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-312-short-stay-double-booking-review-app",
+                    "table": "external_bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "channel_id": "channel_id",
+                        "listing_alias_id": "listing_alias_id",
+                        "property_id": "property_id",
+                        "external_booking_ref": "external_booking_ref",
+                        "guest_name": "guest_name",
+                        "guest_count": "guest_count",
+                        "check_in_date": "check_in_date",
+                        "check_out_date": "check_out_date",
+                        "nights_count": "nights_count",
+                        "payout_cents": "payout_cents",
+                        "booking_status": "booking_status",
+                        "revision_number": "revision_number",
+                        "source_export_name": "source_export_name",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref",
+                        "external_updated_at": "external_updated_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Short-Stay Double-Booking Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "External Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"external_bookings\" in Short-Stay Double-Booking Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "listing_alias_id",
+                    "type": "linked_record",
+                    "label": "Listing Alias",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:listing-aliases",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "property_id",
+                    "type": "linked_record",
+                    "label": "Property",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:properties",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "external_booking_ref",
+                    "type": "short_text",
+                    "label": "External Booking Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_name",
+                    "type": "short_text",
+                    "label": "Guest Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_count",
+                    "type": "number",
+                    "label": "Guest Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_in_date",
+                    "type": "date",
+                    "label": "Check In Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "check_out_date",
+                    "type": "date",
+                    "label": "Check Out Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "nights_count",
+                    "type": "number",
+                    "label": "Nights Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payout_cents",
+                    "type": "number",
+                    "label": "Payout (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_status",
+                    "type": "short_text",
+                    "label": "Booking Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_export_name",
+                    "type": "short_text",
+                    "label": "Source Export Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_updated_at",
+                    "type": "short_text",
+                    "label": "External Updated At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total External Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:external-bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent External Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:external-bookings",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "external_booking_ref"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "booking-revisions",
+            "title": "Booking Revisions",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"booking_revisions\" in Short-Stay Double-Booking Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Booking Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-312-short-stay-double-booking-review-app",
+                    "table": "booking_revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "booking_id": "booking_id",
+                        "revision_no": "revision_no",
+                        "change_type": "change_type",
+                        "listing_alias_id": "listing_alias_id",
+                        "property_id": "property_id",
+                        "guest_name": "guest_name",
+                        "guest_count": "guest_count",
+                        "check_in_date": "check_in_date",
+                        "check_out_date": "check_out_date",
+                        "nights_count": "nights_count",
+                        "payout_cents": "payout_cents",
+                        "booking_status": "booking_status",
+                        "change_reason": "change_reason",
+                        "source_export_name": "source_export_name",
+                        "recorded_by": "recorded_by",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Short-Stay Double-Booking Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Booking Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"booking_revisions\" in Short-Stay Double-Booking Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:external-bookings",
+                        "displayFieldIds": [
+                            "business_code",
+                            "external_booking_ref"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "change_type",
+                    "type": "short_text",
+                    "label": "Change Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_alias_id",
+                    "type": "linked_record",
+                    "label": "Listing Alias",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:listing-aliases",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "property_id",
+                    "type": "linked_record",
+                    "label": "Property",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:properties",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "guest_name",
+                    "type": "short_text",
+                    "label": "Guest Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_count",
+                    "type": "number",
+                    "label": "Guest Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "check_in_date",
+                    "type": "date",
+                    "label": "Check In Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "check_out_date",
+                    "type": "date",
+                    "label": "Check Out Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "nights_count",
+                    "type": "number",
+                    "label": "Nights Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payout_cents",
+                    "type": "number",
+                    "label": "Payout (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_status",
+                    "type": "short_text",
+                    "label": "Booking Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "change_reason",
+                    "type": "long_text",
+                    "label": "Change Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_export_name",
+                    "type": "short_text",
+                    "label": "Source Export Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Booking Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:booking-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Booking Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:booking-revisions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "revision_no"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "conflicts",
+            "title": "Conflicts",
+            "icon": "Calendar",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"conflicts\" in Short-Stay Double-Booking Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Conflicts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-312-short-stay-double-booking-review-app",
+                    "table": "conflicts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "conflict_code": "conflict_code",
+                        "property_id": "property_id",
+                        "booking_a_id": "booking_a_id",
+                        "booking_b_id": "booking_b_id",
+                        "conflict_cycle": "conflict_cycle",
+                        "overlap_start": "overlap_start",
+                        "overlap_end": "overlap_end",
+                        "overlap_nights": "overlap_nights",
+                        "a_revision_no": "a_revision_no",
+                        "b_revision_no": "b_revision_no",
+                        "status": "status",
+                        "decision_type": "decision_type",
+                        "kept_booking_id": "kept_booking_id",
+                        "resolution_note": "resolution_note",
+                        "housekeeping_notified": "housekeeping_notified",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "external_channel_action_ref": "external_channel_action_ref",
+                        "estimated_relocation_cost_cents": "estimated_relocation_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Short-Stay Double-Booking Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Conflicts",
+                    "description": "Read-only reporting view bound to SQLite table \"conflicts\" in Short-Stay Double-Booking Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_code",
+                    "type": "short_text",
+                    "label": "Conflict Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "property_id",
+                    "type": "linked_record",
+                    "label": "Property",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:properties",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_a_id",
+                    "type": "number",
+                    "label": "Booking A",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_b_id",
+                    "type": "number",
+                    "label": "Booking B",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_cycle",
+                    "type": "number",
+                    "label": "Conflict Cycle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_start",
+                    "type": "short_text",
+                    "label": "Overlap Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_end",
+                    "type": "short_text",
+                    "label": "Overlap End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overlap_nights",
+                    "type": "number",
+                    "label": "Overlap Nights",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "a_revision_no",
+                    "type": "number",
+                    "label": "A Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "b_revision_no",
+                    "type": "number",
+                    "label": "B Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_type",
+                    "type": "short_text",
+                    "label": "Decision Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "kept_booking_id",
+                    "type": "number",
+                    "label": "Kept Booking",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "housekeeping_notified",
+                    "type": "number",
+                    "label": "Housekeeping Notified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_channel_action_ref",
+                    "type": "short_text",
+                    "label": "External Channel Action Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_relocation_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Relocation Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Conflicts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:conflicts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Conflicts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:conflicts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Conflicts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:conflicts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-312-short-stay-double-booking-review-app",
+            "name": "Short-Stay Double-Booking Review",
+            "description": "Import short-stay booking exports from multiple channels, map listing aliases to the same physical holiday home, detect true night overlaps before housekeeping while allowing same-day turnovers, and record manual staff resolution decisions without live calendar writes.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-312-short-stay-double-booking-review-forms",
+            "name": "Short-Stay Double-Booking Review Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Short-Stay Double-Booking Review's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-312-short-stay-double-booking-review-app",
+                "linkedSoftnAppId": "@packApp:fl-312-short-stay-double-booking-review-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "properties",
+                    "displayName": "Properties",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "channels",
+                    "displayName": "Channels",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "listing-aliases",
+                    "displayName": "Listing Aliases",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "external-bookings",
+                    "displayName": "External Bookings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "booking-revisions",
+                    "displayName": "Booking Revisions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "conflicts",
+                    "displayName": "Conflicts",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_properties",
+                    "kind": "chart",
+                    "name": "Total Properties",
+                    "spec": {
+                        "formId": "@pack:properties",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_channels",
+                    "kind": "chart",
+                    "name": "Total Channels",
+                    "spec": {
+                        "formId": "@pack:channels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_channels",
+                    "kind": "chart",
+                    "name": "Channels by Status",
+                    "spec": {
+                        "formId": "@pack:channels",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_listing_aliases",
+                    "kind": "chart",
+                    "name": "Total Listing Aliases",
+                    "spec": {
+                        "formId": "@pack:listing-aliases",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_external_bookings",
+                    "kind": "chart",
+                    "name": "Total External Bookings",
+                    "spec": {
+                        "formId": "@pack:external-bookings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Properties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:properties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Channels",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Channels by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Listing Aliases",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:listing-aliases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total External Bookings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:external-bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "listing-aliases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "listing-aliases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "external-bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "external-bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "booking-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "booking-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "conflicts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "conflicts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "properties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "listing-aliases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "listing-aliases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "external-bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "external-bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "booking-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "booking-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "conflicts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "conflicts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

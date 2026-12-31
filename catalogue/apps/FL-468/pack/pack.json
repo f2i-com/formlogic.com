@@ -1,0 +1,68 @@
+{
+    "id": "fl-468-spreadsheet-replacement-planner",
+    "slug": "fl-468-spreadsheet-replacement-planner",
+    "catalogueId": "FL-468",
+    "name": "Spreadsheet Replacement Planner",
+    "shortName": "Spreadsheet Replacement Planner",
+    "description": "Inventory legacy workbook tabs, recurring reports, manual handoffs, and the decisions behind them. Map duplicate registers to a reviewed shared source, identify process owners, track parallel-run report checkpoints, and protect legacy workflows until all required checks pass without automatic cutover.",
+    "icon": "FileSpreadsheet",
+    "category": "Software subscriptions and app selection",
+    "tags": [
+        "fl-468",
+        "spreadsheet-migration",
+        "workbook-inventory",
+        "shared-register",
+        "parallel-run",
+        "cutover-planning",
+        "report-dependencies"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-468-spreadsheet-replacement-planner.softn",
+    "softnArchiveSha256": "7e0282c40b9f30d799dd7a67a47c1856f9793bbcac006c2e2ffcae5d8b65c737",
+    "softnPackAppId": "fl-468-spreadsheet-replacement-planner-app",
+    "formsPackAppId": "fl-468-spreadsheet-replacement-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "workbooks": 3,
+            "process_owners": 4,
+            "business_records": 3,
+            "workbook_tabs": 6,
+            "dependencies": 5,
+            "replacements": 2,
+            "checkpoints": 4
+        }
+    },
+    "tables": [
+        "workbooks",
+        "process_owners",
+        "business_records",
+        "workbook_tabs",
+        "dependencies",
+        "replacements",
+        "checkpoints"
+    ],
+    "writableTables": [
+        "workbooks"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

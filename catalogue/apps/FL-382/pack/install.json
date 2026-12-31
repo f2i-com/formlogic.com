@@ -1,0 +1,1579 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-382-memorial-tribute-collection-approval",
+        "name": "Memorial Tribute Collection & Approval (SoftN + Forms)",
+        "description": "Invite written memories and photo references for a private review queue, record agreed uses per output channel, and maintain separate slideshow and printed-book manifests.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-382"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "tributes",
+            "title": "Tributes",
+            "icon": "BookHeart",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"tributes\" in Memorial Tribute Collection & Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tributes",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-382-memorial-tribute-collection-approval-app",
+                    "table": "tributes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tribute_code": "tribute_code",
+                        "honouree_name": "honouree_name",
+                        "tribute_title": "tribute_title",
+                        "service_date": "service_date",
+                        "submission_cutoff_date": "submission_cutoff_date",
+                        "organiser_contact_email": "organiser_contact_email",
+                        "guidelines_url": "guidelines_url",
+                        "public_notes": "public_notes",
+                        "print_printer_ref": "print_printer_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tributes",
+                    "description": "Synced live to SQLite table \"tributes\" in Memorial Tribute Collection & Approval. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tribute_code",
+                    "type": "short_text",
+                    "label": "Tribute Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "honouree_name",
+                    "type": "short_text",
+                    "label": "Honouree Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tribute_title",
+                    "type": "short_text",
+                    "label": "Tribute Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submission_cutoff_date",
+                    "type": "date",
+                    "label": "Submission Cutoff Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_contact_email",
+                    "type": "email",
+                    "label": "Organiser Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guidelines_url",
+                    "type": "url",
+                    "label": "Guidelines URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "print_printer_ref",
+                    "type": "short_text",
+                    "label": "Print Printer Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tributes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tributes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tributes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tributes",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contributors",
+            "title": "Contributors",
+            "icon": "BookHeart",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contributors\" in Memorial Tribute Collection & Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contributors",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-382-memorial-tribute-collection-approval-app",
+                    "table": "contributors",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tribute_id": "tribute_id",
+                        "contributor_code": "contributor_code",
+                        "display_name": "display_name",
+                        "relationship_label": "relationship_label",
+                        "credit_preference": "credit_preference",
+                        "private_email": "private_email",
+                        "private_phone": "private_phone",
+                        "contributor_user_id": "contributor_user_id",
+                        "invite_status": "invite_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Memorial Tribute Collection & Approval application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contributors",
+                    "description": "Read-only reporting view bound to SQLite table \"contributors\" in Memorial Tribute Collection & Approval. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tribute_id",
+                    "type": "linked_record",
+                    "label": "Tribute",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tributes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contributor_code",
+                    "type": "short_text",
+                    "label": "Contributor Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "relationship_label",
+                    "type": "short_text",
+                    "label": "Relationship Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_preference",
+                    "type": "short_text",
+                    "label": "Credit Preference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_email",
+                    "type": "email",
+                    "label": "Private Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_phone",
+                    "type": "phone",
+                    "label": "Private Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contributor_user_id",
+                    "type": "short_text",
+                    "label": "Contributor User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invite_status",
+                    "type": "short_text",
+                    "label": "Invite Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contributors",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contributors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contributors",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contributors",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "contributor_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assets",
+            "title": "Assets",
+            "icon": "BookHeart",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assets\" in Memorial Tribute Collection & Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-382-memorial-tribute-collection-approval-app",
+                    "table": "assets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tribute_id": "tribute_id",
+                        "contributor_id": "contributor_id",
+                        "asset_code": "asset_code",
+                        "asset_type": "asset_type",
+                        "title": "title",
+                        "memory_text": "memory_text",
+                        "photo_ref_url": "photo_ref_url",
+                        "photo_file_ref": "photo_file_ref",
+                        "approx_year": "approx_year",
+                        "submitted_date": "submitted_date",
+                        "credit_line": "credit_line",
+                        "allow_display": "allow_display",
+                        "allow_print": "allow_print",
+                        "review_status": "review_status",
+                        "display_order": "display_order",
+                        "caption_alt_text": "caption_alt_text"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Memorial Tribute Collection & Approval application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assets",
+                    "description": "Read-only reporting view bound to SQLite table \"assets\" in Memorial Tribute Collection & Approval. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tribute_id",
+                    "type": "linked_record",
+                    "label": "Tribute",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tributes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "contributor_id",
+                    "type": "linked_record",
+                    "label": "Contributor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contributors",
+                        "displayFieldIds": [
+                            "business_code",
+                            "contributor_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "asset_code",
+                    "type": "short_text",
+                    "label": "Asset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_type",
+                    "type": "short_text",
+                    "label": "Asset Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "memory_text",
+                    "type": "short_text",
+                    "label": "Memory Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_ref_url",
+                    "type": "url",
+                    "label": "Photo Ref URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_file_ref",
+                    "type": "short_text",
+                    "label": "Photo File Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approx_year",
+                    "type": "short_text",
+                    "label": "Approx Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_date",
+                    "type": "date",
+                    "label": "Submitted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_line",
+                    "type": "short_text",
+                    "label": "Credit Line",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_display",
+                    "type": "number",
+                    "label": "Allow Display",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allow_print",
+                    "type": "number",
+                    "label": "Allow Print",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_status",
+                    "type": "short_text",
+                    "label": "Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "display_order",
+                    "type": "number",
+                    "label": "Display Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caption_alt_text",
+                    "type": "short_text",
+                    "label": "Caption Alt Text",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assets",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "permissions",
+            "title": "Permissions",
+            "icon": "BookHeart",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"permissions\" in Memorial Tribute Collection & Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Permissions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-382-memorial-tribute-collection-approval-app",
+                    "table": "permissions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tribute_id": "tribute_id",
+                        "asset_id": "asset_id",
+                        "contributor_id": "contributor_id",
+                        "permission_code": "permission_code",
+                        "output_channel": "output_channel",
+                        "grant_action": "grant_action",
+                        "effective_date": "effective_date",
+                        "recorded_by_source": "recorded_by_source",
+                        "reason_note": "reason_note",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Memorial Tribute Collection & Approval application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Permissions",
+                    "description": "Read-only reporting view bound to SQLite table \"permissions\" in Memorial Tribute Collection & Approval. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tribute_id",
+                    "type": "linked_record",
+                    "label": "Tribute",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tributes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "title"
+                        ]
+                    }
+                },
+                {
+                    "id": "contributor_id",
+                    "type": "linked_record",
+                    "label": "Contributor",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:contributors",
+                        "displayFieldIds": [
+                            "business_code",
+                            "contributor_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "permission_code",
+                    "type": "short_text",
+                    "label": "Permission Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "output_channel",
+                    "type": "short_text",
+                    "label": "Output Channel",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grant_action",
+                    "type": "short_text",
+                    "label": "Grant Action",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_source",
+                    "type": "short_text",
+                    "label": "Recorded By Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_note",
+                    "type": "long_text",
+                    "label": "Reason Note",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Permissions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:permissions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Permissions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:permissions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "permission_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reviews",
+            "title": "Reviews",
+            "icon": "BookHeart",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in Memorial Tribute Collection & Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-382-memorial-tribute-collection-approval-app",
+                    "table": "reviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tribute_id": "tribute_id",
+                        "asset_id": "asset_id",
+                        "review_code": "review_code",
+                        "decision": "decision",
+                        "reviewed_date": "reviewed_date",
+                        "review_notes": "review_notes",
+                        "family_feedback": "family_feedback",
+                        "reviewed_by": "reviewed_by",
+                        "editorial_tag": "editorial_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Memorial Tribute Collection & Approval application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reviews",
+                    "description": "Read-only reporting view bound to SQLite table \"reviews\" in Memorial Tribute Collection & Approval. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tribute_id",
+                    "type": "linked_record",
+                    "label": "Tribute",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tributes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "title"
+                        ]
+                    }
+                },
+                {
+                    "id": "review_code",
+                    "type": "short_text",
+                    "label": "Review Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_date",
+                    "type": "date",
+                    "label": "Reviewed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_notes",
+                    "type": "long_text",
+                    "label": "Review Notes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "family_feedback",
+                    "type": "short_text",
+                    "label": "Family Feedback",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "editorial_tag",
+                    "type": "short_text",
+                    "label": "Editorial Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reviews by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reviews",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reviews",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "review_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collections",
+            "title": "Collections",
+            "icon": "BookHeart",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in Memorial Tribute Collection & Approval.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-382-memorial-tribute-collection-approval-app",
+                    "table": "collections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "tribute_id": "tribute_id",
+                        "collection_code": "collection_code",
+                        "output_type": "output_type",
+                        "revision_number": "revision_number",
+                        "title": "title",
+                        "manifest_date": "manifest_date",
+                        "item_count": "item_count",
+                        "status": "status",
+                        "needs_revision": "needs_revision",
+                        "stale_reason": "stale_reason",
+                        "superseded_by_collection_id": "superseded_by_collection_id",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "generated_by": "generated_by",
+                        "print_layout_spec": "print_layout_spec"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Memorial Tribute Collection & Approval application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collections",
+                    "description": "Read-only reporting view bound to SQLite table \"collections\" in Memorial Tribute Collection & Approval. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tribute_id",
+                    "type": "linked_record",
+                    "label": "Tribute",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tributes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "collection_code",
+                    "type": "short_text",
+                    "label": "Collection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "output_type",
+                    "type": "short_text",
+                    "label": "Output Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_date",
+                    "type": "date",
+                    "label": "Manifest Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_count",
+                    "type": "number",
+                    "label": "Item Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_revision",
+                    "type": "number",
+                    "label": "Needs Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stale_reason",
+                    "type": "long_text",
+                    "label": "Stale Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_collection_id",
+                    "type": "number",
+                    "label": "Superseded By Collection",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "generated_by",
+                    "type": "short_text",
+                    "label": "Generated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "print_layout_spec",
+                    "type": "short_text",
+                    "label": "Print Layout Spec",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Collections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collections",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-382-memorial-tribute-collection-approval-app",
+            "name": "Memorial Tribute Collection & Approval",
+            "description": "Invite written memories and photo references for a private review queue, record agreed uses per output channel, and maintain separate slideshow and printed-book manifests.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-382-memorial-tribute-collection-approval-forms",
+            "name": "Memorial Tribute Collection & Approval Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Memorial Tribute Collection & Approval's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-382-memorial-tribute-collection-approval-app",
+                "linkedSoftnAppId": "@packApp:fl-382-memorial-tribute-collection-approval-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "tributes",
+                    "displayName": "Tributes",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contributors",
+                    "displayName": "Contributors",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assets",
+                    "displayName": "Assets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "permissions",
+                    "displayName": "Permissions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reviews",
+                    "displayName": "Reviews",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collections",
+                    "displayName": "Collections",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_tributes",
+                    "kind": "chart",
+                    "name": "Total Tributes",
+                    "spec": {
+                        "formId": "@pack:tributes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_contributors",
+                    "kind": "chart",
+                    "name": "Total Contributors",
+                    "spec": {
+                        "formId": "@pack:contributors",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_assets",
+                    "kind": "chart",
+                    "name": "Total Assets",
+                    "spec": {
+                        "formId": "@pack:assets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_permissions",
+                    "kind": "chart",
+                    "name": "Total Permissions",
+                    "spec": {
+                        "formId": "@pack:permissions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Tributes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tributes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Contributors",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:contributors",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Permissions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:permissions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tributes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tributes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tributes",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "tributes",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "contributors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contributors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "permissions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "permissions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tributes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tributes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contributors",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contributors",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "permissions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "permissions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,75 @@
+{
+    "id": "fl-378-farrier-yard-visit-planner",
+    "slug": "fl-378-farrier-yard-visit-planner",
+    "catalogueId": "FL-378",
+    "name": "Farrier Yard Visit Planner",
+    "shortName": "Farrier Yard Visit Planner",
+    "description": "Group horses by yard and responsible owner, organise farrier visit order, flag unavailable animals, record hoof-care services updating next-due dates, divide shared call-out fees once across attending owners, and issue immutable owner dockets.",
+    "icon": "CalendarCheck2",
+    "category": "Animal care and equestrian services",
+    "tags": [
+        "fl-378",
+        "farrier",
+        "equestrian",
+        "yard-visits",
+        "agistment",
+        "owner-dockets",
+        "travel-split"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-378-farrier-yard-visit-planner.softn",
+    "softnArchiveSha256": "f159ed13a3f37bc4026a4f88cb079dbca549c3381ccff4db1885c234a20678d0",
+    "softnPackAppId": "fl-378-farrier-yard-visit-planner-app",
+    "formsPackAppId": "fl-378-farrier-yard-visit-planner-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "yards": 2,
+            "horse_owners": 4,
+            "horses": 8,
+            "visits": 2,
+            "visit_horses": 8,
+            "service_entries": 5,
+            "travel_splits": 3,
+            "visit_packs": 1,
+            "owner_dockets": 3,
+            "docket_receipts": 1
+        }
+    },
+    "tables": [
+        "yards",
+        "horse_owners",
+        "horses",
+        "visits",
+        "visit_horses",
+        "service_entries",
+        "travel_splits",
+        "visit_packs",
+        "owner_dockets",
+        "docket_receipts"
+    ],
+    "writableTables": [
+        "yards",
+        "horse_owners"
+    ],
+    "formCount": 10,
+    "appCount": 2,
+    "screenshots": []
+}

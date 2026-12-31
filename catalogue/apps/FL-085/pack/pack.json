@@ -1,0 +1,39 @@
+{
+  "id": "fl-085-bicycle-custom-builds",
+  "slug": "fl-085-bicycle-custom-builds",
+  "catalogueId": "FL-085",
+  "name": "Bicycle Shop Custom Build Orders",
+  "shortName": "Bicycle Shop Custom Build Orders",
+  "description": "Custom bicycle build configurator turning bike fitting sessions into reserved component specifications, shortage orders, atomic single-release wheelset swaps, customer price-difference approvals, assembly serial number logs, torque QC, and manual deposit billing.",
+  "icon": "Layers",
+  "category": "Retail & specialist shops",
+  "tags": [
+    "bike fitting",
+    "cycle assembly"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-085-bicycle-custom-builds.softn",
+  "softnArchiveSha256": "c446324f7f00dca861f900e407a6fc8358f958474137a35efeff4f83edf0f61b",
+  "softnPackAppId": "fl-085-bicycle-custom-builds-app",
+  "formsPackAppId": "fl-085-bicycle-custom-builds-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "customers",
+    "components",
+    "fittings",
+    "builds",
+    "options",
+    "reservations",
+    "approvals",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

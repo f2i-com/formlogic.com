@@ -1,0 +1,2266 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-463-hire-yard-return-turnaround-board",
+        "name": "Hire Yard Turnaround (SoftN + Forms)",
+        "description": "Track returned hire fleet units through wash bays, missing accessory recovery, safety inspection, and explicit staff release clearance. Compare sequential expected ready time against the next promised pickup, flag shortfall minutes immediately, assemble ranked substitute shortlists, and seal immutable turnaround clearance dossiers.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-463",
+            "equipment-hire",
+            "rental-yard",
+            "turnaround",
+            "wash-bay",
+            "inspection",
+            "substitute-shortlist"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "assets",
+            "title": "Assets",
+            "icon": "Wrench",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"assets\" in Hire Yard Turnaround.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assets",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-463-hire-yard-return-turnaround-board-app",
+                    "table": "assets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "asset_code": "asset_code",
+                        "asset_name": "asset_name",
+                        "asset_class": "asset_class",
+                        "depot_zone": "depot_zone",
+                        "serial_number": "serial_number",
+                        "daily_rate_cents": "daily_rate_cents",
+                        "default_wash_minutes": "default_wash_minutes",
+                        "default_inspection_minutes": "default_inspection_minutes",
+                        "owner_contact_email": "owner_contact_email",
+                        "manual_spec_url": "manual_spec_url",
+                        "wash_bay_requirement": "wash_bay_requirement",
+                        "default_accessory_kit": "default_accessory_kit"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#d97706",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assets",
+                    "description": "Synced live to SQLite table \"assets\" in Hire Yard Turnaround. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_code",
+                    "type": "short_text",
+                    "label": "Asset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_name",
+                    "type": "short_text",
+                    "label": "Asset Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_class",
+                    "type": "short_text",
+                    "label": "Asset Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_zone",
+                    "type": "short_text",
+                    "label": "Depot Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_rate_cents",
+                    "type": "number",
+                    "label": "Daily Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_wash_minutes",
+                    "type": "number",
+                    "label": "Default Wash Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_inspection_minutes",
+                    "type": "number",
+                    "label": "Default Inspection Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_contact_email",
+                    "type": "email",
+                    "label": "Owner Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manual_spec_url",
+                    "type": "url",
+                    "label": "Manual Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wash_bay_requirement",
+                    "type": "short_text",
+                    "label": "Wash Bay Requirement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_accessory_kit",
+                    "type": "short_text",
+                    "label": "Default Accessory Kit",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assets",
+                                "titleField": "asset_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "yard-bays",
+            "title": "Yard Bays",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"yard_bays\" in Hire Yard Turnaround.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Yard Bays",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-463-hire-yard-return-turnaround-board-app",
+                    "table": "yard_bays",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bay_code": "bay_code",
+                        "bay_name": "bay_name",
+                        "bay_type": "bay_type",
+                        "depot_zone": "depot_zone",
+                        "capacity_units": "capacity_units",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "bay_equipment_note": "bay_equipment_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Yard Turnaround application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#d97706",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Yard Bays",
+                    "description": "Read-only reporting view bound to SQLite table \"yard_bays\" in Hire Yard Turnaround. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_code",
+                    "type": "short_text",
+                    "label": "Bay Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_name",
+                    "type": "short_text",
+                    "label": "Bay Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_type",
+                    "type": "short_text",
+                    "label": "Bay Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "depot_zone",
+                    "type": "short_text",
+                    "label": "Depot Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_units",
+                    "type": "number",
+                    "label": "Capacity Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_equipment_note",
+                    "type": "short_text",
+                    "label": "Bay Equipment Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Yard Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:yard-bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Yard Bays by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:yard-bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Yard Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:yard-bays",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "next-bookings",
+            "title": "Next Bookings",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"next_bookings\" in Hire Yard Turnaround.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Next Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-463-hire-yard-return-turnaround-board-app",
+                    "table": "next_bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_code": "booking_code",
+                        "asset_id": "asset_id",
+                        "substitute_asset_id": "substitute_asset_id",
+                        "customer_name": "customer_name",
+                        "job_reference": "job_reference",
+                        "pickup_date": "pickup_date",
+                        "promised_pickup_time": "promised_pickup_time",
+                        "priority_level": "priority_level",
+                        "booking_state": "booking_state",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "customer_contact_note": "customer_contact_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Yard Turnaround application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#d97706",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Next Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"next_bookings\" in Hire Yard Turnaround. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "substitute_asset_id",
+                    "type": "number",
+                    "label": "Substitute Asset",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "job_reference",
+                    "type": "short_text",
+                    "label": "Job Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_date",
+                    "type": "date",
+                    "label": "Pickup Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_pickup_time",
+                    "type": "time",
+                    "label": "Promised Pickup Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "priority_level",
+                    "type": "short_text",
+                    "label": "Priority Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_state",
+                    "type": "short_text",
+                    "label": "Booking State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_contact_note",
+                    "type": "short_text",
+                    "label": "Customer Contact Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Next Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:next-bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Next Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:next-bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Next Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:next-bookings",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "return-turnarounds",
+            "title": "Return Turnarounds",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"return_turnarounds\" in Hire Yard Turnaround.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Return Turnarounds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-463-hire-yard-return-turnaround-board-app",
+                    "table": "return_turnarounds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "return_code": "return_code",
+                        "asset_id": "asset_id",
+                        "next_booking_id": "next_booking_id",
+                        "substitute_asset_id": "substitute_asset_id",
+                        "return_date": "return_date",
+                        "returned_at_time": "returned_at_time",
+                        "wash_minutes": "wash_minutes",
+                        "inspection_minutes": "inspection_minutes",
+                        "extra_delay_minutes": "extra_delay_minutes",
+                        "expected_ready_time": "expected_ready_time",
+                        "promised_pickup_time": "promised_pickup_time",
+                        "delay_minutes": "delay_minutes",
+                        "last_clock_check_time": "last_clock_check_time",
+                        "turnaround_stage": "turnaround_stage",
+                        "released": "released",
+                        "released_at_time": "released_at_time",
+                        "released_by": "released_by",
+                        "was_sealed": "was_sealed",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "currency_snapshot": "currency_snapshot",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_pause_status": "pre_pause_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "yard_handoff_note": "yard_handoff_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Yard Turnaround application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#d97706",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Return Turnarounds",
+                    "description": "Read-only reporting view bound to SQLite table \"return_turnarounds\" in Hire Yard Turnaround. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_code",
+                    "type": "short_text",
+                    "label": "Return Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "next_booking_id",
+                    "type": "linked_record",
+                    "label": "Next Booking",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:next-bookings",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "substitute_asset_id",
+                    "type": "number",
+                    "label": "Substitute Asset",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_date",
+                    "type": "date",
+                    "label": "Return Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_at_time",
+                    "type": "time",
+                    "label": "Returned At Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wash_minutes",
+                    "type": "number",
+                    "label": "Wash Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_minutes",
+                    "type": "number",
+                    "label": "Inspection Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extra_delay_minutes",
+                    "type": "number",
+                    "label": "Extra Delay Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_ready_time",
+                    "type": "time",
+                    "label": "Expected Ready Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_pickup_time",
+                    "type": "time",
+                    "label": "Promised Pickup Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delay_minutes",
+                    "type": "number",
+                    "label": "Delay Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_clock_check_time",
+                    "type": "time",
+                    "label": "Last Clock Check Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "turnaround_stage",
+                    "type": "short_text",
+                    "label": "Turnaround Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released",
+                    "type": "number",
+                    "label": "Released",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at_time",
+                    "type": "time",
+                    "label": "Released At Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_pause_status",
+                    "type": "short_text",
+                    "label": "Pre Pause Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "yard_handoff_note",
+                    "type": "short_text",
+                    "label": "Yard Handoff Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Return Turnarounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:return-turnarounds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Return Turnarounds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:return-turnarounds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Return Turnarounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:return-turnarounds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "turnaround-tasks",
+            "title": "Turnaround Tasks",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"turnaround_tasks\" in Hire Yard Turnaround.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Turnaround Tasks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-463-hire-yard-return-turnaround-board-app",
+                    "table": "turnaround_tasks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "task_code": "task_code",
+                        "return_turnaround_id": "return_turnaround_id",
+                        "bay_id": "bay_id",
+                        "task_type": "task_type",
+                        "title": "title",
+                        "sequence_order": "sequence_order",
+                        "planned_minutes": "planned_minutes",
+                        "actual_minutes": "actual_minutes",
+                        "missing_item_name": "missing_item_name",
+                        "missing_qty": "missing_qty",
+                        "replacement_cost_cents": "replacement_cost_cents",
+                        "currency": "currency",
+                        "task_status": "task_status",
+                        "completed_by": "completed_by",
+                        "completed_at_time": "completed_at_time",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "bay_slot_note": "bay_slot_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Yard Turnaround application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#d97706",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Turnaround Tasks",
+                    "description": "Read-only reporting view bound to SQLite table \"turnaround_tasks\" in Hire Yard Turnaround. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "task_code",
+                    "type": "short_text",
+                    "label": "Task Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_turnaround_id",
+                    "type": "linked_record",
+                    "label": "Return Turnaround",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:return-turnarounds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bay_id",
+                    "type": "linked_record",
+                    "label": "Bay",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:yard-bays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "task_type",
+                    "type": "short_text",
+                    "label": "Task Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sequence_order",
+                    "type": "number",
+                    "label": "Sequence Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_minutes",
+                    "type": "number",
+                    "label": "Planned Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_minutes",
+                    "type": "number",
+                    "label": "Actual Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_item_name",
+                    "type": "short_text",
+                    "label": "Missing Item Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_qty",
+                    "type": "number",
+                    "label": "Missing Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "task_status",
+                    "type": "short_text",
+                    "label": "Task Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at_time",
+                    "type": "time",
+                    "label": "Completed At Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_slot_note",
+                    "type": "short_text",
+                    "label": "Bay Slot Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Turnaround Tasks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:turnaround-tasks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Turnaround Tasks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:turnaround-tasks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Turnaround Tasks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:turnaround-tasks",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "turnaround-inspections",
+            "title": "Turnaround Inspections",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"turnaround_inspections\" in Hire Yard Turnaround.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Turnaround Inspections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-463-hire-yard-return-turnaround-board-app",
+                    "table": "turnaround_inspections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "inspection_code": "inspection_code",
+                        "return_turnaround_id": "return_turnaround_id",
+                        "bay_id": "bay_id",
+                        "inspector_id": "inspector_id",
+                        "inspector_name": "inspector_name",
+                        "inspection_outcome": "inspection_outcome",
+                        "accessories_verified": "accessories_verified",
+                        "safety_checklist_passed": "safety_checklist_passed",
+                        "damage_found": "damage_found",
+                        "hours_meter_tenths": "hours_meter_tenths",
+                        "inspected_at_time": "inspected_at_time",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "calibration_tag": "calibration_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Yard Turnaround application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#d97706",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Turnaround Inspections",
+                    "description": "Read-only reporting view bound to SQLite table \"turnaround_inspections\" in Hire Yard Turnaround. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_code",
+                    "type": "short_text",
+                    "label": "Inspection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_turnaround_id",
+                    "type": "linked_record",
+                    "label": "Return Turnaround",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:return-turnarounds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bay_id",
+                    "type": "linked_record",
+                    "label": "Bay",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:yard-bays",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "inspector_id",
+                    "type": "short_text",
+                    "label": "Inspector",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspector_name",
+                    "type": "short_text",
+                    "label": "Inspector Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_outcome",
+                    "type": "short_text",
+                    "label": "Inspection Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "accessories_verified",
+                    "type": "number",
+                    "label": "Accessories Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "safety_checklist_passed",
+                    "type": "number",
+                    "label": "Safety Checklist Passed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damage_found",
+                    "type": "number",
+                    "label": "Damage Found",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hours_meter_tenths",
+                    "type": "number",
+                    "label": "Hours Meter Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspected_at_time",
+                    "type": "time",
+                    "label": "Inspected At Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "calibration_tag",
+                    "type": "short_text",
+                    "label": "Calibration Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Turnaround Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:turnaround-inspections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Turnaround Inspections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:turnaround-inspections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Turnaround Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:turnaround-inspections",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "turnaround-releases",
+            "title": "Turnaround Releases",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"turnaround_releases\" in Hire Yard Turnaround.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Turnaround Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-463-hire-yard-return-turnaround-board-app",
+                    "table": "turnaround_releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "release_code": "release_code",
+                        "return_turnaround_id": "return_turnaround_id",
+                        "asset_id": "asset_id",
+                        "substitute_asset_id": "substitute_asset_id",
+                        "cleared_by_id": "cleared_by_id",
+                        "cleared_by_name": "cleared_by_name",
+                        "cleared_at_time": "cleared_at_time",
+                        "clearance_method": "clearance_method",
+                        "delay_minutes_at_release": "delay_minutes_at_release",
+                        "was_short_of_pickup": "was_short_of_pickup",
+                        "frozen_snapshot_json": "frozen_snapshot_json",
+                        "currency_snapshot": "currency_snapshot",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "clearance_checklist_note": "clearance_checklist_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hire Yard Turnaround application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#d97706",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Turnaround Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"turnaround_releases\" in Hire Yard Turnaround. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_code",
+                    "type": "short_text",
+                    "label": "Release Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_turnaround_id",
+                    "type": "linked_record",
+                    "label": "Return Turnaround",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:return-turnarounds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "asset_id",
+                    "type": "linked_record",
+                    "label": "Asset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:assets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "substitute_asset_id",
+                    "type": "number",
+                    "label": "Substitute Asset",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleared_by_id",
+                    "type": "short_text",
+                    "label": "Cleared By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cleared_by_name",
+                    "type": "short_text",
+                    "label": "Cleared By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cleared_at_time",
+                    "type": "time",
+                    "label": "Cleared At Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "clearance_method",
+                    "type": "short_text",
+                    "label": "Clearance Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delay_minutes_at_release",
+                    "type": "number",
+                    "label": "Delay Minutes At Release",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_short_of_pickup",
+                    "type": "number",
+                    "label": "Was Short Of Pickup",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frozen_snapshot_json",
+                    "type": "long_text",
+                    "label": "Frozen Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clearance_checklist_note",
+                    "type": "long_text",
+                    "label": "Clearance Checklist Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Turnaround Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:turnaround-releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Turnaround Releases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:turnaround-releases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Turnaround Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:turnaround-releases",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-463-hire-yard-return-turnaround-board-app",
+            "name": "Hire Yard Turnaround",
+            "description": "Track returned hire fleet units through wash bays, missing accessory recovery, safety inspection, and explicit staff release clearance. Compare sequential expected ready time against the next promised pickup, flag shortfall minutes immediately, assemble ranked substitute shortlists, and seal immutable turnaround clearance dossiers.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#d97706",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-463-hire-yard-return-turnaround-board-forms",
+            "name": "Hire Yard Turnaround Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Hire Yard Turnaround's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-463-hire-yard-return-turnaround-board-app",
+                "linkedSoftnAppId": "@packApp:fl-463-hire-yard-return-turnaround-board-app"
+            },
+            "theme": {
+                "primaryColor": "#d97706",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "assets",
+                    "displayName": "Assets",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "yard-bays",
+                    "displayName": "Yard Bays",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "next-bookings",
+                    "displayName": "Next Bookings",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "return-turnarounds",
+                    "displayName": "Return Turnarounds",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "turnaround-tasks",
+                    "displayName": "Turnaround Tasks",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "turnaround-inspections",
+                    "displayName": "Turnaround Inspections",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "turnaround-releases",
+                    "displayName": "Turnaround Releases",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_assets",
+                    "kind": "chart",
+                    "name": "Total Assets",
+                    "spec": {
+                        "formId": "@pack:assets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_yard_bays",
+                    "kind": "chart",
+                    "name": "Total Yard Bays",
+                    "spec": {
+                        "formId": "@pack:yard-bays",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_yard_bays",
+                    "kind": "chart",
+                    "name": "Yard Bays by Status",
+                    "spec": {
+                        "formId": "@pack:yard-bays",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_next_bookings",
+                    "kind": "chart",
+                    "name": "Total Next Bookings",
+                    "spec": {
+                        "formId": "@pack:next-bookings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_return_turnarounds",
+                    "kind": "chart",
+                    "name": "Total Return Turnarounds",
+                    "spec": {
+                        "formId": "@pack:return-turnarounds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Yard Bays",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:yard-bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Yard Bays by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:yard-bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Next Bookings",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:next-bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Return Turnarounds",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:return-turnarounds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "yard-bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "yard-bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "next-bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "next-bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "return-turnarounds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "return-turnarounds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-tasks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-tasks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-inspections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "yard-bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "yard-bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "next-bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "next-bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "return-turnarounds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "return-turnarounds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-tasks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-tasks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-inspections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "turnaround-releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,1960 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-413-building-material-submittal-register",
+        "name": "Building Material Submittal Register (SoftN + Forms)",
+        "description": "Turn specification sections into a submission schedule, route material samples and technical sheets through reviewers, compute last acceptable procurement decision dates and schedule variance, and preserve prior comments across every resubmission.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-413"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "specifications",
+            "title": "Specifications",
+            "icon": "FileCheck2",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"specifications\" in Building Material Submittal Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Specifications",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-413-building-material-submittal-register-app",
+                    "table": "specifications",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "spec_code": "spec_code",
+                        "section_number": "section_number",
+                        "spec_title": "spec_title",
+                        "discipline": "discipline",
+                        "specifier_firm": "specifier_firm",
+                        "specifier_email": "specifier_email",
+                        "standard_url": "standard_url",
+                        "default_review_days": "default_review_days",
+                        "public_notes": "public_notes",
+                        "spec_edition_ref": "spec_edition_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Specifications",
+                    "description": "Synced live to SQLite table \"specifications\" in Building Material Submittal Register. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_code",
+                    "type": "short_text",
+                    "label": "Spec Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "section_number",
+                    "type": "short_text",
+                    "label": "Section Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_title",
+                    "type": "short_text",
+                    "label": "Spec Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discipline",
+                    "type": "short_text",
+                    "label": "Discipline",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "specifier_firm",
+                    "type": "short_text",
+                    "label": "Specifier Firm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "specifier_email",
+                    "type": "email",
+                    "label": "Specifier Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standard_url",
+                    "type": "url",
+                    "label": "Standard URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_review_days",
+                    "type": "number",
+                    "label": "Default Review Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_edition_ref",
+                    "type": "short_text",
+                    "label": "Spec Edition Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Specifications",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:specifications",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Specifications",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:specifications",
+                                "titleField": "spec_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reviewers",
+            "title": "Reviewers",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reviewers\" in Building Material Submittal Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reviewers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-413-building-material-submittal-register-app",
+                    "table": "reviewers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reviewer_code": "reviewer_code",
+                        "reviewer_name": "reviewer_name",
+                        "organisation": "organisation",
+                        "discipline": "discipline",
+                        "email": "email",
+                        "portal_user_id": "portal_user_id",
+                        "default_turnaround_days": "default_turnaround_days",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_paused": "was_paused",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "accreditation_ref": "accreditation_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Building Material Submittal Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reviewers",
+                    "description": "Read-only reporting view bound to SQLite table \"reviewers\" in Building Material Submittal Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_code",
+                    "type": "short_text",
+                    "label": "Reviewer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_name",
+                    "type": "short_text",
+                    "label": "Reviewer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organisation",
+                    "type": "short_text",
+                    "label": "Organisation",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discipline",
+                    "type": "short_text",
+                    "label": "Discipline",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_user_id",
+                    "type": "short_text",
+                    "label": "Portal User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_turnaround_days",
+                    "type": "number",
+                    "label": "Default Turnaround Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accreditation_ref",
+                    "type": "short_text",
+                    "label": "Accreditation Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reviewers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reviewers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Reviewers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reviewers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reviewers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reviewers",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "email"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "lead-time-profiles",
+            "title": "Lead Time Profiles",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lead_time_profiles\" in Building Material Submittal Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lead Time Profiles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-413-building-material-submittal-register-app",
+                    "table": "lead_time_profiles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "profile_code": "profile_code",
+                        "specification_id": "specification_id",
+                        "material_category": "material_category",
+                        "supplier_region": "supplier_region",
+                        "fabrication_days": "fabrication_days",
+                        "shipping_days": "shipping_days",
+                        "buffer_days": "buffer_days",
+                        "total_lead_days": "total_lead_days",
+                        "estimated_unit_cost_cents": "estimated_unit_cost_cents",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_paused": "was_paused",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "supply_corridor_ref": "supply_corridor_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Building Material Submittal Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lead Time Profiles",
+                    "description": "Read-only reporting view bound to SQLite table \"lead_time_profiles\" in Building Material Submittal Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_code",
+                    "type": "short_text",
+                    "label": "Profile Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "specification_id",
+                    "type": "linked_record",
+                    "label": "Specification",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:specifications",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "material_category",
+                    "type": "short_text",
+                    "label": "Material Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_region",
+                    "type": "short_text",
+                    "label": "Supplier Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabrication_days",
+                    "type": "number",
+                    "label": "Fabrication Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shipping_days",
+                    "type": "number",
+                    "label": "Shipping Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buffer_days",
+                    "type": "number",
+                    "label": "Buffer Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_lead_days",
+                    "type": "number",
+                    "label": "Total Lead Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_unit_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supply_corridor_ref",
+                    "type": "short_text",
+                    "label": "Supply Corridor Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lead Time Profiles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lead-time-profiles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lead Time Profiles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lead-time-profiles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lead Time Profiles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lead-time-profiles",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "submittals",
+            "title": "Submittals",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"submittals\" in Building Material Submittal Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Submittals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-413-building-material-submittal-register-app",
+                    "table": "submittals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "submittal_code": "submittal_code",
+                        "specification_id": "specification_id",
+                        "lead_time_profile_id": "lead_time_profile_id",
+                        "reviewer_id": "reviewer_id",
+                        "submittal_title": "submittal_title",
+                        "submittal_type": "submittal_type",
+                        "material_description": "material_description",
+                        "delivery_due_date": "delivery_due_date",
+                        "lead_time_days": "lead_time_days",
+                        "last_acceptable_decision_date": "last_acceptable_decision_date",
+                        "current_revision_no": "current_revision_no",
+                        "latest_decision_status": "latest_decision_status",
+                        "latest_decision_date": "latest_decision_date",
+                        "schedule_variance_days": "schedule_variance_days",
+                        "procurement_risk": "procurement_risk",
+                        "sealed_approval_json": "sealed_approval_json",
+                        "sealed_approval_sha256": "sealed_approval_sha256",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_submitted": "was_submitted",
+                        "was_approved": "was_approved",
+                        "was_cancelled": "was_cancelled",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "transmittal_batch_ref": "transmittal_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Building Material Submittal Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Submittals",
+                    "description": "Read-only reporting view bound to SQLite table \"submittals\" in Building Material Submittal Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submittal_code",
+                    "type": "short_text",
+                    "label": "Submittal Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "specification_id",
+                    "type": "linked_record",
+                    "label": "Specification",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:specifications",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lead_time_profile_id",
+                    "type": "linked_record",
+                    "label": "Lead Time Profile",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lead-time-profiles",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reviewer_id",
+                    "type": "linked_record",
+                    "label": "Reviewer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reviewers",
+                        "displayFieldIds": [
+                            "status",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "submittal_title",
+                    "type": "short_text",
+                    "label": "Submittal Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submittal_type",
+                    "type": "short_text",
+                    "label": "Submittal Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_description",
+                    "type": "long_text",
+                    "label": "Material Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_due_date",
+                    "type": "date",
+                    "label": "Delivery Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_time_days",
+                    "type": "number",
+                    "label": "Lead Time Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "last_acceptable_decision_date",
+                    "type": "date",
+                    "label": "Last Acceptable Decision Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision_no",
+                    "type": "number",
+                    "label": "Current Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_decision_status",
+                    "type": "short_text",
+                    "label": "Latest Decision Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_decision_date",
+                    "type": "date",
+                    "label": "Latest Decision Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "schedule_variance_days",
+                    "type": "number",
+                    "label": "Schedule Variance Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "procurement_risk",
+                    "type": "short_text",
+                    "label": "Procurement Risk",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_approval_json",
+                    "type": "long_text",
+                    "label": "Sealed Approval Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_approval_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Approval Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_submitted",
+                    "type": "number",
+                    "label": "Was Submitted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transmittal_batch_ref",
+                    "type": "short_text",
+                    "label": "Transmittal Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Submittals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:submittals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Submittals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:submittals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Submittals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:submittals",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "submittal-revisions",
+            "title": "Submittal Revisions",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"submittal_revisions\" in Building Material Submittal Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Submittal Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-413-building-material-submittal-register-app",
+                    "table": "submittal_revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "revision_code": "revision_code",
+                        "submittal_id": "submittal_id",
+                        "revision_no": "revision_no",
+                        "assigned_reviewer_id": "assigned_reviewer_id",
+                        "submitted_date": "submitted_date",
+                        "package_summary": "package_summary",
+                        "sample_reference": "sample_reference",
+                        "technical_sheet_ref": "technical_sheet_ref",
+                        "response_to_prior_comments": "response_to_prior_comments",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_decided": "was_decided",
+                        "was_withdrawn": "was_withdrawn",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "drawing_package_ref": "drawing_package_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Building Material Submittal Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Submittal Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"submittal_revisions\" in Building Material Submittal Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submittal_id",
+                    "type": "linked_record",
+                    "label": "Submittal",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:submittals",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_reviewer_id",
+                    "type": "number",
+                    "label": "Assigned Reviewer",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_date",
+                    "type": "date",
+                    "label": "Submitted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "package_summary",
+                    "type": "long_text",
+                    "label": "Package Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_reference",
+                    "type": "short_text",
+                    "label": "Sample Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "technical_sheet_ref",
+                    "type": "short_text",
+                    "label": "Technical Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "response_to_prior_comments",
+                    "type": "short_text",
+                    "label": "Response To Prior Comments",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_decided",
+                    "type": "number",
+                    "label": "Was Decided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_withdrawn",
+                    "type": "number",
+                    "label": "Was Withdrawn",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drawing_package_ref",
+                    "type": "short_text",
+                    "label": "Drawing Package Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Submittal Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:submittal-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Submittal Revisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:submittal-revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Submittal Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:submittal-revisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "review-decisions",
+            "title": "Review Decisions",
+            "icon": "FileCheck2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"review_decisions\" in Building Material Submittal Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Review Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-413-building-material-submittal-register-app",
+                    "table": "review_decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "decision_code": "decision_code",
+                        "submittal_id": "submittal_id",
+                        "revision_id": "revision_id",
+                        "reviewer_id": "reviewer_id",
+                        "decision_date": "decision_date",
+                        "decision_outcome": "decision_outcome",
+                        "comments": "comments",
+                        "conditions_summary": "conditions_summary",
+                        "last_acceptable_decision_date_snapshot": "last_acceptable_decision_date_snapshot",
+                        "delivery_due_date_snapshot": "delivery_due_date_snapshot",
+                        "lead_time_days_snapshot": "lead_time_days_snapshot",
+                        "schedule_variance_days": "schedule_variance_days",
+                        "decision_seal_json": "decision_seal_json",
+                        "decision_seal_sha256": "decision_seal_sha256",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_voided": "was_voided",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "signoff_register_ref": "signoff_register_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Building Material Submittal Register application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Review Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"review_decisions\" in Building Material Submittal Register. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "submittal_id",
+                    "type": "linked_record",
+                    "label": "Submittal",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:submittals",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:submittal-revisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reviewer_id",
+                    "type": "linked_record",
+                    "label": "Reviewer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:reviewers",
+                        "displayFieldIds": [
+                            "status",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_outcome",
+                    "type": "short_text",
+                    "label": "Decision Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "comments",
+                    "type": "short_text",
+                    "label": "Comments",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conditions_summary",
+                    "type": "long_text",
+                    "label": "Conditions Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_acceptable_decision_date_snapshot",
+                    "type": "short_text",
+                    "label": "Last Acceptable Decision Date Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_due_date_snapshot",
+                    "type": "date",
+                    "label": "Delivery Due Date Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_time_days_snapshot",
+                    "type": "number",
+                    "label": "Lead Time Days Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "schedule_variance_days",
+                    "type": "number",
+                    "label": "Schedule Variance Days",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_seal_json",
+                    "type": "long_text",
+                    "label": "Decision Seal Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_seal_sha256",
+                    "type": "short_text",
+                    "label": "Decision Seal Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_register_ref",
+                    "type": "short_text",
+                    "label": "Signoff Register Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Review Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:review-decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Review Decisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:review-decisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Review Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:review-decisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-413-building-material-submittal-register-app",
+            "name": "Building Material Submittal Register",
+            "description": "Turn specification sections into a submission schedule, route material samples and technical sheets through reviewers, compute last acceptable procurement decision dates and schedule variance, and preserve prior comments across every resubmission.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-413-building-material-submittal-register-forms",
+            "name": "Building Material Submittal Register Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Building Material Submittal Register's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-413-building-material-submittal-register-app",
+                "linkedSoftnAppId": "@packApp:fl-413-building-material-submittal-register-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "specifications",
+                    "displayName": "Specifications",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reviewers",
+                    "displayName": "Reviewers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "lead-time-profiles",
+                    "displayName": "Lead Time Profiles",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "submittals",
+                    "displayName": "Submittals",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "submittal-revisions",
+                    "displayName": "Submittal Revisions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "review-decisions",
+                    "displayName": "Review Decisions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_specifications",
+                    "kind": "chart",
+                    "name": "Total Specifications",
+                    "spec": {
+                        "formId": "@pack:specifications",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_reviewers",
+                    "kind": "chart",
+                    "name": "Total Reviewers",
+                    "spec": {
+                        "formId": "@pack:reviewers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_reviewers",
+                    "kind": "chart",
+                    "name": "Reviewers by Status",
+                    "spec": {
+                        "formId": "@pack:reviewers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_lead_time_profiles",
+                    "kind": "chart",
+                    "name": "Total Lead Time Profiles",
+                    "spec": {
+                        "formId": "@pack:lead-time-profiles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_submittals",
+                    "kind": "chart",
+                    "name": "Total Submittals",
+                    "spec": {
+                        "formId": "@pack:submittals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Specifications",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:specifications",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Reviewers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:reviewers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Reviewers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:reviewers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Lead Time Profiles",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lead-time-profiles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Submittals",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:submittals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "specifications",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "specifications",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "specifications",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "specifications",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "reviewers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviewers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lead-time-profiles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lead-time-profiles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "submittals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "submittals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "submittal-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "submittal-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "review-decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "review-decisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "specifications",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "specifications",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reviewers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reviewers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "lead-time-profiles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lead-time-profiles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "submittals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "submittals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "submittal-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "submittal-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "review-decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "review-decisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

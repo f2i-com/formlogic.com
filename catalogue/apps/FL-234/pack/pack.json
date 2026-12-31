@@ -1,0 +1,41 @@
+{
+  "id": "fl-234-timesheet-project-allocation",
+  "slug": "fl-234-timesheet-project-allocation",
+  "catalogueId": "FL-234",
+  "name": "Timesheet Approval & Project Cost Allocation",
+  "shortName": "Timesheet Approval & Project Cost Allocation",
+  "description": "Weekly timesheet entry, row-level supervisor approval and rejection with reasons, rate retention at the time of approval, exact integer-cent project cost allocation, locked finance export batches, strict 3-tier Owner / Project-Ops Staff / Employee Portal separation, and formula-safe CSV exports.",
+  "icon": "Clock",
+  "category": "Staffing & workplace operations",
+  "tags": [
+    "time tracking",
+    "job costing",
+    "timesheets",
+    "project allocation"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-234-timesheet-project-allocation.softn",
+  "softnArchiveSha256": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6",
+  "softnPackAppId": "fl-234-timesheet-project-allocation-app",
+  "formsPackAppId": "fl-234-timesheet-project-allocation-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "staff",
+    "jobs",
+    "codes",
+    "rates",
+    "timesheets",
+    "entries",
+    "approvals",
+    "export_batches"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

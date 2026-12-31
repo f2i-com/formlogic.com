@@ -1,0 +1,67 @@
+{
+    "id": "fl-464-hire-fleet-utilisation-disposal-review",
+    "slug": "fl-464-hire-fleet-utilisation-disposal-review",
+    "catalogueId": "FL-464",
+    "name": "Hire Fleet Utilisation",
+    "shortName": "Hire Fleet Utilisation",
+    "description": "Compare calendar days, unavailable days, paid hire days and contribution by serial number. Explain low utilisation caused by downtime or lack of bookings, flag conflicting intervals, and save manager disposal review notes without auto-retiring assets.",
+    "icon": "BarChart3",
+    "category": "Equipment hire and plant management",
+    "tags": [
+        "fl-464",
+        "hire-fleet",
+        "utilisation",
+        "disposal-review",
+        "equipment-rental",
+        "asset-economics"
+    ],
+    "version": "2.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-464-hire-fleet-utilisation-disposal-review.softn",
+    "softnArchiveSha256": "87bc48b96834e62e09f6af7284f13baa42ffd4d3ea5870a5efe911c0dc96186b",
+    "softnPackAppId": "fl-464-hire-fleet-utilisation-disposal-review-app",
+    "formsPackAppId": "fl-464-hire-fleet-utilisation-disposal-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Brisbane",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "assets": 4,
+            "calendars": 4,
+            "hire_intervals": 5,
+            "outages": 5,
+            "revenues": 5,
+            "direct_costs": 5,
+            "reviews": 3
+        }
+    },
+    "tables": [
+        "assets",
+        "calendars",
+        "hire_intervals",
+        "outages",
+        "revenues",
+        "direct_costs",
+        "reviews"
+    ],
+    "writableTables": [
+        "assets"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

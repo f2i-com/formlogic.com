@@ -1,0 +1,40 @@
+{
+  "id": "fl-067-group-retreat-planner",
+  "slug": "fl-067-group-retreat-planner",
+  "catalogueId": "FL-067",
+  "name": "Group Retreat Rooming & Activity Planner",
+  "shortName": "Group Retreat Rooming & Activity Planner",
+  "description": "Retreat hosts collect accommodation preferences, allocate shared rooms, swap beds, and schedule small-group workshops. Facilitators receive attendance lists for their own activities, coordinators spot overlapping workshops and dietary needs, and a room change always leaves workshop choices intact.",
+  "icon": "Tent",
+  "category": "Accommodation, tourism & travel",
+  "tags": [
+    "retreat organiser",
+    "residential workshop",
+    "rooming list",
+    "activity planner"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-067-group-retreat-planner.softn",
+  "softnArchiveSha256": "b96bd5ec71b7af3f4c73e6b8a59c5ab83ae8a1c512a636929f3734674ce7594f",
+  "softnPackAppId": "fl-067-group-retreat-planner-app",
+  "formsPackAppId": "fl-067-group-retreat-planner-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "retreats",
+    "rooms",
+    "guests",
+    "assignments",
+    "sessions",
+    "enrolments",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

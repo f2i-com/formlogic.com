@@ -1,0 +1,40 @@
+{
+  "id": "fl-065-holiday-house-linen-exchange",
+  "slug": "fl-065-holiday-house-linen-exchange",
+  "catalogueId": "FL-065",
+  "name": "Holiday House Linen Exchange",
+  "shortName": "Holiday House Linen Exchange",
+  "description": "Holiday house linen packing bench, live twin-to-king bed-setup BOM recalculation, clean bundle delivery runs, soiled linen collection reconciliation, shortage/loss tracking by SKU, and manual billing.",
+  "icon": "Layers",
+  "category": "Accommodation, tourism & travel",
+  "tags": [
+    "linen hire",
+    "serviced apartments"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-065-holiday-house-linen-exchange.softn",
+  "softnArchiveSha256": "5ea4146acaa1031948047320bf87fdecf26088b211d6c2a9a47fa735c6ebc3bc",
+  "softnPackAppId": "fl-065-holiday-house-linen-exchange-app",
+  "formsPackAppId": "fl-065-holiday-house-linen-exchange-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "linen_types",
+    "properties",
+    "property_bedrooms",
+    "packs",
+    "pack_lines",
+    "deliveries",
+    "collections",
+    "losses",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

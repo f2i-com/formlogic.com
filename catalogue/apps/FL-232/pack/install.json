@@ -1,0 +1,2048 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-232-casual-labour-placements",
+    "name": "FL-232 · Casual Labour Requests & Agency Placements (SoftN + Reports)",
+    "description": "Casual labour headcount requests by site, role and shift time, available worker matching, shift offers, confirmed placements with strict vacancy accounting, and privacy-scoped client placement lists. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-232",
+      "FL-232",
+      "labour hire",
+      "temporary staffing",
+      "casual labour",
+      "agency placements",
+      "vacancies",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "clients",
+      "title": "Clients",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-232 · Casual Labour Requests & Agency Placements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Clients",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-232-casual-labour-placements-app",
+          "table": "clients",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "client_code": "client_code",
+            "company_name": "company_name",
+            "abn": "abn",
+            "primary_contact_name": "primary_contact_name",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "default_charge_rate_cents": "default_charge_rate_cents",
+            "owner_user_id": "owner_user_id",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "account_tier_note": "account_tier_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-232 · Casual Labour Requests & Agency Placements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Clients",
+          "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-232 · Casual Labour Requests & Agency Placements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_code",
+          "type": "short_text",
+          "label": "Client Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "company_name",
+          "type": "short_text",
+          "label": "Company Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "abn",
+          "type": "short_text",
+          "label": "ABN",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "primary_contact_name",
+          "type": "short_text",
+          "label": "Primary Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_charge_rate_cents",
+          "type": "number",
+          "label": "Default Charge Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "account_tier_note",
+          "type": "short_text",
+          "label": "Account Tier Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Clients",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Clients by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Clients",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:clients",
+                "titleField": "client_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sites",
+      "title": "Sites",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-232 · Casual Labour Requests & Agency Placements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sites",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-232-casual-labour-placements-app",
+          "table": "sites",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_code": "site_code",
+            "client_id": "client_id",
+            "owner_user_id": "owner_user_id",
+            "site_name": "site_name",
+            "suburb": "suburb",
+            "state_code": "state_code",
+            "address_line": "address_line",
+            "site_supervisor_name": "site_supervisor_name",
+            "site_supervisor_phone": "site_supervisor_phone",
+            "induction_requirements": "induction_requirements",
+            "ppe_requirements": "ppe_requirements",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "safety_briefing_url": "safety_briefing_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-232 · Casual Labour Requests & Agency Placements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sites",
+          "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-232 · Casual Labour Requests & Agency Placements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code",
+          "type": "short_text",
+          "label": "Site Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_name",
+          "type": "short_text",
+          "label": "Site Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "state_code",
+          "type": "short_text",
+          "label": "State Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "address_line",
+          "type": "long_text",
+          "label": "Address Line",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_supervisor_name",
+          "type": "short_text",
+          "label": "Site Supervisor Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_supervisor_phone",
+          "type": "phone",
+          "label": "Site Supervisor Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "induction_requirements",
+          "type": "short_text",
+          "label": "Induction Requirements",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ppe_requirements",
+          "type": "short_text",
+          "label": "Ppe Requirements",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "safety_briefing_url",
+          "type": "url",
+          "label": "Safety Briefing URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sites",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sites",
+                "titleField": "site_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-232 · Casual Labour Requests & Agency Placements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-232-casual-labour-placements-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "request_code": "request_code",
+            "client_id": "client_id",
+            "site_id": "site_id",
+            "owner_user_id": "owner_user_id",
+            "role_title": "role_title",
+            "shift_date": "shift_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "shift_minutes": "shift_minutes",
+            "requested_positions": "requested_positions",
+            "filled_positions": "filled_positions",
+            "open_vacancies": "open_vacancies",
+            "charge_rate_cents": "charge_rate_cents",
+            "pay_rate_cents": "pay_rate_cents",
+            "estimated_total_cents": "estimated_total_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "is_internal": "is_internal",
+            "briefing_notes": "briefing_notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "purchase_order_ref": "purchase_order_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-232 · Casual Labour Requests & Agency Placements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-232 · Casual Labour Requests & Agency Placements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_code",
+          "type": "short_text",
+          "label": "Request Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_date",
+          "type": "date",
+          "label": "Shift Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_minutes",
+          "type": "number",
+          "label": "Shift Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_positions",
+          "type": "number",
+          "label": "Requested Positions",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "filled_positions",
+          "type": "number",
+          "label": "Filled Positions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "open_vacancies",
+          "type": "number",
+          "label": "Open Vacancies",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "charge_rate_cents",
+          "type": "number",
+          "label": "Charge Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pay_rate_cents",
+          "type": "number",
+          "label": "Pay Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_total_cents",
+          "type": "number",
+          "label": "Estimated Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "briefing_notes",
+          "type": "long_text",
+          "label": "Briefing Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purchase_order_ref",
+          "type": "short_text",
+          "label": "Purchase Order Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "request_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "workers",
+      "title": "Workers",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"workers\" in FL-232 · Casual Labour Requests & Agency Placements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Workers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-232-casual-labour-placements-app",
+          "table": "workers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "worker_code": "worker_code",
+            "full_name": "full_name",
+            "client_display_name": "client_display_name",
+            "primary_role": "primary_role",
+            "skills_csv": "skills_csv",
+            "availability_days_csv": "availability_days_csv",
+            "phone": "phone",
+            "email": "email",
+            "hourly_pay_rate_cents": "hourly_pay_rate_cents",
+            "licence_ref": "licence_ref",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "white_card_verified": "white_card_verified"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-232 · Casual Labour Requests & Agency Placements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Workers",
+          "description": "Read-only reporting view bound to SQLite table \"workers\" in FL-232 · Casual Labour Requests & Agency Placements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "worker_code",
+          "type": "short_text",
+          "label": "Worker Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_display_name",
+          "type": "short_text",
+          "label": "Client Display Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "primary_role",
+          "type": "short_text",
+          "label": "Primary Role",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "skills_csv",
+          "type": "short_text",
+          "label": "Skills CSV",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "availability_days_csv",
+          "type": "short_text",
+          "label": "Availability Days CSV",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_pay_rate_cents",
+          "type": "number",
+          "label": "Hourly Pay Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "licence_ref",
+          "type": "short_text",
+          "label": "Licence Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "white_card_verified",
+          "type": "number",
+          "label": "White Card Verified",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Workers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:workers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Workers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:workers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Workers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:workers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "offers",
+      "title": "Offers",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"offers\" in FL-232 · Casual Labour Requests & Agency Placements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Offers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-232-casual-labour-placements-app",
+          "table": "offers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "offer_code": "offer_code",
+            "request_id": "request_id",
+            "client_id": "client_id",
+            "site_id": "site_id",
+            "worker_id": "worker_id",
+            "owner_user_id": "owner_user_id",
+            "offered_by": "offered_by",
+            "offered_at": "offered_at",
+            "responded_at": "responded_at",
+            "response_note": "response_note",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "replacement_for_placement_id": "replacement_for_placement_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-232 · Casual Labour Requests & Agency Placements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Offers",
+          "description": "Read-only reporting view bound to SQLite table \"offers\" in FL-232 · Casual Labour Requests & Agency Placements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offer_code",
+          "type": "short_text",
+          "label": "Offer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "request_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "worker_id",
+          "type": "linked_record",
+          "label": "Worker",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:workers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offered_by",
+          "type": "short_text",
+          "label": "Offered By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "offered_at",
+          "type": "short_text",
+          "label": "Offered At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "responded_at",
+          "type": "short_text",
+          "label": "Responded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "response_note",
+          "type": "short_text",
+          "label": "Response Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_for_placement_id",
+          "type": "short_text",
+          "label": "Replacement For Placement",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Offers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:offers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Offers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:offers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Offers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:offers",
+                "titleField": "offer_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "placements",
+      "title": "Placements",
+      "icon": "Users",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"placements\" in FL-232 · Casual Labour Requests & Agency Placements.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Placements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-232-casual-labour-placements-app",
+          "table": "placements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "placement_code": "placement_code",
+            "request_id": "request_id",
+            "client_id": "client_id",
+            "site_id": "site_id",
+            "worker_id": "worker_id",
+            "offer_id": "offer_id",
+            "owner_user_id": "owner_user_id",
+            "worker_display_name": "worker_display_name",
+            "role_title": "role_title",
+            "shift_date": "shift_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "shift_minutes": "shift_minutes",
+            "charge_rate_cents": "charge_rate_cents",
+            "pay_rate_cents": "pay_rate_cents",
+            "induction_verified": "induction_verified",
+            "checked_in_at": "checked_in_at",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason",
+            "replaces_placement_id": "replaces_placement_id",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "timesheet_ref": "timesheet_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-232 · Casual Labour Requests & Agency Placements application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Placements",
+          "description": "Read-only reporting view bound to SQLite table \"placements\" in FL-232 · Casual Labour Requests & Agency Placements. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "placement_code",
+          "type": "short_text",
+          "label": "Placement Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "request_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "client_id",
+          "type": "linked_record",
+          "label": "Client",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:clients",
+            "displayFieldIds": [
+              "client_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "worker_id",
+          "type": "linked_record",
+          "label": "Worker",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:workers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "offer_id",
+          "type": "linked_record",
+          "label": "Offer",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:offers",
+            "displayFieldIds": [
+              "offer_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "worker_display_name",
+          "type": "short_text",
+          "label": "Worker Display Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_date",
+          "type": "date",
+          "label": "Shift Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_minutes",
+          "type": "number",
+          "label": "Shift Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_rate_cents",
+          "type": "number",
+          "label": "Charge Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pay_rate_cents",
+          "type": "number",
+          "label": "Pay Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "induction_verified",
+          "type": "number",
+          "label": "Induction Verified",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replaces_placement_id",
+          "type": "short_text",
+          "label": "Replaces Placement",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "timesheet_ref",
+          "type": "short_text",
+          "label": "Timesheet Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Placements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:placements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Placements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:placements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Placements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:placements",
+                "titleField": "placement_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-232-casual-labour-placements-app",
+      "name": "FL-232 · Casual Labour Requests & Agency Placements",
+      "description": "Casual labour headcount requests by site, role and shift time, available worker matching, shift offers, confirmed placements with strict vacancy accounting, and privacy-scoped client placement lists.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-232-casual-labour-placements-forms",
+      "name": "FL-232 · Casual Labour Requests & Agency Placements Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-232 · Casual Labour Requests & Agency Placements's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-232-casual-labour-placements-app",
+        "linkedSoftnAppId": "@packApp:fl-232-casual-labour-placements-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "clients",
+          "displayName": "Clients",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sites",
+          "displayName": "Sites",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "workers",
+          "displayName": "Workers",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "offers",
+          "displayName": "Offers",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "placements",
+          "displayName": "Placements",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_clients",
+          "kind": "chart",
+          "name": "Total Clients",
+          "spec": {
+            "formId": "@pack:clients",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_clients",
+          "kind": "chart",
+          "name": "Clients by Status",
+          "spec": {
+            "formId": "@pack:clients",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_sites",
+          "kind": "chart",
+          "name": "Total Sites",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_sites",
+          "kind": "chart",
+          "name": "Sites by Status",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_requests",
+          "kind": "chart",
+          "name": "Total Requests",
+          "spec": {
+            "formId": "@pack:requests",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_workers",
+          "kind": "chart",
+          "name": "Total Workers",
+          "spec": {
+            "formId": "@pack:workers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Clients",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Clients by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:clients",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Sites",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Requests",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Workers",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:workers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "placements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "placements",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "clients",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "workers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "offers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "placements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "placements",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

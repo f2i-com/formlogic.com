@@ -1,0 +1,41 @@
+{
+  "id": "fl-209-advertising-insertion-orders",
+  "slug": "fl-209-advertising-insertion-orders",
+  "catalogueId": "FL-209",
+  "name": "Advertising Space & Insertion Orders",
+  "shortName": "Advertising Space & Insertion Orders",
+  "description": "Publishing ad-traffic and insertion order workspace featuring a visual Issue Flatplan with authoritative full-page / half-page / quarter-page slot-geometry exclusivity, missing-creative production queue with preflight approvals, post-placement advertiser evidence sheets, manual order invoicing, isolated Advertiser Portal with masked flatplan availability, and pure-PHP formula-safe CSV exports.",
+  "icon": "Newspaper",
+  "category": "Creative production & media",
+  "tags": [
+    "media sales",
+    "ad placements",
+    "insertion orders",
+    "flatplan",
+    "publishing"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-209-advertising-insertion-orders.softn",
+  "softnArchiveSha256": "496250d695c101944c8eafe973f9f47a8d4c80e8e924d9c16c7012175fb32b80",
+  "softnPackAppId": "fl-209-advertising-insertion-orders-app",
+  "formsPackAppId": "fl-209-advertising-insertion-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "issues",
+    "positions",
+    "advertisers",
+    "orders",
+    "artwork",
+    "proofs",
+    "order_invoices"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

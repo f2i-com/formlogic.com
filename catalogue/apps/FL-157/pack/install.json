@@ -1,0 +1,1924 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-157-spa-packages-vouchers",
+        "name": "FL-157 · Spa Treatment Packages & Gift Vouchers (SoftN + Reports)",
+        "description": "Sell spa treatment packages with service entitlements or stored monetary value, verify gift vouchers at reception, reserve treatments, redeem only the used portion without double-deducting an appointment, and track remaining visits, corrections, and recipient transfers. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-157",
+            "FL-157",
+            "day spa",
+            "gift cards",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "packages",
+            "title": "Packages",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-157 · Spa Treatment Packages & Gift Vouchers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Packages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-157-spa-packages-vouchers-app",
+                    "table": "packages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "package_code": "package_code",
+                        "name": "name",
+                        "package_type": "package_type",
+                        "description": "description",
+                        "included_items_json": "included_items_json",
+                        "stored_value_cents": "stored_value_cents",
+                        "sale_price_cents": "sale_price_cents",
+                        "cost_cents": "cost_cents",
+                        "validity_months": "validity_months",
+                        "transferable": "transferable",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "brochure_url": "brochure_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-157 · Spa Treatment Packages & Gift Vouchers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Packages",
+                    "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-157 · Spa Treatment Packages & Gift Vouchers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "package_code",
+                    "type": "short_text",
+                    "label": "Package Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "package_type",
+                    "type": "short_text",
+                    "label": "Package Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "included_items_json",
+                    "type": "long_text",
+                    "label": "Included Items Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stored_value_cents",
+                    "type": "number",
+                    "label": "Stored Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_price_cents",
+                    "type": "number",
+                    "label": "Sale Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_cents",
+                    "type": "number",
+                    "label": "Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "validity_months",
+                    "type": "number",
+                    "label": "Validity Months",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transferable",
+                    "type": "number",
+                    "label": "Transferable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "brochure_url",
+                    "type": "url",
+                    "label": "Brochure URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Packages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Packages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Packages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:packages",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "vouchers",
+            "title": "Vouchers",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"vouchers\" in FL-157 · Spa Treatment Packages & Gift Vouchers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vouchers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-157-spa-packages-vouchers-app",
+                    "table": "vouchers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "voucher_code": "voucher_code",
+                        "package_id": "package_id",
+                        "voucher_type": "voucher_type",
+                        "title": "title",
+                        "purchaser_name": "purchaser_name",
+                        "purchaser_contact": "purchaser_contact",
+                        "recipient_name": "recipient_name",
+                        "recipient_contact": "recipient_contact",
+                        "gift_message": "gift_message",
+                        "issued_date": "issued_date",
+                        "expiry_date": "expiry_date",
+                        "initial_value_cents": "initial_value_cents",
+                        "remaining_value_cents": "remaining_value_cents",
+                        "sale_price_cents": "sale_price_cents",
+                        "cost_cents": "cost_cents",
+                        "paid_cents": "paid_cents",
+                        "payment_status": "payment_status",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "paid_date": "paid_date",
+                        "transferable": "transferable",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "recorded_by": "recorded_by",
+                        "certificate_url": "certificate_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-157 · Spa Treatment Packages & Gift Vouchers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vouchers",
+                    "description": "Read-only reporting view bound to SQLite table \"vouchers\" in FL-157 · Spa Treatment Packages & Gift Vouchers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voucher_code",
+                    "type": "short_text",
+                    "label": "Voucher Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "package_id",
+                    "type": "linked_record",
+                    "label": "Package",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:packages",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "voucher_type",
+                    "type": "short_text",
+                    "label": "Voucher Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "purchaser_name",
+                    "type": "short_text",
+                    "label": "Purchaser Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "purchaser_contact",
+                    "type": "short_text",
+                    "label": "Purchaser Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_name",
+                    "type": "short_text",
+                    "label": "Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recipient_contact",
+                    "type": "short_text",
+                    "label": "Recipient Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gift_message",
+                    "type": "short_text",
+                    "label": "Gift Message",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "initial_value_cents",
+                    "type": "number",
+                    "label": "Initial Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_value_cents",
+                    "type": "number",
+                    "label": "Remaining Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_price_cents",
+                    "type": "number",
+                    "label": "Sale Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_cents",
+                    "type": "number",
+                    "label": "Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transferable",
+                    "type": "number",
+                    "label": "Transferable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "certificate_url",
+                    "type": "url",
+                    "label": "Certificate URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vouchers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vouchers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vouchers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vouchers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vouchers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vouchers",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "entitlements",
+            "title": "Entitlements",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"entitlements\" in FL-157 · Spa Treatment Packages & Gift Vouchers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Entitlements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-157-spa-packages-vouchers-app",
+                    "table": "entitlements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "voucher_id": "voucher_id",
+                        "service_name": "service_name",
+                        "duration_minutes": "duration_minutes",
+                        "total_units": "total_units",
+                        "used_units": "used_units",
+                        "unit_value_cents": "unit_value_cents",
+                        "owner_user_id": "owner_user_id",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-157 · Spa Treatment Packages & Gift Vouchers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Entitlements",
+                    "description": "Read-only reporting view bound to SQLite table \"entitlements\" in FL-157 · Spa Treatment Packages & Gift Vouchers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voucher_id",
+                    "type": "linked_record",
+                    "label": "Voucher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vouchers",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_name",
+                    "type": "short_text",
+                    "label": "Service Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units",
+                    "type": "number",
+                    "label": "Total Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "used_units",
+                    "type": "number",
+                    "label": "Used Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_value_cents",
+                    "type": "number",
+                    "label": "Unit Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Entitlements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:entitlements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Entitlements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:entitlements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Entitlements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:entitlements",
+                                "titleField": "service_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bookings",
+            "title": "Bookings",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-157 · Spa Treatment Packages & Gift Vouchers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-157-spa-packages-vouchers-app",
+                    "table": "bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "appointment_ref": "appointment_ref",
+                        "voucher_id": "voucher_id",
+                        "entitlement_id": "entitlement_id",
+                        "service_name": "service_name",
+                        "therapist_name": "therapist_name",
+                        "room_name": "room_name",
+                        "booking_date": "booking_date",
+                        "start_time": "start_time",
+                        "duration_minutes": "duration_minutes",
+                        "units_reserved": "units_reserved",
+                        "amount_reserved_cents": "amount_reserved_cents",
+                        "client_name": "client_name",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-157 · Spa Treatment Packages & Gift Vouchers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-157 · Spa Treatment Packages & Gift Vouchers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "appointment_ref",
+                    "type": "short_text",
+                    "label": "Appointment Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "voucher_id",
+                    "type": "linked_record",
+                    "label": "Voucher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vouchers",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entitlement_id",
+                    "type": "linked_record",
+                    "label": "Entitlement",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:entitlements",
+                        "displayFieldIds": [
+                            "service_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_name",
+                    "type": "short_text",
+                    "label": "Service Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "therapist_name",
+                    "type": "short_text",
+                    "label": "Therapist Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_date",
+                    "type": "date",
+                    "label": "Booking Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "units_reserved",
+                    "type": "number",
+                    "label": "Units Reserved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_reserved_cents",
+                    "type": "number",
+                    "label": "Amount Reserved (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bookings",
+                                "titleField": "appointment_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "redemptions",
+            "title": "Redemptions",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"redemptions\" in FL-157 · Spa Treatment Packages & Gift Vouchers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Redemptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-157-spa-packages-vouchers-app",
+                    "table": "redemptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "redemption_code": "redemption_code",
+                        "voucher_id": "voucher_id",
+                        "entitlement_id": "entitlement_id",
+                        "booking_id": "booking_id",
+                        "appointment_ref": "appointment_ref",
+                        "entry_type": "entry_type",
+                        "service_name": "service_name",
+                        "therapist_name": "therapist_name",
+                        "redeemed_date": "redeemed_date",
+                        "units_used": "units_used",
+                        "value_used_cents": "value_used_cents",
+                        "status": "status",
+                        "reversal_reason": "reversal_reason",
+                        "reversed_date": "reversed_date",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "recorded_by": "recorded_by",
+                        "therapist_commission_cents": "therapist_commission_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-157 · Spa Treatment Packages & Gift Vouchers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Redemptions",
+                    "description": "Read-only reporting view bound to SQLite table \"redemptions\" in FL-157 · Spa Treatment Packages & Gift Vouchers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "redemption_code",
+                    "type": "short_text",
+                    "label": "Redemption Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "voucher_id",
+                    "type": "linked_record",
+                    "label": "Voucher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vouchers",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entitlement_id",
+                    "type": "linked_record",
+                    "label": "Entitlement",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:entitlements",
+                        "displayFieldIds": [
+                            "service_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "appointment_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "appointment_ref",
+                    "type": "short_text",
+                    "label": "Appointment Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_type",
+                    "type": "short_text",
+                    "label": "Entry Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_name",
+                    "type": "short_text",
+                    "label": "Service Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "therapist_name",
+                    "type": "short_text",
+                    "label": "Therapist Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "redeemed_date",
+                    "type": "date",
+                    "label": "Redeemed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "units_used",
+                    "type": "number",
+                    "label": "Units Used",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "value_used_cents",
+                    "type": "number",
+                    "label": "Value Used (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_date",
+                    "type": "date",
+                    "label": "Reversed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "therapist_commission_cents",
+                    "type": "number",
+                    "label": "Therapist Commission (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Redemptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:redemptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Redemptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:redemptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Redemptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:redemptions",
+                                "titleField": "redemption_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "transfers",
+            "title": "Transfers",
+            "icon": "Gift",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-157 · Spa Treatment Packages & Gift Vouchers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Transfers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-157-spa-packages-vouchers-app",
+                    "table": "transfers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "transfer_code": "transfer_code",
+                        "voucher_id": "voucher_id",
+                        "from_recipient_name": "from_recipient_name",
+                        "to_recipient_name": "to_recipient_name",
+                        "to_recipient_contact": "to_recipient_contact",
+                        "from_owner_user_id": "from_owner_user_id",
+                        "to_owner_user_id": "to_owner_user_id",
+                        "transfer_date": "transfer_date",
+                        "reason": "reason",
+                        "owner_user_id": "owner_user_id",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-157 · Spa Treatment Packages & Gift Vouchers application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Transfers",
+                    "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-157 · Spa Treatment Packages & Gift Vouchers. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_code",
+                    "type": "short_text",
+                    "label": "Transfer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "voucher_id",
+                    "type": "linked_record",
+                    "label": "Voucher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vouchers",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_recipient_name",
+                    "type": "short_text",
+                    "label": "From Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_recipient_name",
+                    "type": "short_text",
+                    "label": "To Recipient Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_recipient_contact",
+                    "type": "short_text",
+                    "label": "To Recipient Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "from_owner_user_id",
+                    "type": "short_text",
+                    "label": "From Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_owner_user_id",
+                    "type": "short_text",
+                    "label": "To Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_date",
+                    "type": "date",
+                    "label": "Transfer Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:transfers",
+                                "titleField": "transfer_code",
+                                "limit": 10,
+                                "subtitleField": "from_recipient_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-157-spa-packages-vouchers-app",
+            "name": "FL-157 · Spa Treatment Packages & Gift Vouchers",
+            "description": "Sell spa treatment packages with service entitlements or stored monetary value, verify gift vouchers at reception, reserve treatments, redeem only the used portion without double-deducting an appointment, and track remaining visits, corrections, and recipient transfers.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-157-spa-packages-vouchers-forms",
+            "name": "FL-157 · Spa Treatment Packages & Gift Vouchers Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-157 · Spa Treatment Packages & Gift Vouchers's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-157-spa-packages-vouchers-app",
+                "linkedSoftnAppId": "@packApp:fl-157-spa-packages-vouchers-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "packages",
+                    "displayName": "Packages",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "vouchers",
+                    "displayName": "Vouchers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "entitlements",
+                    "displayName": "Entitlements",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bookings",
+                    "displayName": "Bookings",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "redemptions",
+                    "displayName": "Redemptions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "transfers",
+                    "displayName": "Transfers",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_packages",
+                    "kind": "chart",
+                    "name": "Total Packages",
+                    "spec": {
+                        "formId": "@pack:packages",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_packages",
+                    "kind": "chart",
+                    "name": "Packages by Status",
+                    "spec": {
+                        "formId": "@pack:packages",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_vouchers",
+                    "kind": "chart",
+                    "name": "Total Vouchers",
+                    "spec": {
+                        "formId": "@pack:vouchers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_vouchers",
+                    "kind": "chart",
+                    "name": "Vouchers by Status",
+                    "spec": {
+                        "formId": "@pack:vouchers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_entitlements",
+                    "kind": "chart",
+                    "name": "Total Entitlements",
+                    "spec": {
+                        "formId": "@pack:entitlements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_bookings",
+                    "kind": "chart",
+                    "name": "Total Bookings",
+                    "spec": {
+                        "formId": "@pack:bookings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Packages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:packages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Packages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:packages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Vouchers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vouchers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Vouchers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:vouchers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Entitlements",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:entitlements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "packages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vouchers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vouchers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "entitlements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "entitlements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "redemptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "redemptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "packages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vouchers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vouchers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "entitlements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "entitlements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "redemptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "redemptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

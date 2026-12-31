@@ -1,0 +1,65 @@
+{
+    "id": "fl-268-shipping-container-free-days-returns",
+    "slug": "fl-268-shipping-container-free-days-returns",
+    "catalogueId": "FL-268",
+    "name": "Shipping Container Free Days & Returns",
+    "shortName": "Shipping Container Free Days & Returns",
+    "description": "Track ocean container availability, pickup, unpack, and empty return against separately configured port demurrage and equipment detention clocks with exact Last Free Dates, tiered rate bands, and disputed charge tracking.",
+    "icon": "Container",
+    "category": "Freight and depots",
+    "tags": [
+        "fl-268",
+        "shipping-containers",
+        "demurrage",
+        "detention",
+        "drayage",
+        "free-days"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-268-shipping-container-free-days-returns.softn",
+    "softnArchiveSha256": "bbff2ccf49a4f84fefa06a57c0326afba04517b8e273d5dc87f11320143cf4d9",
+    "softnPackAppId": "fl-268-shipping-container-free-days-returns-app",
+    "formsPackAppId": "fl-268-shipping-container-free-days-returns-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "calendars": 2,
+            "rate_bands": 5,
+            "containers": 4,
+            "clocks": 8,
+            "movements": 11,
+            "charges": 3
+        }
+    },
+    "tables": [
+        "calendars",
+        "rate_bands",
+        "containers",
+        "clocks",
+        "movements",
+        "charges"
+    ],
+    "writableTables": [
+        "containers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

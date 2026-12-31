@@ -1,0 +1,2243 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-229-tender-response-coordination",
+    "name": "FL-229 · Tender Response & Submission Coordination (SoftN + Reports)",
+    "description": "Structured tender requirement matrices, SME response ownership, versioned supporting attachments with automatic re-review on replacement of approved files, reviewer flags for unanswered criteria and stale certificates, and ordered manual submission manifests. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.1",
+    "author": "FormLogic",
+    "tags": [
+      "fl-229",
+      "FL-229",
+      "proposal management",
+      "bid preparation",
+      "tender coordination",
+      "compliance matrix",
+      "submission pack",
+      "rft",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "owners",
+      "title": "Owners",
+      "icon": "FileCheck2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"owners\" in FL-229 · Tender Response & Submission Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Owners",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-229-tender-response-coordination-app",
+          "table": "owners",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "owner_code": "owner_code",
+            "full_name": "full_name",
+            "role_title": "role_title",
+            "organisation": "organisation",
+            "section_specialty": "section_specialty",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "hourly_rate_cents": "hourly_rate_cents",
+            "owner_user_id": "owner_user_id",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-229 · Tender Response & Submission Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Owners",
+          "description": "Read-only reporting view bound to SQLite table \"owners\" in FL-229 · Tender Response & Submission Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_code",
+          "type": "short_text",
+          "label": "Owner Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_title",
+          "type": "short_text",
+          "label": "Role Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "organisation",
+          "type": "short_text",
+          "label": "Organisation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "section_specialty",
+          "type": "short_text",
+          "label": "Section Specialty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_rate_cents",
+          "type": "number",
+          "label": "Hourly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Owners",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Owners by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Owners",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:owners",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tenders",
+      "title": "Tenders",
+      "icon": "FileCheck2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tenders\" in FL-229 · Tender Response & Submission Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tenders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-229-tender-response-coordination-app",
+          "table": "tenders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "tender_code": "tender_code",
+            "rft_reference": "rft_reference",
+            "title": "title",
+            "issuing_authority": "issuing_authority",
+            "submission_portal": "submission_portal",
+            "portal_url": "portal_url",
+            "bid_manager_name": "bid_manager_name",
+            "owner_user_id": "owner_user_id",
+            "open_date": "open_date",
+            "internal_review_date": "internal_review_date",
+            "submission_due_date": "submission_due_date",
+            "submission_due_time": "submission_due_time",
+            "bid_price_cents": "bid_price_cents",
+            "target_margin_bps": "target_margin_bps",
+            "bid_bond_cents": "bid_bond_cents",
+            "bond_status": "bond_status",
+            "bond_paid_date": "bond_paid_date",
+            "bond_payment_method": "bond_payment_method",
+            "bond_payment_ref": "bond_payment_ref",
+            "commercial_terms": "commercial_terms",
+            "waiver_note": "waiver_note",
+            "submitted_at": "submitted_at",
+            "submitted_by": "submitted_by",
+            "submission_receipt_ref": "submission_receipt_ref",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "submission_channel_note": "submission_channel_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-229 · Tender Response & Submission Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tenders",
+          "description": "Read-only reporting view bound to SQLite table \"tenders\" in FL-229 · Tender Response & Submission Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tender_code",
+          "type": "short_text",
+          "label": "Tender Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rft_reference",
+          "type": "short_text",
+          "label": "Rft Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issuing_authority",
+          "type": "short_text",
+          "label": "Issuing Authority",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "submission_portal",
+          "type": "short_text",
+          "label": "Submission Portal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portal_url",
+          "type": "url",
+          "label": "Portal URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bid_manager_name",
+          "type": "short_text",
+          "label": "Bid Manager Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "open_date",
+          "type": "date",
+          "label": "Open Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "internal_review_date",
+          "type": "date",
+          "label": "Internal Review Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "submission_due_date",
+          "type": "date",
+          "label": "Submission Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "submission_due_time",
+          "type": "time",
+          "label": "Submission Due Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bid_price_cents",
+          "type": "number",
+          "label": "Bid Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_margin_bps",
+          "type": "number",
+          "label": "Target Margin Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bid_bond_cents",
+          "type": "number",
+          "label": "Bid Bond (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_status",
+          "type": "short_text",
+          "label": "Bond Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_paid_date",
+          "type": "date",
+          "label": "Bond Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_payment_method",
+          "type": "short_text",
+          "label": "Bond Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_payment_ref",
+          "type": "short_text",
+          "label": "Bond Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "commercial_terms",
+          "type": "short_text",
+          "label": "Commercial Terms",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "waiver_note",
+          "type": "short_text",
+          "label": "Waiver Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_at",
+          "type": "short_text",
+          "label": "Submitted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_by",
+          "type": "short_text",
+          "label": "Submitted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submission_receipt_ref",
+          "type": "short_text",
+          "label": "Submission Receipt Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submission_channel_note",
+          "type": "short_text",
+          "label": "Submission Channel Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tenders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tenders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tenders by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tenders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tenders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tenders",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requirements",
+      "title": "Requirements",
+      "icon": "FileCheck2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requirements\" in FL-229 · Tender Response & Submission Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requirements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-229-tender-response-coordination-app",
+          "table": "requirements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "requirement_code": "requirement_code",
+            "tender_id": "tender_id",
+            "owner_user_id": "owner_user_id",
+            "assigned_owner_id": "assigned_owner_id",
+            "clause_number": "clause_number",
+            "section_name": "section_name",
+            "submission_order": "submission_order",
+            "title": "title",
+            "criteria_text": "criteria_text",
+            "weighting_pct": "weighting_pct",
+            "is_mandatory": "is_mandatory",
+            "requires_attachment": "requires_attachment",
+            "is_internal": "is_internal",
+            "internal_due_date": "internal_due_date",
+            "approved_attachment_id": "approved_attachment_id",
+            "approved_by": "approved_by",
+            "approved_at": "approved_at",
+            "reopened_reason": "reopened_reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "schedule_code": "schedule_code"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-229 · Tender Response & Submission Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requirements",
+          "description": "Read-only reporting view bound to SQLite table \"requirements\" in FL-229 · Tender Response & Submission Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requirement_code",
+          "type": "short_text",
+          "label": "Requirement Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tender_id",
+          "type": "linked_record",
+          "label": "Tender",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tenders",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_owner_id",
+          "type": "short_text",
+          "label": "Assigned Owner",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "clause_number",
+          "type": "short_text",
+          "label": "Clause Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "section_name",
+          "type": "short_text",
+          "label": "Section Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "submission_order",
+          "type": "number",
+          "label": "Submission Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "criteria_text",
+          "type": "short_text",
+          "label": "Criteria Text",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weighting_pct",
+          "type": "number",
+          "label": "Weighting Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requires_attachment",
+          "type": "number",
+          "label": "Requires Attachment",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_due_date",
+          "type": "date",
+          "label": "Internal Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approved_attachment_id",
+          "type": "short_text",
+          "label": "Approved Attachment",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_at",
+          "type": "short_text",
+          "label": "Approved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reopened_reason",
+          "type": "long_text",
+          "label": "Reopened Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "schedule_code",
+          "type": "short_text",
+          "label": "Schedule Code",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requirements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requirements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requirements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requirements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requirements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requirements",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "responses",
+      "title": "Responses",
+      "icon": "FileCheck2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"responses\" in FL-229 · Tender Response & Submission Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Responses",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-229-tender-response-coordination-app",
+          "table": "responses",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "response_code": "response_code",
+            "requirement_id": "requirement_id",
+            "tender_id": "tender_id",
+            "owner_id": "owner_id",
+            "owner_user_id": "owner_user_id",
+            "revision_no": "revision_no",
+            "compliance_position": "compliance_position",
+            "response_text": "response_text",
+            "word_count": "word_count",
+            "author_name": "author_name",
+            "change_summary": "change_summary",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "compliance_evidence_ref": "compliance_evidence_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-229 · Tender Response & Submission Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Responses",
+          "description": "Read-only reporting view bound to SQLite table \"responses\" in FL-229 · Tender Response & Submission Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "response_code",
+          "type": "short_text",
+          "label": "Response Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "requirement_id",
+          "type": "linked_record",
+          "label": "Requirement",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requirements",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tender_id",
+          "type": "linked_record",
+          "label": "Tender",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tenders",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_id",
+          "type": "short_text",
+          "label": "Owner",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revision_no",
+          "type": "number",
+          "label": "Revision No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "compliance_position",
+          "type": "short_text",
+          "label": "Compliance Position",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "response_text",
+          "type": "short_text",
+          "label": "Response Text",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "word_count",
+          "type": "number",
+          "label": "Word Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "author_name",
+          "type": "short_text",
+          "label": "Author Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "change_summary",
+          "type": "long_text",
+          "label": "Change Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "compliance_evidence_ref",
+          "type": "long_text",
+          "label": "Compliance Evidence Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Responses",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:responses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Responses by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:responses",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Responses",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:responses",
+                "titleField": "response_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "attachments",
+      "title": "Attachments",
+      "icon": "FileCheck2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"attachments\" in FL-229 · Tender Response & Submission Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Attachments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-229-tender-response-coordination-app",
+          "table": "attachments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "attachment_code": "attachment_code",
+            "requirement_id": "requirement_id",
+            "tender_id": "tender_id",
+            "owner_user_id": "owner_user_id",
+            "revision_no": "revision_no",
+            "supersedes_attachment_id": "supersedes_attachment_id",
+            "file_name": "file_name",
+            "document_label": "document_label",
+            "file_url": "file_url",
+            "file_size_kb": "file_size_kb",
+            "document_date": "document_date",
+            "expiry_date": "expiry_date",
+            "uploaded_by": "uploaded_by",
+            "change_note": "change_note",
+            "is_internal": "is_internal",
+            "approval_status": "approval_status",
+            "approved_by": "approved_by",
+            "approved_at": "approved_at",
+            "superseded_at": "superseded_at",
+            "checksum_label": "checksum_label"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-229 · Tender Response & Submission Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Attachments",
+          "description": "Read-only reporting view bound to SQLite table \"attachments\" in FL-229 · Tender Response & Submission Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attachment_code",
+          "type": "short_text",
+          "label": "Attachment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "requirement_id",
+          "type": "linked_record",
+          "label": "Requirement",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requirements",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tender_id",
+          "type": "linked_record",
+          "label": "Tender",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tenders",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revision_no",
+          "type": "number",
+          "label": "Revision No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supersedes_attachment_id",
+          "type": "short_text",
+          "label": "Supersedes Attachment",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_name",
+          "type": "short_text",
+          "label": "File Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "document_label",
+          "type": "short_text",
+          "label": "Document Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_url",
+          "type": "url",
+          "label": "File URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_size_kb",
+          "type": "number",
+          "label": "File Size Kb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "document_date",
+          "type": "date",
+          "label": "Document Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expiry_date",
+          "type": "date",
+          "label": "Expiry Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "uploaded_by",
+          "type": "short_text",
+          "label": "Uploaded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "change_note",
+          "type": "short_text",
+          "label": "Change Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approval_status",
+          "type": "short_text",
+          "label": "Approval Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_at",
+          "type": "short_text",
+          "label": "Approved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "superseded_at",
+          "type": "short_text",
+          "label": "Superseded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checksum_label",
+          "type": "short_text",
+          "label": "Checksum Label",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Attachments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:attachments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Attachments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:attachments",
+                "titleField": "attachment_code",
+                "limit": 10,
+                "subtitleField": "revision_no"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reviews",
+      "title": "Reviews",
+      "icon": "FileCheck2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-229 · Tender Response & Submission Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reviews",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-229-tender-response-coordination-app",
+          "table": "reviews",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "review_code": "review_code",
+            "requirement_id": "requirement_id",
+            "tender_id": "tender_id",
+            "attachment_id": "attachment_id",
+            "response_id": "response_id",
+            "owner_user_id": "owner_user_id",
+            "decision": "decision",
+            "reviewer_name": "reviewer_name",
+            "review_note": "review_note",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "reviewed_at": "reviewed_at",
+            "follow_up_due_date": "follow_up_due_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-229 · Tender Response & Submission Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reviews",
+          "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-229 · Tender Response & Submission Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_code",
+          "type": "short_text",
+          "label": "Review Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "requirement_id",
+          "type": "linked_record",
+          "label": "Requirement",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requirements",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tender_id",
+          "type": "linked_record",
+          "label": "Tender",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tenders",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "attachment_id",
+          "type": "linked_record",
+          "label": "Attachment",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:attachments",
+            "displayFieldIds": [
+              "attachment_code",
+              "revision_no"
+            ]
+          }
+        },
+        {
+          "id": "response_id",
+          "type": "linked_record",
+          "label": "Response",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:responses",
+            "displayFieldIds": [
+              "response_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision",
+          "type": "short_text",
+          "label": "Decision",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_name",
+          "type": "short_text",
+          "label": "Reviewer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "review_note",
+          "type": "short_text",
+          "label": "Review Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewed_at",
+          "type": "short_text",
+          "label": "Reviewed At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_due_date",
+          "type": "date",
+          "label": "Follow Up Due Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reviews",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reviews",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reviews",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reviews",
+                "titleField": "review_code",
+                "limit": 10,
+                "subtitleField": "decision"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "submission-packs",
+      "title": "Submission Packs",
+      "icon": "FileCheck2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"submission_packs\" in FL-229 · Tender Response & Submission Coordination.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Submission Packs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-229-tender-response-coordination-app",
+          "table": "submission_packs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pack_code": "pack_code",
+            "tender_id": "tender_id",
+            "owner_user_id": "owner_user_id",
+            "pack_revision": "pack_revision",
+            "manifest_json": "manifest_json",
+            "document_count": "document_count",
+            "issued_by": "issued_by",
+            "issued_at": "issued_at",
+            "superseded_at": "superseded_at",
+            "superseded_reason": "superseded_reason",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-229 · Tender Response & Submission Coordination application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Submission Packs",
+          "description": "Read-only reporting view bound to SQLite table \"submission_packs\" in FL-229 · Tender Response & Submission Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pack_code",
+          "type": "short_text",
+          "label": "Pack Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "tender_id",
+          "type": "linked_record",
+          "label": "Tender",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tenders",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pack_revision",
+          "type": "number",
+          "label": "Pack Revision",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manifest_json",
+          "type": "long_text",
+          "label": "Manifest Json",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "document_count",
+          "type": "number",
+          "label": "Document Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_by",
+          "type": "short_text",
+          "label": "Issued By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issued_at",
+          "type": "short_text",
+          "label": "Issued At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "superseded_at",
+          "type": "short_text",
+          "label": "Superseded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "superseded_reason",
+          "type": "long_text",
+          "label": "Superseded Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Submission Packs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:submission-packs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Submission Packs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:submission-packs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Submission Packs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:submission-packs",
+                "titleField": "pack_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-229-tender-response-coordination-app",
+      "name": "FL-229 · Tender Response & Submission Coordination",
+      "description": "Structured tender requirement matrices, SME response ownership, versioned supporting attachments with automatic re-review on replacement of approved files, reviewer flags for unanswered criteria and stale certificates, and ordered manual submission manifests.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-229-tender-response-coordination-forms",
+      "name": "FL-229 · Tender Response & Submission Coordination Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-229 · Tender Response & Submission Coordination's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-229-tender-response-coordination-app",
+        "linkedSoftnAppId": "@packApp:fl-229-tender-response-coordination-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "owners",
+          "displayName": "Owners",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tenders",
+          "displayName": "Tenders",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requirements",
+          "displayName": "Requirements",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "responses",
+          "displayName": "Responses",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "attachments",
+          "displayName": "Attachments",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reviews",
+          "displayName": "Reviews",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "submission-packs",
+          "displayName": "Submission Packs",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_owners",
+          "kind": "chart",
+          "name": "Total Owners",
+          "spec": {
+            "formId": "@pack:owners",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_owners",
+          "kind": "chart",
+          "name": "Owners by Status",
+          "spec": {
+            "formId": "@pack:owners",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_tenders",
+          "kind": "chart",
+          "name": "Total Tenders",
+          "spec": {
+            "formId": "@pack:tenders",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_tenders",
+          "kind": "chart",
+          "name": "Tenders by Status",
+          "spec": {
+            "formId": "@pack:tenders",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_requirements",
+          "kind": "chart",
+          "name": "Total Requirements",
+          "spec": {
+            "formId": "@pack:requirements",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_responses",
+          "kind": "chart",
+          "name": "Total Responses",
+          "spec": {
+            "formId": "@pack:responses",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Owners",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Owners by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:owners",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Tenders",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:tenders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Tenders by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:tenders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Requirements",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:requirements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Responses",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:responses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tenders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tenders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "attachments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "attachments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "submission-packs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "submission-packs",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "owners",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tenders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tenders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "responses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "attachments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "attachments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "submission-packs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "submission-packs",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

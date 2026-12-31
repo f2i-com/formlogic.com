@@ -1,0 +1,2313 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-073-coffee-roastery-batches",
+        "name": "FL-073 · Coffee Roastery Batch & Wholesale Orders (SoftN + Reports)",
+        "description": "Link incoming green-bean lots to roast batch records, exact integer-gram yields, and packed bag lines. Wholesale café orders reserve packed quantities by roast date, a 9 kg output permits at most 36 full 250 g bags with zero over-packing, and staff compare actual vs expected yield and produce traceable café recipient lists for every batch. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-073",
+            "FL-073",
+            "green beans",
+            "roast tracking",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "lots",
+            "title": "Lots",
+            "icon": "Coffee",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"lots\" in FL-073 · Coffee Roastery Batch & Wholesale Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Lots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-073-coffee-roastery-batches-app",
+                    "table": "lots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lot_code": "lot_code",
+                        "origin_country": "origin_country",
+                        "region_farm": "region_farm",
+                        "varietal": "varietal",
+                        "process_method": "process_method",
+                        "harvest_crop": "harvest_crop",
+                        "supplier_name": "supplier_name",
+                        "received_date": "received_date",
+                        "initial_green_grams": "initial_green_grams",
+                        "landed_cost_per_kg_cents": "landed_cost_per_kg_cents",
+                        "cupping_score_x10": "cupping_score_x10",
+                        "supplier_cert_url": "supplier_cert_url",
+                        "internal_supplier_notes": "internal_supplier_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-073 · Coffee Roastery Batch & Wholesale Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Lots",
+                    "description": "Read-only reporting view bound to SQLite table \"lots\" in FL-073 · Coffee Roastery Batch & Wholesale Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lot_code",
+                    "type": "short_text",
+                    "label": "Lot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_country",
+                    "type": "short_text",
+                    "label": "Origin Country",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region_farm",
+                    "type": "short_text",
+                    "label": "Region Farm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "varietal",
+                    "type": "short_text",
+                    "label": "Varietal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "process_method",
+                    "type": "short_text",
+                    "label": "Process Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "harvest_crop",
+                    "type": "short_text",
+                    "label": "Harvest Crop",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "initial_green_grams",
+                    "type": "number",
+                    "label": "Initial Green Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "landed_cost_per_kg_cents",
+                    "type": "number",
+                    "label": "Landed Cost Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cupping_score_x10",
+                    "type": "number",
+                    "label": "Cupping Score X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_cert_url",
+                    "type": "url",
+                    "label": "Supplier Cert URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_supplier_notes",
+                    "type": "long_text",
+                    "label": "Internal Supplier Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Lots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:lots",
+                                "titleField": "lot_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "blends",
+            "title": "Blends",
+            "icon": "Coffee",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"blends\" in FL-073 · Coffee Roastery Batch & Wholesale Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Blends",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-073-coffee-roastery-batches-app",
+                    "table": "blends",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "blend_code": "blend_code",
+                        "blend_name": "blend_name",
+                        "roast_level": "roast_level",
+                        "primary_lot_id": "primary_lot_id",
+                        "expected_yield_pct": "expected_yield_pct",
+                        "price_250g_cents": "price_250g_cents",
+                        "price_500g_cents": "price_500g_cents",
+                        "price_1000g_cents": "price_1000g_cents",
+                        "tasting_notes": "tasting_notes",
+                        "internal_recipe_notes": "internal_recipe_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-073 · Coffee Roastery Batch & Wholesale Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Blends",
+                    "description": "Read-only reporting view bound to SQLite table \"blends\" in FL-073 · Coffee Roastery Batch & Wholesale Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blend_code",
+                    "type": "short_text",
+                    "label": "Blend Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "blend_name",
+                    "type": "short_text",
+                    "label": "Blend Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "roast_level",
+                    "type": "short_text",
+                    "label": "Roast Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_lot_id",
+                    "type": "short_text",
+                    "label": "Primary Lot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_yield_pct",
+                    "type": "number",
+                    "label": "Expected Yield Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_250g_cents",
+                    "type": "number",
+                    "label": "Price 250g (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_500g_cents",
+                    "type": "number",
+                    "label": "Price 500g (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_1000g_cents",
+                    "type": "number",
+                    "label": "Price 1000g (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tasting_notes",
+                    "type": "long_text",
+                    "label": "Tasting Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_recipe_notes",
+                    "type": "long_text",
+                    "label": "Internal Recipe Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Blends",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:blends",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Blends by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:blends",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Blends",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:blends",
+                                "titleField": "blend_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "roasts",
+            "title": "Roasts",
+            "icon": "Coffee",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"roasts\" in FL-073 · Coffee Roastery Batch & Wholesale Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Roasts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-073-coffee-roastery-batches-app",
+                    "table": "roasts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "batch_code": "batch_code",
+                        "blend_id": "blend_id",
+                        "lot_id": "lot_id",
+                        "roast_date": "roast_date",
+                        "roaster_name": "roaster_name",
+                        "machine_name": "machine_name",
+                        "green_input_grams": "green_input_grams",
+                        "expected_output_grams": "expected_output_grams",
+                        "roasted_output_grams": "roasted_output_grams",
+                        "sample_cupping_grams": "sample_cupping_grams",
+                        "wastage_grams": "wastage_grams",
+                        "drop_temp_c_x10": "drop_temp_c_x10",
+                        "roast_duration_sec": "roast_duration_sec",
+                        "cupping_notes": "cupping_notes",
+                        "internal_cupping_notes": "internal_cupping_notes",
+                        "profile_log_url": "profile_log_url",
+                        "status": "status",
+                        "cupping_report_url": "cupping_report_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-073 · Coffee Roastery Batch & Wholesale Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Roasts",
+                    "description": "Read-only reporting view bound to SQLite table \"roasts\" in FL-073 · Coffee Roastery Batch & Wholesale Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_code",
+                    "type": "short_text",
+                    "label": "Batch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "blend_id",
+                    "type": "linked_record",
+                    "label": "Blend",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:blends",
+                        "displayFieldIds": [
+                            "blend_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "lot_id",
+                    "type": "linked_record",
+                    "label": "Lot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:lots",
+                        "displayFieldIds": [
+                            "lot_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "roast_date",
+                    "type": "date",
+                    "label": "Roast Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "roaster_name",
+                    "type": "short_text",
+                    "label": "Roaster Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "machine_name",
+                    "type": "short_text",
+                    "label": "Machine Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "green_input_grams",
+                    "type": "number",
+                    "label": "Green Input Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_output_grams",
+                    "type": "number",
+                    "label": "Expected Output Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "roasted_output_grams",
+                    "type": "number",
+                    "label": "Roasted Output Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_cupping_grams",
+                    "type": "number",
+                    "label": "Sample Cupping Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wastage_grams",
+                    "type": "number",
+                    "label": "Wastage Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drop_temp_c_x10",
+                    "type": "number",
+                    "label": "Drop Temp C X10",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roast_duration_sec",
+                    "type": "number",
+                    "label": "Roast Duration Sec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cupping_notes",
+                    "type": "long_text",
+                    "label": "Cupping Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_cupping_notes",
+                    "type": "long_text",
+                    "label": "Internal Cupping Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_log_url",
+                    "type": "url",
+                    "label": "Profile Log URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cupping_report_url",
+                    "type": "url",
+                    "label": "Cupping Report URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Roasts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:roasts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Roasts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:roasts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Roasts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:roasts",
+                                "titleField": "batch_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bags",
+            "title": "Bags",
+            "icon": "Coffee",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bags\" in FL-073 · Coffee Roastery Batch & Wholesale Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bags",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-073-coffee-roastery-batches-app",
+                    "table": "bags",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pack_code": "pack_code",
+                        "roast_id": "roast_id",
+                        "pack_date": "pack_date",
+                        "bag_weight_grams": "bag_weight_grams",
+                        "grind_type": "grind_type",
+                        "quantity_packed": "quantity_packed",
+                        "total_grams": "total_grams",
+                        "best_before_date": "best_before_date",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-073 · Coffee Roastery Batch & Wholesale Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bags",
+                    "description": "Read-only reporting view bound to SQLite table \"bags\" in FL-073 · Coffee Roastery Batch & Wholesale Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_code",
+                    "type": "short_text",
+                    "label": "Pack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "roast_id",
+                    "type": "linked_record",
+                    "label": "Roast",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:roasts",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pack_date",
+                    "type": "date",
+                    "label": "Pack Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_weight_grams",
+                    "type": "number",
+                    "label": "Bag Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grind_type",
+                    "type": "short_text",
+                    "label": "Grind Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_packed",
+                    "type": "number",
+                    "label": "Quantity Packed",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_grams",
+                    "type": "number",
+                    "label": "Total Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "best_before_date",
+                    "type": "date",
+                    "label": "Best Before Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bags by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bags",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bags",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bags",
+                                "titleField": "pack_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "accounts",
+            "title": "Accounts",
+            "icon": "Coffee",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in FL-073 · Coffee Roastery Batch & Wholesale Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Accounts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-073-coffee-roastery-batches-app",
+                    "table": "accounts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "account_code": "account_code",
+                        "cafe_name": "cafe_name",
+                        "contact_name": "contact_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "delivery_address": "delivery_address",
+                        "owner_user_id": "owner_user_id",
+                        "abn": "abn",
+                        "payment_terms_days": "payment_terms_days",
+                        "standing_order_notes": "standing_order_notes",
+                        "internal_account_notes": "internal_account_notes",
+                        "status": "status",
+                        "billing_email": "billing_email"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-073 · Coffee Roastery Batch & Wholesale Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Accounts",
+                    "description": "Read-only reporting view bound to SQLite table \"accounts\" in FL-073 · Coffee Roastery Batch & Wholesale Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_code",
+                    "type": "short_text",
+                    "label": "Account Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cafe_name",
+                    "type": "short_text",
+                    "label": "Cafe Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_address",
+                    "type": "long_text",
+                    "label": "Delivery Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_terms_days",
+                    "type": "number",
+                    "label": "Payment Terms Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standing_order_notes",
+                    "type": "long_text",
+                    "label": "Standing Order Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_account_notes",
+                    "type": "long_text",
+                    "label": "Internal Account Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_email",
+                    "type": "email",
+                    "label": "Billing Email",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Accounts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accounts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:accounts",
+                                "titleField": "account_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Coffee",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-073 · Coffee Roastery Batch & Wholesale Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-073-coffee-roastery-batches-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_ref": "order_ref",
+                        "account_id": "account_id",
+                        "owner_user_id": "owner_user_id",
+                        "order_date": "order_date",
+                        "requested_roast_date": "requested_roast_date",
+                        "dispatch_date": "dispatch_date",
+                        "external_po_ref": "external_po_ref",
+                        "freight_cents": "freight_cents",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "total_inc_gst_cents": "total_inc_gst_cents",
+                        "status": "status",
+                        "customer_notes": "customer_notes",
+                        "internal_notes": "internal_notes",
+                        "cancellation_reason": "cancellation_reason",
+                        "cancelled_at": "cancelled_at",
+                        "dispatched_at": "dispatched_at",
+                        "delivered_at": "delivered_at",
+                        "invoice_reference": "invoice_reference",
+                        "courier_tracking_url": "courier_tracking_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-073 · Coffee Roastery Batch & Wholesale Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-073 · Coffee Roastery Batch & Wholesale Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_ref",
+                    "type": "short_text",
+                    "label": "Order Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_date",
+                    "type": "date",
+                    "label": "Order Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_roast_date",
+                    "type": "date",
+                    "label": "Requested Roast Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_po_ref",
+                    "type": "short_text",
+                    "label": "External PO Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "freight_cents",
+                    "type": "number",
+                    "label": "Freight (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_inc_gst_cents",
+                    "type": "number",
+                    "label": "Total Inc GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_notes",
+                    "type": "long_text",
+                    "label": "Customer Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_at",
+                    "type": "short_text",
+                    "label": "Dispatched At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_at",
+                    "type": "short_text",
+                    "label": "Delivered At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_reference",
+                    "type": "short_text",
+                    "label": "Invoice Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "courier_tracking_url",
+                    "type": "url",
+                    "label": "Courier Tracking URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "order_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Coffee",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-073 · Coffee Roastery Batch & Wholesale Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-073-coffee-roastery-batches-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "bag_id": "bag_id",
+                        "roast_id": "roast_id",
+                        "account_id": "account_id",
+                        "owner_user_id": "owner_user_id",
+                        "quantity_bags": "quantity_bags",
+                        "bag_weight_grams": "bag_weight_grams",
+                        "total_grams": "total_grams",
+                        "locked_unit_price_cents": "locked_unit_price_cents",
+                        "line_subtotal_cents": "line_subtotal_cents",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-073 · Coffee Roastery Batch & Wholesale Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-073 · Coffee Roastery Batch & Wholesale Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bag_id",
+                    "type": "linked_record",
+                    "label": "Bag",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bags",
+                        "displayFieldIds": [
+                            "pack_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "roast_id",
+                    "type": "linked_record",
+                    "label": "Roast",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:roasts",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_bags",
+                    "type": "number",
+                    "label": "Quantity Bags",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_weight_grams",
+                    "type": "number",
+                    "label": "Bag Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_grams",
+                    "type": "number",
+                    "label": "Total Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "locked_unit_price_cents",
+                    "type": "number",
+                    "label": "Locked Unit Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_subtotal_cents",
+                    "type": "number",
+                    "label": "Line Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "order_id",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Coffee",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-073 · Coffee Roastery Batch & Wholesale Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-073-coffee-roastery-batches-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "account_id": "account_id",
+                        "owner_user_id": "owner_user_id",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference_no": "reference_no",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-073 · Coffee Roastery Batch & Wholesale Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-073 · Coffee Roastery Batch & Wholesale Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "account_id",
+                    "type": "linked_record",
+                    "label": "Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:accounts",
+                        "displayFieldIds": [
+                            "account_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_no",
+                    "type": "short_text",
+                    "label": "Reference No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference_no",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-073-coffee-roastery-batches-app",
+            "name": "FL-073 · Coffee Roastery Batch & Wholesale Orders",
+            "description": "Link incoming green-bean lots to roast batch records, exact integer-gram yields, and packed bag lines. Wholesale café orders reserve packed quantities by roast date, a 9 kg output permits at most 36 full 250 g bags with zero over-packing, and staff compare actual vs expected yield and produce traceable café recipient lists for every batch.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-073-coffee-roastery-batches-forms",
+            "name": "FL-073 · Coffee Roastery Batch & Wholesale Orders Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-073 · Coffee Roastery Batch & Wholesale Orders's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-073-coffee-roastery-batches-app",
+                "linkedSoftnAppId": "@packApp:fl-073-coffee-roastery-batches-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "lots",
+                    "displayName": "Lots",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "blends",
+                    "displayName": "Blends",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "roasts",
+                    "displayName": "Roasts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bags",
+                    "displayName": "Bags",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "accounts",
+                    "displayName": "Accounts",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_lots",
+                    "kind": "chart",
+                    "name": "Total Lots",
+                    "spec": {
+                        "formId": "@pack:lots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_lots",
+                    "kind": "chart",
+                    "name": "Lots by Status",
+                    "spec": {
+                        "formId": "@pack:lots",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_blends",
+                    "kind": "chart",
+                    "name": "Total Blends",
+                    "spec": {
+                        "formId": "@pack:blends",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_blends",
+                    "kind": "chart",
+                    "name": "Blends by Status",
+                    "spec": {
+                        "formId": "@pack:blends",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_roasts",
+                    "kind": "chart",
+                    "name": "Total Roasts",
+                    "spec": {
+                        "formId": "@pack:roasts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_bags",
+                    "kind": "chart",
+                    "name": "Total Bags",
+                    "spec": {
+                        "formId": "@pack:bags",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Lots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Lots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:lots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Blends",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:blends",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Blends by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:blends",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Roasts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:roasts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Bags",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bags",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "blends",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "blends",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "roasts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "roasts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "lots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "blends",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "blends",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "roasts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "roasts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bags",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bags",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

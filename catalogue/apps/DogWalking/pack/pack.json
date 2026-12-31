@@ -1,0 +1,35 @@
+{
+  "id": "dog-walking",
+  "slug": "dog-walking",
+  "catalogueId": "DogWalking",
+  "name": "Dog Walking",
+  "shortName": "Dog Walking",
+  "description": "Plan a dog walker’s day, book walks, spot overlapping times and track completed walks. Review calls in FormLogic or let Aokie check the schedule and book walks during your chosen hours.",
+  "icon": "PawPrint",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "dog walks",
+    "dog walker",
+    "pet care",
+    "aokie"
+  ],
+  "version": "1.2.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "dog-walking.softn",
+  "softnArchiveSha256": "1e7650c354cc24a0492fc04febba9b43b7b657793ce5768fe9029fc240cd89aa",
+  "softnPackAppId": "dog-walking-app",
+  "formsPackAppId": "dog-walking-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "walks"
+  ],
+  "formCount": 1,
+  "appCount": 2,
+  "screenshots": [],
+  "featured": true
+}

@@ -1,0 +1,40 @@
+{
+  "id": "fl-248-branch-opening-checklists",
+  "slug": "fl-248-branch-opening-checklists",
+  "catalogueId": "FL-248",
+  "name": "Multi-Branch Opening & Closing Checklists",
+  "shortName": "Multi-Branch Opening & Closing Checklists",
+  "description": "Define required opening and closing checklist templates by branch, capture shift-lead completion and follow-up exceptions, and track regional overdue branches and repeated problems while keeping historical completed checklists permanently unchanged.",
+  "icon": "CheckSquare",
+  "category": "Small business & customer service",
+  "tags": [
+    "store operations",
+    "daily checklist",
+    "opening checklist",
+    "closing checklist",
+    "multi-branch"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-248-branch-opening-checklists.softn",
+  "softnArchiveSha256": "2239db552c815006261d1b1adb26b79dd59d5723e9c2e7fdd0be1f21bea01592",
+  "softnPackAppId": "fl-248-branch-opening-checklists-app",
+  "formsPackAppId": "fl-248-branch-opening-checklists-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "branches",
+    "templates",
+    "versions",
+    "runs",
+    "answers",
+    "exceptions"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

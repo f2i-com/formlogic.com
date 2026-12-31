@@ -1,0 +1,2247 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-174-swimming-school-progression",
+        "name": "FL-174 · Swimming School Class Progression (SoftN + Reports)",
+        "description": "Learn-to-swim lane timetable, level milestones checklist, instructor assessments, family opening selection, and atomic level-change transfers that move future bookings without duplicating prior attendance. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-174",
+            "FL-174",
+            "learn to swim",
+            "swim lessons",
+            "swimming school",
+            "class progression",
+            "lane timetable",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "levels",
+            "title": "Levels",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"levels\" in FL-174 · Swimming School Class Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Levels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-174-swimming-school-progression-app",
+                    "table": "levels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "level_code": "level_code",
+                        "name": "name",
+                        "stage_order": "stage_order",
+                        "target_distance": "target_distance",
+                        "max_lane_capacity": "max_lane_capacity",
+                        "badge_color": "badge_color",
+                        "description": "description",
+                        "syllabus_url": "syllabus_url",
+                        "status": "status",
+                        "pool_depth_cm": "pool_depth_cm"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-174 · Swimming School Class Progression application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Levels",
+                    "description": "Read-only reporting view bound to SQLite table \"levels\" in FL-174 · Swimming School Class Progression. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "level_code",
+                    "type": "short_text",
+                    "label": "Level Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_order",
+                    "type": "number",
+                    "label": "Stage Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_distance",
+                    "type": "number",
+                    "label": "Target Distance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_lane_capacity",
+                    "type": "number",
+                    "label": "Max Lane Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "badge_color",
+                    "type": "short_text",
+                    "label": "Badge Color",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "syllabus_url",
+                    "type": "url",
+                    "label": "Syllabus URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_depth_cm",
+                    "type": "number",
+                    "label": "Pool Depth Cm",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Levels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:levels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Levels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:levels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Levels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:levels",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "milestones",
+            "title": "Milestones",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"milestones\" in FL-174 · Swimming School Class Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Milestones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-174-swimming-school-progression-app",
+                    "table": "milestones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "milestone_code": "milestone_code",
+                        "level_id": "level_id",
+                        "sort_order": "sort_order",
+                        "title": "title",
+                        "skill_category": "skill_category",
+                        "required_for_move": "required_for_move",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-174 · Swimming School Class Progression application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Milestones",
+                    "description": "Read-only reporting view bound to SQLite table \"milestones\" in FL-174 · Swimming School Class Progression. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "milestone_code",
+                    "type": "short_text",
+                    "label": "Milestone Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "level_id",
+                    "type": "linked_record",
+                    "label": "Level",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:levels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "skill_category",
+                    "type": "short_text",
+                    "label": "Skill Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "required_for_move",
+                    "type": "number",
+                    "label": "Required For Move",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Milestones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Milestones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Milestones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:milestones",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "learners",
+            "title": "Learners",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"learners\" in FL-174 · Swimming School Class Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Learners",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-174-swimming-school-progression-app",
+                    "table": "learners",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "learner_code": "learner_code",
+                        "full_name": "full_name",
+                        "birth_year": "birth_year",
+                        "current_level_id": "current_level_id",
+                        "guardian_name": "guardian_name",
+                        "guardian_email": "guardian_email",
+                        "guardian_phone": "guardian_phone",
+                        "owner_user_id": "owner_user_id",
+                        "progress_notes": "progress_notes",
+                        "internal_notes": "internal_notes",
+                        "assessment_flag": "assessment_flag",
+                        "approved_next_level_id": "approved_next_level_id",
+                        "term_fee_cents": "term_fee_cents",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "status": "status",
+                        "medical_swim_note": "medical_swim_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-174 · Swimming School Class Progression application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Learners",
+                    "description": "Read-only reporting view bound to SQLite table \"learners\" in FL-174 · Swimming School Class Progression. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_code",
+                    "type": "short_text",
+                    "label": "Learner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "birth_year",
+                    "type": "number",
+                    "label": "Birth Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_level_id",
+                    "type": "short_text",
+                    "label": "Current Level",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "guardian_name",
+                    "type": "short_text",
+                    "label": "Guardian Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guardian_email",
+                    "type": "email",
+                    "label": "Guardian Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guardian_phone",
+                    "type": "phone",
+                    "label": "Guardian Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "progress_notes",
+                    "type": "long_text",
+                    "label": "Progress Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessment_flag",
+                    "type": "short_text",
+                    "label": "Assessment Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_next_level_id",
+                    "type": "short_text",
+                    "label": "Approved Next Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "term_fee_cents",
+                    "type": "number",
+                    "label": "Term Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "medical_swim_note",
+                    "type": "short_text",
+                    "label": "Medical Swim Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Learners",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:learners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Learners by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:learners",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Learners",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:learners",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "classes",
+            "title": "Classes",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"classes\" in FL-174 · Swimming School Class Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Classes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-174-swimming-school-progression-app",
+                    "table": "classes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "class_code": "class_code",
+                        "level_id": "level_id",
+                        "title": "title",
+                        "lane_number": "lane_number",
+                        "instructor_name": "instructor_name",
+                        "day_of_week": "day_of_week",
+                        "start_time": "start_time",
+                        "duration_min": "duration_min",
+                        "max_capacity": "max_capacity",
+                        "term_start_date": "term_start_date",
+                        "term_end_date": "term_end_date",
+                        "fee_cents": "fee_cents",
+                        "lane_hire_cost_cents": "lane_hire_cost_cents",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pool_zone": "pool_zone"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-174 · Swimming School Class Progression application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Classes",
+                    "description": "Read-only reporting view bound to SQLite table \"classes\" in FL-174 · Swimming School Class Progression. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "class_code",
+                    "type": "short_text",
+                    "label": "Class Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "level_id",
+                    "type": "linked_record",
+                    "label": "Level",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:levels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_number",
+                    "type": "number",
+                    "label": "Lane Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "instructor_name",
+                    "type": "short_text",
+                    "label": "Instructor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "day_of_week",
+                    "type": "short_text",
+                    "label": "Day Of Week",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_min",
+                    "type": "number",
+                    "label": "Duration Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_capacity",
+                    "type": "number",
+                    "label": "Max Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "term_start_date",
+                    "type": "date",
+                    "label": "Term Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "term_end_date",
+                    "type": "date",
+                    "label": "Term End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_cents",
+                    "type": "number",
+                    "label": "Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lane_hire_cost_cents",
+                    "type": "number",
+                    "label": "Lane Hire Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pool_zone",
+                    "type": "short_text",
+                    "label": "Pool Zone",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:classes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Classes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:classes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Classes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:classes",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bookings",
+            "title": "Bookings",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-174 · Swimming School Class Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-174-swimming-school-progression-app",
+                    "table": "bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_code": "booking_code",
+                        "class_id": "class_id",
+                        "level_id": "level_id",
+                        "learner_id": "learner_id",
+                        "owner_user_id": "owner_user_id",
+                        "lesson_date": "lesson_date",
+                        "status": "status",
+                        "attendance_marked_at": "attendance_marked_at",
+                        "marked_by": "marked_by",
+                        "transferred_from_class_id": "transferred_from_class_id",
+                        "transfer_id": "transfer_id",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-174 · Swimming School Class Progression application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-174 · Swimming School Class Progression. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "class_id",
+                    "type": "linked_record",
+                    "label": "Class",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:classes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "level_id",
+                    "type": "linked_record",
+                    "label": "Level",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:levels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "learner_id",
+                    "type": "linked_record",
+                    "label": "Learner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:learners",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lesson_date",
+                    "type": "date",
+                    "label": "Lesson Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendance_marked_at",
+                    "type": "short_text",
+                    "label": "Attendance Marked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "marked_by",
+                    "type": "short_text",
+                    "label": "Marked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transferred_from_class_id",
+                    "type": "short_text",
+                    "label": "Transferred From Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_id",
+                    "type": "linked_record",
+                    "label": "Transfer",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:transfers",
+                        "displayFieldIds": [
+                            "transfer_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bookings",
+                                "titleField": "booking_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "learner-milestones",
+            "title": "Learner Milestones",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"learner_milestones\" in FL-174 · Swimming School Class Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Learner Milestones",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-174-swimming-school-progression-app",
+                    "table": "learner_milestones",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "learner_id": "learner_id",
+                        "milestone_id": "milestone_id",
+                        "level_id": "level_id",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status",
+                        "observed_date": "observed_date",
+                        "observed_by": "observed_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-174 · Swimming School Class Progression application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Learner Milestones",
+                    "description": "Read-only reporting view bound to SQLite table \"learner_milestones\" in FL-174 · Swimming School Class Progression. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_id",
+                    "type": "linked_record",
+                    "label": "Learner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:learners",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "milestone_id",
+                    "type": "linked_record",
+                    "label": "Milestone",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:milestones",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "level_id",
+                    "type": "linked_record",
+                    "label": "Level",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:levels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_date",
+                    "type": "date",
+                    "label": "Observed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_by",
+                    "type": "short_text",
+                    "label": "Observed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Learner Milestones",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:learner-milestones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Learner Milestones by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:learner-milestones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Learner Milestones",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:learner-milestones",
+                                "titleField": "observed_date",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assessments",
+            "title": "Assessments",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assessments\" in FL-174 · Swimming School Class Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assessments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-174-swimming-school-progression-app",
+                    "table": "assessments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "assessment_code": "assessment_code",
+                        "learner_id": "learner_id",
+                        "current_level_id": "current_level_id",
+                        "target_level_id": "target_level_id",
+                        "owner_user_id": "owner_user_id",
+                        "assessed_date": "assessed_date",
+                        "assessor_name": "assessor_name",
+                        "outcome": "outcome",
+                        "family_progress_note": "family_progress_note",
+                        "internal_notes": "internal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-174 · Swimming School Class Progression application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assessments",
+                    "description": "Read-only reporting view bound to SQLite table \"assessments\" in FL-174 · Swimming School Class Progression. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessment_code",
+                    "type": "short_text",
+                    "label": "Assessment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_id",
+                    "type": "linked_record",
+                    "label": "Learner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:learners",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "current_level_id",
+                    "type": "short_text",
+                    "label": "Current Level",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_level_id",
+                    "type": "short_text",
+                    "label": "Target Level",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessed_date",
+                    "type": "date",
+                    "label": "Assessed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assessor_name",
+                    "type": "short_text",
+                    "label": "Assessor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "family_progress_note",
+                    "type": "short_text",
+                    "label": "Family Progress Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assessments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assessments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assessments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assessments",
+                                "titleField": "assessment_code",
+                                "limit": 10,
+                                "subtitleField": "assessed_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "transfers",
+            "title": "Transfers",
+            "icon": "Waves",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-174 · Swimming School Class Progression.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Transfers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-174-swimming-school-progression-app",
+                    "table": "transfers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "transfer_code": "transfer_code",
+                        "learner_id": "learner_id",
+                        "assessment_id": "assessment_id",
+                        "from_level_id": "from_level_id",
+                        "to_level_id": "to_level_id",
+                        "from_class_id": "from_class_id",
+                        "to_class_id": "to_class_id",
+                        "owner_user_id": "owner_user_id",
+                        "effective_date": "effective_date",
+                        "moved_bookings_count": "moved_bookings_count",
+                        "preserved_attendance_count": "preserved_attendance_count",
+                        "initiated_by": "initiated_by",
+                        "initiated_role": "initiated_role",
+                        "reason": "reason",
+                        "status": "status",
+                        "family_confirmed_at": "family_confirmed_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-174 · Swimming School Class Progression application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Transfers",
+                    "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-174 · Swimming School Class Progression. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_code",
+                    "type": "short_text",
+                    "label": "Transfer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "learner_id",
+                    "type": "linked_record",
+                    "label": "Learner",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:learners",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assessment_id",
+                    "type": "linked_record",
+                    "label": "Assessment",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:assessments",
+                        "displayFieldIds": [
+                            "assessment_code",
+                            "assessed_date"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_level_id",
+                    "type": "short_text",
+                    "label": "From Level",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_level_id",
+                    "type": "short_text",
+                    "label": "To Level",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_class_id",
+                    "type": "short_text",
+                    "label": "From Class",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_class_id",
+                    "type": "short_text",
+                    "label": "To Class",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "moved_bookings_count",
+                    "type": "number",
+                    "label": "Moved Bookings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preserved_attendance_count",
+                    "type": "number",
+                    "label": "Preserved Attendance Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "initiated_by",
+                    "type": "short_text",
+                    "label": "Initiated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "initiated_role",
+                    "type": "short_text",
+                    "label": "Initiated Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "family_confirmed_at",
+                    "type": "short_text",
+                    "label": "Family Confirmed At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Transfers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:transfers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:transfers",
+                                "titleField": "transfer_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-174-swimming-school-progression-app",
+            "name": "FL-174 · Swimming School Class Progression",
+            "description": "Learn-to-swim lane timetable, level milestones checklist, instructor assessments, family opening selection, and atomic level-change transfers that move future bookings without duplicating prior attendance.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-174-swimming-school-progression-forms",
+            "name": "FL-174 · Swimming School Class Progression Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-174 · Swimming School Class Progression's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-174-swimming-school-progression-app",
+                "linkedSoftnAppId": "@packApp:fl-174-swimming-school-progression-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "levels",
+                    "displayName": "Levels",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "milestones",
+                    "displayName": "Milestones",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "learners",
+                    "displayName": "Learners",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "classes",
+                    "displayName": "Classes",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bookings",
+                    "displayName": "Bookings",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "learner-milestones",
+                    "displayName": "Learner Milestones",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assessments",
+                    "displayName": "Assessments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "transfers",
+                    "displayName": "Transfers",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_levels",
+                    "kind": "chart",
+                    "name": "Total Levels",
+                    "spec": {
+                        "formId": "@pack:levels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_levels",
+                    "kind": "chart",
+                    "name": "Levels by Status",
+                    "spec": {
+                        "formId": "@pack:levels",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_milestones",
+                    "kind": "chart",
+                    "name": "Total Milestones",
+                    "spec": {
+                        "formId": "@pack:milestones",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_milestones",
+                    "kind": "chart",
+                    "name": "Milestones by Status",
+                    "spec": {
+                        "formId": "@pack:milestones",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_learners",
+                    "kind": "chart",
+                    "name": "Total Learners",
+                    "spec": {
+                        "formId": "@pack:learners",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_classes",
+                    "kind": "chart",
+                    "name": "Total Classes",
+                    "spec": {
+                        "formId": "@pack:classes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Levels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:levels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Levels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:levels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Milestones",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Milestones by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:milestones",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Learners",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:learners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Classes",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:classes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "levels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "levels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "learners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "learners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "classes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "classes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "learner-milestones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "learner-milestones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assessments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assessments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "levels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "levels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "milestones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "learners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "learners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "classes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "classes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "learner-milestones",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "learner-milestones",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assessments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assessments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

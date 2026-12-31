@@ -1,0 +1,42 @@
+{
+  "id": "fl-164-workplace-competency-matrix",
+  "slug": "fl-164-workplace-competency-matrix",
+  "catalogueId": "FL-164",
+  "name": "Workplace Training Competency Matrix",
+  "shortName": "Workplace Training Competency Matrix",
+  "description": "Workplace training competency matrix managing role skill requirements, worker coverage against upcoming assignments, evidence drawers, assessor competency sign-off where attendance alone never changes an assessment to competent, refresher cohorts, and audit-ready CSV exports.",
+  "icon": "ShieldCheck",
+  "category": "Education & training",
+  "tags": [
+    "skills matrix",
+    "refresher training",
+    "competency matrix",
+    "workplace training",
+    "whs compliance"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-164-workplace-competency-matrix.softn",
+  "softnArchiveSha256": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86",
+  "softnPackAppId": "fl-164-workplace-competency-matrix-app",
+  "formsPackAppId": "fl-164-workplace-competency-matrix-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "roles",
+    "staff",
+    "skills",
+    "requirements",
+    "refresher_groups",
+    "evidence",
+    "reviews",
+    "refresher_enrolments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

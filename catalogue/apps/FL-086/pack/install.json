@@ -1,0 +1,2226 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-086-jewellery-repairs-valuables",
+        "name": "FL-086 · Jewellery Repairs & Valuables Intake (SoftN + Reports)",
+        "description": "Australian fine jeweller valuables intake, numbered security packet tracking, photo & identifying-feature comparison, specialist handover custody timeline with server-enforced release locks, configurable service menu, printable pre-release handover comparison sheet, and manual deposit/balance ledger. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-086",
+            "FL-086",
+            "jeweller",
+            "ring resizing",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "services",
+            "title": "Services",
+            "icon": "Gem",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-086 · Jewellery Repairs & Valuables Intake.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Services",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-086-jewellery-repairs-valuables-app",
+                    "table": "services",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "service_code": "service_code",
+                        "name": "name",
+                        "category": "category",
+                        "description": "description",
+                        "default_price_cents": "default_price_cents",
+                        "internal_trade_cost_cents": "internal_trade_cost_cents",
+                        "typical_turnaround_days": "typical_turnaround_days",
+                        "usually_requires_specialist": "usually_requires_specialist",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-086 · Jewellery Repairs & Valuables Intake application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Services",
+                    "description": "Read-only reporting view bound to SQLite table \"services\" in FL-086 · Jewellery Repairs & Valuables Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_code",
+                    "type": "short_text",
+                    "label": "Service Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_price_cents",
+                    "type": "number",
+                    "label": "Default Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_trade_cost_cents",
+                    "type": "number",
+                    "label": "Internal Trade Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "typical_turnaround_days",
+                    "type": "number",
+                    "label": "Typical Turnaround Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usually_requires_specialist",
+                    "type": "number",
+                    "label": "Usually Requires Specialist",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Services by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:services",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "items",
+            "title": "Items",
+            "icon": "Gem",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"items\" in FL-086 · Jewellery Repairs & Valuables Intake.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-086-jewellery-repairs-valuables-app",
+                    "table": "items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "item_code": "item_code",
+                        "owner_user_id": "owner_user_id",
+                        "client_name": "client_name",
+                        "client_phone": "client_phone",
+                        "client_email": "client_email",
+                        "item_type": "item_type",
+                        "metal_type": "metal_type",
+                        "hallmark_stamp": "hallmark_stamp",
+                        "weight_mg": "weight_mg",
+                        "stone_details": "stone_details",
+                        "identifying_marks": "identifying_marks",
+                        "declared_value_cents": "declared_value_cents",
+                        "internal_appraisal_notes": "internal_appraisal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-086 · Jewellery Repairs & Valuables Intake application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Items",
+                    "description": "Read-only reporting view bound to SQLite table \"items\" in FL-086 · Jewellery Repairs & Valuables Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_code",
+                    "type": "short_text",
+                    "label": "Item Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_phone",
+                    "type": "phone",
+                    "label": "Client Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_email",
+                    "type": "email",
+                    "label": "Client Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_type",
+                    "type": "short_text",
+                    "label": "Item Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "metal_type",
+                    "type": "short_text",
+                    "label": "Metal Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hallmark_stamp",
+                    "type": "short_text",
+                    "label": "Hallmark Stamp",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_mg",
+                    "type": "number",
+                    "label": "Weight Mg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stone_details",
+                    "type": "long_text",
+                    "label": "Stone Details",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "identifying_marks",
+                    "type": "short_text",
+                    "label": "Identifying Marks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "declared_value_cents",
+                    "type": "number",
+                    "label": "Declared Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_appraisal_notes",
+                    "type": "long_text",
+                    "label": "Internal Appraisal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Items by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:items",
+                                "titleField": "item_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "packets",
+            "title": "Packets",
+            "icon": "Gem",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"packets\" in FL-086 · Jewellery Repairs & Valuables Intake.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Packets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-086-jewellery-repairs-valuables-app",
+                    "table": "packets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "packet_number": "packet_number",
+                        "item_id": "item_id",
+                        "owner_user_id": "owner_user_id",
+                        "intake_date": "intake_date",
+                        "promised_date": "promised_date",
+                        "intake_by": "intake_by",
+                        "client_present_at_intake": "client_present_at_intake",
+                        "condition_at_intake": "condition_at_intake",
+                        "agreed_summary": "agreed_summary",
+                        "custody_location": "custody_location",
+                        "active_specialist_transfer_id": "active_specialist_transfer_id",
+                        "status": "status",
+                        "quoted_subtotal_cents": "quoted_subtotal_cents",
+                        "gst_percent_snapshot": "gst_percent_snapshot",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "deposit_required_cents": "deposit_required_cents",
+                        "waived_balance_cents": "waived_balance_cents",
+                        "internal_safe_bin": "internal_safe_bin",
+                        "internal_workshop_notes": "internal_workshop_notes",
+                        "reference_url": "reference_url",
+                        "qc_signed_by": "qc_signed_by",
+                        "qc_signed_at": "qc_signed_at",
+                        "released_at": "released_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-086 · Jewellery Repairs & Valuables Intake application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Packets",
+                    "description": "Read-only reporting view bound to SQLite table \"packets\" in FL-086 · Jewellery Repairs & Valuables Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packet_number",
+                    "type": "short_text",
+                    "label": "Packet Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "item_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "promised_date",
+                    "type": "date",
+                    "label": "Promised Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_by",
+                    "type": "short_text",
+                    "label": "Intake By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_present_at_intake",
+                    "type": "number",
+                    "label": "Client Present At Intake",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_at_intake",
+                    "type": "short_text",
+                    "label": "Condition At Intake",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_summary",
+                    "type": "long_text",
+                    "label": "Agreed Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "custody_location",
+                    "type": "short_text",
+                    "label": "Custody Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_specialist_transfer_id",
+                    "type": "short_text",
+                    "label": "Active Specialist Transfer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_subtotal_cents",
+                    "type": "number",
+                    "label": "Quoted Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_percent_snapshot",
+                    "type": "number",
+                    "label": "GST Percent Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_required_cents",
+                    "type": "number",
+                    "label": "Deposit Required (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_balance_cents",
+                    "type": "number",
+                    "label": "Waived Balance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_safe_bin",
+                    "type": "short_text",
+                    "label": "Internal Safe Bin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_workshop_notes",
+                    "type": "long_text",
+                    "label": "Internal Workshop Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qc_signed_by",
+                    "type": "short_text",
+                    "label": "Qc Signed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qc_signed_at",
+                    "type": "short_text",
+                    "label": "Qc Signed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Packets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Packets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Packets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:packets",
+                                "titleField": "packet_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "photos",
+            "title": "Photos",
+            "icon": "Gem",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"photos\" in FL-086 · Jewellery Repairs & Valuables Intake.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Photos",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-086-jewellery-repairs-valuables-app",
+                    "table": "photos",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "packet_id": "packet_id",
+                        "item_id": "item_id",
+                        "stage": "stage",
+                        "angle_label": "angle_label",
+                        "caption": "caption",
+                        "photo_ref": "photo_ref",
+                        "photo_url": "photo_url",
+                        "taken_by": "taken_by",
+                        "taken_at": "taken_at",
+                        "client_verified_at_intake": "client_verified_at_intake"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the FL-086 · Jewellery Repairs & Valuables Intake application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Photos",
+                    "description": "Read-only reporting view bound to SQLite table \"photos\" in FL-086 · Jewellery Repairs & Valuables Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packet_id",
+                    "type": "linked_record",
+                    "label": "Packet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:packets",
+                        "displayFieldIds": [
+                            "packet_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "item_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "angle_label",
+                    "type": "short_text",
+                    "label": "Angle Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "caption",
+                    "type": "short_text",
+                    "label": "Caption",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_ref",
+                    "type": "short_text",
+                    "label": "Photo Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "taken_by",
+                    "type": "short_text",
+                    "label": "Taken By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "taken_at",
+                    "type": "short_text",
+                    "label": "Taken At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_verified_at_intake",
+                    "type": "number",
+                    "label": "Client Verified At Intake",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Photos",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:photos",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Photos",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:photos",
+                                "titleField": "stage",
+                                "limit": 10,
+                                "subtitleField": "angle_label"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "transfers",
+            "title": "Transfers",
+            "icon": "Gem",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in FL-086 · Jewellery Repairs & Valuables Intake.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Transfers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-086-jewellery-repairs-valuables-app",
+                    "table": "transfers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "packet_id": "packet_id",
+                        "transfer_type": "transfer_type",
+                        "from_location": "from_location",
+                        "to_location": "to_location",
+                        "handed_over_by": "handed_over_by",
+                        "received_by": "received_by",
+                        "specialist_name": "specialist_name",
+                        "specialist_ref": "specialist_ref",
+                        "courier_seal_number": "courier_seal_number",
+                        "transfer_status": "transfer_status",
+                        "signed_out_at": "signed_out_at",
+                        "expected_return_date": "expected_return_date",
+                        "returned_at": "returned_at",
+                        "returned_received_by": "returned_received_by",
+                        "condition_notes": "condition_notes",
+                        "return_condition_notes": "return_condition_notes",
+                        "internal_trade_cost_cents": "internal_trade_cost_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-086 · Jewellery Repairs & Valuables Intake application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Transfers",
+                    "description": "Read-only reporting view bound to SQLite table \"transfers\" in FL-086 · Jewellery Repairs & Valuables Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packet_id",
+                    "type": "linked_record",
+                    "label": "Packet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:packets",
+                        "displayFieldIds": [
+                            "packet_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "transfer_type",
+                    "type": "short_text",
+                    "label": "Transfer Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_location",
+                    "type": "short_text",
+                    "label": "From Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_location",
+                    "type": "short_text",
+                    "label": "To Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handed_over_by",
+                    "type": "short_text",
+                    "label": "Handed Over By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "received_by",
+                    "type": "short_text",
+                    "label": "Received By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "specialist_name",
+                    "type": "short_text",
+                    "label": "Specialist Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "specialist_ref",
+                    "type": "short_text",
+                    "label": "Specialist Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "courier_seal_number",
+                    "type": "short_text",
+                    "label": "Courier Seal Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_status",
+                    "type": "short_text",
+                    "label": "Transfer Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_out_at",
+                    "type": "short_text",
+                    "label": "Signed Out At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_return_date",
+                    "type": "date",
+                    "label": "Expected Return Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_at",
+                    "type": "short_text",
+                    "label": "Returned At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_received_by",
+                    "type": "short_text",
+                    "label": "Returned Received By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_notes",
+                    "type": "long_text",
+                    "label": "Condition Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_condition_notes",
+                    "type": "long_text",
+                    "label": "Return Condition Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_trade_cost_cents",
+                    "type": "number",
+                    "label": "Internal Trade Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:transfers",
+                                "titleField": "transfer_type",
+                                "limit": 10,
+                                "subtitleField": "from_location"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "repairs",
+            "title": "Repairs",
+            "icon": "Gem",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"repairs\" in FL-086 · Jewellery Repairs & Valuables Intake.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Repairs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-086-jewellery-repairs-valuables-app",
+                    "table": "repairs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "packet_id": "packet_id",
+                        "service_id": "service_id",
+                        "description": "description",
+                        "agreed_price_cents": "agreed_price_cents",
+                        "internal_trade_cost_cents": "internal_trade_cost_cents",
+                        "requires_specialist": "requires_specialist",
+                        "assigned_to": "assigned_to",
+                        "status": "status",
+                        "client_approved": "client_approved",
+                        "completed_by": "completed_by",
+                        "completed_at": "completed_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-086 · Jewellery Repairs & Valuables Intake application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Repairs",
+                    "description": "Read-only reporting view bound to SQLite table \"repairs\" in FL-086 · Jewellery Repairs & Valuables Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packet_id",
+                    "type": "linked_record",
+                    "label": "Packet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:packets",
+                        "displayFieldIds": [
+                            "packet_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_id",
+                    "type": "linked_record",
+                    "label": "Service",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:services",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_price_cents",
+                    "type": "number",
+                    "label": "Agreed Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_trade_cost_cents",
+                    "type": "number",
+                    "label": "Internal Trade Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_specialist",
+                    "type": "number",
+                    "label": "Requires Specialist",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_to",
+                    "type": "short_text",
+                    "label": "Assigned To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_approved",
+                    "type": "number",
+                    "label": "Client Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Repairs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repairs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Repairs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:repairs",
+                                "titleField": "completed_at",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "releases",
+            "title": "Releases",
+            "icon": "Gem",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in FL-086 · Jewellery Repairs & Valuables Intake.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-086-jewellery-repairs-valuables-app",
+                    "table": "releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "packet_id": "packet_id",
+                        "collector_name": "collector_name",
+                        "id_verified_type": "id_verified_type",
+                        "id_last4": "id_last4",
+                        "comparison_verified": "comparison_verified",
+                        "intake_photo_matched": "intake_photo_matched",
+                        "repairs_verified": "repairs_verified",
+                        "handovers_reviewed": "handovers_reviewed",
+                        "released_by": "released_by",
+                        "release_notes": "release_notes",
+                        "released_at": "released_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-086 · Jewellery Repairs & Valuables Intake application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"releases\" in FL-086 · Jewellery Repairs & Valuables Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packet_id",
+                    "type": "linked_record",
+                    "label": "Packet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:packets",
+                        "displayFieldIds": [
+                            "packet_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "collector_name",
+                    "type": "short_text",
+                    "label": "Collector Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "id_verified_type",
+                    "type": "short_text",
+                    "label": "Id Verified Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "id_last4",
+                    "type": "short_text",
+                    "label": "Id Last4",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comparison_verified",
+                    "type": "number",
+                    "label": "Comparison Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_photo_matched",
+                    "type": "number",
+                    "label": "Intake Photo Matched",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repairs_verified",
+                    "type": "number",
+                    "label": "Repairs Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handovers_reviewed",
+                    "type": "number",
+                    "label": "Handovers Reviewed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_notes",
+                    "type": "long_text",
+                    "label": "Release Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:releases",
+                                "titleField": "collector_name",
+                                "limit": 10,
+                                "subtitleField": "id_verified_type"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Gem",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-086 · Jewellery Repairs & Valuables Intake.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-086-jewellery-repairs-valuables-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "packet_id": "packet_id",
+                        "payment_type": "payment_type",
+                        "method": "method",
+                        "amount_cents": "amount_cents",
+                        "reference": "reference",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-086 · Jewellery Repairs & Valuables Intake application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-086 · Jewellery Repairs & Valuables Intake. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packet_id",
+                    "type": "linked_record",
+                    "label": "Packet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:packets",
+                        "displayFieldIds": [
+                            "packet_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "payment_type",
+                    "type": "short_text",
+                    "label": "Payment Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-086-jewellery-repairs-valuables-app",
+            "name": "FL-086 · Jewellery Repairs & Valuables Intake",
+            "description": "Australian fine jeweller valuables intake, numbered security packet tracking, photo & identifying-feature comparison, specialist handover custody timeline with server-enforced release locks, configurable service menu, printable pre-release handover comparison sheet, and manual deposit/balance ledger.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-086-jewellery-repairs-valuables-forms",
+            "name": "FL-086 · Jewellery Repairs & Valuables Intake Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-086 · Jewellery Repairs & Valuables Intake's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-086-jewellery-repairs-valuables-app",
+                "linkedSoftnAppId": "@packApp:fl-086-jewellery-repairs-valuables-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "services",
+                    "displayName": "Services",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "items",
+                    "displayName": "Items",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "packets",
+                    "displayName": "Packets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "photos",
+                    "displayName": "Photos",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "transfers",
+                    "displayName": "Transfers",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "repairs",
+                    "displayName": "Repairs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "releases",
+                    "displayName": "Releases",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_services",
+                    "kind": "chart",
+                    "name": "Total Services",
+                    "spec": {
+                        "formId": "@pack:services",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_services",
+                    "kind": "chart",
+                    "name": "Services by Category",
+                    "spec": {
+                        "formId": "@pack:services",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_items",
+                    "kind": "chart",
+                    "name": "Total Items",
+                    "spec": {
+                        "formId": "@pack:items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_items",
+                    "kind": "chart",
+                    "name": "Items by Status",
+                    "spec": {
+                        "formId": "@pack:items",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_packets",
+                    "kind": "chart",
+                    "name": "Total Packets",
+                    "spec": {
+                        "formId": "@pack:packets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_photos",
+                    "kind": "chart",
+                    "name": "Total Photos",
+                    "spec": {
+                        "formId": "@pack:photos",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Services",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Services by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:services",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Items by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Packets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:packets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Photos",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:photos",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "packets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "services",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "packets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "photos",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repairs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

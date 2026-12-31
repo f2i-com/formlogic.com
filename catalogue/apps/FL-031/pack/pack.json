@@ -1,0 +1,39 @@
+{
+  "id": "fl-031-removalist-quotes",
+  "slug": "fl-031-removalist-quotes",
+  "catalogueId": "FL-031",
+  "name": "Removalist Quotes & Moving Inventories",
+  "shortName": "Removalist Quotes & Moving Inventories",
+  "description": "Room-by-room household moving inventory with illustrated furniture presets, live cubic-metre truck capacity gauge, synchronised numbered loading checklist, quote revisions, handover exception reports, and manual payment tracking.",
+  "icon": "Truck",
+  "category": "Removals, freight & delivery",
+  "tags": [
+    "moving company",
+    "furniture removals"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-031-removalist-quotes.softn",
+  "softnArchiveSha256": "9cd1cfcace3b1ee265a0638d70c5b30b0adb16812ce40e8edddf0096a902572f",
+  "softnPackAppId": "fl-031-removalist-quotes-app",
+  "formsPackAppId": "fl-031-removalist-quotes-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "vehicles",
+    "moves",
+    "rooms",
+    "items",
+    "quotes",
+    "handovers",
+    "loading_checklist",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

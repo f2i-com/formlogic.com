@@ -1,0 +1,1894 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-022-architectural-drawing-register",
+        "name": "FL-022 · Architectural Drawing Issue Register (SoftN + Reports)",
+        "description": "Architectural drawing control and document transmittal register for Australian studios: drawing revision matrix, issue set composer with immutable issued sheet-list snapshots, superseded copy visibility, per-recipient acknowledgement chasing, historical sheet-list reproduction by issue date, and pure-PHP formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-022",
+            "FL-022",
+            "drawing control",
+            "transmittals",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "projects",
+            "title": "Projects",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"projects\" in FL-022 · Architectural Drawing Issue Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Projects",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-022-architectural-drawing-register-app",
+                    "table": "projects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "project_code": "project_code",
+                        "external_ref_id": "external_ref_id",
+                        "project_name": "project_name",
+                        "client_name": "client_name",
+                        "site_address": "site_address",
+                        "suburb_state": "suburb_state",
+                        "project_stage": "project_stage",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-022 · Architectural Drawing Issue Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Projects",
+                    "description": "Read-only reporting view bound to SQLite table \"projects\" in FL-022 · Architectural Drawing Issue Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_code",
+                    "type": "short_text",
+                    "label": "Project Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_name",
+                    "type": "short_text",
+                    "label": "Project Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_state",
+                    "type": "short_text",
+                    "label": "Suburb State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_stage",
+                    "type": "short_text",
+                    "label": "Project Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Projects by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:projects",
+                                "titleField": "project_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "drawings",
+            "title": "Drawings",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"drawings\" in FL-022 · Architectural Drawing Issue Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Drawings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-022-architectural-drawing-register-app",
+                    "table": "drawings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "project_id": "project_id",
+                        "sheet_number": "sheet_number",
+                        "title": "title",
+                        "discipline": "discipline",
+                        "sheet_size": "sheet_size",
+                        "scale_label": "scale_label",
+                        "current_revision_id": "current_revision_id",
+                        "current_revision_code": "current_revision_code",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-022 · Architectural Drawing Issue Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Drawings",
+                    "description": "Read-only reporting view bound to SQLite table \"drawings\" in FL-022 · Architectural Drawing Issue Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "project_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sheet_number",
+                    "type": "short_text",
+                    "label": "Sheet Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discipline",
+                    "type": "short_text",
+                    "label": "Discipline",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_size",
+                    "type": "short_text",
+                    "label": "Sheet Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_label",
+                    "type": "short_text",
+                    "label": "Scale Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision_id",
+                    "type": "short_text",
+                    "label": "Current Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision_code",
+                    "type": "short_text",
+                    "label": "Current Revision Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Drawings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:drawings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Drawings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:drawings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Drawings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:drawings",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "revisions",
+            "title": "Revisions",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in FL-022 · Architectural Drawing Issue Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-022-architectural-drawing-register-app",
+                    "table": "revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "drawing_id": "drawing_id",
+                        "project_id": "project_id",
+                        "revision_code": "revision_code",
+                        "revision_seq": "revision_seq",
+                        "revision_date": "revision_date",
+                        "title_snapshot": "title_snapshot",
+                        "scale_snapshot": "scale_snapshot",
+                        "sheet_size_snapshot": "sheet_size_snapshot",
+                        "change_summary": "change_summary",
+                        "file_ref": "file_ref",
+                        "drawn_by": "drawn_by",
+                        "checked_by": "checked_by",
+                        "file_checksum": "file_checksum"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-022 · Architectural Drawing Issue Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"revisions\" in FL-022 · Architectural Drawing Issue Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drawing_id",
+                    "type": "linked_record",
+                    "label": "Drawing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:drawings",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "project_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_seq",
+                    "type": "number",
+                    "label": "Revision Seq",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_date",
+                    "type": "date",
+                    "label": "Revision Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_snapshot",
+                    "type": "short_text",
+                    "label": "Title Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_snapshot",
+                    "type": "short_text",
+                    "label": "Scale Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_size_snapshot",
+                    "type": "short_text",
+                    "label": "Sheet Size Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_summary",
+                    "type": "long_text",
+                    "label": "Change Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_ref",
+                    "type": "short_text",
+                    "label": "File Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drawn_by",
+                    "type": "short_text",
+                    "label": "Drawn By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by",
+                    "type": "short_text",
+                    "label": "Checked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_checksum",
+                    "type": "short_text",
+                    "label": "File Checksum",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:revisions",
+                                "titleField": "revision_code",
+                                "limit": 10,
+                                "subtitleField": "revision_seq"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "recipients",
+            "title": "Recipients",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"recipients\" in FL-022 · Architectural Drawing Issue Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Recipients",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-022-architectural-drawing-register-app",
+                    "table": "recipients",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "project_id": "project_id",
+                        "recipient_code": "recipient_code",
+                        "full_name": "full_name",
+                        "organisation": "organisation",
+                        "role_title": "role_title",
+                        "email": "email",
+                        "delivery_format": "delivery_format",
+                        "active": "active",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-022 · Architectural Drawing Issue Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Recipients",
+                    "description": "Read-only reporting view bound to SQLite table \"recipients\" in FL-022 · Architectural Drawing Issue Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "project_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "recipient_code",
+                    "type": "short_text",
+                    "label": "Recipient Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organisation",
+                    "type": "short_text",
+                    "label": "Organisation",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "role_title",
+                    "type": "short_text",
+                    "label": "Role Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_format",
+                    "type": "short_text",
+                    "label": "Delivery Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active",
+                    "type": "number",
+                    "label": "Active",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Recipients",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:recipients",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Recipients",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:recipients",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "email"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "issues",
+            "title": "Issues",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-022 · Architectural Drawing Issue Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Issues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-022-architectural-drawing-register-app",
+                    "table": "issues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "project_id": "project_id",
+                        "owner_user_id": "owner_user_id",
+                        "transmittal_ref": "transmittal_ref",
+                        "issue_title": "issue_title",
+                        "purpose": "purpose",
+                        "issue_date": "issue_date",
+                        "status": "status",
+                        "issued_at": "issued_at",
+                        "issued_by": "issued_by",
+                        "repro_fee_cents": "repro_fee_cents",
+                        "notes": "notes",
+                        "delivery_method": "delivery_method"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-022 · Architectural Drawing Issue Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Issues",
+                    "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-022 · Architectural Drawing Issue Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "project_id",
+                    "type": "linked_record",
+                    "label": "Project",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:projects",
+                        "displayFieldIds": [
+                            "project_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transmittal_ref",
+                    "type": "short_text",
+                    "label": "Transmittal Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_title",
+                    "type": "short_text",
+                    "label": "Issue Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "purpose",
+                    "type": "short_text",
+                    "label": "Purpose",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_date",
+                    "type": "date",
+                    "label": "Issue Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repro_fee_cents",
+                    "type": "number",
+                    "label": "Repro Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_method",
+                    "type": "short_text",
+                    "label": "Delivery Method",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:issues",
+                                "titleField": "transmittal_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "issue-items",
+            "title": "Issue Items",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"issue_items\" in FL-022 · Architectural Drawing Issue Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Issue Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-022-architectural-drawing-register-app",
+                    "table": "issue_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "issue_id": "issue_id",
+                        "drawing_id": "drawing_id",
+                        "revision_id": "revision_id",
+                        "sheet_number_snapshot": "sheet_number_snapshot",
+                        "title_snapshot": "title_snapshot",
+                        "discipline_snapshot": "discipline_snapshot",
+                        "sheet_size_snapshot": "sheet_size_snapshot",
+                        "scale_snapshot": "scale_snapshot",
+                        "revision_code_snapshot": "revision_code_snapshot",
+                        "revision_date_snapshot": "revision_date_snapshot",
+                        "file_ref_snapshot": "file_ref_snapshot",
+                        "copies_count": "copies_count",
+                        "unit_label": "unit_label",
+                        "sort_order": "sort_order"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-022 · Architectural Drawing Issue Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Issue Items",
+                    "description": "Read-only reporting view bound to SQLite table \"issue_items\" in FL-022 · Architectural Drawing Issue Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "transmittal_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "drawing_id",
+                    "type": "linked_record",
+                    "label": "Drawing",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:drawings",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:revisions",
+                        "displayFieldIds": [
+                            "revision_code",
+                            "revision_seq"
+                        ]
+                    }
+                },
+                {
+                    "id": "sheet_number_snapshot",
+                    "type": "short_text",
+                    "label": "Sheet Number Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_snapshot",
+                    "type": "short_text",
+                    "label": "Title Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discipline_snapshot",
+                    "type": "short_text",
+                    "label": "Discipline Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sheet_size_snapshot",
+                    "type": "short_text",
+                    "label": "Sheet Size Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_snapshot",
+                    "type": "short_text",
+                    "label": "Scale Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code_snapshot",
+                    "type": "short_text",
+                    "label": "Revision Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_date_snapshot",
+                    "type": "short_text",
+                    "label": "Revision Date Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_ref_snapshot",
+                    "type": "short_text",
+                    "label": "File Ref Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "copies_count",
+                    "type": "number",
+                    "label": "Copies Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Issue Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issue-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Issue Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:issue-items",
+                                "titleField": "sheet_number_snapshot",
+                                "limit": 10,
+                                "subtitleField": "title_snapshot"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "receipts",
+            "title": "Receipts",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-022 · Architectural Drawing Issue Register.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-022-architectural-drawing-register-app",
+                    "table": "receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "issue_id": "issue_id",
+                        "recipient_id": "recipient_id",
+                        "recipient_name_snapshot": "recipient_name_snapshot",
+                        "organisation_snapshot": "organisation_snapshot",
+                        "role_snapshot": "role_snapshot",
+                        "delivery_format_snapshot": "delivery_format_snapshot",
+                        "status": "status",
+                        "acknowledged_at": "acknowledged_at",
+                        "acknowledged_by": "acknowledged_by",
+                        "chase_count": "chase_count",
+                        "last_chased_at": "last_chased_at",
+                        "notes": "notes",
+                        "acknowledgement_ref": "acknowledgement_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-022 · Architectural Drawing Issue Register application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-022 · Architectural Drawing Issue Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "transmittal_ref",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "recipient_id",
+                    "type": "linked_record",
+                    "label": "Recipient",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:recipients",
+                        "displayFieldIds": [
+                            "full_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "recipient_name_snapshot",
+                    "type": "short_text",
+                    "label": "Recipient Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organisation_snapshot",
+                    "type": "short_text",
+                    "label": "Organisation Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "role_snapshot",
+                    "type": "short_text",
+                    "label": "Role Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_format_snapshot",
+                    "type": "short_text",
+                    "label": "Delivery Format Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_at",
+                    "type": "short_text",
+                    "label": "Acknowledged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_by",
+                    "type": "short_text",
+                    "label": "Acknowledged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chase_count",
+                    "type": "number",
+                    "label": "Chase Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_chased_at",
+                    "type": "short_text",
+                    "label": "Last Chased At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledgement_ref",
+                    "type": "short_text",
+                    "label": "Acknowledgement Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:receipts",
+                                "titleField": "acknowledgement_ref",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-022-architectural-drawing-register-app",
+            "name": "FL-022 · Architectural Drawing Issue Register",
+            "description": "Architectural drawing control and document transmittal register for Australian studios: drawing revision matrix, issue set composer with immutable issued sheet-list snapshots, superseded copy visibility, per-recipient acknowledgement chasing, historical sheet-list reproduction by issue date, and pure-PHP formula-safe CSV exports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-022-architectural-drawing-register-forms",
+            "name": "FL-022 · Architectural Drawing Issue Register Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-022 · Architectural Drawing Issue Register's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-022-architectural-drawing-register-app",
+                "linkedSoftnAppId": "@packApp:fl-022-architectural-drawing-register-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "projects",
+                    "displayName": "Projects",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "drawings",
+                    "displayName": "Drawings",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "revisions",
+                    "displayName": "Revisions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "recipients",
+                    "displayName": "Recipients",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "issues",
+                    "displayName": "Issues",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "issue-items",
+                    "displayName": "Issue Items",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "receipts",
+                    "displayName": "Receipts",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_projects",
+                    "kind": "chart",
+                    "name": "Total Projects",
+                    "spec": {
+                        "formId": "@pack:projects",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_projects",
+                    "kind": "chart",
+                    "name": "Projects by Status",
+                    "spec": {
+                        "formId": "@pack:projects",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_drawings",
+                    "kind": "chart",
+                    "name": "Total Drawings",
+                    "spec": {
+                        "formId": "@pack:drawings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_drawings",
+                    "kind": "chart",
+                    "name": "Drawings by Status",
+                    "spec": {
+                        "formId": "@pack:drawings",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_revisions",
+                    "kind": "chart",
+                    "name": "Total Revisions",
+                    "spec": {
+                        "formId": "@pack:revisions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_recipients",
+                    "kind": "chart",
+                    "name": "Total Recipients",
+                    "spec": {
+                        "formId": "@pack:recipients",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Projects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Projects by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:projects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Drawings",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:drawings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Drawings by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:drawings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Revisions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Recipients",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:recipients",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "drawings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "drawings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "recipients",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "recipients",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issue-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issue-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "projects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "drawings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "drawings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "recipients",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "recipients",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issue-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issue-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

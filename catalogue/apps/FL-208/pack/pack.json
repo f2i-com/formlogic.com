@@ -1,0 +1,38 @@
+{
+  "id": "fl-208-book-editing-manuscript",
+  "slug": "fl-208-book-editing-manuscript",
+  "catalogueId": "FL-208",
+  "name": "Book Editing & Manuscript Delivery",
+  "shortName": "Book Editing & Manuscript Delivery",
+  "description": "Quote book editing from chapter word counts and agreed passes, track staged chapter file deliveries where replacing a chapter file marks only its affected editing pass for review, manage numbered author queries, and export proofreading readiness & manuscript manifests.",
+  "icon": "BookOpen",
+  "category": "Creative production & media",
+  "tags": [
+    "copyediting",
+    "publishing workflow"
+  ],
+  "version": "1.0.1",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-208-book-editing-manuscript.softn",
+  "softnArchiveSha256": "1cc9b741a489629dfa04d9f9c96201499df3cd023aba32d31f4a8ed080404f76",
+  "softnPackAppId": "fl-208-book-editing-manuscript-app",
+  "formsPackAppId": "fl-208-book-editing-manuscript-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "books",
+    "chapters",
+    "deliveries",
+    "passes",
+    "queries",
+    "responses",
+    "style_decisions"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

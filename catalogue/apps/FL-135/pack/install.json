@@ -1,0 +1,1917 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-135-mobile-dog-wash-routes",
+        "name": "FL-135 · Mobile Dog Wash Route Scheduling (SoftN + Reports)",
+        "description": "Mobile hydrobath dog wash van day planner, suburb-grouped household stops, per-pet wash preferences and pricing, water refill breaks, access delay logs, and printable/CSV run sheets ensuring two dogs at one address create two service lines and one travel stop. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-135",
+            "FL-135",
+            "mobile grooming",
+            "dog bath van",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "vans",
+            "title": "Vans",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"vans\" in FL-135 · Mobile Dog Wash Route Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-135-mobile-dog-wash-routes-app",
+                    "table": "vans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "van_code": "van_code",
+                        "name": "name",
+                        "registration": "registration",
+                        "driver_name": "driver_name",
+                        "home_zone": "home_zone",
+                        "assigned_zones_json": "assigned_zones_json",
+                        "water_tank_litres": "water_tank_litres",
+                        "default_callout_fee_cents": "default_callout_fee_cents",
+                        "hourly_operating_cost_cents": "hourly_operating_cost_cents",
+                        "status": "status",
+                        "internal_notes": "internal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-135 · Mobile Dog Wash Route Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vans",
+                    "description": "Read-only reporting view bound to SQLite table \"vans\" in FL-135 · Mobile Dog Wash Route Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "van_code",
+                    "type": "short_text",
+                    "label": "Van Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "registration",
+                    "type": "short_text",
+                    "label": "Registration",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_zone",
+                    "type": "short_text",
+                    "label": "Home Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_zones_json",
+                    "type": "long_text",
+                    "label": "Assigned Zones Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "water_tank_litres",
+                    "type": "number",
+                    "label": "Water Tank Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_callout_fee_cents",
+                    "type": "number",
+                    "label": "Default Callout Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_operating_cost_cents",
+                    "type": "number",
+                    "label": "Hourly Operating Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Vans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vans",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "households",
+            "title": "Households",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in FL-135 · Mobile Dog Wash Route Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Households",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-135-mobile-dog-wash-routes-app",
+                    "table": "households",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "household_code": "household_code",
+                        "contact_name": "contact_name",
+                        "contact_phone": "contact_phone",
+                        "contact_email": "contact_email",
+                        "street_address": "street_address",
+                        "suburb": "suburb",
+                        "postcode": "postcode",
+                        "zone_name": "zone_name",
+                        "access_notes": "access_notes",
+                        "water_tap_available": "water_tap_available",
+                        "power_outlet_available": "power_outlet_available",
+                        "repeat_cadence_weeks": "repeat_cadence_weeks",
+                        "property_photo_url": "property_photo_url",
+                        "registered_date": "registered_date",
+                        "status": "status",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "preferred_day": "preferred_day"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-135 · Mobile Dog Wash Route Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Households",
+                    "description": "Read-only reporting view bound to SQLite table \"households\" in FL-135 · Mobile Dog Wash Route Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_code",
+                    "type": "short_text",
+                    "label": "Household Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes",
+                    "type": "long_text",
+                    "label": "Access Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "water_tap_available",
+                    "type": "number",
+                    "label": "Water Tap Available",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "power_outlet_available",
+                    "type": "number",
+                    "label": "Power Outlet Available",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repeat_cadence_weeks",
+                    "type": "number",
+                    "label": "Repeat Cadence Weeks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "property_photo_url",
+                    "type": "url",
+                    "label": "Property Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registered_date",
+                    "type": "date",
+                    "label": "Registered Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_day",
+                    "type": "short_text",
+                    "label": "Preferred Day",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Households by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:households",
+                                "titleField": "household_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pets",
+            "title": "Pets",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pets\" in FL-135 · Mobile Dog Wash Route Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-135-mobile-dog-wash-routes-app",
+                    "table": "pets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pet_code": "pet_code",
+                        "household_id": "household_id",
+                        "name": "name",
+                        "breed": "breed",
+                        "size_band": "size_band",
+                        "coat_type": "coat_type",
+                        "shampoo_preference": "shampoo_preference",
+                        "behaviour_notes": "behaviour_notes",
+                        "default_service_type": "default_service_type",
+                        "default_duration_minutes": "default_duration_minutes",
+                        "default_water_litres": "default_water_litres",
+                        "default_price_cents": "default_price_cents",
+                        "status": "status",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-135 · Mobile Dog Wash Route Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pets",
+                    "description": "Read-only reporting view bound to SQLite table \"pets\" in FL-135 · Mobile Dog Wash Route Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_code",
+                    "type": "short_text",
+                    "label": "Pet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "household_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "breed",
+                    "type": "short_text",
+                    "label": "Breed",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_band",
+                    "type": "short_text",
+                    "label": "Size Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_type",
+                    "type": "short_text",
+                    "label": "Coat Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shampoo_preference",
+                    "type": "short_text",
+                    "label": "Shampoo Preference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "behaviour_notes",
+                    "type": "long_text",
+                    "label": "Behaviour Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_service_type",
+                    "type": "short_text",
+                    "label": "Default Service Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_duration_minutes",
+                    "type": "number",
+                    "label": "Default Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_water_litres",
+                    "type": "number",
+                    "label": "Default Water Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_price_cents",
+                    "type": "number",
+                    "label": "Default Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pets",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stops",
+            "title": "Stops",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stops\" in FL-135 · Mobile Dog Wash Route Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stops",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-135-mobile-dog-wash-routes-app",
+                    "table": "stops",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "stop_code": "stop_code",
+                        "van_id": "van_id",
+                        "household_id": "household_id",
+                        "route_date": "route_date",
+                        "stop_order": "stop_order",
+                        "arrival_start_min": "arrival_start_min",
+                        "travel_minutes": "travel_minutes",
+                        "access_delay_minutes": "access_delay_minutes",
+                        "access_delay_reason": "access_delay_reason",
+                        "callout_fee_cents": "callout_fee_cents",
+                        "fuel_cost_cents": "fuel_cost_cents",
+                        "status": "status",
+                        "completed_date": "completed_date",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_reference": "payment_reference",
+                        "driver_notes": "driver_notes",
+                        "cancel_reason": "cancel_reason",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-135 · Mobile Dog Wash Route Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stops",
+                    "description": "Read-only reporting view bound to SQLite table \"stops\" in FL-135 · Mobile Dog Wash Route Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stop_code",
+                    "type": "short_text",
+                    "label": "Stop Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "van_id",
+                    "type": "linked_record",
+                    "label": "Van",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vans",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "household_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "route_date",
+                    "type": "date",
+                    "label": "Route Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stop_order",
+                    "type": "number",
+                    "label": "Stop Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_start_min",
+                    "type": "number",
+                    "label": "Arrival Start Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "travel_minutes",
+                    "type": "number",
+                    "label": "Travel Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_delay_minutes",
+                    "type": "number",
+                    "label": "Access Delay Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_delay_reason",
+                    "type": "long_text",
+                    "label": "Access Delay Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "callout_fee_cents",
+                    "type": "number",
+                    "label": "Callout Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fuel_cost_cents",
+                    "type": "number",
+                    "label": "Fuel Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_reference",
+                    "type": "short_text",
+                    "label": "Payment Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_notes",
+                    "type": "long_text",
+                    "label": "Driver Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stops",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stops",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stops by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stops",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stops",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stops",
+                                "titleField": "stop_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bookings",
+            "title": "Bookings",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-135 · Mobile Dog Wash Route Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-135-mobile-dog-wash-routes-app",
+                    "table": "bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booking_code": "booking_code",
+                        "stop_id": "stop_id",
+                        "van_id": "van_id",
+                        "household_id": "household_id",
+                        "pet_id": "pet_id",
+                        "route_date": "route_date",
+                        "service_type": "service_type",
+                        "shampoo_used": "shampoo_used",
+                        "duration_minutes": "duration_minutes",
+                        "water_litres": "water_litres",
+                        "service_price_cents": "service_price_cents",
+                        "product_cost_cents": "product_cost_cents",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "recorded_by": "recorded_by",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "coat_condition_notes": "coat_condition_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-135 · Mobile Dog Wash Route Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-135 · Mobile Dog Wash Route Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stop_id",
+                    "type": "linked_record",
+                    "label": "Stop",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stops",
+                        "displayFieldIds": [
+                            "stop_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "van_id",
+                    "type": "linked_record",
+                    "label": "Van",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vans",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "household_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "route_date",
+                    "type": "date",
+                    "label": "Route Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_type",
+                    "type": "short_text",
+                    "label": "Service Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shampoo_used",
+                    "type": "short_text",
+                    "label": "Shampoo Used",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "water_litres",
+                    "type": "number",
+                    "label": "Water Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_price_cents",
+                    "type": "number",
+                    "label": "Service Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_cost_cents",
+                    "type": "number",
+                    "label": "Product Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_condition_notes",
+                    "type": "long_text",
+                    "label": "Coat Condition Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bookings",
+                                "titleField": "booking_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "breaks",
+            "title": "Breaks",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"breaks\" in FL-135 · Mobile Dog Wash Route Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Breaks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-135-mobile-dog-wash-routes-app",
+                    "table": "breaks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "break_code": "break_code",
+                        "van_id": "van_id",
+                        "route_date": "route_date",
+                        "break_type": "break_type",
+                        "location_label": "location_label",
+                        "start_min": "start_min",
+                        "duration_minutes": "duration_minutes",
+                        "status": "status",
+                        "notes": "notes",
+                        "water_added_litres": "water_added_litres"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-135 · Mobile Dog Wash Route Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Breaks",
+                    "description": "Read-only reporting view bound to SQLite table \"breaks\" in FL-135 · Mobile Dog Wash Route Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "break_code",
+                    "type": "short_text",
+                    "label": "Break Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "van_id",
+                    "type": "linked_record",
+                    "label": "Van",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vans",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "route_date",
+                    "type": "date",
+                    "label": "Route Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "break_type",
+                    "type": "short_text",
+                    "label": "Break Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_label",
+                    "type": "short_text",
+                    "label": "Location Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "water_added_litres",
+                    "type": "number",
+                    "label": "Water Added Litres",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Breaks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:breaks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Breaks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:breaks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Breaks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:breaks",
+                                "titleField": "break_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-135-mobile-dog-wash-routes-app",
+            "name": "FL-135 · Mobile Dog Wash Route Scheduling",
+            "description": "Mobile hydrobath dog wash van day planner, suburb-grouped household stops, per-pet wash preferences and pricing, water refill breaks, access delay logs, and printable/CSV run sheets ensuring two dogs at one address create two service lines and one travel stop.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-135-mobile-dog-wash-routes-forms",
+            "name": "FL-135 · Mobile Dog Wash Route Scheduling Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-135 · Mobile Dog Wash Route Scheduling's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-135-mobile-dog-wash-routes-app",
+                "linkedSoftnAppId": "@packApp:fl-135-mobile-dog-wash-routes-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "vans",
+                    "displayName": "Vans",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "households",
+                    "displayName": "Households",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pets",
+                    "displayName": "Pets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stops",
+                    "displayName": "Stops",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bookings",
+                    "displayName": "Bookings",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "breaks",
+                    "displayName": "Breaks",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_vans",
+                    "kind": "chart",
+                    "name": "Total Vans",
+                    "spec": {
+                        "formId": "@pack:vans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_vans",
+                    "kind": "chart",
+                    "name": "Vans by Status",
+                    "spec": {
+                        "formId": "@pack:vans",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_households",
+                    "kind": "chart",
+                    "name": "Total Households",
+                    "spec": {
+                        "formId": "@pack:households",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_households",
+                    "kind": "chart",
+                    "name": "Households by Status",
+                    "spec": {
+                        "formId": "@pack:households",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_pets",
+                    "kind": "chart",
+                    "name": "Total Pets",
+                    "spec": {
+                        "formId": "@pack:pets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_stops",
+                    "kind": "chart",
+                    "name": "Total Stops",
+                    "spec": {
+                        "formId": "@pack:stops",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Vans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Vans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:vans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Households",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Households by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Pets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Stops",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stops",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "breaks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "breaks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "breaks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "breaks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

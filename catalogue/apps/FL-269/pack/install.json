@@ -1,0 +1,2028 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-269-inter-branch-stock-transfers",
+        "name": "Inter-Branch Stock Transfers (SoftN + Forms)",
+        "description": "Create two-sided stock transfers between retail branches and parts depots. Dispatch sealed cartons from origin, track live in-transit custody by SKU, block duplicate check-in scans, and isolate damaged stock in quarantine.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-269",
+            "stock-transfers",
+            "inter-branch",
+            "in-transit-custody",
+            "carton-dispatch",
+            "quarantine"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "branches",
+            "title": "Branches",
+            "icon": "ArrowLeftRight",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"branches\" in Inter-Branch Stock Transfers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Branches",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-269-inter-branch-stock-transfers-app",
+                    "table": "branches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "branch_code": "branch_code",
+                        "name": "name",
+                        "branch_type": "branch_type",
+                        "address": "address",
+                        "suburb": "suburb",
+                        "state": "state",
+                        "postcode": "postcode",
+                        "manager_name": "manager_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "dispatch_cutoff_time": "dispatch_cutoff_time"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "state"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Branches",
+                    "description": "Synced live to SQLite table \"branches\" in Inter-Branch Stock Transfers. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_type",
+                    "type": "short_text",
+                    "label": "Branch Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "address",
+                    "type": "long_text",
+                    "label": "Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "state",
+                    "type": "short_text",
+                    "label": "State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_name",
+                    "type": "short_text",
+                    "label": "Manager Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_cutoff_time",
+                    "type": "time",
+                    "label": "Dispatch Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Branches by State",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "state",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:branches",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "state"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "transfers",
+            "title": "Transfers",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"transfers\" in Inter-Branch Stock Transfers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Transfers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-269-inter-branch-stock-transfers-app",
+                    "table": "transfers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "transfer_code": "transfer_code",
+                        "origin_branch_id": "origin_branch_id",
+                        "destination_branch_id": "destination_branch_id",
+                        "sku": "sku",
+                        "item_description": "item_description",
+                        "uom": "uom",
+                        "requested_units": "requested_units",
+                        "unit_value_cents": "unit_value_cents",
+                        "sealed_units": "sealed_units",
+                        "dispatched_units": "dispatched_units",
+                        "received_units": "received_units",
+                        "available_units": "available_units",
+                        "quarantined_units": "quarantined_units",
+                        "missing_units": "missing_units",
+                        "in_transit_units": "in_transit_units",
+                        "open_discrepancies_count": "open_discrepancies_count",
+                        "priority": "priority",
+                        "carrier_name": "carrier_name",
+                        "status": "status",
+                        "dispatched_at": "dispatched_at",
+                        "closed_at": "closed_at",
+                        "closed_by": "closed_by",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref",
+                        "carrier_tracking_ref": "carrier_tracking_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Inter-Branch Stock Transfers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Transfers",
+                    "description": "Read-only reporting view bound to SQLite table \"transfers\" in Inter-Branch Stock Transfers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_code",
+                    "type": "short_text",
+                    "label": "Transfer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_branch_id",
+                    "type": "number",
+                    "label": "Origin Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_branch_id",
+                    "type": "number",
+                    "label": "Destination Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_description",
+                    "type": "long_text",
+                    "label": "Item Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uom",
+                    "type": "short_text",
+                    "label": "Uom",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_units",
+                    "type": "number",
+                    "label": "Requested Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_value_cents",
+                    "type": "number",
+                    "label": "Unit Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_units",
+                    "type": "number",
+                    "label": "Sealed Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_units",
+                    "type": "number",
+                    "label": "Dispatched Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_units",
+                    "type": "number",
+                    "label": "Received Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_units",
+                    "type": "number",
+                    "label": "Available Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quarantined_units",
+                    "type": "number",
+                    "label": "Quarantined Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_units",
+                    "type": "number",
+                    "label": "Missing Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "in_transit_units",
+                    "type": "number",
+                    "label": "In Transit Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_discrepancies_count",
+                    "type": "number",
+                    "label": "Open Discrepancies Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_name",
+                    "type": "short_text",
+                    "label": "Carrier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_at",
+                    "type": "short_text",
+                    "label": "Dispatched At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_at",
+                    "type": "short_text",
+                    "label": "Closed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_by",
+                    "type": "short_text",
+                    "label": "Closed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_tracking_ref",
+                    "type": "short_text",
+                    "label": "Carrier Tracking Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Transfers by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:transfers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:transfers",
+                                "titleField": "sku",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dispatches",
+            "title": "Dispatches",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dispatches\" in Inter-Branch Stock Transfers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dispatches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-269-inter-branch-stock-transfers-app",
+                    "table": "dispatches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "transfer_id": "transfer_id",
+                        "origin_branch_id": "origin_branch_id",
+                        "dispatch_code": "dispatch_code",
+                        "manifest_ref": "manifest_ref",
+                        "carrier_name": "carrier_name",
+                        "vehicle_or_connote": "vehicle_or_connote",
+                        "cartons_count": "cartons_count",
+                        "dispatched_units": "dispatched_units",
+                        "dispatched_by": "dispatched_by",
+                        "dispatched_at": "dispatched_at",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Inter-Branch Stock Transfers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dispatches",
+                    "description": "Read-only reporting view bound to SQLite table \"dispatches\" in Inter-Branch Stock Transfers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_id",
+                    "type": "linked_record",
+                    "label": "Transfer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:transfers",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "origin_branch_id",
+                    "type": "number",
+                    "label": "Origin Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_code",
+                    "type": "short_text",
+                    "label": "Dispatch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_ref",
+                    "type": "short_text",
+                    "label": "Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_name",
+                    "type": "short_text",
+                    "label": "Carrier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_or_connote",
+                    "type": "short_text",
+                    "label": "Vehicle Or Connote",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cartons_count",
+                    "type": "number",
+                    "label": "Cartons Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_units",
+                    "type": "number",
+                    "label": "Dispatched Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_by",
+                    "type": "short_text",
+                    "label": "Dispatched By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_at",
+                    "type": "short_text",
+                    "label": "Dispatched At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dispatches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispatches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dispatches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispatches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dispatches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dispatches",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cartons",
+            "title": "Cartons",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cartons\" in Inter-Branch Stock Transfers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cartons",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-269-inter-branch-stock-transfers-app",
+                    "table": "cartons",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "transfer_id": "transfer_id",
+                        "dispatch_id": "dispatch_id",
+                        "carton_code": "carton_code",
+                        "seal_number": "seal_number",
+                        "sku": "sku",
+                        "item_description": "item_description",
+                        "packed_units": "packed_units",
+                        "available_units": "available_units",
+                        "quarantined_units": "quarantined_units",
+                        "missing_units": "missing_units",
+                        "remaining_units": "remaining_units",
+                        "status": "status",
+                        "packed_by": "packed_by",
+                        "dispatched_at": "dispatched_at",
+                        "received_at": "received_at",
+                        "notes": "notes",
+                        "gross_weight_grams": "gross_weight_grams"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Inter-Branch Stock Transfers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cartons",
+                    "description": "Read-only reporting view bound to SQLite table \"cartons\" in Inter-Branch Stock Transfers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_id",
+                    "type": "linked_record",
+                    "label": "Transfer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:transfers",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispatch_id",
+                    "type": "linked_record",
+                    "label": "Dispatch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:dispatches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "carton_code",
+                    "type": "short_text",
+                    "label": "Carton Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_number",
+                    "type": "short_text",
+                    "label": "Seal Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_description",
+                    "type": "long_text",
+                    "label": "Item Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packed_units",
+                    "type": "number",
+                    "label": "Packed Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "available_units",
+                    "type": "number",
+                    "label": "Available Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quarantined_units",
+                    "type": "number",
+                    "label": "Quarantined Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_units",
+                    "type": "number",
+                    "label": "Missing Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_units",
+                    "type": "number",
+                    "label": "Remaining Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packed_by",
+                    "type": "short_text",
+                    "label": "Packed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_at",
+                    "type": "short_text",
+                    "label": "Dispatched At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_at",
+                    "type": "short_text",
+                    "label": "Received At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_weight_grams",
+                    "type": "number",
+                    "label": "Gross Weight Grams",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cartons",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cartons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cartons by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cartons",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cartons",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cartons",
+                                "titleField": "sku",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "receipts",
+            "title": "Receipts",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in Inter-Branch Stock Transfers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-269-inter-branch-stock-transfers-app",
+                    "table": "receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "transfer_id": "transfer_id",
+                        "carton_id": "carton_id",
+                        "dispatch_id": "dispatch_id",
+                        "destination_branch_id": "destination_branch_id",
+                        "scan_ref": "scan_ref",
+                        "seal_intact": "seal_intact",
+                        "good_units": "good_units",
+                        "damaged_units": "damaged_units",
+                        "missing_units": "missing_units",
+                        "total_accounted_units": "total_accounted_units",
+                        "received_by": "received_by",
+                        "received_at": "received_at",
+                        "status": "status",
+                        "reversed_by": "reversed_by",
+                        "reversed_at": "reversed_at",
+                        "reversal_reason": "reversal_reason",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Inter-Branch Stock Transfers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in Inter-Branch Stock Transfers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_id",
+                    "type": "linked_record",
+                    "label": "Transfer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:transfers",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "carton_id",
+                    "type": "linked_record",
+                    "label": "Carton",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cartons",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispatch_id",
+                    "type": "linked_record",
+                    "label": "Dispatch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:dispatches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "destination_branch_id",
+                    "type": "number",
+                    "label": "Destination Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scan_ref",
+                    "type": "short_text",
+                    "label": "Scan Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_intact",
+                    "type": "number",
+                    "label": "Seal Intact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "good_units",
+                    "type": "number",
+                    "label": "Good Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damaged_units",
+                    "type": "number",
+                    "label": "Damaged Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_units",
+                    "type": "number",
+                    "label": "Missing Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_accounted_units",
+                    "type": "number",
+                    "label": "Total Accounted Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_by",
+                    "type": "short_text",
+                    "label": "Received By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_at",
+                    "type": "short_text",
+                    "label": "Received At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_by",
+                    "type": "short_text",
+                    "label": "Reversed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_at",
+                    "type": "short_text",
+                    "label": "Reversed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:receipts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "discrepancies",
+            "title": "Discrepancies",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"discrepancies\" in Inter-Branch Stock Transfers.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Discrepancies",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-269-inter-branch-stock-transfers-app",
+                    "table": "discrepancies",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "transfer_id": "transfer_id",
+                        "carton_id": "carton_id",
+                        "receipt_id": "receipt_id",
+                        "discrepancy_code": "discrepancy_code",
+                        "sku": "sku",
+                        "discrepancy_type": "discrepancy_type",
+                        "affected_units": "affected_units",
+                        "quarantined_units": "quarantined_units",
+                        "missing_units": "missing_units",
+                        "disposition": "disposition",
+                        "status": "status",
+                        "reason": "reason",
+                        "opened_by": "opened_by",
+                        "opened_at": "opened_at",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "resolution_note": "resolution_note",
+                        "claim_ref": "claim_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Inter-Branch Stock Transfers application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Discrepancies",
+                    "description": "Read-only reporting view bound to SQLite table \"discrepancies\" in Inter-Branch Stock Transfers. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_id",
+                    "type": "linked_record",
+                    "label": "Transfer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:transfers",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "carton_id",
+                    "type": "linked_record",
+                    "label": "Carton",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cartons",
+                        "displayFieldIds": [
+                            "sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:receipts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "discrepancy_code",
+                    "type": "short_text",
+                    "label": "Discrepancy Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discrepancy_type",
+                    "type": "short_text",
+                    "label": "Discrepancy Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "affected_units",
+                    "type": "number",
+                    "label": "Affected Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quarantined_units",
+                    "type": "number",
+                    "label": "Quarantined Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_units",
+                    "type": "number",
+                    "label": "Missing Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disposition",
+                    "type": "short_text",
+                    "label": "Disposition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_by",
+                    "type": "short_text",
+                    "label": "Opened By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_at",
+                    "type": "short_text",
+                    "label": "Opened At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_ref",
+                    "type": "short_text",
+                    "label": "Claim Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Discrepancies",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:discrepancies",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Discrepancies by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:discrepancies",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Discrepancies",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:discrepancies",
+                                "titleField": "sku",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-269-inter-branch-stock-transfers-app",
+            "name": "Inter-Branch Stock Transfers",
+            "description": "Create two-sided stock transfers between retail branches and parts depots. Dispatch sealed cartons from origin, track live in-transit custody by SKU, block duplicate check-in scans, and isolate damaged stock in quarantine.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-269-inter-branch-stock-transfers-forms",
+            "name": "Inter-Branch Stock Transfers Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Inter-Branch Stock Transfers's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-269-inter-branch-stock-transfers-app",
+                "linkedSoftnAppId": "@packApp:fl-269-inter-branch-stock-transfers-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "branches",
+                    "displayName": "Branches",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "transfers",
+                    "displayName": "Transfers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dispatches",
+                    "displayName": "Dispatches",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cartons",
+                    "displayName": "Cartons",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "receipts",
+                    "displayName": "Receipts",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "discrepancies",
+                    "displayName": "Discrepancies",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_branches",
+                    "kind": "chart",
+                    "name": "Total Branches",
+                    "spec": {
+                        "formId": "@pack:branches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_branches",
+                    "kind": "chart",
+                    "name": "Branches by State",
+                    "spec": {
+                        "formId": "@pack:branches",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "state",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_transfers",
+                    "kind": "chart",
+                    "name": "Total Transfers",
+                    "spec": {
+                        "formId": "@pack:transfers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_transfers",
+                    "kind": "chart",
+                    "name": "Transfers by Priority",
+                    "spec": {
+                        "formId": "@pack:transfers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "priority",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_dispatches",
+                    "kind": "chart",
+                    "name": "Total Dispatches",
+                    "spec": {
+                        "formId": "@pack:dispatches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_cartons",
+                    "kind": "chart",
+                    "name": "Total Cartons",
+                    "spec": {
+                        "formId": "@pack:cartons",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Branches by State",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "state",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Transfers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Transfers by Priority",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:transfers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Dispatches",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:dispatches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Cartons",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:cartons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cartons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cartons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "discrepancies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "discrepancies",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "transfers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispatches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cartons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cartons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "discrepancies",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "discrepancies",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

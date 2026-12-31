@@ -1,0 +1,2459 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-387-fashion-range-size-curve-planning",
+        "name": "Fashion Range & Size Curve Planning (SoftN + Forms)",
+        "description": "Arrange proposed styles by colour and size, distribute planned runs using store-specific size ratios, show supplier pack-multiple adjustments without silently increasing range budgets, and keep supplier commitments in structured review.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-387"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "ranges",
+            "title": "Ranges",
+            "icon": "Scissors",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"ranges\" in Fashion Range & Size Curve Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Ranges",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-387-fashion-range-size-curve-planning-app",
+                    "table": "ranges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "range_code": "range_code",
+                        "name": "name",
+                        "season_label": "season_label",
+                        "target_drop_date": "target_drop_date",
+                        "review_cutoff_date": "review_cutoff_date",
+                        "buyer_contact_email": "buyer_contact_email",
+                        "lookbook_url": "lookbook_url",
+                        "public_notes": "public_notes",
+                        "fabric_theme_code": "fabric_theme_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Ranges",
+                    "description": "Synced live to SQLite table \"ranges\" in Fashion Range & Size Curve Planning. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "range_code",
+                    "type": "short_text",
+                    "label": "Range Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_label",
+                    "type": "short_text",
+                    "label": "Season Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_drop_date",
+                    "type": "date",
+                    "label": "Target Drop Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_cutoff_date",
+                    "type": "date",
+                    "label": "Review Cutoff Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_contact_email",
+                    "type": "email",
+                    "label": "Buyer Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lookbook_url",
+                    "type": "url",
+                    "label": "Lookbook URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_theme_code",
+                    "type": "short_text",
+                    "label": "Fabric Theme Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Ranges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:ranges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Ranges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:ranges",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "styles",
+            "title": "Styles",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"styles\" in Fashion Range & Size Curve Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Styles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-387-fashion-range-size-curve-planning-app",
+                    "table": "styles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "range_id": "range_id",
+                        "style_code": "style_code",
+                        "name": "name",
+                        "category": "category",
+                        "fabric_composition": "fabric_composition",
+                        "supplier_name": "supplier_name",
+                        "supplier_lead_weeks": "supplier_lead_weeks",
+                        "base_cost_cents": "base_cost_cents",
+                        "rrp_cents": "rrp_cents",
+                        "public_notes": "public_notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "fit_block_ref": "fit_block_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fashion Range & Size Curve Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Styles",
+                    "description": "Read-only reporting view bound to SQLite table \"styles\" in Fashion Range & Size Curve Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "range_id",
+                    "type": "linked_record",
+                    "label": "Range",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:ranges",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "style_code",
+                    "type": "short_text",
+                    "label": "Style Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_composition",
+                    "type": "short_text",
+                    "label": "Fabric Composition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_lead_weeks",
+                    "type": "number",
+                    "label": "Supplier Lead Weeks",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_cost_cents",
+                    "type": "number",
+                    "label": "Base Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rrp_cents",
+                    "type": "number",
+                    "label": "Rrp (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fit_block_ref",
+                    "type": "short_text",
+                    "label": "Fit Block Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Styles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:styles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Styles by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:styles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Styles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:styles",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "supplier_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "colours",
+            "title": "Colours",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"colours\" in Fashion Range & Size Curve Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Colours",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-387-fashion-range-size-curve-planning-app",
+                    "table": "colours",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "range_id": "range_id",
+                        "style_id": "style_id",
+                        "colour_code": "colour_code",
+                        "colour_name": "colour_name",
+                        "swatch_hex": "swatch_hex",
+                        "dye_ref": "dye_ref",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "rrp_cents": "rrp_cents",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "mill_colour_ref": "mill_colour_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fashion Range & Size Curve Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Colours",
+                    "description": "Read-only reporting view bound to SQLite table \"colours\" in Fashion Range & Size Curve Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "range_id",
+                    "type": "linked_record",
+                    "label": "Range",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:ranges",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "style_id",
+                    "type": "linked_record",
+                    "label": "Style",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:styles",
+                        "displayFieldIds": [
+                            "name",
+                            "supplier_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "colour_code",
+                    "type": "short_text",
+                    "label": "Colour Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "swatch_hex",
+                    "type": "short_text",
+                    "label": "Swatch Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dye_ref",
+                    "type": "short_text",
+                    "label": "Dye Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rrp_cents",
+                    "type": "number",
+                    "label": "Rrp (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mill_colour_ref",
+                    "type": "short_text",
+                    "label": "Mill Colour Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Colours",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:colours",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Colours by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:colours",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Colours",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:colours",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "size-curves",
+            "title": "Size Curves",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"size_curves\" in Fashion Range & Size Curve Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Size Curves",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-387-fashion-range-size-curve-planning-app",
+                    "table": "size_curves",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "range_id": "range_id",
+                        "curve_code": "curve_code",
+                        "curve_name": "curve_name",
+                        "store_name": "store_name",
+                        "channel_type": "channel_type",
+                        "sizes_json": "sizes_json",
+                        "size_count": "size_count",
+                        "ratio_sum": "ratio_sum",
+                        "store_viewer_user_id": "store_viewer_user_id",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "size_system_label": "size_system_label"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fashion Range & Size Curve Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Size Curves",
+                    "description": "Read-only reporting view bound to SQLite table \"size_curves\" in Fashion Range & Size Curve Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "range_id",
+                    "type": "linked_record",
+                    "label": "Range",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:ranges",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "curve_code",
+                    "type": "short_text",
+                    "label": "Curve Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "curve_name",
+                    "type": "short_text",
+                    "label": "Curve Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "store_name",
+                    "type": "short_text",
+                    "label": "Store Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_type",
+                    "type": "short_text",
+                    "label": "Channel Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sizes_json",
+                    "type": "long_text",
+                    "label": "Sizes Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_count",
+                    "type": "number",
+                    "label": "Size Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ratio_sum",
+                    "type": "number",
+                    "label": "Ratio Sum",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "store_viewer_user_id",
+                    "type": "short_text",
+                    "label": "Store Viewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_system_label",
+                    "type": "short_text",
+                    "label": "Size System Label",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Size Curves",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:size-curves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Size Curves by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:size-curves",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Size Curves",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:size-curves",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pack-sizes",
+            "title": "Pack Sizes",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pack_sizes\" in Fashion Range & Size Curve Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pack Sizes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-387-fashion-range-size-curve-planning-app",
+                    "table": "pack_sizes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pack_code": "pack_code",
+                        "supplier_name": "supplier_name",
+                        "pack_label": "pack_label",
+                        "pack_multiple": "pack_multiple",
+                        "pack_mode": "pack_mode",
+                        "min_order_units": "min_order_units",
+                        "carton_weight_grams": "carton_weight_grams",
+                        "supplier_contact_email": "supplier_contact_email",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "factory_pack_ref": "factory_pack_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fashion Range & Size Curve Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pack Sizes",
+                    "description": "Read-only reporting view bound to SQLite table \"pack_sizes\" in Fashion Range & Size Curve Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_code",
+                    "type": "short_text",
+                    "label": "Pack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_label",
+                    "type": "short_text",
+                    "label": "Pack Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_multiple",
+                    "type": "number",
+                    "label": "Pack Multiple",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_mode",
+                    "type": "short_text",
+                    "label": "Pack Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_order_units",
+                    "type": "number",
+                    "label": "Min Order Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carton_weight_grams",
+                    "type": "number",
+                    "label": "Carton Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_contact_email",
+                    "type": "email",
+                    "label": "Supplier Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "factory_pack_ref",
+                    "type": "short_text",
+                    "label": "Factory Pack Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pack Sizes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pack-sizes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pack Sizes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pack-sizes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pack Sizes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pack-sizes",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-plans",
+            "title": "Order Plans",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_plans\" in Fashion Range & Size Curve Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Plans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-387-fashion-range-size-curve-planning-app",
+                    "table": "order_plans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "range_id": "range_id",
+                        "plan_code": "plan_code",
+                        "title": "title",
+                        "plan_date": "plan_date",
+                        "target_units_total": "target_units_total",
+                        "active_units_total": "active_units_total",
+                        "planned_cost_cents": "planned_cost_cents",
+                        "active_cost_cents": "active_cost_cents",
+                        "range_budget_cents_snapshot": "range_budget_cents_snapshot",
+                        "over_budget_cents": "over_budget_cents",
+                        "unadjusted_line_count": "unadjusted_line_count",
+                        "currency": "currency",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "review_notes": "review_notes",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "buying_window_ref": "buying_window_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fashion Range & Size Curve Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Plans",
+                    "description": "Read-only reporting view bound to SQLite table \"order_plans\" in Fashion Range & Size Curve Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "range_id",
+                    "type": "linked_record",
+                    "label": "Range",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:ranges",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plan_code",
+                    "type": "short_text",
+                    "label": "Plan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plan_date",
+                    "type": "date",
+                    "label": "Plan Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_units_total",
+                    "type": "number",
+                    "label": "Target Units Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_units_total",
+                    "type": "number",
+                    "label": "Active Units Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_cost_cents",
+                    "type": "number",
+                    "label": "Planned Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_cost_cents",
+                    "type": "number",
+                    "label": "Active Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "range_budget_cents_snapshot",
+                    "type": "number",
+                    "label": "Range Budget (Cents) Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "over_budget_cents",
+                    "type": "number",
+                    "label": "Over Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unadjusted_line_count",
+                    "type": "number",
+                    "label": "Unadjusted Line Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_notes",
+                    "type": "long_text",
+                    "label": "Review Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buying_window_ref",
+                    "type": "short_text",
+                    "label": "Buying Window Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-plans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Order Plans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-plans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Plans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-plans",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-plan-lines",
+            "title": "Order Plan Lines",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_plan_lines\" in Fashion Range & Size Curve Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Plan Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-387-fashion-range-size-curve-planning-app",
+                    "table": "order_plan_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "order_plan_id": "order_plan_id",
+                        "range_id": "range_id",
+                        "style_id": "style_id",
+                        "colour_id": "colour_id",
+                        "size_curve_id": "size_curve_id",
+                        "pack_size_id": "pack_size_id",
+                        "line_code": "line_code",
+                        "planned_units": "planned_units",
+                        "adjustment_mode": "adjustment_mode",
+                        "custom_sizes_json": "custom_sizes_json",
+                        "raw_breakdown_json": "raw_breakdown_json",
+                        "adjusted_breakdown_json": "adjusted_breakdown_json",
+                        "active_units": "active_units",
+                        "unit_delta": "unit_delta",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "planned_cost_cents": "planned_cost_cents",
+                        "active_cost_cents": "active_cost_cents",
+                        "pack_multiple_snapshot": "pack_multiple_snapshot",
+                        "pack_mode_snapshot": "pack_mode_snapshot",
+                        "needs_pack_adjustment": "needs_pack_adjustment",
+                        "moq_shortfall_units": "moq_shortfall_units",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Fashion Range & Size Curve Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Plan Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"order_plan_lines\" in Fashion Range & Size Curve Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_plan_id",
+                    "type": "linked_record",
+                    "label": "Order Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-plans",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "range_id",
+                    "type": "linked_record",
+                    "label": "Range",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:ranges",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "style_id",
+                    "type": "linked_record",
+                    "label": "Style",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:styles",
+                        "displayFieldIds": [
+                            "name",
+                            "supplier_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "colour_id",
+                    "type": "linked_record",
+                    "label": "Colour",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:colours",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "size_curve_id",
+                    "type": "linked_record",
+                    "label": "Size Curve",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:size-curves",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pack_size_id",
+                    "type": "linked_record",
+                    "label": "Pack Size",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pack-sizes",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_units",
+                    "type": "number",
+                    "label": "Planned Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustment_mode",
+                    "type": "short_text",
+                    "label": "Adjustment Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "custom_sizes_json",
+                    "type": "long_text",
+                    "label": "Custom Sizes Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "raw_breakdown_json",
+                    "type": "long_text",
+                    "label": "Raw Breakdown Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "adjusted_breakdown_json",
+                    "type": "long_text",
+                    "label": "Adjusted Breakdown Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "active_units",
+                    "type": "number",
+                    "label": "Active Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_delta",
+                    "type": "number",
+                    "label": "Unit Delta",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_cost_cents",
+                    "type": "number",
+                    "label": "Planned Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_cost_cents",
+                    "type": "number",
+                    "label": "Active Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_multiple_snapshot",
+                    "type": "number",
+                    "label": "Pack Multiple Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_mode_snapshot",
+                    "type": "short_text",
+                    "label": "Pack Mode Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_pack_adjustment",
+                    "type": "number",
+                    "label": "Needs Pack Adjustment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "moq_shortfall_units",
+                    "type": "number",
+                    "label": "Moq Shortfall Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Plan Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-plan-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Plan Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-plan-lines",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "line_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "commitment-snapshots",
+            "title": "Commitment Snapshots",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"commitment_snapshots\" in Fashion Range & Size Curve Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Commitment Snapshots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-387-fashion-range-size-curve-planning-app",
+                    "table": "commitment_snapshots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "order_plan_id": "order_plan_id",
+                        "range_id": "range_id",
+                        "snapshot_code": "snapshot_code",
+                        "revision_no": "revision_no",
+                        "title": "title",
+                        "snapshot_date": "snapshot_date",
+                        "currency": "currency",
+                        "range_budget_cents": "range_budget_cents",
+                        "total_planned_units": "total_planned_units",
+                        "total_active_units": "total_active_units",
+                        "total_active_cost_cents": "total_active_cost_cents",
+                        "over_budget_cents": "over_budget_cents",
+                        "line_count": "line_count",
+                        "status": "status",
+                        "needs_revision": "needs_revision",
+                        "stale_reason": "stale_reason",
+                        "superseded_by_snapshot_id": "superseded_by_snapshot_id",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "generated_by": "generated_by",
+                        "factory_handover_ref": "factory_handover_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Fashion Range & Size Curve Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Commitment Snapshots",
+                    "description": "Read-only reporting view bound to SQLite table \"commitment_snapshots\" in Fashion Range & Size Curve Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_plan_id",
+                    "type": "linked_record",
+                    "label": "Order Plan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:order-plans",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "range_id",
+                    "type": "linked_record",
+                    "label": "Range",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:ranges",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_date",
+                    "type": "date",
+                    "label": "Snapshot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "range_budget_cents",
+                    "type": "number",
+                    "label": "Range Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_planned_units",
+                    "type": "number",
+                    "label": "Total Planned Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_active_units",
+                    "type": "number",
+                    "label": "Total Active Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_active_cost_cents",
+                    "type": "number",
+                    "label": "Total Active Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "over_budget_cents",
+                    "type": "number",
+                    "label": "Over Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_count",
+                    "type": "number",
+                    "label": "Line Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_revision",
+                    "type": "number",
+                    "label": "Needs Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stale_reason",
+                    "type": "long_text",
+                    "label": "Stale Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_snapshot_id",
+                    "type": "number",
+                    "label": "Superseded By Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "generated_by",
+                    "type": "short_text",
+                    "label": "Generated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "factory_handover_ref",
+                    "type": "short_text",
+                    "label": "Factory Handover Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Commitment Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:commitment-snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Commitment Snapshots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:commitment-snapshots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Commitment Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:commitment-snapshots",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-387-fashion-range-size-curve-planning-app",
+            "name": "Fashion Range & Size Curve Planning",
+            "description": "Arrange proposed styles by colour and size, distribute planned runs using store-specific size ratios, show supplier pack-multiple adjustments without silently increasing range budgets, and keep supplier commitments in structured review.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-387-fashion-range-size-curve-planning-forms",
+            "name": "Fashion Range & Size Curve Planning Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Fashion Range & Size Curve Planning's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-387-fashion-range-size-curve-planning-app",
+                "linkedSoftnAppId": "@packApp:fl-387-fashion-range-size-curve-planning-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "ranges",
+                    "displayName": "Ranges",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "styles",
+                    "displayName": "Styles",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "colours",
+                    "displayName": "Colours",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "size-curves",
+                    "displayName": "Size Curves",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pack-sizes",
+                    "displayName": "Pack Sizes",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-plans",
+                    "displayName": "Order Plans",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-plan-lines",
+                    "displayName": "Order Plan Lines",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "commitment-snapshots",
+                    "displayName": "Commitment Snapshots",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_ranges",
+                    "kind": "chart",
+                    "name": "Total Ranges",
+                    "spec": {
+                        "formId": "@pack:ranges",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_styles",
+                    "kind": "chart",
+                    "name": "Total Styles",
+                    "spec": {
+                        "formId": "@pack:styles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_styles",
+                    "kind": "chart",
+                    "name": "Styles by Category",
+                    "spec": {
+                        "formId": "@pack:styles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_colours",
+                    "kind": "chart",
+                    "name": "Total Colours",
+                    "spec": {
+                        "formId": "@pack:colours",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_size_curves",
+                    "kind": "chart",
+                    "name": "Total Size Curves",
+                    "spec": {
+                        "formId": "@pack:size-curves",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Ranges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:ranges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Styles",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:styles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Styles by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:styles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Colours",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:colours",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Size Curves",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:size-curves",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "ranges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ranges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ranges",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "ranges",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "styles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "styles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "colours",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "colours",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "size-curves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "size-curves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pack-sizes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pack-sizes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-plan-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-plan-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "commitment-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "commitment-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "ranges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ranges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "styles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "styles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "colours",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "colours",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "size-curves",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "size-curves",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pack-sizes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pack-sizes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-plans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-plans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-plan-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-plan-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "commitment-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "commitment-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

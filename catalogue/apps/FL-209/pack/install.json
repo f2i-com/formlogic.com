@@ -1,0 +1,2400 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-209-advertising-insertion-orders",
+        "name": "FL-209 · Advertising Space & Insertion Orders (SoftN + Reports)",
+        "description": "Publishing ad-traffic and insertion order workspace featuring a visual Issue Flatplan with authoritative full-page / half-page / quarter-page slot-geometry exclusivity, missing-creative production queue with preflight approvals, post-placement advertiser evidence sheets, manual order invoicing, isolated Advertiser Portal with masked flatplan availability, and pure-PHP formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-209",
+            "FL-209",
+            "media sales",
+            "ad placements",
+            "insertion orders",
+            "flatplan",
+            "publishing",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "issues",
+            "title": "Issues",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-209 · Advertising Space & Insertion Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Issues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-209-advertising-insertion-orders-app",
+                    "table": "issues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "issue_code": "issue_code",
+                        "publication_name": "publication_name",
+                        "edition_type": "edition_type",
+                        "issue_title": "issue_title",
+                        "volume_issue": "volume_issue",
+                        "publish_date": "publish_date",
+                        "booking_deadline": "booking_deadline",
+                        "artwork_deadline": "artwork_deadline",
+                        "total_pages": "total_pages",
+                        "theme_summary": "theme_summary",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner",
+                        "print_spec_profile": "print_spec_profile"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-209 · Advertising Space & Insertion Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Issues",
+                    "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-209 · Advertising Space & Insertion Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_code",
+                    "type": "short_text",
+                    "label": "Issue Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "publication_name",
+                    "type": "short_text",
+                    "label": "Publication Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_type",
+                    "type": "short_text",
+                    "label": "Edition Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_title",
+                    "type": "short_text",
+                    "label": "Issue Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "volume_issue",
+                    "type": "short_text",
+                    "label": "Volume Issue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publish_date",
+                    "type": "date",
+                    "label": "Publish Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_deadline",
+                    "type": "short_text",
+                    "label": "Booking Deadline",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_deadline",
+                    "type": "short_text",
+                    "label": "Artwork Deadline",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_pages",
+                    "type": "number",
+                    "label": "Total Pages",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "theme_summary",
+                    "type": "long_text",
+                    "label": "Theme Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "print_spec_profile",
+                    "type": "short_text",
+                    "label": "Print Spec Profile",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:issues",
+                                "titleField": "issue_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "positions",
+            "title": "Positions",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"positions\" in FL-209 · Advertising Space & Insertion Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Positions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-209-advertising-insertion-orders-app",
+                    "table": "positions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "position_code": "position_code",
+                        "name": "name",
+                        "slot_geometry": "slot_geometry",
+                        "edition_scope": "edition_scope",
+                        "trim_width_mm": "trim_width_mm",
+                        "trim_height_mm": "trim_height_mm",
+                        "bleed_mm": "bleed_mm",
+                        "rate_card_cents": "rate_card_cents",
+                        "floor_rate_cents": "floor_rate_cents",
+                        "is_premium_cover": "is_premium_cover",
+                        "description": "description",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-209 · Advertising Space & Insertion Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Positions",
+                    "description": "Read-only reporting view bound to SQLite table \"positions\" in FL-209 · Advertising Space & Insertion Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "position_code",
+                    "type": "short_text",
+                    "label": "Position Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_geometry",
+                    "type": "short_text",
+                    "label": "Slot Geometry",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "edition_scope",
+                    "type": "short_text",
+                    "label": "Edition Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trim_width_mm",
+                    "type": "number",
+                    "label": "Trim Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trim_height_mm",
+                    "type": "number",
+                    "label": "Trim Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bleed_mm",
+                    "type": "number",
+                    "label": "Bleed Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_card_cents",
+                    "type": "number",
+                    "label": "Rate Card (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_rate_cents",
+                    "type": "number",
+                    "label": "Floor Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_premium_cover",
+                    "type": "number",
+                    "label": "Is Premium Cover",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Positions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:positions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Positions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:positions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Positions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:positions",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "advertisers",
+            "title": "Advertisers",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"advertisers\" in FL-209 · Advertising Space & Insertion Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Advertisers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-209-advertising-insertion-orders-app",
+                    "table": "advertisers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "advertiser_code": "advertiser_code",
+                        "company_name": "company_name",
+                        "agency_name": "agency_name",
+                        "owner_user_id": "owner_user_id",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "billing_email": "billing_email",
+                        "billing_abn": "billing_abn",
+                        "payment_terms_days": "payment_terms_days",
+                        "default_discount_bps": "default_discount_bps",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-209 · Advertising Space & Insertion Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Advertisers",
+                    "description": "Read-only reporting view bound to SQLite table \"advertisers\" in FL-209 · Advertising Space & Insertion Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "advertiser_code",
+                    "type": "short_text",
+                    "label": "Advertiser Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "company_name",
+                    "type": "short_text",
+                    "label": "Company Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agency_name",
+                    "type": "short_text",
+                    "label": "Agency Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_email",
+                    "type": "email",
+                    "label": "Billing Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_abn",
+                    "type": "short_text",
+                    "label": "Billing ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_terms_days",
+                    "type": "number",
+                    "label": "Payment Terms Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_discount_bps",
+                    "type": "number",
+                    "label": "Default Discount Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Advertisers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:advertisers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Advertisers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:advertisers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Advertisers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:advertisers",
+                                "titleField": "advertiser_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-209 · Advertising Space & Insertion Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-209-advertising-insertion-orders-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_code": "order_code",
+                        "issue_id": "issue_id",
+                        "position_id": "position_id",
+                        "advertiser_id": "advertiser_id",
+                        "owner_user_id": "owner_user_id",
+                        "page_number": "page_number",
+                        "slot_geometry": "slot_geometry",
+                        "campaign_name": "campaign_name",
+                        "sales_rep_name": "sales_rep_name",
+                        "hold_expires_date": "hold_expires_date",
+                        "artwork_due_date": "artwork_due_date",
+                        "confirmed_at": "confirmed_at",
+                        "placed_at": "placed_at",
+                        "gross_rate_cents": "gross_rate_cents",
+                        "discount_cents": "discount_cents",
+                        "agency_commission_cents": "agency_commission_cents",
+                        "gst_cents": "gst_cents",
+                        "net_total_cents": "net_total_cents",
+                        "purchase_order_ref": "purchase_order_ref",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner",
+                        "billing_status": "billing_status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-209 · Advertising Space & Insertion Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-209 · Advertising Space & Insertion Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_code",
+                    "type": "short_text",
+                    "label": "Order Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "issue_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "position_id",
+                    "type": "linked_record",
+                    "label": "Position",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:positions",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "advertiser_id",
+                    "type": "linked_record",
+                    "label": "Advertiser",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:advertisers",
+                        "displayFieldIds": [
+                            "advertiser_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "page_number",
+                    "type": "number",
+                    "label": "Page Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_geometry",
+                    "type": "short_text",
+                    "label": "Slot Geometry",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_name",
+                    "type": "short_text",
+                    "label": "Campaign Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sales_rep_name",
+                    "type": "short_text",
+                    "label": "Sales Rep Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_expires_date",
+                    "type": "date",
+                    "label": "Hold Expires Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_due_date",
+                    "type": "date",
+                    "label": "Artwork Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placed_at",
+                    "type": "short_text",
+                    "label": "Placed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_rate_cents",
+                    "type": "number",
+                    "label": "Gross Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discount_cents",
+                    "type": "number",
+                    "label": "Discount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agency_commission_cents",
+                    "type": "number",
+                    "label": "Agency Commission (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_total_cents",
+                    "type": "number",
+                    "label": "Net Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "purchase_order_ref",
+                    "type": "short_text",
+                    "label": "Purchase Order Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_status",
+                    "type": "short_text",
+                    "label": "Billing Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "order_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "artwork",
+            "title": "Artwork",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"artwork\" in FL-209 · Advertising Space & Insertion Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Artwork",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-209-advertising-insertion-orders-app",
+                    "table": "artwork",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "artwork_code": "artwork_code",
+                        "order_id": "order_id",
+                        "issue_id": "issue_id",
+                        "advertiser_id": "advertiser_id",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner",
+                        "file_name": "file_name",
+                        "file_url": "file_url",
+                        "file_format": "file_format",
+                        "colour_space": "colour_space",
+                        "dpi": "dpi",
+                        "width_mm": "width_mm",
+                        "height_mm": "height_mm",
+                        "has_bleed": "has_bleed",
+                        "revision_no": "revision_no",
+                        "submitted_at": "submitted_at",
+                        "approved_at": "approved_at",
+                        "preflight_notes": "preflight_notes",
+                        "advertiser_notes": "advertiser_notes",
+                        "internal_notes": "internal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-209 · Advertising Space & Insertion Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Artwork",
+                    "description": "Read-only reporting view bound to SQLite table \"artwork\" in FL-209 · Advertising Space & Insertion Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_code",
+                    "type": "short_text",
+                    "label": "Artwork Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "issue_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "advertiser_id",
+                    "type": "linked_record",
+                    "label": "Advertiser",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:advertisers",
+                        "displayFieldIds": [
+                            "advertiser_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_name",
+                    "type": "short_text",
+                    "label": "File Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_url",
+                    "type": "url",
+                    "label": "File URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_format",
+                    "type": "short_text",
+                    "label": "File Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_space",
+                    "type": "short_text",
+                    "label": "Colour Space",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dpi",
+                    "type": "number",
+                    "label": "Dpi",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_bleed",
+                    "type": "number",
+                    "label": "Has Bleed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_at",
+                    "type": "short_text",
+                    "label": "Submitted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preflight_notes",
+                    "type": "long_text",
+                    "label": "Preflight Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "advertiser_notes",
+                    "type": "long_text",
+                    "label": "Advertiser Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Artwork",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:artwork",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Artwork by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:artwork",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Artwork",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:artwork",
+                                "titleField": "artwork_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "proofs",
+            "title": "Proofs",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"proofs\" in FL-209 · Advertising Space & Insertion Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Proofs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-209-advertising-insertion-orders-app",
+                    "table": "proofs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "proof_code": "proof_code",
+                        "order_id": "order_id",
+                        "issue_id": "issue_id",
+                        "advertiser_id": "advertiser_id",
+                        "owner_user_id": "owner_user_id",
+                        "page_number": "page_number",
+                        "placement_verified_date": "placement_verified_date",
+                        "tearsheet_ref": "tearsheet_ref",
+                        "evidence_url": "evidence_url",
+                        "circulation_note": "circulation_note",
+                        "sent_at": "sent_at",
+                        "acknowledged_at": "acknowledged_at",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner",
+                        "delivery_channel": "delivery_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-209 · Advertising Space & Insertion Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Proofs",
+                    "description": "Read-only reporting view bound to SQLite table \"proofs\" in FL-209 · Advertising Space & Insertion Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_code",
+                    "type": "short_text",
+                    "label": "Proof Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "issue_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "advertiser_id",
+                    "type": "linked_record",
+                    "label": "Advertiser",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:advertisers",
+                        "displayFieldIds": [
+                            "advertiser_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "page_number",
+                    "type": "number",
+                    "label": "Page Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_verified_date",
+                    "type": "date",
+                    "label": "Placement Verified Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tearsheet_ref",
+                    "type": "short_text",
+                    "label": "Tearsheet Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_url",
+                    "type": "url",
+                    "label": "Evidence URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "circulation_note",
+                    "type": "short_text",
+                    "label": "Circulation Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sent_at",
+                    "type": "short_text",
+                    "label": "Sent At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_at",
+                    "type": "short_text",
+                    "label": "Acknowledged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_channel",
+                    "type": "short_text",
+                    "label": "Delivery Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Proofs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proofs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Proofs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proofs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Proofs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:proofs",
+                                "titleField": "proof_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-invoices",
+            "title": "Order Invoices",
+            "icon": "Newspaper",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_invoices\" in FL-209 · Advertising Space & Insertion Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Invoices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-209-advertising-insertion-orders-app",
+                    "table": "order_invoices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "invoice_code": "invoice_code",
+                        "order_id": "order_id",
+                        "issue_id": "issue_id",
+                        "advertiser_id": "advertiser_id",
+                        "owner_user_id": "owner_user_id",
+                        "subtotal_cents": "subtotal_cents",
+                        "discount_cents": "discount_cents",
+                        "agency_commission_cents": "agency_commission_cents",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "paid_cents": "paid_cents",
+                        "due_date": "due_date",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "archived_by_owner": "archived_by_owner"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-209 · Advertising Space & Insertion Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Invoices",
+                    "description": "Read-only reporting view bound to SQLite table \"order_invoices\" in FL-209 · Advertising Space & Insertion Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_code",
+                    "type": "short_text",
+                    "label": "Invoice Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "issue_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "advertiser_id",
+                    "type": "linked_record",
+                    "label": "Advertiser",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:advertisers",
+                        "displayFieldIds": [
+                            "advertiser_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discount_cents",
+                    "type": "number",
+                    "label": "Discount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agency_commission_cents",
+                    "type": "number",
+                    "label": "Agency Commission (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "archived_by_owner",
+                    "type": "number",
+                    "label": "Archived By Owner",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-invoices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Order Invoices by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-invoices",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Invoices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-invoices",
+                                "titleField": "invoice_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-209-advertising-insertion-orders-app",
+            "name": "FL-209 · Advertising Space & Insertion Orders",
+            "description": "Publishing ad-traffic and insertion order workspace featuring a visual Issue Flatplan with authoritative full-page / half-page / quarter-page slot-geometry exclusivity, missing-creative production queue with preflight approvals, post-placement advertiser evidence sheets, manual order invoicing, isolated Advertiser Portal with masked flatplan availability, and pure-PHP formula-safe CSV exports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-209-advertising-insertion-orders-forms",
+            "name": "FL-209 · Advertising Space & Insertion Orders Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-209 · Advertising Space & Insertion Orders's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-209-advertising-insertion-orders-app",
+                "linkedSoftnAppId": "@packApp:fl-209-advertising-insertion-orders-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "issues",
+                    "displayName": "Issues",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "positions",
+                    "displayName": "Positions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "advertisers",
+                    "displayName": "Advertisers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "artwork",
+                    "displayName": "Artwork",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "proofs",
+                    "displayName": "Proofs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-invoices",
+                    "displayName": "Order Invoices",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_issues",
+                    "kind": "chart",
+                    "name": "Total Issues",
+                    "spec": {
+                        "formId": "@pack:issues",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_issues",
+                    "kind": "chart",
+                    "name": "Issues by Status",
+                    "spec": {
+                        "formId": "@pack:issues",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_positions",
+                    "kind": "chart",
+                    "name": "Total Positions",
+                    "spec": {
+                        "formId": "@pack:positions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_positions",
+                    "kind": "chart",
+                    "name": "Positions by Status",
+                    "spec": {
+                        "formId": "@pack:positions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_advertisers",
+                    "kind": "chart",
+                    "name": "Total Advertisers",
+                    "spec": {
+                        "formId": "@pack:advertisers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_orders",
+                    "kind": "chart",
+                    "name": "Total Orders",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Positions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:positions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Positions by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:positions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Advertisers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:advertisers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "advertisers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "advertisers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "artwork",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "artwork",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proofs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proofs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-invoices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-invoices",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "advertisers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "advertisers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "artwork",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "artwork",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proofs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proofs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-invoices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-invoices",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

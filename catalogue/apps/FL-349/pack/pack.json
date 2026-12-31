@@ -1,0 +1,66 @@
+{
+    "id": "fl-349-mine-conveyor-belt-roll-splice-history",
+    "slug": "fl-349-mine-conveyor-belt-roll-splice-history",
+    "catalogueId": "FL-349",
+    "name": "Mine Conveyor Belt Roll & Splice History",
+    "shortName": "Mine Conveyor Belt Roll & Splice History",
+    "description": "Track belt roll lengths from store to installed positions and record each joint, repair and removed section. Show a dated strip diagram and the original roll behind any segment.",
+    "icon": "Workflow",
+    "category": "Mine and quarry operations",
+    "tags": [
+        "fl-349"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-349-mine-conveyor-belt-roll-splice-history.softn",
+    "softnArchiveSha256": "c67325325109e4a7bfddbe4d0548c88342df50cbf2542580ba68237042232d1c",
+    "softnPackAppId": "fl-349-mine-conveyor-belt-roll-splice-history-app",
+    "formsPackAppId": "fl-349-mine-conveyor-belt-roll-splice-history-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Perth",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "expectedRows": {
+            "conveyors": 2,
+            "belt_rolls": 3,
+            "belt_segments": 6,
+            "installations": 6,
+            "joints": 5,
+            "removals": 1,
+            "offcuts": 2,
+            "handover_sheets": 1
+        }
+    },
+    "tables": [
+        "conveyors",
+        "belt_rolls",
+        "belt_segments",
+        "installations",
+        "joints",
+        "removals",
+        "offcuts",
+        "handover_sheets"
+    ],
+    "writableTables": [
+        "conveyors"
+    ],
+    "formCount": 8,
+    "appCount": 2,
+    "screenshots": []
+}

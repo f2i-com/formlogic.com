@@ -1,0 +1,41 @@
+{
+  "id": "fl-189-fundraising-pledges-benefits",
+  "slug": "fl-189-fundraising-pledges-benefits",
+  "catalogueId": "FL-189",
+  "name": "Fundraising Pledges & Sponsorship Benefits",
+  "shortName": "Fundraising Pledges & Sponsorship Benefits",
+  "description": "Fundraisers record pledged amounts, instalments and promised sponsor recognition. Staff assign logo placement, acknowledgements and event tickets to owners. A progress report compares money received with promises and shows benefits still owed to each supporter.",
+  "icon": "HeartHandshake",
+  "category": "Community organisations & membership",
+  "tags": [
+    "nonprofit sponsorship",
+    "donor commitments",
+    "fundraising pledges",
+    "sponsor benefits"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-189-fundraising-pledges-benefits.softn",
+  "softnArchiveSha256": "c91bf753269dc6ca9989c8198f0477fd4f752159223c0f330ae918189669d672",
+  "softnPackAppId": "fl-189-fundraising-pledges-benefits-app",
+  "formsPackAppId": "fl-189-fundraising-pledges-benefits-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "campaigns",
+    "benefit_tiers",
+    "benefits",
+    "supporters",
+    "pledges",
+    "receipts",
+    "fulfilments",
+    "pledge_instalments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

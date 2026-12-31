@@ -1,0 +1,1779 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-359-reception-answer-review-expiry",
+        "name": "Reception Answer Review & Expiry (SoftN + Forms)",
+        "description": "Collect unanswered reception questions, group caller examples, assign content owners, publish branch-scoped approved answers with explicit review and expiry dates, block expired replies with review prompts, and freeze published front-desk answer packs.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-359",
+            "reception-answers",
+            "knowledge-review",
+            "answer-expiry",
+            "branch-scope",
+            "reception-and-customer-contact"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "branches",
+            "title": "Branches",
+            "icon": "ClipboardCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"branches\" in Reception Answer Review & Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Branches",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-359-reception-answer-review-expiry-app",
+                    "table": "branches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "branch_code": "branch_code",
+                        "branch_name": "branch_name",
+                        "region": "region",
+                        "timezone": "timezone",
+                        "reception_lead": "reception_lead",
+                        "desk_phone_ext": "desk_phone_ext",
+                        "handbook_url": "handbook_url",
+                        "notes": "notes",
+                        "site_ref": "site_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Branches",
+                    "description": "Synced live to SQLite table \"branches\" in Reception Answer Review & Expiry. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_name",
+                    "type": "short_text",
+                    "label": "Branch Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region",
+                    "type": "short_text",
+                    "label": "Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "timezone",
+                    "type": "short_text",
+                    "label": "Timezone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reception_lead",
+                    "type": "short_text",
+                    "label": "Reception Lead",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "desk_phone_ext",
+                    "type": "phone",
+                    "label": "Desk Phone Ext",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handbook_url",
+                    "type": "url",
+                    "label": "Handbook URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_ref",
+                    "type": "short_text",
+                    "label": "Site Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:branches",
+                                "titleField": "branch_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "questions",
+            "title": "Questions",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"questions\" in Reception Answer Review & Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Questions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-359-reception-answer-review-expiry-app",
+                    "table": "questions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "question_code": "question_code",
+                        "topic_title": "topic_title",
+                        "category": "category",
+                        "canonical_question": "canonical_question",
+                        "owner_name": "owner_name",
+                        "default_review_cycle_days": "default_review_cycle_days",
+                        "examples_count": "examples_count",
+                        "active_answers_count": "active_answers_count",
+                        "status": "status",
+                        "notes": "notes",
+                        "taxonomy_ref": "taxonomy_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Reception Answer Review & Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Questions",
+                    "description": "Read-only reporting view bound to SQLite table \"questions\" in Reception Answer Review & Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "question_code",
+                    "type": "short_text",
+                    "label": "Question Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "topic_title",
+                    "type": "short_text",
+                    "label": "Topic Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "canonical_question",
+                    "type": "short_text",
+                    "label": "Canonical Question",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "default_review_cycle_days",
+                    "type": "number",
+                    "label": "Default Review Cycle Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "examples_count",
+                    "type": "number",
+                    "label": "Examples Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_answers_count",
+                    "type": "number",
+                    "label": "Active Answers Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "taxonomy_ref",
+                    "type": "short_text",
+                    "label": "Taxonomy Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Questions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:questions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Questions by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:questions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Questions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:questions",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "enquiry-examples",
+            "title": "Enquiry Examples",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"enquiry_examples\" in Reception Answer Review & Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Enquiry Examples",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-359-reception-answer-review-expiry-app",
+                    "table": "enquiry_examples",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "example_code": "example_code",
+                        "question_id": "question_id",
+                        "branch_id": "branch_id",
+                        "caller_phrasing": "caller_phrasing",
+                        "enquiry_channel": "enquiry_channel",
+                        "received_date": "received_date",
+                        "logged_by": "logged_by",
+                        "status": "status",
+                        "dismiss_reason": "dismiss_reason",
+                        "notes": "notes",
+                        "call_log_ref": "call_log_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Reception Answer Review & Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Enquiry Examples",
+                    "description": "Read-only reporting view bound to SQLite table \"enquiry_examples\" in Reception Answer Review & Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "example_code",
+                    "type": "short_text",
+                    "label": "Example Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "question_id",
+                    "type": "linked_record",
+                    "label": "Question",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:questions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "caller_phrasing",
+                    "type": "short_text",
+                    "label": "Caller Phrasing",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_channel",
+                    "type": "short_text",
+                    "label": "Enquiry Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "logged_by",
+                    "type": "short_text",
+                    "label": "Logged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dismiss_reason",
+                    "type": "long_text",
+                    "label": "Dismiss Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "call_log_ref",
+                    "type": "short_text",
+                    "label": "Call Log Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Enquiry Examples",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enquiry-examples",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Enquiry Examples by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:enquiry-examples",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Enquiry Examples",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:enquiry-examples",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "answers",
+            "title": "Answers",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"answers\" in Reception Answer Review & Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Answers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-359-reception-answer-review-expiry-app",
+                    "table": "answers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "answer_code": "answer_code",
+                        "question_id": "question_id",
+                        "scope_type": "scope_type",
+                        "branch_id": "branch_id",
+                        "scope_key": "scope_key",
+                        "revision_no": "revision_no",
+                        "answer_text": "answer_text",
+                        "caller_guidance": "caller_guidance",
+                        "source_reference": "source_reference",
+                        "owner_name": "owner_name",
+                        "review_cycle_days": "review_cycle_days",
+                        "effective_date": "effective_date",
+                        "review_due_date": "review_due_date",
+                        "expiry_date": "expiry_date",
+                        "status": "status",
+                        "submitted_at": "submitted_at",
+                        "submitted_by": "submitted_by",
+                        "approved_at": "approved_at",
+                        "approved_by": "approved_by",
+                        "rejected_at": "rejected_at",
+                        "rejected_by": "rejected_by",
+                        "decision_notes": "decision_notes",
+                        "terms_invalidated_at": "terms_invalidated_at",
+                        "publish_snapshot_json": "publish_snapshot_json",
+                        "notes": "notes",
+                        "policy_doc_ref": "policy_doc_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Reception Answer Review & Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Answers",
+                    "description": "Read-only reporting view bound to SQLite table \"answers\" in Reception Answer Review & Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "answer_code",
+                    "type": "short_text",
+                    "label": "Answer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "question_id",
+                    "type": "linked_record",
+                    "label": "Question",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:questions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scope_type",
+                    "type": "short_text",
+                    "label": "Scope Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scope_key",
+                    "type": "short_text",
+                    "label": "Scope Key",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "answer_text",
+                    "type": "short_text",
+                    "label": "Answer Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "caller_guidance",
+                    "type": "short_text",
+                    "label": "Caller Guidance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_reference",
+                    "type": "short_text",
+                    "label": "Source Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_cycle_days",
+                    "type": "number",
+                    "label": "Review Cycle Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "review_due_date",
+                    "type": "date",
+                    "label": "Review Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_at",
+                    "type": "short_text",
+                    "label": "Submitted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_by",
+                    "type": "short_text",
+                    "label": "Submitted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_at",
+                    "type": "short_text",
+                    "label": "Rejected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_by",
+                    "type": "short_text",
+                    "label": "Rejected By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "terms_invalidated_at",
+                    "type": "short_text",
+                    "label": "Terms Invalidated At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publish_snapshot_json",
+                    "type": "long_text",
+                    "label": "Publish Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "policy_doc_ref",
+                    "type": "short_text",
+                    "label": "Policy Doc Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Answers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:answers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Answers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:answers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Answers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:answers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "review-events",
+            "title": "Review Events",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"review_events\" in Reception Answer Review & Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Review Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-359-reception-answer-review-expiry-app",
+                    "table": "review_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "event_code": "event_code",
+                        "question_id": "question_id",
+                        "answer_id": "answer_id",
+                        "branch_id": "branch_id",
+                        "revision_no": "revision_no",
+                        "event_type": "event_type",
+                        "event_date": "event_date",
+                        "reviewer_id": "reviewer_id",
+                        "previous_expiry_date": "previous_expiry_date",
+                        "new_expiry_date": "new_expiry_date",
+                        "rationale": "rationale",
+                        "signoff_ref": "signoff_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Reception Answer Review & Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Review Events",
+                    "description": "Read-only reporting view bound to SQLite table \"review_events\" in Reception Answer Review & Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "question_id",
+                    "type": "linked_record",
+                    "label": "Question",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:questions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "answer_id",
+                    "type": "linked_record",
+                    "label": "Answer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:answers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_id",
+                    "type": "short_text",
+                    "label": "Reviewer",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_expiry_date",
+                    "type": "date",
+                    "label": "Previous Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "new_expiry_date",
+                    "type": "date",
+                    "label": "New Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rationale",
+                    "type": "short_text",
+                    "label": "Rationale",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_ref",
+                    "type": "short_text",
+                    "label": "Signoff Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Review Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:review-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Review Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:review-events",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "event_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "answer-packs",
+            "title": "Answer Packs",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"answer_packs\" in Reception Answer Review & Expiry.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Answer Packs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-359-reception-answer-review-expiry-app",
+                    "table": "answer_packs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pack_code": "pack_code",
+                        "pack_title": "pack_title",
+                        "branch_id": "branch_id",
+                        "as_of_date": "as_of_date",
+                        "current_count": "current_count",
+                        "due_count": "due_count",
+                        "expired_blocked_count": "expired_blocked_count",
+                        "open_gaps_count": "open_gaps_count",
+                        "published_by": "published_by",
+                        "status": "status",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "distribution_ref": "distribution_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Reception Answer Review & Expiry application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Answer Packs",
+                    "description": "Read-only reporting view bound to SQLite table \"answer_packs\" in Reception Answer Review & Expiry. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_code",
+                    "type": "short_text",
+                    "label": "Pack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_title",
+                    "type": "short_text",
+                    "label": "Pack Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_id",
+                    "type": "linked_record",
+                    "label": "Branch",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:branches",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "as_of_date",
+                    "type": "date",
+                    "label": "As Of Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "current_count",
+                    "type": "number",
+                    "label": "Current Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_count",
+                    "type": "number",
+                    "label": "Due Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expired_blocked_count",
+                    "type": "number",
+                    "label": "Expired Blocked Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_gaps_count",
+                    "type": "number",
+                    "label": "Open Gaps Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_by",
+                    "type": "short_text",
+                    "label": "Published By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distribution_ref",
+                    "type": "short_text",
+                    "label": "Distribution Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Answer Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:answer-packs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Answer Packs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:answer-packs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Answer Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:answer-packs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-359-reception-answer-review-expiry-app",
+            "name": "Reception Answer Review & Expiry",
+            "description": "Collect unanswered reception questions, group caller examples, assign content owners, publish branch-scoped approved answers with explicit review and expiry dates, block expired replies with review prompts, and freeze published front-desk answer packs.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-359-reception-answer-review-expiry-forms",
+            "name": "Reception Answer Review & Expiry Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Reception Answer Review & Expiry's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-359-reception-answer-review-expiry-app",
+                "linkedSoftnAppId": "@packApp:fl-359-reception-answer-review-expiry-app"
+            },
+            "theme": {
+                "primaryColor": "#1e40af",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "branches",
+                    "displayName": "Branches",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "questions",
+                    "displayName": "Questions",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "enquiry-examples",
+                    "displayName": "Enquiry Examples",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "answers",
+                    "displayName": "Answers",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "review-events",
+                    "displayName": "Review Events",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "answer-packs",
+                    "displayName": "Answer Packs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_branches",
+                    "kind": "chart",
+                    "name": "Total Branches",
+                    "spec": {
+                        "formId": "@pack:branches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_questions",
+                    "kind": "chart",
+                    "name": "Total Questions",
+                    "spec": {
+                        "formId": "@pack:questions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_questions",
+                    "kind": "chart",
+                    "name": "Questions by Category",
+                    "spec": {
+                        "formId": "@pack:questions",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_enquiry_examples",
+                    "kind": "chart",
+                    "name": "Total Enquiry Examples",
+                    "spec": {
+                        "formId": "@pack:enquiry-examples",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_answers",
+                    "kind": "chart",
+                    "name": "Total Answers",
+                    "spec": {
+                        "formId": "@pack:answers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Questions",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:questions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Questions by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:questions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Enquiry Examples",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:enquiry-examples",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Answers",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:answers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "questions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "questions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enquiry-examples",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enquiry-examples",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "answers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "answers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "review-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "review-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "answer-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "answer-packs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "questions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "questions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "enquiry-examples",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "enquiry-examples",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "answers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "answers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "review-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "review-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "answer-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "answer-packs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

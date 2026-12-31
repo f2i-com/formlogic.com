@@ -1,0 +1,71 @@
+{
+    "id": "fl-368-class-makeup-lesson-credits",
+    "slug": "fl-368-class-makeup-lesson-credits",
+    "catalogueId": "FL-368",
+    "name": "Class Makeup Lesson Credits",
+    "shortName": "Class Makeup Lesson Credits",
+    "description": "Record approved absences as dated makeup entitlements, match students to open level-compatible sessions, prevent double-booking and over-redemption, restore credits once on school cancellations, and seal immutable credit ledger statements.",
+    "icon": "CalendarCheck",
+    "category": "Education and training administration",
+    "tags": [
+        "fl-368",
+        "makeup-lessons",
+        "music-school",
+        "dance-school",
+        "swim-school",
+        "credit-ledger"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-368-class-makeup-lesson-credits.softn",
+    "softnArchiveSha256": "5e199c4c8419ca385f7c08d4012964166d11ad33303968dfacf20f40f689570e",
+    "softnPackAppId": "fl-368-class-makeup-lesson-credits-app",
+    "formsPackAppId": "fl-368-class-makeup-lesson-credits-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "terms": 2,
+            "levels": 3,
+            "enrolments": 4,
+            "absences": 5,
+            "makeup_slots": 5,
+            "makeup_credits": 4,
+            "makeup_bookings": 3,
+            "credit_ledger": 9,
+            "credit_statements": 1
+        }
+    },
+    "tables": [
+        "terms",
+        "levels",
+        "enrolments",
+        "absences",
+        "makeup_slots",
+        "makeup_credits",
+        "makeup_bookings",
+        "credit_ledger",
+        "credit_statements"
+    ],
+    "writableTables": [
+        "levels"
+    ],
+    "formCount": 9,
+    "appCount": 2,
+    "screenshots": []
+}

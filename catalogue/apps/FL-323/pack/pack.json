@@ -1,0 +1,56 @@
+{
+    "id": "fl-323-shop-markdown-shelf-label-verification",
+    "slug": "fl-323-shop-markdown-shelf-label-verification",
+    "catalogueId": "FL-323",
+    "name": "Shop Markdown & Shelf Label Verification",
+    "shortName": "Shop Markdown & Shelf Label Verification",
+    "description": "Plan dated retail price markdowns, assign shelf labels to physical store aisles, compare scanned shelf spot checks against approved price revisions by store, and export open discrepancies for the next shift.",
+    "icon": "Layers",
+    "category": "Independent Retail",
+    "tags": [
+        "fl-323"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-323-shop-markdown-shelf-label-verification.softn",
+    "softnArchiveSha256": "2067bb1ec60831d3d342c6ce4e16655c6b54be008ee7d10143f0191ec8dc3e88",
+    "softnPackAppId": "fl-323-shop-markdown-shelf-label-verification-app",
+    "formsPackAppId": "fl-323-shop-markdown-shelf-label-verification-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "stores": 3,
+            "skus": 3,
+            "markdown_campaigns": 2,
+            "price_revisions": 3,
+            "shelf_labels": 5,
+            "spot_checks": 5
+        }
+    },
+    "tables": [
+        "stores",
+        "skus",
+        "markdown_campaigns",
+        "price_revisions",
+        "shelf_labels",
+        "spot_checks"
+    ],
+    "writableTables": [
+        "stores"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

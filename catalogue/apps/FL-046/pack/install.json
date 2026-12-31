@@ -1,0 +1,2942 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-046-caravan-service-accessories",
+        "name": "FL-046 · Caravan Service & Accessory Installations (SoftN + Reports)",
+        "description": "Australian caravan service & RV fit-out planner: configure accessory catalogue and workshop bays, record existing caravan equipment and Tare/ATM compliance plates, enforce customer approval on substituted accessories before installation, track pre-trip service checklists and separated service vs accessory billing, and issue a handover folder with model numbers, serials, and warranty documents. Includes the standalone SoftN v2 application plus 11 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-046",
+            "FL-046",
+            "RV upgrades",
+            "camper fitout",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "accessory-catalogue",
+            "title": "Accessory Catalogue",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"accessory_catalogue\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Accessory Catalogue",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "accessory_catalogue",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sku": "sku",
+                        "name": "name",
+                        "category": "category",
+                        "brand": "brand",
+                        "model_number": "model_number",
+                        "weight_kg_tenths": "weight_kg_tenths",
+                        "retail_price_cents": "retail_price_cents",
+                        "wholesale_cost_cents": "wholesale_cost_cents",
+                        "install_hours_tenths": "install_hours_tenths",
+                        "warranty_months": "warranty_months",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Accessory Catalogue",
+                    "description": "Read-only reporting view bound to SQLite table \"accessory_catalogue\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku",
+                    "type": "short_text",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "brand",
+                    "type": "short_text",
+                    "label": "Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "model_number",
+                    "type": "short_text",
+                    "label": "Model Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_kg_tenths",
+                    "type": "number",
+                    "label": "Weight Kg Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retail_price_cents",
+                    "type": "number",
+                    "label": "Retail Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_cost_cents",
+                    "type": "number",
+                    "label": "Wholesale Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "install_hours_tenths",
+                    "type": "number",
+                    "label": "Install Hours Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warranty_months",
+                    "type": "number",
+                    "label": "Warranty Months",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Accessory Catalogue",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accessory-catalogue",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Accessory Catalogue by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:accessory-catalogue",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Accessory Catalogue",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:accessory-catalogue",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "sku"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "workshop-bays",
+            "title": "Workshop Bays",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"workshop_bays\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Workshop Bays",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "workshop_bays",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bay_code": "bay_code",
+                        "bay_name": "bay_name",
+                        "specialty": "specialty",
+                        "max_length_m_tenths": "max_length_m_tenths",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Workshop Bays",
+                    "description": "Read-only reporting view bound to SQLite table \"workshop_bays\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_code",
+                    "type": "short_text",
+                    "label": "Bay Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_name",
+                    "type": "short_text",
+                    "label": "Bay Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "specialty",
+                    "type": "short_text",
+                    "label": "Specialty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_length_m_tenths",
+                    "type": "number",
+                    "label": "Max Length M Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Workshop Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:workshop-bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Workshop Bays by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:workshop-bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Workshop Bays",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:workshop-bays",
+                                "titleField": "bay_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "caravans",
+            "title": "Caravans",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"caravans\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Caravans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "caravans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "rego": "rego",
+                        "vin_chassis": "vin_chassis",
+                        "make": "make",
+                        "model": "model",
+                        "model_year": "model_year",
+                        "owner_name": "owner_name",
+                        "owner_phone": "owner_phone",
+                        "owner_email": "owner_email",
+                        "owner_user_id": "owner_user_id",
+                        "tare_kg": "tare_kg",
+                        "atm_kg": "atm_kg",
+                        "towball_kg": "towball_kg",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Caravans",
+                    "description": "Read-only reporting view bound to SQLite table \"caravans\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rego",
+                    "type": "short_text",
+                    "label": "Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vin_chassis",
+                    "type": "short_text",
+                    "label": "Vin Chassis",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "make",
+                    "type": "short_text",
+                    "label": "Make",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model",
+                    "type": "short_text",
+                    "label": "Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model_year",
+                    "type": "number",
+                    "label": "Model Year",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_phone",
+                    "type": "phone",
+                    "label": "Owner Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_email",
+                    "type": "email",
+                    "label": "Owner Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_kg",
+                    "type": "number",
+                    "label": "Tare Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "atm_kg",
+                    "type": "number",
+                    "label": "Atm Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "towball_kg",
+                    "type": "number",
+                    "label": "Towball Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Caravans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:caravans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Caravans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:caravans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Caravans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:caravans",
+                                "titleField": "model",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "components",
+            "title": "Components",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"components\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Components",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "components",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "caravan_id": "caravan_id",
+                        "owner_user_id": "owner_user_id",
+                        "category": "category",
+                        "name": "name",
+                        "brand": "brand",
+                        "model_number": "model_number",
+                        "serial_number": "serial_number",
+                        "weight_kg_tenths": "weight_kg_tenths",
+                        "condition_status": "condition_status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Components",
+                    "description": "Read-only reporting view bound to SQLite table \"components\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caravan_id",
+                    "type": "linked_record",
+                    "label": "Caravan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:caravans",
+                        "displayFieldIds": [
+                            "model",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand",
+                    "type": "short_text",
+                    "label": "Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "model_number",
+                    "type": "short_text",
+                    "label": "Model Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_kg_tenths",
+                    "type": "number",
+                    "label": "Weight Kg Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_status",
+                    "type": "short_text",
+                    "label": "Condition Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Components by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:components",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "serial_number"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requests",
+            "title": "Requests",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "job_code": "job_code",
+                        "external_ref_id": "external_ref_id",
+                        "caravan_id": "caravan_id",
+                        "bay_id": "bay_id",
+                        "owner_user_id": "owner_user_id",
+                        "service_package": "service_package",
+                        "stage": "stage",
+                        "scheduled_date": "scheduled_date",
+                        "target_handover_date": "target_handover_date",
+                        "advisor_name": "advisor_name",
+                        "technician_name": "technician_name",
+                        "service_fee_cents": "service_fee_cents",
+                        "internal_labour_cost_cents": "internal_labour_cost_cents",
+                        "customer_notes": "customer_notes",
+                        "handover_issued_at": "handover_issued_at",
+                        "handover_signed_by": "handover_signed_by",
+                        "status": "status",
+                        "weighbridge_tare_kg": "weighbridge_tare_kg",
+                        "weighbridge_docket_ref": "weighbridge_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_code",
+                    "type": "short_text",
+                    "label": "Job Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "caravan_id",
+                    "type": "linked_record",
+                    "label": "Caravan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:caravans",
+                        "displayFieldIds": [
+                            "model",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bay_id",
+                    "type": "linked_record",
+                    "label": "Bay",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:workshop-bays",
+                        "displayFieldIds": [
+                            "bay_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_package",
+                    "type": "short_text",
+                    "label": "Service Package",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_handover_date",
+                    "type": "date",
+                    "label": "Target Handover Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "advisor_name",
+                    "type": "short_text",
+                    "label": "Advisor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "technician_name",
+                    "type": "short_text",
+                    "label": "Technician Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_fee_cents",
+                    "type": "number",
+                    "label": "Service Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_labour_cost_cents",
+                    "type": "number",
+                    "label": "Internal Labour Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_notes",
+                    "type": "long_text",
+                    "label": "Customer Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_issued_at",
+                    "type": "short_text",
+                    "label": "Handover Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_signed_by",
+                    "type": "short_text",
+                    "label": "Handover Signed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighbridge_tare_kg",
+                    "type": "number",
+                    "label": "Weighbridge Tare Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighbridge_docket_ref",
+                    "type": "short_text",
+                    "label": "Weighbridge Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requests",
+                                "titleField": "job_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "quotes",
+            "title": "Quotes",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Quotes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "quotes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_id": "request_id",
+                        "owner_user_id": "owner_user_id",
+                        "quote_code": "quote_code",
+                        "service_total_cents": "service_total_cents",
+                        "accessories_total_cents": "accessories_total_cents",
+                        "gst_cents": "gst_cents",
+                        "grand_total_cents": "grand_total_cents",
+                        "status": "status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Quotes",
+                    "description": "Read-only reporting view bound to SQLite table \"quotes\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "job_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_code",
+                    "type": "short_text",
+                    "label": "Quote Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_total_cents",
+                    "type": "number",
+                    "label": "Service Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accessories_total_cents",
+                    "type": "number",
+                    "label": "Accessories Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grand_total_cents",
+                    "type": "number",
+                    "label": "Grand Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Quotes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quotes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Quotes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:quotes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Quotes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:quotes",
+                                "titleField": "quote_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "installations",
+            "title": "Installations",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"installations\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Installations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "installations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_id": "request_id",
+                        "caravan_id": "caravan_id",
+                        "owner_user_id": "owner_user_id",
+                        "catalogue_id": "catalogue_id",
+                        "original_sku": "original_sku",
+                        "original_name": "original_name",
+                        "original_model": "original_model",
+                        "original_weight_kg_tenths": "original_weight_kg_tenths",
+                        "original_price_cents": "original_price_cents",
+                        "wholesale_cost_cents": "wholesale_cost_cents",
+                        "is_substituted": "is_substituted",
+                        "sub_catalogue_id": "sub_catalogue_id",
+                        "sub_sku": "sub_sku",
+                        "sub_name": "sub_name",
+                        "sub_model": "sub_model",
+                        "sub_weight_kg_tenths": "sub_weight_kg_tenths",
+                        "sub_price_cents": "sub_price_cents",
+                        "sub_wholesale_cost_cents": "sub_wholesale_cost_cents",
+                        "sub_reason": "sub_reason",
+                        "sub_proposed_at": "sub_proposed_at",
+                        "sub_approved_by": "sub_approved_by",
+                        "sub_approved_at": "sub_approved_at",
+                        "sub_decision_notes": "sub_decision_notes",
+                        "status": "status",
+                        "fitted_serial_number": "fitted_serial_number",
+                        "fitted_by": "fitted_by",
+                        "fitted_at": "fitted_at",
+                        "warranty_months": "warranty_months",
+                        "warranty_expires_on": "warranty_expires_on",
+                        "photo_url": "photo_url",
+                        "notes": "notes",
+                        "compliance_cert_ref": "compliance_cert_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Installations",
+                    "description": "Read-only reporting view bound to SQLite table \"installations\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "job_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "caravan_id",
+                    "type": "linked_record",
+                    "label": "Caravan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:caravans",
+                        "displayFieldIds": [
+                            "model",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogue_id",
+                    "type": "linked_record",
+                    "label": "Catalogue",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:accessory-catalogue",
+                        "displayFieldIds": [
+                            "name",
+                            "sku"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_sku",
+                    "type": "short_text",
+                    "label": "Original SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_name",
+                    "type": "short_text",
+                    "label": "Original Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_model",
+                    "type": "short_text",
+                    "label": "Original Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_weight_kg_tenths",
+                    "type": "number",
+                    "label": "Original Weight Kg Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_price_cents",
+                    "type": "number",
+                    "label": "Original Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_cost_cents",
+                    "type": "number",
+                    "label": "Wholesale Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_substituted",
+                    "type": "number",
+                    "label": "Is Substituted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_catalogue_id",
+                    "type": "short_text",
+                    "label": "Sub Catalogue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_sku",
+                    "type": "short_text",
+                    "label": "Sub SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_name",
+                    "type": "short_text",
+                    "label": "Sub Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_model",
+                    "type": "short_text",
+                    "label": "Sub Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_weight_kg_tenths",
+                    "type": "number",
+                    "label": "Sub Weight Kg Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_price_cents",
+                    "type": "number",
+                    "label": "Sub Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_wholesale_cost_cents",
+                    "type": "number",
+                    "label": "Sub Wholesale Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_reason",
+                    "type": "long_text",
+                    "label": "Sub Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_proposed_at",
+                    "type": "short_text",
+                    "label": "Sub Proposed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_approved_by",
+                    "type": "short_text",
+                    "label": "Sub Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_approved_at",
+                    "type": "short_text",
+                    "label": "Sub Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sub_decision_notes",
+                    "type": "long_text",
+                    "label": "Sub Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitted_serial_number",
+                    "type": "short_text",
+                    "label": "Fitted Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitted_by",
+                    "type": "short_text",
+                    "label": "Fitted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitted_at",
+                    "type": "short_text",
+                    "label": "Fitted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warranty_months",
+                    "type": "number",
+                    "label": "Warranty Months",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warranty_expires_on",
+                    "type": "short_text",
+                    "label": "Warranty Expires On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "compliance_cert_ref",
+                    "type": "short_text",
+                    "label": "Compliance Cert Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Installations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:installations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Installations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:installations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Installations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:installations",
+                                "titleField": "original_sku",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "documents",
+            "title": "Documents",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"documents\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Documents",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "documents",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_id": "request_id",
+                        "caravan_id": "caravan_id",
+                        "installation_id": "installation_id",
+                        "owner_user_id": "owner_user_id",
+                        "doc_type": "doc_type",
+                        "title": "title",
+                        "reference_number": "reference_number",
+                        "model_number": "model_number",
+                        "serial_number": "serial_number",
+                        "expiry_date": "expiry_date",
+                        "document_url": "document_url",
+                        "notes": "notes",
+                        "issued_by": "issued_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Documents",
+                    "description": "Read-only reporting view bound to SQLite table \"documents\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "job_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "caravan_id",
+                    "type": "linked_record",
+                    "label": "Caravan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:caravans",
+                        "displayFieldIds": [
+                            "model",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "installation_id",
+                    "type": "linked_record",
+                    "label": "Installation",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:installations",
+                        "displayFieldIds": [
+                            "original_sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "doc_type",
+                    "type": "short_text",
+                    "label": "Doc Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_number",
+                    "type": "short_text",
+                    "label": "Reference Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "model_number",
+                    "type": "short_text",
+                    "label": "Model Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_number",
+                    "type": "short_text",
+                    "label": "Serial Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_url",
+                    "type": "url",
+                    "label": "Document URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Documents",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:documents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Documents",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:documents",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "serial_number"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "service-checks",
+            "title": "Service Checks",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_checks\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Service Checks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "service_checks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_id": "request_id",
+                        "owner_user_id": "owner_user_id",
+                        "section": "section",
+                        "item_label": "item_label",
+                        "result": "result",
+                        "measurement": "measurement",
+                        "notes": "notes",
+                        "checked_by": "checked_by",
+                        "checked_at": "checked_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Service Checks",
+                    "description": "Read-only reporting view bound to SQLite table \"service_checks\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "job_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "section",
+                    "type": "short_text",
+                    "label": "Section",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_label",
+                    "type": "short_text",
+                    "label": "Item Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "result",
+                    "type": "short_text",
+                    "label": "Result",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement",
+                    "type": "short_text",
+                    "label": "Measurement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by",
+                    "type": "short_text",
+                    "label": "Checked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_at",
+                    "type": "short_text",
+                    "label": "Checked At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Service Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-checks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Service Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:service-checks",
+                                "titleField": "section",
+                                "limit": 10,
+                                "subtitleField": "item_label"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "charges",
+            "title": "Charges",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_id": "request_id",
+                        "installation_id": "installation_id",
+                        "owner_user_id": "owner_user_id",
+                        "charge_bucket": "charge_bucket",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "status": "status",
+                        "void_reason": "void_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "job_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "installation_id",
+                    "type": "linked_record",
+                    "label": "Installation",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:installations",
+                        "displayFieldIds": [
+                            "original_sku",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_bucket",
+                    "type": "short_text",
+                    "label": "Charge Bucket",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Charges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:charges",
+                                "titleField": "charge_bucket",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-046 · Caravan Service & Accessory Installations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-046-caravan-service-accessories-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_id": "request_id",
+                        "owner_user_id": "owner_user_id",
+                        "charge_bucket": "charge_bucket",
+                        "amount_cents": "amount_cents",
+                        "payment_method": "payment_method",
+                        "reference_no": "reference_no",
+                        "received_date": "received_date",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-046 · Caravan Service & Accessory Installations application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-046 · Caravan Service & Accessory Installations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "job_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_bucket",
+                    "type": "short_text",
+                    "label": "Charge Bucket",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_no",
+                    "type": "short_text",
+                    "label": "Reference No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "charge_bucket",
+                                "limit": 10,
+                                "subtitleField": "amount_cents"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-046-caravan-service-accessories-app",
+            "name": "FL-046 · Caravan Service & Accessory Installations",
+            "description": "Australian caravan service & RV fit-out planner: configure accessory catalogue and workshop bays, record existing caravan equipment and Tare/ATM compliance plates, enforce customer approval on substituted accessories before installation, track pre-trip service checklists and separated service vs accessory billing, and issue a handover folder with model numbers, serials, and warranty documents.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-046-caravan-service-accessories-forms",
+            "name": "FL-046 · Caravan Service & Accessory Installations Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-046 · Caravan Service & Accessory Installations's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-046-caravan-service-accessories-app",
+                "linkedSoftnAppId": "@packApp:fl-046-caravan-service-accessories-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "accessory-catalogue",
+                    "displayName": "Accessory Catalogue",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "workshop-bays",
+                    "displayName": "Workshop Bays",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "caravans",
+                    "displayName": "Caravans",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "components",
+                    "displayName": "Components",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requests",
+                    "displayName": "Requests",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "quotes",
+                    "displayName": "Quotes",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "installations",
+                    "displayName": "Installations",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "documents",
+                    "displayName": "Documents",
+                    "sortOrder": 7,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "service-checks",
+                    "displayName": "Service Checks",
+                    "sortOrder": 8,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "charges",
+                    "displayName": "Charges",
+                    "sortOrder": 9,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 10,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_accessory_catalogue",
+                    "kind": "chart",
+                    "name": "Total Accessory Catalogue",
+                    "spec": {
+                        "formId": "@pack:accessory-catalogue",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_accessory_catalogue",
+                    "kind": "chart",
+                    "name": "Accessory Catalogue by Category",
+                    "spec": {
+                        "formId": "@pack:accessory-catalogue",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_workshop_bays",
+                    "kind": "chart",
+                    "name": "Total Workshop Bays",
+                    "spec": {
+                        "formId": "@pack:workshop-bays",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_workshop_bays",
+                    "kind": "chart",
+                    "name": "Workshop Bays by Status",
+                    "spec": {
+                        "formId": "@pack:workshop-bays",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_caravans",
+                    "kind": "chart",
+                    "name": "Total Caravans",
+                    "spec": {
+                        "formId": "@pack:caravans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_components",
+                    "kind": "chart",
+                    "name": "Total Components",
+                    "spec": {
+                        "formId": "@pack:components",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Accessory Catalogue",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:accessory-catalogue",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Accessory Catalogue by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:accessory-catalogue",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Workshop Bays",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:workshop-bays",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Workshop Bays by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:workshop-bays",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Caravans",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:caravans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Components",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "accessory-catalogue",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accessory-catalogue",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "workshop-bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "workshop-bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "caravans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "caravans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "installations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "installations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-checks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "accessory-catalogue",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "accessory-catalogue",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "workshop-bays",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "workshop-bays",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "caravans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "caravans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "quotes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "installations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "installations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "documents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-checks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

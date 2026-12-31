@@ -1,0 +1,37 @@
+{
+  "id": "fl-133-horse-riding-lessons",
+  "slug": "fl-133-horse-riding-lessons",
+  "catalogueId": "FL-133",
+  "name": "Horse Riding School Lesson Allocation",
+  "shortName": "Horse Riding School Lesson Allocation",
+  "description": "Riding school rider-to-horse matching, arena lesson diary, horse workload caps, and printable stable sheet where an unavailable horse is excluded from every simultaneous lesson.",
+  "icon": "Calendar",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "equestrian lessons",
+    "riding instructor"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-133-horse-riding-lessons.softn",
+  "softnArchiveSha256": "8908eb9280b146a1bd61c883982d6c267815cdabe69d89545119159ec3400934",
+  "softnPackAppId": "fl-133-horse-riding-lessons-app",
+  "formsPackAppId": "fl-133-horse-riding-lessons-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "riders",
+    "horses",
+    "matches",
+    "arenas",
+    "lessons",
+    "allocations"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}
